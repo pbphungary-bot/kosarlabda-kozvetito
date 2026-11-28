@@ -2,25 +2,25 @@
   "league": "women",
   "source": "hunbasket",
   "source_url": "https://hunbasket.hu/csapatok",
-  "updated_at": "2026-11-28T15:34:18.289170+00:00",
+  "updated_at": "2026-11-28T23:42:10.772305+00:00",
   "teams": [
     {
       "name": "BKG-PRIMA Szigetszentmiklós",
       "aliases": [],
       "periods": {
         "season": {
-          "ppg": 57.3,
-          "fg2_pct": 41.3,
-          "fg3_pct": 26.1,
-          "ft_pct": 73.6,
+          "ppg": 57.9,
+          "fg2_pct": 42.1,
+          "fg3_pct": 26.0,
+          "ft_pct": 73.4,
           "dreb": 24.6,
-          "oreb": 9.9,
-          "reb": 34.4,
+          "oreb": 10.1,
+          "reb": 34.8,
           "ast": 13.6,
-          "stl": 6.4,
-          "tov": 24.0,
-          "blk": 1.1,
-          "val": 65.7
+          "stl": 6.3,
+          "tov": 25.0,
+          "blk": 1.0,
+          "val": 65.6
         }
       },
       "source_url": "https://hunbasket.hu/csapatstatisztika/x2627/whun/40058"
@@ -30,18 +30,18 @@
       "aliases": [],
       "periods": {
         "season": {
-          "ppg": 76.1,
-          "fg2_pct": 47.7,
-          "fg3_pct": 30.5,
-          "ft_pct": 71.0,
-          "dreb": 27.1,
-          "oreb": 11.5,
-          "reb": 38.6,
-          "ast": 16.0,
-          "stl": 11.3,
-          "tov": 14.0,
-          "blk": 3.6,
-          "val": 110.3
+          "ppg": 77.6,
+          "fg2_pct": 47.0,
+          "fg3_pct": 31.6,
+          "ft_pct": 71.6,
+          "dreb": 27.8,
+          "oreb": 11.9,
+          "reb": 39.7,
+          "ast": 16.6,
+          "stl": 11.6,
+          "tov": 15.0,
+          "blk": 3.3,
+          "val": 113.2
         }
       },
       "source_url": "https://hunbasket.hu/csapatstatisztika/x2627/whun/10097"
@@ -93,18 +93,18 @@
       "aliases": [],
       "periods": {
         "season": {
-          "ppg": 71.0,
-          "fg2_pct": 47.0,
-          "fg3_pct": 30.7,
-          "ft_pct": 73.2,
-          "dreb": 26.6,
-          "oreb": 14.9,
-          "reb": 41.4,
-          "ast": 17.7,
+          "ppg": 70.8,
+          "fg2_pct": 46.2,
+          "fg3_pct": 30.5,
+          "ft_pct": 72.6,
+          "dreb": 26.5,
+          "oreb": 14.0,
+          "reb": 40.5,
+          "ast": 18.0,
           "stl": 10.4,
-          "tov": 18.0,
+          "tov": 17.0,
           "blk": 4.1,
-          "val": 100.0
+          "val": 99.1
         }
       },
       "source_url": "https://hunbasket.hu/csapatstatisztika/x2627/whun/51119"
@@ -114,18 +114,18 @@
       "aliases": [],
       "periods": {
         "season": {
-          "ppg": 77.7,
-          "fg2_pct": 49.6,
-          "fg3_pct": 28.4,
-          "ft_pct": 65.1,
-          "dreb": 25.9,
-          "oreb": 14.1,
-          "reb": 40.0,
-          "ast": 16.9,
-          "stl": 13.7,
-          "tov": 15.0,
-          "blk": 3.3,
-          "val": 108.9
+          "ppg": 81.6,
+          "fg2_pct": 51.1,
+          "fg3_pct": 29.0,
+          "ft_pct": 67.4,
+          "dreb": 25.8,
+          "oreb": 14.5,
+          "reb": 40.3,
+          "ast": 17.4,
+          "stl": 14.1,
+          "tov": 14.0,
+          "blk": 3.1,
+          "val": 115.4
         }
       },
       "source_url": "https://hunbasket.hu/csapatstatisztika/x2627/whun/51006"
@@ -199,17 +199,17 @@
       "periods": {
         "season": {
           "ppg": 54.6,
-          "fg2_pct": 36.3,
-          "fg3_pct": 22.2,
-          "ft_pct": 66.7,
-          "dreb": 25.1,
+          "fg2_pct": 37.8,
+          "fg3_pct": 20.3,
+          "ft_pct": 68.2,
+          "dreb": 26.0,
           "oreb": 11.1,
-          "reb": 36.3,
+          "reb": 37.1,
           "ast": 9.3,
-          "stl": 9.1,
+          "stl": 9.0,
           "tov": 23.0,
           "blk": 3.3,
-          "val": 67.0
+          "val": 68.4
         }
       },
       "source_url": "https://hunbasket.hu/csapatstatisztika/x2627/whun/51149"
@@ -219,18 +219,18 @@
       "aliases": [],
       "periods": {
         "season": {
-          "ppg": 66.4,
-          "fg2_pct": 45.2,
-          "fg3_pct": 33.5,
-          "ft_pct": 67.1,
-          "dreb": 26.5,
-          "oreb": 10.9,
-          "reb": 37.4,
+          "ppg": 66.1,
+          "fg2_pct": 45.5,
+          "fg3_pct": 32.2,
+          "ft_pct": 66.5,
+          "dreb": 26.3,
+          "oreb": 10.7,
+          "reb": 37.0,
           "ast": 17.4,
           "stl": 7.8,
           "tov": 17.0,
-          "blk": 2.1,
-          "val": 92.5
+          "blk": 2.2,
+          "val": 91.7
         }
       },
       "source_url": "https://hunbasket.hu/csapatstatisztika/x2627/whun/51150"
