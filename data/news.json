@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-11-28T18:30:47.464918+00:00",
+  "checked_at": "2026-11-28T23:57:23.272035+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 31,
-      "added": 5,
+      "added": 2,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -14,7 +14,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 35,
-      "added": 3,
+      "added": 2,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -23,8 +23,8 @@
       "source": "Hunbasket",
       "status": "ok",
       "candidates": 12,
-      "added": 0,
-      "repaired": 12,
+      "added": 1,
+      "repaired": 11,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -171,8 +171,8 @@
       "candidates": 14,
       "attempted": 14,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 14,
+      "added": 1,
+      "repaired": 13,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 14,
@@ -180,19 +180,23 @@
     },
     {
       "source": "Klub: Sopron KC",
-      "status": "ok",
-      "reason": "articles_available",
+      "status": "empty",
+      "reason": "no_article_links",
       "listing_pages_ok": 1,
       "listing_pages_failed": 0,
-      "candidates": 16,
-      "attempted": 16,
+      "candidates": 0,
+      "attempted": 0,
       "already_saved": 0,
       "added": 0,
-      "repaired": 16,
+      "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
-      "usable_articles": 16,
-      "source_coverage": true
+      "usable_articles": 0,
+      "source_coverage": false,
+      "fallback": [
+        "wp-json:JSONDecodeError",
+        "sitemap:0"
+      ]
     },
     {
       "source": "Klub: Duna Aszfalt-DTKH Kecskemét",
@@ -226,72 +230,69 @@
       "usable_articles": 0,
       "source_coverage": false,
       "fallback": [
-        "wp-json:0",
-        "sitemap:HTTPError",
+        "wp-json:JSONDecodeError",
         "sitemap:0"
-      ],
-      "sample_links": [
-        "MEGYERI TIGRISEK SPORT EGYESÜLET -> https://megyeritigrisek.hu/",
-        "Kezdőlap -> https://megyeritigrisek.hu/",
-        "Hírek -> https://megyeritigrisek.hu/news/",
-        "Eseménynaptár -> https://megyeritigrisek.hu/esemenynaptar/",
-        "Koronavírus információk -> https://megyeritigrisek.hu/koronavirus-informaciok/",
-        "Hírlevél -> https://megyeritigrisek.hu/hirlevel/",
-        "Média -> #",
-        "MT Plus – TV -> https://megyeritigrisek.hu/mt-plus/",
-        "Magazin -> https://megyeritigrisek.hu/magazin/",
-        "Kosárlabda tanoda -> https://megyeritigrisek.hu/kosarlabda-tanoda/",
-        "Egyéni edzéshez -> https://megyeritigrisek.hu/egyeni-edzeshez/",
-        "Táborozás -> https://megyeritigrisek.hu/taborozas/"
       ]
     },
     {
       "source": "Klub: Csata TKK",
-      "status": "ok",
-      "reason": "articles_available",
+      "status": "empty",
+      "reason": "no_article_links",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
-      "candidates": 10,
-      "attempted": 10,
+      "candidates": 0,
+      "attempted": 0,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 10,
-      "article_errors": 0,
-      "listing_errors": [],
-      "usable_articles": 10,
-      "source_coverage": true
-    },
-    {
-      "source": "Klub: NKA Universitas Pécs (női)",
-      "status": "ok",
-      "reason": "articles_available",
-      "listing_pages_ok": 3,
-      "listing_pages_failed": 0,
-      "candidates": 15,
-      "attempted": 15,
-      "already_saved": 0,
-      "added": 0,
-      "repaired": 15,
-      "article_errors": 0,
-      "listing_errors": [],
-      "usable_articles": 15,
-      "source_coverage": true
-    },
-    {
-      "source": "Klub: BKG-PRIMA Szigetszentmiklós",
-      "status": "ok",
-      "reason": "articles_available",
-      "listing_pages_ok": 2,
-      "listing_pages_failed": 0,
-      "candidates": 19,
-      "attempted": 19,
-      "already_saved": 19,
       "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
-      "usable_articles": 19,
+      "usable_articles": 0,
+      "source_coverage": false,
+      "fallback": [
+        "wp-json:JSONDecodeError",
+        "sitemap:0"
+      ]
+    },
+    {
+      "source": "Klub: NKA Universitas Pécs (női)",
+      "status": "partial",
+      "reason": "partial_extraction_or_listing_failure",
+      "listing_pages_ok": 3,
+      "listing_pages_failed": 0,
+      "candidates": 16,
+      "attempted": 16,
+      "already_saved": 0,
+      "added": 1,
+      "repaired": 12,
+      "article_errors": 3,
+      "listing_errors": [
+        "article https://www.nkapecswomen.hu/tartalmak/Adatkezelesi-tajekoztato/: HTTPError: HTTP Error 404: Not Found",
+        "article https://www.nkapecswomen.hu/tartalmak/cookie-tajekoztato/: HTTPError: HTTP Error 404: Not Found",
+        "article https://www.nkapecswomen.hu/tartalmak/kapcsolat/: ValueError: redirected to a non-article URL"
+      ],
+      "usable_articles": 13,
       "source_coverage": true
+    },
+    {
+      "source": "Klub: BKG-PRIMA Szigetszentmiklós",
+      "status": "empty",
+      "reason": "no_article_links",
+      "listing_pages_ok": 2,
+      "listing_pages_failed": 0,
+      "candidates": 0,
+      "attempted": 0,
+      "already_saved": 0,
+      "added": 0,
+      "repaired": 0,
+      "article_errors": 0,
+      "listing_errors": [],
+      "usable_articles": 0,
+      "source_coverage": false,
+      "fallback": [
+        "wp-json:JSONDecodeError",
+        "sitemap:0"
+      ]
     },
     {
       "source": "Klub: Vasas Akadémia",
@@ -301,8 +302,8 @@
       "listing_pages_failed": 0,
       "candidates": 13,
       "attempted": 13,
-      "already_saved": 10,
-      "added": 0,
+      "already_saved": 9,
+      "added": 1,
       "repaired": 3,
       "article_errors": 0,
       "listing_errors": [],
@@ -341,25 +342,8 @@
       "usable_articles": 0,
       "source_coverage": false,
       "fallback": [
-        "wp-json:HTTPError",
-        "sitemap:HTTPError",
-        "sitemap:HTTPError",
-        "sitemap:HTTPError",
+        "wp-json:JSONDecodeError",
         "sitemap:0"
-      ],
-      "sample_links": [
-        "Kezdőlap -> https://kosarlabda.ase.hu",
-        "Aktuális -> #",
-        "Hírek -> https://kosarlabda.ase.hu/hirek",
-        "Események -> https://kosarlabda.ase.hu/esemenyek",
-        "Bemutatkozás -> https://kosarlabda.ase.hu/bemutatkozas",
-        "Szakosztályok -> https://kosarlabda.ase.hu/kozerdeku/szakosztalyok",
-        "Szakmai stáb -> https://kosarlabda.ase.hu/kosarlabda-szakmai-stab",
-        "Játékosok -> https://kosarlabda.ase.hu/kosarlabda-jatekosok",
-        "Média -> #",
-        "Galéria -> https://kosarlabda.ase.hu/galeria",
-        "Videók -> https://kosarlabda.ase.hu/videok",
-        "Élő közvetítés -> /"
       ]
     },
     {
@@ -371,8 +355,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 10,
+      "added": 1,
+      "repaired": 9,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -499,8 +483,8 @@
       "listing_pages_failed": 0,
       "candidates": 24,
       "attempted": 24,
-      "already_saved": 24,
-      "added": 0,
+      "already_saved": 23,
+      "added": 1,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
@@ -554,24 +538,95 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "partial",
-      "reason": "partial_extraction_or_listing_failure",
+      "status": "ok",
+      "reason": "articles_available",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
       "candidates": 30,
       "attempted": 30,
       "already_saved": 0,
-      "added": 2,
-      "repaired": 27,
-      "article_errors": 1,
-      "listing_errors": [
-        "article https://tfse.hu/a-cimvedo-ellen-jatsszuk-az-ev-utolso-hazai-bajnokijat/: TimeoutError: The read operation timed out"
-      ],
-      "usable_articles": 29,
+      "added": 0,
+      "repaired": 30,
+      "article_errors": 0,
+      "listing_errors": [],
+      "usable_articles": 30,
       "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "BB1.hu",
+      "title": "Sopronban nyert a Körmend",
+      "summary": "Jól kezdett, és az első negyed végén 26–15-re a Sopron.",
+      "url": "https://bball1.hu/sopronban-nyert-a-kormend/",
+      "published_at": "2026-11-28T21:55:33+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Edzőmeccsen verte az NKA a Szegedet",
+      "summary": "A háromhetes bajnoki szünetet kihasználva szombaton az NKA Pécs vendégeként léptünk pályára egy edzőmérkőzésen.",
+      "url": "https://bball1.hu/edzomeccsen-verte-az-nka-a-szegedet/",
+      "published_at": "2026-11-28T21:46:30+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "Nemzeti Sport",
+      "title": "Lelik 22, Juhász 14 pontot dobott Isztambulban",
+      "summary": "Lelik 22, Juhász 14 pontot dobott Isztambulban",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/11/lelik-22-juhasz-14-pontot-dobott-isztambulban/",
+      "published_at": "2026-11-28T21:33:19+01:00",
+      "summary_method": "headline_fallback",
+      "teams": []
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Szoros meccsen győzte le az ETO a Vasast",
+      "summary": "Bajnokság, 9. forduló Budapest, Pasaréti Sportcentrum Cziffra, Jankovics, Jakab (Mocsai L.)",
+      "url": "https://wbasket.hu/szoros-meccsen-gyozte-le-az-eto-a-vasast/",
+      "published_at": "2026.11.28. 20:43",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "Klub: Vasas Akadémia",
+      "title": "Nagy csatában maradtunk alul",
+      "summary": "Parázs küzdelemben aratott 55-69-es győzelmet a Pasaréti Sportcentrumban az ETO Basket csapata a Vasas Akadémia vendégeként.",
+      "url": "https://vasasbasket.hu/index.php/nagy-csataban-maradtunk-alul-2/",
+      "published_at": "2026-11-28T20:26:08+00:00",
+      "summary_method": "article_body",
+      "publisher_club": "Vasas Akadémia",
+      "league": "women",
+      "teams": [
+        "women|Vasas Akadémia"
+      ]
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "100 pont fölé jutva verte a Szekszárd a BKG-t",
+      "summary": "A-csoport, 9. forduló Szekszárd, Szekszárdi Szabadidőközpont Kapitány Gellért, Gruber Nikolett Lilla, Nyilas István (Balog György Attila)",
+      "url": "https://wbasket.hu/209758-2/",
+      "published_at": "2026.11.28. 20:25",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "Klub: Délút-SZTE-Szedeák",
+      "title": "Pécsett játszottunk edzőmeccset",
+      "summary": "Az NKA Pécs otthonában gyakoroltunk.",
+      "url": "https://szedeak.com/pecsett-jatszottunk-edzomeccset/",
+      "published_at": "2026-11-28T20:08:49+00:00",
+      "summary_method": "source_description",
+      "publisher_club": "Délút-SZTE-Szedeák",
+      "league": "men",
+      "teams": [
+        "men|Szedeák"
+      ]
+    },
     {
       "source": "BB1.hu",
       "title": "Lukács Norbert: Jó érzés volt újra a pályán lenni, a társakkal együtt játszani",
@@ -756,6 +811,16 @@
       ]
     },
     {
+      "source": "Hunbasket",
+      "title": "Női Európa Kupa: A Sopron és a DVTK is nyert",
+      "summary": "<div><strong>Az odavágónál szorosabb küzdelemben, de végig vezetve nyert a DVTK</strong></div> <div> </div> <div><em>Az Európa Kupa 5. fordulójában a DVTK HUNTHEM 79-69-re múlta felül a ZKK Brod Na Savi csapatát.</em></div> <div> </div> <div>A két gárda horvátországi mérkőzését 89-56-ra nyerte a DVTK.",
+      "url": "https://hunbasket.hu/hir/77759/noi-europa-kupa-a-sopron-es-a-dvtk-is-nyert/",
+      "published_at": "2026. 11. 28.",
+      "summary_method": "source_description",
+      "teams": [],
+      "league": "women"
+    },
+    {
       "source": "Nemzeti Sport",
       "title": "Két őrületes svéd tripla a végén – kikaptak kosarasaink a stockholmi vb-selejtezőn",
       "summary": "Két őrületes svéd tripla a végén – kikaptak kosarasaink a stockholmi vb-selejtezőn",
@@ -794,6 +859,19 @@
         "women|TFSE"
       ],
       "league": "women"
+    },
+    {
+      "source": "Klub: NKA Universitas Pécs (női)",
+      "title": "Megtört a jég: idegenben is győztünk!",
+      "summary": "Három negyeden keresztül nagy küzdelmet hozott a TFSE elleni mérkőzésünk, az utolsó tíz percben azonban ellenállhatatlanul játszottunk.",
+      "url": "https://www.nkapecswomen.hu/tartalmak/Megtort-a-jeg-idegenben-is-gyoztunk/",
+      "published_at": "2026-11-27T19:00:00+01:00",
+      "summary_method": "source_description",
+      "publisher_club": "NKA Universitas Pécs (női)",
+      "league": "women",
+      "teams": [
+        "women|NKA Universitas Pécs"
+      ]
     },
     {
       "source": "BB1.hu",
@@ -919,16 +997,6 @@
       "league": "women"
     },
     {
-      "source": "Hunbasket",
-      "title": "Női Európa Kupa: A Sopron és a DVTK is nyert",
-      "summary": "<div><strong>Az odavágónál szorosabb küzdelemben, de végig vezetve nyert a DVTK</strong></div> <div> </div> <div><em>Az Európa Kupa 5. fordulójában a DVTK HUNTHEM 79-69-re múlta felül a ZKK Brod Na Savi csapatát.</em></div> <div> </div> <div>A két gárda horvátországi mérkőzését 89-56-ra nyerte a DVTK.",
-      "url": "https://hunbasket.hu/hir/77759/noi-europa-kupa-a-sopron-es-a-dvtk-is-nyert/",
-      "published_at": "2026. 11. 27.",
-      "summary_method": "source_description",
-      "teams": [],
-      "league": "women"
-    },
-    {
       "source": "BB1.hu",
       "title": "Bécsben éjszakázik a válogatott, holnap indul a csapat Stockholmba",
       "summary": "Továbbra sem alakul jó a magyar válogatott útja Svédországba, a csapat újabb járatát törölték.",
@@ -936,6 +1004,19 @@
       "published_at": "2026-11-26T19:17:43+01:00",
       "summary_method": "article_body",
       "teams": []
+    },
+    {
+      "source": "Klub: NKA Universitas Pécs (női)",
+      "title": "Zeljko Djokic: „A következő feladat, hogy idegenben is nyerjünk”",
+      "summary": "A BEAC elleni hazai siker után pénteken 18 órakor a TFSE vendégeként folytatjuk a bajnokságot.",
+      "url": "https://www.nkapecswomen.hu/tartalmak/Zeljko-Djokic-A-kovetkezo-feladat--hogy-idegenben-is-nyerjunk/",
+      "published_at": "2026-11-26T18:00:00+01:00",
+      "summary_method": "source_description",
+      "publisher_club": "NKA Universitas Pécs (női)",
+      "league": "women",
+      "teams": [
+        "women|NKA Universitas Pécs"
+      ]
     },
     {
       "source": "Nemzeti Sport",
@@ -1592,6 +1673,19 @@
       ]
     },
     {
+      "source": "Klub: NKA Universitas Pécs (női)",
+      "title": "Két játékosunk is a hét csapatában a HUNBASKET Fantasy League-ben",
+      "summary": "Török Ágnes és Nadija Smailbegovic is bekerült a hét álomcsapatának kezdőötösébe a HUNBASKET Fantasy League-ben.",
+      "url": "https://www.nkapecswomen.hu/tartalmak/Ket-jatekosunk-is-a-het-csapataban-a-HUNBASKET-Fantasy-League-ben/",
+      "published_at": "2026-11-23T13:00:00+01:00",
+      "summary_method": "source_description",
+      "publisher_club": "NKA Universitas Pécs (női)",
+      "league": "women",
+      "teams": [
+        "women|NKA Universitas Pécs"
+      ]
+    },
+    {
       "source": "Klub: Vasas Akadémia",
       "title": "Három negyeden keresztül vezettünk, mégis a kecskemétiek örültek a végén",
       "summary": "Kadett/B csapatunk vasárnap a Kecskeméti KC-t fogadta hazai pályán.",
@@ -1964,6 +2058,19 @@
       "league": "women"
     },
     {
+      "source": "Klub: NKA Universitas Pécs (női)",
+      "title": "Száz fölé jutva őriztük meg hazai veretlenségünket",
+      "summary": "A BEAC zónavédekezése az első percekben még megnehezítette a dolgunkat, de fokozatosan megtaláltuk ellene a jó megoldásokat, és egyre nagyobb fölénybe…",
+      "url": "https://www.nkapecswomen.hu/tartalmak/Szaz-fole-jutva-oriztuk-meg-hazai-veretlensegunket/",
+      "published_at": "2026-11-21T18:00:00+01:00",
+      "summary_method": "source_description",
+      "publisher_club": "NKA Universitas Pécs (női)",
+      "league": "women",
+      "teams": [
+        "women|NKA Universitas Pécs"
+      ]
+    },
+    {
       "source": "Klub: Duna Aszfalt-DTKH Kecskemét",
       "title": "Nagy csatára késztettük a Szolnokot",
       "summary": "Pavle Djurisics múlt héten az Oroszlány elleni meccset sérülés miatt kihagyta, ezúttal viszont ismét ott volt a kezdőcsapatban a Szolnok ellen.",
@@ -2091,6 +2198,19 @@
       "teams": []
     },
     {
+      "source": "Klub: NKA Universitas Pécs (női)",
+      "title": "Újra a Lauberben – a BEAC ellen folytatjuk a bajnokságot",
+      "summary": "A válogatott szünet után szombaton 18 órakor a BEAC ellen lép pályára az NKA Universitas Pécs a Lauber Dezső Sportcsarnokban.",
+      "url": "https://www.nkapecswomen.hu/tartalmak/Ujra-a-Lauberben-a-BEAC-ellen-folytatjuk-a-bajnoksagot/",
+      "published_at": "2026-11-20T16:00:00+01:00",
+      "summary_method": "source_description",
+      "publisher_club": "NKA Universitas Pécs (női)",
+      "league": "women",
+      "teams": [
+        "women|NKA Universitas Pécs"
+      ]
+    },
+    {
       "source": "Klub: Vasas Akadémia",
       "title": "Fővárosi rangadóval tér vissza a bajnoki pontvadászat",
       "summary": "A válogatott szünetet követően ismét a bajnoki küzdelmeké a főszerep.",
@@ -2171,6 +2291,19 @@
       "league": "women",
       "teams": [
         "women|DVTK HUNTHERM"
+      ]
+    },
+    {
+      "source": "Klub: NKA Universitas Pécs (női)",
+      "title": "Josepovits Kinga a jövő díjazottjai között, a Duke felé tartva",
+      "summary": "Josepovits Kinga csütörtökön vehette át a Sport Forum Awards 2026 „A jövő legértékesebb sportolója” kategóriájának harmadik helyezéséért járó elismerést.",
+      "url": "https://www.nkapecswomen.hu/tartalmak/Josepovits-Kinga-a-jovo-dijazottjai-kozott--a-Duke-fele-tartva/",
+      "published_at": "2026-11-20T07:00:00+01:00",
+      "summary_method": "source_description",
+      "publisher_club": "NKA Universitas Pécs (női)",
+      "league": "women",
+      "teams": [
+        "women|NKA Universitas Pécs"
       ]
     },
     {
@@ -2510,6 +2643,19 @@
       "league": "men"
     },
     {
+      "source": "Klub: NKA Universitas Pécs (női)",
+      "title": "Sikeres válogatott szereplés után újra Pécsett – játékosaink értékelték az Eb-selejtezőt",
+      "summary": "Török Ágnes és Studer Ágnes a magyar, Nadija Smailbegovic a szerb válogatottal zárta három győzelemmel a novemberi Eb-selejtezőket.",
+      "url": "https://www.nkapecswomen.hu/tartalmak/Sikeres-valogatott-szereples-utan-ujra-Pecsett-jatekosaink-ertekeltek-az-Eb-selejtezot/",
+      "published_at": "2026-11-19T13:00:00+01:00",
+      "summary_method": "source_description",
+      "publisher_club": "NKA Universitas Pécs (női)",
+      "league": "women",
+      "teams": [
+        "women|NKA Universitas Pécs"
+      ]
+    },
+    {
       "source": "Klub: DVTK HUNTHERM",
       "title": "programblokk",
       "summary": "Amatőr NBI, U23 bajnokság DVTK U23 Amatőr NBI, U23 Hepp Kupa DVTK U23 Junior bajnokság DVTK Akadémia/A DVTK Akadémia/B Kadet bajnokság DVTK Akadémia/A DVTK Akadémia/B Serdülő bajnokság DVTK Akadémia/A DVTK Akadémia/B DVTK Akadémia/C DVTK Tiszaújváros DVTK Encs-Szerencs Gyermek bajnokság DVTK Akadémia/A DVTK Akadémia/B DVTK Tiszaújváros Kenguru bajnokság DVTK Akadémia/A DVTK Akadémia/B DVTK Szerencs",
@@ -2804,6 +2950,19 @@
       "league": "women"
     },
     {
+      "source": "Klub: NKA Universitas Pécs (női)",
+      "title": "Tina Cvijanovic 9 ponttal segítette Szlovéniát, Szerbia hibátlanul zárt",
+      "summary": "Tina Cvijanovic kezdőként 9 pontot szerzett az Ausztria ellen 93–50-re győző szlovén válogatottban a novemberi Eb-selejtezők keddi zárónapján.",
+      "url": "https://www.nkapecswomen.hu/tartalmak/Tina-Cvijanovic-9-ponttal-segitette-Szloveniat--Szerbia-hibatlanul-zart/",
+      "published_at": "2026-11-18T08:00:00+01:00",
+      "summary_method": "source_description",
+      "publisher_club": "NKA Universitas Pécs (női)",
+      "league": "women",
+      "teams": [
+        "women|NKA Universitas Pécs"
+      ]
+    },
+    {
       "source": "Klub: DVTK HUNTHERM",
       "title": "Magyarország - Dánia: 85 - 60",
       "summary": "Az esélyesebb németek ellen aratott 70 - 64-es bravúr és a Portugália felett Miskolcon megszerzett 65 - 56-os siker után a magyar válogatott immár esélyesként várta a dánok elleni összecsapást.",
@@ -2869,6 +3028,19 @@
         "men|Falco KC"
       ],
       "league": "men"
+    },
+    {
+      "source": "Klub: NKA Universitas Pécs (női)",
+      "title": "Háromból három: a pécsiek is hozzátették a magukét a válogatott hibátlan szerepléséhez",
+      "summary": "Dánia ellen 85–60-ra győzött, így három győzelemmel, csoportelsőként zárta a novemberi Eb-selejtezőket a magyar női kosárlabda-válogatott.",
+      "url": "https://www.nkapecswomen.hu/tartalmak/Harombol-harom-a-pecsiek-is-hozzatettek-a-maguket-a-valogatott-hibatlan-szereplesehez/",
+      "published_at": "2026-11-17T18:00:00+01:00",
+      "summary_method": "source_description",
+      "publisher_club": "NKA Universitas Pécs (női)",
+      "league": "women",
+      "teams": [
+        "women|NKA Universitas Pécs"
+      ]
     },
     {
       "source": "BB1.hu",
@@ -2938,6 +3110,19 @@
       "summary_method": "article_body",
       "teams": [],
       "league": "women"
+    },
+    {
+      "source": "Klub: NKA Universitas Pécs (női)",
+      "title": "Iványi Dalma: „Nagyon fontos lesz, hogy mi diktáljuk a ritmust”",
+      "summary": "A németországi győzelem és a Portugália elleni hazai siker után Dánia ellen zárja a novemberi Eb-selejtezőket a magyar női kosárlabda-válogatott.",
+      "url": "https://www.nkapecswomen.hu/tartalmak/Ivanyi-Dalma-Nagyon-fontos-lesz--hogy-mi-diktaljuk-a-ritmust/",
+      "published_at": "2026-11-17T11:00:00+01:00",
+      "summary_method": "source_description",
+      "publisher_club": "NKA Universitas Pécs (női)",
+      "league": "women",
+      "teams": [
+        "women|NKA Universitas Pécs"
+      ]
     },
     {
       "source": "Nemzeti Sport",
@@ -3338,6 +3523,19 @@
       "teams": []
     },
     {
+      "source": "Klub: NKA Universitas Pécs (női)",
+      "title": "Szerbia Hollandiában nyert, Tina Cvijanovic 7 pontot szerzett a szlovén győzelem során",
+      "summary": "Szerbia és Szlovénia is győzött a 2027-es női kosárlabda Európa-bajnokság selejtezőjének szombati játéknapján.",
+      "url": "https://www.nkapecswomen.hu/tartalmak/Szerbia-Hollandiaban-nyert--Tina-Cvijanovic-7-pontot-szerzett-a-szloven-gyozelem-soran/",
+      "published_at": "2026-11-15T07:00:00+01:00",
+      "summary_method": "source_description",
+      "publisher_club": "NKA Universitas Pécs (női)",
+      "league": "women",
+      "teams": [
+        "women|NKA Universitas Pécs"
+      ]
+    },
+    {
       "source": "WBasket.hu",
       "title": "Szerb győzelem Hollandiában",
       "summary": "A 2027-es Európa-bajnokság L-csoportjában Szerbia 89-72-re nyert Hollandiában.",
@@ -3487,6 +3685,19 @@
       "league": "men",
       "teams": [
         "men|Sopron"
+      ]
+    },
+    {
+      "source": "Klub: NKA Universitas Pécs (női)",
+      "title": "Újabb magyar győzelem az Eb-selejtezőn, 13 pontot szereztek a pécsiek",
+      "summary": "A németországi siker után Miskolcon is nyert a magyar női kosárlabda-válogatott, amely 65–56-ra győzött Portugália ellen a 2027-es Európa-bajnokság…",
+      "url": "https://www.nkapecswomen.hu/tartalmak/Ujabb-magyar-gyozelem-az-Eb-selejtezon--13-pontot-szereztek-a-pecsiek/",
+      "published_at": "2026-11-14T19:00:00+01:00",
+      "summary_method": "source_description",
+      "publisher_club": "NKA Universitas Pécs (női)",
+      "league": "women",
+      "teams": [
+        "women|NKA Universitas Pécs"
       ]
     },
     {
@@ -8458,6 +8669,19 @@
     },
     {
       "source": "Klub: ETO Basket",
+      "title": "Megküzdöttünk az újabb két pontért",
+      "summary": "Vasas Akadémia–ETO Basket 55–69 (17–14, 18–18, 10–16, 10–21)",
+      "url": "https://etobasket.hu/hu/hirek/megkuzdottunk-az-ujabb-ket-pontert/",
+      "published_at": "2026.09.24. 18:00",
+      "summary_method": "article_body",
+      "publisher_club": "ETO Basket",
+      "league": "women",
+      "teams": [
+        "women|SERCO UNI Győr"
+      ]
+    },
+    {
+      "source": "Klub: ETO Basket",
       "title": "Magabiztos idegenbeli sikerrel javítottuk a szerdai vereséget",
       "summary": "Budapest, NB I-es női mérkőzés, 150 néző.",
       "url": "https://etobasket.hu/hu/hirek/magabiztos-idegenbeli-sikerrel-javitottuk-a-szerdai-vereseget-/",
@@ -9199,6 +9423,19 @@
         "men|Sopron"
       ],
       "league": "men"
+    },
+    {
+      "source": "Klub: NKA Universitas Pécs (női)",
+      "title": "Új fejezet kezdődik, a pécsi szív marad",
+      "summary": "Hétfőn megkezdte a felkészülést a 2026-2027-es idényre az NKA Universitas Pécs női kosárlabdacsapata.",
+      "url": "https://www.nkapecswomen.hu/tartalmak/Uj-fejezet-kezdodik--a-pecsi-sziv-marad/",
+      "published_at": "2026-08-17T19:00:00+02:00",
+      "summary_method": "source_description",
+      "publisher_club": "NKA Universitas Pécs (női)",
+      "league": "women",
+      "teams": [
+        "women|NKA Universitas Pécs"
+      ]
     },
     {
       "source": "BB1.hu",
@@ -12338,19 +12575,6 @@
       ]
     },
     {
-      "source": "Klub: NKA Universitas Pécs (női)",
-      "title": "Újra a Lauberben – a BEAC ellen folytatjuk a bajnokságot",
-      "summary": "A válogatott szünet után szombaton 18 órakor a BEAC ellen lép pályára az NKA Universitas Pécs a Lauber Dezső Sportcsarnokban.",
-      "url": "https://www.nkapecswomen.hu/tartalmak/Ujra-a-Lauberben-a-BEAC-ellen-folytatjuk-a-bajnoksagot/",
-      "published_at": null,
-      "summary_method": "source_description",
-      "publisher_club": "NKA Universitas Pécs (női)",
-      "league": "women",
-      "teams": [
-        "women|NKA Universitas Pécs"
-      ]
-    },
-    {
       "source": "Klub: DEAC",
       "title": "Újra Berényi Sándor irányítja a DEAC-ot",
       "summary": "A DEAC kosárlabdacsapatának vezetősége az A-csoportos feljutást egykoron kiharcoló, majd később Magyar Kupa-bronzérmet szerző Berényi Sándort nevezte ki a gárda élére.",
@@ -12387,19 +12611,6 @@
       "league": "men",
       "teams": [
         "men|DEAC"
-      ]
-    },
-    {
-      "source": "Klub: NKA Universitas Pécs (női)",
-      "title": "Újabb magyar győzelem az Eb-selejtezőn, 13 pontot szereztek a pécsiek",
-      "summary": "A németországi siker után Miskolcon is nyert a magyar női kosárlabda-válogatott, amely 65–56-ra győzött Portugália ellen a 2027-es Európa-bajnokság selejtezőjében.",
-      "url": "https://www.nkapecswomen.hu/tartalmak/Ujabb-magyar-gyozelem-az-Eb-selejtezon--13-pontot-szereztek-a-pecsiek/",
-      "published_at": null,
-      "summary_method": "source_description",
-      "publisher_club": "NKA Universitas Pécs (női)",
-      "league": "women",
-      "teams": [
-        "women|NKA Universitas Pécs"
       ]
     },
     {
@@ -12524,19 +12735,6 @@
       "title": "Zeljko Djokic: „Nem kell temetni minket”",
       "summary": "Harcos játékot és a héten elvégzett munka eredményét szeretné látni csapatától Zeljko Djokic a BKG-PRIMA Szigetszentmiklós ellen.",
       "url": "https://www.nkapecswomen.hu/tartalmak/Zeljko-Djokic-Nem-kell-temetni-minket/",
-      "published_at": null,
-      "summary_method": "source_description",
-      "publisher_club": "NKA Universitas Pécs (női)",
-      "league": "women",
-      "teams": [
-        "women|NKA Universitas Pécs"
-      ]
-    },
-    {
-      "source": "Klub: NKA Universitas Pécs (női)",
-      "title": "Zeljko Djokic: „A következő feladat, hogy idegenben is nyerjünk”",
-      "summary": "A BEAC elleni hazai siker után pénteken 18 órakor a TFSE vendégeként folytatjuk a bajnokságot.",
-      "url": "https://www.nkapecswomen.hu/tartalmak/Zeljko-Djokic-A-kovetkezo-feladat--hogy-idegenben-is-nyerjunk/",
       "published_at": null,
       "summary_method": "source_description",
       "publisher_club": "NKA Universitas Pécs (női)",
@@ -12760,19 +12958,6 @@
     },
     {
       "source": "Klub: NKA Universitas Pécs (női)",
-      "title": "Tina Cvijanovic 9 ponttal segítette Szlovéniát, Szerbia hibátlanul zárt",
-      "summary": "Tina Cvijanovic kezdőként 9 pontot szerzett az Ausztria ellen 93–50-re győző szlovén válogatottban a novemberi Eb-selejtezők keddi zárónapján.",
-      "url": "https://www.nkapecswomen.hu/tartalmak/Tina-Cvijanovic-9-ponttal-segitette-Szloveniat--Szerbia-hibatlanul-zart/",
-      "published_at": null,
-      "summary_method": "source_description",
-      "publisher_club": "NKA Universitas Pécs (női)",
-      "league": "women",
-      "teams": [
-        "women|NKA Universitas Pécs"
-      ]
-    },
-    {
-      "source": "Klub: NKA Universitas Pécs (női)",
       "title": "Találkozzunk a Lauberben: szerdán szurkolói ankétot tartunk!",
       "summary": "Október 14-én, szerdán 18 órától szurkolói ankétre várjuk az NKA Universitas Pécs szimpatizánsait a Lauber Dezső Városi Sportcsarnokban.",
       "url": "https://www.nkapecswomen.hu/tartalmak/Talalkozzunk-a-Lauberben-szerdan-szurkoloi-anketot-tartunk/",
@@ -12847,19 +13032,6 @@
       "league": "men",
       "teams": [
         "men|NKA Pécs"
-      ]
-    },
-    {
-      "source": "Klub: NKA Universitas Pécs (női)",
-      "title": "Száz fölé jutva őriztük meg hazai veretlenségünket",
-      "summary": "A BEAC zónavédekezése az első percekben még megnehezítette a dolgunkat, de fokozatosan megtaláltuk ellene a jó megoldásokat, és egyre nagyobb fölénybe kerültünk.",
-      "url": "https://www.nkapecswomen.hu/tartalmak/Szaz-fole-jutva-oriztuk-meg-hazai-veretlensegunket/",
-      "published_at": null,
-      "summary_method": "source_description",
-      "publisher_club": "NKA Universitas Pécs (női)",
-      "league": "women",
-      "teams": [
-        "women|NKA Universitas Pécs"
       ]
     },
     {
@@ -12988,19 +13160,6 @@
       "teams": []
     },
     {
-      "source": "Klub: NKA Universitas Pécs (női)",
-      "title": "Szerbia Hollandiában nyert, Tina Cvijanovic 7 pontot szerzett a szlovén győzelem során",
-      "summary": "Szerbia és Szlovénia is győzött a 2027-es női kosárlabda Európa-bajnokság selejtezőjének szombati játéknapján.",
-      "url": "https://www.nkapecswomen.hu/tartalmak/Szerbia-Hollandiaban-nyert--Tina-Cvijanovic-7-pontot-szerzett-a-szloven-gyozelem-soran/",
-      "published_at": null,
-      "summary_method": "source_description",
-      "publisher_club": "NKA Universitas Pécs (női)",
-      "league": "women",
-      "teams": [
-        "women|NKA Universitas Pécs"
-      ]
-    },
-    {
       "source": "Klub: VBW CEKK Cegléd",
       "title": "Szenvedős első félidő, de újabb győzelem",
       "summary": "BKG-Prima Szigetszentmiklós–VBW CEKK Cegléd 65–77 (21–20, 17–15, 13–28, 14–14) Szigetszentmiklós, 99 néző.",
@@ -13076,19 +13235,6 @@
       "league": "women",
       "teams": [
         "women|TFSE"
-      ]
-    },
-    {
-      "source": "Klub: NKA Universitas Pécs (női)",
-      "title": "Sikeres válogatott szereplés után újra Pécsett – játékosaink értékelték az Eb-selejtezőt",
-      "summary": "Török Ágnes és Studer Ágnes a magyar, Nadija Smailbegovic a szerb válogatottal zárta három győzelemmel a novemberi Eb-selejtezőket.",
-      "url": "https://www.nkapecswomen.hu/tartalmak/Sikeres-valogatott-szereples-utan-ujra-Pecsett-jatekosaink-ertekeltek-az-Eb-selejtezot/",
-      "published_at": null,
-      "summary_method": "source_description",
-      "publisher_club": "NKA Universitas Pécs (női)",
-      "league": "women",
-      "teams": [
-        "women|NKA Universitas Pécs"
       ]
     },
     {
@@ -13212,6 +13358,16 @@
       "published_at": null,
       "summary_method": "headline_fallback",
       "teams": []
+    },
+    {
+      "source": "Hunbasket",
+      "title": "Női NB I: Sopron nyerte a DVTK elleni rangadót",
+      "summary": "Női NB I: Sopron nyerte a DVTK elleni rangadót",
+      "url": "https://hunbasket.hu/hir/77768/noi-nb-i-sopron-nyerte-a-dvtk-elleni-rangadot/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "teams": [],
+      "league": "women"
     },
     {
       "source": "Hunbasket",
@@ -13805,19 +13961,6 @@
       ]
     },
     {
-      "source": "Klub: NKA Universitas Pécs (női)",
-      "title": "Megtört a jég: idegenben is győztünk!",
-      "summary": "Három negyeden keresztül nagy küzdelmet hozott a TFSE elleni mérkőzésünk, az utolsó tíz percben azonban ellenállhatatlanul játszottunk.",
-      "url": "https://www.nkapecswomen.hu/tartalmak/Megtort-a-jeg-idegenben-is-gyoztunk/",
-      "published_at": null,
-      "summary_method": "source_description",
-      "publisher_club": "NKA Universitas Pécs (női)",
-      "league": "women",
-      "teams": [
-        "women|NKA Universitas Pécs"
-      ]
-    },
-    {
       "source": "Klub: TFSE",
       "title": "Meghívó és felhívás – MKOSZ – TF – TFSE Utánpótlás-edzőtovábbképző 2026",
       "summary": "A Magyar Testnevelési és Sporttudományi Egyetem (TF) és a TFSE idén is büszkén ad otthont a már hagyománnyá vált, évente megrendezésre kerülő kosárlabda utánpótlás-edzőtovábbképzőnek.",
@@ -14037,19 +14180,6 @@
       "league": "men",
       "teams": [
         "men|Körmend"
-      ]
-    },
-    {
-      "source": "Klub: NKA Universitas Pécs (női)",
-      "title": "Két játékosunk is a hét csapatában a HUNBASKET Fantasy League-ben",
-      "summary": "Török Ágnes és Nadija Smailbegovic is bekerült a hét álomcsapatának kezdőötösébe a HUNBASKET Fantasy League-ben.",
-      "url": "https://www.nkapecswomen.hu/tartalmak/Ket-jatekosunk-is-a-het-csapataban-a-HUNBASKET-Fantasy-League-ben/",
-      "published_at": null,
-      "summary_method": "source_description",
-      "publisher_club": "NKA Universitas Pécs (női)",
-      "league": "women",
-      "teams": [
-        "women|NKA Universitas Pécs"
       ]
     },
     {
@@ -14451,19 +14581,6 @@
       "teams": []
     },
     {
-      "source": "Klub: NKA Universitas Pécs (női)",
-      "title": "Josepovits Kinga a jövő díjazottjai között, a Duke felé tartva",
-      "summary": "Josepovits Kinga csütörtökön vehette át a Sport Forum Awards 2026 „A jövő legértékesebb sportolója” kategóriájának harmadik helyezéséért járó elismerést.",
-      "url": "https://www.nkapecswomen.hu/tartalmak/Josepovits-Kinga-a-jovo-dijazottjai-kozott--a-Duke-fele-tartva/",
-      "published_at": null,
-      "summary_method": "source_description",
-      "publisher_club": "NKA Universitas Pécs (női)",
-      "league": "women",
-      "teams": [
-        "women|NKA Universitas Pécs"
-      ]
-    },
-    {
       "source": "Klub: TFSE",
       "title": "Jelentkezz a TFSE kosárlabdához!",
       "summary": "Jelentkezés a kosarlabda@tfse.hu e-mail címen, vagy a +36-20/255-1305 telefonszámon Félix Ákosnál!",
@@ -14481,19 +14598,6 @@
       "title": "Iványi Dalma: „Vannak problémáink, de ez nem lehet kifogás”",
       "summary": "A sérülések ellenére is győzelemre készülünk az ETO Basket ellen.",
       "url": "https://www.nkapecswomen.hu/tartalmak/Ivanyi-Dalma-Vannak-problemaink--de-ez-nem-lehet-kifogas/",
-      "published_at": null,
-      "summary_method": "source_description",
-      "publisher_club": "NKA Universitas Pécs (női)",
-      "league": "women",
-      "teams": [
-        "women|NKA Universitas Pécs"
-      ]
-    },
-    {
-      "source": "Klub: NKA Universitas Pécs (női)",
-      "title": "Iványi Dalma: „Nagyon fontos lesz, hogy mi diktáljuk a ritmust”",
-      "summary": "A németországi győzelem és a Portugália elleni hazai siker után Dánia ellen zárja a novemberi Eb-selejtezőket a magyar női kosárlabda-válogatott.",
-      "url": "https://www.nkapecswomen.hu/tartalmak/Ivanyi-Dalma-Nagyon-fontos-lesz--hogy-mi-diktaljuk-a-ritmust/",
       "published_at": null,
       "summary_method": "source_description",
       "publisher_club": "NKA Universitas Pécs (női)",
@@ -14617,19 +14721,6 @@
       "league": "women",
       "teams": [
         "women|TFSE"
-      ]
-    },
-    {
-      "source": "Klub: NKA Universitas Pécs (női)",
-      "title": "Háromból három: a pécsiek is hozzátették a magukét a válogatott hibátlan szerepléséhez",
-      "summary": "Dánia ellen 85–60-ra győzött, így három győzelemmel, csoportelsőként zárta a novemberi Eb-selejtezőket a magyar női kosárlabda-válogatott.",
-      "url": "https://www.nkapecswomen.hu/tartalmak/Harombol-harom-a-pecsiek-is-hozzatettek-a-maguket-a-valogatott-hibatlan-szereplesehez/",
-      "published_at": null,
-      "summary_method": "source_description",
-      "publisher_club": "NKA Universitas Pécs (női)",
-      "league": "women",
-      "teams": [
-        "women|NKA Universitas Pécs"
       ]
     },
     {
@@ -15138,6 +15229,19 @@
       "league": "women",
       "teams": [
         "women|TFSE"
+      ]
+    },
+    {
+      "source": "Klub: NKA Universitas Pécs (férfi)",
+      "title": "Edzőmeccsen hosszabbításban győztünk a Szeged ellen",
+      "summary": "A hosszú bajnoki szünetben egy felkészülési mérkőzéssel törtük meg az edzések monotonitását: hazai pályán nagy csatában, hosszabbításban győztünk a Délút-SZTE-Szedeák ellen.",
+      "url": "https://www.nkapecs.hu/tartalmak/Edzomeccsen-hosszabbitasban-gyoztunk-a-Szeged-ellen/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "NKA Universitas Pécs (férfi)",
+      "league": "men",
+      "teams": [
+        "men|NKA Pécs"
       ]
     },
     {
