@@ -265,6 +265,7 @@ function updateStatus() {
   if (cfg.title.mode === 'image' && !cfg.title.image) miss.push('címkép');
   if (!cfg.photos.length) miss.push('fotók / videók');
   $('status').textContent = miss.length ? `Hiányzik: ${miss.join(', ')} (üresen jelenik meg).` : '';
+  if (cfg.bg === 'transparent' && cfg.photos.some(p => p.kind === 'video')) $('status').textContent += ' Videó a telefonban + átlátszó háttér: a felvétel valós idejű, a videó szaggathat – a szaggatásmentes, kocka-kocka MP4-hez válassz magenta / zöld hátteret.';
   $('titleText').hidden = cfg.title.mode !== 'text'; $('titleImg').hidden = cfg.title.mode !== 'image';
   const tl = timeline(cfg);
   $('lenInfo').textContent = +cfg.total > 0
@@ -336,7 +337,7 @@ function bind() {
   $('play').onclick = () => { playing = !playing; $('play').textContent = playing ? 'Szünet' : 'Lejátszás'; last = 0; if (!playing) { driving = false; paint(); } };
   $('seek').oninput = () => { playing = false; driving = false; $('play').textContent = 'Lejátszás'; t = +$('seek').value; paint(); };
   $('bgView').value = bgView; $('bgView').onchange = () => { bgView = $('bgView').value; paint(); };
-  $('keyBg').value = cfg.bg; $('keyBg').onchange = () => { cfg.bg = $('keyBg').value; save(); };
+  $('keyBg').value = cfg.bg; $('keyBg').onchange = () => { cfg.bg = $('keyBg').value; save(); updateStatus(); };
   $('reset').onclick = () => { if (confirm('Minden beállítás és feltöltött kép / videó törlése?')) { for (const p of cfg.photos) if (p.kind === 'video') dropVideo(p); cfg = clone(WEBSHOP_DEFAULTS); try { localStorage.removeItem(STORE); } catch (e) { /* ignore */ } bind(); changed(); } };
   $('png').onclick = () => download(canvasToBlobFrame(t), 'webshop.png');
   $('video').onclick = recordVideo;
@@ -349,23 +350,83 @@ function canvasToBlobFrame(time) { drawFrame(off, time, cfg, null); return new P
 async function download(blobOrPromise, name) {
   const b = await blobOrPromise, a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
-/** Records one loop in real time as a video, 1920×1080, 60 fps, silent: on the chosen key colour (like the sample: magenta) or with a TRANSPARENT background (VP9 WebM with alpha, for OBS). Its length is the loop's length (cfg.total when set). */
+const FPS = 60;
+/** Resolves when a video element has really arrived at second `t` (its frame can be drawn then). */
+function seekTo(el, t) {
+  return new Promise(res => {
+    if (el.readyState >= 2 && Math.abs(el.currentTime - t) < 0.002 && !el.seeking) return res();
+    let done = false; const fin = () => { if (!done) { done = true; el.removeEventListener('seeked', fin); res(); } };
+    el.addEventListener('seeked', fin); el.currentTime = t; setTimeout(fin, 2000); // never hang on a broken file
+  });
+}
+/** Before an offline frame: every video that is on screen at that moment is put on the exact second its slide's clock asks for (no playback, no drift, no skipped frames). */
+async function prepareVideos(time) {
+  const ph = stateAt(time, cfg).photo, want = [[ph.i, ph.li]];
+  if (ph.mix > 0 && ph.j !== ph.i) want.push([ph.j, ph.lj]);
+  const jobs = [];
+  for (const [idx, local] of want) {
+    const sl = cfg.photos[idx], v = sl && sl.kind === 'video' ? vids.get(sl.vid) : null; if (!v) continue;
+    v.el.pause(); const d = finiteDur(v.el) || sl.vdur || 1;
+    // +1.5 ms: a time exactly half way between two source frames would be rounded either way by float noise; the nudge makes every such choice the same one (a clean 1-0-1-0 cadence for a 30 fps clip)
+    jobs.push(seekTo(v.el, Math.min((local % d) + 0.0015, Math.max(0, d - 0.001))));
+  }
+  await Promise.all(jobs);
+}
+/**
+ * MP4 on a key colour, rendered FRAME BY FRAME (owner 2026-11-28: the video inside the phone looked awful when recorded in real time – the picture
+ * stuttered whenever the computer could not keep up). Every frame is exactly 1/60 s after the previous one, the videos are sought to the exact frame,
+ * and it does not matter how fast the computer is. Returns null when the browser cannot encode H.264 (then the real-time recording is used).
+ */
+async function exportMp4(key, total) {
+  if (typeof VideoEncoder !== 'function' || typeof VideoFrame !== 'function') return null;
+  const conf = { codec: 'avc1.64002A', width: W, height: H, bitrate: 16e6, framerate: FPS, latencyMode: 'quality' };
+  const sup = await VideoEncoder.isConfigSupported(conf).catch(() => null); if (!sup || !sup.supported) return null;
+  const { Muxer, ArrayBufferTarget } = await import('../vendor/mp4-muxer.mjs');
+  const target = new ArrayBufferTarget(), muxer = new Muxer({ target, video: { codec: 'avc', width: W, height: H, frameRate: FPS }, fastStart: 'in-memory' });
+  let err = null; const enc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: e => { err = e; } });
+  enc.configure(conf);
+  const n = Math.max(1, Math.round(total * FPS));
+  for (let i = 0; i < n; i++) {
+    const time = Math.min(i / FPS, total - 0.0001);
+    await prepareVideos(time); drawFrame(off, time, cfg, key);
+    const f = new VideoFrame(off, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
+    enc.encode(f, { keyFrame: i % 120 === 0 }); f.close();
+    if (err) throw err;
+    while (enc.encodeQueueSize > 8) await new Promise(r => setTimeout(r, 4));
+    if (i % 10 === 0) { $('status').textContent = `Kocka-kocka felvétel… ${Math.round(100 * i / n)} % (${i}/${n} kocka)`; await new Promise(r => setTimeout(r, 0)); } // let the page breathe
+  }
+  await enc.flush(); if (err) throw err; muxer.finalize();
+  return new Blob([target.buffer], { type: 'video/mp4' });
+}
+/**
+ * One loop as a video, 1920×1080, 60 fps, silent. Key colour (magenta / green) → MP4 rendered frame by frame (smooth whatever the computer's speed);
+ * TRANSPARENT → VP9 WebM with alpha (for OBS) recorded in real time, because a browser cannot encode transparency frame by frame.
+ */
 async function recordVideo() {
   if (recording) return;
   const clear = cfg.bg === 'transparent', key = clear ? null : (KEY[cfg.bg] || KEY.magenta), total = timeline(cfg).total;
-  // transparent: VP9 WebM keeps the alpha channel (Chrome / Edge); a key-colour video can be MP4 or WebM
-  const types = clear ? ['video/webm;codecs=vp9'] : ['video/mp4;codecs=avc1', 'video/webm;codecs=vp9', 'video/webm'], mime = types.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m));
-  if (!mime) { $('warn').textContent = clear ? 'Az átlátszó videót csak Chrome / Edge tudja menteni (VP9 WebM) – vagy válassz magenta / zöld hátteret.' : 'Ez a böngésző nem tud videót rögzíteni – használd a PNG-képet vagy egy Chrome / Edge böngészőt.'; return; }
-  recording = true; driving = true; $('video').disabled = true;
-  const rec = new MediaRecorder(off.captureStream(60), { mimeType: mime, videoBitsPerSecond: 12e6 }), chunks = [];
-  rec.ondataavailable = e => e.data.size && chunks.push(e.data);
-  const done = new Promise(res => { rec.onstop = res; });
-  rec.start(); const t0 = performance.now();
-  await new Promise(res => { const step = () => { const el = (performance.now() - t0) / 1000; drawFrame(off, Math.min(el, total - 0.001), cfg, key); $('status').textContent = `Felvétel… ${Math.round(100 * el / total)} %`; el >= total ? res() : requestAnimationFrame(step); }; step(); });
-  rec.stop(); await done;
-  recording = false; driving = false; paint();
-  await download(new Blob(chunks, { type: mime.split(';')[0] }), 'webshop.' + (mime.startsWith('video/mp4') ? 'mp4' : 'webm'));
-  $('video').disabled = false; updateStatus();
+  recording = true; driving = false; $('video').disabled = true;
+  const wasPlaying = playing; playing = false; // the preview stands still: it would fight the export over the video elements
+  try {
+    if (!clear) {
+      let blob = null;
+      try { blob = await exportMp4(key, total); } catch (e) { blob = null; $('warn').textContent = 'A kocka-kocka felvétel nem sikerült, valós idejű felvételre váltok.'; }
+      if (blob) { await download(blob, 'webshop.mp4'); return; }
+    }
+    // real time (transparent WebM, or a browser without H.264 encoding)
+    const types = clear ? ['video/webm;codecs=vp9'] : ['video/mp4;codecs=avc1', 'video/webm;codecs=vp9', 'video/webm'], mime = types.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m));
+    if (!mime) { $('warn').textContent = clear ? 'Az átlátszó videót csak Chrome / Edge tudja menteni (VP9 WebM) – vagy válassz magenta / zöld hátteret.' : 'Ez a böngésző nem tud videót rögzíteni – használd a PNG-képet vagy egy Chrome / Edge böngészőt.'; return; }
+    driving = true;
+    const rec = new MediaRecorder(off.captureStream(60), { mimeType: mime, videoBitsPerSecond: 12e6 }), chunks = [];
+    rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const done = new Promise(res => { rec.onstop = res; });
+    rec.start(); const t0 = performance.now();
+    await new Promise(res => { const step = () => { const el = (performance.now() - t0) / 1000; drawFrame(off, Math.min(el, total - 0.001), cfg, key); $('status').textContent = `Valós idejű felvétel… ${Math.round(100 * el / total)} %`; el >= total ? res() : requestAnimationFrame(step); }; step(); });
+    rec.stop(); await done; driving = false;
+    await download(new Blob(chunks, { type: mime.split(';')[0] }), 'webshop.' + (mime.startsWith('video/mp4') ? 'mp4' : 'webm'));
+  } finally {
+    recording = false; driving = false; playing = wasPlaying; last = 0; $('video').disabled = false; paint(); updateStatus();
+  }
 }
 
 // ───────────────────────── start ─────────────────────────

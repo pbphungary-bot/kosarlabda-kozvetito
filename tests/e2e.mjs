@@ -1955,6 +1955,31 @@ try {
     await wctx.close();
   });
 
+  await check('Webshop insert: a key-colour video is rendered frame by frame (constant 60 fps MP4), the transparent one stays a real-time WebM', async () => {
+    const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 }, acceptDownloads: true }));
+    const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/webshop.html`);
+    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 });
+    await wp.setInputFiles('#photoFiles', path.join(ROOT, 'tests/fixtures/img/clip.webm'));
+    await wp.waitForFunction(() => { const c = window.__webshop.config(); return c.photos.length === 1 && window.__webshop.videoReady(c.photos[0].vid); }, null, { timeout: 30000 });
+    assert.match(await wp.textContent('#status'), /szaggathat/, 'a video in the phone + a transparent background: the page warns about the real-time recording');
+    await wp.selectOption('#keyBg', 'magenta');
+    assert.ok(!/szaggathat/.test(await wp.textContent('#status')), 'no warning on a key colour');
+    const h264 = await wp.evaluate(async () => typeof VideoEncoder === 'function' && (await VideoEncoder.isConfigSupported({ codec: 'avc1.64002A', width: 1920, height: 1080, bitrate: 16e6, framerate: 60 }).catch(() => ({}))).supported === true);
+    const [dl] = await Promise.all([wp.waitForEvent('download', { timeout: 120000 }), wp.click('#video')]);
+    const file = path.join(out, 'webshop-key.mp4'), total = await wp.evaluate(() => window.__webshop.total());
+    assert.equal(dl.suggestedFilename(), h264 ? 'webshop.mp4' : dl.suggestedFilename());
+    await dl.saveAs(file); const bytes = readFileSync(file);
+    assert.ok(bytes.length > 20000, `a real video (${bytes.length} bytes)`);
+    if (h264) { // frame by frame: an MP4 whose length and frame count are exact (the real-time recorder cannot promise that)
+      assert.equal(bytes.subarray(4, 8).toString('latin1'), 'ftyp', 'an MP4 file');
+      const mvhd = bytes.indexOf(Buffer.from('mvhd')); assert.ok(mvhd > 0, 'has a movie header');
+      const timescale = bytes.readUInt32BE(mvhd + 4 + 4 + 4 + 4), duration = bytes.readUInt32BE(mvhd + 4 + 4 + 4 + 4 + 4);
+      assert.ok(Math.abs(duration / timescale - total) < 0.03, `exactly ${total.toFixed(2)} s long (${(duration / timescale).toFixed(3)} s)`);
+      const stsz = bytes.indexOf(Buffer.from('stsz')); assert.ok(stsz > 0); assert.equal(bytes.readUInt32BE(stsz + 4 + 4 + 4), Math.round(total * 60), 'one sample per 1/60 s frame');
+    }
+    await wctx.close();
+  });
+
 } finally {
   await browser.close();
   server.kill();
