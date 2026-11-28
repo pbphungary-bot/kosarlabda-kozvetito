@@ -76,9 +76,9 @@
       <div class="row"><label>A telefon érkezése és távozása
         <select id="motion"><option value="rotate">Forgás oldalról (mint a mintában)</option><option value="slide">Felcsúszás alulról</option></select></label></div>
       <div class="row"><label>Egy fotó ideje (mp) <input type="number" id="hold" step="0.5"></label><label>Videó legfeljebb (mp) <input type="number" id="videoMax" step="1"></label><label>Átúszás (mp) <input type="number" id="fade" step="0.1"></label></div>
-      <div class="row"><label><b>A teljes videó hossza (mp)</b> <input type="number" id="total" step="1" min="3" placeholder="automatikus"></label></div>
+      <div class="row"><label><b>A teljes videó hossza (mp)</b> <input type="number" id="total" step="0.001" min="3" placeholder="automatikus (pl. 12.345)"></label></div>
       <small class="hint" id="lenInfo"></small>
-      <small class="hint">Ha megadod, a fotók / videók ideje arányosan igazodik, hogy a kész videó pontosan ennyi ideig tartson (a telefon érkezése és távozása kb. 4 mp-et visz el).</small>
+      <small class="hint">Ha megadod, a fotók / videók ideje arányosan igazodik, hogy a kész videó pontosan ennyi ideig tartson (a telefon érkezése és távozása kb. 4 mp-et visz el). Ezredmásodperc pontossággal is megadható (pl. 12.345): a magenta / zöld MP4 hossza pontosan ennyi lesz.</small>
       <div class="row"><label><input type="checkbox" id="tilt"> A telefon kissé ringatózik</label></div>
       <div class="row"><label>X (közép) <input type="number" id="px"></label><label>Y (tábla teteje) <input type="number" id="py"></label><label>Az egész mérete % <input type="number" id="scale"></label></div>
       <div class="row"><b>Elemek mérete és színe</b></div>
