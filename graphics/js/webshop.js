@@ -70,16 +70,28 @@ function slideImage(p, local) {
   if (p.kind !== 'video') return pic(p.src);
   const v = vids.get(p.vid); if (!v) return null;
   const el = v.el; used.add(p.vid);
-  if (el.readyState < 2) return null;
-  const d = finiteDur(el) || p.vdur || 1, target = local % d;
-  if (driving) { if (el.paused) el.play().catch(() => {}); if (Math.abs(el.currentTime - target) > 0.4 && !el.seeking) el.currentTime = target; }
-  else { if (!el.paused) el.pause(); if (Math.abs(el.currentTime - target) > 0.04 && !el.seeking) el.currentTime = target; }
-  return el;
+  const d = finiteDur(el) || p.vdur || 1, target = local % d, ready = el.readyState >= 2 && !el.seeking;
+  // A video that is being sought has no current frame (drawing it gives a blank, grey screen). So a recent copy of its last good frame is kept
+  // (taken BEFORE any new seek is started) and drawn while the browser is busy.
+  if (ready) {
+    const now = performance.now();
+    if (!v.copy || now - v.copyAt > 200) {
+      const k = Math.min(1, 1280 / Math.max(el.videoWidth || 1, el.videoHeight || 1)), cw = Math.max(1, Math.round((el.videoWidth || 1) * k)), ch = Math.max(1, Math.round((el.videoHeight || 1) * k));
+      if (!v.copy) v.copy = document.createElement('canvas');
+      if (v.copy.width !== cw || v.copy.height !== ch) { v.copy.width = cw; v.copy.height = ch; }
+      v.copy.getContext('2d').drawImage(el, 0, 0, cw, ch); v.copyAt = now;
+    }
+  }
+  if (el.readyState >= 2) {
+    if (driving) { if (el.paused) el.play().catch(() => {}); if (Math.abs(el.currentTime - target) > 0.4 && !el.seeking) el.currentTime = target; }
+    else { if (!el.paused) el.pause(); if (Math.abs(el.currentTime - target) > 0.04 && !el.seeking) el.currentTime = target; }
+  }
+  return ready && !el.seeking ? el : (v.copy || (el.readyState >= 2 ? el : null));
 }
 
 // ───────────────────────── drawing ─────────────────────────
 const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
-const dim = im => [im.naturalWidth || im.videoWidth, im.naturalHeight || im.videoHeight];
+const dim = im => [im.naturalWidth || im.videoWidth || im.width, im.naturalHeight || im.videoHeight || im.height];
 function fit(im, x, y, w, h, cover) {
   const [nw, nh] = dim(im), k = (cover ? Math.max : Math.min)(w / nw, h / nh), iw = nw * k, ih = nh * k;
   ctx.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
@@ -269,8 +281,8 @@ function updateStatus() {
   $('titleText').hidden = cfg.title.mode !== 'text'; $('titleImg').hidden = cfg.title.mode !== 'image';
   const tl = timeline(cfg);
   $('lenInfo').textContent = +cfg.total > 0
-    ? (tl.fits ? `A kész videó pontosan ${tl.total.toFixed(1)} mp.` : `Ennyi idő alatt nem fér el: legalább ${tl.minTotal.toFixed(1)} mp kell ennyi képhez / videóhoz (most ${tl.total.toFixed(1)} mp lesz).`)
-    : `Automatikus hossz: ${tl.total.toFixed(1)} mp (a részek összege).`;
+    ? (tl.fits ? `A kész videó pontosan ${tl.total.toFixed(3)} mp.` : `Ennyi idő alatt nem fér el: legalább ${tl.minTotal.toFixed(3)} mp kell ennyi képhez / videóhoz (most ${tl.total.toFixed(3)} mp lesz).`)
+    : `Automatikus hossz: ${tl.total.toFixed(3)} mp (a részek összege).`;
 }
 function renderSlideList() {
   const box = $('photoList'); box.innerHTML = '';
@@ -382,14 +394,14 @@ async function exportMp4(key, total) {
   const conf = { codec: 'avc1.64002A', width: W, height: H, bitrate: 16e6, framerate: FPS, latencyMode: 'quality' };
   const sup = await VideoEncoder.isConfigSupported(conf).catch(() => null); if (!sup || !sup.supported) return null;
   const { Muxer, ArrayBufferTarget } = await import('../vendor/mp4-muxer.mjs');
-  const target = new ArrayBufferTarget(), muxer = new Muxer({ target, video: { codec: 'avc', width: W, height: H, frameRate: FPS }, fastStart: 'in-memory' });
+  const target = new ArrayBufferTarget(), muxer = new Muxer({ target, video: { codec: 'avc', width: W, height: H }, fastStart: 'in-memory' }); // no frameRate: the timestamps stay exact (the length is exact to the microsecond)
   let err = null; const enc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: e => { err = e; } });
   enc.configure(conf);
-  const n = Math.max(1, Math.round(total * FPS));
+  const n = Math.max(1, Math.ceil(total * FPS - 1e-9)); // enough 1/60 s frames to cover the length; the last one is shortened so the file lasts exactly `total`
   for (let i = 0; i < n; i++) {
     const time = Math.min(i / FPS, total - 0.0001);
     await prepareVideos(time); drawFrame(off, time, cfg, key);
-    const f = new VideoFrame(off, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
+    const f = new VideoFrame(off, { timestamp: Math.round(i * 1e6 / FPS), duration: i === n - 1 ? Math.max(1, Math.round(total * 1e6) - Math.round(i * 1e6 / FPS)) : Math.round(1e6 / FPS) });
     enc.encode(f, { keyFrame: i % 120 === 0 }); f.close();
     if (err) throw err;
     while (enc.encodeQueueSize > 8) await new Promise(r => setTimeout(r, 4));

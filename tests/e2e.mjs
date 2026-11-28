@@ -1821,10 +1821,14 @@ try {
     // the loop gets a fixed total length: the slides share what is left
     await wp.fill('#total', '20');
     await wp.waitForFunction(() => Math.abs(window.__webshop.total() - 20) < 0.01, null, { timeout: 15000 });
-    assert.match(await wp.textContent('#lenInfo'), /pontosan 20\.0 mp/);
+    assert.match(await wp.textContent('#lenInfo'), /pontosan 20\.000 mp/);
     // the video's frame (solid green) shows on the phone's screen in its own slide
     const at = await wp.evaluate(() => { const tl = window.__webshop.timeline(); return tl.showStart + tl.starts[1] + 1; });
     await wp.waitForFunction(([t]) => { const d = window.__webshop.draw(t, null).getContext('2d').getImageData(244, 768, 1, 1).data; return d[1] > 150 && d[0] < 70 && d[2] < 70 && d[3] === 255; }, [at], { timeout: 30000 });
+    // when the show is over the phone is still on screen for a moment: its screen must keep the video's last frame (it used to flash grey / blank)
+    const endPx = await wp.evaluate(() => { const tl = window.__webshop.timeline(); window.__webshop.draw(tl.showStart + tl.starts[1] + 1, null); // a frame inside the video slide first (fills the frame copy)
+      const c = window.__webshop.draw(tl.showEnd + 0.3, null), d = c.getContext('2d').getImageData(244, 768, 1, 1).data; return Array.from(d); }); // ONE draw right after: no time for the browser's seek to finish
+    assert.ok(endPx[1] > 150 && endPx[0] < 70 && endPx[3] === 255, `the video is still on the phone's screen after the show (${endPx})`);
     await wp.fill('#total', '4'); // 2 slides do not fit into 4 s together with the phone's coming and going
     await wp.waitForFunction(() => /nem fér el/.test(document.getElementById('lenInfo').textContent), null, { timeout: 15000 });
     await wp.fill('#total', '');
@@ -1964,6 +1968,9 @@ try {
     assert.match(await wp.textContent('#status'), /szaggathat/, 'a video in the phone + a transparent background: the page warns about the real-time recording');
     await wp.selectOption('#keyBg', 'magenta');
     assert.ok(!/szaggathat/.test(await wp.textContent('#status')), 'no warning on a key colour');
+    await wp.fill('#total', '5.437'); // the length can be given to the millisecond
+    await wp.waitForFunction(() => Math.abs(window.__webshop.total() - 5.437) < 1e-9, null, { timeout: 15000 });
+    assert.match(await wp.textContent('#lenInfo'), /pontosan 5\.437 mp/);
     const h264 = await wp.evaluate(async () => typeof VideoEncoder === 'function' && (await VideoEncoder.isConfigSupported({ codec: 'avc1.64002A', width: 1920, height: 1080, bitrate: 16e6, framerate: 60 }).catch(() => ({}))).supported === true);
     const [dl] = await Promise.all([wp.waitForEvent('download', { timeout: 120000 }), wp.click('#video')]);
     const file = path.join(out, 'webshop-key.mp4'), total = await wp.evaluate(() => window.__webshop.total());
@@ -1974,8 +1981,8 @@ try {
       assert.equal(bytes.subarray(4, 8).toString('latin1'), 'ftyp', 'an MP4 file');
       const mvhd = bytes.indexOf(Buffer.from('mvhd')); assert.ok(mvhd > 0, 'has a movie header');
       const timescale = bytes.readUInt32BE(mvhd + 4 + 4 + 4 + 4), duration = bytes.readUInt32BE(mvhd + 4 + 4 + 4 + 4 + 4);
-      assert.ok(Math.abs(duration / timescale - total) < 0.03, `exactly ${total.toFixed(2)} s long (${(duration / timescale).toFixed(3)} s)`);
-      const stsz = bytes.indexOf(Buffer.from('stsz')); assert.ok(stsz > 0); assert.equal(bytes.readUInt32BE(stsz + 4 + 4 + 4), Math.round(total * 60), 'one sample per 1/60 s frame');
+      assert.ok(Math.abs(duration / timescale - 5.437) < 0.0015, `exactly 5.437 s long (${(duration / timescale).toFixed(4)} s)`);
+      const stsz = bytes.indexOf(Buffer.from('stsz')); assert.ok(stsz > 0); assert.equal(bytes.readUInt32BE(stsz + 4 + 4 + 4), Math.ceil(5.437 * 60), 'one sample per 1/60 s frame, the last one shortened to the exact length');
     }
     await wctx.close();
   });

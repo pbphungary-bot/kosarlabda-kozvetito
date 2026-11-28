@@ -106,3 +106,25 @@ test('webshop: every picture can be fitted, zoomed and shifted on the phone scre
   assert.ok(near(slideFit(800, 600, ...box, { zoom: 0 }), slideFit(800, 600, ...box, {})), 'no / zero zoom = 100 %');
   assert.ok(slideFit(800, 600, ...box, { zoom: 9999 })[2] <= slideFit(800, 600, ...box, {})[2] * 5.0001, 'zoom is limited');
 });
+
+test('webshop: a video slide never jumps back at its start (the next slide waits on its first frame while it fades in)', () => {
+  const c = cfg({ photos: [video(4), video(4)], hold: 2, fade: 0.5 }), tl = timeline(c);
+  const during = stateAt(tl.showStart + tl.durs[0] - 0.3, c).photo; // the second video fades in
+  assert.equal(during.i, 0); assert.equal(during.j, 1); assert.ok(during.mix > 0 && during.mix < 1);
+  assert.equal(during.lj, 0, 'the next video stays on its first frame during the fade');
+  const at = stateAt(tl.showStart + tl.durs[0], c).photo; assert.equal(at.i, 1); assert.equal(at.li, 0, 'it starts playing at 0 when it becomes the current slide');
+  const after = stateAt(tl.showStart + tl.durs[0] + 1, c).photo; assert.ok(Math.abs(after.li - 1) < 1e-9, 'and runs on from there');
+  assert.equal(stateAt(tl.showStart + 0.7, c).photo.li > 0.69 && stateAt(tl.showStart + 0.7, c).photo.li < 0.71, true, 'the first slide plays from the start of the show');
+});
+test('webshop: the total length keeps millisecond precision', () => {
+  for (const total of [12.345, 8.347, 20.001, 9.999]) {
+    const tl = timeline(cfg({ photos: [{ src: 'a' }, video(3), { src: 'c' }], total }));
+    assert.ok(Math.abs(tl.total - total) < 1e-9 && tl.fits, String(total));
+  }
+});
+
+test('webshop: after the last slide a video holds its last frame (its clock never wraps back to the start)', () => {
+  const c = cfg({ photos: [video(4)], hold: 2 }), tl = timeline(c), dur = tl.durs[0];
+  for (const dt of [0, 0.1, 0.5, 0.85]) { const li = stateAt(tl.showEnd + dt, c).photo.li; assert.ok(li > dur - 0.01 && li < dur, `dt ${dt}: ${li}`); }
+  assert.ok(stateAt(tl.showEnd - 1, c).photo.li < dur - 0.9, 'and it still plays normally before');
+});

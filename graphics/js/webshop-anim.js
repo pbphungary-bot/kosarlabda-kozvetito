@@ -62,7 +62,7 @@ export function timeline(cfg) {
 /**
  * What is on screen at time t (the loop repeats after `total`).
  * plate {a, dx}, qr {a, dy}, phone {a, ang (rad, 0 = front), dx, dy, sway (rad)},
- * photo {i, j, mix, li, lj}: slide i fades into slide j (mix 0..1); li / lj = seconds into slide i / j (what a video has to show).
+ * photo {i, j, mix, li, lj}: slide i fades into slide j (mix 0..1); li / lj = seconds into slide i / j (what a video has to show; lj is 0: the next slide starts when it is fully in).
  */
 export function stateAt(tRaw, cfg) {
   const tl = timeline(cfg), t = ((tRaw % tl.total) + tl.total) % tl.total;
@@ -88,7 +88,7 @@ export function stateAt(tRaw, cfg) {
     plate: { a: a * plateIn, dx: -(1 - plateIn) * 260 },
     qr: { a: a * qrIn, dy: -(1 - qrIn) * 40 },
     phone: { a: visible ? 1 : 0, ang, dx: slide ? 0 : -(1 - enter) * 230 - leave * 230, dy: slide ? ((1 - enter) + leave) * SLIDE_DIST : 0, sway },
-    photo: { i, j, mix, li: into, lj: Math.max(0, into - (dur - fade)) },
+    photo: { i, j, mix, li: Math.max(0, Math.min(into, dur - 0.004)), lj: 0 }, // li stops just before the slide's end: after the last slide a video holds its last frame (never wraps back to its first one) // lj: the next slide waits on its first frame while it fades in and starts playing when it becomes the current slide – no jump back
   };
 }
 
