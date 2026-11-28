@@ -1,71 +1,61 @@
 {
   "competition": "Női NB I/A",
   "source": "https://hunbasket.hu/tabella/noi",
-  "updated_at": "2026-11-27T21:02:52.773374+00:00",
-  "checked_at": "2026-11-28T12:14:23.744433+00:00",
+  "updated_at": "2026-11-28T20:30:00.326853+00:00",
+  "checked_at": "2026-11-28T20:30:00.326853+00:00",
   "standings": [
     {
       "rank": 1,
       "name": "Sopron Basket",
-      "played": 7,
-      "points": 14,
-      "wins": 7,
+      "played": 8,
+      "points": 16,
+      "wins": 8,
       "losses": 0,
-      "scored": 594,
-      "conceded": 424
+      "scored": 673,
+      "conceded": 486
     },
     {
       "rank": 2,
-      "name": "DVTK HUNTHERM",
-      "played": 7,
-      "points": 13,
-      "wins": 6,
-      "losses": 1,
-      "scored": 542,
-      "conceded": 399
+      "name": "Csata TKK",
+      "played": 9,
+      "points": 16,
+      "wins": 7,
+      "losses": 2,
+      "scored": 698,
+      "conceded": 587
     },
     {
       "rank": 3,
-      "name": "Csata TKK",
+      "name": "DVTK HUNTHERM",
       "played": 8,
       "points": 14,
       "wins": 6,
       "losses": 2,
-      "scored": 609,
-      "conceded": 523
+      "scored": 604,
+      "conceded": 478
     },
     {
       "rank": 4,
       "name": "ETO Basket",
-      "played": 7,
-      "points": 12,
-      "wins": 5,
+      "played": 8,
+      "points": 14,
+      "wins": 6,
       "losses": 2,
-      "scored": 497,
-      "conceded": 443
+      "scored": 566,
+      "conceded": 498
     },
     {
       "rank": 5,
       "name": "KSC Szekszárd",
-      "played": 7,
-      "points": 11,
-      "wins": 4,
+      "played": 8,
+      "points": 13,
+      "wins": 5,
       "losses": 3,
-      "scored": 544,
-      "conceded": 473
+      "scored": 653,
+      "conceded": 535
     },
     {
       "rank": 6,
-      "name": "VBW CEKK Cegléd",
-      "played": 8,
-      "points": 12,
-      "wins": 4,
-      "losses": 4,
-      "scored": 531,
-      "conceded": 590
-    },
-    {
-      "rank": 7,
       "name": "NKA Universitas Pécs",
       "played": 8,
       "points": 12,
@@ -73,6 +63,16 @@
       "losses": 4,
       "scored": 604,
       "conceded": 527
+    },
+    {
+      "rank": 7,
+      "name": "VBW CEKK Cegléd",
+      "played": 9,
+      "points": 13,
+      "wins": 4,
+      "losses": 5,
+      "scored": 595,
+      "conceded": 679
     },
     {
       "rank": 8,
@@ -97,22 +97,22 @@
     {
       "rank": 10,
       "name": "Vasas Akadémia",
-      "played": 7,
-      "points": 8,
+      "played": 8,
+      "points": 9,
       "wins": 1,
-      "losses": 6,
-      "scored": 382,
-      "conceded": 547
+      "losses": 7,
+      "scored": 437,
+      "conceded": 616
     },
     {
       "rank": 11,
       "name": "BKG-PRIMA Szigetszentmiklós",
-      "played": 7,
-      "points": 7,
+      "played": 8,
+      "points": 8,
       "wins": 0,
-      "losses": 7,
-      "scored": 401,
-      "conceded": 670
+      "losses": 8,
+      "scored": 463,
+      "conceded": 779
     }
   ]
 }
