@@ -18,6 +18,13 @@ Telefonon és tableten mindkettő használható. Ha valami furcsán néz ki, a f
 4. Egyedi igény: **Sablon fül** → válassz sablont → **Mezők fül** → szöveg/szín/méret átírása, vagy **Elrendezés fül** → elemek húzása és „Mentés alapként”.
 5. Játékos-különleges grafika: sablon *Játékos-különleges*, csapat és játékos kiválasztása, fotó feltöltése (áttetsző PNG), a sztori és a karrier-/egyéb oszlopok kézzel.
 
+## Webshop betét (animált, `graphics/webshop.html`; a Stúdió fejlécében: „Webshop betét”)
+1. Cím (szöveg vagy kép), QR-kód (kép) és a telefonra **fotók / rövid videók** – mindegyik cserélhető; a fotók / videók sorrendje, ideje, illesztése és nagysága külön állítható.
+2. A tábla, a QR és a telefon **szélessége és magassága külön** megadható pixelben (vagy %-ban), a dobozok belső színe és átlátszósága is.
+3. **A teljes videó hossza** megadható (ezredmásodpercre is, pl. `12.345`).
+4. **Videó mentése:** *Magenta* / *Zöld* háttérrel pontos, szaggatásmentes MP4 (kocka-kockánként számolja ki; kicsit tovább tart, mint a videó) – OBS-ben / vágóprogramban kulcsolható; *Átlátszó* háttérrel VP9 WebM OBS-hez (valós idejű felvétel, csak Chrome / Edge). Közben tartsd előtérben a lapot.
+5. Függőleges (kb. 1080 × 2250 px) képek / videók töltik ki a telefon képernyőjét vágás nélkül. Részletek: `graphics/README.md`, „Webshop betét”.
+
 ## Ha valami nem stimmel
 | Jelenség | Mit jelent | Mit tegyél |
 |---|---|---|
