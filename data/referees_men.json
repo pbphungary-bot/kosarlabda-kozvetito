@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun",
  "season": "x2627",
- "updated_at": "2026-11-28T10:57:12.360165+00:00",
+ "updated_at": "2026-11-28T18:59:44.128627+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134743": {
    "home": "Falco-Vulcano Energia KC Szombathely",
@@ -789,8 +789,12 @@
    "home": "Alba Fehérvár",
    "away": "NHSZ-Szolnoki Olajbányász",
    "venue": "Alba Regia Sportcsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Cziffra Csaba Zsolt",
+    "Goda László",
+    "Dr. Popgyákunik Balázs"
+   ],
+   "controller": "Forrai Sámuel"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134889": {
    "home": "Sopron KC",

@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun",
  "season": "x2627",
- "updated_at": "2026-11-28T10:57:12.360165+00:00",
+ "updated_at": "2026-11-28T18:59:44.128627+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135471": {
    "home": "KSC Szekszárd",
@@ -511,8 +511,12 @@
    "home": "DVTK HUNTHERM",
    "away": "TFSE",
    "venue": "DVTK Multifunkciós Sportcsarnok Centerpálya",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Makrai Márton",
+    "Pozsonyi László",
+    "Rácz Zsolt Róbert"
+   ],
+   "controller": "Gál János"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135583": {
    "home": "VBW CEKK Cegléd",
