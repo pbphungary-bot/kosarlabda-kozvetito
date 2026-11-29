@@ -6,7 +6,7 @@ import path from 'node:path';
 import { decodeFeed, parseGame, topByEff, gameCode, gameClock, playedPlayers, efficiency, mmss, feedUrl, feedProblem } from '../graphics/js/live.js';
 import { loadStore } from './helpers.mjs';
 import { bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, leaderShadow, livePeriodLabel, liveTimeLabel, liveChoice } from '../graphics/js/binders.js';
-import { LIVE_BUILDERS, LIVE_VARIANTS, LIVE_CORNERS, LIVE_COLORS, BUG, liveVariant, liveCorner, liveWidth, liveDims, liveKeys, LIVE_STATS, templateById, TEMPLATE_TYPES, LIVE_TEAM_BUILDERS, LIVE_LEADER_BUILDERS, liveLeaderSize, liveLeaderCells, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, liveTeamKeys, liveTeamSize } from '../graphics/js/templates.js';
+import { LIVE_BUILDERS, LIVE_VARIANTS, LIVE_CORNERS, LIVE_COLORS, BUG, liveVariant, liveCorner, liveWidth, liveDims, liveKeys, LIVE_STATS, templateById, TEMPLATE_TYPES, LIVE_TEAM_BUILDERS, LIVE_LEADER_BUILDERS, liveLeaderSize, liveLeaderCells, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, liveTeamKeys, liveTeamSize, TEAM_LOOKS, TEAM_LOOK_DEFAULT_KEY, SOFT_FILL, teamLook } from '../graphics/js/templates.js';
 
 // A finished game (ETO Basket – VBW CEKK Cegléd, women, 2026-11-22, final 90–48) saved from the public netcasting feed.
 const raw = await readFile(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
@@ -193,6 +193,12 @@ test('live team comparison: quarter points add up to the score, team totals, bet
   assert.equal(v['r0.h'].text, `${t.fg3m}/${t.fg3a} (${Math.round(100 * t.fg3m / t.fg3a)}%)`);
   assert.deepEqual(v['r0.h'].runs.map(r => r.text), [`${t.fg3m}/${t.fg3a}`, ` (${Math.round(100 * t.fg3m / t.fg3a)}%)`]);
   assert.equal(v['r0.h'].runs[1].size, Math.round(40 * liveTeamSize(['fg3', 'reb', 'tov']).scale * 2 / 3 * 100) / 100, '2/3 of the (scaled) figures');
+  // more than 9 stats (owner 2026-11-29: the figures stuck out of their boxes): rows get narrower, so the type shrinks in the same proportion
+  const k9 = LIVE_TEAM_STATS.slice(0, 9).map(x => x.key), k12 = LIVE_TEAM_STATS.slice(0, 12).map(x => x.key);
+  assert.equal(liveTeamSize(k9).font, 1, 'up to 9 stats: unchanged'); assert.equal(liveTeamSize(k12).font, 0.8, 'from 10 stats: 40 / 50 of the type');
+  const t12 = LIVE_TEAM_BUILDERS['liveteam-women'](k12), e12 = id => t12.elements.find(e => e.id === id), S12 = liveTeamSize(k12);
+  assert.ok(Math.abs(e12('r0.h').size - 40 * 0.8 * S12.scale) < 1e-9 && Math.abs(e12('r0.label').size - 30 * 0.8 * S12.scale) < 1e-9, 'figures and names scaled with the rows');
+  const bx = e12('r0.h.box').box; assert.ok(e12('r0.h').size <= bx[3], 'the figures are never taller than their box');
   assert.equal(v.time.text, 'VÉGE');
   assert.equal(v['r1.h'].text, String(t.reb)); assert.equal(v['r1.a'].text, String(a.reb));
   const homeBetterReb = t.reb > a.reb;
@@ -250,6 +256,14 @@ test('live three leaders: the three best VAL of each team are chosen, VAL is onl
   assert.deepEqual(v['h0.photo'].outline, { size: 3, color: '#ffffff' }, 'photos get a 3 px outline, white by default');
   assert.deepEqual(bindLiveLeaders(store, 'women', g, { leaderColors: { outline: '#ffcc00' } }, ids)['h0.photo'].outline, { size: 3, color: '#ffcc00' }, 'outline colour by hex');
   assert.equal(bindLiveLeaders(store, 'women', g, { leaderOutlineOn: false }, ids)['h0.photo'].outline, null, 'outline can be switched off');
+  assert.deepEqual(bindLiveLeaders(store, 'women', g, { leaderOutlineSize: 8 }, ids)['h0.photo'].outline, { size: 8, color: '#ffffff' }, 'adjustable outline thickness (owner 2026-11-29)');
+  assert.equal(bindLiveLeaders(store, 'women', g, { leaderOutlineSize: 0 }, ids)['h0.photo'].outline, null, 'thickness 0 = no outline');
+  assert.equal(bindLiveLeaders(store, 'women', g, { leaderOutlineSize: 99 }, ids)['h0.photo'].outline.size, 12, 'clamped to 12 px'); assert.equal(bindLiveLeaders(store, 'women', g, { leaderOutlineSize: 'abc' }, ids)['h0.photo'].outline.size, 3, 'not a number: the default 3 px');
+  const so = bindLiveStat(store, 'women', g, { side: 'home', variant: 'basic' }, ids);
+  assert.equal(so.photo.outline, undefined, 'single-player graphic: no outline by default (as approved)');
+  assert.deepEqual(bindLiveStat(store, 'women', g, { side: 'home', variant: 'basic', statOutlineOn: true }, ids).photo.outline, { size: 3, color: '#ffffff' }, 'switched on: 3 px white');
+  assert.deepEqual(bindLiveStat(store, 'women', g, { side: 'home', variant: 'basic', statOutlineOn: true, statOutlineSize: 7, statOutlineColor: '#ffcc00' }, ids).photo.outline, { size: 7, color: '#ffcc00' }, 'size and colour adjustable');
+  assert.equal(bindLiveStat(store, 'women', g, { side: 'home', variant: 'basic', statOutlineOn: true, statOutlineSize: 0 }, ids).photo.outline, undefined, 'size 0 = none');
   assert.equal(v['h0.photo'].shadow.blur, 12, 'a soft shadow behind the photos by default');
   assert.deepEqual(bindLiveLeaders(store, 'women', g, { leaderShadowSize: 30 }, ids)['h0.photo'].shadow, { color: 'rgba(0,0,0,0.65)', blur: 30, dx: 8, dy: 10 }, 'adjustable shadow size');
   assert.equal(bindLiveLeaders(store, 'women', g, { leaderShadowSize: 0 }, ids)['h0.photo'].shadow, null, 'size 0 = no shadow'); assert.equal(bindLiveLeaders(store, 'women', g, { leaderShadowSize: 999 }, ids)['h0.photo'].shadow.blur, 40, 'capped at 40'); assert.equal(leaderShadow(12).dy, 4); assert.equal(bindLiveLeaders(store, 'women', g, { leaderShadowOn: false }, ids)['h0.photo'].shadow, null, 'shadow can be switched off');
@@ -325,6 +339,15 @@ test('team comparison, optional looks (owner 2026-11-26): soft dark backing in b
   for (const t of [outTpl, numTpl]) { assert.equal(box(t, 'r0.label.box').fill, BACK, 'the stat name sits on its own dark box'); assert.equal(box(t, 'r0.label.box').opacity, box(fillTpl, 'r0.h.box').opacity, 'as opaque as the usual stat boxes'); assert.ok(box(t, 'r0.label.box').box[2] < box(t, 'r0.h.box').box[2] / 2, 'the label box is small, fitted to the text'); assert.equal(box(t, 'r0.label').color, '#c9cbd1', '…in light grey'); }
   assert.equal(box(fillTpl, 'scoreH.box').fill, '#f4f4f4'); assert.equal(box(fillTpl, 'scoreH').color, '#0b0b0c', 'default look: the white score boxes with dark digits are unchanged');
   for (const t of [outTpl, numTpl]) { for (const id of ['scoreH.box', 'scoreA.box']) { assert.equal(box(t, id).fill, '#17171a'); assert.equal(box(t, id).opacity, 0.965); assert.equal(box(t, id).stroke, '#7d8088'); assert.ok(box(t, id).sw > 0 && box(t, id).sw < 6, 'a very thin grey outline'); } assert.equal(box(t, 'scoreH').color, '#ffc929'); assert.equal(box(t, 'scoreA').color, '#ffc929', 'optional looks: near-black score boxes at 96.5 % with gold digits (the big white blocks looked odd)'); }
+  { // the soft look (owner 2026-11-29): an extra option, the old looks stay
+    const softTpl = LIVE_TEAM_BUILDERS['liveteam-women'](keys, 'soft'), el = id => softTpl.elements.find(e => e.id === id), sv = bindLiveTeam(store, 'women', g, { teamStats: keys, teamLook: 'soft' });
+    assert.equal(softTpl.liveTeam.look, 'soft'); assert.ok(TEAM_LOOKS.includes('soft') && TEAM_LOOKS.includes('outline') && TEAM_LOOKS.includes('fill') && TEAM_LOOKS.includes('numbers'), 'the old looks are still there');
+    assert.equal(el('r0.h').color, LIVE_TEAM_COLORS.digit, 'soft look: black numbers'); assert.equal(el('r0.h').outline.color, '#ffffff', '… with a white outline'); assert.ok(el('r0.h.box').sw > 0, 'the coloured box outline stays');
+    const kinds = new Set(); for (let i = 0; i < keys.length; i++) for (const sd of ['h', 'a']) { const b = sv[`r${i}.${sd}.box`]; assert.ok(b.fill && b.stroke, 'soft: every box has a tint and a stroke'); kinds.add(b.fill); }
+    assert.ok([...kinds].every(f => [SOFT_FILL.better, SOFT_FILL.worse, SOFT_FILL.tie].includes(f)), 'only the three soft tints'); assert.equal(sv['r0.h'].color, LIVE_TEAM_COLORS.digit);
+    assert.equal(teamLook('nope'), 'outline', 'no stored default: the locked outline look'); assert.equal(outTpl.elements.find(e => e.id === 'r0.h.box').fill, LIVE_TEAM_COLORS.back, 'the outline look keeps its dark boxes');
+    globalThis.localStorage = { getItem: k => (k === TEAM_LOOK_DEFAULT_KEY ? 'soft' : null) }; assert.equal(teamLook(undefined), 'soft', 'the operator-chosen default is used when no look is given'); assert.equal(teamLook('fill'), 'fill', 'an explicit look always wins'); delete globalThis.localStorage;
+  }
   assert.equal(fillTpl.liveTeam.look, 'fill'); assert.equal(outTpl.liveTeam.look, 'outline'); assert.equal(numTpl.liveTeam.look, 'numbers');
   const dflt = bindLiveTeam(store, 'women', g, { teamStats: keys, teamLook: 'fill' }), dfltOut = bindLiveTeam(store, 'women', g, { teamStats: keys }), out = bindLiveTeam(store, 'women', g, { teamStats: keys, teamLook: 'outline' }), num = bindLiveTeam(store, 'women', g, { teamStats: keys, teamLook: 'numbers' });
   assert.equal(dfltTpl.liveTeam.look, 'outline', 'owner 2026-11-27: the outline look is the default'); assert.equal(dfltOut['r1.h.box'].stroke, '#0b9444', 'no look given = outline');

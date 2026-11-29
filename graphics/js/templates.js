@@ -614,7 +614,7 @@ function liveTpl(id, league, specIn, placeIn, sizeIn) {
   const els = [
     { ...panelFrame(league, x, y, w, h), sw, r: 14 },
     { id: 'logo', type: 'image', label: 'Klublogó', group: 'Fejléc', box: [x + w - pad - LIVE_LOGO_W / 2, y + h / 2, logoD, logoD], fit: 'contain', opacity: op, logoOutline: true, maxOutline: 2 },
-    { id: 'photo', type: 'image', label: 'Játékos fotó (hivatalos)', group: 'Fotó', box: [x + 6 + LIVE_PHOTO_W / 2, y + h - 4 - photoH / 2, LIVE_PHOTO_W, photoH], fit: 'contain', anchor: 'bottom', clipInner: true, opacity: 1 },
+    { id: 'photo', type: 'image', label: 'Játékos fotó (hivatalos)', group: 'Fotó', box: [x + 6 + LIVE_PHOTO_W / 2, y + h - 4 - photoH / 2, LIVE_PHOTO_W, photoH], fit: 'contain', anchor: 'bottom', clipInner: true, opacity: 1, outlineAlphaMin: 90 },
     txt(46, { id: 'name', label: 'Név', group: 'Fejléc', x: mid, y: y + pad + 38, align: 'center', runs: true, color: C.name, maxWidth: V.stats - 6, minScale: 0.5, tracking: 30, outline: ol(2.5, '#000000', 1) }),
   ];
   const top = y + 58;
@@ -644,7 +644,7 @@ function liveEntry(id, league) {
 // white boxes and the name between them; the better value is marked in red. League Gothic only (project rule).
 export const LIVE_TEAM_STATS = [ // canonical order; shoot = made/attempted with the percentage in ( ); low = a lower value is the better one
   { key: 'fg', label: 'FG', shoot: true }, { key: 'fg2', label: '2P', shoot: true }, { key: 'fg3', label: '3P', shoot: true }, { key: 'ft', label: '1P', shoot: true },
-  { key: 'reb', label: 'REB' }, { key: 'oreb', label: 'TÁMADÓ REB' }, { key: 'ast', label: 'AST' }, { key: 'stl', label: 'STL' }, { key: 'blk', label: 'BLK' },
+  { key: 'reb', label: 'REB' }, { key: 'oreb', label: 'OFF REB' }, { key: 'ast', label: 'AST' }, { key: 'stl', label: 'STL' }, { key: 'blk', label: 'BLK' },
   { key: 'tov', label: 'TOV', low: true }, { key: 'pf', label: 'FAULT', low: true }, { key: 'eff', label: 'VAL' },
 ];
 export const LIVE_TEAM_DEFAULT = ['fg', 'fg3', 'ft', 'reb', 'ast', 'tov'];
@@ -655,10 +655,11 @@ export const liveTeamKeys = keys => {
 export const LIVE_TEAM_COLORS = { bar: '#17171a', strip: '#26262a', box: '#f4f4f4', digit: '#0b0b0c', text: '#ffffff', better: GREEN, worse: RED, edge: '#3b3b40', back: '#121215', goodText: '#27d64a', badText: '#ff4d42', labelGrey: '#c9cbd1', scoreBack: '#17171a', scoreGold: '#ffc929', scoreOpacity: 0.965, scoreEdge: '#7d8088' }; // the better value's box is green, the worse red (as on all the other stat graphics); a tie stays white
 export const LIVE_TEAM_BUILDERS = {}; // template id → (keys) => template
 // Layout in base units, then everything is scaled (owner 2026-11-24: 2 times bigger, columns and scores closer together): S = 2 where the rows fit under 1074 px, less when many stats are ticked.
-const LT = { w: 560, head: 138, pad: 20, box: 190, outlineW: 6 }; // outlineW: width of the green / red outline in the outline look (base px, scaled; owner 2026-11-26: thicker)
+const LT = { w: 560, head: 138, pad: 20, box: 190, outlineW: 5 }; // outlineW: width of the green / red / grey outline in the outline look (base px, scaled by S: 10 px at the full size, i.e. up to 6 stats, less below that; owner 2026-11-29)
 const ltRow = n => (n <= 9 ? 64 : 54); // many ticked stats: narrower rows
 const ltScale = n => Math.min(2, 1074 / (LT.head + n * ltRow(n) + LT.pad));
-export const liveTeamSize = keys => { const n = liveTeamKeys(keys).length, S = ltScale(n); return { w: Math.round(LT.w * S), h: Math.round((LT.head + n * ltRow(n) + LT.pad) * S), scale: S }; };
+const ltFont = n => (ltRow(n) - 14) / (64 - 14); // the type follows the box height: with more than 9 stats the rows are narrower, so the numbers and the stat names shrink in the same proportion (1 up to 9 stats); before, they kept their size and stuck out of the boxes
+export const liveTeamSize = keys => { const n = liveTeamKeys(keys).length, S = ltScale(n); return { w: Math.round(LT.w * S), h: Math.round((LT.head + n * ltRow(n) + LT.pad) * S), scale: S, font: ltFont(n) }; };
 /** The header shared by the live team comparison and the three leaders: both logos with the live score next to them, the period and the game time left in the middle. */
 function liveHeader(S, x, y, w, op, { scores = true, dark = false } = {}) { // dark (the optional team looks, owner 2026-11-26): the score boxes are near-black at 96.5 % opacity with gold digits (the big white blocks looked odd)
   const u = v => v * S, C = LIVE_TEAM_COLORS;
@@ -682,36 +683,40 @@ function liveHeader(S, x, y, w, op, { scores = true, dark = false } = {}) { // d
   return els;
 }
 /** The look of the live team comparison: 'outline' is the default (owner 2026-11-27: "way much better"); 'fill' = the old white boxes with green / red fill, 'numbers' = an unapproved experiment. */
-export const TEAM_LOOKS = ['outline', 'fill', 'numbers'];
-export const teamLook = look => (TEAM_LOOKS.includes(look) ? look : 'outline');
+export const TEAM_LOOKS = ['outline', 'fill', 'numbers', 'soft']; // 'soft' (owner 2026-11-29, an extra option, the old looks stay): soft light-tinted green / red / grey boxes with the outline, black numbers with a white outline
+export const TEAM_LOOK_LABELS = { outline: 'Sötét háttér, vastag zöld / piros körvonal', fill: 'Zöld / piros kitöltött doboz (régi)', numbers: 'Sötét háttér, zöld / piros számok (kipróbálás)', soft: 'Halvány zöld / piros / szürke doboz, fekete számok fehér körvonallal (új)' };
+export const TEAM_LOOK_DEFAULT_KEY = 'nbia.live.defaultTeamLook'; // the look the operator marked as the default (this browser; the OBS overlay always gets the explicit look from the server)
+export const storedTeamLook = () => { try { const v = globalThis.localStorage?.getItem(TEAM_LOOK_DEFAULT_KEY); return TEAM_LOOKS.includes(v) ? v : null; } catch { return null; } };
+export const teamLook = look => (TEAM_LOOKS.includes(look) ? look : (storedTeamLook() || 'outline'));
+export const SOFT_FILL = { better: 'rgba(120,222,150,0.62)', worse: 'rgba(255,128,118,0.62)', tie: 'rgba(218,220,226,0.62)', tieStroke: '#9fa2aa' }; // the soft look: a light, see-through tint of the box's own colour (the category boxes keep the old dark box with grey text, owner 2026-11-29)
 function liveTeamTpl(id, league, keysIn, lookIn) {
-  const look = teamLook(lookIn), outline = look === 'outline', numbers = look === 'numbers', backed = outline || numbers, keys = liveTeamKeys(keysIn), { w, h, scale: S } = liveTeamSize(keys), ROW = ltRow(keys.length) * S, x = 60, y = 2, C = LIVE_TEAM_COLORS, op = 0.9882; // x / y: the same place as Csapatok összevetése (top-left, owner 2026-11-24)
+  const look = teamLook(lookIn), outline = look === 'outline', numbers = look === 'numbers', soft = look === 'soft', backed = outline || numbers, keys = liveTeamKeys(keysIn), { w, h, scale: S, font: F } = liveTeamSize(keys), ROW = ltRow(keys.length) * S, x = 60, y = 2, C = LIVE_TEAM_COLORS, op = 0.9882; // x / y: the same place as Csapatok összevetése (top-left, owner 2026-11-24)
   const u = v => v * S, W = u(LT.w), HEAD = u(LT.head), PAD = u(LT.pad), BOX = u(LT.box);
   const txt = (size, extra) => ({ type: 'text', size: u(size), tracking: 20, color: C.text, opacity: op, adjust: true, align: 'center', ...extra });
   // optional looks (experiments, owner 2026-11-26), both with a soft dark backing behind the numbers so they read on the court: 'outline' = the better / worse value gets a thick green / red OUTLINE (white numbers); 'numbers' = no outline, the numbers themselves are green / red (white when equal); the colours come from the binder
-  const box = (idv, label, group, bx, by, bw, bh, extra) => ({ id: idv, type: 'framed', label, group, box: [bx + bw / 2, by + bh / 2, bw, bh], fill: backed ? C.back : C.box, sw: outline ? u(LT.outlineW) : 0, r: u(7), opacity: op, ...extra });
+  const box = (idv, label, group, bx, by, bw, bh, extra) => ({ id: idv, type: 'framed', label, group, box: [bx + bw / 2, by + bh / 2, bw, bh], fill: backed ? C.back : soft ? SOFT_FILL.tie : C.box, sw: outline || soft ? u(LT.outlineW) : 0, r: u(7), opacity: op, ...extra });
   const els = [
     panelFrame(league, x, y, w, h), // the PlayByPlay court (red-black-green) with the league's outlined box, like every other graphic
   ];
   const mid = x + w / 2, midW = w - 2 * (PAD + BOX) - u(16);
-  const lbW = label => Math.min(midW, u(30 * 0.4 * label.length + 24)), lbH = bh => Math.min(bh * 0.66, u(40)); // the label box hugs the text (about 0.4 x the type size per letter)
-  els.push(...liveHeader(S, x, y, w, op, { dark: backed }));
+  const lbW = label => Math.min(midW, u(30 * F * 0.4 * label.length + 24)), lbH = bh => Math.min(bh * 0.66, u(40)); // the label box hugs the text (about 0.4 x the type size per letter)
+  els.push(...liveHeader(S, x, y, w, op, { dark: backed || soft }));
   keys.forEach((k, i) => {
     const d = LIVE_TEAM_STATS.find(q => q.key === k), ry = y + HEAD + i * ROW, g = `${i + 1}. statisztika`, bh = ROW - u(14), by = ry + u(7), cy = by + bh / 2;
     const lx = x + PAD, rx = x + w - PAD - BOX;
     els.push(
       box(`r${i}.h.box`, `${d.label} – hazai doboz`, g, lx, by, BOX, bh),
-      txt(40, { id: `r${i}.h`, label: `${d.label} – hazai`, group: g, x: lx + BOX / 2, y: cy + 0.3715 * u(40), runs: true, color: backed ? C.text : C.digit, maxWidth: BOX - u(12), minScale: 0.5 }),
-      ...(backed ? [box(`r${i}.label.box`, `${d.label} – felirat doboz`, g, mid - lbW(d.label) / 2, cy - lbH(bh) / 2, lbW(d.label), lbH(bh), { r: u(6) })] : []), // the stat name sits on its own dark box, fitted to the text (owner 2026-11-26: not that big), as opaque as the usual stat boxes
-      txt(30, { id: `r${i}.label`, label: `${d.label} – felirat`, group: g, x: mid, y: cy + 0.3715 * u(30), ...(backed ? { color: C.labelGrey } : { outline: ol(3, '#000000', 1) }), maxWidth: w - 2 * (PAD + BOX) - u(28), minScale: 0.5 }),
+      txt(40 * F, { id: `r${i}.h`, label: `${d.label} – hazai`, group: g, x: lx + BOX / 2, y: cy + 0.3715 * u(40 * F), runs: true, color: backed ? C.text : C.digit, ...(soft ? { outline: ol(u(1.25), '#ffffff', 1) } : {}), maxWidth: BOX - u(12), minScale: 0.5 }),
+      ...(backed || soft ? [box(`r${i}.label.box`, `${d.label} – felirat doboz`, g, mid - lbW(d.label) / 2, cy - lbH(bh) / 2, lbW(d.label), lbH(bh), soft ? { r: u(6), fill: C.back, sw: 0 } : { r: u(6) })] : []), // the stat name sits on its own dark box, fitted to the text (owner 2026-11-26: not that big), as opaque as the usual stat boxes
+      txt(30 * F, { id: `r${i}.label`, label: `${d.label} – felirat`, group: g, x: mid, y: cy + 0.3715 * u(30 * F), ...(backed || soft ? { color: C.labelGrey } : { outline: ol(3, '#000000', 1) }), maxWidth: w - 2 * (PAD + BOX) - u(28), minScale: 0.5 }),
       box(`r${i}.a.box`, `${d.label} – vendég doboz`, g, rx, by, BOX, bh),
-      txt(40, { id: `r${i}.a`, label: `${d.label} – vendég`, group: g, x: rx + BOX / 2, y: cy + 0.3715 * u(40), runs: true, color: backed ? C.text : C.digit, maxWidth: BOX - u(12), minScale: 0.5 }),
+      txt(40 * F, { id: `r${i}.a`, label: `${d.label} – vendég`, group: g, x: rx + BOX / 2, y: cy + 0.3715 * u(40 * F), runs: true, color: backed ? C.text : C.digit, ...(soft ? { outline: ol(u(1.25), '#ffffff', 1) } : {}), maxWidth: BOX - u(12), minScale: 0.5 }),
     );
   });
   const t = base(id, league, 'liveteam', 'Élő csapat-összevetés (saját)', 'Élő csapat-összevetés', { elements: els, background: null, reference: null, thumb: `templates/${id}/thumb.jpg` });
   t.panel = { box: [x, y, x + w, y + h], alpha: 0.965 };
   t.inner = { box: [x + 8, y + 8, x + w - 8, y + h - 8], r: 22 };
-  t.liveTeam = { keys, scale: S, look: outline ? 'outline' : numbers ? 'numbers' : 'fill' };
+  t.liveTeam = { keys, scale: S, look: outline ? 'outline' : numbers ? 'numbers' : soft ? 'soft' : 'fill' };
   return t;
 }
 // ───────────────────────── Élő három vezető (live three leaders) ─────────────────────────
