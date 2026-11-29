@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun",
  "season": "x2627",
- "updated_at": "2026-11-29T00:42:46.452247+00:00",
+ "updated_at": "2026-11-29T08:00:26.975689+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134743": {
    "home": "Falco-Vulcano Energia KC Szombathely",
@@ -800,8 +800,12 @@
    "home": "Sopron KC",
    "away": "PHOENIX Fóti Tigrisek",
    "venue": "Novomatic Aréna",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Nagy Viktor",
+    "Jankovics Viktor Zsolt",
+    "Dr. Németh Patrik"
+   ],
+   "controller": "Balog György Attila"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134891": {
    "home": "DEAC",
