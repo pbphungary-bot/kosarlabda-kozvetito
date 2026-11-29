@@ -688,7 +688,7 @@ export const TEAM_LOOK_LABELS = { outline: 'Sötét háttér, vastag zöld / pir
 export const TEAM_LOOK_DEFAULT_KEY = 'nbia.live.defaultTeamLook'; // the look the operator marked as the default (this browser; the OBS overlay always gets the explicit look from the server)
 export const storedTeamLook = () => { try { const v = globalThis.localStorage?.getItem(TEAM_LOOK_DEFAULT_KEY); return TEAM_LOOKS.includes(v) ? v : null; } catch { return null; } };
 export const teamLook = look => (TEAM_LOOKS.includes(look) ? look : (storedTeamLook() || 'outline'));
-export const SOFT_FILL = { better: 'rgba(120,222,150,0.62)', worse: 'rgba(255,128,118,0.62)', tie: 'rgba(218,220,226,0.62)', tieStroke: '#9fa2aa', label: 'rgba(255,255,255,0.72)', labelText: '#1f2024' }; // the soft look: a light, see-through tint of the box's own colour
+export const SOFT_FILL = { better: 'rgba(120,222,150,0.62)', worse: 'rgba(255,128,118,0.62)', tie: 'rgba(218,220,226,0.62)', tieStroke: '#9fa2aa' }; // the soft look: a light, see-through tint of the box's own colour (the category boxes keep the old dark box with grey text, owner 2026-11-29)
 function liveTeamTpl(id, league, keysIn, lookIn) {
   const look = teamLook(lookIn), outline = look === 'outline', numbers = look === 'numbers', soft = look === 'soft', backed = outline || numbers, keys = liveTeamKeys(keysIn), { w, h, scale: S, font: F } = liveTeamSize(keys), ROW = ltRow(keys.length) * S, x = 60, y = 2, C = LIVE_TEAM_COLORS, op = 0.9882; // x / y: the same place as Csapatok összevetése (top-left, owner 2026-11-24)
   const u = v => v * S, W = u(LT.w), HEAD = u(LT.head), PAD = u(LT.pad), BOX = u(LT.box);
@@ -707,8 +707,8 @@ function liveTeamTpl(id, league, keysIn, lookIn) {
     els.push(
       box(`r${i}.h.box`, `${d.label} – hazai doboz`, g, lx, by, BOX, bh),
       txt(40 * F, { id: `r${i}.h`, label: `${d.label} – hazai`, group: g, x: lx + BOX / 2, y: cy + 0.3715 * u(40 * F), runs: true, color: backed ? C.text : C.digit, ...(soft ? { outline: ol(u(1.25), '#ffffff', 1) } : {}), maxWidth: BOX - u(12), minScale: 0.5 }),
-      ...(backed || soft ? [box(`r${i}.label.box`, `${d.label} – felirat doboz`, g, mid - lbW(d.label) / 2, cy - lbH(bh) / 2, lbW(d.label), lbH(bh), soft ? { r: u(6), fill: SOFT_FILL.label, sw: 0 } : { r: u(6) })] : []), // the stat name sits on its own dark box, fitted to the text (owner 2026-11-26: not that big), as opaque as the usual stat boxes
-      txt(30 * F, { id: `r${i}.label`, label: `${d.label} – felirat`, group: g, x: mid, y: cy + 0.3715 * u(30 * F), ...(soft ? { color: SOFT_FILL.labelText } : backed ? { color: C.labelGrey } : { outline: ol(3, '#000000', 1) }), maxWidth: w - 2 * (PAD + BOX) - u(28), minScale: 0.5 }),
+      ...(backed || soft ? [box(`r${i}.label.box`, `${d.label} – felirat doboz`, g, mid - lbW(d.label) / 2, cy - lbH(bh) / 2, lbW(d.label), lbH(bh), soft ? { r: u(6), fill: C.back, sw: 0 } : { r: u(6) })] : []), // the stat name sits on its own dark box, fitted to the text (owner 2026-11-26: not that big), as opaque as the usual stat boxes
+      txt(30 * F, { id: `r${i}.label`, label: `${d.label} – felirat`, group: g, x: mid, y: cy + 0.3715 * u(30 * F), ...(backed || soft ? { color: C.labelGrey } : { outline: ol(3, '#000000', 1) }), maxWidth: w - 2 * (PAD + BOX) - u(28), minScale: 0.5 }),
       box(`r${i}.a.box`, `${d.label} – vendég doboz`, g, rx, by, BOX, bh),
       txt(40 * F, { id: `r${i}.a`, label: `${d.label} – vendég`, group: g, x: rx + BOX / 2, y: cy + 0.3715 * u(40 * F), runs: true, color: backed ? C.text : C.digit, ...(soft ? { outline: ol(u(1.25), '#ffffff', 1) } : {}), maxWidth: BOX - u(12), minScale: 0.5 }),
     );
