@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-11-29T04:48:23.684092+00:00",
+  "checked_at": "2026-11-29T13:58:31.240814+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 31,
-      "added": 0,
+      "added": 1,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -23,8 +23,8 @@
       "source": "Hunbasket",
       "status": "ok",
       "candidates": 12,
-      "added": 0,
-      "repaired": 12,
+      "added": 1,
+      "repaired": 11,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -47,8 +47,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 50,
-      "added": 0,
-      "repaired": 50,
+      "added": 1,
+      "repaired": 49,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 30,
+      "added": 1,
+      "repaired": 29,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -287,14 +287,14 @@
       "reason": "articles_available",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
-      "candidates": 19,
-      "attempted": 19,
+      "candidates": 21,
+      "attempted": 21,
       "already_saved": 19,
-      "added": 0,
+      "added": 2,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
-      "usable_articles": 19,
+      "usable_articles": 21,
       "source_coverage": true
     },
     {
@@ -576,6 +576,69 @@
   "articles": [
     {
       "source": "BB1.hu",
+      "title": "Burony Bálint: Fizikálisan kell még a legtöbbet fejlődnöm",
+      "summary": "Három csapatban is számítanak az NKA Pécs 2008-as születésű centerére.",
+      "url": "https://bball1.hu/burony-balint-fizikalisan-kell-meg-a-legtobbet-fejlodnom/",
+      "published_at": "2026-11-29T09:00:09+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "Nemzeti Sport",
+      "title": "Kosárlabda: a svédek elleni vereség után győzelmi kényszerben folytatja a válogatott",
+      "summary": "Kosárlabda: a svédek elleni vereség után győzelmi kényszerben folytatja a válogatott",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/11/kosarlabda-a-svedek-elleni-vereseg-utan-gyozelmi-kenyszerben-folytatja-a-valogatott/",
+      "published_at": "2026-11-29T07:26:40+01:00",
+      "summary_method": "headline_fallback",
+      "teams": []
+    },
+    {
+      "source": "Hunbasket",
+      "title": "Női Európa Kupa: A Sopron és a DVTK is nyert",
+      "summary": "<div><strong>Az odavágónál szorosabb küzdelemben, de végig vezetve nyert a DVTK</strong></div> <div> </div> <div><em>Az Európa Kupa 5. fordulójában a DVTK HUNTHEM 79-69-re múlta felül a ZKK Brod Na Savi csapatát.</em></div> <div> </div> <div>A két gárda horvátországi mérkőzését 89-56-ra nyerte a DVTK.",
+      "url": "https://hunbasket.hu/hir/77759/noi-europa-kupa-a-sopron-es-a-dvtk-is-nyert/",
+      "published_at": "2026. 11. 29.",
+      "summary_method": "source_description",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "Klub: BKG-PRIMA Szigetszentmiklós",
+      "title": "Nem tudtuk megállítani a Szekszárdot",
+      "summary": "A csoport 9. fordulójában 109–62-es vereséget szenvedtünk a KSC Szekszárd otthonában.",
+      "url": "https://bkgakademia.hu/2026/11/29/nem-tudtuk-megallitani-a-szekszardot/",
+      "published_at": "2026.11.29.",
+      "summary_method": "article_body",
+      "publisher_club": "BKG-PRIMA Szigetszentmiklós",
+      "league": "women",
+      "teams": [
+        "women|BKG-PRIMA Szigetszentmiklós"
+      ]
+    },
+    {
+      "source": "Klub: BKG-PRIMA Szigetszentmiklós",
+      "title": "Nagyot küzdöttünk, de négy ponttal alulmaradtunk a MAFC otthonában",
+      "summary": "A férfi NB I/B Piros csoportjának 10. fordulójában az Újbuda MAFC vendégeként léptünk pályára.",
+      "url": "https://bkgakademia.hu/2026/11/29/nagyot-kuzdottunk-de-negy-ponttal-alulmaradtunk-a-mafc-otthonaban/",
+      "published_at": "2026.11.29.",
+      "summary_method": "article_body",
+      "publisher_club": "BKG-PRIMA Szigetszentmiklós",
+      "league": "women",
+      "teams": [
+        "women|BKG-PRIMA Szigetszentmiklós"
+      ]
+    },
+    {
+      "source": "Hunbasket",
+      "title": "Jön a szlovének elleni vb-selejtező",
+      "summary": "<div>Holnap este 18 órakor Szlovénia lesz az ellenfelünk a jövő évi vb selejtezőjének 10. fordulójában.",
+      "url": "https://hunbasket.hu/hir/77769/jon-a-szlovenek-elleni-vb-selejtezo/",
+      "published_at": "2026. 11. 29.",
+      "summary_method": "source_description",
+      "teams": []
+    },
+    {
+      "source": "BB1.hu",
       "title": "Sopronban nyert a Körmend",
       "summary": "Jól kezdett, és az első negyed végén 26–15-re a Sopron.",
       "url": "https://bball1.hu/sopronban-nyert-a-kormend/",
@@ -829,16 +892,6 @@
       "teams": [
         "women|DVTK HUNTHERM"
       ]
-    },
-    {
-      "source": "Hunbasket",
-      "title": "Női Európa Kupa: A Sopron és a DVTK is nyert",
-      "summary": "<div><strong>Az odavágónál szorosabb küzdelemben, de végig vezetve nyert a DVTK</strong></div> <div> </div> <div><em>Az Európa Kupa 5. fordulójában a DVTK HUNTHEM 79-69-re múlta felül a ZKK Brod Na Savi csapatát.</em></div> <div> </div> <div>A két gárda horvátországi mérkőzését 89-56-ra nyerte a DVTK.",
-      "url": "https://hunbasket.hu/hir/77759/noi-europa-kupa-a-sopron-es-a-dvtk-is-nyert/",
-      "published_at": "2026. 11. 28.",
-      "summary_method": "source_description",
-      "teams": [],
-      "league": "women"
     },
     {
       "source": "Nemzeti Sport",
@@ -15780,6 +15833,19 @@
       "published_at": null,
       "summary_method": "headline_fallback",
       "teams": []
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "A válogatott meghívó mindig különleges érzés – a nemzeti csapatba újra meghívót kapó Patrick Whelan-nel beszélgettünk.",
+      "summary": "A válogatott meghívó mindig különleges érzés – a nemzeti csapatba újra meghívót kapó Patrick Whelan-nel beszélgettünk.",
+      "url": "https://falcokc.com/a-valogatott-meghivo-mindig-kulonleges-erzes-a-nemzeti-csapatba-ujra-meghivot-kapo-patrick-whelan-nel-beszelgettunk/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
+      ]
     },
     {
       "source": "Hunbasket",
