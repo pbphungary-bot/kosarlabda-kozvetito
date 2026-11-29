@@ -60,6 +60,7 @@ test('on-air look options: hex colours, outline / shadow switches and the shadow
   assert.equal(normOnAir({ graphic: 'liveleaders', leaderShadowSize: 'abc' }).live.leaderShadowSize, undefined);
   const po = normOnAir({ graphic: 'liveleaders', leaderOutlineSize: 99, statOutlineOn: true, statOutlineSize: '6', statOutlineColor: '#FFCC00' }).live;
   assert.equal(po.leaderOutlineSize, 12, 'outline thickness clamped to 0–12'); assert.equal(po.statOutlineOn, true); assert.equal(po.statOutlineSize, 6); assert.equal(po.statOutlineColor, '#ffcc00');
+  assert.equal(normOnAir({ graphic: 'liveteam', teamLook: 'soft' }).live.teamLook, 'soft', 'the soft look passes the whitelist');
   const pd = normOnAir({ graphic: 'livestat', statOutlineOn: false, statOutlineColor: 'red', leaderOutlineSize: 'abc' }).live;
   assert.equal(pd.statOutlineOn, undefined, 'default (off) stays out'); assert.equal(pd.statOutlineColor, undefined, 'a bad colour is dropped'); assert.equal(pd.leaderOutlineSize, undefined);
 });

@@ -1698,6 +1698,13 @@ try {
     await lp.selectOption('#teamLook', 'outline');
     await ov.waitForFunction(() => window.__overlay.drawn() === 'liveteam|outline', null, { timeout: 15000 });
     const outlined = await greens();
+    // the soft look is an extra option (owner 2026-11-29): the old looks stay selectable; "make default" is remembered in this browser
+    assert.deepEqual(await lp.locator('#teamLook option').evaluateAll(o => o.map(x => x.value)), ['outline', 'fill', 'numbers', 'soft'], 'all four looks are offered');
+    await lp.selectOption('#teamLook', 'soft'); await ov.waitForFunction(() => window.__overlay.drawn() === 'liveteam|soft', null, { timeout: 15000 });
+    await lp.click('#teamLookDefault'); await lp.waitForFunction(() => document.querySelector('#teamLook option[value="soft"]')?.textContent.includes('alapértelmezett'), null, { timeout: 15000 });
+    assert.equal(await lp.evaluate(() => localStorage.getItem('nbia.live.defaultTeamLook')), 'soft', 'the default look is stored');
+    await lp.evaluate(() => localStorage.removeItem('nbia.live.defaultTeamLook')); // back to the locked default for the rest of the suite
+    await lp.selectOption('#teamLook', 'outline'); await ov.waitForFunction(() => window.__overlay.drawn() === 'liveteam|outline', null, { timeout: 15000 });
     assert.ok(filled > 20000, `filled look: big green boxes (${filled})`); assert.ok(outlined > 500 && outlined < filled * 0.6, `outline look: only green outlines, no filled boxes (${outlined} vs ${filled})`);
     await lp.selectOption('#teamLook', 'numbers'); await ov.waitForFunction(() => window.__overlay.onAir().live.teamLook === 'numbers', null, { timeout: 15000 });
     await lp.selectOption('#teamLook', 'fill'); await lp.click('.onairBtn[data-g="off"]'); await ov.waitForFunction(() => window.__overlay.onAir().graphic === 'off', null, { timeout: 15000 });

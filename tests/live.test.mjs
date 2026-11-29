@@ -6,7 +6,7 @@ import path from 'node:path';
 import { decodeFeed, parseGame, topByEff, gameCode, gameClock, playedPlayers, efficiency, mmss, feedUrl, feedProblem } from '../graphics/js/live.js';
 import { loadStore } from './helpers.mjs';
 import { bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, leaderShadow, livePeriodLabel, liveTimeLabel, liveChoice } from '../graphics/js/binders.js';
-import { LIVE_BUILDERS, LIVE_VARIANTS, LIVE_CORNERS, LIVE_COLORS, BUG, liveVariant, liveCorner, liveWidth, liveDims, liveKeys, LIVE_STATS, templateById, TEMPLATE_TYPES, LIVE_TEAM_BUILDERS, LIVE_LEADER_BUILDERS, liveLeaderSize, liveLeaderCells, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, liveTeamKeys, liveTeamSize } from '../graphics/js/templates.js';
+import { LIVE_BUILDERS, LIVE_VARIANTS, LIVE_CORNERS, LIVE_COLORS, BUG, liveVariant, liveCorner, liveWidth, liveDims, liveKeys, LIVE_STATS, templateById, TEMPLATE_TYPES, LIVE_TEAM_BUILDERS, LIVE_LEADER_BUILDERS, liveLeaderSize, liveLeaderCells, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, liveTeamKeys, liveTeamSize, TEAM_LOOKS, TEAM_LOOK_DEFAULT_KEY, SOFT_FILL, teamLook } from '../graphics/js/templates.js';
 
 // A finished game (ETO Basket – VBW CEKK Cegléd, women, 2026-11-22, final 90–48) saved from the public netcasting feed.
 const raw = await readFile(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
@@ -339,6 +339,15 @@ test('team comparison, optional looks (owner 2026-11-26): soft dark backing in b
   for (const t of [outTpl, numTpl]) { assert.equal(box(t, 'r0.label.box').fill, BACK, 'the stat name sits on its own dark box'); assert.equal(box(t, 'r0.label.box').opacity, box(fillTpl, 'r0.h.box').opacity, 'as opaque as the usual stat boxes'); assert.ok(box(t, 'r0.label.box').box[2] < box(t, 'r0.h.box').box[2] / 2, 'the label box is small, fitted to the text'); assert.equal(box(t, 'r0.label').color, '#c9cbd1', '…in light grey'); }
   assert.equal(box(fillTpl, 'scoreH.box').fill, '#f4f4f4'); assert.equal(box(fillTpl, 'scoreH').color, '#0b0b0c', 'default look: the white score boxes with dark digits are unchanged');
   for (const t of [outTpl, numTpl]) { for (const id of ['scoreH.box', 'scoreA.box']) { assert.equal(box(t, id).fill, '#17171a'); assert.equal(box(t, id).opacity, 0.965); assert.equal(box(t, id).stroke, '#7d8088'); assert.ok(box(t, id).sw > 0 && box(t, id).sw < 6, 'a very thin grey outline'); } assert.equal(box(t, 'scoreH').color, '#ffc929'); assert.equal(box(t, 'scoreA').color, '#ffc929', 'optional looks: near-black score boxes at 96.5 % with gold digits (the big white blocks looked odd)'); }
+  { // the soft look (owner 2026-11-29): an extra option, the old looks stay
+    const softTpl = LIVE_TEAM_BUILDERS['liveteam-women'](keys, 'soft'), el = id => softTpl.elements.find(e => e.id === id), sv = bindLiveTeam(store, 'women', g, { teamStats: keys, teamLook: 'soft' });
+    assert.equal(softTpl.liveTeam.look, 'soft'); assert.ok(TEAM_LOOKS.includes('soft') && TEAM_LOOKS.includes('outline') && TEAM_LOOKS.includes('fill') && TEAM_LOOKS.includes('numbers'), 'the old looks are still there');
+    assert.equal(el('r0.h').color, LIVE_TEAM_COLORS.digit, 'soft look: black numbers'); assert.equal(el('r0.h').outline.color, '#ffffff', '… with a white outline'); assert.ok(el('r0.h.box').sw > 0, 'the coloured box outline stays');
+    const kinds = new Set(); for (let i = 0; i < keys.length; i++) for (const sd of ['h', 'a']) { const b = sv[`r${i}.${sd}.box`]; assert.ok(b.fill && b.stroke, 'soft: every box has a tint and a stroke'); kinds.add(b.fill); }
+    assert.ok([...kinds].every(f => [SOFT_FILL.better, SOFT_FILL.worse, SOFT_FILL.tie].includes(f)), 'only the three soft tints'); assert.equal(sv['r0.h'].color, LIVE_TEAM_COLORS.digit);
+    assert.equal(teamLook('nope'), 'outline', 'no stored default: the locked outline look'); assert.equal(outTpl.elements.find(e => e.id === 'r0.h.box').fill, LIVE_TEAM_COLORS.back, 'the outline look keeps its dark boxes');
+    globalThis.localStorage = { getItem: k => (k === TEAM_LOOK_DEFAULT_KEY ? 'soft' : null) }; assert.equal(teamLook(undefined), 'soft', 'the operator-chosen default is used when no look is given'); assert.equal(teamLook('fill'), 'fill', 'an explicit look always wins'); delete globalThis.localStorage;
+  }
   assert.equal(fillTpl.liveTeam.look, 'fill'); assert.equal(outTpl.liveTeam.look, 'outline'); assert.equal(numTpl.liveTeam.look, 'numbers');
   const dflt = bindLiveTeam(store, 'women', g, { teamStats: keys, teamLook: 'fill' }), dfltOut = bindLiveTeam(store, 'women', g, { teamStats: keys }), out = bindLiveTeam(store, 'women', g, { teamStats: keys, teamLook: 'outline' }), num = bindLiveTeam(store, 'women', g, { teamStats: keys, teamLook: 'numbers' });
   assert.equal(dfltTpl.liveTeam.look, 'outline', 'owner 2026-11-27: the outline look is the default'); assert.equal(dfltOut['r1.h.box'].stroke, '#0b9444', 'no look given = outline');

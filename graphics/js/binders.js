@@ -4,7 +4,7 @@
 // until the operator types an override.
 import { club, clubIdStrict, logoKeyFor, FORMER_LOGOS } from './clubs.js';
 import { playedPlayers, topByEff, mmss } from './live.js';
-import { liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
+import { SOFT_FILL, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey } from './data.js';
 
 export const MISSING = '—';
@@ -724,9 +724,9 @@ export function bindLiveTeam(store, lg, game, sel = {}) {
     v[`r${i}.label`] = { text: d.label, source: 'Fix felirat (átírható)' };
     for (const [side, x, id] of [['home', a, `r${i}.h`], ['away', b, `r${i}.a`]]) {
       const look = teamLook(sel.teamLook); // optional looks (owner 2026-11-26): 'outline' = soft dark backing + thick green / red outline, white numbers; 'numbers' = soft dark backing, the numbers are green (better) / red (worse) / white (equal)
-      const o = look === 'fill' ? (better === null ? { color: C.digit } : { color: '#ffffff' }) : look === 'numbers' ? { color: better === null ? '#ffffff' : better === side ? C.goodText : C.badText } : { color: '#ffffff' };
+      const o = look === 'soft' ? { color: C.digit } : look === 'fill' ? (better === null ? { color: C.digit } : { color: '#ffffff' }) : look === 'numbers' ? { color: better === null ? '#ffffff' : better === side ? C.goodText : C.badText } : { color: '#ffffff' };
       const fill = better === null ? C.box : better === side ? C.better : C.worse; // default look: better = green box, worse = red box (white digits), tie / nothing to compare = white box
-      v[`${id}.box`] = look === 'outline' ? { stroke: better === null ? 'rgba(255,255,255,0.55)' : better === side ? C.better : C.worse, source: 'Jelölés: a jobb érték zöld, a rosszabb piros körvonal' } : look === 'numbers' ? { source: 'Jelölés: a jobb érték zöld, a rosszabb piros szám (egyenlőnél fehér)' } : { fill, source: 'Jelölés: a jobb érték zöld, a rosszabb piros' };
+      v[`${id}.box`] = look === 'soft' ? { stroke: better === null ? SOFT_FILL.tieStroke : better === side ? C.better : C.worse, fill: better === null ? SOFT_FILL.tie : better === side ? SOFT_FILL.better : SOFT_FILL.worse, source: 'Jelölés: a jobb érték halvány zöld, a rosszabb halvány piros, az egyenlő szürke doboz (számok: fekete, fehér körvonallal)' } : look === 'outline' ? { stroke: better === null ? 'rgba(255,255,255,0.55)' : better === side ? C.better : C.worse, source: 'Jelölés: a jobb érték zöld, a rosszabb piros körvonal' } : look === 'numbers' ? { source: 'Jelölés: a jobb érték zöld, a rosszabb piros szám (egyenlőnél fehér)' } : { fill, source: 'Jelölés: a jobb érték zöld, a rosszabb piros' };
       if (d.shoot) {
         const main = `${x.m}/${x.a}`, pc = x.pct === null ? null : ` (${Math.round(100 * x.pct)}%)`;
         v[id] = { ...o, text: main + (pc || ''), runs: [{ text: main }, ...(pc ? [{ text: pc, size: small, dy: -(big - small) * 0.3715 }] : [])], source: `${src} – ${d.label}${pc ? '' : ': nincs kísérlet, nincs százalék'}` };

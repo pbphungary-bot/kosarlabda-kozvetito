@@ -21,7 +21,7 @@ export function parseOverlay(search) {
     stats: list(q.get('stats')).length ? list(q.get('stats')) : undefined,
     teamStats: list(q.get('teamStats')).length ? list(q.get('teamStats')) : undefined,
     leaderStats: list(q.get('leaderStats')).length ? list(q.get('leaderStats')) : undefined,
-    teamLook: ['outline', 'fill', 'numbers'].includes(q.get('teamLook')) ? q.get('teamLook') : undefined,
+    teamLook: ['outline', 'fill', 'numbers', 'soft'].includes(q.get('teamLook')) ? q.get('teamLook') : undefined,
   };
   for (const k of Object.keys(live)) if (live[k] === undefined) delete live[k];
   const refresh = Math.min(60, Math.max(2, Number(q.get('refresh')) || 5));
@@ -86,6 +86,6 @@ export function normOnAir(raw) {
   if (px(r.statOutlineSize, 12) !== undefined) live.statOutlineSize = px(r.statOutlineSize, 12);
   { const c = hex(r.statOutlineColor); if (c) live.statOutlineColor = c; }
   if (r.leaderShadowSize !== undefined && r.leaderShadowSize !== null && r.leaderShadowSize !== '' && Number.isFinite(Number(r.leaderShadowSize))) live.leaderShadowSize = Math.min(40, Math.max(0, Number(r.leaderShadowSize)));
-  if (['outline', 'fill', 'numbers'].includes(r.teamLook)) live.teamLook = r.teamLook; // no value = the default look (outline)
+  if (['outline', 'fill', 'numbers', 'soft'].includes(r.teamLook)) live.teamLook = r.teamLook; // no value = the default look (outline)
   return { graphic: OVERLAY_GRAPHICS[r.graphic] ? r.graphic : 'off', live };
 }

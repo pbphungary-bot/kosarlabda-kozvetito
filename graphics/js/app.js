@@ -3,7 +3,7 @@ import { readFile } from './xlsx.js';
 import * as LAY from './layout.js';
 import { importWorkbook, detectLeague, clubLabel, parseEredmenyekText, compKey } from './importer.js';
 import { club, CLUBS, clubIdStrict, FORMER_LOGOS } from './clubs.js';
-import { TEMPLATES, TEMPLATE_TYPES, templateById, rosterBuild, psBuild, psNormalize, rosterDims, STAT_ROWS, PC_BUILDERS, pcRowKeys, LIVE_BUILDERS, TEAMSTATS_BUILDERS, TEAMSTATS_MAX, LIVE_TEAM_BUILDERS, LIVE_LEADER_BUILDERS, LIVE_TEAM_STATS, liveTeamKeys, LIVE_VARIANTS, LIVE_STATS, liveKeys, liveVariant, LIVE_CORNERS, liveCorner, BUG, bugSizeOf, COACH_LOOKS, coachLook } from './templates.js';
+import { TEMPLATES, TEMPLATE_TYPES, templateById, rosterBuild, psBuild, psNormalize, rosterDims, STAT_ROWS, PC_BUILDERS, pcRowKeys, LIVE_BUILDERS, TEAMSTATS_BUILDERS, TEAMSTATS_MAX, LIVE_TEAM_BUILDERS, TEAM_LOOKS, TEAM_LOOK_LABELS, TEAM_LOOK_DEFAULT_KEY, storedTeamLook, teamLook, LIVE_LEADER_BUILDERS, LIVE_TEAM_STATS, liveTeamKeys, LIVE_VARIANTS, LIVE_STATS, liveKeys, liveVariant, LIVE_CORNERS, liveCorner, BUG, bugSizeOf, COACH_LOOKS, coachLook } from './templates.js';
 import { render, loadFonts, measure, logoOutlines } from './engine.js';
 import { createPanels } from './panels.js';
 import { PACKAGE_ITEMS, fileNameFor, zipName, readmeText, buildZip } from './package.js';
@@ -47,7 +47,7 @@ let lastReport = null;
 let outlines = {};
 
 // The settings of the live graphics are remembered and shared by the men's and the women's tab (what you pick once stays: stats, colours, outline, shadow, preset, corner); the game itself (code, team, player, auto refresh) stays per tab.
-const LIVE_SHARED = ['stats', 'variant', 'corner', 'teamStats', 'leaderStats', 'leaderColors', 'leaderOutlineOn', 'leaderOutlineSize', 'leaderShadowOn', 'leaderShadowSize', 'statOutlineOn', 'statOutlineSize', 'statOutlineColor'];
+const LIVE_SHARED = ['stats', 'variant', 'corner', 'teamStats', 'leaderStats', 'leaderColors', 'leaderOutlineOn', 'leaderOutlineSize', 'leaderShadowOn', 'leaderShadowSize', 'statOutlineOn', 'statOutlineSize', 'statOutlineColor', 'teamLook'];
 function syncLiveSettings() {
   const from = state.sel[state.league]?.live;
   if (!from) return;
@@ -124,8 +124,8 @@ const tpl = () => {
     return psCache.get(key);
   }
   if (t.type === 'liveteam') { // live team comparison: the ticked statistics
-    const keys = liveTeamKeys(state.sel[t.league]?.live?.teamStats), key = `${t.id}|${keys.join()}`;
-    if (!psCache.has(key)) { if (psCache.size > 40) psCache.clear(); psCache.set(key, LIVE_TEAM_BUILDERS[t.id](keys)); }
+    const keys = liveTeamKeys(state.sel[t.league]?.live?.teamStats), look = teamLook(state.sel[t.league]?.live?.teamLook), key = `${t.id}|${keys.join()}|${look}`;
+    if (!psCache.has(key)) { if (psCache.size > 40) psCache.clear(); psCache.set(key, LIVE_TEAM_BUILDERS[t.id](keys, look)); }
     return psCache.get(key);
   }
   if (t.type === 'livestat') { // live player insert: the statistics shown = the chosen variant
@@ -358,12 +358,12 @@ function livePanelHtml(s) {
       <label>Hely a képen<select id="liveCorner">${Object.entries(LIVE_CORNERS).map(([k, v]) => `<option value="${k}" ${liveCorner(L.corner) === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label></div>
     <div id="liveStats"><small class="hint">Pipáld be, mi látsszon (a dobásoknál: betalált/kísérlet és (százalék)):</small><br>${tickHtml}</div>
     <div id="liveStatOutline"><label style="flex-direction:row;display:inline-flex;gap:4px;align-items:center"><input type="checkbox" id="liveStatOutlineOn" ${L.statOutlineOn === true ? 'checked' : ''}> Körvonal a fotó körül</label> <label style="flex-direction:row;display:inline-flex;gap:6px;align-items:center;margin-left:10px">Vastagság <input type="range" id="liveStatOutlineSize" min="0" max="${PHOTO_OUTLINE_MAX}" step="1" value="${photoOutlineSize(L.statOutlineSize)}" style="width:110px"><output id="liveStatOutlineSizeOut">${photoOutlineSize(L.statOutlineSize)}</output> px</label> <label style="flex-direction:row;display:inline-flex;gap:6px;align-items:center;margin-left:10px">Szín <input type="color" id="liveStatOutlineColor" value="${normHex(L.statOutlineColor) || '#ffffff'}" style="width:38px;padding:0"></label></div>`;
-  const tt = liveTeamKeys(L.teamStats), teamTicks = `<div id="liveTeamStats"><small class="hint">Pipáld be, mely statisztikák látsszanak (a dobásoknál: betalált/kísérlet és (százalék)):</small><br>${LIVE_TEAM_STATS.map(x => `<label style="flex-direction:row;display:inline-flex;gap:4px;align-items:center;margin-right:10px"><input type="checkbox" class="liveTeamStat" value="${x.key}" ${tt.includes(x.key) ? 'checked' : ''}> ${x.label}</label>`).join('')}</div>`;
+  const tt = liveTeamKeys(L.teamStats), curLook = teamLook(L.teamLook), lookPick = `<div id="liveTeamLookRow"><label>A jobb / rosszabb érték jelölése<select id="liveTeamLook">${TEAM_LOOKS.map(k => `<option value="${k}" ${curLook === k ? 'selected' : ''}>${TEAM_LOOK_LABELS[k]}${(storedTeamLook() || 'outline') === k ? ' (alapértelmezett)' : ''}</option>`).join('')}</select></label> <button type="button" id="liveTeamLookDefault" class="ghost">Ez legyen az alapértelmezett</button></div>`, teamTicks = `<div id="liveTeamStats"><small class="hint">Pipáld be, mely statisztikák látsszanak (a dobásoknál: betalált/kísérlet és (százalék)):</small><br>${LIVE_TEAM_STATS.map(x => `<label style="flex-direction:row;display:inline-flex;gap:4px;align-items:center;margin-right:10px"><input type="checkbox" class="liveTeamStat" value="${x.key}" ${tt.includes(x.key) ? 'checked' : ''}> ${x.label}</label>`).join('')}</div>`;
   const lk = liveKeys(L.leaderStats), lc = leaderColors(L.leaderColors), leaderTicks = `<div id="liveLeaderStats"><small class="hint">Mindkét csapat három legjobb VAL-értékű játékosa jelenik meg (a VAL csak a kiválasztás szabálya). Pipáld be, mely statisztikák látsszanak:</small><br>${LIVE_STATS.map(x => `<label style="flex-direction:row;display:inline-flex;gap:4px;align-items:center;margin-right:10px"><input type="checkbox" class="liveLeaderStat" value="${x.key}" ${lk.includes(x.key) ? 'checked' : ''}> ${x.label}</label>`).join('')}<br><label style="flex-direction:row;display:inline-flex;gap:4px;align-items:center"><input type="checkbox" id="liveLeaderOutlineOn" ${L.leaderOutlineOn === false ? '' : 'checked'}> Körvonal a játékosfotók mögött</label> <label style="flex-direction:row;display:inline-flex;gap:6px;align-items:center;margin-left:10px">Körvonal vastagsága <input type="range" id="liveLeaderOutlineSize" min="0" max="${PHOTO_OUTLINE_MAX}" step="1" value="${photoOutlineSize(L.leaderOutlineSize)}" style="width:110px"><output id="liveLeaderOutlineSizeOut">${photoOutlineSize(L.leaderOutlineSize)}</output> px</label> <label style="flex-direction:row;display:inline-flex;gap:4px;align-items:center;margin-left:10px"><input type="checkbox" id="liveLeaderShadowOn" ${L.leaderShadowOn === false ? '' : 'checked'}> Árnyék</label> <label style="flex-direction:row;display:inline-flex;gap:6px;align-items:center;margin-left:10px">Árnyék mérete <input type="range" id="liveLeaderShadowSize" min="0" max="40" step="1" value="${L.leaderShadowSize ?? LEADER_SHADOW_DEFAULT}" style="width:110px"><output id="liveLeaderShadowSizeOut">${L.leaderShadowSize ?? LEADER_SHADOW_DEFAULT}</output> px</label><br><small class="hint">Színek (hex-kód, pl. #ff8800; mindenhol egyformán, nem játékosonként):</small><div class="row2" style="flex-wrap:wrap">${[['name', 'Nevek'], ['label', 'Statisztika-nevek (PTS, REB…)'], ['value', 'Számok'], ['outline', 'Fotók körvonala']].map(([k, lab]) => `<label>${lab}<span class="import-row"><input type="color" class="liveLeaderPick" data-k="${k}" value="${lc[k]}" style="width:38px;padding:0"> <input type="text" class="liveLeaderHex" data-k="${k}" value="${lc[k]}" maxlength="7" placeholder="#ffffff" style="flex:1;min-width:0"></span></label>`).join('')}</div><button type="button" id="liveLeaderColorReset" class="ghost">Színek visszaállítása (fehér)</button></div>`;
   return `<label>Élő meccs (netcasting link vagy kód)<span class="import-row"><input type="text" id="liveCode" style="flex:1;min-width:0" placeholder="https://netcasting4.webpont.com/?whun_135563" value="${esc(L.code || '')}"> <button type="button" id="liveLoad">Betöltés</button></span></label>
     <label style="flex-direction:row;display:flex;gap:6px;align-items:center"><input type="checkbox" id="liveAuto" ${L.auto ? 'checked' : ''}> Automatikus frissítés 5 másodpercenként</label>
     <small id="liveInfo" class="hint">${liveInfoHtml()}</small>
-    ${mode === 'liveleaders' ? leaderTicks : teamMode ? teamTicks : playerRows}
+    ${mode === 'liveleaders' ? leaderTicks : teamMode ? teamTicks + lookPick : playerRows}
     <details ${live.error || !live.game ? 'open' : ''}><summary>Beillesztés (ha az élő lekérés nem működik)</summary>
       <small class="hint" id="liveOpenRow">${liveOpenHtml(L.code)}</small>
       <textarea id="livePaste" rows="3" style="width:100%" placeholder="A böngészőben nyisd meg: https://netcasting4.webpont.com/storage/full<kód>.html – Ctrl+A, Ctrl+C, majd illeszd be ide."></textarea>
@@ -413,6 +413,8 @@ function wireLivePanel(s) {
     });
     const ol = $('liveLeaderOutlineOn'); if (ol) ol.onchange = () => { L().leaderOutlineOn = ol.checked; update(true); };
     const sd = $('liveLeaderShadowOn'); if (sd) sd.onchange = () => { L().leaderShadowOn = sd.checked; update(true); };
+    const tl = $('liveTeamLook'); if (tl) tl.onchange = () => { L().teamLook = tl.value; update(true); };
+    const td = $('liveTeamLookDefault'); if (td) td.onclick = () => { try { localStorage.setItem(TEAM_LOOK_DEFAULT_KEY, teamLook(L().teamLook)); } catch { /* storage unavailable */ } renderSelection(); };
     const os = $('liveLeaderOutlineSize'); if (os) os.oninput = () => { L().leaderOutlineSize = Number(os.value); $('liveLeaderOutlineSizeOut').textContent = os.value; update(true); };
     const so = $('liveStatOutlineOn'); if (so) so.onchange = () => { L().statOutlineOn = so.checked; update(true); };
     const sz = $('liveStatOutlineSize'); if (sz) sz.oninput = () => { L().statOutlineSize = Number(sz.value); $('liveStatOutlineSizeOut').textContent = sz.value; update(true); };
