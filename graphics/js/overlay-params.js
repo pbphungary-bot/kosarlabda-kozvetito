@@ -80,6 +80,11 @@ export function normOnAir(raw) {
   if (Object.keys(colors).length) live.leaderColors = colors;
   if (r.leaderOutlineOn === false) live.leaderOutlineOn = false;
   if (r.leaderShadowOn === false) live.leaderShadowOn = false;
+  const px = (v, max) => (v !== undefined && v !== null && v !== '' && Number.isFinite(Number(v)) ? Math.min(max, Math.max(0, Number(v))) : undefined);
+  if (px(r.leaderOutlineSize, 12) !== undefined) live.leaderOutlineSize = px(r.leaderOutlineSize, 12); // outline thickness of the photos, 0–12 px
+  if (r.statOutlineOn === true) live.statOutlineOn = true; // single-player graphic: outline around the picture (off by default)
+  if (px(r.statOutlineSize, 12) !== undefined) live.statOutlineSize = px(r.statOutlineSize, 12);
+  { const c = hex(r.statOutlineColor); if (c) live.statOutlineColor = c; }
   if (r.leaderShadowSize !== undefined && r.leaderShadowSize !== null && r.leaderShadowSize !== '' && Number.isFinite(Number(r.leaderShadowSize))) live.leaderShadowSize = Math.min(40, Math.max(0, Number(r.leaderShadowSize)));
   if (['outline', 'fill', 'numbers'].includes(r.teamLook)) live.teamLook = r.teamLook; // no value = the default look (outline)
   return { graphic: OVERLAY_GRAPHICS[r.graphic] ? r.graphic : 'off', live };

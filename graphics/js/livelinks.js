@@ -3,14 +3,14 @@
 import { gameCode, decodeFeed, parseGame, playedPlayers, applyOfficialNames, needsOfficialNames } from './live.js';
 import { LIVE_STATS, LIVE_TEAM_STATS, LIVE_VARIANTS, LIVE_CORNERS, liveKeys, liveTeamKeys } from './templates.js';
 import { OVERLAY_GRAPHICS, fixedLinkQuery, categoryLinkQuery, normOnAir, gameLeague } from './overlay-params.js';
-import { LEADER_COLOR_DEFAULTS, LEADER_SHADOW_DEFAULT } from './binders.js';
+import { LEADER_COLOR_DEFAULTS, LEADER_SHADOW_DEFAULT, PHOTO_OUTLINE_MAX, photoOutlineSize, normHex } from './binders.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get: k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } } };
 const GRAPHICS = { ...OVERLAY_GRAPHICS, off: 'Nincs adásban' };
 // the choice of this game; every graphic keeps its own ticks while the commentator switches between them
-const S = { game: null, graphic: 'off', players: [], teams: null, side: 'home', player: '', corner: '', variant: '', stats: [], teamStats: [], leaderStats: [], leaderColors: {}, leaderOutlineOn: true, leaderShadowOn: true, leaderShadowSize: LEADER_SHADOW_DEFAULT, teamLook: 'outline' };
+const S = { game: null, graphic: 'off', players: [], teams: null, side: 'home', player: '', corner: '', variant: '', stats: [], teamStats: [], leaderStats: [], leaderColors: {}, leaderOutlineOn: true, leaderOutlineSize: photoOutlineSize(), leaderShadowOn: true, leaderShadowSize: LEADER_SHADOW_DEFAULT, statOutlineOn: false, statOutlineSize: photoOutlineSize(), statOutlineColor: '#ffffff', teamLook: 'outline' };
 let pushTimer = null, loadSeq = 0, touchSeq = 0, lastGame = null, firstPick = false; // touchSeq rises with every click of the user: a slower reload of the saved state must never overwrite it
 
 { const qt = new URLSearchParams(location.search).get('token'); if (qt) ls.set('nbia.live.token', qt); } // the launcher prints a link that already carries the key
@@ -31,7 +31,7 @@ function optionsHtml() {
   if (g === 'liveleaders') return `<small class="hint">Mindkét csapat három legjobb VAL-értékű játékosa (alap: PTS, REB, AST). Pipáld be, mely statisztikák látsszanak:</small><div class="ticks">${tick('lStat', LIVE_STATS, liveKeys(S.leaderStats))}</div>
     <small class="hint">Megjelenés (mindenhol egyformán, nem játékosonként):</small>
     <div class="grid">${[['name', 'Nevek'], ['label', 'Statisztika-nevek (PTS, REB…)'], ['value', 'Számok'], ['outline', 'Fotók körvonala']].map(([k, lab]) => `<label>${lab}<input type="color" class="lColor" data-k="${k}" value="${S.leaderColors[k] || LEADER_COLOR_DEFAULTS[k]}" style="width:60px;padding:0"></label>`).join('')}</div>
-    <div class="ticks"><label><input type="checkbox" id="lOutlineOn" ${S.leaderOutlineOn !== false ? 'checked' : ''}> Körvonal a fotók körül</label> <label><input type="checkbox" id="lShadowOn" ${S.leaderShadowOn !== false ? 'checked' : ''}> Árnyék</label>
+    <div class="ticks"><label><input type="checkbox" id="lOutlineOn" ${S.leaderOutlineOn !== false ? 'checked' : ''}> Körvonal a fotók körül</label> <label>Körvonal vastagsága <input type="range" id="lOutlineSize" min="0" max="${PHOTO_OUTLINE_MAX}" step="1" value="${S.leaderOutlineSize}" style="width:140px"> <output id="lOutlineOut">${S.leaderOutlineSize}</output> px</label> <label><input type="checkbox" id="lShadowOn" ${S.leaderShadowOn !== false ? 'checked' : ''}> Árnyék</label>
       <label>Árnyék mérete <input type="range" id="lShadowSize" min="0" max="40" step="1" value="${S.leaderShadowSize}" style="width:140px"> <output id="lShadowOut">${S.leaderShadowSize}</output> px</label>
       <button type="button" id="lReset" class="ghost">Színek visszaállítása (fehér)</button></div>`;
   if (g === 'livestat') {
@@ -40,7 +40,8 @@ function optionsHtml() {
       <label>Játékos<select id="player">${pl.length ? pl.map(p => `<option value="${esc(p.code)}" ${p.code === S.player ? 'selected' : ''}>${esc((p.number ? '#' + p.number + ' ' : '') + p.name)}</option>`).join('') : '<option value="">(a meccs betöltése után)</option>'}</select></label>
       <label>Hely a képen<select id="corner">${Object.entries(LIVE_CORNERS).map(([k, v]) => `<option value="${k}" ${(S.corner || 'gap') === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
       <label>Kész csomag<select id="variant"><option value="">Saját (pipák)</option>${Object.entries(LIVE_VARIANTS).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}</select></label></div>
-      <div class="ticks">${tick('pStat', LIVE_STATS, liveKeys(S.stats.length ? S.stats : undefined))}</div>`;
+      <div class="ticks">${tick('pStat', LIVE_STATS, liveKeys(S.stats.length ? S.stats : undefined))}</div>
+      <div class="ticks"><label><input type="checkbox" id="sOutlineOn" ${S.statOutlineOn ? 'checked' : ''}> Körvonal a fotó körül</label> <label>Vastagság <input type="range" id="sOutlineSize" min="0" max="${PHOTO_OUTLINE_MAX}" step="1" value="${S.statOutlineSize}" style="width:140px"> <output id="sOutlineOut">${S.statOutlineSize}</output> px</label> <label>Szín <input type="color" id="sOutlineColor" value="${S.statOutlineColor}" style="width:60px;padding:0"></label></div>`;
   }
   return '<small class="hint">Most semmi nincs adásban: az OBS-forrás átlátszó marad. Kattints a fenti gombok egyikére.</small>';
 }
@@ -50,14 +51,15 @@ function readOptions() {
     S.leaderStats = ticked('lStat');
     const c = {}; for (const e of document.querySelectorAll('.lColor')) if (e.value && e.value.toLowerCase() !== LEADER_COLOR_DEFAULTS[e.dataset.k]) c[e.dataset.k] = e.value.toLowerCase();
     S.leaderColors = { ...S.leaderColors, ...c }; for (const e of document.querySelectorAll('.lColor')) if (e.value.toLowerCase() === LEADER_COLOR_DEFAULTS[e.dataset.k]) delete S.leaderColors[e.dataset.k];
-    S.leaderOutlineOn = !!$('lOutlineOn')?.checked; S.leaderShadowOn = !!$('lShadowOn')?.checked; S.leaderShadowSize = Number($('lShadowSize')?.value ?? S.leaderShadowSize);
+    S.leaderOutlineOn = !!$('lOutlineOn')?.checked; S.leaderOutlineSize = Number($('lOutlineSize')?.value ?? S.leaderOutlineSize); S.leaderShadowOn = !!$('lShadowOn')?.checked; S.leaderShadowSize = Number($('lShadowSize')?.value ?? S.leaderShadowSize);
   }
   if (S.graphic === 'livestat') {
     S.side = $('side')?.value || S.side; S.player = $('player')?.value || S.player; S.corner = $('corner')?.value || S.corner;
     const v = $('variant')?.value; S.stats = v ? liveKeys(v) : ticked('pStat');
+    S.statOutlineOn = !!$('sOutlineOn')?.checked; S.statOutlineSize = Number($('sOutlineSize')?.value ?? S.statOutlineSize); S.statOutlineColor = normHex($('sOutlineColor')?.value) || '#ffffff';
   }
 }
-const payload = () => ({ graphic: S.graphic, side: S.side, player: S.player || undefined, corner: S.corner || undefined, stats: S.stats, teamStats: S.teamStats, leaderStats: S.leaderStats, leaderColors: S.leaderColors, leaderOutlineOn: S.leaderOutlineOn, leaderShadowOn: S.leaderShadowOn, leaderShadowSize: S.leaderShadowSize, teamLook: S.teamLook });
+const payload = () => ({ graphic: S.graphic, side: S.side, player: S.player || undefined, corner: S.corner || undefined, stats: S.stats, teamStats: S.teamStats, leaderStats: S.leaderStats, leaderColors: S.leaderColors, leaderOutlineOn: S.leaderOutlineOn, leaderOutlineSize: S.leaderOutlineSize, statOutlineOn: S.statOutlineOn, statOutlineSize: S.statOutlineSize, statOutlineColor: S.statOutlineColor, leaderShadowOn: S.leaderShadowOn, leaderShadowSize: S.leaderShadowSize, teamLook: S.teamLook });
 
 /** The choice goes to the server (a moment after the last click); the OBS overlay and the preview below pick it up by themselves. */
 function pushSoon() { clearTimeout(pushTimer); pushTimer = setTimeout(push, 250); }
@@ -113,12 +115,12 @@ async function loadState(game) {
     if (!(j.rev > 0)) { S.graphic = 'liveteam'; firstPick = true; return; } // nothing was ever put on air for this game: the team comparison is the default (owner 2026-11-27)
     S.graphic = n.graphic; S.side = n.live.side; S.player = n.live.player || ''; S.corner = n.live.corner || '';
     S.stats = n.live.stats || []; S.teamStats = n.live.teamStats || []; S.leaderStats = n.live.leaderStats || [];
-    S.leaderColors = n.live.leaderColors || {}; S.leaderOutlineOn = n.live.leaderOutlineOn !== false; S.leaderShadowOn = n.live.leaderShadowOn !== false; S.leaderShadowSize = n.live.leaderShadowSize ?? LEADER_SHADOW_DEFAULT; S.teamLook = n.live.teamLook || 'outline';
+    S.leaderColors = n.live.leaderColors || {}; S.leaderOutlineOn = n.live.leaderOutlineOn !== false; S.leaderOutlineSize = n.live.leaderOutlineSize ?? photoOutlineSize(); S.statOutlineOn = n.live.statOutlineOn === true; S.statOutlineSize = n.live.statOutlineSize ?? photoOutlineSize(); S.statOutlineColor = n.live.statOutlineColor || '#ffffff'; S.leaderShadowOn = n.live.leaderShadowOn !== false; S.leaderShadowSize = n.live.leaderShadowSize ?? LEADER_SHADOW_DEFAULT; S.teamLook = n.live.teamLook || 'outline';
   } catch { /* offline: start from nothing */ }
 }
 async function loadGame() {
   const game = gameCode($('game').value), seq = ++loadSeq;
-  S.players = []; S.teams = null; S.game = game; if (S.game !== lastGame) { S.graphic = 'off'; S.side = 'home'; S.player = ''; S.corner = ''; S.stats = []; S.teamStats = []; S.leaderStats = []; S.leaderColors = {}; S.leaderOutlineOn = true; S.leaderShadowOn = true; S.leaderShadowSize = LEADER_SHADOW_DEFAULT; S.teamLook = 'outline'; lastGame = game; }
+  S.players = []; S.teams = null; S.game = game; if (S.game !== lastGame) { S.graphic = 'off'; S.side = 'home'; S.player = ''; S.corner = ''; S.stats = []; S.teamStats = []; S.leaderStats = []; S.leaderColors = {}; S.leaderOutlineOn = true; S.leaderOutlineSize = photoOutlineSize(); S.statOutlineOn = false; S.statOutlineSize = photoOutlineSize(); S.statOutlineColor = '#ffffff'; S.leaderShadowOn = true; S.leaderShadowSize = LEADER_SHADOW_DEFAULT; S.teamLook = 'outline'; lastGame = game; }
   ls.set('nbia.live.game', $('game').value); ls.set('nbia.live.token', $('token').value.trim());
   if (!game) { $('gameInfo').textContent = ''; S.graphic = 'off'; return refreshView(); }
   $('gameInfo').textContent = 'Betöltés…';
@@ -153,7 +155,9 @@ $('opts').addEventListener('change', e => {
 });
 $('opts').addEventListener('input', e => { // the slider and the colour pickers act while they are moved (pushes are debounced)
   if (e.target.id === 'lShadowSize') $('lShadowOut').textContent = e.target.value;
-  if (e.target.id === 'lShadowSize' || e.target.classList.contains('lColor')) { touchSeq++; readOptions(); pushSoon(); }
+  if (e.target.id === 'lOutlineSize') $('lOutlineOut').textContent = e.target.value;
+  if (e.target.id === 'sOutlineSize') $('sOutlineOut').textContent = e.target.value;
+  if (['lShadowSize', 'lOutlineSize', 'sOutlineSize', 'sOutlineColor'].includes(e.target.id) || e.target.classList.contains('lColor')) { touchSeq++; readOptions(); pushSoon(); }
 });
 $('opts').addEventListener('click', e => { if (e.target.id === 'lReset') { touchSeq++; S.leaderColors = {}; $('opts').innerHTML = optionsHtml(); pushSoon(); } });
 $('game').onchange = loadGame;

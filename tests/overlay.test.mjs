@@ -58,6 +58,10 @@ test('on-air look options: hex colours, outline / shadow switches and the shadow
   const d = normOnAir({ graphic: 'liveleaders', leaderOutlineOn: true, leaderShadowSize: -5, teamLook: 'weird', leaderColors: {} });
   assert.equal(d.live.leaderOutlineOn, undefined, 'defaults stay out'); assert.equal(d.live.leaderShadowSize, 0); assert.equal(d.live.teamLook, undefined); assert.equal(d.live.leaderColors, undefined);
   assert.equal(normOnAir({ graphic: 'liveleaders', leaderShadowSize: 'abc' }).live.leaderShadowSize, undefined);
+  const po = normOnAir({ graphic: 'liveleaders', leaderOutlineSize: 99, statOutlineOn: true, statOutlineSize: '6', statOutlineColor: '#FFCC00' }).live;
+  assert.equal(po.leaderOutlineSize, 12, 'outline thickness clamped to 0–12'); assert.equal(po.statOutlineOn, true); assert.equal(po.statOutlineSize, 6); assert.equal(po.statOutlineColor, '#ffcc00');
+  const pd = normOnAir({ graphic: 'livestat', statOutlineOn: false, statOutlineColor: 'red', leaderOutlineSize: 'abc' }).live;
+  assert.equal(pd.statOutlineOn, undefined, 'default (off) stays out'); assert.equal(pd.statOutlineColor, undefined, 'a bad colour is dropped'); assert.equal(pd.leaderOutlineSize, undefined);
 });
 
 test('category links: one link per live graphic of a game (game + graphic + key only), parsed back as a "show" link', async () => {

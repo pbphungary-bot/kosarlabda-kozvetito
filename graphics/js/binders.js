@@ -667,7 +667,7 @@ export function bindLiveStat(store, lg, game, sel = {}, photoIds = new Set()) {
   if (!game || !p) { v.name = field(null, src); return v; }
   v.name = liveNameField(store, lg, teamId, p);
   v.logo = teamId ? logo(lg, teamId) : { src: '', source: 'A klub logója nem található' };
-  v.photo = photoIds.has(p.code) ? { src: `photo/${p.code}`, source: 'Hunbasket fotó (a keretgrafikáéval azonos)' } : { src: 'photo/none', source: 'Ehhez a játékoshoz nincs letöltött hivatalos fotó: a Hunbasket szürke helyőrzője (mint a kereten)' }; // never a made-up photo: the grey unknown-player silhouette, as on the rosters
+  v.photo = photoIds.has(p.code) ? { src: `photo/${p.code}`, source: 'Hunbasket fotó (a keretgrafikáéval azonos)' } : { src: 'photo/none', source: 'Ehhez a játékoshoz nincs letöltött hivatalos fotó: a Hunbasket szürke helyőrzője (mint a kereten)' }; const os = photoOutlineSize(sel.statOutlineSize); if (sel.statOutlineOn === true && os > 0) v.photo.outline = { size: os, color: normHex(sel.statOutlineColor) || '#ffffff' }; // optional outline around the picture (off by default, adjustable: owner 2026-11-29); never a made-up photo: the grey unknown-player silhouette, as on the rosters
   const st = p.stat; // (no status line under the name: the broadcast's own score bug shows the score and the period)
   const D = liveDims(Array.isArray(sel.stats) && sel.stats.length ? sel.stats : sel.variant), big = D.val, small = Math.round(big * 2 / 3);
   const cells = liveCellFns(p);
@@ -709,7 +709,7 @@ export function bindLiveTeam(store, lg, game, sel = {}) {
   const v = liveHeaderValues(store, lg, game, sel), when = sel.fetchedAt ? ` – frissítve: ${sel.fetchedAt}` : '', src = LIVE_SRC + when;
   if (!game) return v;
   const C = LIVE_TEAM_COLORS, T = { home: game.teams.home, away: game.teams.away };
-  const big = 40 * liveTeamSize(sel.teamStats).scale, small = Math.round(big * 2 / 3 * 100) / 100, mk = (m, a) => ({ m, a, pct: a > 0 ? m / a : null });
+  const TS = liveTeamSize(sel.teamStats), big = 40 * TS.font * TS.scale, small = Math.round(big * 2 / 3 * 100) / 100, mk = (m, a) => ({ m, a, pct: a > 0 ? m / a : null });
   const val = (side, k) => {
     const t = T[side].team;
     switch (k) {
@@ -744,6 +744,9 @@ export function normHex(s) {
   const h = m[1].length === 3 ? m[1].split('').map(c => c + c).join('') : m[1];
   return '#' + h.toLowerCase();
 }
+export const PHOTO_OUTLINE_DEFAULT = 3, PHOTO_OUTLINE_MAX = 12; // px: the outline around the player photos (owner 2026-11-29: adjustable, also on the single-player graphic)
+/** The outline size of a photo from a setting: a number clamped to 0–12 px, the default when it is missing or not a number; 0 = no outline. */
+export const photoOutlineSize = (v, def = PHOTO_OUTLINE_DEFAULT) => { const n = Number(v); return v === '' || v == null || !Number.isFinite(n) ? def : Math.min(PHOTO_OUTLINE_MAX, Math.max(0, n)); };
 export const LEADER_SHADOW_DEFAULT = 12; // blur in px; the offset follows it (a quarter right, a third down)
 /** Soft shadow behind the player photos with an adjustable size (owner 2026-11-25); 0 = no shadow. */
 export const leaderShadow = size => (size > 0 ? { color: 'rgba(0,0,0,0.65)', blur: size, dx: Math.round(size * 0.25), dy: Math.round(size * 0.33) } : null);
@@ -772,7 +775,7 @@ export function bindLiveLeaders(store, lg, game, sel = {}, photoIds = new Set())
     const id = `${side === 'home' ? 'h' : 'a'}${i}`, p = sides[side][i];
     if (!p) { v[`${id}.name`] = { text: '', source: 'Nincs ennyi pályára lépett játékos' }; v[`${id}.photo`] = { src: '', source: '' }; continue; }
     v[`${id}.name`] = { ...liveNameField(store, lg, tids[side], p), color: CL.name };
-    v[`${id}.photo`] = { src: photoIds.has(p.code) ? `photo/${p.code}` : 'photo/none', outline: sel.leaderOutlineOn === false ? null : { size: 3, color: CL.outline }, shadow: sel.leaderShadowOn === false ? null : leaderShadow(Number.isFinite(Number(sel.leaderShadowSize)) && sel.leaderShadowSize !== '' && sel.leaderShadowSize != null ? Math.min(40, Math.max(0, Number(sel.leaderShadowSize))) : LEADER_SHADOW_DEFAULT), source: photoIds.has(p.code) ? 'Hunbasket fotó (a keretgrafikáéval azonos)' : 'Ehhez a játékoshoz nincs letöltött hivatalos fotó: a Hunbasket szürke helyőrzője' };
+    v[`${id}.photo`] = { src: photoIds.has(p.code) ? `photo/${p.code}` : 'photo/none', outline: sel.leaderOutlineOn === false || photoOutlineSize(sel.leaderOutlineSize) <= 0 ? null : { size: photoOutlineSize(sel.leaderOutlineSize), color: CL.outline }, shadow: sel.leaderShadowOn === false ? null : leaderShadow(Number.isFinite(Number(sel.leaderShadowSize)) && sel.leaderShadowSize !== '' && sel.leaderShadowSize != null ? Math.min(40, Math.max(0, Number(sel.leaderShadowSize))) : LEADER_SHADOW_DEFAULT), source: photoIds.has(p.code) ? 'Hunbasket fotó (a keretgrafikáéval azonos)' : 'Ehhez a játékoshoz nincs letöltött hivatalos fotó: a Hunbasket szürke helyőrzője' };
   }
   return v;
 }

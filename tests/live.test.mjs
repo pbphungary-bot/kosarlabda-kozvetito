@@ -193,6 +193,12 @@ test('live team comparison: quarter points add up to the score, team totals, bet
   assert.equal(v['r0.h'].text, `${t.fg3m}/${t.fg3a} (${Math.round(100 * t.fg3m / t.fg3a)}%)`);
   assert.deepEqual(v['r0.h'].runs.map(r => r.text), [`${t.fg3m}/${t.fg3a}`, ` (${Math.round(100 * t.fg3m / t.fg3a)}%)`]);
   assert.equal(v['r0.h'].runs[1].size, Math.round(40 * liveTeamSize(['fg3', 'reb', 'tov']).scale * 2 / 3 * 100) / 100, '2/3 of the (scaled) figures');
+  // more than 9 stats (owner 2026-11-29: the figures stuck out of their boxes): rows get narrower, so the type shrinks in the same proportion
+  const k9 = LIVE_TEAM_STATS.slice(0, 9).map(x => x.key), k12 = LIVE_TEAM_STATS.slice(0, 12).map(x => x.key);
+  assert.equal(liveTeamSize(k9).font, 1, 'up to 9 stats: unchanged'); assert.equal(liveTeamSize(k12).font, 0.8, 'from 10 stats: 40 / 50 of the type');
+  const t12 = LIVE_TEAM_BUILDERS['liveteam-women'](k12), e12 = id => t12.elements.find(e => e.id === id), S12 = liveTeamSize(k12);
+  assert.ok(Math.abs(e12('r0.h').size - 40 * 0.8 * S12.scale) < 1e-9 && Math.abs(e12('r0.label').size - 30 * 0.8 * S12.scale) < 1e-9, 'figures and names scaled with the rows');
+  const bx = e12('r0.h.box').box; assert.ok(e12('r0.h').size <= bx[3], 'the figures are never taller than their box');
   assert.equal(v.time.text, 'VÉGE');
   assert.equal(v['r1.h'].text, String(t.reb)); assert.equal(v['r1.a'].text, String(a.reb));
   const homeBetterReb = t.reb > a.reb;
@@ -250,6 +256,14 @@ test('live three leaders: the three best VAL of each team are chosen, VAL is onl
   assert.deepEqual(v['h0.photo'].outline, { size: 3, color: '#ffffff' }, 'photos get a 3 px outline, white by default');
   assert.deepEqual(bindLiveLeaders(store, 'women', g, { leaderColors: { outline: '#ffcc00' } }, ids)['h0.photo'].outline, { size: 3, color: '#ffcc00' }, 'outline colour by hex');
   assert.equal(bindLiveLeaders(store, 'women', g, { leaderOutlineOn: false }, ids)['h0.photo'].outline, null, 'outline can be switched off');
+  assert.deepEqual(bindLiveLeaders(store, 'women', g, { leaderOutlineSize: 8 }, ids)['h0.photo'].outline, { size: 8, color: '#ffffff' }, 'adjustable outline thickness (owner 2026-11-29)');
+  assert.equal(bindLiveLeaders(store, 'women', g, { leaderOutlineSize: 0 }, ids)['h0.photo'].outline, null, 'thickness 0 = no outline');
+  assert.equal(bindLiveLeaders(store, 'women', g, { leaderOutlineSize: 99 }, ids)['h0.photo'].outline.size, 12, 'clamped to 12 px'); assert.equal(bindLiveLeaders(store, 'women', g, { leaderOutlineSize: 'abc' }, ids)['h0.photo'].outline.size, 3, 'not a number: the default 3 px');
+  const so = bindLiveStat(store, 'women', g, { side: 'home', variant: 'basic' }, ids);
+  assert.equal(so.photo.outline, undefined, 'single-player graphic: no outline by default (as approved)');
+  assert.deepEqual(bindLiveStat(store, 'women', g, { side: 'home', variant: 'basic', statOutlineOn: true }, ids).photo.outline, { size: 3, color: '#ffffff' }, 'switched on: 3 px white');
+  assert.deepEqual(bindLiveStat(store, 'women', g, { side: 'home', variant: 'basic', statOutlineOn: true, statOutlineSize: 7, statOutlineColor: '#ffcc00' }, ids).photo.outline, { size: 7, color: '#ffcc00' }, 'size and colour adjustable');
+  assert.equal(bindLiveStat(store, 'women', g, { side: 'home', variant: 'basic', statOutlineOn: true, statOutlineSize: 0 }, ids).photo.outline, undefined, 'size 0 = none');
   assert.equal(v['h0.photo'].shadow.blur, 12, 'a soft shadow behind the photos by default');
   assert.deepEqual(bindLiveLeaders(store, 'women', g, { leaderShadowSize: 30 }, ids)['h0.photo'].shadow, { color: 'rgba(0,0,0,0.65)', blur: 30, dx: 8, dy: 10 }, 'adjustable shadow size');
   assert.equal(bindLiveLeaders(store, 'women', g, { leaderShadowSize: 0 }, ids)['h0.photo'].shadow, null, 'size 0 = no shadow'); assert.equal(bindLiveLeaders(store, 'women', g, { leaderShadowSize: 999 }, ids)['h0.photo'].shadow.blur, 40, 'capped at 40'); assert.equal(leaderShadow(12).dy, 4); assert.equal(bindLiveLeaders(store, 'women', g, { leaderShadowOn: false }, ids)['h0.photo'].shadow, null, 'shadow can be switched off');
