@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun",
  "season": "x2627",
- "updated_at": "2026-11-29T16:59:44.261426+00:00",
+ "updated_at": "2026-11-29T23:12:10.834657+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135471": {
    "home": "KSC Szekszárd",
@@ -533,8 +533,12 @@
    "home": "KSC Szekszárd",
    "away": "ETO Basket",
    "venue": "Szekszárdi Szabadidőközpont",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Földházi Tamás Péter",
+    "Varga-Záray Katalin",
+    "Minár László Balázs"
+   ],
+   "controller": "Missura Gábor Jenő"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135589": {
    "home": "Vasas Akadémia",
