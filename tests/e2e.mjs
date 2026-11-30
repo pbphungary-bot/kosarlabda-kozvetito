@@ -1943,6 +1943,7 @@ try {
     await wp.click('details[data-key=title] > summary');
     assert.equal(await wp.isVisible('#line1'), false, 'a closed section hides its fields');
     await wp.click('details[data-key=sizes] > summary'); assert.equal(await wp.isVisible('#plateWPx'), true);
+    await wp.waitForFunction(() => { try { const o = JSON.parse(localStorage.getItem('nbia.webshop.open') || '{}'); return o.sizes === true && o.title === false; } catch (e) { return false; } }, null, { timeout: 15000 }); // the state is saved when the toggle event fires
     await wp.reload(); await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 });
     assert.equal(await wp.isVisible('#line1'), false, 'the closed state is remembered');
     assert.equal(await wp.isVisible('#plateWPx'), true, 'and so is the open one');
