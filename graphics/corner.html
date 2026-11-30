@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarok betét</title>
+<link rel="stylesheet" href="css/studio.css">
+<style>
+  body { max-width: 1500px; margin: 0 auto; padding: 18px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .layout { display: grid; grid-template-columns: 380px 1fr; gap: 16px; align-items: start; }
+  .box { background: var(--panel, #1b2129); border-radius: 8px; padding: 12px 14px; margin: 0 0 12px; }
+  .box h2 { font-size: 15px; margin: 0 0 8px; }
+  .box > summary { cursor: pointer; list-style: none; }
+  .box > summary::-webkit-details-marker { display: none; }
+  .box > summary h2 { display: inline; }
+  .box > summary::before { content: '▾'; display: inline-block; width: 1.1em; color: var(--muted, #8a93a0); }
+  .box:not([open]) > summary::before { content: '▸'; }
+  .box[open] > summary { margin-bottom: 8px; }
+  .box .hint, .page-hint, .exportnote { font-size: 11px; line-height: 1.35; color: var(--muted, #8a93a0); }
+  .exportnote summary { cursor: pointer; font-size: 12px; }
+  .tools { display: flex; gap: 6px; margin: 0 0 10px; }
+  .tools button { font-size: 12px; padding: 3px 9px; }
+  .sticky { position: sticky; top: 10px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  .row label { display: inline-flex; flex-direction: row; gap: 6px; align-items: center; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  input[type=number] { width: 76px; }
+  input[type=text] { width: 100%; }
+  input.hexT { width: 84px; font-family: monospace; }
+  .hex { display: inline-flex; gap: 4px; align-items: center; }
+  .hex input[type=color] { width: 36px; height: 26px; padding: 0; }
+  .hex input.bad { outline: 2px solid #ff6b5e; }
+  .qrmake { display: flex; gap: 6px; align-items: center; margin: 6px 0; } .qrmake input { flex: 1; min-width: 0; }
+  #stage { width: 100%; max-width: 960px; aspect-ratio: 16 / 9; position: relative; overflow: hidden; border-radius: 6px;
+    background: repeating-conic-gradient(#8a8f96 0% 25%, #6c7178 0% 50%) 0 0 / 24px 24px; }
+  #stage[data-bg=magenta] { background: #ff00ff; }
+  #stage[data-bg=green] { background: #00b140; }
+  #c { width: 100%; height: 100%; display: block; }
+  .warn { color: #ffb4a8; min-height: 1.2em; }
+  .status { color: #ffd479; min-height: 1.2em; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>Sarok betét – cím, és alatta kép / QR-kód / videó</h1>
+<p class="page-hint">Egy sarokba ülő doboz: felül a <b>címsor</b> (szöveg vagy kép), alatta a <b>kép, QR-kód vagy videó</b>. Előbb a címsor úszik be, majd a panel legördül belőle, a végén visszagördül. A doboz színe egyszínű vagy <b>színátmenet</b>, hex kóddal. Bármelyik sarokba tehető, és kiválasztható, melyik oldalról jöjjön be. A beállítások ebben a böngészőben megmaradnak. A kész animációt <b>videóként</b> vagy <b>PNG-kockaként</b> mentheted.</p>
+<div class="layout">
+  <div>
+    <div class="tools"><button type="button" id="openAll" class="ghost">Mind kinyit</button><button type="button" id="closeAll" class="ghost">Mind bezár</button></div>
+    <details class="box" data-key="title" open>
+      <summary><h2>Címsor</h2></summary>
+      <div class="row"><label><input type="radio" name="tMode" value="text"> Szöveg</label><label><input type="radio" name="tMode" value="image"> Kép</label></div>
+      <div id="titleText">
+        <div class="grid2"><label>Nagy sor<input type="text" id="line1"></label><label>Kis sor (elhagyható)<input type="text" id="line2"></label></div>
+        <div class="row"><label>Nagy sor színe <span class="hex"><input type="color" id="c1"><input type="text" id="c1T" class="hexT" maxlength="7" placeholder="#rrggbb"></span></label></div>
+        <div class="row"><label>Kis sor színe <span class="hex"><input type="color" id="c2"><input type="text" id="c2T" class="hexT" maxlength="7" placeholder="#rrggbb"></span></label></div>
+      </div>
+      <div id="titleImg" hidden>
+        <div class="row"><label>Címkép <input type="file" id="titleImage" accept="image/*"></label><button id="clearTitleImg">Törlés</button></div>
+      </div>
+    </details>
+    <details class="box" data-key="content" open>
+      <summary><h2>Kép / QR-kód / videó</h2></summary>
+      <div class="row"><label><input type="radio" name="kind" value="qr"> QR-kód</label><label><input type="radio" name="kind" value="image"> Kép</label><label><input type="radio" name="kind" value="video"> Videó</label></div>
+      <div id="kQr">
+        <div class="qrmake"><input type="text" id="qrUrl" placeholder="Link (pl. https://hunbasket.hu/webshop) – ebből készül a QR-kód" autocomplete="off" spellcheck="false"><button type="button" id="qrMake" class="primary">QR-kód készítése</button></div>
+        <div class="row"><label>vagy kész QR-kód képe <input type="file" id="qrFile" accept="image/*"></label></div>
+        <small class="hint">A kód a böngészőben készül, nem megy el sehova. Mindig próbáld ki telefonnal a kész képet.</small>
+      </div>
+      <div id="kImage" hidden><div class="row"><label>Kép <input type="file" id="imgFile" accept="image/*"></label></div></div>
+      <div id="kVideo" hidden>
+        <div class="row"><label>Videó (hang nélkül, legfeljebb 80 MB) <input type="file" id="vidFile" accept="video/*"></label></div>
+        <small class="hint">A videó első képén áll, amíg a doboz kinyílik; akkor indul, amikor teljesen kinyílt; a végén az utolsó képen marad, és csak ezután gördül vissza a doboz.</small>
+      </div>
+      <div class="row" id="fitRow"><label>Illesztés <select id="fit"><option value="contain">Az egész kép látszik</option><option value="cover">Kitölti a panelt</option></select></label><button id="clearContent">Törlés</button></div>
+      <div id="contentName" class="hint"></div>
+    </details>
+    <details class="box" data-key="color" open>
+      <summary><h2>Doboz színe</h2></summary>
+      <div class="row"><label><input type="radio" name="fillMode" value="solid"> Egyszínű</label><label><input type="radio" name="fillMode" value="gradient"> Színátmenet</label></div>
+      <div class="row"><label>1. szín <span class="hex"><input type="color" id="f1"><input type="text" id="f1T" class="hexT" maxlength="7" placeholder="#rrggbb"></span></label></div>
+      <div class="row" id="grad2"><label>2. szín <span class="hex"><input type="color" id="f2"><input type="text" id="f2T" class="hexT" maxlength="7" placeholder="#rrggbb"></span></label><label>irány ° <input type="number" id="fAngle" min="0" max="360" step="15" title="0 = felfelé, 90 = jobbra, 180 = lefelé"></label></div>
+      <div class="row"><label>átlátszatlanság % <input type="number" id="fillA" min="0" max="100" step="10"></label></div>
+      <div class="row"><label>Panel hátterének színe <span class="hex"><input type="color" id="pBg"><input type="text" id="pBgT" class="hexT" maxlength="7" placeholder="#rrggbb"></span></label><label>átlátszatlanság % <input type="number" id="pBgA" min="0" max="100" step="10"></label></div>
+      <small class="hint">A hex kód 3 vagy 6 jegyű lehet (pl. #1c2bb8 vagy #fff). Hibás kód esetén a mező pirosan keretezett, és az előző szín marad.</small>
+    </details>
+    <details class="box" data-key="size" open>
+      <summary><h2>Méret</h2></summary>
+      <div class="row"><label>Az egész mérete % <input type="number" id="scale" min="10" max="500" step="5"></label></div>
+      <div class="row"><label>szélesség px <input type="number" id="wPx" step="10"></label><label>magasság px <input type="number" id="hPx" step="10"></label><label class="chk" title="Ha be van jelölve, a szélesség vagy a magasság átírásakor a másik is arányosan változik"><input type="checkbox" id="lock"> arányos</label></div>
+      <div class="row"><label>címsor magassága px <input type="number" id="hhPx" step="5"></label><label>keret a panel körül px <input type="number" id="pad" min="0" max="60" step="1"></label><label>lekerekítés px <input type="number" id="radius" min="0" max="80" step="2"></label></div>
+      <small class="hint">A szélesség és a magasság alapból külön állítható; az <b>arányos</b> jelölővel a másik is követi. A magasság = címsor + panel. Az <b>Az egész mérete %</b> mindent együtt méretez a sarok körül.</small>
+    </details>
+    <details class="box" data-key="place" open>
+      <summary><h2>Hely és mozgás</h2></summary>
+      <div class="row"><label>Sarok <select id="corner"><option value="bl">Bal alsó</option><option value="br">Jobb alsó</option><option value="tl">Bal felső</option><option value="tr">Jobb felső</option></select></label>
+        <label>Honnan jön be <select id="from"></select></label></div>
+      <div class="row"><label>távolság a széltől px <input type="number" id="mx" step="5"></label><label>a másik szélről px <input type="number" id="my" step="5"></label></div>
+      <div class="row"><label>Nyitva marad (mp) <input type="number" id="hold" step="0.5" min="0.5" placeholder="auto"></label></div>
+      <small class="hint" id="lenInfo"></small>
+    </details>
+    <button id="reset">Mindent alaphelyzetbe</button>
+  </div>
+  <div class="sticky">
+    <div id="stage" data-bg="checker"><canvas id="c" width="1920" height="1080"></canvas></div>
+    <div class="row">
+      <button id="play" class="primary">Szünet</button>
+      <input type="range" id="seek" min="0" max="20" step="0.04" value="0" style="flex:1; min-width:200px">
+      <span id="time" class="hint"></span>
+    </div>
+    <div class="row">
+      <label>Előnézet háttere <select id="bgView"><option value="checker">Átlátszó (sakktábla)</option><option value="magenta">Magenta</option><option value="green">Zöld</option></select></label>
+      <label>Videó háttere <select id="keyBg"><option value="transparent">Átlátszó (WebM, OBS-hez)</option><option value="magenta">Magenta (kulcsolható)</option><option value="green">Zöld (kulcsolható)</option></select></label>
+      <button id="video" class="primary">Videó mentése (1 kör)</button>
+      <button id="png">PNG-kocka (átlátszó)</button>
+    </div>
+    <div id="status" class="status"></div>
+    <div id="warn" class="warn"></div>
+    <details class="exportnote"><summary>A videó mentéséről</summary><div><b>Magenta / zöld háttér:</b> a videót a böngésző <b>kocka-kockánként számolja ki</b> (MP4, pontosan 60 kép/mp, szaggatásmentes, a gép sebességétől függetlenül). Az <b>átlátszó</b> videó VP9 WebM (60 kép/mp, hang nélkül): az OBS-ben Média forrásként vagy Böngésző forrásként teheted be, a háttér átlátszó marad. Ezt csak a Chrome / Edge tudja menteni, valós időben veszi fel (pont a videó hosszáig tart).</div></details>
+  </div>
+</div>
+<script type="module" src="js/corner.js"></script>
+</body>
+</html>
