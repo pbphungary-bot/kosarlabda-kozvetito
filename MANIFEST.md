@@ -32,6 +32,7 @@ Basketball commentator tool for the Hungarian NB I/A (men + women, always separa
 ## 2. Where we stopped (2026-11-30)
 - **Merged on `main` (owner's session of 2026-11-30, PRs #72–#74):** the **admin-key lock** of the team comparison look (one global look on the server, `/live-config`, only the owner's admin link changes it; the central computer needs a restart to get it); the stat numbers of the team comparison get a **1.5 px outline in their box's colour** (black on a tie) in the `outline` and the see-through `clear` look; the header's **big score boxes have no fill** (court shows through).
 - **Version stamp + admin "Frissítés most" button (2026-11-30, owner's choice of the update ideas):** built, see `docs/live-system.md` 5d; the central computer needs one manual restart to get it; the `clear` look is still undecided (owner has not tested it yet).
+- **Webshop interface review (2026-11-30, owner's session):** see `docs/graphics.md` Webshop "Round 4"; awaiting the owner's check on a real machine (smoothness of the transparent real-time WebM is still machine-dependent; the key-colour MP4 is frame-exact).
 - **Docs split (2026-11-30):** `MANIFEST.md` and `CLAUDE.md` were cut down to a front page; nothing was deleted, everything moved to `docs/`.
 - **Next real test (not done yet):** a live game in OBS from the fixed link on the central Windows computer with the newest version. The central computer must be restarted to get any update (`docs/live-system.md`, section 5d).
 - **Awaiting the owner:** `soft` / `clear` team looks (the owner uses `clear`; approve → mark LOCKED), the `numbers` look (experiment), Webshop insert (REVIEW), `livestat` (REVIEW), older REVIEW rows in `docs/graphics.md`; rotate the Cloudflare tunnel token (pasted into a chat once) when no broadcast runs.
@@ -41,7 +42,7 @@ Basketball commentator tool for the Hungarian NB I/A (men + women, always separa
 
 ## 3. What exists and its status (one line each)
 - **Studio graphics (20 per league), `docs/graphics.md`:** LOCKED: Intro, Csapatstatisztika (player table), Forma (+ two teams), Egymás ellen (look), Extra, live team comparison, live three leaders. REVIEW: Csapatok összevetése, Kulcsjátékosok, Eredmények / Menetrend, Játékos-különleges, Keret (táblás / fotókkal), Következik, live player insert, Vezetőedző nyilatkozata (coach), Játékvezetők.
-- **Webshop insert** (`graphics/webshop.html`): REVIEW (animated, MP4 / transparent WebM export).
+- **Webshop insert** (`graphics/webshop.html`): REVIEW (animated, MP4 / transparent WebM export). Round 4 (2026-11-30): closeable sections, sticky preview, width/height unlinked, QR from a typed link, video holds first frame → plays when the phone has arrived → holds last frame → phone leaves.
 - **Live on air (OBS), `docs/live-system.md`:** built and running; one fixed link per game + one per live graphic, the builder `graphics/live.html` is the on-air controller, the team comparison look is the owner's global setting (admin link); first real OBS test on a live game still pending.
 - **Közvetítőhub, `docs/dashboard.md`:** LOCKED: Menetrend, Csapatok tab; REVIEW: Meccslap, logo line; mobile PARKED.
 - **Data, `docs/data.md`:** Hunbasket primary, FullField Excel override, collectors in GitHub Actions; nothing is invented, freshness shown.

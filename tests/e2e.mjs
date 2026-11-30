@@ -1785,7 +1785,7 @@ try {
     const f = (name, c) => ({ name, mimeType: 'image/png', buffer: solid(...c) });
     const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
     const wp = await wctx.newPage(); wp.on('dialog', d => d.accept()); await wp.goto(`${URL}/graphics/webshop.html`);
-    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 });
+    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
     const px = (t, x, y) => wp.evaluate(([t, x, y]) => Array.from(window.__webshop.draw(t, null).getContext('2d').getImageData(x, y, 1, 1).data), [t, x, y]);
     const near = (a, b, tol = 12) => a.every((v, i) => Math.abs(v - b[i]) <= tol);
     const total = await wp.evaluate(() => window.__webshop.total());
@@ -1814,7 +1814,7 @@ try {
     assert.ok(await wp.evaluate(() => window.__webshop.state().phone.ang === 0), 'sliding phone stays front-on');
     await wp.selectOption('#motion', 'rotate');
     // everything is remembered after a reload
-    await wp.reload(); await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 });
+    await wp.reload(); await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
     const kept = await wp.evaluate(() => { const c = window.__webshop.config(); return [c.photos.length, !!c.qr.image, c.title.mode, c.motion]; });
     assert.deepEqual(kept, [2, true, 'image', 'rotate'], 'photos, QR and title survive a reload');
     await wp.click('#reset'); // confirm dialog
@@ -1875,7 +1875,7 @@ try {
   await check('Webshop insert: a short video among the photos, a size per element, a fixed total length', async () => {
     const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
     const wp = await wctx.newPage(); wp.on('dialog', d => d.accept()); await wp.goto(`${URL}/graphics/webshop.html`);
-    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 });
+    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
     const px = (t, x, y) => wp.evaluate(([t, x, y]) => Array.from(window.__webshop.draw(t, null).getContext('2d').getImageData(x, y, 1, 1).data), [t, x, y]);
     // a photo and a video in one box, in the order chosen
     await wp.setInputFiles('#photoFiles', [path.join(ROOT, 'tests/fixtures/img/extra-photo.jpg'), path.join(ROOT, 'tests/fixtures/img/clip.webm')]);
@@ -1903,14 +1903,14 @@ try {
     await wp.evaluate(() => window.__webshop.seek(3));
     assert.equal((await px(3, 430, 222))[3], 0, 'default plate: nothing at x 430');
     assert.equal((await px(3, 244, 310))[3], 255, 'default: the QR tile starts at y 298');
-    await wp.fill('#sPlate', '120');
-    await wp.waitForFunction(() => Math.abs(window.__webshop.config().plateW - 411.6) < 0.2, null, { timeout: 15000 });
-    assert.equal((await px(3, 430, 222))[3], 255, 'a 120 % plate reaches x 430');
+    await wp.fill('#plateWPx', '412'); await wp.fill('#plateHPx', '138');
+    await wp.waitForFunction(() => window.__webshop.config().plateW === 412 && window.__webshop.config().plateH === 138, null, { timeout: 15000 });
+    assert.equal((await px(3, 430, 222))[3], 255, 'a 412 px wide plate reaches x 430');
     assert.equal((await px(3, 244, 310))[3], 0, 'the QR tile moved down (the column re-stacks)');
-    await wp.fill('#sPlate', '100'); await wp.fill('#sQr', '50'); await wp.fill('#sPhone', '50');
+    await wp.fill('#plateWPx', '343'); await wp.fill('#phoneWPx', '119'); await wp.fill('#phoneHPx', '238');
     await wp.waitForFunction(() => Math.round(window.__webshop.config().phoneW) === 119 && Math.round(window.__webshop.config().phoneH) === 238, null, { timeout: 15000 });
     // the settings and the video survive a reload (the video file is kept in the browser's IndexedDB)
-    await wp.reload(); await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 });
+    await wp.reload(); await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
     await wp.waitForFunction(() => { const c = window.__webshop.config(); return c.photos.length === 2 && c.photos[1].kind === 'video' && window.__webshop.videoReady(c.photos[1].vid) && Math.round(c.phoneW) === 119; }, null, { timeout: 30000 });
     // deleting the video row removes the slide
     await wp.locator('.photo-row [data-a=del]').nth(1).click();
@@ -1922,7 +1922,7 @@ try {
   await check('Webshop insert: the video export with a transparent background is a VP9 WebM file', async () => {
     const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 }, acceptDownloads: true }));
     const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/webshop.html`);
-    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 });
+    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
     assert.equal(await wp.inputValue('#keyBg'), 'transparent', 'transparent is the default background of the export');
     const [dl] = await Promise.all([wp.waitForEvent('download', { timeout: 90000 }), wp.click('#video')]);
     assert.equal(dl.suggestedFilename(), 'webshop.webm');
@@ -1934,10 +1934,63 @@ try {
     await wctx.close();
   });
 
-  await check('Webshop insert: every picture can be fitted, zoomed and shifted on the phone screen', async () => {
+  await check('Webshop insert: sections can be closed (and stay closed), the preview stays in view, the QR code is made from a typed link', async () => {
+    const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 800 } }));
+    const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/webshop.html`);
+    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 });
+    assert.equal(await wp.isVisible('#line1'), true, 'the title box is open by default');
+    assert.equal(await wp.isVisible('#plateWPx'), false, 'the sizes box is closed by default');
+    await wp.click('details[data-key=title] > summary');
+    assert.equal(await wp.isVisible('#line1'), false, 'a closed section hides its fields');
+    await wp.click('details[data-key=sizes] > summary'); assert.equal(await wp.isVisible('#plateWPx'), true);
+    await wp.waitForFunction(() => { try { const o = JSON.parse(localStorage.getItem('nbia.webshop.open') || '{}'); return o.sizes === true && o.title === false; } catch (e) { return false; } }, null, { timeout: 15000 }); // the state is saved when the toggle event fires
+    await wp.reload(); await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 });
+    assert.equal(await wp.isVisible('#line1'), false, 'the closed state is remembered');
+    assert.equal(await wp.isVisible('#plateWPx'), true, 'and so is the open one');
+    await wp.click('#closeAll'); assert.equal(await wp.locator('details.box[open]').count(), 0); await wp.click('#openAll'); assert.equal(await wp.locator('details.box:not([open])').count(), 0);
+    // the preview stays in view while the settings column is scrolled
+    await wp.evaluate(() => window.scrollTo(0, 700));
+    const top = await wp.evaluate(() => document.getElementById('stage').getBoundingClientRect().top);
+    assert.ok(top >= 0 && top < 40, `the preview sticks near the top while scrolling (${top})`);
+    await wp.evaluate(() => window.scrollTo(0, 0));
+    // QR from a link
+    await wp.fill('#qrUrl', 'https://example.com/webshop?x=1'); await wp.press('#qrUrl', 'Enter');
+    await wp.waitForFunction(() => { const c = window.__webshop.config(); return !!c.qr.image && c.qr.url === 'https://example.com/webshop?x=1'; }, null, { timeout: 15000 });
+    const dark = await wp.evaluate(() => { const g = window.__webshop.draw(3, null).getContext('2d'); let n = 0, w = 0; for (let y = 304; y < 460; y += 3) for (let x = 170; x < 320; x += 3) { const d = g.getImageData(x, y, 1, 1).data; if (d[3] === 255 && d[0] < 60) n++; else if (d[0] > 200) w++; } return [n, w]; });
+    assert.ok(dark[0] > 60 && dark[1] > 60, `the QR tile shows black modules on white (${dark})`);
+    await wp.fill('#qrUrl', ''); await wp.click('#qrMake');
+    assert.match(await wp.textContent('#warn'), /Írd be a linket/, 'an empty link is said, nothing is made');
+    await wp.click('#clearQr'); await wp.waitForFunction(() => !window.__webshop.config().qr.image && !window.__webshop.config().qr.url, null, { timeout: 15000 });
+    await wp.click('#reset'); await wctx.close();
+  });
+
+  await check('Webshop insert: in real time a video waits on its first frame while the phone turns in, plays when it has arrived and holds its last frame while the phone leaves', async () => {
     const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
     const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/webshop.html`);
     await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 });
+    await wp.setInputFiles('#photoFiles', [path.join(ROOT, 'tests/fixtures/img/clip.webm')]);
+    await wp.waitForFunction(() => { const c = window.__webshop.config(); return c.photos.length === 1 && window.__webshop.videoReady(c.photos[0].vid); }, null, { timeout: 30000 });
+    const vid = await wp.evaluate(() => window.__webshop.config().photos[0].vid), vdur = await wp.evaluate(() => window.__webshop.config().photos[0].vdur);
+    const tl = await wp.evaluate(() => window.__webshop.timeline());
+    assert.ok(Math.abs(tl.durs[0] - vdur) < 0.01, 'the slide lasts as long as the video (no cap)');
+    // run one real-time loop from the start and record the video element's state every frame
+    await wp.evaluate(([vid]) => { window.__rec = []; window.__webshop.play(0); const first = { t: 0 }; const iv = setInterval(() => { const s = window.__webshop.state(); window.__rec.push({ t: s.t, ang: s.phone.ang, ...window.__webshop.videoProbe(vid) }); if (window.__rec.length > 20 && s.t < window.__rec[window.__rec.length - 2].t) { clearInterval(iv); window.__recDone = true; } }, 10); }, [vid]);
+    await wp.waitForFunction(() => window.__recDone, null, { timeout: 40000 });
+    const rec = await wp.evaluate(() => window.__rec);
+    const inPh = (a, b) => rec.filter(r => r.t >= a && r.t < b);
+    const turning = inPh(tl.phoneStart + 0.1, tl.showStart - 0.05); assert.ok(turning.length > 10, 'samples while the phone turns in');
+    assert.ok(turning.every(r => r.paused && r.ct < 0.05), `first frame while turning in (${JSON.stringify(turning.slice(0, 2))})`);
+    const playing = inPh(tl.showStart + 0.3, tl.showEnd - 0.25); assert.ok(playing.length > 5);
+    assert.ok(playing.every(r => !r.paused || r.ended) && Math.abs(playing[playing.length - 1].ct - (playing[playing.length - 1].t - tl.showStart)) < 0.4, `it plays in step (${JSON.stringify(playing[playing.length - 1])})`);
+    const leaving = inPh(tl.showEnd + 0.05, tl.outEnd).filter(r => Math.cos(r.ang) > 0.1); assert.ok(leaving.length > 5, 'samples while the screen is still visible as the phone turns out'); // once it is turned edge-on the screen is not drawn and the video may rewind
+    assert.ok(leaving.every(r => r.ct > vdur - 0.12), `last frame held while leaving (vdur ${vdur}, ${JSON.stringify(leaving.filter(r => !(r.ct > vdur - 0.12)).slice(0, 3))})`);
+    await wp.click('#reset'); await wctx.close();
+  });
+
+  await check('Webshop insert: every picture can be fitted, zoomed and shifted on the phone screen', async () => {
+    const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
+    const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/webshop.html`);
+    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
     await wp.setInputFiles('#photoFiles', path.join(ROOT, 'tests/fixtures/img/solid-red.png'));
     await wp.waitForFunction(() => window.__webshop.config().photos.length === 1, null, { timeout: 15000 });
     const tShow = 0.8 + 1.2 + 0.6, spot = [170, 950]; // a point near the lower left corner of the phone's screen
@@ -1955,27 +2008,44 @@ try {
     await wctx.close();
   });
 
-  await check('Webshop insert: every object has its own width AND height (px), the % scales both, the column re-stacks', async () => {
+  await check('Webshop insert: every object has its own width AND height (px), never linked, the column re-stacks', async () => {
     const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
     const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/webshop.html`);
-    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 });
+    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
     assert.deepEqual(await wp.evaluate(() => ['plateWPx', 'plateHPx', 'qrWPx', 'qrHPx', 'phoneWPx', 'phoneHPx'].map(i => +document.getElementById(i).value)), [343, 115, 177, 175, 238, 476], 'the default sizes in px');
     const alpha = (x, y) => wp.evaluate(([x, y]) => window.__webshop.draw(3, null).getContext('2d').getImageData(x, y, 1, 1).data[3], [x, y]);
     await wp.fill('#plateWPx', '480');
     await wp.waitForFunction(() => window.__webshop.config().plateW === 480, null, { timeout: 15000 });
     assert.equal(await wp.evaluate(() => window.__webshop.config().plateH), 115, 'the height did not move with the width');
-    assert.equal(await wp.inputValue('#sPlate'), String(Math.round(480 / 343 * 1000) / 10), 'the % field follows the width');
+    assert.equal(await wp.locator('#sPlate').count(), 0, 'no linked % field any more: width and height are separate');
     assert.equal(await alpha(470, 222), 255, 'the plate is 480 px wide now (x 4 … 484)');
     await wp.fill('#plateHPx', '250'); // 200 x 250 style: the height on its own
     await wp.waitForFunction(() => window.__webshop.config().plateH === 250, null, { timeout: 15000 });
     assert.equal(await alpha(244, 310), 255, 'the plate is taller (y 165 … 415)'); assert.equal(await alpha(244, 425), 0, 'a gap under the plate');
     assert.equal(await alpha(244, 440), 255, 'the QR tile moved down to y 433');
-    await wp.fill('#sPlate', '50'); // the % is relative to the default width (343 px) and scales width AND height together, keeping their ratio
-    await wp.waitForFunction(() => { const c = window.__webshop.config(); return Math.abs(c.plateW - 171.5) < 0.2 && Math.abs(c.plateH - 250 * 171.5 / 480) < 0.2; }, null, { timeout: 15000 });
-    await wp.fill('#sPhone', '50');
-    await wp.waitForFunction(() => document.getElementById('phoneWPx').value === '119' && document.getElementById('phoneHPx').value === '238', null, { timeout: 15000 });
+    await wp.fill('#plateWPx', '200'); // the width on its own again: the height stays 250
+    await wp.waitForFunction(() => window.__webshop.config().plateW === 200, null, { timeout: 15000 });
+    assert.equal(await wp.evaluate(() => window.__webshop.config().plateH), 250, 'changing the width never touches the height');
+    await wp.fill('#phoneHPx', '300');
+    await wp.waitForFunction(() => window.__webshop.config().phoneH === 300, null, { timeout: 15000 });
+    assert.equal(await wp.evaluate(() => window.__webshop.config().phoneW), 238, 'changing the height never touches the width');
     await wp.fill('#qrWPx', '354');
     await wp.waitForFunction(() => window.__webshop.config().qrW === 354 && window.__webshop.config().qrH === 175, null, { timeout: 15000 });
+    // each part moves up / down on its own (the QR tile alone, 40 px down)
+    await wp.fill('#qrDy', '40');
+    await wp.waitForFunction(() => window.__webshop.config().qrDy === 40, null, { timeout: 15000 });
+    assert.equal(await alpha(244, 480), 255, 'the QR tile moved down (it started at y 433 here, now 473)'); assert.equal(await alpha(244, 440), 0, 'and its old place under the plate is empty');
+    assert.equal(await alpha(244, 310), 255, 'the plate did not move');
+    await wp.fill('#qrDy', '0');
+    await wp.waitForFunction(() => window.__webshop.config().qrDy === 0, null, { timeout: 15000 });
+    // the optional 'arányos' tick: the other side follows with the box's ratio
+    await wp.check('#plateLock'); await wp.fill('#plateWPx', '400');
+    await wp.waitForFunction(() => window.__webshop.config().plateW === 400 && Math.abs(window.__webshop.config().plateH - 400 * 250 / 200) < 0.2, null, { timeout: 15000 });
+    await wp.fill('#plateHPx', '500');
+    await wp.waitForFunction(() => window.__webshop.config().plateH === 500 && Math.abs(window.__webshop.config().plateW - 400) < 0.2, null, { timeout: 15000 });
+    await wp.uncheck('#plateLock'); await wp.fill('#plateWPx', '300');
+    await wp.waitForFunction(() => window.__webshop.config().plateW === 300, null, { timeout: 15000 });
+    assert.equal(await wp.evaluate(() => window.__webshop.config().plateH), 500, 'without the tick the height stays');
     await wp.fill('#plateWPx', '343'); await wp.fill('#plateHPx', '115');
     await wp.waitForFunction(() => window.__webshop.config().plateW === 343 && window.__webshop.config().plateH === 115, null, { timeout: 15000 });
     assert.equal(await alpha(470, 222), 0);
@@ -1985,7 +2055,7 @@ try {
   await check('Webshop insert: box colours with opacity (also see-through), a box takes the proportions of its picture, edge-coloured strips', async () => {
     const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
     const wp = await wctx.newPage(); wp.on('dialog', d => d.accept()); await wp.goto(`${URL}/graphics/webshop.html`);
-    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 });
+    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
     const pix = (x, y) => wp.evaluate(([x, y]) => Array.from(window.__webshop.draw(3, null).getContext('2d').getImageData(x, y, 1, 1).data), [x, y]);
     assert.deepEqual(await pix(94, 175), [255, 255, 255, 255], 'the plate is white by default');
     await wp.fill('#plateBg', '#ff0000');
@@ -2028,7 +2098,7 @@ try {
   await check('Webshop insert: a key-colour video is rendered frame by frame (constant 60 fps MP4), the transparent one stays a real-time WebM', async () => {
     const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 }, acceptDownloads: true }));
     const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/webshop.html`);
-    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 });
+    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
     await wp.setInputFiles('#photoFiles', path.join(ROOT, 'tests/fixtures/img/clip.webm'));
     await wp.waitForFunction(() => { const c = window.__webshop.config(); return c.photos.length === 1 && window.__webshop.videoReady(c.photos[0].vid); }, null, { timeout: 30000 });
     assert.match(await wp.textContent('#status'), /szaggathat/, 'a video in the phone + a transparent background: the page warns about the real-time recording');

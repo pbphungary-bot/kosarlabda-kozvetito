@@ -9,7 +9,7 @@ export const WEBSHOP_DEFAULTS = {
   qr: { image: null },
   photos: [], // the slides, in order: [{ src, name, dur? }] photos, [{ kind: 'video', vid, name, vdur, dur? }] videos
   hold: 2, // seconds per photo (unless the slide has its own)
-  videoMax: 6, // a video plays at most this many seconds (unless the slide has its own)
+  videoMax: 0, // a video plays at most this many seconds (0 = its whole length, the default: the phone leaves only when the video has ended)
   total: 0, // length of the whole loop in seconds; 0 = automatic (the sum of the parts)
   fade: 0.4, // cross-fade seconds between slides
   tilt: true, // the phone sways a little while it shows a slide
@@ -19,6 +19,8 @@ export const WEBSHOP_DEFAULTS = {
   plateW: 343, plateH: 115, qrW: 177, qrH: 175, phoneW: 238, phoneH: 476,
   // inside colour of the boxes (hex) and its opacity in % (0 = transparent)
   plateBg: '#ffffff', plateBgA: 100, qrBg: '#ffffff', qrBgA: 100, screenBg: '#6b6f78', screenBgA: 100,
+  plateDy: 0, qrDy: 0, phoneDy: 0, // each part's own vertical shift in px (down is +), on top of the stacked column; there is no x shift: the parts share the column's centre line
+  plateLock: false, qrLock: false, phoneLock: false, // 'proportional' tick per object: changing its width or height scales the other one with it (the editor only; not used by the drawing)
   plateBorder: true, qrBorder: true, // the thin gold edge of the plate / QR tile
   bg: 'transparent', // background of the video export: transparent (VP9 WebM with alpha, for OBS) | magenta | green (key colours)
 };
@@ -40,7 +42,7 @@ export const slots = cfg => Math.max(1, (cfg.photos || []).length);
 export function baseSeconds(p, cfg) {
   const own = +(p && p.dur);
   if (own > 0) return Math.max(MIN_SLIDE, own);
-  if (p && p.kind === 'video') return Math.max(MIN_SLIDE, Math.min(+p.vdur > 0 ? +p.vdur : +cfg.videoMax || 6, +cfg.videoMax > 0 ? +cfg.videoMax : 6));
+  if (p && p.kind === 'video') { const cap = +cfg.videoMax > 0 ? +cfg.videoMax : Infinity; return Math.max(MIN_SLIDE, Math.min(+p.vdur > 0 ? +p.vdur : (cap < Infinity ? cap : 6), cap)); }
   return Math.max(0.5, +cfg.hold || 2);
 }
 
@@ -50,9 +52,13 @@ export function timeline(cfg) {
   const base = list.map(p => baseSeconds(p, cfg)), sum = base.reduce((a, b) => a + b, 0), want = +cfg.total;
   let durs = base, fits = true;
   if (want > 0) { // fixed total: the slides share what is left after the plate / phone coming and going
-    const room = want - OVERHEAD, k = room / sum;
-    durs = base.map(b => Math.max(MIN_SLIDE, b * k));
+    const room = want - OVERHEAD;
     fits = room >= MIN_SLIDE * list.length - 1e-9;
+    // a video keeps its own length (the phone must not leave before it has ended): the photos (and slides with their own seconds) share the rest.
+    // Only when they cannot (no photos, or too little time left for them) is everything scaled in proportion.
+    const fixed = list.map(p => !!(p && p.kind === 'video' && !(+p.dur > 0))), fixedSum = base.reduce((a, b, i) => a + (fixed[i] ? b : 0), 0), flexSum = sum - fixedSum, nFlex = fixed.filter(f => !f).length;
+    if (nFlex && room - fixedSum >= MIN_SLIDE * nFlex) { const k = (room - fixedSum) / flexSum; durs = base.map((b, i) => (fixed[i] ? b : Math.max(MIN_SLIDE, b * k))); }
+    else { const k = room / sum; durs = base.map(b => Math.max(MIN_SLIDE, b * k)); }
   }
   const starts = []; let acc = 0; for (const d of durs) { starts.push(acc); acc += d; }
   const phoneStart = T.phoneDelay, showStart = phoneStart + T.phoneIn, showEnd = showStart + acc, outEnd = showEnd + T.phoneOut;
@@ -101,9 +107,9 @@ export function objSize(cfg, name) {
 }
 /** Where the three parts of the column sit (px, before the overall scale): each has its own width and height, the column stacks itself with the gaps of the sample. */
 export function columnLayout(cfg) {
-  const pl = objSize(cfg, 'plate'), qr = objSize(cfg, 'qr'), ph = objSize(cfg, 'phone'), top = +cfg.y;
-  const qrTop = top + pl.h + 18, phoneTop = qrTop + qr.h + 57;
-  return { plate: pl, qr, phone: ph, plateTop: top, qrTop, phoneCy: phoneTop + ph.h / 2 };
+  const pl = objSize(cfg, 'plate'), qr = objSize(cfg, 'qr'), ph = objSize(cfg, 'phone'), top = +cfg.y, dy = k => Math.max(-2000, Math.min(2000, +cfg[k + 'Dy'] || 0));
+  const qrTop = top + pl.h + 18, phoneTop = qrTop + qr.h + 57; // the stack itself ignores the shifts, so moving one part never moves another
+  return { plate: pl, qr, phone: ph, plateTop: top + dy('plate'), qrTop: qrTop + dy('qr'), phoneCy: phoneTop + ph.h / 2 + dy('phone') };
 }
 /** Settings saved by an earlier version (one % per object) → the same sizes in px. */
 export function migrateSizes(s) {

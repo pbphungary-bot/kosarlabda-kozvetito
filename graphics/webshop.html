@@ -8,6 +8,17 @@
 <style>
   body { max-width: 1500px; margin: 0 auto; padding: 18px; }
   h1 { font-size: 22px; margin: 0 0 4px; }
+  .box > summary { cursor: pointer; list-style: none; }
+  .box > summary::-webkit-details-marker { display: none; }
+  .box > summary h2 { display: inline; }
+  .box > summary::before { content: '▾'; display: inline-block; width: 1.1em; color: var(--muted, #8a93a0); }
+  .box:not([open]) > summary::before { content: '▸'; }
+  .box[open] > summary { margin-bottom: 8px; }
+  .box .hint, .page-hint, .exportnote { font-size: 11px; line-height: 1.35; color: var(--muted, #8a93a0); }
+  .exportnote summary { cursor: pointer; font-size: 12px; }
+  .tools { display: flex; gap: 6px; margin: 0 0 10px; }
+  .tools button { font-size: 12px; padding: 3px 9px; }
+  .sticky { position: sticky; top: 10px; }
   .layout { display: grid; grid-template-columns: 380px 1fr; gap: 16px; align-items: start; }
   .box { background: var(--panel, #1b2129); border-radius: 8px; padding: 12px 14px; margin: 0 0 12px; }
   .box h2 { font-size: 15px; margin: 0 0 8px; }
@@ -28,6 +39,7 @@
   .photo-row .durIn { width: 58px; }
   .sizes { display: grid; gap: 8px; }
   .sizebox { display: grid; gap: 4px; font-size: 12px; border: 1px solid #2b3340; border-radius: 6px; padding: 6px 8px; }
+  .qrmake { display: flex; gap: 6px; align-items: center; margin: 6px 0; } .qrmake input { flex: 1; min-width: 0; }
   .sizebox .srow { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
   .sizebox label { display: inline-flex; flex-direction: row; align-items: center; gap: 4px; }
   .sizebox input[type=number] { width: 66px; }
@@ -45,11 +57,12 @@
 </head>
 <body>
 <h1>Webshop betét – cím, QR-kód és telefon fotókkal</h1>
-<p class="hint">Mindent cserélhetsz: a <b>címet</b> (szöveg vagy kép), a <b>QR-kódot</b> és a <b>telefonon pörgő fotókat</b>. A beállítások ebben a böngészőben megmaradnak. A telefonra <b>fotók és rövid videók</b> is mehetnek vegyesen. A kész animációt <b>videóként</b> (kulcsszínes háttérrel, mint a minta) vagy egy <b>PNG-kockaként</b> mentheted.</p>
+<p class="page-hint">Mindent cserélhetsz: a <b>címet</b> (szöveg vagy kép), a <b>QR-kódot</b> és a <b>telefonon pörgő fotókat</b>. A beállítások ebben a böngészőben megmaradnak. A telefonra <b>fotók és rövid videók</b> is mehetnek vegyesen. A kész animációt <b>videóként</b> (kulcsszínes háttérrel, mint a minta) vagy egy <b>PNG-kockaként</b> mentheted.</p>
 <div class="layout">
   <div>
-    <div class="box">
-      <h2>Cím</h2>
+    <div class="tools"><button type="button" id="openAll" class="ghost">Mind kinyit</button><button type="button" id="closeAll" class="ghost">Mind bezár</button></div>
+    <details class="box" data-key="title" open>
+      <summary><h2>Cím</h2></summary>
       <div class="row"><label><input type="radio" name="tMode" value="text"> Szöveg</label><label><input type="radio" name="tMode" value="image"> Kép</label></div>
       <div id="titleText">
         <div class="grid2"><label>1. sor<input type="text" id="line1"></label><label>2. sor<input type="text" id="line2"></label></div>
@@ -59,48 +72,51 @@
       <div id="titleImg" hidden>
         <div class="row"><label>Címkép (a teljes tábla) <input type="file" id="titleImage" accept="image/*"></label><button id="clearTitleImg">Törlés</button></div>
       </div>
-    </div>
-    <div class="box">
-      <h2>QR-kód</h2>
-      <div class="row"><label>QR-kód képe <input type="file" id="qrFile" accept="image/*"></label><button id="clearQr">Törlés</button></div>
-      <small class="hint">Mindig próbáld ki telefonnal a kész képet: a QR-kód élesen, a fehér keretében kell látszódjon.</small>
-    </div>
-    <div class="box">
-      <h2>Fotók a telefonon</h2>
+    </details>
+    <details class="box" data-key="qr" open>
+      <summary><h2>QR-kód</h2></summary>
+      <div class="qrmake"><input type="text" id="qrUrl" placeholder="Link (pl. https://hunbasket.hu/webshop) – ebből készül a QR-kód" autocomplete="off" spellcheck="false"><button type="button" id="qrMake" class="primary">QR-kód készítése</button></div>
+      <div class="row"><label>vagy kész QR-kód képe <input type="file" id="qrFile" accept="image/*"></label><button id="clearQr">Törlés</button></div>
+      <small class="hint">A link beírása után Enter vagy a gomb: a QR-kód a böngészőben készül, nem megy el sehova. Mindig próbáld ki telefonnal a kész képet: a QR-kód élesen, a fehér keretében kell látszódjon.</small>
+    </details>
+    <details class="box" data-key="photos" open>
+      <summary><h2>Fotók a telefonon</h2></summary>
       <div class="row"><label>Fotók és videók hozzáadása <input type="file" id="photoFiles" accept="image/*,video/*" multiple></label></div>
-      <small class="hint">Minden fotó / videó alatt állítható, hogyan ül a telefon képernyőjén: <b>Illesztés</b> (kitölti a képernyőt, a túllógó rész levágódik / az egész kép látszik), <b>Nagyítás %</b> (kisebb / nagyobb), <b>↔ ↕ %</b> (eltolás). Egy fotó / videó mellett a „mp” mezőbe megadhatod, meddig látszódjon (üresen: automatikus). A videók hang nélkül, a saját hosszukkal futnak (legfeljebb a „Videó legfeljebb” értékig); rövidebb videó ismétlődik. Legfeljebb 80 MB / videó; a videók a böngésző tárhelyében maradnak meg.</small>
+      <small class="hint">Minden fotó / videó alatt állítható, hogyan ül a telefon képernyőjén: <b>Illesztés</b> (kitölti a képernyőt, a túllógó rész levágódik / az egész kép látszik), <b>Nagyítás %</b> (kisebb / nagyobb), <b>↔ ↕ %</b> (eltolás). Egy fotó / videó mellett a „mp” mezőbe megadhatod, meddig látszódjon (üresen: automatikus). A videók hang nélkül futnak: a telefon forgás közben a videó első képét mutatja, a videó csak akkor indul, amikor a telefon megérkezett, a végén az utolsó képen marad, és csak ezután távozik. A videó a teljes hosszában lejátszódik (a „Videó legfeljebb” mezővel lehet rövidíteni). Legfeljebb 80 MB / videó; a videók a böngésző tárhelyében maradnak meg.</small>
       <div id="photoList"></div>
-    </div>
-    <div class="box">
-      <h2>Mozgás és időzítés</h2>
+    </details>
+    <details class="box" data-key="motion" open>
+      <summary><h2>Mozgás és időzítés</h2></summary>
       <div class="row"><label>A telefon érkezése és távozása
         <select id="motion"><option value="rotate">Forgás oldalról (mint a mintában)</option><option value="slide">Felcsúszás alulról</option></select></label></div>
-      <div class="row"><label>Egy fotó ideje (mp) <input type="number" id="hold" step="0.5"></label><label>Videó legfeljebb (mp) <input type="number" id="videoMax" step="1"></label><label>Átúszás (mp) <input type="number" id="fade" step="0.1"></label></div>
+      <div class="row"><label>Egy fotó ideje (mp) <input type="number" id="hold" step="0.5"></label><label title="Üresen: a videó teljes hossza (a telefon csak a videó végén távozik)">Videó legfeljebb (mp) <input type="number" id="videoMax" step="1" placeholder="egész videó"></label><label>Átúszás (mp) <input type="number" id="fade" step="0.1"></label></div>
       <div class="row"><label><b>A teljes videó hossza (mp)</b> <input type="number" id="total" step="0.001" min="3" placeholder="automatikus (pl. 12.345)"></label></div>
       <small class="hint" id="lenInfo"></small>
-      <small class="hint">Ha megadod, a fotók / videók ideje arányosan igazodik, hogy a kész videó pontosan ennyi ideig tartson (a telefon érkezése és távozása kb. 4 mp-et visz el). Ezredmásodperc pontossággal is megadható (pl. 12.345): a magenta / zöld MP4 hossza pontosan ennyi lesz.</small>
+      <small class="hint">Ha megadod, a fotók ideje arányosan igazodik (a videók a saját hosszukban maradnak), hogy a kész videó pontosan ennyi ideig tartson (a telefon érkezése és távozása kb. 4 mp-et visz el). Ezredmásodperc pontossággal is megadható (pl. 12.345): a magenta / zöld MP4 hossza pontosan ennyi lesz.</small>
       <div class="row"><label><input type="checkbox" id="tilt"> A telefon kissé ringatózik</label></div>
       <div class="row"><label>X (közép) <input type="number" id="px"></label><label>Y (tábla teteje) <input type="number" id="py"></label><label>Az egész mérete % <input type="number" id="scale"></label></div>
-      <div class="row"><b>Elemek mérete és színe</b></div>
+    </details>
+    <details class="box" data-key="sizes">
+      <summary><h2>Elemek mérete és színe</h2></summary>
       <div class="sizes">
         <div class="sizebox"><b>Cím-tábla</b>
-          <div class="srow"><label>% (együtt) <input type="number" id="sPlate" step="5"></label><label>szélesség px <input type="number" id="plateWPx" step="10"></label><label>magasság px <input type="number" id="plateHPx" step="10"></label></div>
+          <div class="srow"><label>szélesség px <input type="number" id="plateWPx" step="10"></label><label>magasság px <input type="number" id="plateHPx" step="10"></label><label title="Csak ezt az elemet mozgatja fel (−) / le (+); a többi nem mozdul. Vízszintesen nem mozog: a közös középvonalon marad.">↕ eltolás px <input type="number" id="plateDy" step="5" placeholder="0"></label><label class="chk" title="Ha be van jelölve, a szélesség vagy a magasság átírásakor a másik is arányosan változik"><input type="checkbox" id="plateLock"> arányos</label></div>
           <div class="srow"><label>belső szín <input type="color" id="plateBg"></label><label>átlátszatlanság % <input type="number" id="plateBgA" min="0" max="100" step="10"></label><label class="chk"><input type="checkbox" id="plateBorder"> arany keret</label><button type="button" class="ghost fitPic" data-obj="plate">A kép arányához</button></div>
         </div>
         <div class="sizebox"><b>QR-kód</b>
-          <div class="srow"><label>% (együtt) <input type="number" id="sQr" step="5"></label><label>szélesség px <input type="number" id="qrWPx" step="10"></label><label>magasság px <input type="number" id="qrHPx" step="10"></label></div>
+          <div class="srow"><label>szélesség px <input type="number" id="qrWPx" step="10"></label><label>magasság px <input type="number" id="qrHPx" step="10"></label><label title="Csak ezt az elemet mozgatja fel (−) / le (+); a többi nem mozdul. Vízszintesen nem mozog: a közös középvonalon marad.">↕ eltolás px <input type="number" id="qrDy" step="5" placeholder="0"></label><label class="chk" title="Ha be van jelölve, a szélesség vagy a magasság átírásakor a másik is arányosan változik"><input type="checkbox" id="qrLock"> arányos</label></div>
           <div class="srow"><label>belső szín <input type="color" id="qrBg"></label><label>átlátszatlanság % <input type="number" id="qrBgA" min="0" max="100" step="10"></label><label class="chk"><input type="checkbox" id="qrBorder"> arany keret</label><button type="button" class="ghost fitPic" data-obj="qr">A kép arányához</button></div>
         </div>
         <div class="sizebox"><b>Telefon</b>
-          <div class="srow"><label>% (együtt) <input type="number" id="sPhone" step="5"></label><label>szélesség px <input type="number" id="phoneWPx" step="10"></label><label>magasság px <input type="number" id="phoneHPx" step="10"></label></div>
+          <div class="srow"><label>szélesség px <input type="number" id="phoneWPx" step="10"></label><label>magasság px <input type="number" id="phoneHPx" step="10"></label><label title="Csak ezt az elemet mozgatja fel (−) / le (+); a többi nem mozdul. Vízszintesen nem mozog: a közös középvonalon marad.">↕ eltolás px <input type="number" id="phoneDy" step="5" placeholder="0"></label><label class="chk" title="Ha be van jelölve, a szélesség vagy a magasság átírásakor a másik is arányosan változik"><input type="checkbox" id="phoneLock"> arányos</label></div>
           <div class="srow"><label>képernyő színe <input type="color" id="screenBg"></label><label>átlátszatlanság % <input type="number" id="screenBgA" min="0" max="100" step="10"></label><button type="button" class="ghost fitPic" data-obj="phone">A 1. kép arányához</button></div>
         </div>
       </div>
-      <small class="hint">A szélesség és a magasság külön állítható (a % mindkettőt együtt méretezi). A belső szín 0 % átlátszatlansággal teljesen átlátszó. Az „arányához” gomb a doboz magasságát a benne lévő kép arányához igazítja (a szélesség marad). Az alapméret: tábla 343 × 115, QR 177 × 175, telefon 238 × 476 px. Az elemek egymás alá rendeződnek, ezért ha az egyik nagyobb lesz, a többi lejjebb csúszik.</small>
-    </div>
+      <small class="hint">A szélesség és a magasság külön állítható, egyik sem hat a másikra. A belső szín 0 % átlátszatlansággal teljesen átlátszó. Az „arányához” gomb a doboz magasságát a benne lévő kép arányához igazítja (a szélesség marad). Az alapméret: tábla 343 × 115, QR 177 × 175, telefon 238 × 476 px. Az elemek egymás alá rendeződnek, ezért ha az egyik nagyobb lesz, a többi lejjebb csúszik.</small>
+    </details>
     <button id="reset">Mindent alaphelyzetbe</button>
   </div>
-  <div>
+  <div class="sticky">
     <div id="stage" data-bg="checker"><canvas id="c" width="1920" height="1080"></canvas></div>
     <div class="row">
       <button id="play" class="primary">Szünet</button>
@@ -113,9 +129,10 @@
       <button id="video" class="primary">Videó mentése (1 kör)</button>
       <button id="png">PNG-kocka (átlátszó)</button>
     </div>
-    <small class="hint"><b>Magenta / zöld háttér:</b> a videót a böngésző <b>kocka-kockánként számolja ki</b> (MP4, pontosan 60 kép/mp, a telefonban futó videó is szaggatásmentes, a gép sebességétől függetlenül; kicsit tovább tarthat, mint maga a videó). Az <b>átlátszó</b> videó VP9 WebM (60 kép/mp, hang nélkül): az OBS-ben Média forrásként vagy Böngésző forrásként teheted be, és a háttér átlátszó marad. Ezt csak a Chrome / Edge tudja menteni, és a böngésző csak <b>valós időben</b> tudja felvenni (pont a videó hosszáig tart; ha a telefonban videó fut és a gép lassú, az szaggathat – ilyenkor a magenta háttér a biztos).</small>
     <div id="status" class="status"></div>
     <div id="warn" class="warn"></div>
+    <details class="exportnote"><summary>A videó mentéséről</summary>    <div><b>Magenta / zöld háttér:</b> a videót a böngésző <b>kocka-kockánként számolja ki</b> (MP4, pontosan 60 kép/mp, a telefonban futó videó is szaggatásmentes, a gép sebességétől függetlenül; kicsit tovább tarthat, mint maga a videó). Az <b>átlátszó</b> videó VP9 WebM (60 kép/mp, hang nélkül): az OBS-ben Média forrásként vagy Böngésző forrásként teheted be, és a háttér átlátszó marad. Ezt csak a Chrome / Edge tudja menteni, és a böngésző csak <b>valós időben</b> tudja felvenni (pont a videó hosszáig tart; ha a telefonban videó fut és a gép lassú, az szaggathat – ilyenkor a magenta háttér a biztos).</div>
+</details>
   </div>
 </div>
 <script type="module" src="js/webshop.js"></script>
