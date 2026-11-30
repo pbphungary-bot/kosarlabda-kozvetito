@@ -2031,6 +2031,13 @@ try {
     assert.equal(await wp.evaluate(() => window.__webshop.config().phoneW), 238, 'changing the height never touches the width');
     await wp.fill('#qrWPx', '354');
     await wp.waitForFunction(() => window.__webshop.config().qrW === 354 && window.__webshop.config().qrH === 175, null, { timeout: 15000 });
+    // each part moves up / down on its own (the QR tile alone, 40 px down)
+    await wp.fill('#qrDy', '40');
+    await wp.waitForFunction(() => window.__webshop.config().qrDy === 40, null, { timeout: 15000 });
+    assert.equal(await alpha(244, 480), 255, 'the QR tile moved down (it started at y 433 here, now 473)'); assert.equal(await alpha(244, 440), 0, 'and its old place under the plate is empty');
+    assert.equal(await alpha(244, 310), 255, 'the plate did not move');
+    await wp.fill('#qrDy', '0');
+    await wp.waitForFunction(() => window.__webshop.config().qrDy === 0, null, { timeout: 15000 });
     // the optional 'arányos' tick: the other side follows with the box's ratio
     await wp.check('#plateLock'); await wp.fill('#plateWPx', '400');
     await wp.waitForFunction(() => window.__webshop.config().plateW === 400 && Math.abs(window.__webshop.config().plateH - 400 * 250 / 200) < 0.2, null, { timeout: 15000 });

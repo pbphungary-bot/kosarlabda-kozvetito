@@ -147,3 +147,11 @@ test('webshop: after the last slide a video holds its last frame (its clock neve
   for (const dt of [0, 0.1, 0.5, 0.85]) { const li = stateAt(tl.showEnd + dt, c).photo.li; assert.ok(li > dur - 0.01 && li < dur, `dt ${dt}: ${li}`); }
   assert.ok(stateAt(tl.showEnd - 1, c).photo.li < dur - 0.9, 'and it still plays normally before');
 });
+
+test('webshop: every part can be moved up / down on its own, nothing else moves, there is no x shift', () => {
+  const base = columnLayout(cfg({})), moved = columnLayout(cfg({ qrDy: 40, phoneDy: -25 }));
+  assert.equal(moved.plateTop, base.plateTop, 'the plate stays'); assert.equal(moved.qrTop, base.qrTop + 40); assert.equal(moved.phoneCy, base.phoneCy - 25);
+  const tall = columnLayout(cfg({ plateH: 200, qrDy: 40 })); assert.equal(tall.qrTop, columnLayout(cfg({ plateH: 200 })).qrTop + 40, 'the shift is on top of the re-stacked column');
+  assert.equal(columnLayout(cfg({ plateDy: 'x' })).plateTop, base.plateTop, 'a silly number counts as 0');
+  assert.equal(columnLayout(cfg({ plateDy: 99999 })).plateTop, base.plateTop + 2000, 'limited');
+});
