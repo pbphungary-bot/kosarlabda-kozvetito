@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
 const out = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : path.join(ROOT, 'tests/output/e2e');
 mkdirSync(out, { recursive: true });
 const port = 8890 + Math.floor(Math.random() * 100);
-const server = spawn('python3', [path.join(ROOT, 'tools/serve.py'), String(port)], { stdio: 'ignore', env: { ...process.env, LIVE_STATE_FILE: path.join(os.tmpdir(), `nbia-live-state-${process.pid}.json`), LIVE_CONFIG_FILE: path.join(os.tmpdir(), `nbia-live-config-${process.pid}.json`), LIVE_ADMIN_KEY: 'e2e-admin-key' } }); // the builder's on-air choices go to a temp file, never to the real one
+const server = spawn('python3', [path.join(ROOT, 'tools/serve.py'), String(port)], { stdio: 'ignore', env: { ...process.env, LIVE_STATE_FILE: path.join(os.tmpdir(), `nbia-live-state-${process.pid}.json`), LIVE_CONFIG_FILE: path.join(os.tmpdir(), `nbia-live-config-${process.pid}.json`), LIVE_ADMIN_KEY: 'e2e-admin-key', LIVE_NO_GIT_FETCH: '1', LIVE_UPDATE_DRYRUN: '1' } }); // the builder's on-air choices go to a temp file, never to the real one
 for (let i = 0; i < 60; i++) { try { await (await fetch(`http://127.0.0.1:${port}/`, { headers: { connection: 'close' } })).arrayBuffer(); break; } catch { await new Promise(r => setTimeout(r, 100)); } } // wait until the server answers
 const URL = `http://127.0.0.1:${port}`;
 
@@ -1755,6 +1755,25 @@ try {
     assert.equal((await post('?admin=e2e-admin-key', 'bogus')).status(), 400);
     assert.equal((await post('?admin=e2e-admin-key', 'outline')).status(), 200); // back to the default for the other checks
     await ov.waitForFunction(() => window.__overlay.drawn() === 'liveteam|outline', null, { timeout: 15000 });
+    await bctx.close();
+  });
+  await check('Builder: the version stamp is for everybody, the "Frissítés most" button only for the admin link', async () => {
+    const bctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1100 } }));
+    const cp = await bctx.newPage(); await cp.goto(`${URL}/graphics/live.html`);
+    await cp.waitForFunction(() => /Szerver verzió/.test(document.getElementById('versionInfo').textContent), null, { timeout: 15000 });
+    assert.equal(await cp.isVisible('#updateNow'), false, 'a commentator has no update button');
+    assert.doesNotMatch(await cp.textContent('#versionInfo'), /legfrissebb|újabb változat/, 'and no update status');
+    const ap = await bctx.newPage(); await ap.goto(`${URL}/graphics/live.html?admin=e2e-admin-key`);
+    await ap.waitForSelector('#updateNow', { state: 'visible', timeout: 15000 });
+    await ap.waitForFunction(() => /Szerver verzió.*(nem sikerült|legfrissebb|érhető el)/.test(document.getElementById('versionInfo').textContent), null, { timeout: 15000 });
+    ap.once('dialog', d => d.accept());
+    await ap.click('#updateNow');
+    await ap.waitForFunction(() => /próba: nem történt változás/.test(document.getElementById('updateMsg').textContent), null, { timeout: 15000 });
+    // a wrong key: no button, the server refuses
+    const wp = await bctx.newPage(); await wp.goto(`${URL}/graphics/live.html?admin=wrong-key`);
+    await wp.waitForFunction(() => document.getElementById('adminInfo').textContent.includes('hibás'));
+    assert.equal(await wp.isVisible('#updateNow'), false);
+    assert.equal((await bctx.request.post(`${URL}/live-update?admin=wrong-key`)).status(), 403);
     await bctx.close();
   });
   await check('Webshop insert: title, QR code and photos can be swapped; the phone can slide up instead of turning in', async () => {

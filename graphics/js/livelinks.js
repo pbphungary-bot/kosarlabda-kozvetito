@@ -137,6 +137,38 @@ async function loadConfig() {
     if (key && !S.isAdmin) { ls.set('nbia.live.admin', ''); $('adminInfo').textContent = 'Az admin kulcs hibás, ezért a megjelenés nem állítható.'; } else $('adminInfo').textContent = '';
   } catch { S.isAdmin = false; } // old server / offline: no look controls (the overlay keeps its look)
   $('defaultsBox').hidden = !S.isAdmin; $('defaults').innerHTML = defaultsHtml();
+  loadVersion();
+}
+/** Which code the central computer runs (everybody sees it); the owner (admin link) also sees whether a newer one exists and gets the "Frissítés most" button. */
+async function loadVersion() {
+  try {
+    const r = await fetch(`../live-version?${tokenQ().slice(1)}`, { cache: 'no-store' });
+    if (!r.ok) throw new Error(`a kiszolgáló ${r.status}`);
+    const v = await r.json();
+    S.version = v;
+    const stamp = v.head ? `Szerver verzió: ${v.head}${v.date ? ' (' + v.date + ')' : ''}` : 'Szerver verzió: ismeretlen';
+    const status = !S.isAdmin ? '' : v.behind === null || v.behind === undefined ? ' – az újabb változat keresése most nem sikerült' : v.behind > 0 ? ` – ${v.behind} újabb változat érhető el, nyomd meg a Frissítés most gombot` : ' – ez a legfrissebb változat';
+    $('versionInfo').textContent = stamp + status;
+    $('updateRow').hidden = !S.isAdmin;
+  } catch { $('versionInfo').textContent = ''; $('updateRow').hidden = true; } // an old server has no /live-version: nothing to show
+}
+/** "Frissítés most": the server pulls the newest code and restarts itself; the page waits for the new version and reloads. */
+async function updateNow() {
+  if (!S.isAdmin || !confirm('A szerver most frissül és újraindul (pár másodperc). Ne csináld élő adás közben. Mehet?')) return;
+  const msg = $('updateMsg'), before = S.version?.head;
+  msg.textContent = 'Frissítés folyamatban…';
+  try {
+    const r = await fetch(`../live-update?${tokenQ().slice(1)}&admin=${encodeURIComponent(adminKey())}`, { method: 'POST' });
+    if (!r.ok) throw new Error(r.status === 403 ? 'hibás kulcs' : `a kiszolgáló ${r.status}`);
+    const j = await r.json(); msg.textContent = j.message;
+    if (!j.ok || !j.changed) return loadVersion();
+    if (!j.restarting) return loadVersion();
+    for (let i = 0; i < 30; i++) { // the server is gone for a few seconds; ask until it answers with the new version
+      await new Promise(res => setTimeout(res, 2000));
+      try { const v = await (await fetch(`../live-version?${tokenQ().slice(1)}`, { cache: 'no-store' })).json(); if (v.head && v.head !== before) { msg.textContent = 'Kész, az új változat fut. Az oldal újratöltődik…'; return setTimeout(() => location.reload(), 800); } } catch { /* still restarting */ }
+    }
+    msg.textContent = 'A szerver nem jelentkezett vissza időben: nézd meg az indító ablakát.';
+  } catch (e) { msg.textContent = `Nem sikerült: ${e.message}.`; }
 }
 /** The owner picks a look: it goes to the server at once and every overlay follows within a second or two. */
 async function setLook(look) {
@@ -196,6 +228,7 @@ $('opts').addEventListener('input', e => { // the slider and the colour pickers 
 $('opts').addEventListener('click', e => {
   if (e.target.id === 'lReset') { touchSeq++; S.leaderColors = {}; $('opts').innerHTML = optionsHtml(); pushSoon(); } });
 $('defaults').addEventListener('change', e => { if (e.target.id === 'defaultLook') setLook(e.target.value); });
+$('updateNow').onclick = updateNow;
 $('game').onchange = loadGame;
 $('token').onchange = loadGame;
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('link').value); $('copied').textContent = 'Kimásolva.'; } catch { $('link').select(); $('copied').textContent = 'Jelöld ki és másold (Ctrl+C).'; } };

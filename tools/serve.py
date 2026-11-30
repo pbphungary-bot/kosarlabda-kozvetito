@@ -6,7 +6,7 @@ The one central computer of the broadcast runs this (behind a tunnel, see docs/l
 so any number of OBS browser sources (any number of games) cost one request per game and refresh to the feed server, not one per source.
 With --token (or the LIVE_TOKEN environment variable) /live only answers requests that carry &token=SECRET: nobody else can use this machine as a relay.
 """
-import http.server, sys, os, re, time, threading, gzip, json, hmac, urllib.request, urllib.parse
+import http.server, sys, os, re, time, threading, gzip, json, hmac, subprocess, urllib.request, urllib.parse
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mkosz_names
@@ -52,6 +52,54 @@ def set_look(look):
             json.dump(_config, open(tmp, 'w', encoding='utf-8')); os.replace(tmp, CONFIG_FILE)
         except Exception: pass  # the look still works from memory
         return dict(_config)
+
+# Version stamp and "Update now" (owner 2026-11-30): the builder shows which code runs; the owner's admin link can pull the newest code and restart the server.
+SUPERVISED = os.environ.get('LIVE_SUPERVISED') == '1'      # set by tools/live_server.py: it starts this server again when it exits
+NO_FETCH = os.environ.get('LIVE_NO_GIT_FETCH') == '1'      # tests: never touch the network
+DRY_UPDATE = os.environ.get('LIVE_UPDATE_DRYRUN') == '1'   # tests: the update button changes nothing
+_ver = {'behind': None, 'checked': 0.0}
+_vlock = threading.Lock()
+
+def git(*args, timeout=60):
+    """Runs git in the project folder; returns (ok, text). Never raises (git missing / not a clone = not ok)."""
+    try:
+        r = subprocess.run(['git', *args], capture_output=True, text=True, timeout=timeout)
+        return r.returncode == 0, ((r.stdout or '') + (r.stderr or '')).strip()
+    except Exception as e:
+        return False, str(e)
+
+def _refresh_behind():
+    """How many commits origin/main has that this clone lacks (None when it cannot be told); looked up at most every 10 minutes, in the background."""
+    ok, _ = (True, '') if NO_FETCH else git('fetch', '--quiet', 'origin', 'main', timeout=40)
+    behind = None
+    if ok and not NO_FETCH:
+        ok2, out = git('rev-list', '--count', 'HEAD..origin/main')
+        if ok2 and out.isdigit(): behind = int(out)
+    with _vlock: _ver['behind'] = behind; _ver['checked'] = time.time()
+
+def get_version():
+    """{'head': short commit, 'date': commit date, 'behind': n or None, 'supervised': bool}: what runs here and whether a newer version exists."""
+    ok, head = git('rev-parse', '--short', 'HEAD'); ok2, date = git('log', '-1', '--format=%cs')
+    with _vlock:
+        stale = time.time() - _ver['checked'] > 600
+        if stale: _ver['checked'] = time.time()  # one background check at a time
+        behind = _ver['behind']
+    if stale: threading.Thread(target=_refresh_behind, daemon=True).start()
+    return {'head': head if ok else None, 'date': date if ok2 else None, 'behind': behind, 'supervised': SUPERVISED}
+
+def run_update():
+    """The owner's "Update now": git pull --ff-only; when the code changed and the launcher supervises this server, the server exits a moment later and is started again with the new code."""
+    if DRY_UPDATE: return {'ok': True, 'changed': False, 'restarting': False, 'message': 'próba: nem történt változás'}
+    ok, before = git('rev-parse', 'HEAD')
+    if not ok: return {'ok': False, 'changed': False, 'restarting': False, 'message': 'A mappa nem git-másolat, nem frissíthető innen.'}
+    ok, out = git('pull', '--ff-only', timeout=90)
+    if not ok: return {'ok': False, 'changed': False, 'restarting': False, 'message': 'A frissítés nem sikerült: ' + out[-300:]}
+    ok2, after = git('rev-parse', 'HEAD')
+    changed = ok2 and after != before
+    with _vlock: _ver['checked'] = 0.0; _ver['behind'] = 0 if changed else _ver['behind']
+    restarting = changed and SUPERVISED
+    if restarting: threading.Timer(1.5, lambda: os._exit(0)).start()  # the reply goes out first; the launcher restarts the server within seconds
+    return {'ok': True, 'changed': changed, 'restarting': restarting, 'message': ('Frissítve, a szerver újraindul.' if restarting else 'Frissítve, de a szervert kézzel kell újraindítani (nem a megszokott indítóval fut).') if changed else 'Már a legfrissebb változat fut.'}
 
 def get_state(game):
     """What the builder put on air for a game: {'rev': n, 'state': {...}} (rev 0 = nothing chosen yet)."""
@@ -106,6 +154,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         if u.path == '/mkosz': return self._mkosz(u)
         if u.path == '/live-state': return self._state_get(u)
         if u.path == '/live-config': return self._config_get(u)
+        if u.path == '/live-version': return self._version_get(u)
         if u.path != '/live': return super().do_GET()
         q = urllib.parse.parse_qs(u.query); game = (q.get('game') or [''])[0]; kind = (q.get('kind') or ['full'])[0]
         if TOKEN and (q.get('token') or [''])[0] != TOKEN: return self._reply(403, b'token missing or wrong')
@@ -119,6 +168,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         # /live-state?game=..[&token=..] with a JSON body {"state": {...}}: the builder puts a graphic on air for a game
         u = urllib.parse.urlparse(self.path)
         if u.path == '/live-config': return self._config_post(u)
+        if u.path == '/live-update': return self._update_post(u)
         if u.path != '/live-state': return self._reply(404, b'not found')
         q = urllib.parse.parse_qs(u.query); game = (q.get('game') or [''])[0]
         if TOKEN and (q.get('token') or [''])[0] != TOKEN: return self._reply(403, b'token missing or wrong')
@@ -137,6 +187,17 @@ class H(http.server.SimpleHTTPRequestHandler):
         if TOKEN and (q.get('token') or [''])[0] != TOKEN: return self._reply(403, b'token missing or wrong')
         if not GAME.match(game): return self._reply(400, b'bad request')
         self._reply(200, json.dumps(get_state(game), ensure_ascii=False).encode('utf-8'), ctype='application/json; charset=utf-8')
+    def _version_get(self, u):
+        # /live-version[?token=..] : which code runs here (short commit, date), whether a newer one exists, and whether the launcher restarts the server by itself
+        q = urllib.parse.parse_qs(u.query)
+        if TOKEN and (q.get('token') or [''])[0] != TOKEN: return self._reply(403, b'token missing or wrong')
+        self._reply(200, json.dumps(get_version()).encode('utf-8'), ctype='application/json; charset=utf-8')
+    def _update_post(self, u):
+        # POST /live-update?admin=<key>[&token=..] : only the owner; pulls the newest code and restarts the server
+        q = urllib.parse.parse_qs(u.query)
+        if TOKEN and (q.get('token') or [''])[0] != TOKEN: return self._reply(403, b'token missing or wrong')
+        if not is_admin((q.get('admin') or [''])[0]): return self._reply(403, b'admin key missing or wrong')
+        self._reply(200, json.dumps(run_update(), ensure_ascii=False).encode('utf-8'), ctype='application/json; charset=utf-8')
     def _config_get(self, u):
         # /live-config[?token=..][&admin=..] : the global team comparison look; with &admin=<key> the answer also says whether that key is the right one (the builder shows the look controls only then)
         q = urllib.parse.parse_qs(u.query)
