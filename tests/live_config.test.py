@@ -1,0 +1,93 @@
+"""The global look of the team comparison and its admin lock (tools/serve.py /live-config, tools/live_server.py admin key). Run: python3 tests/live_config.test.py"""
+import json, os, re, socket, subprocess, sys, tempfile, time, unittest, urllib.error, urllib.request, importlib.util
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+KEY, ADMIN = 'access-key', 'owner-admin-key'
+
+
+def free_port():
+    with socket.socket() as s: s.bind(('127.0.0.1', 0)); return s.getsockname()[1]
+
+
+def call(port, query='', body=None):
+    req = urllib.request.Request(f'http://127.0.0.1:{port}/live-config{query}', data=None if body is None else json.dumps(body).encode(), method='GET' if body is None else 'POST')
+    try:
+        with urllib.request.urlopen(req, timeout=5) as r: return r.status, json.loads(r.read())
+    except urllib.error.HTTPError as e: return e.code, e.read().decode()
+
+
+class Server:
+    def __init__(self, cfg, admin=ADMIN):
+        self.port = free_port()
+        env = {**os.environ, 'LIVE_CONFIG_FILE': cfg, 'LIVE_STATE_FILE': cfg + '.state'}
+        env.pop('LIVE_ADMIN_KEY', None)
+        if admin: env['LIVE_ADMIN_KEY'] = admin
+        self.p = subprocess.Popen([sys.executable, str(ROOT / 'tools' / 'serve.py'), str(self.port), '--token', KEY], env=env, stdout=subprocess.DEVNULL)
+        for _ in range(50):
+            try: socket.create_connection(('127.0.0.1', self.port), 0.2).close(); return
+            except OSError: time.sleep(0.1)
+        raise RuntimeError('server did not start')
+    def stop(self): self.p.terminate(); self.p.wait(5)
+
+
+class LiveConfig(unittest.TestCase):
+    def setUp(self):
+        self.cfg = str(Path(tempfile.mkdtemp()) / 'config.json'); self.s = Server(self.cfg)
+    def tearDown(self): self.s.stop()
+
+    def test_default_is_outline_and_needs_the_access_key(self):
+        self.assertEqual(call(self.s.port, f'?token={KEY}'), (200, {'look': 'outline', 'rev': 0}))
+        self.assertEqual(call(self.s.port)[0], 403)
+
+    def test_only_the_right_admin_key_changes_the_look(self):
+        self.assertEqual(call(self.s.port, f'?token={KEY}', {'look': 'soft'})[0], 403, 'no admin key')
+        self.assertEqual(call(self.s.port, f'?token={KEY}&admin=wrong', {'look': 'soft'})[0], 403, 'wrong admin key')
+        self.assertEqual(call(self.s.port, f'?admin={ADMIN}', {'look': 'soft'})[0], 403, 'the access key is still needed')
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['look'], 'outline', 'nothing changed so far')
+        self.assertEqual(call(self.s.port, f'?token={KEY}&admin={ADMIN}', {'look': 'soft'}), (200, {'look': 'soft', 'rev': 1}))
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['look'], 'soft')
+
+    def test_only_known_looks(self):
+        for look in ('nope', '', None, 5): self.assertEqual(call(self.s.port, f'?token={KEY}&admin={ADMIN}', {'look': look})[0], 400)
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['look'], 'outline')
+
+    def test_admin_check_and_no_admin_key_leak(self):
+        self.assertTrue(call(self.s.port, f'?token={KEY}&admin={ADMIN}')[1]['admin'])
+        self.assertFalse(call(self.s.port, f'?token={KEY}&admin=wrong')[1]['admin'])
+        self.assertNotIn('admin', call(self.s.port, f'?token={KEY}')[1])
+
+    def test_survives_a_restart(self):
+        call(self.s.port, f'?token={KEY}&admin={ADMIN}', {'look': 'clear'}); self.s.stop()
+        self.assertEqual(json.load(open(self.cfg, encoding='utf-8'))['look'], 'clear')
+        self.s = Server(self.cfg)
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1], {'look': 'clear', 'rev': 1})
+
+    def test_without_an_admin_key_nobody_can_change_it(self):
+        self.s.stop(); self.s = Server(self.cfg, admin='')
+        self.assertEqual(call(self.s.port, f'?token={KEY}&admin=', {'look': 'soft'})[0], 403)
+        self.assertEqual(call(self.s.port, f'?token={KEY}', {'look': 'soft'})[0], 403)
+
+    def test_looks_equal_the_studios_list(self):
+        js = (ROOT / 'graphics' / 'js' / 'templates.js').read_text(encoding='utf-8')
+        m = re.search(r"TEAM_LOOKS\s*=\s*\[([^\]]*)\]", js)
+        spec = importlib.util.spec_from_file_location('serve_x', ROOT / 'tools' / 'serve.py'); mod = importlib.util.module_from_spec(spec)
+        os.environ['LIVE_CONFIG_FILE'] = self.cfg + '.x'; os.chdir(ROOT); spec.loader.exec_module(mod)
+        self.assertEqual(re.findall(r"'(\w+)'", m.group(1)), list(mod.LOOKS))
+
+
+class LauncherKey(unittest.TestCase):
+    def test_admin_key_is_generated_once_and_kept_private(self):
+        spec = importlib.util.spec_from_file_location('live_server_x', ROOT / 'tools' / 'live_server.py'); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        mod.STATE = str(Path(tempfile.mkdtemp()) / 'ls.json')
+        a = mod.load_admin_key(); self.assertGreaterEqual(len(a), 12)
+        self.assertEqual(mod.load_admin_key(), a, 'stable across restarts')
+        self.assertNotEqual(a, mod.load_token(''), 'not the access key')
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf): mod.show('https://x.example', 'tok')
+        self.assertNotIn(a, buf.getvalue())
+
+
+if __name__ == '__main__':
+    unittest.main()

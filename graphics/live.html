@@ -29,8 +29,9 @@
   <div id="gameInfo" class="hint"></div>
   <label>Hozzáférési kulcs (ha a szerver kéri; a link tartalmazza)<input type="text" id="token" autocomplete="off"></label>
 </div>
-<div class="box">
-  <b>Alapértelmezett megjelenés</b> <small class="hint">(a csapat-összevetés dobozai – meccs kiválasztása nélkül is beállítható; új meccsnél ez indul. Egy meccsnél később is átváltható az „Adásban” résznél.)</small>
+<div id="adminInfo" class="hint" style="color:var(--warn)"></div>
+<div class="box" id="defaultsBox" hidden>
+  <b>Megjelenés (csak a tulajdonosnak)</b> <small class="hint">(a csapat-összevetés dobozai: egyetlen, a szerveren tárolt beállítás, minden meccsen és minden OBS-forrásban ez látszik; a közvetítők nem látják és nem módosíthatják.)</small>
   <div id="defaults"></div>
 </div>
 <div class="box">

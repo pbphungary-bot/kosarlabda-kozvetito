@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
 const out = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : path.join(ROOT, 'tests/output/e2e');
 mkdirSync(out, { recursive: true });
 const port = 8890 + Math.floor(Math.random() * 100);
-const server = spawn('python3', [path.join(ROOT, 'tools/serve.py'), String(port)], { stdio: 'ignore', env: { ...process.env, LIVE_STATE_FILE: path.join(os.tmpdir(), `nbia-live-state-${process.pid}.json`) } }); // the builder's on-air choices go to a temp file, never to the real one
+const server = spawn('python3', [path.join(ROOT, 'tools/serve.py'), String(port)], { stdio: 'ignore', env: { ...process.env, LIVE_STATE_FILE: path.join(os.tmpdir(), `nbia-live-state-${process.pid}.json`), LIVE_CONFIG_FILE: path.join(os.tmpdir(), `nbia-live-config-${process.pid}.json`), LIVE_ADMIN_KEY: 'e2e-admin-key' } }); // the builder's on-air choices go to a temp file, never to the real one
 for (let i = 0; i < 60; i++) { try { await (await fetch(`http://127.0.0.1:${port}/`, { headers: { connection: 'close' } })).arrayBuffer(); break; } catch { await new Promise(r => setTimeout(r, 100)); } } // wait until the server answers
 const URL = `http://127.0.0.1:${port}`;
 
@@ -51,7 +51,7 @@ const names = [];
 const check = (name, fn) => {
   names.push(name);
   if (listOnly || (only && !only.test(name))) return Promise.resolve();
-  return fn().then(() => results.push(['ok', name]), e => { results.push(['FAIL', name, e.message]); });
+  return fn().then(() => results.push(['ok', name]), e => { results.push(["FAIL", name, e.message + (process.env.E2E_STACK ? "\n" + e.stack : "")]); });
 };
 
 /** Frozen data + clock for every browser context (see helpers.mjs); the cup feed stays empty, the cup tests bring their own games. */
@@ -1584,11 +1584,8 @@ try {
     await bctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
     const lp = await bctx.newPage();
     await lp.goto(`${URL}/graphics/live.html`);
-    // the default look of the team comparison boxes is available before any game is picked (owner 2026-11-30)
-    assert.equal(await lp.inputValue('#defaultLook'), 'outline', 'the default look is shown before any game is picked');
-    await lp.selectOption('#defaultLook', 'clear');
-    assert.equal(await lp.evaluate(() => localStorage.getItem('nbia.live.defaultTeamLook')), 'clear', 'a look picked before any game is stored at once as the default');
-    await lp.evaluate(() => localStorage.removeItem('nbia.live.defaultTeamLook')); await lp.reload(); // clean again for the rest of the suite
+    // the look is the owner's global setting: a commentator's page has no look control at all (owner 2026-11-30)
+    assert.equal(await lp.locator('#defaultLook').count(), 0, 'no look setting on the commentator link'); assert.equal(await lp.isVisible('#defaultsBox'), false);
     await lp.fill('#game', 'https://netcasting4.webpont.com/?whun_135570'); await lp.dispatchEvent('#game', 'change');
     await lp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent));
     assert.equal(await lp.locator('.catLink').count(), 3, 'three category links under the main link');
@@ -1655,7 +1652,8 @@ try {
     const bctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1100 } }));
     await bctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed })); // the feed is stubbed, /live-state is the real server
     const lp = await bctx.newPage();
-    await lp.goto(`${URL}/graphics/live.html`);
+    await lp.goto(`${URL}/graphics/live.html?admin=e2e-admin-key`); // the owner's page: the look controls exist (they set the ONE global look of the server)
+    await lp.waitForSelector('#defaultLook');
     await lp.fill('#game', 'https://netcasting4.webpont.com/?whun_135563'); await lp.dispatchEvent('#game', 'change');
     await lp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent));
     const link = await lp.inputValue('#link');
@@ -1706,13 +1704,12 @@ try {
     // the soft look is an extra option (owner 2026-11-29): the old looks stay selectable; "make default" is remembered in this browser
     assert.deepEqual(await lp.locator('#teamLook option').evaluateAll(o => o.map(x => x.value)), ['outline', 'fill', 'numbers', 'soft', 'clear'], 'all five looks are offered');
     await lp.selectOption('#teamLook', 'soft'); await ov.waitForFunction(() => window.__overlay.drawn() === 'liveteam|soft', null, { timeout: 15000 });
-    await lp.click('#teamLookDefault'); await lp.waitForFunction(() => document.querySelector('#teamLook option[value="soft"]')?.textContent.includes('alapértelmezett'), null, { timeout: 15000 });
-    assert.equal(await lp.evaluate(() => localStorage.getItem('nbia.live.defaultTeamLook')), 'soft', 'the default look is stored');
-    await lp.evaluate(() => localStorage.removeItem('nbia.live.defaultTeamLook')); // back to the locked default for the rest of the suite
+    assert.equal(await lp.inputValue('#defaultLook'), 'soft', 'the box at the top shows the same global look');
     await lp.selectOption('#teamLook', 'outline'); await ov.waitForFunction(() => window.__overlay.drawn() === 'liveteam|outline', null, { timeout: 15000 });
     assert.ok(filled > 20000, `filled look: big green boxes (${filled})`); assert.ok(outlined > 500 && outlined < filled * 0.6, `outline look: only green outlines, no filled boxes (${outlined} vs ${filled})`);
-    await lp.selectOption('#teamLook', 'numbers'); await ov.waitForFunction(() => window.__overlay.onAir().live.teamLook === 'numbers', null, { timeout: 15000 });
-    await lp.selectOption('#teamLook', 'fill'); await lp.click('.onairBtn[data-g="off"]'); await ov.waitForFunction(() => window.__overlay.onAir().graphic === 'off', null, { timeout: 15000 });
+    await lp.selectOption('#teamLook', 'numbers'); await ov.waitForFunction(() => window.__overlay.drawn() === 'liveteam|numbers', null, { timeout: 15000 });
+    assert.equal(await ov.evaluate(() => window.__overlay.onAir().live.teamLook), undefined, 'the look is never part of a game state');
+    await lp.selectOption('#teamLook', 'outline'); await lp.click('.onairBtn[data-g="off"]'); await ov.waitForFunction(() => window.__overlay.onAir().graphic === 'off', null, { timeout: 15000 });
     // a reload of the overlay (OBS cache refresh) keeps the choice: it is on the server
     await lp.click('.onairBtn[data-g="liveleaders"]'); await ov.waitForFunction(() => window.__overlay.onAir().graphic === 'liveleaders', null, { timeout: 15000 });
     await ov.reload(); await ov.waitForFunction(() => window.__overlay.onAir().graphic === 'liveleaders' && /90–48/.test(window.__overlay.status()), null, { timeout: 20000 });
@@ -1722,6 +1719,44 @@ try {
     await bctx.close();
   });
 
+  await check('Builder: the team comparison look is ONE global setting that only the admin link can change', async () => {
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
+    const bctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1100 } }));
+    await bctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const game = 'https://netcasting4.webpont.com/?whun_135571', cfg = (q = '') => bctx.request.get(`${URL}/live-config${q}`).then(r => r.json());
+    const post = (q, look) => bctx.request.post(`${URL}/live-config${q}`, { data: { look } });
+    // a commentator: no look setting anywhere, and the server refuses a change
+    const cp = await bctx.newPage(); await cp.goto(`${URL}/graphics/live.html`);
+    await cp.fill('#game', game); await cp.dispatchEvent('#game', 'change'); await cp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent));
+    await cp.waitForSelector('.tStat');
+    assert.equal(await cp.locator('#defaultLook, #teamLook').count(), 0, 'the commentator page has no look control'); assert.equal(await cp.isVisible('#defaultsBox'), false);
+    assert.equal((await post('', 'soft')).status(), 403, 'no admin key: refused'); assert.equal((await post('?admin=nope', 'soft')).status(), 403, 'wrong admin key: refused');
+    assert.equal((await cfg()).look, 'outline', 'nothing changed');
+    // a wrong key in the link: no controls, a message, and the wrong key is not remembered
+    const wp = await bctx.newPage(); await wp.goto(`${URL}/graphics/live.html?admin=wrong-key`);
+    await wp.waitForFunction(() => document.getElementById('adminInfo').textContent.includes('hibás'));
+    assert.equal(await wp.locator('#defaultLook').count(), 0); assert.equal(await wp.evaluate(() => localStorage.getItem('nbia.live.admin')), '');
+    // the owner: controls appear, the key leaves the address bar and is remembered, the change reaches the server and the overlay
+    const ap = await bctx.newPage(); await ap.goto(`${URL}/graphics/live.html?admin=e2e-admin-key`);
+    await ap.waitForSelector('#defaultLook'); assert.ok(!ap.url().includes('admin='), 'the key is taken out of the address bar');
+    await ap.fill('#game', game); await ap.dispatchEvent('#game', 'change'); await ap.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent));
+    await ap.waitForSelector('#teamLook'); assert.equal(await ap.locator('#teamLookDefault').count(), 0);
+    const ov = await bctx.newPage(); await ov.goto(await ap.inputValue('#link')); await ov.waitForFunction(() => window.__overlay.drawn() === 'liveteam|outline', null, { timeout: 30000 });
+    await ap.selectOption('#defaultLook', 'clear');
+    await ov.waitForFunction(() => window.__overlay.drawn() === 'liveteam|clear', null, { timeout: 15000 });
+    assert.equal((await cfg()).look, 'clear', 'stored on the server'); assert.equal(await ap.inputValue('#teamLook'), 'clear', 'both selects show the global look');
+    await ap.selectOption('#teamLook', 'soft'); await ov.waitForFunction(() => window.__overlay.drawn() === 'liveteam|soft', null, { timeout: 15000 });
+    assert.equal(await ap.inputValue('#defaultLook'), 'soft');
+    // a look saved in an old game state is ignored by the overlay
+    await bctx.request.post(`${URL}/live-state?game=whun_135571`, { data: { state: { graphic: 'liveteam', teamLook: 'fill' } } });
+    await ov.waitForFunction(() => window.__overlay.onAir().graphic === 'liveteam', null, { timeout: 15000 }); await ov.waitForTimeout(2500);
+    assert.equal(await ov.evaluate(() => window.__overlay.drawn()), 'liveteam|soft', 'the global look wins over a saved per-game look');
+    // a commentator's page now shows the same look in its preview and still has no control; an unknown look is refused
+    assert.equal((await post('?admin=e2e-admin-key', 'bogus')).status(), 400);
+    assert.equal((await post('?admin=e2e-admin-key', 'outline')).status(), 200); // back to the default for the other checks
+    await ov.waitForFunction(() => window.__overlay.drawn() === 'liveteam|outline', null, { timeout: 15000 });
+    await bctx.close();
+  });
   await check('Webshop insert: title, QR code and photos can be swapped; the phone can slide up instead of turning in', async () => {
     const crcT = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
     const crc = b => { let c = 0xffffffff; for (const x of b) c = crcT[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
