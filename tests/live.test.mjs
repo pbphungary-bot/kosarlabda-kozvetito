@@ -332,7 +332,8 @@ test('team comparison, outline look: the numbers get a 1.5 px outline in the col
   const v = bindLiveTeam(store, 'women', g, { teamStats: ['fg', 'reb', 'tov'], fetchedAt: '' });
   assert.equal(v['r0.h'].outline.color, LIVE_TEAM_COLORS.better); assert.equal(v['r0.a'].outline.color, LIVE_TEAM_COLORS.worse);
   assert.equal(v['r0.h'].outline.size, 1.5, '1.5 px at the full size (up to 5 stats; it follows the scale below that)');
-  assert.equal(bindLiveTeam(store, 'women', g, { teamStats: ['fg'], teamLook: 'clear', fetchedAt: '' })['r0.h'].outline, undefined, 'other looks are unchanged');
+  const cl = bindLiveTeam(store, 'women', g, { teamStats: ['fg'], teamLook: 'clear', fetchedAt: '' }); assert.equal(cl['r0.h'].outline.color, LIVE_TEAM_COLORS.better, 'the see-through (clear) look gets the same coloured number outline'); assert.equal(cl['r0.h'].outline.size, 1.5);
+  assert.equal(bindLiveTeam(store, 'women', g, { teamStats: ['fg'], teamLook: 'soft', fetchedAt: '' })['r0.h'].outline, undefined, 'other looks are unchanged');
 });
 test('team comparison, optional looks (owner 2026-11-26): soft dark backing in both; "outline" = thick green / red outline, "numbers" = green / red / white numbers; the old filled look stays available as an explicit choice, the default is the outline look', async () => {
   const store = await loadStore(), g = parseGame(decodeFeed(raw), 'whun_135563');
