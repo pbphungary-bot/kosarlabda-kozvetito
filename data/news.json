@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-11-30T03:07:33.001175+00:00",
+  "checked_at": "2026-11-30T12:59:36.040167+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 31,
-      "added": 0,
+      "added": 2,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -46,8 +46,8 @@
     {
       "source": "Nemzeti Sport",
       "status": "ok",
-      "candidates": 50,
-      "added": 1,
+      "candidates": 49,
+      "added": 0,
       "repaired": 49,
       "article_errors": 0,
       "listing_errors": []
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 30,
+      "added": 1,
+      "repaired": 29,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -81,22 +81,15 @@
       "reason": "articles_available",
       "listing_pages_ok": 3,
       "listing_pages_failed": 0,
-      "candidates": 4,
-      "attempted": 4,
+      "candidates": 6,
+      "attempted": 6,
       "already_saved": 0,
-      "added": 4,
+      "added": 6,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
-      "usable_articles": 4,
-      "source_coverage": true,
-      "fallback": [
-        "wp-json:HTTPError",
-        "sitemap:HTTPError",
-        "sitemap:HTTPError",
-        "sitemap:HTTPError",
-        "sitemap:0"
-      ]
+      "usable_articles": 6,
+      "source_coverage": true
     },
     {
       "source": "Klub: DEAC",
@@ -254,8 +247,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 9,
+      "added": 0,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -477,7 +470,6 @@
         "sitemap:HTTPError",
         "sitemap:HTTPError",
         "sitemap:TimeoutError",
-        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -574,6 +566,50 @@
     }
   ],
   "articles": [
+    {
+      "source": "Klub: DVTK HUNTHERM",
+      "title": "Hazai pályán vághatunk vissza a spanyoloknak",
+      "summary": "Az októberi, spanyolországi találkozón elszenvedett 89 - 48-as vereség kétségtelenül fájó emlék, ugyanakkor értékes tapasztalatokkal is szolgált.",
+      "url": "http://dvtk.eu/37721-Hazai_palyan_vaghatunk_vissza_a_spanyoloknak-cikk-kosarlabda/",
+      "published_at": "2026-11-30T09:20:00+01:00",
+      "summary_method": "article_body",
+      "publisher_club": "DVTK HUNTHERM",
+      "league": "women",
+      "teams": [
+        "women|DVTK HUNTHERM"
+      ]
+    },
+    {
+      "source": "Klub: DVTK HUNTHERM",
+      "title": "Pályán a kosárlabda utánpótlás - Eredmények, 48. hét",
+      "summary": "2026. november 26, csütörtök, Budapest, Pasaréti Sportcentrum Vasas Akadémia II. - DVTK U23 71 -65 (15-18, 15-18, 25-18, 16-11) - Statisztika 2026. november 29., vasárnap, DVTK Aréna DVTK U23 - Radobasket 43 -72 (3-25, 17-11, 14-21, 9-15) - Statisztika",
+      "url": "http://dvtk.eu/37738-Palyan_a_kosarlabda_utanpotlas_Eredmenyek_48_het-cikk-kosarlabda/",
+      "published_at": "2026-11-30T09:15:00+01:00",
+      "summary_method": "article_body",
+      "publisher_club": "DVTK HUNTHERM",
+      "league": "women",
+      "teams": [
+        "women|DVTK HUNTHERM"
+      ]
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Magyarország – Szlovénia",
+      "summary": "Világbajnoki selejtező, 2. csoportkör, 4. forduló.",
+      "url": "https://bball1.hu/magyarorszag-szlovenia/",
+      "published_at": "2026-11-30T08:57:17+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Képgaléria a válogatott vasárnapi edzéséről",
+      "summary": "A válogatott hétfőn sorsdöntő mérkőzéseken fogadja Szlovéniát, a felkészülésről Girgász Péter és az MKOSZ jóvoltából most hoztunk egy galériát.",
+      "url": "https://bball1.hu/kepgaleria-a-valogatott-vasarnapi-edzeserol/",
+      "published_at": "2026-11-30T08:22:40+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
     {
       "source": "Nemzeti Sport",
       "title": "Kálvária nélkül nyerni kell! – Bobory Balázs jegyzete",
@@ -14994,6 +15030,19 @@
       "league": "men",
       "teams": [
         "men|Körmend"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "HETI MENET 11.30-12.06.",
+      "summary": "HETI MENET 11.30-12.06.",
+      "url": "https://falcokc.com/heti-menet-11-30-12-06/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
       ]
     },
     {
