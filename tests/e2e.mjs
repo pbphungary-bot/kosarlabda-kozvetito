@@ -1584,6 +1584,11 @@ try {
     await bctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
     const lp = await bctx.newPage();
     await lp.goto(`${URL}/graphics/live.html`);
+    // the default look of the team comparison boxes is available before any game is picked (owner 2026-11-30)
+    assert.equal(await lp.inputValue('#defaultLook'), 'outline', 'the default look is shown before any game is picked');
+    await lp.selectOption('#defaultLook', 'clear');
+    assert.equal(await lp.evaluate(() => localStorage.getItem('nbia.live.defaultTeamLook')), 'clear', 'a look picked before any game is stored at once as the default');
+    await lp.evaluate(() => localStorage.removeItem('nbia.live.defaultTeamLook')); await lp.reload(); // clean again for the rest of the suite
     await lp.fill('#game', 'https://netcasting4.webpont.com/?whun_135570'); await lp.dispatchEvent('#game', 'change');
     await lp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent));
     assert.equal(await lp.locator('.catLink').count(), 3, 'three category links under the main link');
@@ -1699,7 +1704,7 @@ try {
     await ov.waitForFunction(() => window.__overlay.drawn() === 'liveteam|outline', null, { timeout: 15000 });
     const outlined = await greens();
     // the soft look is an extra option (owner 2026-11-29): the old looks stay selectable; "make default" is remembered in this browser
-    assert.deepEqual(await lp.locator('#teamLook option').evaluateAll(o => o.map(x => x.value)), ['outline', 'fill', 'numbers', 'soft'], 'all four looks are offered');
+    assert.deepEqual(await lp.locator('#teamLook option').evaluateAll(o => o.map(x => x.value)), ['outline', 'fill', 'numbers', 'soft', 'clear'], 'all five looks are offered');
     await lp.selectOption('#teamLook', 'soft'); await ov.waitForFunction(() => window.__overlay.drawn() === 'liveteam|soft', null, { timeout: 15000 });
     await lp.click('#teamLookDefault'); await lp.waitForFunction(() => document.querySelector('#teamLook option[value="soft"]')?.textContent.includes('alapértelmezett'), null, { timeout: 15000 });
     assert.equal(await lp.evaluate(() => localStorage.getItem('nbia.live.defaultTeamLook')), 'soft', 'the default look is stored');

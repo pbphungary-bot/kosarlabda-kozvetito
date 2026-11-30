@@ -24,6 +24,8 @@ const ticked = cls => [...document.querySelectorAll('.' + cls + ':checked')].map
 function onAirHtml() {
   $('onair').innerHTML = Object.entries(GRAPHICS).map(([k, v]) => `<button type="button" class="onairBtn ${S.graphic === k ? 'primary' : ''}" data-g="${k}" ${gameCode($('game').value) ? '' : 'disabled'}>${esc(v)}</button>`).join('');
 }
+/** The default look of the team comparison boxes: always shown, also before any game is picked. */
+const defaultsHtml = () => `<label>Dobozok megjelenése<select id="defaultLook">${Object.entries(TEAM_LOOK_LABELS).map(([k, l]) => `<option value="${k}" ${(storedTeamLook() || 'outline') === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`;
 function optionsHtml() {
   const g = S.graphic;
   if (g === 'liveteam') return `<small class="hint">Pipáld be, mely statisztikák látsszanak (a kipipáltak jelennek meg; alapból egy kész csomag van kipipálva):</small><div class="ticks">${tick('tStat', LIVE_TEAM_STATS, liveTeamKeys(S.teamStats))}</div>
@@ -161,8 +163,15 @@ $('opts').addEventListener('input', e => { // the slider and the colour pickers 
   if (['lShadowSize', 'lOutlineSize', 'sOutlineSize', 'sOutlineColor'].includes(e.target.id) || e.target.classList.contains('lColor')) { touchSeq++; readOptions(); pushSoon(); }
 });
 $('opts').addEventListener('click', e => {
-  if (e.target.id === 'teamLookDefault') { try { localStorage.setItem(TEAM_LOOK_DEFAULT_KEY, TEAM_LOOKS.includes(S.teamLook) ? S.teamLook : 'outline'); } catch { /* storage unavailable */ } $('opts').innerHTML = optionsHtml(); return; }
+  if (e.target.id === 'teamLookDefault') { try { localStorage.setItem(TEAM_LOOK_DEFAULT_KEY, TEAM_LOOKS.includes(S.teamLook) ? S.teamLook : 'outline'); } catch { /* storage unavailable */ } $('opts').innerHTML = optionsHtml(); $('defaults').innerHTML = defaultsHtml(); return; }
   if (e.target.id === 'lReset') { touchSeq++; S.leaderColors = {}; $('opts').innerHTML = optionsHtml(); pushSoon(); } });
+$('defaults').innerHTML = defaultsHtml();
+$('defaults').addEventListener('change', e => { // the default look is set at once, before or after picking a game; a game that is not on air yet starts with it
+  if (e.target.id !== 'defaultLook' || !TEAM_LOOKS.includes(e.target.value)) return;
+  try { localStorage.setItem(TEAM_LOOK_DEFAULT_KEY, e.target.value); } catch { /* storage unavailable */ }
+  if (!S.game || S.graphic !== 'liveteam') S.teamLook = e.target.value;
+  $('opts').innerHTML = optionsHtml();
+});
 $('game').onchange = loadGame;
 $('token').onchange = loadGame;
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('link').value); $('copied').textContent = 'Kimásolva.'; } catch { $('link').select(); $('copied').textContent = 'Jelöld ki és másold (Ctrl+C).'; } };

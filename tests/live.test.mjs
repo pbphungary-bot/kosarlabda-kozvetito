@@ -345,6 +345,13 @@ test('team comparison, optional looks (owner 2026-11-26): soft dark backing in b
     assert.equal(el('r0.h').color, LIVE_TEAM_COLORS.digit, 'soft look: black numbers'); assert.equal(el('r0.h').outline.color, '#ffffff', '… with a white outline'); assert.ok(el('r0.h.box').sw > 0, 'the coloured box outline stays');
     const kinds = new Set(); for (let i = 0; i < keys.length; i++) for (const sd of ['h', 'a']) { const b = sv[`r${i}.${sd}.box`]; assert.ok(b.fill && b.stroke, 'soft: every box has a tint and a stroke'); kinds.add(b.fill); }
     assert.ok([...kinds].every(f => [SOFT_FILL.better, SOFT_FILL.worse, SOFT_FILL.tie].includes(f)), 'only the three soft tints'); assert.equal(sv['r0.h'].color, LIVE_TEAM_COLORS.digit);
+    { // the clear look (owner 2026-11-30, to try): no fill, the background shows through; the old looks and the soft look stay
+      const clearTpl = LIVE_TEAM_BUILDERS['liveteam-women'](keys, 'clear'), ce = id => clearTpl.elements.find(e => e.id === id), cv = bindLiveTeam(store, 'women', g, { teamStats: keys, teamLook: 'clear' });
+      assert.equal(clearTpl.liveTeam.look, 'clear'); assert.ok(TEAM_LOOKS.includes('clear') && TEAM_LOOKS.includes('soft'));
+      assert.equal(ce('r0.h.box').fill, '', 'no fill: the court shows through'); assert.ok(ce('r0.h.box').sw > 0, 'the outline stays'); assert.equal(ce('r0.h').color, LIVE_TEAM_COLORS.text); assert.equal(ce('r0.h').outline.color, '#000000', 'white numbers with a black outline');
+      assert.equal(ce('r0.label.box').fill, LIVE_TEAM_COLORS.back, 'the category boxes keep the old dark box');
+      for (let i = 0; i < keys.length; i++) for (const sd of ['h', 'a']) { const b = cv[`r${i}.${sd}.box`]; assert.ok(b.stroke && b.fill === undefined, 'clear: only a stroke, no fill value'); }
+    }
     assert.equal(teamLook('nope'), 'outline', 'no stored default: the locked outline look'); assert.equal(outTpl.elements.find(e => e.id === 'r0.h.box').fill, LIVE_TEAM_COLORS.back, 'the outline look keeps its dark boxes');
     globalThis.localStorage = { getItem: k => (k === TEAM_LOOK_DEFAULT_KEY ? 'soft' : null) }; assert.equal(teamLook(undefined), 'soft', 'the operator-chosen default is used when no look is given'); assert.equal(teamLook('fill'), 'fill', 'an explicit look always wins'); delete globalThis.localStorage;
   }
