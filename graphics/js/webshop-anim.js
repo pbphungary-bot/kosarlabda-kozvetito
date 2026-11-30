@@ -9,7 +9,7 @@ export const WEBSHOP_DEFAULTS = {
   qr: { image: null },
   photos: [], // the slides, in order: [{ src, name, dur? }] photos, [{ kind: 'video', vid, name, vdur, dur? }] videos
   hold: 2, // seconds per photo (unless the slide has its own)
-  videoMax: 6, // a video plays at most this many seconds (unless the slide has its own)
+  videoMax: 0, // a video plays at most this many seconds (0 = its whole length, the default: the phone leaves only when the video has ended)
   total: 0, // length of the whole loop in seconds; 0 = automatic (the sum of the parts)
   fade: 0.4, // cross-fade seconds between slides
   tilt: true, // the phone sways a little while it shows a slide
@@ -40,7 +40,7 @@ export const slots = cfg => Math.max(1, (cfg.photos || []).length);
 export function baseSeconds(p, cfg) {
   const own = +(p && p.dur);
   if (own > 0) return Math.max(MIN_SLIDE, own);
-  if (p && p.kind === 'video') return Math.max(MIN_SLIDE, Math.min(+p.vdur > 0 ? +p.vdur : +cfg.videoMax || 6, +cfg.videoMax > 0 ? +cfg.videoMax : 6));
+  if (p && p.kind === 'video') { const cap = +cfg.videoMax > 0 ? +cfg.videoMax : Infinity; return Math.max(MIN_SLIDE, Math.min(+p.vdur > 0 ? +p.vdur : (cap < Infinity ? cap : 6), cap)); }
   return Math.max(0.5, +cfg.hold || 2);
 }
 
@@ -50,9 +50,13 @@ export function timeline(cfg) {
   const base = list.map(p => baseSeconds(p, cfg)), sum = base.reduce((a, b) => a + b, 0), want = +cfg.total;
   let durs = base, fits = true;
   if (want > 0) { // fixed total: the slides share what is left after the plate / phone coming and going
-    const room = want - OVERHEAD, k = room / sum;
-    durs = base.map(b => Math.max(MIN_SLIDE, b * k));
+    const room = want - OVERHEAD;
     fits = room >= MIN_SLIDE * list.length - 1e-9;
+    // a video keeps its own length (the phone must not leave before it has ended): the photos (and slides with their own seconds) share the rest.
+    // Only when they cannot (no photos, or too little time left for them) is everything scaled in proportion.
+    const fixed = list.map(p => !!(p && p.kind === 'video' && !(+p.dur > 0))), fixedSum = base.reduce((a, b, i) => a + (fixed[i] ? b : 0), 0), flexSum = sum - fixedSum, nFlex = fixed.filter(f => !f).length;
+    if (nFlex && room - fixedSum >= MIN_SLIDE * nFlex) { const k = (room - fixedSum) / flexSum; durs = base.map((b, i) => (fixed[i] ? b : Math.max(MIN_SLIDE, b * k))); }
+    else { const k = room / sum; durs = base.map(b => Math.max(MIN_SLIDE, b * k)); }
   }
   const starts = []; let acc = 0; for (const d of durs) { starts.push(acc); acc += d; }
   const phoneStart = T.phoneDelay, showStart = phoneStart + T.phoneIn, showEnd = showStart + acc, outEnd = showEnd + T.phoneOut;

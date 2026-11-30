@@ -20,7 +20,9 @@ Telefonon és tableten mindkettő használható. Ha valami furcsán néz ki, a f
 
 ## Webshop betét (animált, `graphics/webshop.html`; a Stúdió fejlécében: „Webshop betét”)
 1. Cím (szöveg vagy kép), QR-kód (kép) és a telefonra **fotók / rövid videók** – mindegyik cserélhető; a fotók / videók sorrendje, ideje, illesztése és nagysága külön állítható.
-2. A tábla, a QR és a telefon **szélessége és magassága külön** megadható pixelben (vagy %-ban), a dobozok belső színe és átlátszósága is.
+2. A tábla, a QR és a telefon **szélessége és magassága külön** megadható pixelben (egyik sem hat a másikra), a dobozok belső színe és átlátszósága is.
+2b. **QR-kód linkből:** írd be a linket a *QR-kód* dobozba, Enter – a kód elkészül (feltölteni is lehet). A szakaszok fejlécére kattintva becsukhatók; az előnézet görgetéskor is látszik.
+2c. **Videó a telefonban:** forgás közben az első képkockán áll, a telefon megérkezésekor indul, a végén az utolsó képkockán marad, és csak utána távozik a telefon.
 3. **A teljes videó hossza** megadható (ezredmásodpercre is, pl. `12.345`).
 4. **Videó mentése:** *Magenta* / *Zöld* háttérrel pontos, szaggatásmentes MP4 (kocka-kockánként számolja ki; kicsit tovább tart, mint a videó) – OBS-ben / vágóprogramban kulcsolható; *Átlátszó* háttérrel VP9 WebM OBS-hez (valós idejű felvétel, csak Chrome / Edge). Közben tartsd előtérben a lapot.
 5. Függőleges (kb. 1080 × 2250 px) képek / videók töltik ki a telefon képernyőjét vágás nélkül. Részletek: `graphics/README.md`, „Webshop betét”.

@@ -2,6 +2,7 @@
 // the QR code (image) and the slides on the phone (photos AND short videos). The animation itself is graphics/js/webshop-anim.js (a pure function of time).
 import { WEBSHOP_DEFAULTS, stateAt, timeline, columnLayout, baseSeconds, slideFit, migrateSizes, rgba, objSize, BASE } from './webshop-anim.js';
 import { loadFonts, FONT_FAMILIES } from './engine.js';
+import qrcode from '../vendor/qrcode-generator.mjs';
 
 const W = 1920, H = 1080, KEY = { magenta: '#ff00ff', green: '#00b140' };
 const STORE = 'nbia.webshop.v1', MAX_VIDEO_MB = 80;
@@ -17,6 +18,7 @@ function load() {
   const d = clone(WEBSHOP_DEFAULTS);
   try {
     const s = migrateSizes(JSON.parse(localStorage.getItem(STORE) || 'null'));
+    if (s && s.videoMax === 6) s.videoMax = 0; // 6 s was the old default cap; the default is now the video's whole length
     if (s && typeof s === 'object') return { ...d, ...s, title: { ...d.title, ...(s.title || {}) }, qr: { ...d.qr, ...(s.qr || {}) }, photos: Array.isArray(s.photos) ? s.photos.filter(p => p && (p.src || (p.kind === 'video' && p.vid))) : [] };
   } catch (e) { /* private mode / bad data: defaults */ }
   return d;
@@ -45,7 +47,7 @@ const idb = {
 const finiteDur = el => (Number.isFinite(el.duration) && el.duration > 0 ? el.duration : 0);
 function makeVideo(blob) {
   const el = document.createElement('video'), url = URL.createObjectURL(blob);
-  el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'auto'; el.src = url;
+  el.muted = true; el.loop = false; el.playsInline = true; el.preload = 'auto'; el.src = url;
   return new Promise((res, rej) => { el.onloadedmetadata = () => res({ el, url }); el.onerror = () => rej(new Error('video')); });
 }
 /** Re-opens the stored video files of the saved slides; a slide whose file is gone is dropped (and said so). */
@@ -70,7 +72,9 @@ function slideImage(p, local) {
   if (p.kind !== 'video') return pic(p.src);
   const v = vids.get(p.vid); if (!v) return null;
   const el = v.el; used.add(p.vid);
-  const d = finiteDur(el) || p.vdur || 1, target = local % d, ready = el.readyState >= 2 && !el.seeking;
+  // The video's own clock (owner 2026-11-30): it waits on its FIRST frame while the slide fades / the phone turns in, plays only once `local` is above 0,
+  // and when it has ended it HOLDS its last frame (never wraps back to the start; the phone turns out showing that last frame).
+  const d = finiteDur(el) || p.vdur || 1, end = Math.max(0, d - 0.004), target = Math.min(Math.max(0, local), end), run = local > 0.0005 && local < end, ready = el.readyState >= 2 && !el.seeking;
   // A video that is being sought has no current frame (drawing it gives a blank, grey screen). So a recent copy of its last good frame is kept
   // (taken BEFORE any new seek is started) and drawn while the browser is busy.
   if (ready) {
@@ -82,9 +86,15 @@ function slideImage(p, local) {
       v.copy.getContext('2d').drawImage(el, 0, 0, cw, ch); v.copyAt = now;
     }
   }
-  if (el.readyState >= 2) {
-    if (driving) { if (el.paused) el.play().catch(() => {}); if (Math.abs(el.currentTime - target) > 0.4 && !el.seeking) el.currentTime = target; }
-    else { if (!el.paused) el.pause(); if (Math.abs(el.currentTime - target) > 0.04 && !el.seeking) el.currentTime = target; }
+  if (el.readyState >= 2 && !el.seeking) {
+    if (driving && run) { // playing: the video runs by itself and is only nudged back into step when it drifts
+      if (el.paused && Math.abs(el.currentTime - target) > 0.05) el.currentTime = target;
+      else if (el.paused) el.play().catch(() => {});
+      else if (Math.abs(el.currentTime - target) > 0.25) el.currentTime = target;
+    } else { // first frame (before it starts), last frame (after it ended), or the preview is paused / scrubbed: stand still on exactly this second
+      if (!el.paused) el.pause();
+      if (Math.abs(el.currentTime - target) > 0.04) el.currentTime = target;
+    }
   }
   return ready && !el.seeking ? el : (v.copy || (el.readyState >= 2 ? el : null));
 }
@@ -206,7 +216,10 @@ export function drawFrame(target, time, c, bg) {
     ctx.save(); ctx.translate(cx, L.qrTop + st.qr.dy); ctx.globalAlpha = st.qr.a; qr(c, L.qr.w, L.qr.h); ctx.restore();
     phone(cx, L.phoneCy, c, st);
     ctx.restore();
-    for (const [id, v] of vids) if (!used.has(id) && !v.el.paused) v.el.pause(); // a video that is not on screen does not keep playing
+    for (const [id, v] of vids) if (!used.has(id)) { // a video that is not on screen does not keep playing and waits on its first frame, ready for its next turn
+      if (!v.el.paused) v.el.pause();
+      if (!recording && v.el.readyState >= 2 && !v.el.seeking && v.el.currentTime > 0.04) v.el.currentTime = 0;
+    }
     return st;
   } finally { ctx = keep; }
 }
@@ -243,17 +256,17 @@ async function addVideo(file) {
   if (!kept) $('warn').textContent = 'A videó csak erre a munkamenetre marad meg (a böngésző nem engedi tárolni): újratöltés után újra fel kell tölteni.';
   cfg.photos.push({ kind: 'video', vid: id, name: file.name, vdur: finiteDur(v.el) });
 }
-/** The three objects: their size fields (in % of the default, width px, height px), inside colour + opacity, optional gold edge. */
+/** The three objects: their size fields (width px, height px – each on its own), inside colour + opacity, optional gold edge. */
 const OBJ = [
-  { k: 'plate', pct: 'sPlate', w: 'plateWPx', h: 'plateHPx', bg: 'plateBg', a: 'plateBgA', border: 'plateBorder' },
-  { k: 'qr', pct: 'sQr', w: 'qrWPx', h: 'qrHPx', bg: 'qrBg', a: 'qrBgA', border: 'qrBorder' },
-  { k: 'phone', pct: 'sPhone', w: 'phoneWPx', h: 'phoneHPx', bg: 'screenBg', a: 'screenBgA' },
+  { k: 'plate', w: 'plateWPx', h: 'plateHPx', bg: 'plateBg', a: 'plateBgA', border: 'plateBorder' },
+  { k: 'qr', w: 'qrWPx', h: 'qrHPx', bg: 'qrBg', a: 'qrBgA', border: 'qrBorder' },
+  { k: 'phone', w: 'phoneWPx', h: 'phoneHPx', bg: 'screenBg', a: 'screenBgA' },
 ];
 const lim = v => Math.max(20, Math.min(1500, v));
 function syncPx() {
   for (const o of OBJ) {
     const sz = objSize(cfg, o.k), set = (id, v) => { const el = $(id); if (el && document.activeElement !== el) el.value = v; };
-    set(o.w, Math.round(sz.w)); set(o.h, Math.round(sz.h)); set(o.pct, Math.round(sz.w / BASE[o.k][0] * 1000) / 10);
+    set(o.w, Math.round(sz.w)); set(o.h, Math.round(sz.h));
   }
 }
 /** The natural width / height of the picture that sits inside an object (plate: the title image; QR: the QR image; phone: the first slide); null when there is none. */
@@ -269,6 +282,20 @@ function fitToPicture(k) {
   if (k === 'phone') { let h = sz.h; for (let n = 0; n < 3; n++) { const m = 9 * Math.min(sz.w / 238, h / 476); h = (sz.w - 2 * m) / aspect + 2 * m; } cfg.phoneH = Math.round(lim(h)); }
   else { const pad = k === 'plate' ? 16 : 24; cfg[k + 'H'] = Math.round(lim((sz.w - pad) / aspect + pad)); }
   $('warn').textContent = ''; changed();
+}
+/** A QR code for a typed link, drawn in the browser (nothing is sent anywhere): black modules on white, a small quiet zone, a big PNG that is scaled down crisply. Returns a PNG data URL. */
+export function qrDataUrl(text) {
+  const q = qrcode(0, 'M'); let data = String(text).trim(); try { data = encodeURI(decodeURI(data)); } catch (e) { /* keep as typed */ }
+  q.addData(data); q.make();
+  const n = q.getModuleCount(), quiet = 2, mods = n + 2 * quiet, px = Math.max(4, Math.ceil(800 / mods)), c = document.createElement('canvas'); c.width = c.height = mods * px;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#000';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect((k + quiet) * px, (r + quiet) * px, px, px);
+  return c.toDataURL('image/png');
+}
+function makeQr() {
+  const url = $('qrUrl').value.trim(); if (!url) { $('warn').textContent = 'Írd be a linket, amiből a QR-kód készül.'; return; }
+  try { cfg.qr.image = qrDataUrl(url); cfg.qr.url = url; $('warn').textContent = ''; changed(); }
+  catch (e) { $('warn').textContent = 'Ebből a linkből nem lehet QR-kódot készíteni (túl hosszú?).'; }
 }
 function changed() { save(); renderSlideList(); updateStatus(); syncPx(); paint(); }
 function updateStatus() {
@@ -313,14 +340,14 @@ function renderSlideList() {
   });
 }
 function bind() {
-  const num = (id, key, min, max) => { const el = $(id); el.value = cfg[key] || (key === 'total' ? '' : cfg[key]); el.oninput = () => { const v = el.value === '' && key === 'total' ? 0 : +el.value; if (Number.isFinite(v)) { cfg[key] = v === 0 && key === 'total' ? 0 : Math.max(min, Math.min(max, v)); changed(); } }; };
+  const blank0 = k => k === 'total' || k === 'videoMax'; // 0 = automatic / the whole video: shown as an empty field
+  const num = (id, key, min, max) => { const el = $(id); el.value = cfg[key] || (blank0(key) ? '' : cfg[key]); el.oninput = () => { const v = el.value === '' && blank0(key) ? 0 : +el.value; if (Number.isFinite(v)) { cfg[key] = v === 0 && blank0(key) ? 0 : Math.max(min, Math.min(max, v)); changed(); } }; };
   num('px', 'x', 0, W); num('py', 'y', 0, H); num('scale', 'scale', 20, 300); num('hold', 'hold', 0.5, 30); num('fade', 'fade', 0, 5);
   num('videoMax', 'videoMax', 1, 120); num('total', 'total', 3, 600);
   for (const o of OBJ) {
-    const size = () => objSize(cfg, o.k), put = (key, v) => { cfg[key] = Math.round(lim(v) * 10) / 10; };
+    const put = (key, v) => { cfg[key] = Math.round(lim(v) * 10) / 10; };
     $(o.w).oninput = () => { const v = parseFloat($(o.w).value); if (v > 0) { put(o.k + 'W', v); changed(); } };
     $(o.h).oninput = () => { const v = parseFloat($(o.h).value); if (v > 0) { put(o.k + 'H', v); changed(); } };
-    $(o.pct).oninput = () => { const p = parseFloat($(o.pct).value); if (!(p > 0)) return; const f = p / (size().w / BASE[o.k][0] * 100); put(o.k + 'W', size().w * f); put(o.k + 'H', size().h * f); changed(); }; // % scales width and height together
     $(o.bg).value = cfg[o.bg]; $(o.bg).oninput = () => { cfg[o.bg] = $(o.bg).value; save(); paint(); };
     $(o.a).value = cfg[o.a]; $(o.a).oninput = () => { const v = parseFloat($(o.a).value); cfg[o.a] = Number.isFinite(v) ? Math.max(0, Math.min(100, v)) : 100; save(); paint(); };
     if (o.border) { $(o.border).checked = cfg[o.border] !== false; $(o.border).onchange = () => { cfg[o.border] = $(o.border).checked; save(); paint(); }; }
@@ -334,7 +361,8 @@ function bind() {
   const pick = (id, max, png, set) => { $(id).onchange = async e => { const fs = [...e.target.files]; e.target.value = ''; for (const f of fs) { try { await set(f, await readImage(f, max, png)); } catch (err) { $('warn').textContent = `Nem olvasható kép: ${f.name}`; } } changed(); }; };
   pick('titleImage', 900, true, (f, src) => { cfg.title.image = src; cfg.title.mode = 'image'; document.querySelector('input[name=tMode][value=image]').checked = true; });
   pick('titleIcon', 400, true, (f, src) => { cfg.title.icon = src; });
-  pick('qrFile', 800, true, (f, src) => { cfg.qr.image = src; });
+  pick('qrFile', 800, true, (f, src) => { cfg.qr.image = src; delete cfg.qr.url; $('qrUrl').value = ''; });
+  $('qrUrl').value = cfg.qr.url || ''; $('qrMake').onclick = makeQr; $('qrUrl').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); makeQr(); } };
   $('photoFiles').onchange = async e => { // photos and videos in one box, added in the order they were chosen
     const fs = [...e.target.files]; e.target.value = '';
     for (const f of fs) {
@@ -344,7 +372,7 @@ function bind() {
     changed();
   };
   $('clearIcon').onclick = () => { cfg.title.icon = null; changed(); };
-  $('clearQr').onclick = () => { cfg.qr.image = null; changed(); };
+  $('clearQr').onclick = () => { cfg.qr.image = null; delete cfg.qr.url; $('qrUrl').value = ''; changed(); };
   $('clearTitleImg').onclick = () => { cfg.title.image = null; changed(); };
   $('play').onclick = () => { playing = !playing; $('play').textContent = playing ? 'Szünet' : 'Lejátszás'; last = 0; if (!playing) { driving = false; paint(); } };
   $('seek').oninput = () => { playing = false; driving = false; $('play').textContent = 'Lejátszás'; t = +$('seek').value; paint(); };
@@ -353,6 +381,13 @@ function bind() {
   $('reset').onclick = () => { if (confirm('Minden beállítás és feltöltött kép / videó törlése?')) { for (const p of cfg.photos) if (p.kind === 'video') dropVideo(p); cfg = clone(WEBSHOP_DEFAULTS); try { localStorage.removeItem(STORE); } catch (e) { /* ignore */ } bind(); changed(); } };
   $('png').onclick = () => download(canvasToBlobFrame(t), 'webshop.png');
   $('video').onclick = recordVideo;
+  // closeable sections: the open / closed state is remembered per browser
+  const OPEN = 'nbia.webshop.open', boxes = [...document.querySelectorAll('details.box')];
+  let mem = {}; try { mem = JSON.parse(localStorage.getItem(OPEN) || '{}') || {}; } catch (e) { mem = {}; }
+  const keep = () => { const o = {}; for (const b of boxes) o[b.dataset.key] = b.open; try { localStorage.setItem(OPEN, JSON.stringify(o)); } catch (e) { /* ignore */ } };
+  for (const b of boxes) { if (b.dataset.key in mem) b.open = !!mem[b.dataset.key]; b.ontoggle = keep; }
+  $('openAll').onclick = () => { boxes.forEach(b => { b.open = true; }); keep(); };
+  $('closeAll').onclick = () => { boxes.forEach(b => { b.open = false; }); keep(); };
   renderSlideList(); updateStatus();
 }
 
@@ -380,7 +415,8 @@ async function prepareVideos(time) {
     const sl = cfg.photos[idx], v = sl && sl.kind === 'video' ? vids.get(sl.vid) : null; if (!v) continue;
     v.el.pause(); const d = finiteDur(v.el) || sl.vdur || 1;
     // +1.5 ms: a time exactly half way between two source frames would be rounded either way by float noise; the nudge makes every such choice the same one (a clean 1-0-1-0 cadence for a 30 fps clip)
-    jobs.push(seekTo(v.el, Math.min((local % d) + 0.0015, Math.max(0, d - 0.001))));
+    // never wraps: before the start it is the first frame, after the end the last one
+    jobs.push(seekTo(v.el, Math.min(Math.max(0, local) + 0.0015, Math.max(0, d - 0.004))));
   }
   await Promise.all(jobs);
 }
@@ -428,6 +464,7 @@ async function recordVideo() {
     // real time (transparent WebM, or a browser without H.264 encoding)
     const types = clear ? ['video/webm;codecs=vp9'] : ['video/mp4;codecs=avc1', 'video/webm;codecs=vp9', 'video/webm'], mime = types.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m));
     if (!mime) { $('warn').textContent = clear ? 'Az átlátszó videót csak Chrome / Edge tudja menteni (VP9 WebM) – vagy válassz magenta / zöld hátteret.' : 'Ez a böngésző nem tud videót rögzíteni – használd a PNG-képet vagy egy Chrome / Edge böngészőt.'; return; }
+    await Promise.all([...vids.values()].map(v => { v.el.pause(); return seekTo(v.el, 0); })); // every video waits on its first frame, so no slide has to seek in the middle of the recording
     driving = true;
     const rec = new MediaRecorder(off.captureStream(60), { mimeType: mime, videoBitsPerSecond: 12e6 }), chunks = [];
     rec.ondataavailable = e => e.data.size && chunks.push(e.data);
@@ -447,5 +484,5 @@ async function recordVideo() {
   await restoreVideos();
   bind(); paint(); requestAnimationFrame(tick);
   // hooks for the tests: pure time travel, no timers
-  window.__webshop = { seek: x => { playing = false; driving = false; t = x; paint(); }, config: () => cfg, state: () => stateAt(t, cfg), total: () => timeline(cfg).total, timeline: () => timeline(cfg), draw: (x, bg) => { driving = false; drawFrame(off, x, cfg, bg); return off; }, videoReady: id => { const v = vids.get(id); return !!v && v.el.readyState >= 2; }, ready: true };
+  window.__webshop = { seek: x => { playing = false; driving = false; t = x; paint(); }, config: () => cfg, state: () => stateAt(t, cfg), total: () => timeline(cfg).total, timeline: () => timeline(cfg), draw: (x, bg) => { driving = false; drawFrame(off, x, cfg, bg); return off; }, play: x => { t = x; playing = true; last = 0; $('play').textContent = 'Szünet'; }, videoProbe: id => { const v = vids.get(id); return v ? { ct: v.el.currentTime, paused: v.el.paused, ended: v.el.ended } : null; }, videoReady: id => { const v = vids.get(id); return !!v && v.el.readyState >= 2; }, ready: true };
 })();

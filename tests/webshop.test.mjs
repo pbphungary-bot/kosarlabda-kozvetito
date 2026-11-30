@@ -56,15 +56,34 @@ test('webshop: a video slide runs for its own length (at most videoMax), the ope
   const fadeIn = stateAt(tl.showStart + 2 + 2.8, c).photo; // 0.2 s before the next slide starts: video 1 fades into video 2, which starts at its own 0
   assert.equal(fadeIn.i, 1); assert.equal(fadeIn.j, 2); assert.ok(fadeIn.lj >= 0 && fadeIn.lj < 0.3, fadeIn.lj);
 });
-test('webshop: a fixed total length scales the slides so that the loop lasts exactly that long', () => {
+test('webshop: a fixed total length scales the photos so that the loop lasts exactly that long; a video keeps its own length', () => {
   const c = cfg({ photos: [{ src: 'a' }, video(4), { src: 'c' }], total: 30 });
   const tl = timeline(c);
   assert.ok(Math.abs(tl.total - 30) < 1e-9 && tl.fits, tl.total);
   assert.ok(Math.abs(tl.durs.reduce((a, b) => a + b, 0) - (30 - OVERHEAD)) < 1e-9, 'the slides fill what is left');
-  assert.ok(tl.durs[1] > tl.durs[0], 'proportional: the longer slide stays the longer one');
+  assert.equal(tl.durs[1], 4, 'the phone must not leave before the video has ended: it keeps its own length');
+  assert.ok(Math.abs(tl.durs[0] - tl.durs[2]) < 1e-9 && Math.abs(tl.durs[0] - (30 - OVERHEAD - 4) / 2) < 1e-9, 'the photos share the rest');
+  const only = timeline(cfg({ photos: [video(4), video(2)], total: 30 })); // nothing else can stretch: everything is scaled in proportion
+  assert.ok(Math.abs(only.total - 30) < 1e-9 && only.durs[0] > only.durs[1], 'only videos: scaled in proportion');
+  const tight = timeline(cfg({ photos: [{ src: 'a' }, video(20)], total: 20 })); // the video would leave too little for the photo: proportional again
+  assert.ok(Math.abs(tight.total - 20) < 1e-9 && tight.durs[1] < 20);
   assert.equal(timeline(cfg({ photos: [{ src: 'a' }], total: 0 })).total, timeline(cfg({ photos: [{ src: 'a' }] })).total, '0 = automatic');
   const tooShort = timeline(cfg({ photos: photos(8), total: 6 })); assert.equal(tooShort.fits, false); assert.ok(tooShort.total > 6 && tooShort.minTotal > 6);
 });
+test('webshop: a video plays to its end by default (no cap); the optional cap shortens it', () => {
+  assert.equal(WEBSHOP_DEFAULTS.videoMax, 0);
+  assert.equal(baseSeconds(video(20), cfg({})), 20, 'a 20 s video lasts 20 s');
+  assert.equal(baseSeconds(video(20), cfg({ videoMax: 8 })), 8);
+});
+test('webshop: while the phone turns in the first video waits on its first frame, it starts when the phone has arrived, and it holds its last frame while the phone turns out', () => {
+  const c = cfg({ photos: [video(4)] }), tl = timeline(c);
+  for (const t of [tl.phoneStart, tl.phoneStart + 0.5, tl.showStart - 0.01, tl.showStart]) assert.equal(stateAt(t, c).photo.li, 0, 'first frame at ' + t);
+  assert.ok(stateAt(tl.showStart + 1, c).photo.li > 0.99, 'plays once the phone is in place');
+  const dur = tl.durs[0];
+  assert.equal(dur, 4, 'the slide lasts exactly as long as the video');
+  for (const t of [tl.showEnd, tl.showEnd + 0.3, tl.outEnd - 0.01]) { const li = stateAt(t, c).photo.li; assert.ok(li > dur - 0.01 && li <= dur, 'last frame at ' + t + ': ' + li); }
+});
+
 test('webshop: plate, QR and phone each have their own width AND height and the column re-stacks itself', () => {
   const d = columnLayout(cfg());
   assert.deepEqual([d.plateTop, d.qrTop, d.phoneCy], [165, 298, 768], 'default: the positions of the sample');
