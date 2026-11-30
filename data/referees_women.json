@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun",
  "season": "x2627",
- "updated_at": "2026-11-29T23:12:10.834657+00:00",
+ "updated_at": "2026-11-30T15:45:53.204639+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135471": {
    "home": "KSC Szekszárd",
@@ -526,8 +526,12 @@
    "home": "VBW CEKK Cegléd",
    "away": "ELTE BEAC Újbuda",
    "venue": "Ceglédi Kosárlabda Csarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Rózsavölgyi Alexandra",
+    "Horváth Csongor Béla",
+    "Nepp László Oszkár"
+   ],
+   "controller": "Ádám József"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135587": {
    "home": "KSC Szekszárd",
