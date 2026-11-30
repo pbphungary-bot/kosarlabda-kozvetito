@@ -2,7 +2,7 @@
 Usage: python3 tools/serve.py [port] [--host 0.0.0.0] [--token SECRET]
   then open http://localhost:8000/graphics/ (studio), /graphics/live.html (link maker for OBS), /graphics/overlay.html?... (the OBS browser source).
 
-The one central computer of the broadcast runs this (behind a tunnel, see MANIFEST 5b): it relays the MKOSZ live feed at /live and caches it,
+The one central computer of the broadcast runs this (behind a tunnel, see docs/live-system.md): it relays the MKOSZ live feed at /live and caches it,
 so any number of OBS browser sources (any number of games) cost one request per game and refresh to the feed server, not one per source.
 With --token (or the LIVE_TOKEN environment variable) /live only answers requests that carry &token=SECRET: nobody else can use this machine as a relay.
 """

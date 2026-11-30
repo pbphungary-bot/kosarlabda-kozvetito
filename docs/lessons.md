@@ -1,0 +1,52 @@
+# Lessons learned (do not repeat these)
+
+Moved unchanged from `CLAUDE.md`; the short checklist there lists the most important ones.
+
+**Session hygiene**
+- One feature per session and one pull request per feature; check whether the previous PR is already merged before pointing the owner at it. When a session gets long (many features, big context), say so and suggest a fresh session instead of pushing on; end every task by updating `MANIFEST.md` so the next session starts from facts, not memory.
+- Before a big change, restate the rule in one sentence ("the court's upper/lower edge sits on the frame's borders, centred") and build exactly that. The frame work was done three times (baked backgrounds → shapes → PSD offsets → the owner's actual rule) because the rule came last. If the owner skips or denies a question, pick the sensible default, say which one, and continue.
+- Look in the repo before asking for uploads or re-deriving things: the court, outline colours and stroke widths were already inside the PSDs the owner had uploaded.
+- Do what was asked and verify it; put adjacent ideas into the "Open items" of `MANIFEST.md` instead of building them unasked.
+
+**Tests and CI**
+- CI runners are slower than the dev sandbox: never rely on fixed `waitForTimeout` after a state change, on window size or on pixel clicks near the viewport edge. Wait for a selector/condition, use a tall viewport for editor-handle tests, and retry clicking a spot that may be covered. Three browser-test failures only on GitHub (template list not rebuilt yet, panel not selectable, `fetch` keep-alive crash on server start) all came from this.
+- A new workflow or dependency must be proven in a clean environment: the daily data-health job failed for two days because `bs4` was never installed there.
+- Run `node --test tests/*.test.mjs`, the Python tests and the browser suite (**`node tests/e2e-parallel.mjs`**, ~3 min; the sequential `node tests/e2e.mjs` takes ~15 min in the sandbox) before every push, and confirm the CI result after pushing; a red CI is never left for the owner to find.
+- After switching templates in a browser test, wait for the NEW template's own state before asserting (e.g. `fit === null`): the report of the previous graphic is still there for a moment and a slow CI runner reads it (the score bug check failed only on GitHub for this reason).
+- "The numbers did not refresh": check the data file (`updated_at`, the commit of the collector) and the deploy first, then the **uploaded FullField Excel in the browser**, which overrides the Hunbasket data until it is switched off (that was the cause on 2026-11-25).
+- When the owner says "I already uploaded it" (e.g. the broadcaster's score bug), look in the uploads / repo first: "the scoreboard" was the broadcaster's score bug in the owner's broadcast screenshots, not the netcasting web page I assumed. When a layout instruction can be read two ways (where the logos go), restate it in one sentence and show a picture before building more.
+
+- A rule the owner already decided (name order, no arbitrary row limits) must hold in **every** graphic that shows the same thing: when a new or old graphic lists players, check `displayName` / the roster rule instead of copying names from the data rows (the player table showed foreign names in the data's order for weeks).
+
+**Repo and data safety**
+- Collectors overwrite `data/*.json` when run locally: run them on a copy, then restore (`git checkout -- data`); never `git checkout origin/main -- <path>` into the working tree and leave it staged.
+- A blanket PSD extraction, a force-push or deleting files the owner uploaded are never acceptable without asking.
+- Before replacing a pipeline stage (e.g. baked backgrounds → shapes), measure old vs new pixel-by-pixel and keep that check as a test.
+- The sandbox cannot reach `mkosz.hu`, `facebook`, `eredmenyek.com` or the AI model/CDN hosts; probe from a workflow or use pasted data instead of guessing.
+
+**Live system, hosting and CI (2026-11-26/27)**
+- Test stubs: Playwright's glob `**/live?*` also matches `/live-state?…` (`?` matches any character, the dash too): stub the relay with a predicate (`u => u.pathname === '/live'`).
+- The e2e clock is frozen: code under test must not do `Date.now()` arithmetic (the overlay's "feed due" check never fired). Use independent timers; in tests wait for real signals (`window.__overlay.drawn()` / `draws()`), never for a fixed sleep or a status text that still belongs to the previous graphic.
+- Async state loaded after a user click must never overwrite that click (builder `touchSeq`); found by the e2e, not by reading the code.
+- **Verify a theory before sending the owner to a third party:** DNSSEC looked like the cause of "Server failed", the Verisign analyzer showed no DS record. The real cause was one network's plain DNS (fix: DNS over HTTPS; OBS needs the Windows DNS setting, not Firefox's).
+- Secrets: the Cloudflare tunnel token and the access key must never be pasted into the chat or committed; the owner pasted the token once (rotate it via "Rotate token"). Never touch `playbyplay.hu` DNS (the owner's e-mail runs on it); the live address uses the spare domain `livegolf.eu`.
+- Cloudflare route: `http://127.0.0.1:8000` (not `https`, not `localhost`, which can resolve to IPv6 on Windows); never run the dashboard's `service install` (the launcher starts the tunnel).
+- The owner may merge a pull request while its CI is still running: before pushing "to the PR", check its state; commits pushed after the merge need a new PR (#48 → #49). A bot's deploy-preview comment needs no action.
+- Verified formulas beat remembered ones: VAL was checked player by player against the netcasting page (an unchanged player with a block against decided it), not derived from the textbook formula.
+
+**Session of 2026-11-28 (do not repeat these)**
+- **Real-time recording of a canvas is only as smooth as the computer.** The first Webshop export recorded the page in real time (MediaRecorder); on the owner's machine the video inside the phone stuttered. Anything that must be smooth and exact is rendered offline, frame by frame (WebCodecs + a muxer, exact timestamps, videos sought to the exact frame); real time is only the fallback (and the transparent WebM, because WebCodecs cannot encode VP9 alpha in the sandbox's browser). Measure the owner's FILE (frame timestamps with ffprobe, repeated frames by decoding) before guessing, and say what a test cannot show (sway moves every frame: switch it off to count repeats).
+- **A `<video>` that is seeking has no frame to draw** (a blank, grey screen). Never draw the element only: keep a recent canvas copy of its last good frame, take it BEFORE starting a seek, and let a slide's clock stop just before its end instead of wrapping to the first frame. Look at the owner's last seconds too (the grey flash was at the END, the jump-back at the START).
+- **Check what the owner actually did with the file.** "The mp4 works fine, the video in the phone does not" meant the slideshow video, not the export format: ask one precise question, or open the uploaded file yourself (the owner uploaded it; `ffprobe` + a contact sheet answered it in one step).
+- **Squash / merge commits and stop hooks again:** the owner merged #63–#69 from the GitHub UI while the assistant worked; after every merge `git fetch` + `git checkout -B <branch> origin/main` first, and the hook's "N unpushed commits" are `main`'s own (merge + data refreshes): do not push them.
+- **When the owner says "merge it when green", the assistant may merge** (merge rule): open the PR, subscribe, read `get_check_runs` (the `tests` job `success`, Netlify checks are only notices), then merge with `expectedHeadSha`. The owner often merges first; say so plainly instead of claiming the merge.
+- **An unanswered question is not an answer.** When the owner skips a question (here: the output frame size and the meaning of "recognise the picture's sides"), pick the sensible default, say which one, and build the part that does not depend on it; the owner's later message usually settles it.
+
+**Session of 2026-11-27 (do not repeat these)**
+- **The central computer runs a long-lived process that updates only at start.** "Photos / logos missing", "it crashed again": first make sure they run the newest version (restart; the `Indítás kész …` line and `.live-server.log` prove it). An old process can keep port 8000 and make the new start quit silently; give the exact PowerShell commands (`MANIFEST.md` 5d), never during a broadcast. It works in the sandbox because the sandbox always runs the newest code: do not conclude "works" from that.
+- **Find the control the owner actually uses.** The first version of the own jersey numbers only sorted via a new box in the player list; the owner types into the row field of the Mezők tab and called it sloppy. Look at the owner's screenshot for the field they used and cover that path in the test (`onFieldEvent`).
+- **Measure what the owner measures.** Line gap: my "white pixels only" measure (18 px) was not the owner's Photoshop number (42 px, a different layout state); accent letters (É, Ő) poke into the gap. Say how a number was measured, show a picture, ask once.
+- **Branch hygiene with squash merges.** After a PR is merged: `git fetch`, `git checkout -B <session branch> origin/main` (carry uncommitted work with `git stash`), push with `--force-with-lease=<branch>:<old sha>` (the branch only holds merged history). Never push under a new branch name (the first push of the day went to the wrong branch). The stop hook's "N unpushed commits" afterwards are `main`'s own commits (merge + automatic data refreshes): nothing of yours, do not push them. Only the owner and the assistant act on GitHub: a merge you did not make is the owner's.
+- **Sequential e2e checks share the test server's state.** `/live-state` is kept across checks: a check that changes what is on air must use its own game code (the builder check uses `whun_135563`, the category-link check `whun_135570`), otherwise the "new game defaults to the team comparison" check fails.
+- **A check that passes alone and fails only in the 4-process run is a timeout, not a flake.** Wait for the real condition with a generous limit (the crest-loading wait got 60 s); never skip the check.
+- **Docs-only and tooling PRs still run the full local sets** (unit, Python, parallel e2e); the owner wants every push proven.
