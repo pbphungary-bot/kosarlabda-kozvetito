@@ -29,6 +29,11 @@
   <div id="gameInfo" class="hint"></div>
   <label>Hozzáférési kulcs (ha a szerver kéri; a link tartalmazza)<input type="text" id="token" autocomplete="off"></label>
 </div>
+<div id="adminInfo" class="hint" style="color:var(--warn)"></div>
+<div class="box" id="defaultsBox" hidden>
+  <b>Megjelenés (csak a tulajdonosnak)</b> <small class="hint">(a csapat-összevetés dobozai: egyetlen, a szerveren tárolt beállítás, minden meccsen és minden OBS-forrásban ez látszik; a közvetítők nem látják és nem módosíthatják.)</small>
+  <div id="defaults"></div>
+</div>
 <div class="box">
   <label>A meccs állandó linkje az OBS Böngésző forrásához<input id="link" readonly></label>
   <div class="import-row"><button id="copy" class="primary">Link másolása</button> <span id="copied" class="hint"></span></div>

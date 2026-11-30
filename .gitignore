@@ -7,3 +7,4 @@ node_modules/
 .live-server.json
 .live-state.json*
 .live-server.log
+.live-config.json*

@@ -13,9 +13,11 @@ import { imageUrl } from './image-urls.js';
 const P = parseOverlay(location.search);
 const canvas = document.getElementById('c'), dbg = document.getElementById('dbg');
 const images = {};
-let drawnKey = '', drawCount = 0, store = null, outlines = {}, photoIds = new Set(), lastText = null, dirty = false, status = 'indul…', officialNames = null, namesTried = 0;
+let globalLook = null, drawnKey = '', drawCount = 0, store = null, outlines = {}, photoIds = new Set(), lastText = null, dirty = false, status = 'indul…', officialNames = null, namesTried = 0;
 // What is on air: a link with &g=… shows that one graphic (old direct links); the fixed link of a game (no &g) follows what the builder put on air on the server (/live-state).
 let onAir = P.fixed ? { graphic: P.graphic, live: P.live } : { graphic: P.show || 'off', live: {} }, stateRev = -1;
+// The look of the team comparison is ONE global setting of the server (/live-config, only the owner changes it); a look saved in a game's state or typed in an old link is ignored while the server answers.
+const lookNow = () => globalLook ?? (P.fixed ? P.live.teamLook : undefined);
 const ownGraphic = a => (P.show ? { ...a, graphic: P.show } : a); // a category link ignores which graphic the builder has on air (the settings still follow it)
 const say = s => { status = s; if (P.debug) { dbg.style.display = 'block'; dbg.textContent = `${P.game || '—'} · ${onAir.graphic} · ${s}`; } };
 
@@ -42,12 +44,12 @@ async function ensureImages(t, values) {
 function buildTemplate(game) {
   const t = templateById(`${onAir.graphic}-${P.league}`), L = onAir.live;
   if (onAir.graphic === 'liveleaders') return LIVE_LEADER_BUILDERS[t.id](liveKeys(L.leaderStats));
-  if (onAir.graphic === 'liveteam') return LIVE_TEAM_BUILDERS[t.id](liveTeamKeys(L.teamStats), L.teamLook);
+  if (onAir.graphic === 'liveteam') return LIVE_TEAM_BUILDERS[t.id](liveTeamKeys(L.teamStats), lookNow());
   const h = game.teams.home, homeId = clubIdStrict(P.league, h.short) || clubIdStrict(P.league, h.name); // which score bug the broadcast carries (the host club decides)
   return LIVE_BUILDERS[t.id](liveKeys(Array.isArray(L.stats) && L.stats.length ? L.stats : L.variant), liveCorner(L.corner), homeId ? bugSizeOf(P.league, homeId) : 'large');
 }
 function bind(game) {
-  const sel = { ...onAir.live, fetchedAt: '' }, lg = P.league;
+  const sel = { ...onAir.live, teamLook: lookNow(), fetchedAt: '' }, lg = P.league;
   return onAir.graphic === 'liveleaders' ? bindLiveLeaders(store, lg, game, sel, photoIds) : onAir.graphic === 'liveteam' ? bindLiveTeam(store, lg, game, sel) : bindLiveStat(store, lg, game, sel, photoIds);
 }
 
@@ -68,7 +70,7 @@ async function draw(text) {
   }
   await ensureImages(t, values);
   render(canvas, t, values, { background: null, images, outlines, baseOpacity: null, safeZone: null });
-  drawnKey = `${onAir.graphic}|${onAir.live.teamLook || ''}`; drawCount++; // what is on the canvas now (test hook)
+  drawnKey = `${onAir.graphic}|${lookNow() || ''}`; drawCount++; // what is on the canvas now (test hook)
   say(`${game.teams.home.short} ${game.score.home}–${game.score.away} ${game.teams.away.short}`);
 }
 
@@ -91,6 +93,13 @@ async function pollState() {
   const j = await r.json();
   if (j.rev !== stateRev) { stateRev = j.rev; onAir = ownGraphic(normOnAir(j.state)); dirty = true; if (onAir.graphic === 'off') { clearCanvas(); say('nincs adásban (az átlátszó kép marad)'); } else await pollFeed(); }
 }
+/** The owner's global look: when it changed, redraw with the next feed answer; a failing answer keeps the last look (and the last good picture). */
+async function pollConfig() {
+  const r = await fetch(new URL(`../live-config${P.token ? '?token=' + encodeURIComponent(P.token) : ''}`, location.href), { cache: 'no-store' });
+  if (!r.ok) throw new Error(r.status === 403 ? 'hibás vagy hiányzó kulcs a linkben' : `a kiszolgáló ${r.status}`);
+  const j = await r.json();
+  if (typeof j.look === 'string' && j.look !== globalLook) { globalLook = j.look; dirty = true; if (onAir.graphic !== 'off') await pollFeed(); }
+}
 async function pollFeed() {
   if (onAir.graphic === 'off') return; // nothing on air: the feed is not even asked
   const url = new URL(`../live?game=${P.game}&kind=full${P.token ? '&token=' + encodeURIComponent(P.token) : ''}`, location.href);
@@ -101,7 +110,7 @@ async function pollFeed() {
 }
 // two independent timers (no clock arithmetic): the feed every `refresh` seconds, the builder's choice every 1.5 s (fixed link only); an error keeps the last good picture
 const guarded = fn => { let busy = false; return async () => { if (busy) return; busy = true; try { await fn(); } catch (e) { say(`hiba: ${e.message} (az utolsó jó kép marad)`); console.warn('overlay', e); } finally { busy = false; } }; };
-const tickFeed = guarded(pollFeed), tickState = guarded(pollState);
+const tickFeed = guarded(pollFeed), tickState = guarded(pollState), tickConfig = guarded(pollConfig);
 
 async function main() {
   if (!P.game) return say('hiányzik a meccs a linkből (?game=whun_135563)');
@@ -113,9 +122,11 @@ async function main() {
     await Promise.all(Object.keys(CLUBS[P.league]).map(id => loadImage(`${P.league}/${id}`, `logos/${P.league}/${id}.png`)));
   } catch (e) { say(`indítási hiba: ${e.message}`); }
   document.body.dataset.ready = '1';
+  await tickConfig();
   if (!P.fixed) await tickState();
   await tickFeed();
   if (!P.fixed) setInterval(tickState, 1500);
+  setInterval(tickConfig, 1500);
   setInterval(tickFeed, P.refresh * 1000);
 }
 main();

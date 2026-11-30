@@ -4,7 +4,7 @@
     python3 tools/live_server.py --tunnel-token XYZ --public-url https://live.pelda.hu   # your own fixed address (Cloudflare account + domain); typed once, remembered in .live-server.json
     python3 tools/live_server.py --no-tunnel          # only the local server (same network)
 
-The access key (token) is generated once and kept in .live-server.json (not committed), so links made earlier keep working after a restart.
+The access key (token) and the admin key (look of the team comparison, never printed: read it from .live-server.json) are generated once and kept in .live-server.json (not committed), so links made earlier keep working after a restart.
 The tunnel is `cloudflared` (https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/): the laptops need nothing installed.
 """
 import argparse, json, os, re, secrets, shutil, subprocess, sys, threading, time
@@ -24,6 +24,12 @@ def load_token(given):
     token = given or st.get('token') or secrets.token_urlsafe(9)
     if st.get('token') != token: st['token'] = token; save_state(st)
     return token
+
+def load_admin_key():
+    """The owner's admin key (changes the global team comparison look): generated once, kept only in the private .live-server.json, never printed or logged."""
+    st = load_state()
+    if not st.get('admin_key'): st['admin_key'] = secrets.token_urlsafe(12); save_state(st)
+    return st['admin_key']
 
 def remember_tunnel(tunnel_token, public_url):
     """A fixed Cloudflare address is typed once: it is kept in the same private file as the access key (not committed), later starts need no options."""
@@ -96,7 +102,8 @@ def main():
     if not a.no_update: update_repo()
     token = load_token(a.token)
     a.tunnel_token, a.public_url = remember_tunnel(a.tunnel_token, a.public_url)  # given now, or remembered from an earlier start
-    server = Child('a szerver', [sys.executable, os.path.join(ROOT, 'tools', 'serve.py'), str(a.port), '--token', token]); server.start()
+    admin = load_admin_key()  # goes to the server through the environment (not the command line, which any process list shows); never printed
+    server = Child('a szerver', [sys.executable, os.path.join(ROOT, 'tools', 'serve.py'), str(a.port), '--token', token], env={**os.environ, 'LIVE_ADMIN_KEY': admin}); server.start()
     kept = [server]   # restarted when they stop
     procs = []        # the quick tunnel: its address changes with every start, so when it stops everything stops
     try:
