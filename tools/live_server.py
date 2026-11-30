@@ -103,7 +103,7 @@ def main():
     token = load_token(a.token)
     a.tunnel_token, a.public_url = remember_tunnel(a.tunnel_token, a.public_url)  # given now, or remembered from an earlier start
     admin = load_admin_key()  # goes to the server through the environment (not the command line, which any process list shows); never printed
-    server = Child('a szerver', [sys.executable, os.path.join(ROOT, 'tools', 'serve.py'), str(a.port), '--token', token], env={**os.environ, 'LIVE_ADMIN_KEY': admin}); server.start()
+    server = Child('a szerver', [sys.executable, os.path.join(ROOT, 'tools', 'serve.py'), str(a.port), '--token', token], env={**os.environ, 'LIVE_ADMIN_KEY': admin, 'LIVE_SUPERVISED': '1'}); server.start()
     kept = [server]   # restarted when they stop
     procs = []        # the quick tunnel: its address changes with every start, so when it stops everything stops
     try:

@@ -31,7 +31,8 @@ Basketball commentator tool for the Hungarian NB I/A (men + women, always separa
 
 ## 2. Where we stopped (2026-11-30)
 - **Merged on `main` (owner's session of 2026-11-30, PRs #72–#74):** the **admin-key lock** of the team comparison look (one global look on the server, `/live-config`, only the owner's admin link changes it; the central computer needs a restart to get it); the stat numbers of the team comparison get a **1.5 px outline in their box's colour** (black on a tie) in the `outline` and the see-through `clear` look; the header's **big score boxes have no fill** (court shows through).
-- **Docs split (this change, 2026-11-30):** `MANIFEST.md` and `CLAUDE.md` were cut down to a front page; nothing was deleted, everything moved to `docs/`.
+- **Version stamp + admin "Frissítés most" button (2026-11-30, owner's choice of the update ideas):** built, see `docs/live-system.md` 5d; the central computer needs one manual restart to get it; the `clear` look is still undecided (owner has not tested it yet).
+- **Docs split (2026-11-30):** `MANIFEST.md` and `CLAUDE.md` were cut down to a front page; nothing was deleted, everything moved to `docs/`.
 - **Next real test (not done yet):** a live game in OBS from the fixed link on the central Windows computer with the newest version. The central computer must be restarted to get any update (`docs/live-system.md`, section 5d).
 - **Awaiting the owner:** `soft` / `clear` team looks (the owner uses `clear`; approve → mark LOCKED), the `numbers` look (experiment), Webshop insert (REVIEW), `livestat` (REVIEW), older REVIEW rows in `docs/graphics.md`; rotate the Cloudflare tunnel token (pasted into a chat once) when no broadcast runs.
 - **Ideas not built (details in `docs/open-items.md`):** the central computer updates itself / the builder shows its code version (proposed 2026-11-30, the owner has not decided); extra live stats (pace, drought, points off turnovers) once the owner has the statbuilt.com API; own graphic ideas listed there.
@@ -56,7 +57,7 @@ Basketball commentator tool for the Hungarian NB I/A (men + women, always separa
 - Settled, do not re-raise: repository size / PSDs stay (2026-11-27); Supabase notes table left as is; `playbyplay.hu` DNS is never touched (the owner's e-mail runs on it).
 
 ## 5. Open items (short; full list in `docs/open-items.md`)
-1. Auto-update / version stamp for the central computer (proposed, undecided).
+1. ~~Auto-update / version stamp~~ built as the admin "Frissítés most" button (fully automatic updates were not wanted).
 2. Extra live stats (statbuilt.com / FullField) – waits for the owner's API.
 3. Approve `soft` / `clear` looks → mark LOCKED.
 4. First real OBS test on a live game; rotate the tunnel token.
