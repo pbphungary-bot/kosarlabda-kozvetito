@@ -1,0 +1,101 @@
+// Corner insert (headline bar + a panel with a picture / QR code / video, in one corner of the picture): the timeline and the geometry.
+// Modelled on the owner's sample (2026-11-30): the headline bar wipes in, then the panel unrolls out of it downward, it holds, then the panel
+// rolls back up and the headline wipes out. Pure functions of time (no DOM, no clock): the same t always gives the same picture, so the preview,
+// the video export and the tests agree. The Webshop insert (graphics/webshop.html) is LOCKED and is not touched; only its `rgba` helper is reused.
+import { rgba } from './webshop-anim.js';
+export { rgba };
+
+export const W = 1920, H = 1080;
+export const CORNER_DEFAULTS = {
+  corner: 'bl', // bl | br | tl | tr: which corner of the picture the box sits in
+  from: 'left', // the side it comes in from: one of the two screen edges next to the corner (see FROM_OF)
+  mx: 40, my: 40, // distance of the box from the two edges of its corner, px
+  w: 300, hh: 70, bh: 300, pad: 8, radius: 0, // box width, headline bar height, panel area height (px), frame thickness around the panel, corner radius
+  title: { mode: 'text', line1: 'FEDEZD FEL', line2: 'HUNBASKET WEBSHOP', c1: '#ffffff', c2: '#ffffff', image: null },
+  content: { kind: 'qr', qrImage: null, image: null, url: '', vid: null, vdur: 0, name: '', fit: 'contain' }, // kind: qr | image | video
+  fill: { mode: 'solid', c1: '#1c2bb8', c2: '#0a1157', angle: 90 }, // the box colour: solid, or a linear gradient c1 → c2 (angle in css degrees: 0 = to the top, 90 = to the right, 180 = to the bottom)
+  fillA: 100, // opacity of the box colour, %
+  panelBg: '#ffffff', panelBgA: 100, // the panel behind the picture / QR code / video
+  scale: 100, // the size of the whole box in % (about its corner); w / hh / bh / pad / radius all scale, the margins do not
+  hold: 0, // seconds the open box stays; 0 = automatic (a video: its whole length, otherwise 6 s)
+  bg: 'transparent', // background of the video export: transparent (VP9 WebM with alpha, for OBS) | magenta | green (key colours)
+};
+
+/** The two screen edges next to each corner: the box can come in from either. */
+export const FROM_OF = { bl: ['left', 'bottom'], br: ['right', 'bottom'], tl: ['left', 'top'], tr: ['right', 'top'] };
+export const CORNERS = Object.keys(FROM_OF);
+/** A corner / side that does not exist or does not belong together falls back to the first sensible one. */
+export function fixPlacement(cfg) {
+  const corner = FROM_OF[cfg.corner] ? cfg.corner : 'bl';
+  return { corner, from: FROM_OF[corner].includes(cfg.from) ? cfg.from : FROM_OF[corner][0] };
+}
+
+export const T = { wipeIn: 0.5, unroll: 0.45, rollUp: 0.4, wipeOut: 0.45, tail: 0.5 };
+export const TRAVEL = 60; // px the box drifts in from its edge while the headline wipes in
+const clamp01 = x => Math.max(0, Math.min(1, x));
+export const easeOut = x => 1 - Math.pow(1 - clamp01(x), 3);
+export const easeInOut = x => { x = clamp01(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+
+/** '#abc' / 'abc' / '#aabbcc' → '#aabbcc' (lower case); anything else → null. */
+export function normHex(s) {
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(s || '').trim()); if (!m) return null;
+  let h = m[1].toLowerCase(); if (h.length === 3) h = h.split('').map(c => c + c).join('');
+  return '#' + h;
+}
+/** Start and end point of a css-style linear gradient (angle in degrees, 0 = to the top, 90 = to the right) across the rectangle (x, y, w, h). */
+export function gradientLine(x, y, w, h, angleDeg) {
+  const a = (+angleDeg || 0) * Math.PI / 180, s = Math.sin(a), c = Math.cos(a), len = Math.abs(w * s) + Math.abs(h * c), cx = x + w / 2, cy = y + h / 2;
+  return [cx - s * len / 2, cy + c * len / 2, cx + s * len / 2, cy - c * len / 2];
+}
+
+/** Seconds the open box stays: the operator's number, else a video's whole length, else 6 s. */
+export function holdSeconds(cfg) {
+  const own = +cfg.hold; if (own > 0) return Math.max(0.5, own);
+  const c = cfg.content || {}; return c.kind === 'video' && +c.vdur > 0 ? Math.max(0.5, +c.vdur) : 6;
+}
+/** Phase boundaries in seconds and the total loop length. */
+export function timeline(cfg) {
+  const hold = holdSeconds(cfg), wipeEnd = T.wipeIn, showStart = wipeEnd + T.unroll, showEnd = showStart + hold, rollEnd = showEnd + T.rollUp, outEnd = rollEnd + T.wipeOut;
+  return { hold, wipeEnd, showStart, showEnd, rollEnd, outEnd, total: outEnd + T.tail };
+}
+/**
+ * What is on screen at time t (the loop repeats after `total`): wipe 0..1 (how much of the headline bar is revealed, from the side it comes in from),
+ * unroll 0..1 (how far the panel has unrolled below the headline), slide 0..1 (1 = still outside, the box drifts in from its edge), li = seconds into
+ * the open phase (what a video has to show: its first frame until the box is open, then it plays, after its end the last frame stays).
+ */
+export function stateAt(tRaw, cfg) {
+  const tl = timeline(cfg), t = ((tRaw % tl.total) + tl.total) % tl.total;
+  const wipe = t < tl.showEnd ? easeOut(t / T.wipeIn) : 1 - easeInOut((t - tl.rollEnd) / T.wipeOut);
+  const unroll = t < tl.showEnd ? easeInOut((t - tl.wipeEnd) / T.unroll) : 1 - easeInOut((t - tl.showEnd) / T.rollUp);
+  return { t, total: tl.total, wipe: clamp01(wipe), unroll: clamp01(unroll), slide: 1 - clamp01(wipe), li: Math.max(0, Math.min(t - tl.showStart, tl.hold - 0.004)) };
+}
+
+/** Where everything sits (px of 1920 × 1080): the whole box, the headline bar, the panel area and the picture area inside it. */
+export function layout(cfg) {
+  const { corner } = fixPlacement(cfg), n = (v, d, lo, hi) => Math.max(lo, Math.min(hi, Number.isFinite(+v) && v !== '' && v !== null ? +v : d));
+  const k = n(cfg.scale, 100, 10, 500) / 100;
+  const w = n(cfg.w, 300, 60, 1800) * k, hh = n(cfg.hh, 70, 20, 400) * k, bh = n(cfg.bh, 300, 20, 1000) * k, pad = n(cfg.pad, 8, 0, 60) * k, mx = n(cfg.mx, 40, -500, 1900), my = n(cfg.my, 40, -500, 1000), r = n(cfg.radius, 0, 0, 80) * k;
+  const x = corner[1] === 'l' ? mx : W - mx - w, y = corner[0] === 't' ? my : H - my - (hh + bh);
+  return { x, y, w, h: hh + bh, hh, bh, pad, r, head: { x, y, w, h: hh }, body: { x, y: y + hh, w, h: bh }, panel: { x: x + pad, y: y + hh, w: w - 2 * pad, h: bh - pad } };
+}
+/** The part of the headline bar that is visible at wipe p (0..1), revealed from the side the box comes in from. Returns [x, y, w, h]. */
+export function wipeRect(head, from, p) {
+  const { x, y, w, h } = head;
+  if (from === 'left') return [x, y, w * p, h];
+  if (from === 'right') return [x + w * (1 - p), y, w * p, h];
+  if (from === 'top') return [x, y, w, h * p];
+  return [x, y + h * (1 - p), w, h * p]; // bottom
+}
+/** The drift of the whole box while it comes in: the offset (px) from its place, towards the edge it comes from. */
+export function slideOffset(from, slide) {
+  const d = TRAVEL * clamp01(slide);
+  return from === 'left' ? [-d, 0] : from === 'right' ? [d, 0] : from === 'top' ? [0, -d] : [0, d];
+}
+/**
+ * Where a picture of natural size nw × nh is drawn inside the area (x, y, w, h): fit 'contain' (the whole picture, empty strips where it is
+ * narrower) or 'cover' (fills the area, the overflow is cropped). Returns [x, y, width, height].
+ */
+export function fitRect(nw, nh, x, y, w, h, fit) {
+  const k = (fit === 'cover' ? Math.max : Math.min)(w / nw, h / nh), iw = nw * k, ih = nh * k;
+  return [x + (w - iw) / 2, y + (h - ih) / 2, iw, ih];
+}

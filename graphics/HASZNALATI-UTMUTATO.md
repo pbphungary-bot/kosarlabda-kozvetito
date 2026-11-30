@@ -18,6 +18,13 @@ Telefonon és tableten mindkettő használható. Ha valami furcsán néz ki, a f
 4. Egyedi igény: **Sablon fül** → válassz sablont → **Mezők fül** → szöveg/szín/méret átírása, vagy **Elrendezés fül** → elemek húzása és „Mentés alapként”.
 5. Játékos-különleges grafika: sablon *Játékos-különleges*, csapat és játékos kiválasztása, fotó feltöltése (áttetsző PNG), a sztori és a karrier-/egyéb oszlopok kézzel.
 
+## Sarok betét (animált, `graphics/corner.html`; a Stúdió fejlécében: „Sarok betét”)
+1. Felül a **címsor** (szöveg vagy kép), alatta egy panel **QR-kóddal (linkből is), képpel vagy videóval**.
+2. A doboz színe **egyszínű vagy színátmenet**, a színek **hex kóddal** is beírhatók.
+3. **Sarok** (4 közül) és **honnan jön be** (a sarok két szélének egyike) választható.
+4. A **méret** állítható: szélesség és magasság külön, vagy az *arányos* jelölővel együtt; az *Az egész mérete %* mindent együtt méretez.
+5. Mentés: kulcsszínes (magenta / zöld) kocka-kocka MP4 vagy átlátszó WebM OBS-hez, vagy PNG-kocka. Részletek: `graphics/README.md`, „Sarok betét”.
+
 ## Webshop betét (animált, `graphics/webshop.html`; a Stúdió fejlécében: „Webshop betét”)
 1. Cím (szöveg vagy kép), QR-kód (kép) és a telefonra **fotók / rövid videók** – mindegyik cserélhető; a fotók / videók sorrendje, ideje, illesztése és nagysága külön állítható.
 2. A tábla, a QR és a telefon **szélessége és magassága külön** megadható pixelben (alapból egyik sem hat a másikra; az *arányos* jelölővel a másik is arányosan követi), a dobozok belső színe és átlátszósága is.

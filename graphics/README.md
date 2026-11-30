@@ -270,6 +270,15 @@ A közvetítők **nem a Stúdiót használják adás közben**. Minden meccsnek 
 * **Régi, grafikához kötött linkek** (`overlay.html?game=…&g=liveteam…`) tovább működnek, ha valaki egy konkrét grafikát akar rögzíteni.
 * A grafikák az élő grafikák **alapelrendezését** használják (a Stúdióban elmentett egyéni elrendezés még nem megy át), a kiválasztott statisztikák viszont igen.
 
+## Sarok betét (animált, 2026-11-30) – ÁTNÉZÉSRE VÁR
+Külön oldal: `graphics/corner.html` (a Stúdió fejlécében: **Sarok betét**), a tulajdonos mintavideója alapján (a meccsközvetítés sarkában egy kék címsor, alatta QR-kód: a címsor beúszik, a panel legördül belőle, kis ideig áll, aztán visszagördül, a címsor kiúszik). A Webshop betét nincs érintve.
+* **Tartalom:** *Címsor* – szöveg (nagy sor + elhagyható kis sor, színük hex kóddal) **vagy** kép. *Kép / QR-kód / videó* – egy panel: **QR-kód** (beírt linkből a böngészőben készül, vagy kész kép feltöltése), **kép** vagy **videó** (hang nélkül, ≤ 80 MB). A videó első képén áll, amíg a doboz kinyílik, akkor indul, amikor teljesen nyitva van, a végén az utolsó képen marad, és csak ezután gördül vissza a doboz; a doboz addig nyitva marad, amíg a videó tart (a *Nyitva marad* mezővel felülírható).
+* **Szín:** a doboz egyszínű **vagy színátmenet** (két szín + irány fokban: 0 = felfelé, 90 = jobbra, 180 = lefelé), átlátszatlansággal; a panel háttere külön szín. Minden színhez színválasztó **és hex kód mező** van (3 vagy 6 jegyű, pl. `#1c2bb8` / `#fff`; hibás kód pirosan keretezett, az előző szín marad).
+* **Hely:** a *Sarok* (bal alsó, jobb alsó, bal felső, jobb felső) és a *Honnan jön be* (a sarok két szomszédos széle, pl. bal alsónál balról vagy alulról; jobb felsőnél jobbról vagy felülről): a címsor arról az oldalról „törlődik” be, és a doboz onnan úszik kicsit be. A panel mindig a címsor alá gördül le. Távolság a két széltől px-ben.
+* **Méret:** szélesség, címsor-magasság, teljes magasság (px), a panel körüli keret és a lekerekítés; alapból egymástól függetlenek, az *arányos* jelölővel a doboz egészében arányosan nő / csökken; az *Az egész mérete %* a sarok körül méretez mindent.
+* **Mentés:** mint a Webshopnál: magenta / zöld háttérrel kocka-kocka MP4 (pontosan 60 kép/mp), átlátszó háttérrel VP9 WebM (valós idejű, OBS-hez), PNG-kocka. A szakaszok becsukhatók; a beállítások a böngészőben maradnak meg.
+* Tesztek: `tests/corner.test.mjs`, böngészős ellenőrzés az `e2e.mjs`-ben („Corner insert”).
+
 ## Webshop betét (animált, 2026-11-28) – ÁTNÉZÉSRE VÁR
 Külön oldal: `graphics/webshop.html` (a Stúdió fejlécében: **Webshop betét**). Egy 1920×1080-as, hurkolt animáció a mintavideó alapján: balra fent a **cím-tábla** (alapból „HUNBASKET / WEBSHOP” League Gothic betűvel), alatta a **QR-kód**, alatta egy **telefon**, amelyen a **fotók** egymás után úsznak át.
 * **Mindent cserélhetsz:** *Cím* – szöveg (két sor, két szín, opcionális jel/logó előtte) **vagy** egy feltöltött kép; *QR-kód* – feltöltött kép **vagy egy beírt linkből a böngészőben elkészített kód** (2026-11-30, lásd lent; próbáld ki telefonnal a kész képet); *Fotók* – több kép egyszerre tölthető fel, ↑ ↓ ✕ gombokkal rendezhető / törölhető.

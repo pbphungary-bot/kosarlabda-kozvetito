@@ -1987,6 +1987,80 @@ try {
     await wp.click('#reset'); await wctx.close();
   });
 
+  await check('Corner insert: QR from a link, hex colours and gradient, any corner and entry side, sizes (also proportional), settings survive a reload', async () => {
+    const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
+    const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/corner.html`);
+    await wp.waitForFunction(() => window.__corner && window.__corner.ready, null, { timeout: 30000 });
+    const px = (t, x, y) => wp.evaluate(([t, x, y]) => Array.from(window.__corner.draw(t, null).getContext('2d').getImageData(x, y, 1, 1).data), [t, x, y]);
+    assert.equal((await px(0, 60, 690))[3], 0, 'nothing on screen at the start of the loop');
+    // default: bottom-left, solid #1c2bb8; headline bar at x 40, y 670 (the box is 300 × 370 above the bottom margin of 40)
+    const bar = await px(3, 60, 673); assert.deepEqual(bar.slice(0, 3), [0x1c, 0x2b, 0xb8]); assert.equal(bar[3], 255);
+    assert.equal((await px(3, 60, 600))[3], 0, 'above the box is empty');
+    // a QR code from a typed link
+    await wp.fill('#qrUrl', 'https://example.com/a'); await wp.press('#qrUrl', 'Enter');
+    await wp.waitForFunction(() => !!window.__corner.config().content.qrImage, null, { timeout: 15000 });
+    const darkNow = () => { const g = window.__corner.draw(3, null).getContext('2d'); let n = 0, w = 0; for (let y = 760; y < 1030; y += 4) for (let x = 60; x < 330; x += 4) { const d = g.getImageData(x, y, 1, 1).data; if (d[0] < 60 && d[2] < 60) n++; else if (d[0] > 200 && d[2] > 200) w++; } return [n, w]; };
+    await wp.waitForFunction(`(${darkNow.toString()})()[0] > 50`, null, { timeout: 15000 }); // the QR image is decoded asynchronously
+    const dark = await wp.evaluate(darkNow);
+    assert.ok(dark[0] > 50 && dark[1] > 50, `the panel shows the QR code (${dark})`);
+    // hex colours: a good code is used, a bad one is marked and the previous colour stays; short form works
+    await wp.fill('#f1T', '#ff0000');
+    await wp.waitForFunction(() => window.__corner.config().fill.c1 === '#ff0000', null, { timeout: 15000 });
+    await wp.fill('#f1T', '#12');
+    assert.equal(await wp.evaluate(() => document.getElementById('f1T').classList.contains('bad')), true); assert.equal(await wp.evaluate(() => window.__corner.config().fill.c1), '#ff0000', 'the previous colour stays');
+    await wp.fill('#f1T', '#00f'); await wp.waitForFunction(() => window.__corner.config().fill.c1 === '#0000ff', null, { timeout: 15000 });
+    // gradient: red on the left edge, blue on the right edge of the headline bar
+    await wp.check('input[name=fillMode][value=gradient]'); await wp.fill('#f1T', '#ff0000'); await wp.fill('#f2T', '#0000ff'); await wp.fill('#fAngle', '90');
+    await wp.waitForFunction(() => window.__corner.config().fill.mode === 'gradient' && window.__corner.config().fill.c2 === '#0000ff' && window.__corner.config().fill.c1 === '#ff0000', null, { timeout: 15000 });
+    const left = await px(3, 44, 673), right = await px(3, 335, 673);
+    assert.ok(left[0] > 200 && left[2] < 60, `left edge red (${left})`); assert.ok(right[2] > 200 && right[0] < 60, `right edge blue (${right})`);
+    // top-right corner, coming in from the top
+    await wp.selectOption('#corner', 'tr');
+    assert.deepEqual(await wp.evaluate(() => [...document.querySelectorAll('#from option')].map(o => o.value)), ['right', 'top'], 'the two edges next to the top-right corner');
+    await wp.selectOption('#from', 'top');
+    await wp.waitForFunction(() => window.__corner.config().corner === 'tr' && window.__corner.config().from === 'top', null, { timeout: 15000 });
+    assert.equal((await px(3, 1860, 45))[3], 255, 'the box sits in the top-right corner'); assert.equal((await px(3, 60, 690))[3], 0, 'and no longer in the bottom-left');
+    await wp.selectOption('#corner', 'bl'); assert.equal(await wp.inputValue('#from'), 'left', 'a side that does not fit the new corner falls back to a valid one');
+    // size: separate by default, the tick makes everything follow, the % scales the whole box about its corner
+    await wp.fill('#wPx', '500'); await wp.waitForFunction(() => window.__corner.config().w === 500, null, { timeout: 15000 });
+    assert.equal(await wp.evaluate(() => window.__corner.config().bh + window.__corner.config().hh), 370, 'the width does not touch the height');
+    await wp.fill('#wPx', '300'); await wp.check('#lock'); await wp.fill('#wPx', '600');
+    await wp.waitForFunction(() => { const c = window.__corner.config(); return c.w === 600 && Math.abs(c.hh - 140) < 0.2 && Math.abs(c.bh - 600) < 0.2; }, null, { timeout: 15000 });
+    await wp.uncheck('#lock'); await wp.fill('#wPx', '300'); await wp.fill('#hhPx', '70');
+    await wp.waitForFunction(() => { const c = window.__corner.config(); return c.w === 300 && c.hh === 70; }, null, { timeout: 15000 });
+    await wp.fill('#scale', '50');
+    await wp.waitForFunction(() => Math.abs(window.__corner.layout().w - 150) < 0.01, null, { timeout: 15000 });
+    assert.equal((await px(3, 60, 1030))[3] > 0 || (await px(3, 60, 1035))[3] > 0, true, 'the bottom-left corner stays on its margin when scaled'); await wp.fill('#scale', '100');
+    // the settings survive a reload
+    await wp.waitForFunction(() => { try { return JSON.parse(localStorage.getItem('nbia.corner.v1')).fill.mode === 'gradient'; } catch (e) { return false; } }, null, { timeout: 15000 });
+    await wp.reload(); await wp.waitForFunction(() => window.__corner && window.__corner.ready, null, { timeout: 30000 });
+    const kept = await wp.evaluate(() => { const c = window.__corner.config(); return [c.fill.mode, c.fill.c2, !!c.content.qrImage, c.corner]; });
+    assert.deepEqual(kept, ['gradient', '#0000ff', true, 'bl']);
+    await wp.click('#reset'); await wctx.close();
+  });
+
+  await check('Corner insert: in real time a video waits on its first frame while the box opens, plays when it is open and holds its last frame while it rolls up', async () => {
+    const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
+    const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/corner.html`);
+    await wp.waitForFunction(() => window.__corner && window.__corner.ready, null, { timeout: 30000 });
+    await wp.check('input[name=kind][value=video]'); await wp.setInputFiles('#vidFile', path.join(ROOT, 'tests/fixtures/img/clip.webm'));
+    await wp.waitForFunction(() => window.__corner.config().content.kind === 'video' && !!window.__corner.config().content.vid && window.__corner.videoReady(), null, { timeout: 30000 });
+    const vdur = await wp.evaluate(() => window.__corner.config().content.vdur), tl = await wp.evaluate(() => window.__corner.timeline());
+    assert.ok(vdur > 1.2 && vdur < 1.8 && Math.abs(tl.hold - vdur) < 0.01, 'the box stays open as long as the video');
+    // the video's solid green frame is on the panel when the box is open
+    await wp.waitForFunction(([t]) => { const d = window.__corner.draw(t, null).getContext('2d').getImageData(190, 850, 1, 1).data; return d[1] > 150 && d[0] < 70 && d[2] < 70 && d[3] === 255; }, [tl.showStart + 0.5], { timeout: 30000 });
+    await wp.evaluate(() => { window.__rec = []; window.__recDone = false; window.__corner.play(0); const iv = setInterval(() => { const s = window.__corner.state(); window.__rec.push({ t: s.t, unroll: s.unroll, ...window.__corner.videoProbe() }); if (window.__rec.length > 20 && s.t < window.__rec[window.__rec.length - 2].t) { clearInterval(iv); window.__recDone = true; } }, 10); });
+    await wp.waitForFunction(() => window.__recDone, null, { timeout: 40000 });
+    const rec = await wp.evaluate(() => window.__rec), inPh = (a, b) => rec.filter(r => r.t >= a && r.t < b);
+    const opening = inPh(0.1, tl.showStart - 0.05); assert.ok(opening.length > 10);
+    assert.ok(opening.every(r => r.paused && r.ct < 0.05), `first frame while the box opens (${JSON.stringify(opening[0])})`);
+    const playing = inPh(tl.showStart + 0.3, tl.showEnd - 0.25); assert.ok(playing.length > 5);
+    assert.ok(playing.every(r => !r.paused || r.ended) && Math.abs(playing[playing.length - 1].ct - (playing[playing.length - 1].t - tl.showStart)) < 0.4, 'it plays in step');
+    const rolling = inPh(tl.showEnd + 0.05, tl.rollEnd).filter(r => r.unroll > 0.05); assert.ok(rolling.length > 3, 'samples while the panel rolls up');
+    assert.ok(rolling.every(r => r.ct > vdur - 0.12), `last frame held while it rolls up (vdur ${vdur}, ${JSON.stringify(rolling.filter(r => !(r.ct > vdur - 0.12)).slice(0, 2))})`);
+    await wp.click('#reset'); await wctx.close();
+  });
+
   await check('Webshop insert: every picture can be fitted, zoomed and shifted on the phone screen', async () => {
     const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
     const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/webshop.html`);
@@ -2121,6 +2195,32 @@ try {
       const stsz = bytes.indexOf(Buffer.from('stsz')); assert.ok(stsz > 0); assert.equal(bytes.readUInt32BE(stsz + 4 + 4 + 4), Math.ceil(5.437 * 60), 'one sample per 1/60 s frame, the last one shortened to the exact length');
     }
     await wctx.close();
+  });
+
+  await check('Corner insert: the key-colour video is an exact frame-by-frame MP4, the transparent one a WebM, and a PNG frame can be saved', async () => {
+    const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 }, acceptDownloads: true }));
+    const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/corner.html`);
+    await wp.waitForFunction(() => window.__corner && window.__corner.ready, null, { timeout: 30000 });
+    await wp.fill('#hold', '1.5'); await wp.waitForFunction(() => Math.abs(window.__corner.total() - (0.5 + 0.45 + 1.5 + 0.4 + 0.45 + 0.5)) < 1e-9, null, { timeout: 15000 });
+    const total = await wp.evaluate(() => window.__corner.total());
+    const [png] = await Promise.all([wp.waitForEvent('download', { timeout: 30000 }), wp.click('#png')]);
+    assert.equal(png.suggestedFilename(), 'sarok-betet.png');
+    const pf = path.join(out, 'corner.png'); await png.saveAs(pf); assert.equal(readFileSync(pf).subarray(1, 4).toString('latin1'), 'PNG');
+    const h264 = await wp.evaluate(async () => typeof VideoEncoder === 'function' && (await VideoEncoder.isConfigSupported({ codec: 'avc1.64002A', width: 1920, height: 1080, bitrate: 16e6, framerate: 60 }).catch(() => ({}))).supported === true);
+    await wp.selectOption('#keyBg', 'magenta');
+    const [dl] = await Promise.all([wp.waitForEvent('download', { timeout: 120000 }), wp.click('#video')]);
+    const file = path.join(out, 'corner-key.mp4'); await dl.saveAs(file); const bytes = readFileSync(file);
+    assert.ok(bytes.length > 10000, `a real video (${bytes.length} bytes)`);
+    if (h264) {
+      assert.equal(dl.suggestedFilename(), 'sarok-betet.mp4'); assert.equal(bytes.subarray(4, 8).toString('latin1'), 'ftyp');
+      const mvhd = bytes.indexOf(Buffer.from('mvhd')), timescale = bytes.readUInt32BE(mvhd + 16), duration = bytes.readUInt32BE(mvhd + 20);
+      assert.ok(Math.abs(duration / timescale - total) < 0.0015, `exactly ${total} s long (${(duration / timescale).toFixed(4)} s)`);
+      const stsz = bytes.indexOf(Buffer.from('stsz')); assert.equal(bytes.readUInt32BE(stsz + 12), Math.ceil(total * 60 - 1e-9), 'one sample per 1/60 s frame');
+    }
+    await wp.selectOption('#keyBg', 'transparent');
+    const [wm] = await Promise.all([wp.waitForEvent('download', { timeout: 120000 }), wp.click('#video')]);
+    assert.equal(wm.suggestedFilename(), 'sarok-betet.webm'); const wf = path.join(out, 'corner.webm'); await wm.saveAs(wf); assert.ok(readFileSync(wf).length > 5000, 'a transparent WebM');
+    await wp.click('#reset'); await wctx.close();
   });
 
 } finally {
