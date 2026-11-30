@@ -258,9 +258,9 @@ async function addVideo(file) {
 }
 /** The three objects: their size fields (width px, height px – each on its own), inside colour + opacity, optional gold edge. */
 const OBJ = [
-  { k: 'plate', w: 'plateWPx', h: 'plateHPx', bg: 'plateBg', a: 'plateBgA', border: 'plateBorder' },
-  { k: 'qr', w: 'qrWPx', h: 'qrHPx', bg: 'qrBg', a: 'qrBgA', border: 'qrBorder' },
-  { k: 'phone', w: 'phoneWPx', h: 'phoneHPx', bg: 'screenBg', a: 'screenBgA' },
+  { k: 'plate', lock: 'plateLock', w: 'plateWPx', h: 'plateHPx', bg: 'plateBg', a: 'plateBgA', border: 'plateBorder' },
+  { k: 'qr', lock: 'qrLock', w: 'qrWPx', h: 'qrHPx', bg: 'qrBg', a: 'qrBgA', border: 'qrBorder' },
+  { k: 'phone', lock: 'phoneLock', w: 'phoneWPx', h: 'phoneHPx', bg: 'screenBg', a: 'screenBgA' },
 ];
 const lim = v => Math.max(20, Math.min(1500, v));
 function syncPx() {
@@ -346,8 +346,12 @@ function bind() {
   num('videoMax', 'videoMax', 1, 120); num('total', 'total', 3, 600);
   for (const o of OBJ) {
     const put = (key, v) => { cfg[key] = Math.round(lim(v) * 10) / 10; };
-    $(o.w).oninput = () => { const v = parseFloat($(o.w).value); if (v > 0) { put(o.k + 'W', v); changed(); } };
-    $(o.h).oninput = () => { const v = parseFloat($(o.h).value); if (v > 0) { put(o.k + 'H', v); changed(); } };
+    // 'arányos' tick: the other side follows with the ratio the box had when the field was entered (so typing 4, 48, 480 does not distort it)
+    let ratio = 1; const grab = () => { const z = objSize(cfg, o.k); ratio = z.h / z.w; };
+    $(o.w).onfocus = $(o.h).onfocus = grab;
+    $(o.w).oninput = () => { const v = parseFloat($(o.w).value); if (v > 0) { put(o.k + 'W', v); if (cfg[o.lock]) put(o.k + 'H', v * ratio); changed(); } };
+    $(o.h).oninput = () => { const v = parseFloat($(o.h).value); if (v > 0) { put(o.k + 'H', v); if (cfg[o.lock]) put(o.k + 'W', v / ratio); changed(); } };
+    $(o.lock).checked = !!cfg[o.lock]; $(o.lock).onchange = () => { cfg[o.lock] = $(o.lock).checked; save(); };
     $(o.bg).value = cfg[o.bg]; $(o.bg).oninput = () => { cfg[o.bg] = $(o.bg).value; save(); paint(); };
     $(o.a).value = cfg[o.a]; $(o.a).oninput = () => { const v = parseFloat($(o.a).value); cfg[o.a] = Number.isFinite(v) ? Math.max(0, Math.min(100, v)) : 100; save(); paint(); };
     if (o.border) { $(o.border).checked = cfg[o.border] !== false; $(o.border).onchange = () => { cfg[o.border] = $(o.border).checked; save(); paint(); }; }

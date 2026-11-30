@@ -2031,6 +2031,14 @@ try {
     assert.equal(await wp.evaluate(() => window.__webshop.config().phoneW), 238, 'changing the height never touches the width');
     await wp.fill('#qrWPx', '354');
     await wp.waitForFunction(() => window.__webshop.config().qrW === 354 && window.__webshop.config().qrH === 175, null, { timeout: 15000 });
+    // the optional 'arányos' tick: the other side follows with the box's ratio
+    await wp.check('#plateLock'); await wp.fill('#plateWPx', '400');
+    await wp.waitForFunction(() => window.__webshop.config().plateW === 400 && Math.abs(window.__webshop.config().plateH - 400 * 250 / 200) < 0.2, null, { timeout: 15000 });
+    await wp.fill('#plateHPx', '500');
+    await wp.waitForFunction(() => window.__webshop.config().plateH === 500 && Math.abs(window.__webshop.config().plateW - 400) < 0.2, null, { timeout: 15000 });
+    await wp.uncheck('#plateLock'); await wp.fill('#plateWPx', '300');
+    await wp.waitForFunction(() => window.__webshop.config().plateW === 300, null, { timeout: 15000 });
+    assert.equal(await wp.evaluate(() => window.__webshop.config().plateH), 500, 'without the tick the height stays');
     await wp.fill('#plateWPx', '343'); await wp.fill('#plateHPx', '115');
     await wp.waitForFunction(() => window.__webshop.config().plateW === 343 && window.__webshop.config().plateH === 115, null, { timeout: 15000 });
     assert.equal(await alpha(470, 222), 0);

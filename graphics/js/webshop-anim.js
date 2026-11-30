@@ -19,6 +19,7 @@ export const WEBSHOP_DEFAULTS = {
   plateW: 343, plateH: 115, qrW: 177, qrH: 175, phoneW: 238, phoneH: 476,
   // inside colour of the boxes (hex) and its opacity in % (0 = transparent)
   plateBg: '#ffffff', plateBgA: 100, qrBg: '#ffffff', qrBgA: 100, screenBg: '#6b6f78', screenBgA: 100,
+  plateLock: false, qrLock: false, phoneLock: false, // 'proportional' tick per object: changing its width or height scales the other one with it (the editor only; not used by the drawing)
   plateBorder: true, qrBorder: true, // the thin gold edge of the plate / QR tile
   bg: 'transparent', // background of the video export: transparent (VP9 WebM with alpha, for OBS) | magenta | green (key colours)
 };
