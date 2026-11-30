@@ -327,6 +327,13 @@ test('names with ő / ű: the feed writes "?", the mkosz.hu names are applied by
   assert.equal(v.name.text, 'HALASY Enikő');
 });
 
+test('team comparison, outline look: the numbers get a 1.5 px outline in the colour of their box outline (tie = black)', async () => {
+  const store = await loadStore(), g = parseGame(decodeFeed(raw), 'whun_135563');
+  const v = bindLiveTeam(store, 'women', g, { teamStats: ['fg', 'reb', 'tov'], fetchedAt: '' });
+  assert.equal(v['r0.h'].outline.color, LIVE_TEAM_COLORS.better); assert.equal(v['r0.a'].outline.color, LIVE_TEAM_COLORS.worse);
+  assert.equal(v['r0.h'].outline.size, 1.5, '1.5 px at the full size (up to 5 stats; it follows the scale below that)');
+  assert.equal(bindLiveTeam(store, 'women', g, { teamStats: ['fg'], teamLook: 'clear', fetchedAt: '' })['r0.h'].outline, undefined, 'other looks are unchanged');
+});
 test('team comparison, optional looks (owner 2026-11-26): soft dark backing in both; "outline" = thick green / red outline, "numbers" = green / red / white numbers; the old filled look stays available as an explicit choice, the default is the outline look', async () => {
   const store = await loadStore(), g = parseGame(decodeFeed(raw), 'whun_135563');
   const keys = ['fg', 'reb', 'tov'], BACK = '#121215';
@@ -338,7 +345,7 @@ test('team comparison, optional looks (owner 2026-11-26): soft dark backing in b
   assert.equal(box(fillTpl, 'r0.label.box'), undefined, 'default look: no box behind the stat name'); assert.equal(box(fillTpl, 'r0.label').color, '#ffffff');
   for (const t of [outTpl, numTpl]) { assert.equal(box(t, 'r0.label.box').fill, BACK, 'the stat name sits on its own dark box'); assert.equal(box(t, 'r0.label.box').opacity, box(fillTpl, 'r0.h.box').opacity, 'as opaque as the usual stat boxes'); assert.ok(box(t, 'r0.label.box').box[2] < box(t, 'r0.h.box').box[2] / 2, 'the label box is small, fitted to the text'); assert.equal(box(t, 'r0.label').color, '#c9cbd1', '…in light grey'); }
   assert.equal(box(fillTpl, 'scoreH.box').fill, '#f4f4f4'); assert.equal(box(fillTpl, 'scoreH').color, '#0b0b0c', 'default look: the white score boxes with dark digits are unchanged');
-  for (const t of [outTpl, numTpl]) { for (const id of ['scoreH.box', 'scoreA.box']) { assert.equal(box(t, id).fill, '#17171a'); assert.equal(box(t, id).opacity, 0.965); assert.equal(box(t, id).stroke, '#7d8088'); assert.ok(box(t, id).sw > 0 && box(t, id).sw < 6, 'a very thin grey outline'); } assert.equal(box(t, 'scoreH').color, '#ffc929'); assert.equal(box(t, 'scoreA').color, '#ffc929', 'optional looks: near-black score boxes at 96.5 % with gold digits (the big white blocks looked odd)'); }
+  for (const t of [outTpl, numTpl]) { for (const id of ['scoreH.box', 'scoreA.box']) { assert.equal(box(t, id).fill, '', 'owner 2026-11-30: the score box has no fill, the court shows through'); assert.equal(box(t, id).stroke, '#7d8088'); assert.ok(box(t, id).sw > 0 && box(t, id).sw < 6, 'a very thin grey outline'); } assert.equal(box(t, 'scoreH').color, '#ffc929'); assert.equal(box(t, 'scoreA').color, '#ffc929', 'optional looks: near-black score boxes at 96.5 % with gold digits (the big white blocks looked odd)'); }
   { // the soft look (owner 2026-11-29): an extra option, the old looks stay
     const softTpl = LIVE_TEAM_BUILDERS['liveteam-women'](keys, 'soft'), el = id => softTpl.elements.find(e => e.id === id), sv = bindLiveTeam(store, 'women', g, { teamStats: keys, teamLook: 'soft' });
     assert.equal(softTpl.liveTeam.look, 'soft'); assert.ok(TEAM_LOOKS.includes('soft') && TEAM_LOOKS.includes('outline') && TEAM_LOOKS.includes('fill') && TEAM_LOOKS.includes('numbers'), 'the old looks are still there');
