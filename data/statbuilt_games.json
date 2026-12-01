@@ -1,23 +1,1213 @@
 {
  "updated_at": "2026-12-01",
- "source": "Manual: the owner copied the links of the FullField schedule page (competition 3035 / phase 6051) on 2026-12-01; game ids are the statbuilt API's `gid` (same as FullField). Checked: all 110 home / away pairings and all 45 finished results equal data/women.json (Hunbasket), every round is a block of 5 consecutive ids, 3 games checked live against the statbuilt API. Team ids are FullField ids, not Hunbasket's: match by team NAME + ordered pair (home, away); a double round-robin plays each ordered pair once.",
+ "source": "Manual: the owner copied the links of the FullField schedule pages (men: competition 2907 / phase 5733, women: competition 3035 / phase 6051) on 2026-12-01; game ids are the statbuilt API's `gid` (same as FullField). Checked: every home / away pairing and every finished result equals data/men.json / data/women.json (Hunbasket), each round is a block of consecutive ids, 5 games checked live against the statbuilt API. Team ids are FullField ids, NOT Hunbasket's: match by club name (`teams.<id>.name` = FullField name, `teams.<id>.hunbasket` = the name used in data/*.json; four men's clubs are named differently) + the ordered pair (home, away); a double round-robin plays each ordered pair once. Regular season only: playoff / cup phases have other ids and are still to be supplied.",
  "leagues": {
+  "men": {
+   "label": "Hungary NB I",
+   "competition": 2907,
+   "phase": 5733,
+   "teams": {
+    "62093": {
+     "name": "Falco KC Szombathely",
+     "hunbasket": "Falco-Vulcano Energia KC Szombathely"
+    },
+    "62095": {
+     "name": "Phoenix-MT Fót",
+     "hunbasket": "PHOENIX Fóti Tigrisek"
+    },
+    "62097": {
+     "name": "NHSZ-Szolnoki Olajbányász",
+     "hunbasket": "NHSZ-Szolnoki Olajbányász"
+    },
+    "62099": {
+     "name": "OSE Lions",
+     "hunbasket": "OSE Lions"
+    },
+    "62101": {
+     "name": "Kometa-KVGY Kaposvári KK",
+     "hunbasket": "Kometa-KVGY Kaposvári KK"
+    },
+    "62103": {
+     "name": "SZTE-Szedeák",
+     "hunbasket": "Délút-SZTE-Szedeák"
+    },
+    "62105": {
+     "name": "Atomerőmű SE",
+     "hunbasket": "Atomerőmű SE"
+    },
+    "62107": {
+     "name": "NKA Universitas Pécs",
+     "hunbasket": "NKA Universitas Pécs"
+    },
+    "62109": {
+     "name": "Budapesti Honvéd Sportegyesület",
+     "hunbasket": "Endo Plus Service-Honvéd"
+    },
+    "62111": {
+     "name": "Duna Aszfalt-DTKH Kecskemét",
+     "hunbasket": "Duna Aszfalt-DTKH Kecskemét"
+    },
+    "62113": {
+     "name": "Alba Fehérvár",
+     "hunbasket": "Alba Fehérvár"
+    },
+    "62115": {
+     "name": "Egis Körmend",
+     "hunbasket": "Egis Körmend"
+    },
+    "62117": {
+     "name": "Sopron KC",
+     "hunbasket": "Sopron KC"
+    },
+    "62119": {
+     "name": "DEAC",
+     "hunbasket": "DEAC"
+    }
+   },
+   "games": [
+    {
+     "gid": 723483,
+     "round": 1,
+     "home": 62093,
+     "away": 62095
+    },
+    {
+     "gid": 723485,
+     "round": 1,
+     "home": 62097,
+     "away": 62099
+    },
+    {
+     "gid": 723487,
+     "round": 1,
+     "home": 62101,
+     "away": 62103
+    },
+    {
+     "gid": 723489,
+     "round": 1,
+     "home": 62105,
+     "away": 62107
+    },
+    {
+     "gid": 723491,
+     "round": 1,
+     "home": 62109,
+     "away": 62111
+    },
+    {
+     "gid": 723493,
+     "round": 1,
+     "home": 62113,
+     "away": 62115
+    },
+    {
+     "gid": 723495,
+     "round": 1,
+     "home": 62117,
+     "away": 62119
+    },
+    {
+     "gid": 723497,
+     "round": 2,
+     "home": 62099,
+     "away": 62093
+    },
+    {
+     "gid": 723499,
+     "round": 2,
+     "home": 62103,
+     "away": 62095
+    },
+    {
+     "gid": 723501,
+     "round": 2,
+     "home": 62107,
+     "away": 62097
+    },
+    {
+     "gid": 723503,
+     "round": 2,
+     "home": 62111,
+     "away": 62101
+    },
+    {
+     "gid": 723505,
+     "round": 2,
+     "home": 62115,
+     "away": 62105
+    },
+    {
+     "gid": 723507,
+     "round": 2,
+     "home": 62119,
+     "away": 62109
+    },
+    {
+     "gid": 723509,
+     "round": 2,
+     "home": 62113,
+     "away": 62117
+    },
+    {
+     "gid": 723511,
+     "round": 3,
+     "home": 62093,
+     "away": 62103
+    },
+    {
+     "gid": 723513,
+     "round": 3,
+     "home": 62099,
+     "away": 62107
+    },
+    {
+     "gid": 723515,
+     "round": 3,
+     "home": 62095,
+     "away": 62111
+    },
+    {
+     "gid": 723517,
+     "round": 3,
+     "home": 62097,
+     "away": 62115
+    },
+    {
+     "gid": 723519,
+     "round": 3,
+     "home": 62101,
+     "away": 62119
+    },
+    {
+     "gid": 723521,
+     "round": 3,
+     "home": 62105,
+     "away": 62117
+    },
+    {
+     "gid": 723523,
+     "round": 3,
+     "home": 62109,
+     "away": 62113
+    },
+    {
+     "gid": 723525,
+     "round": 4,
+     "home": 62107,
+     "away": 62093
+    },
+    {
+     "gid": 723527,
+     "round": 4,
+     "home": 62111,
+     "away": 62103
+    },
+    {
+     "gid": 723529,
+     "round": 4,
+     "home": 62115,
+     "away": 62099
+    },
+    {
+     "gid": 723531,
+     "round": 4,
+     "home": 62119,
+     "away": 62095
+    },
+    {
+     "gid": 723533,
+     "round": 4,
+     "home": 62117,
+     "away": 62097
+    },
+    {
+     "gid": 723535,
+     "round": 4,
+     "home": 62113,
+     "away": 62101
+    },
+    {
+     "gid": 723537,
+     "round": 4,
+     "home": 62105,
+     "away": 62109
+    },
+    {
+     "gid": 723539,
+     "round": 5,
+     "home": 62093,
+     "away": 62111
+    },
+    {
+     "gid": 723541,
+     "round": 5,
+     "home": 62107,
+     "away": 62115
+    },
+    {
+     "gid": 723543,
+     "round": 5,
+     "home": 62103,
+     "away": 62119
+    },
+    {
+     "gid": 723545,
+     "round": 5,
+     "home": 62099,
+     "away": 62117
+    },
+    {
+     "gid": 723547,
+     "round": 5,
+     "home": 62095,
+     "away": 62113
+    },
+    {
+     "gid": 723549,
+     "round": 5,
+     "home": 62097,
+     "away": 62109
+    },
+    {
+     "gid": 723551,
+     "round": 5,
+     "home": 62101,
+     "away": 62105
+    },
+    {
+     "gid": 723553,
+     "round": 6,
+     "home": 62115,
+     "away": 62093
+    },
+    {
+     "gid": 723555,
+     "round": 6,
+     "home": 62119,
+     "away": 62111
+    },
+    {
+     "gid": 723557,
+     "round": 6,
+     "home": 62117,
+     "away": 62107
+    },
+    {
+     "gid": 723559,
+     "round": 6,
+     "home": 62113,
+     "away": 62103
+    },
+    {
+     "gid": 723561,
+     "round": 6,
+     "home": 62109,
+     "away": 62099
+    },
+    {
+     "gid": 723563,
+     "round": 6,
+     "home": 62105,
+     "away": 62095
+    },
+    {
+     "gid": 723565,
+     "round": 6,
+     "home": 62097,
+     "away": 62101
+    },
+    {
+     "gid": 723567,
+     "round": 7,
+     "home": 62093,
+     "away": 62119
+    },
+    {
+     "gid": 723569,
+     "round": 7,
+     "home": 62115,
+     "away": 62117
+    },
+    {
+     "gid": 723571,
+     "round": 7,
+     "home": 62111,
+     "away": 62113
+    },
+    {
+     "gid": 723573,
+     "round": 7,
+     "home": 62107,
+     "away": 62109
+    },
+    {
+     "gid": 723575,
+     "round": 7,
+     "home": 62103,
+     "away": 62105
+    },
+    {
+     "gid": 723577,
+     "round": 7,
+     "home": 62099,
+     "away": 62101
+    },
+    {
+     "gid": 723579,
+     "round": 7,
+     "home": 62095,
+     "away": 62097
+    },
+    {
+     "gid": 723581,
+     "round": 8,
+     "home": 62117,
+     "away": 62093
+    },
+    {
+     "gid": 723583,
+     "round": 8,
+     "home": 62113,
+     "away": 62119
+    },
+    {
+     "gid": 723585,
+     "round": 8,
+     "home": 62109,
+     "away": 62115
+    },
+    {
+     "gid": 723587,
+     "round": 8,
+     "home": 62105,
+     "away": 62111
+    },
+    {
+     "gid": 723589,
+     "round": 8,
+     "home": 62101,
+     "away": 62107
+    },
+    {
+     "gid": 723591,
+     "round": 8,
+     "home": 62097,
+     "away": 62103
+    },
+    {
+     "gid": 723593,
+     "round": 8,
+     "home": 62095,
+     "away": 62099
+    },
+    {
+     "gid": 723595,
+     "round": 9,
+     "home": 62093,
+     "away": 62113
+    },
+    {
+     "gid": 723597,
+     "round": 9,
+     "home": 62117,
+     "away": 62109
+    },
+    {
+     "gid": 723599,
+     "round": 9,
+     "home": 62119,
+     "away": 62105
+    },
+    {
+     "gid": 723601,
+     "round": 9,
+     "home": 62115,
+     "away": 62101
+    },
+    {
+     "gid": 723603,
+     "round": 9,
+     "home": 62111,
+     "away": 62097
+    },
+    {
+     "gid": 723605,
+     "round": 9,
+     "home": 62107,
+     "away": 62095
+    },
+    {
+     "gid": 723607,
+     "round": 9,
+     "home": 62103,
+     "away": 62099
+    },
+    {
+     "gid": 723609,
+     "round": 10,
+     "home": 62109,
+     "away": 62093
+    },
+    {
+     "gid": 723611,
+     "round": 10,
+     "home": 62105,
+     "away": 62113
+    },
+    {
+     "gid": 723613,
+     "round": 10,
+     "home": 62101,
+     "away": 62117
+    },
+    {
+     "gid": 723615,
+     "round": 10,
+     "home": 62097,
+     "away": 62119
+    },
+    {
+     "gid": 723617,
+     "round": 10,
+     "home": 62095,
+     "away": 62115
+    },
+    {
+     "gid": 723619,
+     "round": 10,
+     "home": 62099,
+     "away": 62111
+    },
+    {
+     "gid": 723621,
+     "round": 10,
+     "home": 62103,
+     "away": 62107
+    },
+    {
+     "gid": 723623,
+     "round": 11,
+     "home": 62093,
+     "away": 62105
+    },
+    {
+     "gid": 723625,
+     "round": 11,
+     "home": 62109,
+     "away": 62101
+    },
+    {
+     "gid": 723627,
+     "round": 11,
+     "home": 62113,
+     "away": 62097
+    },
+    {
+     "gid": 723629,
+     "round": 11,
+     "home": 62117,
+     "away": 62095
+    },
+    {
+     "gid": 723631,
+     "round": 11,
+     "home": 62119,
+     "away": 62099
+    },
+    {
+     "gid": 723633,
+     "round": 11,
+     "home": 62115,
+     "away": 62103
+    },
+    {
+     "gid": 723635,
+     "round": 11,
+     "home": 62111,
+     "away": 62107
+    },
+    {
+     "gid": 723637,
+     "round": 12,
+     "home": 62101,
+     "away": 62093
+    },
+    {
+     "gid": 723639,
+     "round": 12,
+     "home": 62097,
+     "away": 62105
+    },
+    {
+     "gid": 723641,
+     "round": 12,
+     "home": 62095,
+     "away": 62109
+    },
+    {
+     "gid": 723643,
+     "round": 12,
+     "home": 62099,
+     "away": 62113
+    },
+    {
+     "gid": 723645,
+     "round": 12,
+     "home": 62103,
+     "away": 62117
+    },
+    {
+     "gid": 723647,
+     "round": 12,
+     "home": 62107,
+     "away": 62119
+    },
+    {
+     "gid": 723649,
+     "round": 12,
+     "home": 62111,
+     "away": 62115
+    },
+    {
+     "gid": 723651,
+     "round": 13,
+     "home": 62093,
+     "away": 62097
+    },
+    {
+     "gid": 723653,
+     "round": 13,
+     "home": 62101,
+     "away": 62095
+    },
+    {
+     "gid": 723655,
+     "round": 13,
+     "home": 62105,
+     "away": 62099
+    },
+    {
+     "gid": 723657,
+     "round": 13,
+     "home": 62109,
+     "away": 62103
+    },
+    {
+     "gid": 723659,
+     "round": 13,
+     "home": 62113,
+     "away": 62107
+    },
+    {
+     "gid": 723661,
+     "round": 13,
+     "home": 62117,
+     "away": 62111
+    },
+    {
+     "gid": 723663,
+     "round": 13,
+     "home": 62119,
+     "away": 62115
+    },
+    {
+     "gid": 723665,
+     "round": 14,
+     "home": 62095,
+     "away": 62093
+    },
+    {
+     "gid": 723667,
+     "round": 14,
+     "home": 62099,
+     "away": 62097
+    },
+    {
+     "gid": 723669,
+     "round": 14,
+     "home": 62103,
+     "away": 62101
+    },
+    {
+     "gid": 723671,
+     "round": 14,
+     "home": 62107,
+     "away": 62105
+    },
+    {
+     "gid": 723673,
+     "round": 14,
+     "home": 62111,
+     "away": 62109
+    },
+    {
+     "gid": 723675,
+     "round": 14,
+     "home": 62115,
+     "away": 62113
+    },
+    {
+     "gid": 723677,
+     "round": 14,
+     "home": 62119,
+     "away": 62117
+    },
+    {
+     "gid": 723679,
+     "round": 15,
+     "home": 62093,
+     "away": 62099
+    },
+    {
+     "gid": 723681,
+     "round": 15,
+     "home": 62095,
+     "away": 62103
+    },
+    {
+     "gid": 723683,
+     "round": 15,
+     "home": 62097,
+     "away": 62107
+    },
+    {
+     "gid": 723685,
+     "round": 15,
+     "home": 62101,
+     "away": 62111
+    },
+    {
+     "gid": 723687,
+     "round": 15,
+     "home": 62105,
+     "away": 62115
+    },
+    {
+     "gid": 723689,
+     "round": 15,
+     "home": 62109,
+     "away": 62119
+    },
+    {
+     "gid": 723691,
+     "round": 15,
+     "home": 62117,
+     "away": 62113
+    },
+    {
+     "gid": 723693,
+     "round": 16,
+     "home": 62103,
+     "away": 62093
+    },
+    {
+     "gid": 723695,
+     "round": 16,
+     "home": 62107,
+     "away": 62099
+    },
+    {
+     "gid": 723697,
+     "round": 16,
+     "home": 62111,
+     "away": 62095
+    },
+    {
+     "gid": 723699,
+     "round": 16,
+     "home": 62115,
+     "away": 62097
+    },
+    {
+     "gid": 723701,
+     "round": 16,
+     "home": 62119,
+     "away": 62101
+    },
+    {
+     "gid": 723703,
+     "round": 16,
+     "home": 62117,
+     "away": 62105
+    },
+    {
+     "gid": 723705,
+     "round": 16,
+     "home": 62113,
+     "away": 62109
+    },
+    {
+     "gid": 723707,
+     "round": 17,
+     "home": 62093,
+     "away": 62107
+    },
+    {
+     "gid": 723709,
+     "round": 17,
+     "home": 62103,
+     "away": 62111
+    },
+    {
+     "gid": 723711,
+     "round": 17,
+     "home": 62099,
+     "away": 62115
+    },
+    {
+     "gid": 723713,
+     "round": 17,
+     "home": 62095,
+     "away": 62119
+    },
+    {
+     "gid": 723715,
+     "round": 17,
+     "home": 62097,
+     "away": 62117
+    },
+    {
+     "gid": 723717,
+     "round": 17,
+     "home": 62101,
+     "away": 62113
+    },
+    {
+     "gid": 723719,
+     "round": 17,
+     "home": 62109,
+     "away": 62105
+    },
+    {
+     "gid": 723721,
+     "round": 18,
+     "home": 62111,
+     "away": 62093
+    },
+    {
+     "gid": 723723,
+     "round": 18,
+     "home": 62115,
+     "away": 62107
+    },
+    {
+     "gid": 723725,
+     "round": 18,
+     "home": 62119,
+     "away": 62103
+    },
+    {
+     "gid": 723727,
+     "round": 18,
+     "home": 62117,
+     "away": 62099
+    },
+    {
+     "gid": 723729,
+     "round": 18,
+     "home": 62113,
+     "away": 62095
+    },
+    {
+     "gid": 723731,
+     "round": 18,
+     "home": 62109,
+     "away": 62097
+    },
+    {
+     "gid": 723733,
+     "round": 18,
+     "home": 62105,
+     "away": 62101
+    },
+    {
+     "gid": 723735,
+     "round": 19,
+     "home": 62093,
+     "away": 62115
+    },
+    {
+     "gid": 723737,
+     "round": 19,
+     "home": 62111,
+     "away": 62119
+    },
+    {
+     "gid": 723739,
+     "round": 19,
+     "home": 62107,
+     "away": 62117
+    },
+    {
+     "gid": 723741,
+     "round": 19,
+     "home": 62103,
+     "away": 62113
+    },
+    {
+     "gid": 723743,
+     "round": 19,
+     "home": 62099,
+     "away": 62109
+    },
+    {
+     "gid": 723745,
+     "round": 19,
+     "home": 62095,
+     "away": 62105
+    },
+    {
+     "gid": 723747,
+     "round": 19,
+     "home": 62101,
+     "away": 62097
+    },
+    {
+     "gid": 723749,
+     "round": 20,
+     "home": 62119,
+     "away": 62093
+    },
+    {
+     "gid": 723751,
+     "round": 20,
+     "home": 62117,
+     "away": 62115
+    },
+    {
+     "gid": 723753,
+     "round": 20,
+     "home": 62113,
+     "away": 62111
+    },
+    {
+     "gid": 723755,
+     "round": 20,
+     "home": 62109,
+     "away": 62107
+    },
+    {
+     "gid": 723757,
+     "round": 20,
+     "home": 62105,
+     "away": 62103
+    },
+    {
+     "gid": 723759,
+     "round": 20,
+     "home": 62101,
+     "away": 62099
+    },
+    {
+     "gid": 723761,
+     "round": 20,
+     "home": 62097,
+     "away": 62095
+    },
+    {
+     "gid": 723763,
+     "round": 21,
+     "home": 62093,
+     "away": 62117
+    },
+    {
+     "gid": 723765,
+     "round": 21,
+     "home": 62119,
+     "away": 62113
+    },
+    {
+     "gid": 723767,
+     "round": 21,
+     "home": 62115,
+     "away": 62109
+    },
+    {
+     "gid": 723769,
+     "round": 21,
+     "home": 62111,
+     "away": 62105
+    },
+    {
+     "gid": 723771,
+     "round": 21,
+     "home": 62107,
+     "away": 62101
+    },
+    {
+     "gid": 723773,
+     "round": 21,
+     "home": 62103,
+     "away": 62097
+    },
+    {
+     "gid": 723775,
+     "round": 21,
+     "home": 62099,
+     "away": 62095
+    },
+    {
+     "gid": 723777,
+     "round": 22,
+     "home": 62113,
+     "away": 62093
+    },
+    {
+     "gid": 723779,
+     "round": 22,
+     "home": 62109,
+     "away": 62117
+    },
+    {
+     "gid": 723781,
+     "round": 22,
+     "home": 62105,
+     "away": 62119
+    },
+    {
+     "gid": 723783,
+     "round": 22,
+     "home": 62101,
+     "away": 62115
+    },
+    {
+     "gid": 723785,
+     "round": 22,
+     "home": 62097,
+     "away": 62111
+    },
+    {
+     "gid": 723787,
+     "round": 22,
+     "home": 62095,
+     "away": 62107
+    },
+    {
+     "gid": 723789,
+     "round": 22,
+     "home": 62099,
+     "away": 62103
+    },
+    {
+     "gid": 723791,
+     "round": 23,
+     "home": 62093,
+     "away": 62109
+    },
+    {
+     "gid": 723793,
+     "round": 23,
+     "home": 62113,
+     "away": 62105
+    },
+    {
+     "gid": 723795,
+     "round": 23,
+     "home": 62117,
+     "away": 62101
+    },
+    {
+     "gid": 723797,
+     "round": 23,
+     "home": 62119,
+     "away": 62097
+    },
+    {
+     "gid": 723799,
+     "round": 23,
+     "home": 62115,
+     "away": 62095
+    },
+    {
+     "gid": 723801,
+     "round": 23,
+     "home": 62111,
+     "away": 62099
+    },
+    {
+     "gid": 723803,
+     "round": 23,
+     "home": 62107,
+     "away": 62103
+    },
+    {
+     "gid": 723805,
+     "round": 24,
+     "home": 62105,
+     "away": 62093
+    },
+    {
+     "gid": 723807,
+     "round": 24,
+     "home": 62101,
+     "away": 62109
+    },
+    {
+     "gid": 723809,
+     "round": 24,
+     "home": 62097,
+     "away": 62113
+    },
+    {
+     "gid": 723811,
+     "round": 24,
+     "home": 62095,
+     "away": 62117
+    },
+    {
+     "gid": 723813,
+     "round": 24,
+     "home": 62099,
+     "away": 62119
+    },
+    {
+     "gid": 723815,
+     "round": 24,
+     "home": 62103,
+     "away": 62115
+    },
+    {
+     "gid": 723817,
+     "round": 24,
+     "home": 62107,
+     "away": 62111
+    },
+    {
+     "gid": 723819,
+     "round": 25,
+     "home": 62093,
+     "away": 62101
+    },
+    {
+     "gid": 723821,
+     "round": 25,
+     "home": 62105,
+     "away": 62097
+    },
+    {
+     "gid": 723823,
+     "round": 25,
+     "home": 62109,
+     "away": 62095
+    },
+    {
+     "gid": 723825,
+     "round": 25,
+     "home": 62113,
+     "away": 62099
+    },
+    {
+     "gid": 723827,
+     "round": 25,
+     "home": 62117,
+     "away": 62103
+    },
+    {
+     "gid": 723829,
+     "round": 25,
+     "home": 62119,
+     "away": 62107
+    },
+    {
+     "gid": 723831,
+     "round": 25,
+     "home": 62115,
+     "away": 62111
+    },
+    {
+     "gid": 723833,
+     "round": 26,
+     "home": 62097,
+     "away": 62093
+    },
+    {
+     "gid": 723835,
+     "round": 26,
+     "home": 62095,
+     "away": 62101
+    },
+    {
+     "gid": 723837,
+     "round": 26,
+     "home": 62099,
+     "away": 62105
+    },
+    {
+     "gid": 723839,
+     "round": 26,
+     "home": 62103,
+     "away": 62109
+    },
+    {
+     "gid": 723841,
+     "round": 26,
+     "home": 62107,
+     "away": 62113
+    },
+    {
+     "gid": 723843,
+     "round": 26,
+     "home": 62111,
+     "away": 62117
+    },
+    {
+     "gid": 723845,
+     "round": 26,
+     "home": 62115,
+     "away": 62119
+    }
+   ]
+  },
   "women": {
    "label": "Hungary NB I Women",
    "competition": 3035,
    "phase": 6051,
    "teams": {
-    "62493": "DVTK HUNTHERM",
-    "62495": "Csata TKK",
-    "62497": "NKA Universitas Pécs",
-    "62499": "BKG-PRIMA Szigetszentmiklós",
-    "62501": "Sopron Basket",
-    "62503": "KSC Szekszárd",
-    "62505": "ELTE BEAC Újbuda",
-    "62507": "ETO Basket",
-    "62509": "TFSE",
-    "62511": "Vasas Akadémia",
-    "62513": "VBW CEKK Cegléd"
+    "62493": {
+     "name": "DVTK HUNTHERM",
+     "hunbasket": "DVTK HUNTHERM"
+    },
+    "62495": {
+     "name": "Csata TKK",
+     "hunbasket": "Csata TKK"
+    },
+    "62497": {
+     "name": "NKA Universitas Pécs",
+     "hunbasket": "NKA Universitas Pécs"
+    },
+    "62499": {
+     "name": "BKG-PRIMA Szigetszentmiklós",
+     "hunbasket": "BKG-PRIMA Szigetszentmiklós"
+    },
+    "62501": {
+     "name": "Sopron Basket",
+     "hunbasket": "Sopron Basket"
+    },
+    "62503": {
+     "name": "KSC Szekszárd",
+     "hunbasket": "KSC Szekszárd"
+    },
+    "62505": {
+     "name": "ELTE BEAC Újbuda",
+     "hunbasket": "ELTE BEAC Újbuda"
+    },
+    "62507": {
+     "name": "ETO Basket",
+     "hunbasket": "ETO Basket"
+    },
+    "62509": {
+     "name": "TFSE",
+     "hunbasket": "TFSE"
+    },
+    "62511": {
+     "name": "Vasas Akadémia",
+     "hunbasket": "Vasas Akadémia"
+    },
+    "62513": {
+     "name": "VBW CEKK Cegléd",
+     "hunbasket": "VBW CEKK Cegléd"
+    }
    },
    "games": [
     {
