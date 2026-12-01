@@ -75,6 +75,8 @@
         <small class="hint">A videó első képén áll, amíg a doboz kinyílik; akkor indul, amikor teljesen kinyílt; a végén az utolsó képen marad, és csak ezután gördül vissza a doboz.</small>
       </div>
       <div class="row" id="fitRow"><label>Illesztés <select id="fit"><option value="contain">Az egész kép látszik</option><option value="cover">Kitölti a panelt</option></select></label><button id="clearContent">Törlés</button></div>
+      <div class="row" id="placeRow"><label>Nagyítás % <input type="number" id="zoom" min="10" max="500" step="5" placeholder="100"></label><label>↔ % <input type="number" id="ox" min="-100" max="100" step="5" placeholder="0"></label><label>↕ % <input type="number" id="oy" min="-100" max="100" step="5" placeholder="0"></label><button type="button" id="placeReset" class="ghost" title="Vissza az alap helyzetre">↺</button></div>
+      <small class="hint" id="placeHint">A kép / videó a panelen belül mozgatható és nagyítható, mint a Webshopnál: <b>Nagyítás %</b> (100 = az illesztett méret), <b>↔ ↕ %</b> = eltolás a panel szélességének / magasságának százalékában (a panelen kívülre lógó rész levágódik).</small>
       <div id="contentName" class="hint"></div>
       <div id="xqrBox">
         <div class="row"><label class="chk" title="A címsor és a kép / videó közé egy második panel kerül QR-kóddal"><input type="checkbox" id="xqr"> Extra QR-kód a címsor és a kép / videó között</label></div>

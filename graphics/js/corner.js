@@ -1,6 +1,7 @@
 // Corner insert: editor + preview + export (page graphics/corner.html). The animation itself is graphics/js/corner-anim.js (a pure function of time).
 // The video handling and the export follow the (finished) Webshop insert, graphics/js/webshop.js, which is NOT touched.
 import { CORNER_DEFAULTS, sidesFor, outSize, OUT_PRESETS, stateAt, timeline, layout, fixPlacement, unrollRect, hasExtraQr, wipeRect, slideOffset, gradientLine, normHex, fitRect, holdSeconds, rgba } from './corner-anim.js';
+import { slideFit } from './webshop-anim.js';
 import { loadFonts, FONT_FAMILIES } from './engine.js';
 import qrcode from '../vendor/qrcode-generator.mjs';
 
@@ -113,7 +114,7 @@ function mediaPanel(c, P) {
   const k = c.content.kind, inset = k === 'qr' || c.content.fit !== 'cover' ? 8 : 0, a = [P.x + inset, P.y + inset, P.w - 2 * inset, P.h - 2 * inset];
   ctx.save(); ctx.beginPath(); ctx.rect(P.x, P.y, P.w, P.h); ctx.clip();
   const im = k === 'video' ? videoImage(stateAt(t0, c).li) : pic(k === 'qr' ? c.content.qrImage : c.content.image);
-  if (im) { const [nw, nh] = dim(im); ctx.drawImage(im, ...fitRect(nw, nh, ...a, k === 'qr' ? 'contain' : c.content.fit)); }
+  if (im) { const [nw, nh] = dim(im); ctx.drawImage(im, ...(k === 'qr' ? fitRect(nw, nh, ...a, 'contain') : slideFit(nw, nh, ...a, c.content))); } // a picture / video: fit, zoom and shift as set (like the Webshop's phone screen)
   else if (k === 'qr') placeholderQr(P);
   ctx.restore();
 }
@@ -230,7 +231,7 @@ function updateStatus() {
 }
 function showKind() {
   const k = cfg.content.kind;
-  $('kQr').hidden = k !== 'qr'; $('kImage').hidden = k !== 'image'; $('kVideo').hidden = k !== 'video'; $('fitRow').hidden = k === 'qr';
+  $('kQr').hidden = k !== 'qr'; $('kImage').hidden = k !== 'image'; $('kVideo').hidden = k !== 'video'; $('fitRow').hidden = $('placeRow').hidden = $('placeHint').hidden = k === 'qr';
   $('xqrBox').hidden = k === 'qr'; $('xqrFields').hidden = !cfg.xqr; // an extra QR code only makes sense next to a picture / video
   for (const r of document.querySelectorAll('input[name=kind]')) r.checked = r.value === k;
 }
@@ -282,6 +283,10 @@ function bind() {
   for (const r of document.querySelectorAll('input[name=tMode]')) { r.checked = r.value === cfg.title.mode; r.onchange = () => { if (r.checked) { cfg.title.mode = r.value; changed(); } }; }
   for (const r of document.querySelectorAll('input[name=kind]')) r.onchange = () => { if (r.checked) { cfg.content.kind = r.value; showKind(); changed(); } };
   $('fit').value = cfg.content.fit === 'cover' ? 'cover' : 'contain'; $('fit').onchange = () => { cfg.content.fit = $('fit').value; changed(); };
+  // zoom % and shift (% of the panel) of the picture / video inside its panel, like the Webshop's phone screen
+  const place = (id, key, lo, hi, dflt) => { const el = $(id); el.value = +cfg.content[key] !== dflt && Number.isFinite(+cfg.content[key]) ? cfg.content[key] : ''; el.oninput = () => { const v = parseFloat(el.value); cfg.content[key] = Number.isFinite(v) ? lim(v, lo, hi) : dflt; changed(); }; };
+  place('zoom', 'zoom', 10, 500, 100); place('ox', 'ox', -100, 100, 0); place('oy', 'oy', -100, 100, 0);
+  $('placeReset').onclick = () => { Object.assign(cfg.content, { zoom: 100, ox: 0, oy: 0 }); for (const id of ['zoom', 'ox', 'oy']) $(id).value = ''; changed(); };
   const pick = (id, max, png, set) => { $(id).onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { set(await readImage(f, max, png)); } catch (err) { $('warn').textContent = `Nem olvasható kép: ${f.name}`; } changed(); }; };
   pick('titleImage', 900, true, src => { cfg.title.image = src; cfg.title.mode = 'image'; document.querySelector('input[name=tMode][value=image]').checked = true; });
   pick('qrFile', 800, true, src => { cfg.content.qrImage = src; cfg.content.url = ''; $('qrUrl').value = ''; });
