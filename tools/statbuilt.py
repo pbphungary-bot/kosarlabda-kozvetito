@@ -6,7 +6,7 @@
   either. Every client (any number of OBS sources and builders) reads the cached copy. A request that finds the copy older than 10 s fetches again.
 * If the upstream fails, the last good copy is served (marked stale) up to STALE_OK seconds; after that the error is passed on.
 """
-import json, os, re, threading, time, urllib.request
+import json, os, re, socket, ssl, threading, time, urllib.error, urllib.request
 
 MIN_GAP = 10.0         # seconds between two upstream requests of the same game (the developer's request: not more often than every 10 s)
 STALE_OK = 120.0       # a copy this old is still served when the upstream fails
@@ -25,6 +25,15 @@ def token():
     except Exception: return ''
 
 class Unavailable(Exception): pass
+
+def why(e, tok=''):
+    """A short, secret-free reason of a failed request: the error class and, for network / certificate errors, their own text (these never contain the URL); the token is scrubbed anyway."""
+    if isinstance(e, urllib.error.HTTPError): out = f'HTTP {e.code}'
+    else:
+        r = e.reason if isinstance(e, urllib.error.URLError) else e
+        out = f'{type(e).__name__}: {type(r).__name__}' if r is not e else type(e).__name__
+        if isinstance(r, (ssl.SSLError, socket.gaierror, TimeoutError, ConnectionError)): out += f': {str(r)[:110]}'
+    return out.replace(tok, '***') if tok else out
 
 def fetch(gid, now=time.time, opener=urllib.request.urlopen):
     """(body, gz, stale) of one game. Raises Unavailable (text without any secret) when there is no usable copy."""
@@ -47,7 +56,7 @@ def fetch(gid, now=time.time, opener=urllib.request.urlopen):
             json.loads(body.decode('utf-8'))  # must be JSON
             entry.update(ok=t, body=body, gz=gzip.compress(body, 4), err='')
         except Exception as e:
-            entry['err'] = f'upstream failed ({type(e).__name__})'  # never e's text: it may contain the URL with the token
+            entry['err'] = f'upstream failed ({why(e, tok)})'  # a scrubbed reason, never the raw text (a URL with the token could be in it)
             if not entry['body'] or t - entry['ok'] >= STALE_OK:
                 _cache[gid] = entry; raise Unavailable(entry['err'])
         _cache[gid] = entry

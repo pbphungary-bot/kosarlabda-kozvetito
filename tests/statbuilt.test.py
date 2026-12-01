@@ -35,6 +35,14 @@ class T(unittest.TestCase):
         f = Fake(); f.fail = True
         with self.assertRaises(statbuilt.Unavailable) as c: statbuilt.fetch('723615', lambda: 5.0, f)
         self.assertNotIn('TESTTOKEN', str(c.exception)); self.assertNotIn('boom', str(c.exception))
+    def test_reason_names_the_kind_of_failure_without_secrets(self):
+        import ssl, socket, urllib.error
+        w = lambda e: statbuilt.why(e, 'TESTTOKEN-not-real')
+        self.assertIn('SSLCertVerificationError', w(urllib.error.URLError(ssl.SSLCertVerificationError('certificate verify failed: unable to get local issuer certificate'))))
+        self.assertIn('getaddrinfo failed', w(urllib.error.URLError(socket.gaierror(11001, 'getaddrinfo failed'))))
+        self.assertEqual(w(urllib.error.HTTPError('http://x/?token=TESTTOKEN-not-real', 403, 'no', {}, None)), 'HTTP 403')
+        self.assertNotIn('TESTTOKEN', w(urllib.error.URLError('bad TESTTOKEN-not-real')))
+        self.assertNotIn('boom', w(OSError('boom http://x/?token=TESTTOKEN-not-real')))
     def test_token_only_upstream_and_bad_ids(self):
         f = Fake(); statbuilt.fetch('723615', lambda: 1.0, f)
         self.assertIn('token=TESTTOKEN-not-real', f.calls[0]); self.assertIn('gid=723615', f.calls[0])
