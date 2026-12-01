@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-11-30T12:59:36.040167+00:00",
+  "checked_at": "2026-12-01T03:33:52.593090+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 31,
-      "added": 2,
+      "added": 4,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -14,7 +14,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 35,
-      "added": 0,
+      "added": 4,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -46,9 +46,9 @@
     {
       "source": "Nemzeti Sport",
       "status": "ok",
-      "candidates": 49,
-      "added": 0,
-      "repaired": 49,
+      "candidates": 50,
+      "added": 3,
+      "repaired": 47,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 29,
+      "added": 0,
+      "repaired": 30,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -280,14 +280,14 @@
       "reason": "articles_available",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
-      "candidates": 21,
-      "attempted": 21,
+      "candidates": 22,
+      "attempted": 22,
       "already_saved": 21,
-      "added": 0,
+      "added": 1,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
-      "usable_articles": 21,
+      "usable_articles": 22,
       "source_coverage": true
     },
     {
@@ -469,7 +469,6 @@
         "wp-json:HTTPError",
         "sitemap:HTTPError",
         "sitemap:HTTPError",
-        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -554,11 +553,11 @@
       "reason": "articles_available",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
-      "candidates": 31,
+      "candidates": 30,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 30,
+      "added": 3,
+      "repaired": 27,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -566,6 +565,94 @@
     }
   ],
   "articles": [
+    {
+      "source": "Nemzeti Sport",
+      "title": "Férfi kosár-vb-selejtező: kikapott, így nem vágott vissza Szlovéniának a magyar válogatott",
+      "summary": "Férfi kosár-vb-selejtező: kikapott, így nem vágott vissza Szlovéniának a magyar válogatott",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/11/ferfi-kosar-vb-selejtezo-kikapott-igy-nem-vagott-vissza-szlovenianak-a-magyar-valogatott/",
+      "published_at": "2026-11-30T19:58:32+01:00",
+      "summary_method": "headline_fallback",
+      "teams": [],
+      "league": "men"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Hiába vezetett közel 24 percen keresztül a válogatott, Szombathelyen is kikapott a szlovénektől",
+      "summary": "Világbajnoki selejtező, 2. csoportkör, 4. forduló.",
+      "url": "https://bball1.hu/hiaba-vezetett-kozel-24-percen-keresztul-a-valogatott-szombathelyen-is-kikapott-a-szlovenektol/",
+      "published_at": "2026-11-30T19:58:09+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Élő közvetítés",
+      "summary": "A 18 órakor kezdődő Magyarország – Szlovénia mérkőzésről elő statisztikáért, klikk ide .",
+      "url": "https://bball1.hu/elo-kozvetites-173/",
+      "published_at": "2026-11-30T17:02:23+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Pontosan ilyen hozzáállással lehet folyamatosan fejlődni – 2014-es születésűek számára KKP programnak adott otthont Sopron",
+      "summary": "November közepén Sopron a 2014-es születésűek számára KKP programnak adott otthont.",
+      "url": "https://wbasket.hu/pontosan-ilyen-hozzaallassal-lehet-folyamatosan-fejlodni-2014-es-szuletesuek-szamara-kkp-programnak-adott-otthont-sopron/",
+      "published_at": "2026.11.30. 16:52",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Heti program: Szlovéniával játszik hétfőn a válogatott, pénteken folytatódik a bajnokság",
+      "summary": "18:00 DVTK HUNTHERM – Jairis 18:00 Sopron Basket – Benfica",
+      "url": "https://bball1.hu/heti-program-szloveniaval-jatszik-hetfon-a-valogatott-penteken-folytatodik-a-bajnoksag/",
+      "published_at": "2026-11-30T15:45:18+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "women|Sopron Basket",
+        "women|DVTK HUNTHERM"
+      ],
+      "league": "women"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Megerősítette pozícióját a MAFC és a Tiszaújváros",
+      "summary": "Öt mérkőzéssel folytatódott a másodosztály a válogatott szünetben.",
+      "url": "https://bball1.hu/megerositette-poziciojat-a-mafc-es-a-tiszaujvaros/",
+      "published_at": "2026-11-30T15:05:05+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "Nemzeti Sport",
+      "title": "Lelik Réka: Szeretnék stabilabban teljesíteni",
+      "summary": "Lelik Réka: Szeretnék stabilabban teljesíteni",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/11/lelik-reka-szeretnek-stabilabban-teljesiteni/",
+      "published_at": "2026-11-30T14:49:52+01:00",
+      "summary_method": "headline_fallback",
+      "teams": []
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Ők voltak a hétvége legjobbjai",
+      "summary": "A 9. fordulóval folytatódtak a bajnoki küzdelmek.",
+      "url": "https://wbasket.hu/ok-voltak-a-hetvege-legjobbjai-7/",
+      "published_at": "2026.11.30. 12:49",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "Nemzeti Sport",
+      "title": "Visszavágni Ljubljanáért! – vb-selejtezőn fogadja a szlovénokat a magyar kosárlabda-válogatott",
+      "summary": "Visszavágni Ljubljanáért! – vb-selejtezőn fogadja a szlovénokat a magyar kosárlabda-válogatott",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/11/visszavagni-ljubljanaert-kosar-vb-selejtezon-fogadja-a-szlovenokat-a-magyar-valogatott/",
+      "published_at": "2026-11-30T10:08:04+01:00",
+      "summary_method": "headline_fallback",
+      "teams": []
+    },
     {
       "source": "Klub: DVTK HUNTHERM",
       "title": "Hazai pályán vághatunk vissza a spanyoloknak",
@@ -611,11 +698,24 @@
       "teams": []
     },
     {
+      "source": "Klub: BKG-PRIMA Szigetszentmiklós",
+      "title": "Közvetlen riválisunk otthonában folytatjuk a bajnokságot",
+      "summary": "December 5-én, szombaton 18 órától a Vasas Akadémia vendégeként lépünk pályára a női NB I.",
+      "url": "https://bkgakademia.hu/2026/11/30/kozvetlen-rivalisunk-otthonaban-folytatjuk-a-bajnoksagot/",
+      "published_at": "2026.11.30.",
+      "summary_method": "article_body",
+      "publisher_club": "BKG-PRIMA Szigetszentmiklós",
+      "league": "women",
+      "teams": [
+        "women|BKG-PRIMA Szigetszentmiklós"
+      ]
+    },
+    {
       "source": "Nemzeti Sport",
       "title": "Kálvária nélkül nyerni kell! – Bobory Balázs jegyzete",
       "summary": "Kálvária nélkül nyerni kell! – Bobory Balázs jegyzete",
       "url": "https://www.nemzetisport.hu/kosarlabda/2026/11/kalvaria-nelkul-nyerni-kell-bobory-balazs-jegyzete/",
-      "published_at": "2026-11-29T23:19:45+01:00",
+      "published_at": "2026-11-29T23:59:58+01:00",
       "summary_method": "headline_fallback",
       "teams": []
     },
@@ -633,6 +733,16 @@
       ]
     },
     {
+      "source": "WBasket.hu",
+      "title": "Videós összefoglalók a 9. forduló mérkőzéseiről",
+      "summary": "A 9. forduló mérkőzéseivel folytatódtak a bajnoki küzdelmek.",
+      "url": "https://wbasket.hu/videos-osszefoglalok-a-9-fordulo-merkozeseirol/",
+      "published_at": "2026.11.29. 12:44",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
       "source": "BB1.hu",
       "title": "Burony Bálint: Fizikálisan kell még a legtöbbet fejlődnöm",
       "summary": "Három csapatban is számítanak az NKA Pécs 2008-as születésű centerére.",
@@ -640,6 +750,16 @@
       "published_at": "2026-11-29T09:00:09+01:00",
       "summary_method": "article_body",
       "teams": []
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Nyilatkozatcsokor a szombati bajnoki mérkőzések után",
+      "summary": "Szombaton négy mérkőzést rendeztek az élvonalban.",
+      "url": "https://wbasket.hu/nyilatkozatcsokor-a-szombati-bajnoki-merkozesek-utan-66/",
+      "published_at": "2026.11.29. 08:28",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
     },
     {
       "source": "Nemzeti Sport",
@@ -13698,6 +13818,19 @@
       ]
     },
     {
+      "source": "Klub: TFSE",
+      "title": "Nerpel Gergely abszolút magyar bajnok és MEFOB-győztes!",
+      "summary": "Dupla aranyéremmel és sporttörténelmi rekorddal zárta a mögöttünk hagyott hétvégét Nerpel Gergely, a TFSE kiválósága.",
+      "url": "https://tfse.hu/nerpel-gergely-abszolut-magyar-bajnok-es-mefob-gyoztes/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "TFSE",
+      "league": "women",
+      "teams": [
+        "women|TFSE"
+      ]
+    },
+    {
       "source": "Klub: Egis Körmend",
       "title": "Nem volt esély a címvédő ellen az első vasi klasszikuson",
       "summary": "Egis Körmend - A háromszoros magyar bajnok, hétszeres kupagyőztes férfi kosárlabda csapat hivatalos oldala.",
@@ -14077,6 +14210,19 @@
       "published_at": null,
       "summary_method": "source_description",
       "teams": []
+    },
+    {
+      "source": "Klub: TFSE",
+      "title": "Miskolcon kezdjük a decemberi idegenbeli sorozatot",
+      "summary": "A DVTK HUNTHERM vendégeként folytatja szereplését női kosárlabdacsapatunk: december 5-én, szombaton 18 órától Miskolcon lépünk pályára az NB I.",
+      "url": "https://tfse.hu/miskolcon-kezdjuk-a-decemberi-idegenbeli-sorozatot/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "TFSE",
+      "league": "women",
+      "teams": [
+        "women|TFSE"
+      ]
     },
     {
       "source": "Klub: NKA Universitas Pécs (férfi)",
@@ -15322,6 +15468,19 @@
       "published_at": null,
       "summary_method": "headline_fallback",
       "teams": []
+    },
+    {
+      "source": "Klub: TFSE",
+      "title": "Erős első félidő, szoros végjáték Budaörsön",
+      "summary": "Értékes két ponttal távozhattunk Budaörsről, miután férfi csapatunk 27-29-re legyőzte a Budai Farkasok-Rév együttesét.",
+      "url": "https://tfse.hu/eros-elso-felido-szoros-vegjatek-budaorson/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "TFSE",
+      "league": "women",
+      "teams": [
+        "women|TFSE"
+      ]
     },
     {
       "source": "Klub: TFSE",
