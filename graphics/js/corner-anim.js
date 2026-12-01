@@ -9,6 +9,7 @@ export const W = 1920, H = 1080;
 export const CORNER_DEFAULTS = {
   corner: 'bl', // bl | br | tl | tr: which corner of the picture the box sits in
   from: 'left', // the side it comes in from: one of the two screen edges next to the corner (see FROM_OF)
+  free: false, cx: 960, cy: 540, // free placement (owner 2026-12-01): when true the box is put by the px position (cx, cy) of its MIDDLE point instead of a corner; it can then come in from any of the four edges
   mx: 40, my: 40, // distance of the box from the two edges of its corner, px
   w: 300, hh: 70, bh: 300, pad: 8, radius: 0, // box width, headline bar height, panel area height (px), frame thickness around the panel, corner radius
   title: { mode: 'text', line1: 'FEDEZD FEL', line2: 'HUNBASKET WEBSHOP', c1: '#ffffff', c2: '#ffffff', image: null },
@@ -24,10 +25,13 @@ export const CORNER_DEFAULTS = {
 /** The two screen edges next to each corner: the box can come in from either. */
 export const FROM_OF = { bl: ['left', 'bottom'], br: ['right', 'bottom'], tl: ['left', 'top'], tr: ['right', 'top'] };
 export const CORNERS = Object.keys(FROM_OF);
+export const SIDES = ['left', 'right', 'top', 'bottom'];
+/** The sides the box can come in from: the two edges next to its corner, or any of the four edges when it is placed freely. */
+export const sidesFor = cfg => (cfg.free ? SIDES : FROM_OF[FROM_OF[cfg.corner] ? cfg.corner : 'bl']);
 /** A corner / side that does not exist or does not belong together falls back to the first sensible one. */
 export function fixPlacement(cfg) {
-  const corner = FROM_OF[cfg.corner] ? cfg.corner : 'bl';
-  return { corner, from: FROM_OF[corner].includes(cfg.from) ? cfg.from : FROM_OF[corner][0] };
+  const corner = FROM_OF[cfg.corner] ? cfg.corner : 'bl', ok = sidesFor({ ...cfg, corner });
+  return { corner, from: ok.includes(cfg.from) ? cfg.from : ok[0], free: !!cfg.free };
 }
 
 export const T = { wipeIn: 0.5, unroll: 0.45, rollUp: 0.4, wipeOut: 0.45, tail: 0.5 };
@@ -75,7 +79,8 @@ export function layout(cfg) {
   const { corner } = fixPlacement(cfg), n = (v, d, lo, hi) => Math.max(lo, Math.min(hi, Number.isFinite(+v) && v !== '' && v !== null ? +v : d));
   const k = n(cfg.scale, 100, 10, 500) / 100;
   const w = n(cfg.w, 300, 60, 1800) * k, hh = n(cfg.hh, 70, 20, 400) * k, bh = n(cfg.bh, 300, 20, 1000) * k, pad = n(cfg.pad, 8, 0, 60) * k, mx = n(cfg.mx, 40, -500, 1900), my = n(cfg.my, 40, -500, 1000), r = n(cfg.radius, 0, 0, 80) * k;
-  const x = corner[1] === 'l' ? mx : W - mx - w, y = corner[0] === 't' ? my : H - my - (hh + bh);
+  let x = corner[1] === 'l' ? mx : W - mx - w, y = corner[0] === 't' ? my : H - my - (hh + bh);
+  if (cfg.free) { x = n(cfg.cx, 960, -1000, 2920) - w / 2; y = n(cfg.cy, 540, -1000, 2080) - (hh + bh) / 2; } // free placement: the middle point of the whole box is (cx, cy)
   return { x, y, w, h: hh + bh, hh, bh, pad, r, head: { x, y, w, h: hh }, body: { x, y: y + hh, w, h: bh }, panel: { x: x + pad, y: y + hh, w: w - 2 * pad, h: bh - pad } };
 }
 /** The part of the headline bar that is visible at wipe p (0..1), revealed from the side the box comes in from. Returns [x, y, w, h]. */

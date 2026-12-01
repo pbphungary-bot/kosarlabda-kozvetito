@@ -1,6 +1,6 @@
 // Corner insert: editor + preview + export (page graphics/corner.html). The animation itself is graphics/js/corner-anim.js (a pure function of time).
 // The video handling and the export follow the (finished) Webshop insert, graphics/js/webshop.js, which is NOT touched.
-import { CORNER_DEFAULTS, FROM_OF, W, H, stateAt, timeline, layout, fixPlacement, wipeRect, slideOffset, gradientLine, normHex, fitRect, holdSeconds, rgba } from './corner-anim.js';
+import { CORNER_DEFAULTS, sidesFor, W, H, stateAt, timeline, layout, fixPlacement, wipeRect, slideOffset, gradientLine, normHex, fitRect, holdSeconds, rgba } from './corner-anim.js';
 import { loadFonts, FONT_FAMILIES } from './engine.js';
 import qrcode from '../vendor/qrcode-generator.mjs';
 
@@ -203,8 +203,9 @@ function showKind() {
 }
 function fillFrom() {
   const pl = fixPlacement(cfg), names = { left: 'Balról', right: 'Jobbról', top: 'Felülről', bottom: 'Alulról' };
-  $('corner').value = pl.corner; $('from').innerHTML = FROM_OF[pl.corner].map(s => `<option value="${s}">${names[s]}</option>`).join(''); $('from').value = pl.from;
+  $('corner').value = pl.corner; $('from').innerHTML = sidesFor(cfg).map(s => `<option value="${s}">${names[s]}</option>`).join(''); $('from').value = pl.from;
   cfg.corner = pl.corner; cfg.from = pl.from;
+  $('free').checked = !!cfg.free; $('cornerRow').hidden = $('marginRow').hidden = !!cfg.free; $('freeRow').hidden = !cfg.free; // a free box has no corner and no margins
 }
 function syncPx() {
   const set = (id, v) => { const el = $(id); if (el && document.activeElement !== el) el.value = v; };
@@ -235,6 +236,11 @@ function bind() {
   $('hhPx').oninput = () => { const v = parseFloat($('hhPx').value); if (v > 0) { cfg.hh = lim(v, 20, 400); changed(); } };
   $('lock').checked = !!cfg.lock; $('lock').onchange = () => { cfg.lock = $('lock').checked; save(); };
   syncPx();
+  num('cx', () => Math.round(cfg.cx), v => { cfg.cx = v; }, -1000, 2920); num('cy', () => Math.round(cfg.cy), v => { cfg.cy = v; }, -1000, 2080);
+  $('free').onchange = () => { // switching to free keeps the box where it is: (cx, cy) start at its present middle point
+    if ($('free').checked) { const L = layout(cfg); cfg.cx = Math.round(L.x + L.w / 2); cfg.cy = Math.round(L.y + L.h / 2); $('cx').value = cfg.cx; $('cy').value = cfg.cy; }
+    cfg.free = $('free').checked; fillFrom(); changed();
+  };
   $('corner').onchange = () => { cfg.corner = $('corner').value; fillFrom(); changed(); }; $('from').onchange = () => { cfg.from = $('from').value; changed(); }; fillFrom();
   for (const r of document.querySelectorAll('input[name=fillMode]')) { r.checked = r.value === cfg.fill.mode; r.onchange = () => { if (r.checked) { cfg.fill.mode = r.value; changed(); } }; }
   shows.push(hexField('f1', 'f1T', () => cfg.fill.c1, v => { cfg.fill.c1 = v; }), hexField('f2', 'f2T', () => cfg.fill.c2, v => { cfg.fill.c2 = v; }), hexField('pBg', 'pBgT', () => cfg.panelBg, v => { cfg.panelBg = v; }),

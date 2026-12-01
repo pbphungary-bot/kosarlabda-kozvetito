@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CORNER_DEFAULTS, FROM_OF, fixPlacement, timeline, stateAt, holdSeconds, layout, wipeRect, slideOffset, gradientLine, normHex, fitRect, T, W, H } from '../graphics/js/corner-anim.js';
+import { CORNER_DEFAULTS, FROM_OF, SIDES, sidesFor, fixPlacement, timeline, stateAt, holdSeconds, layout, wipeRect, slideOffset, gradientLine, normHex, fitRect, T, W, H } from '../graphics/js/corner-anim.js';
 
 const cfg = (over = {}) => ({ ...JSON.parse(JSON.stringify(CORNER_DEFAULTS)), ...over });
 
 test('corner: the box can sit in any corner and come in from either screen edge next to it', () => {
   assert.deepEqual(FROM_OF.bl, ['left', 'bottom']); assert.deepEqual(FROM_OF.tr, ['right', 'top']);
-  assert.deepEqual(fixPlacement({ corner: 'tr', from: 'bottom' }), { corner: 'tr', from: 'right' }, 'bottom is not next to the top-right corner: the first valid side');
-  assert.deepEqual(fixPlacement({ corner: 'tr', from: 'top' }), { corner: 'tr', from: 'top' });
-  assert.deepEqual(fixPlacement({ corner: 'zz', from: 'x' }), { corner: 'bl', from: 'left' }, 'a silly value falls back');
+  assert.deepEqual(fixPlacement({ corner: 'tr', from: 'bottom' }), { corner: 'tr', from: 'right', free: false }, 'bottom is not next to the top-right corner: the first valid side');
+  assert.deepEqual(fixPlacement({ corner: 'tr', from: 'top' }), { corner: 'tr', from: 'top', free: false });
+  assert.deepEqual(fixPlacement({ corner: 'zz', from: 'x' }), { corner: 'bl', from: 'left', free: false }, 'a silly value falls back');
 });
 
 test('corner: the box is anchored to its corner with the margins, whatever its size', () => {
@@ -72,4 +72,16 @@ test('corner: the whole box can be scaled in % (about its corner), width / headl
   const tr = layout(cfg({ corner: 'tr', scale: 50 })); assert.equal(tr.x + tr.w, W - 40); assert.equal(tr.y, 40);
   assert.equal(layout(cfg({ scale: 'x' })).w, 300, 'a silly number counts as 100 %');
   const wide = layout(cfg({ w: 500 })), tall = layout(cfg({ hh: 70, bh: 500 })); assert.equal(wide.h, 370, 'the width does not touch the height'); assert.equal(tall.w, 300, 'the height does not touch the width');
+});
+
+test('corner: free placement – the middle point of the box is given in px, the box can come in from any of the four edges', () => {
+  const c = cfg({ free: true, cx: 960, cy: 540, w: 300, hh: 70, bh: 300 }), L = layout(c);
+  assert.equal(L.x + L.w / 2, 960); assert.equal(L.y + L.h / 2, 540, 'the middle of the whole box (headline + panel) is (960, 540)'); assert.equal(L.x, 810); assert.equal(L.y, 355);
+  const at = layout(cfg({ free: true, cx: 300, cy: 200 })); assert.equal(at.x + at.w / 2, 300); assert.equal(at.y + at.h / 2, 200);
+  assert.equal(layout(cfg({ free: true, cx: 960, cy: 540, corner: 'tr', mx: 5, my: 5 })).x, 810, 'the corner and the margins are ignored while it is free');
+  assert.deepEqual(sidesFor(cfg({ free: true })), SIDES); assert.deepEqual(sidesFor(cfg({ corner: 'tr' })), ['right', 'top'], 'in a corner only the two edges next to it');
+  assert.equal(fixPlacement(cfg({ free: true, from: 'bottom' })).from, 'bottom', 'free: any edge, also the one that does not fit the corner'); assert.equal(fixPlacement(cfg({ free: false, corner: 'tr', from: 'bottom' })).from, 'right');
+  const s = layout(cfg({ free: true, cx: 700, cy: 400, scale: 200 })); assert.equal(s.x + s.w / 2, 700); assert.equal(s.y + s.h / 2, 400, 'scaling keeps the middle point where it is');
+  assert.equal(layout(cfg({ free: true, cx: 'x', cy: '' })).x + 150, 960, 'a silly number counts as the screen centre');
+  assert.equal(layout(cfg({ free: false, cx: 100, cy: 100 })).x, 40, 'not free: the corner placement as before');
 });

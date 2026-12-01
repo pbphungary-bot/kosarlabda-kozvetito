@@ -22,6 +22,7 @@
   .tools { display: flex; gap: 6px; margin: 0 0 10px; }
   .tools button { font-size: 12px; padding: 3px 9px; }
   .sticky { position: sticky; top: 10px; }
+  [hidden] { display: none !important; }
   .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
   .row label { display: inline-flex; flex-direction: row; gap: 6px; align-items: center; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -94,9 +95,11 @@
     </details>
     <details class="box" data-key="place" open>
       <summary><h2>Hely és mozgás</h2></summary>
-      <div class="row"><label>Sarok <select id="corner"><option value="bl">Bal alsó</option><option value="br">Jobb alsó</option><option value="tl">Bal felső</option><option value="tr">Jobb felső</option></select></label>
-        <label>Honnan jön be <select id="from"></select></label></div>
-      <div class="row"><label>távolság a széltől px <input type="number" id="mx" step="5"></label><label>a másik szélről px <input type="number" id="my" step="5"></label></div>
+      <div class="row"><label class="chk" title="Bekapcsolva a doboz bárhová tehető: megadod a közepének X és Y helyét (px, a 1920 × 1080-as képen)"><input type="checkbox" id="free"> Szabad elhelyezés (a közepe X, Y px)</label></div>
+      <div class="row" id="cornerRow"><label>Sarok <select id="corner"><option value="bl">Bal alsó</option><option value="br">Jobb alsó</option><option value="tl">Bal felső</option><option value="tr">Jobb felső</option></select></label></div>
+      <div class="row" id="marginRow"><label>távolság a széltől px <input type="number" id="mx" step="5"></label><label>a másik szélről px <input type="number" id="my" step="5"></label></div>
+      <div class="row" id="freeRow"><label>X (a közepe) px <input type="number" id="cx" step="5"></label><label>Y (a közepe) px <input type="number" id="cy" step="5"></label></div>
+      <div class="row"><label>Honnan jön be <select id="from"></select></label></div>
       <div class="row"><label>Nyitva marad (mp) <input type="number" id="hold" step="0.5" min="0.5" placeholder="auto"></label></div>
       <small class="hint" id="lenInfo"></small>
     </details>

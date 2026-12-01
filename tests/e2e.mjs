@@ -2031,11 +2031,31 @@ try {
     await wp.fill('#scale', '50');
     await wp.waitForFunction(() => Math.abs(window.__corner.layout().w - 150) < 0.01, null, { timeout: 15000 });
     assert.equal((await px(3, 60, 1030))[3] > 0 || (await px(3, 60, 1035))[3] > 0, true, 'the bottom-left corner stays on its margin when scaled'); await wp.fill('#scale', '100');
+    // free placement: the middle point of the box in px, any of the four edges to come in from
+    assert.equal(await wp.isVisible('#cx'), false, 'the X / Y fields are hidden while the box is in a corner');
+    const before = await wp.evaluate(() => { const L = window.__corner.layout(); return [Math.round(L.x + L.w / 2), Math.round(L.y + L.h / 2)]; });
+    await wp.check('#free');
+    assert.equal(await wp.isVisible('#cx'), true); assert.equal(await wp.isVisible('#mx'), false, 'a free box has no margins'); assert.equal(await wp.isVisible('#corner'), false, 'and no corner');
+    assert.deepEqual(await wp.evaluate(() => [...document.querySelectorAll('#from option')].map(o => o.value)), ['left', 'right', 'top', 'bottom'], 'any of the four edges');
+    assert.deepEqual(await wp.evaluate(() => [window.__corner.config().cx, window.__corner.config().cy]), before, 'it starts where the box was (the middle of the box in its corner)');
+    await wp.fill('#cx', '960'); await wp.fill('#cy', '540'); await wp.selectOption('#from', 'right');
+    await wp.waitForFunction(() => window.__corner.config().cx === 960 && window.__corner.config().cy === 540 && window.__corner.config().from === 'right', null, { timeout: 15000 });
+    const Lf = await wp.evaluate(() => window.__corner.layout()); assert.deepEqual([Lf.x + Lf.w / 2, Lf.y + Lf.h / 2], [960, 540], 'the middle point of the box is (960, 540)');
+    assert.equal((await px(3, Lf.x + 4, Lf.y + 3))[3], 255, 'the headline bar sits in the middle of the picture'); assert.equal((await px(3, 60, 690))[3], 0, 'and not in the corner');
+    await wp.fill('#cx', '500'); await wp.fill('#cy', '300');
+    await wp.waitForFunction(() => window.__corner.config().cx === 500 && window.__corner.config().cy === 300, null, { timeout: 15000 });
+    const L2 = await wp.evaluate(() => window.__corner.layout()); assert.deepEqual([L2.x + L2.w / 2, L2.y + L2.h / 2], [500, 300]);
+    await wp.uncheck('#free'); assert.equal(await wp.isVisible('#corner'), true, 'back to the corner placement');
+    assert.equal(await wp.inputValue('#from'), 'left', 'a side that fits the corner');
+    assert.equal((await px(3, 60, 690))[3], 255, 'the box is back in the bottom-left corner');
+    await wp.check('#free'); await wp.fill('#cx', '700'); await wp.fill('#cy', '400');
+    await wp.waitForFunction(() => window.__corner.config().cx === 700, null, { timeout: 15000 });
     // the settings survive a reload
     await wp.waitForFunction(() => { try { return JSON.parse(localStorage.getItem('nbia.corner.v1')).fill.mode === 'gradient'; } catch (e) { return false; } }, null, { timeout: 15000 });
     await wp.reload(); await wp.waitForFunction(() => window.__corner && window.__corner.ready, null, { timeout: 30000 });
     const kept = await wp.evaluate(() => { const c = window.__corner.config(); return [c.fill.mode, c.fill.c2, !!c.content.qrImage, c.corner]; });
     assert.deepEqual(kept, ['gradient', '#0000ff', true, 'bl']);
+    assert.deepEqual(await wp.evaluate(() => { const c = window.__corner.config(); return [c.free, c.cx, c.cy]; }), [true, 700, 400], 'the free position survives a reload');
     await wp.click('#reset'); await wctx.close();
   });
 
