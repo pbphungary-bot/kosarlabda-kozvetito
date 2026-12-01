@@ -48,7 +48,7 @@ There is no build step and no root `package.json`: everything is static files (E
 
 **Live links:** main link + one per live graphic (`&show=`); a new game defaults to the team comparison on air. Details: `docs/architecture-features.md`.
 
-**Webshop insert (2026-11-28):** its own page `graphics/webshop.html` (not a studio template), deterministic `drawFrame`, frame-by-frame MP4 export. Details: `docs/architecture-features.md`.
+**Corner insert (2026-11-30) and output size (2026-12-01):** `graphics/corner.html` (`js/corner.js`, pure `js/corner-anim.js`) is the Webshop's sibling for a corner box; both pages share `outSize` / `OUT_PRESETS` / `normHex` from `webshop-anim.js` (selectable output picture, not only 1920×1080). Details: `docs/architecture-features.md`, `docs/graphics.md`. **Webshop insert (2026-11-28):** its own page `graphics/webshop.html` (not a studio template), deterministic `drawFrame`, frame-by-frame MP4 export. Details: `docs/architecture-features.md`.
 
 **Template ids** are `<type>-<men|women>`; types and labels are in `TEMPLATE_TYPES`. Adding a graphic means: builder in `templates.js` + registry entry, a `bind*` in `binders.js`, a branch in `app.js` (`autoValues`, selection panel, filename), optionally `package.js`, and tests (the e2e template count assertion must be updated).
 

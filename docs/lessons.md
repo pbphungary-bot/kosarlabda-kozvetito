@@ -50,3 +50,6 @@ Moved unchanged from `CLAUDE.md`; the short checklist there lists the most impor
 - **Sequential e2e checks share the test server's state.** `/live-state` is kept across checks: a check that changes what is on air must use its own game code (the builder check uses `whun_135563`, the category-link check `whun_135570`), otherwise the "new game defaults to the team comparison" check fails.
 - **A check that passes alone and fails only in the 4-process run is a timeout, not a flake.** Wait for the real condition with a generous limit (the crest-loading wait got 60 s); never skip the check.
 - **Docs-only and tooling PRs still run the full local sets** (unit, Python, parallel e2e); the owner wants every push proven.
+- **The HTML `hidden` attribute does not hide an element whose CSS says `display: flex` (e.g. a `.row`).** Add `[hidden] { display: none !important; }` on a page that toggles such rows; a browser test that checks `isVisible` caught it (2026-12-01, corner page).
+- **A docs script that stops at its first failed anchor leaves the rest of the docs unchanged, silently.** After a multi-file docs edit, grep every file for the new term before saying "documented" (2026-12-01).
+- **Images decode asynchronously:** a pixel test right after setting a picture / QR code must wait for the drawn pixels (`waitForFunction`), not for the config value.
