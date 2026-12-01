@@ -13,7 +13,8 @@ export const CORNER_DEFAULTS = {
   mx: 40, my: 40, // distance of the box from the two edges of its corner, px
   w: 300, hh: 70, bh: 300, pad: 8, radius: 0, // box width, headline bar height, panel area height (px), frame thickness around the panel, corner radius
   title: { mode: 'text', line1: 'FEDEZD FEL', line2: 'HUNBASKET WEBSHOP', c1: '#ffffff', c2: '#ffffff', image: null },
-  content: { kind: 'qr', qrImage: null, image: null, url: '', vid: null, vdur: 0, name: '', fit: 'contain' }, // kind: qr | image | video
+  xqr: false, qh: 170, order: 'auto', // optional EXTRA QR code between the headline and the picture / video (owner 2026-12-01), its height in px; order: where the text sits – 'auto' (at the bottom when the box comes in from the top, else on top) | 'first' (text on top) | 'last' (text at the bottom)
+  content: { kind: 'qr', qrImage: null, xqrImage: null, xurl: '', image: null, url: '', vid: null, vdur: 0, name: '', fit: 'contain' }, // kind: qr | image | video
   fill: { mode: 'solid', c1: '#1c2bb8', c2: '#0a1157', angle: 90 }, // the box colour: solid, or a linear gradient c1 → c2 (angle in css degrees: 0 = to the top, 90 = to the right, 180 = to the bottom)
   fillA: 100, // opacity of the box colour, %
   panelBg: '#ffffff', panelBgA: 100, // the panel behind the picture / QR code / video
@@ -74,14 +75,31 @@ export function stateAt(tRaw, cfg) {
   return { t, total: tl.total, wipe: clamp01(wipe), unroll: clamp01(unroll), slide: 1 - clamp01(wipe), li: Math.max(0, Math.min(t - tl.showStart, tl.hold - 0.004)) };
 }
 
-/** Where everything sits (px of 1920 × 1080): the whole box, the headline bar, the panel area and the picture area inside it. */
+/** Is the extra QR code shown? Only with a picture / video in the panel (when the panel itself is a QR code there is nothing to put it between). */
+export const hasExtraQr = cfg => !!cfg.xqr && !!cfg.content && cfg.content.kind !== 'qr';
+/** Is the text at the bottom of the box (the order picture / video, extra QR, text from top to bottom)? 'auto': when the box comes in from the top. */
+export const textLast = cfg => (cfg.order === 'last' ? true : cfg.order === 'first' ? false : fixPlacement(cfg).from === 'top');
+/**
+ * Where everything sits (px of 1920 × 1080): the whole box, the headline bar, the body (everything but the headline), the panel with the picture / video
+ * and, if wanted, the extra QR panel. Normal order from top to bottom: headline, [extra QR], picture / video. Text last: picture / video, [extra QR], headline.
+ */
 export function layout(cfg) {
   const { corner } = fixPlacement(cfg), n = (v, d, lo, hi) => Math.max(lo, Math.min(hi, Number.isFinite(+v) && v !== '' && v !== null ? +v : d));
-  const k = n(cfg.scale, 100, 10, 500) / 100;
+  const k = n(cfg.scale, 100, 10, 500) / 100, xq = hasExtraQr(cfg), flip = textLast(cfg);
   const w = n(cfg.w, 300, 60, 1800) * k, hh = n(cfg.hh, 70, 20, 400) * k, bh = n(cfg.bh, 300, 20, 1000) * k, pad = n(cfg.pad, 8, 0, 60) * k, mx = n(cfg.mx, 40, -500, 1900), my = n(cfg.my, 40, -500, 1000), r = n(cfg.radius, 0, 0, 80) * k;
-  let x = corner[1] === 'l' ? mx : W - mx - w, y = corner[0] === 't' ? my : H - my - (hh + bh);
-  if (cfg.free) { x = n(cfg.cx, 960, -1000, 2920) - w / 2; y = n(cfg.cy, 540, -1000, 2080) - (hh + bh) / 2; } // free placement: the middle point of the whole box is (cx, cy)
-  return { x, y, w, h: hh + bh, hh, bh, pad, r, head: { x, y, w, h: hh }, body: { x, y: y + hh, w, h: bh }, panel: { x: x + pad, y: y + hh, w: w - 2 * pad, h: bh - pad } };
+  const qh = xq ? n(cfg.qh, 170, 40, 800) * k : 0, B = bh + qh, h = hh + B; // B = the body: picture / video area + extra QR area
+  let x = corner[1] === 'l' ? mx : W - mx - w, y = corner[0] === 't' ? my : H - my - h;
+  if (cfg.free) { x = n(cfg.cx, 960, -1000, 2920) - w / 2; y = n(cfg.cy, 540, -1000, 2080) - h / 2; } // free placement: the middle point of the whole box is (cx, cy)
+  const px = x + pad, pw = w - 2 * pad, head = { x, y: flip ? y + B : y, w, h: hh }, body = { x, y: flip ? y : y + hh, w, h: B };
+  // between the panels / around them runs the frame (the box colour) `pad` thick; the headline touches the first panel directly
+  const panel = flip ? { x: px, y: y + pad, w: pw, h: bh - pad } : { x: px, y: y + hh + qh, w: pw, h: bh - pad };
+  const qrPanel = !xq ? null : flip ? { x: px, y: y + bh + pad, w: pw, h: qh - pad } : { x: px, y: y + hh, w: pw, h: qh - pad };
+  return { x, y, w, h, hh, bh, qh, pad, r, flip, head, body, panel, qrPanel };
+}
+/** The part of the body that is visible at unroll p (0..1): it grows out of the headline (downward normally, upward when the text is last). Returns [x, y, w, h]. */
+export function unrollRect(L, p) {
+  const { x, y, w, h } = L.body;
+  return L.flip ? [x, y + h * (1 - p), w, h * p] : [x, y, w, h * p];
 }
 /** The part of the headline bar that is visible at wipe p (0..1), revealed from the side the box comes in from. Returns [x, y, w, h]. */
 export function wipeRect(head, from, p) {

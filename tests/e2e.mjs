@@ -2059,6 +2059,49 @@ try {
     await wp.click('#reset'); await wctx.close();
   });
 
+  await check('Corner insert: an optional extra QR code between headline and picture / video, and the order flips (picture, QR, text) when it comes in from the top', async () => {
+    const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
+    const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/corner.html`);
+    await wp.waitForFunction(() => window.__corner && window.__corner.ready, null, { timeout: 30000 });
+    assert.equal(await wp.isVisible('#xqr'), false, 'a QR-code panel has no extra QR code to add');
+    await wp.check('input[name=kind][value=image]'); assert.equal(await wp.isVisible('#xqr'), true);
+    await wp.setInputFiles('#imgFile', path.join(ROOT, 'tests/fixtures/img/extra-photo.jpg'));
+    await wp.waitForFunction(() => !!window.__corner.config().content.image, null, { timeout: 15000 });
+    const L0 = await wp.evaluate(() => window.__corner.layout()); assert.equal(L0.qrPanel, null, 'off by default');
+    assert.equal(await wp.isVisible('#xqrUrl'), false, 'the fields appear when it is ticked');
+    await wp.check('#xqr'); assert.equal(await wp.isVisible('#xqrUrl'), true);
+    const L1 = await wp.evaluate(() => window.__corner.layout());
+    assert.equal(L1.h, L0.h + 170, 'the box grows by the extra QR panel'); assert.ok(L1.head.y < L1.qrPanel.y && L1.qrPanel.y < L1.panel.y, 'headline, QR code, picture from top to bottom');
+    assert.equal(await wp.inputValue('#hPx'), String(Math.round(L1.h)), 'the height field is headline + panel + QR panel');
+    await wp.fill('#xqrUrl', 'https://example.com/extra'); await wp.press('#xqrUrl', 'Enter');
+    await wp.waitForFunction(() => !!window.__corner.config().content.xqrImage && window.__corner.config().content.xurl === 'https://example.com/extra', null, { timeout: 15000 });
+    const darkIn = r => { const g = window.__corner.draw(3, null).getContext('2d'); let n = 0; for (let y = Math.round(r.y); y < r.y + r.h; y += 3) for (let x = Math.round(r.x); x < r.x + r.w; x += 3) { const d = g.getImageData(x, y, 1, 1).data; if (d[0] < 60 && d[1] < 60 && d[2] < 60 && d[3] === 255) n++; } return n; };
+    await wp.waitForFunction(`(${darkIn.toString()})(${JSON.stringify(L1.qrPanel)}) > 30`, null, { timeout: 15000 }); // decoded asynchronously
+    // the QR panel can be made taller / shorter
+    await wp.fill('#qh', '250'); await wp.waitForFunction(() => window.__corner.layout().qh === 250, null, { timeout: 15000 });
+    // from the top the order flips: picture / video, extra QR, text from top to bottom
+    await wp.selectOption('#corner', 'tr'); await wp.selectOption('#from', 'top');
+    await wp.waitForFunction(() => window.__corner.config().corner === 'tr' && window.__corner.config().from === 'top', null, { timeout: 15000 });
+    const F = await wp.evaluate(() => window.__corner.layout());
+    assert.equal(F.flip, true); assert.ok(F.panel.y < F.qrPanel.y && F.qrPanel.y < F.head.y, 'picture, QR code, text from top to bottom'); assert.equal(F.head.y + F.head.h, F.y + F.h, 'the text is at the bottom of the box');
+    // the text is dark-on-colour at the bottom: the box colour pixel at the bottom edge, the white panel at the top
+    const px = (t, x, y) => wp.evaluate(([t, x, y]) => Array.from(window.__corner.draw(t, null).getContext('2d').getImageData(x, y, 1, 1).data), [t, x, y]);
+    assert.deepEqual((await px(3, F.x + 3, F.y + F.h - 3)).slice(0, 3), [0x1c, 0x2b, 0xb8], 'the coloured headline bar is at the bottom');
+    assert.deepEqual((await px(3, F.x + F.w / 2, F.y + F.pad / 2)).slice(0, 3), [0x1c, 0x2b, 0xb8], 'a thin frame of the box colour runs along the top');
+    // the order can be forced either way
+    await wp.selectOption('#order', 'first'); assert.equal(await wp.evaluate(() => window.__corner.layout().flip), false, 'text first even from the top');
+    await wp.selectOption('#order', 'last'); await wp.selectOption('#corner', 'bl'); await wp.selectOption('#from', 'left');
+    assert.equal(await wp.evaluate(() => window.__corner.layout().flip), true, 'text last even from the side');
+    await wp.selectOption('#order', 'auto'); assert.equal(await wp.evaluate(() => window.__corner.layout().flip), false, 'automatic: from the side the text is on top');
+    // while the panel unrolls it grows out of the headline (upward when the text is last)
+    await wp.selectOption('#corner', 'tl'); await wp.selectOption('#from', 'top');
+    const Fl = await wp.evaluate(() => window.__corner.layout()), tl = await wp.evaluate(() => window.__corner.timeline());
+    const midT = tl.wipeEnd + 0.225; // half way through the unroll
+    const above = await px(midT, Fl.x + Fl.w / 2, Fl.y + 8), near = await px(midT, Fl.x + Fl.w / 2, Fl.y + Fl.h - Fl.hh - 8);
+    assert.equal(above[3], 0, 'the far end of the body is not unrolled yet'); assert.equal(near[3], 255, 'the part next to the headline is');
+    await wp.click('#reset'); await wctx.close();
+  });
+
   await check('Corner insert: in real time a video waits on its first frame while the box opens, plays when it is open and holds its last frame while it rolls up', async () => {
     const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
     const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/corner.html`);

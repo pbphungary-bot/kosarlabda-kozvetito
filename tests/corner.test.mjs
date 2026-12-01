@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CORNER_DEFAULTS, FROM_OF, SIDES, sidesFor, fixPlacement, timeline, stateAt, holdSeconds, layout, wipeRect, slideOffset, gradientLine, normHex, fitRect, T, W, H } from '../graphics/js/corner-anim.js';
+import { CORNER_DEFAULTS, FROM_OF, SIDES, sidesFor, fixPlacement, hasExtraQr, textLast, unrollRect, timeline, stateAt, holdSeconds, layout, wipeRect, slideOffset, gradientLine, normHex, fitRect, T, W, H } from '../graphics/js/corner-anim.js';
 
 const cfg = (over = {}) => ({ ...JSON.parse(JSON.stringify(CORNER_DEFAULTS)), ...over });
 
@@ -84,4 +84,39 @@ test('corner: free placement – the middle point of the box is given in px, the
   const s = layout(cfg({ free: true, cx: 700, cy: 400, scale: 200 })); assert.equal(s.x + s.w / 2, 700); assert.equal(s.y + s.h / 2, 400, 'scaling keeps the middle point where it is');
   assert.equal(layout(cfg({ free: true, cx: 'x', cy: '' })).x + 150, 960, 'a silly number counts as the screen centre');
   assert.equal(layout(cfg({ free: false, cx: 100, cy: 100 })).x, 40, 'not free: the corner placement as before');
+});
+
+test('corner: the order of the parts – headline on top normally, picture / video on top (text last) when the box comes in from the top', () => {
+  const n = layout(cfg({ corner: 'bl', from: 'left' }));
+  assert.equal(n.flip, false); assert.equal(n.head.y, n.y, 'headline at the top'); assert.equal(n.panel.y, n.y + n.hh, 'the panel directly under it');
+  assert.equal(n.qrPanel, null, 'no extra QR unless wanted');
+  for (const corner of ['tl', 'tr']) {
+    const t = layout(cfg({ corner, from: 'top' }));
+    assert.equal(t.flip, true, corner + ' from the top: text last'); assert.equal(t.body.y, t.y, 'the body (picture / video) is at the top'); assert.equal(t.head.y, t.y + t.bh, 'the headline is at the bottom of the box'); assert.equal(t.head.y + t.head.h, t.y + t.h);
+    assert.ok(t.panel.y < t.head.y, 'the picture is above the text');
+  }
+  assert.equal(layout(cfg({ corner: 'tl', from: 'left' })).flip, false, 'a top corner but coming in from the side: normal order');
+  assert.equal(layout(cfg({ free: true, from: 'top' })).flip, true, 'free placement from the top too');
+  assert.equal(textLast(cfg({ corner: 'tr', from: 'top', order: 'first' })), false, 'the order can be forced: text first'); assert.equal(textLast(cfg({ corner: 'bl', from: 'left', order: 'last' })), true, 'text last');
+});
+
+test('corner: the optional extra QR code sits between the headline and the picture / video, in either order', () => {
+  const img = { ...CORNER_DEFAULTS.content, kind: 'image' }, base = layout(cfg({ corner: 'bl', from: 'left', content: img })), c = cfg({ corner: 'bl', from: 'left', xqr: true, qh: 170, bh: 300, content: img }), L = layout(c);
+  assert.equal(L.h, base.h + 170, 'the box grows by the QR area'); assert.equal(L.y + L.h, base.y + base.h, 'its bottom stays on the margin');
+  assert.ok(L.head.y < L.qrPanel.y && L.qrPanel.y < L.panel.y, 'headline, QR code, picture from top to bottom');
+  assert.equal(L.qrPanel.y, L.head.y + L.head.h, 'the QR code directly under the headline'); assert.equal(L.panel.y, L.qrPanel.y + 170, 'the picture below it (a frame between)');
+  assert.equal(L.qrPanel.h + L.pad + L.panel.h + L.pad, 170 + 300, 'together with the frames the two panels fill the body exactly');
+  const F = layout(cfg({ corner: 'tr', from: 'top', xqr: true, qh: 170, content: img }));
+  assert.ok(F.panel.y < F.qrPanel.y && F.qrPanel.y < F.head.y, 'text last: picture / video, QR code, headline from top to bottom');
+  assert.equal(F.qrPanel.y + F.qrPanel.h, F.head.y, 'the QR code directly above the headline'); assert.equal(F.panel.y, F.y + F.pad);
+  assert.equal(hasExtraQr(cfg({ xqr: true, content: img })), true); assert.equal(hasExtraQr(cfg({ xqr: true, content: { ...CORNER_DEFAULTS.content, kind: 'video' } })), true);
+  assert.equal(hasExtraQr(cfg({ xqr: false, content: img })), false); assert.equal(hasExtraQr(cfg({ xqr: true })), false, 'the default panel is a QR code: there is no extra one'); assert.equal(layout(cfg({ xqr: true, corner: 'bl', from: 'left' })).h, base.h, 'when the panel itself is a QR code the box does not grow');
+  const s = layout(cfg({ xqr: true, scale: 200, content: img })); assert.equal(s.qh, 340, 'the QR area scales with the box');
+});
+
+test('corner: the body unrolls out of the headline – downward, or upward when the text is last', () => {
+  const n = layout(cfg({ corner: 'bl', from: 'left' })), f = layout(cfg({ corner: 'tr', from: 'top' }));
+  assert.deepEqual(unrollRect(n, 0.5), [n.x, n.body.y, n.w, n.body.h / 2], 'normal: grows downward from the headline');
+  const u = unrollRect(f, 0.5); assert.equal(u[1] + u[3], f.body.y + f.body.h, 'text last: the visible part touches the headline'); assert.equal(u[3], f.body.h / 2);
+  assert.deepEqual(unrollRect(f, 1), [f.x, f.body.y, f.w, f.body.h]); assert.equal(unrollRect(n, 0)[3], 0);
 });

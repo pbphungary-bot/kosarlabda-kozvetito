@@ -21,6 +21,7 @@ Telefonon és tableten mindkettő használható. Ha valami furcsán néz ki, a f
 ## Sarok betét (animált, `graphics/corner.html`; a Stúdió fejlécében: „Sarok betét”)
 1. Felül a **címsor** (szöveg vagy kép), alatta egy panel **QR-kóddal (linkből is), képpel vagy videóval**.
 2. A doboz színe **egyszínű vagy színátmenet**, a színek **hex kóddal** is beírhatók.
+2d. **Extra QR-kód** tehető a címsor és a kép / videó közé (jelölő + link). Ha a doboz **felülről jön be**, a sorrend megfordul: kép / videó, extra QR, szöveg (fentről lefelé); a *A szöveg helye* mezővel ez kézzel is állítható.
 3. **Sarok** (4 közül) és **honnan jön be** (a sarok két szélének egyike) választható; vagy a **Szabad elhelyezés** jelölővel a doboz **közepének X és Y helye** (px) megadható, és bármelyik szélről bejöhet.
 4. A **méret** állítható: szélesség és magasság külön, vagy az *arányos* jelölővel együtt; az *Az egész mérete %* mindent együtt méretez.
 5. Mentés: kulcsszínes (magenta / zöld) kocka-kocka MP4 vagy átlátszó WebM OBS-hez, vagy PNG-kocka. Részletek: `graphics/README.md`, „Sarok betét”.
