@@ -136,3 +136,25 @@ export function xGameFor(code, matches, games, league) {
   const g = L.games.filter(e => String(e.home) === String(h) && String(e.away) === String(a));
   return g.length === 1 ? { gid: g[0].gid, names: Object.fromEntries(Object.entries(L.teams).map(([id, t]) => [id, t.hunbasket])) } : null;
 }
+
+/** Both directions of "which game is which" (owner 2026-12-01): a Hunbasket / netcasting game code or link, OR a statbuilt (FullField) game id, in; the other id out.
+ *  input: "hun_134875", a Hunbasket / mkosz / netcasting link, "723615" or a link that ends in the statbuilt id. matchesBy: { men: [...], women: [...] } (data/<league>.json `matches`), games: data/statbuilt_games.json.
+ *  Returns { league, code, gid, home, away, round } or null (not listed: playoff / cup / youth until their ids are supplied). */
+export function xFindGame(input, matchesBy, games) {
+  const text = String(input || '').trim();
+  const code = (text.match(/\b(w?hun[a-z0-9]*_\d{3,8})\b/i) || [])[1]?.toLowerCase();
+  const gidText = code ? null : (text.match(/(?:^|[^\d])(\d{5,9})(?:$|[^\d])/) || [])[1];
+  for (const league of ['men', 'women']) {
+    const matches = matchesBy?.[league] || [], L = games?.leagues?.[league]; if (!L) continue;
+    if (code) {
+      const m = matches.find(e => String(e.url || '').split('/').pop() === code), hit = m && xGameFor(code, matches, games, league);
+      if (hit) return { league, code, gid: hit.gid, home: m.home, away: m.away, round: parseInt(m.round, 10) || null };
+    } else if (gidText) {
+      const e = L.games.find(q => String(q.gid) === gidText); if (!e) continue;
+      const nm = id => L.teams[String(id)]?.hunbasket, home = nm(e.home), away = nm(e.away);
+      const m = matches.find(q => q.home === home && q.away === away);
+      return m ? { league, code: String(m.url).split('/').pop(), gid: e.gid, home, away, round: e.round } : null;
+    }
+  }
+  return null;
+}

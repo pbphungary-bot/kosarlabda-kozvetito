@@ -1,7 +1,7 @@
 // The statbuilt advanced-stats rows (graphics/js/statbuilt.js) on an invented fixture in the API's shape (tests/fixtures/statbuilt/game.json).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { X_STATS, X_GROUPS, X_DEFAULT, X_MAX, xKeys, xStat, xRow, xHasData, xHeaderGame, xPeriodLabel, xTimeLabel, xGameFor, fmtTime } from '../graphics/js/statbuilt.js';
+import { xFindGame, X_STATS, X_GROUPS, X_DEFAULT, X_MAX, xKeys, xStat, xRow, xHasData, xHeaderGame, xPeriodLabel, xTimeLabel, xGameFor, fmtTime } from '../graphics/js/statbuilt.js';
 import { overlayQuery, parseOverlay, normOnAir, OVERLAY_GRAPHICS } from '../graphics/js/overlay-params.js';
 import { liveXTpl } from '../graphics/js/templates.js';
 import { bindLiveX } from '../graphics/js/binders.js';
@@ -65,4 +65,25 @@ test('template and values: the team comparison geometry with the ticked rows, no
   assert.equal(v['r0.h'].text, '22/50 (44%)'); assert.equal(v['r0.label'].text, 'FG'); assert.equal(v.scoreH.text, '61'); assert.equal(v.clock.text, '3. NEGYED'); assert.equal(v.time.text, '4:07');
   assert.ok(v.logoH.src && v.logoA.src, 'the club logos are found');
   assert.ok(bindLiveX(store, 'men', null, { xStats: keys }).scoreH, 'nothing yet: only the empty header');
+});
+
+test('both directions for EVERY listed game: Hunbasket code <-> statbuilt id, one to one, rounds agree', async () => {
+  const games = await readJson('data/statbuilt_games.json'), by = { men: (await readJson('data/men.json')).matches, women: (await readJson('data/women.json')).matches };
+  let n = 0;
+  for (const lg of ['men', 'women']) {
+    const codes = new Set(), gids = new Set();
+    for (const m of by[lg]) {
+      const code = m.url.split('/').pop(), fwd = xFindGame(code, by, games); assert.ok(fwd, `${lg} ${code} ${m.home}–${m.away} has a statbuilt id`);
+      assert.equal(fwd.league, lg); assert.equal(fwd.round, parseInt(m.round, 10), 'round agrees');
+      const back = xFindGame(String(fwd.gid), by, games); assert.equal(back.code, code, 'and back'); assert.equal(back.league, lg);
+      codes.add(code); gids.add(fwd.gid); n++;
+    }
+    assert.equal(codes.size, gids.size); assert.equal(gids.size, games.leagues[lg].games.length, `${lg}: every listed statbuilt game is reached`);
+  }
+  assert.equal(n, 292);
+});
+test('input forms: a link, the code, the bare id, a link ending in the id; unknown = null', async () => {
+  const games = await readJson('data/statbuilt_games.json'), by = { men: (await readJson('data/men.json')).matches, women: (await readJson('data/women.json')).matches };
+  for (const t of ['hun_134875', 'https://hunbasket.hu/merkozes/x2627/hun/hun_134875', 'https://netcasting4.webpont.com/?hun_134875', '723615', ' 723615 ', 'https://fullfield.info/games/723615']) assert.deepEqual([xFindGame(t, by, games)?.code, xFindGame(t, by, games)?.gid], ['hun_134875', 723615], t);
+  assert.equal(xFindGame('999999', by, games), null); assert.equal(xFindGame('hun_000001', by, games), null); assert.equal(xFindGame('', by, games), null);
 });

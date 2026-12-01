@@ -23,11 +23,12 @@
 <p class="hint">Minden meccsnek <b>egy állandó OBS-linkje</b> van: egyszer vedd fel az OBS-ben <b>Böngésző</b> forrásként (1920×1080), és utána soha nem kell cserélni. Itt kattintod ki, melyik grafika legyen adásban – az OBS-ben csak láthatóvá / láthatatlanná kell tenni a forrást. Az alsó előnézet ugyanaz a link, mint az OBS-ben: pontosan azt látod, amit a szerver ad.</p>
 <div class="box">
   <div class="grid">
-    <label>Meccs (a Hunbasket / mkosz.hu / netcasting link vagy a kód – ugyanaz a kód mindenhol)<input type="text" id="game" placeholder="https://netcasting4.webpont.com/?whun_135563"></label>
+    <label>Meccs (a Hunbasket / mkosz.hu / netcasting link vagy a kód – ugyanaz a kód mindenhol; a statbuilt meccsazonosító is jó, azt átváltja)<input type="text" id="game" placeholder="https://netcasting4.webpont.com/?whun_135563"></label>
     <label>…vagy válassz a mai és közelgő NB I/A meccsekből<select id="gamePick"><option value="">Betöltés…</option></select></label>
   </div>
   <small class="hint">Utánpótlás (U14–U21) meccsnél másold be az mkosz.hu meccs-linkjét (pl. …/hunu18/hunu18_142733) – a kódból a link maga áll össze.</small>
   <div id="gameInfo" class="hint"></div>
+  <div id="idInfo" class="hint"></div>
   <label>Hozzáférési kulcs (ha a szerver kéri; a link tartalmazza)<input type="text" id="token" autocomplete="off"></label>
 </div>
 <div id="adminInfo" class="hint" style="color:var(--warn)"></div>

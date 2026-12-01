@@ -1658,7 +1658,9 @@ try {
     await ctx.unroute(isStat); await ctx.route(isStat, route => route.fulfill({ status: 200, contentType: 'application/json', body: fx }));
     // the builder: every stat is a tick, the ones without data are greyed, a click puts the choice on air
     const lp = await ctx.newPage(); await lp.goto(`${URL}/graphics/live.html`);
-    await lp.fill('#game', 'hun_134875'); await lp.dispatchEvent('#game', 'change');
+    await lp.fill('#game', '723615'); await lp.dispatchEvent('#game', 'change'); // the statbuilt id is turned into the Hunbasket code of the same game
+    await lp.waitForFunction(() => document.getElementById('game').value === 'hun_134875', null, { timeout: 15000 });
+    await lp.waitForFunction(() => /723615/.test(document.getElementById('idInfo').textContent) && /hun_134875/.test(document.getElementById('idInfo').textContent), null, { timeout: 15000 });
     await lp.waitForFunction(() => document.querySelectorAll('.onairBtn[data-g="livex"]:not([disabled])').length === 1);
     await lp.click('.onairBtn[data-g="livex"]');
     await lp.waitForFunction(() => document.querySelectorAll('.xStat').length >= 80 && document.querySelector('.noData'), null, { timeout: 15000 });

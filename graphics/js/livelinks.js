@@ -2,7 +2,7 @@
 // the ONE fixed link of the game in OBS follows it, so nothing has to be changed in OBS. The preview below is that very link (what the server sends).
 import { gameCode, decodeFeed, parseGame, playedPlayers, applyOfficialNames, needsOfficialNames } from './live.js';
 import { LIVE_STATS, LIVE_TEAM_STATS, LIVE_VARIANTS, LIVE_CORNERS, liveKeys, liveTeamKeys, TEAM_LOOKS, TEAM_LOOK_LABELS } from './templates.js';
-import { X_GROUPS, X_STATS, X_MAX, xKeys, xHasData, xGameFor } from './statbuilt.js';
+import { X_GROUPS, X_STATS, X_MAX, xKeys, xHasData, xGameFor, xFindGame } from './statbuilt.js';
 import { OVERLAY_GRAPHICS, fixedLinkQuery, categoryLinkQuery, normOnAir, gameLeague } from './overlay-params.js';
 import { LEADER_COLOR_DEFAULTS, LEADER_SHADOW_DEFAULT, PHOTO_OUTLINE_MAX, photoOutlineSize, normHex } from './binders.js';
 
@@ -196,6 +196,7 @@ async function loadX(game, seq) {
     const lg = gameLeague(game), get = async f => { const r = await fetch(`../data/${f}`, { cache: 'no-store' }); if (!r.ok) throw new Error(f); return r.json(); };
     const [games, fx] = await Promise.all([get('statbuilt_games.json'), get(`${lg}.json`)]), hit = xGameFor(game, fx.matches, games, lg);
     if (seq !== loadSeq) return;
+    $('idInfo').textContent = hit ? `Azonosítók – Hunbasket / netcasting: ${game} · statbuilt (FullField): ${hit.gid}` : '';
     if (!hit) { S.xData = null; S.xInfo = 'Ez a meccs nincs a haladó statisztika meccslistájában (data/statbuilt_games.json) – a grafika nem tud adatot kapni.'; }
     else {
       const r = await fetch(`../stat?gid=${hit.gid}${tokenQ()}`, { cache: 'no-store' });
@@ -206,7 +207,18 @@ async function loadX(game, seq) {
   } catch (e) { S.xData = null; S.xInfo = `A haladó statisztika adatai most nem tölthetők be (${e.message}).`; }
   if (seq === loadSeq && S.graphic === 'livex' && !document.querySelector('#opts :focus')) $('opts').innerHTML = optionsHtml();
 }
+/** A statbuilt (FullField) game id typed into the game field becomes the Hunbasket code of the same game (the links always use the Hunbasket code). */
+async function resolveTypedGid() {
+  const raw = $('game').value.trim();
+  if (gameCode(raw) || !/(?:^|[^\d])\d{5,9}(?:$|[^\d])/.test(raw)) return;
+  try {
+    const get = async f => { const r = await fetch(`../data/${f}`, { cache: 'no-store' }); if (!r.ok) throw new Error(f); return r.json(); };
+    const [games, men, women] = await Promise.all([get('statbuilt_games.json'), get('men.json'), get('women.json')]), hit = xFindGame(raw, { men: men.matches, women: women.matches }, games);
+    if (hit) { $('game').value = hit.code; $('idInfo').textContent = ''; } else $('idInfo').textContent = 'Ez a statbuilt meccsazonosító nincs a meccslistában (data/statbuilt_games.json) – írd be a Hunbasket / netcasting kódot.';
+  } catch { $('idInfo').textContent = 'A meccslista most nem tölthető be.'; }
+}
 async function loadGame() {
+  await resolveTypedGid();
   const game = gameCode($('game').value), seq = ++loadSeq, t0 = touchSeq;
   S.players = []; S.teams = null; S.game = game; if (S.game !== lastGame) { S.graphic = 'off'; S.side = 'home'; S.player = ''; S.corner = ''; S.stats = []; S.teamStats = []; S.leaderStats = []; S.xStats = []; S.xData = null; S.xInfo = ''; S.leaderColors = {}; S.leaderOutlineOn = true; S.leaderOutlineSize = photoOutlineSize(); S.statOutlineOn = false; S.statOutlineSize = photoOutlineSize(); S.statOutlineColor = '#ffffff'; S.leaderShadowOn = true; S.leaderShadowSize = LEADER_SHADOW_DEFAULT; lastGame = game; }
   await loadConfig();
