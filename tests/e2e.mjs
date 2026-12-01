@@ -2128,6 +2128,40 @@ try {
     await wctx.close();
   });
 
+  await check('Corner insert: the picture / video can be zoomed and moved inside its panel (like the Webshop phone screen)', async () => {
+    const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
+    const wp = await wctx.newPage(); wp.on('dialog', d => d.accept()); await wp.goto(`${URL}/graphics/corner.html`);
+    await wp.waitForFunction(() => window.__corner && window.__corner.ready, null, { timeout: 30000 });
+    assert.equal(await wp.isVisible('#zoom'), false, 'a QR-code panel has no zoom / shift');
+    await wp.check('input[name=kind][value=image]'); assert.equal(await wp.isVisible('#zoom'), true);
+    await wp.setInputFiles('#imgFile', path.join(ROOT, 'tests/fixtures/img/extra-photo.jpg'));
+    await wp.waitForFunction(() => !!window.__corner.config().content.image, null, { timeout: 15000 });
+    const P = await wp.evaluate(() => window.__corner.layout().panel), cx = Math.round(P.x + P.w / 2), cy = Math.round(P.y + P.h / 2);
+    const at = (x, y) => wp.evaluate(([x, y]) => Array.from(window.__corner.draw(3, null).getContext('2d').getImageData(x, y, 1, 1).data), [x, y]);
+    const blue = c => c[2] > 150 && c[0] < 140 && c[3] === 255, white = c => c[0] > 240 && c[1] > 240 && c[2] > 240 && c[3] === 255;
+    await wp.waitForFunction(([x, y]) => { const d = window.__corner.draw(3, null).getContext('2d').getImageData(x, y, 1, 1).data; return d[2] > 150 && d[0] < 140; }, [cx + 40, cy + 60], { timeout: 15000 }); // decoded asynchronously: the picture is in the panel
+    assert.ok(blue(await at(cx + 40, cy + 60)), 'the picture fills the middle of the panel'); assert.ok(white(await at(P.x + 3, cy)), 'a whole portrait picture leaves white strips at the sides');
+    // shift: 100 % of the panel width to the right moves the whole picture out of the panel
+    await wp.fill('#ox', '100'); await wp.waitForFunction(() => window.__corner.config().content.ox === 100, null, { timeout: 15000 });
+    assert.ok(white(await at(cx - 40, cy + 60)), 'shifted right: its old place is empty');
+    await wp.fill('#ox', '0'); await wp.waitForFunction(() => window.__corner.config().content.ox === 0, null, { timeout: 15000 });
+    // zoom out: a small picture in the middle, the area around it is the panel colour
+    await wp.fill('#zoom', '30'); await wp.waitForFunction(() => window.__corner.config().content.zoom === 30, null, { timeout: 15000 });
+    assert.ok(blue(await at(cx, cy)), 'a small picture in the middle'); assert.ok(white(await at(cx, P.y + 6)), 'and the panel colour around it');
+    // zoom in: it fills the whole panel (no strips at the sides any more), also after cover
+    await wp.fill('#zoom', '100'); await wp.selectOption('#fit', 'cover'); await wp.fill('#zoom', '250');
+    await wp.waitForFunction(() => window.__corner.config().content.zoom === 250 && window.__corner.config().content.fit === 'cover', null, { timeout: 15000 });
+    assert.ok(blue(await at(P.x + 4, cy)) || !white(await at(P.x + 4, cy)), 'zoomed in: no white strip at the side');
+    // vertical shift, reload, reset
+    await wp.fill('#oy', '-40'); await wp.waitForFunction(() => window.__corner.config().content.oy === -40, null, { timeout: 15000 });
+    await wp.reload(); await wp.waitForFunction(() => window.__corner && window.__corner.ready, null, { timeout: 30000 }); await wp.click('#openAll');
+    assert.deepEqual(await wp.evaluate(() => { const c = window.__corner.config().content; return [c.zoom, c.ox, c.oy, c.fit]; }), [250, 0, -40, 'cover'], 'the placement is kept after a reload');
+    assert.equal(await wp.inputValue('#zoom'), '250'); assert.equal(await wp.inputValue('#oy'), '-40');
+    await wp.click('#placeReset');
+    assert.deepEqual(await wp.evaluate(() => { const c = window.__corner.config().content; return [c.zoom, c.ox, c.oy]; }), [100, 0, 0], '↺ puts it back'); assert.equal(await wp.inputValue('#zoom'), '');
+    await wp.click('#reset'); await wctx.close();
+  });
+
   await check('Corner insert: in real time a video waits on its first frame while the box opens, plays when it is open and holds its last frame while it rolls up', async () => {
     const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
     const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/corner.html`);

@@ -15,7 +15,7 @@ export const CORNER_DEFAULTS = {
   w: 300, hh: 70, bh: 300, pad: 8, radius: 0, // box width, headline bar height, panel area height (px), frame thickness around the panel, corner radius
   title: { mode: 'text', line1: 'FEDEZD FEL', line2: 'HUNBASKET WEBSHOP', c1: '#ffffff', c2: '#ffffff', image: null },
   xqr: false, qh: 170, order: 'auto', // optional EXTRA QR code between the headline and the picture / video (owner 2026-12-01), its height in px; order: where the text sits – 'auto' (at the bottom when the box comes in from the top, else on top) | 'first' (text on top) | 'last' (text at the bottom)
-  content: { kind: 'qr', qrImage: null, xqrImage: null, xurl: '', image: null, url: '', vid: null, vdur: 0, name: '', fit: 'contain' }, // kind: qr | image | video
+  content: { kind: 'qr', qrImage: null, xqrImage: null, xurl: '', image: null, url: '', vid: null, vdur: 0, name: '', fit: 'contain', zoom: 100, ox: 0, oy: 0 }, // kind: qr | image | video; fit / zoom % / ox, oy (shift in % of the panel's width / height) place the picture or video inside its panel exactly like the Webshop's phone screen (slideFit)
   fill: { mode: 'solid', c1: '#1c2bb8', c2: '#0a1157', angle: 90 }, // the box colour: solid, or a linear gradient c1 → c2 (angle in css degrees: 0 = to the top, 90 = to the right, 180 = to the bottom)
   fillA: 100, // opacity of the box colour, %
   panelBg: '#ffffff', panelBgA: 100, // the panel behind the picture / QR code / video
