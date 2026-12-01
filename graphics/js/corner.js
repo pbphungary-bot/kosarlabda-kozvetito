@@ -1,9 +1,10 @@
 // Corner insert: editor + preview + export (page graphics/corner.html). The animation itself is graphics/js/corner-anim.js (a pure function of time).
 // The video handling and the export follow the (finished) Webshop insert, graphics/js/webshop.js, which is NOT touched.
-import { CORNER_DEFAULTS, sidesFor, W, H, stateAt, timeline, layout, fixPlacement, unrollRect, hasExtraQr, wipeRect, slideOffset, gradientLine, normHex, fitRect, holdSeconds, rgba } from './corner-anim.js';
+import { CORNER_DEFAULTS, sidesFor, outSize, OUT_PRESETS, stateAt, timeline, layout, fixPlacement, unrollRect, hasExtraQr, wipeRect, slideOffset, gradientLine, normHex, fitRect, holdSeconds, rgba } from './corner-anim.js';
 import { loadFonts, FONT_FAMILIES } from './engine.js';
 import qrcode from '../vendor/qrcode-generator.mjs';
 
+let W = 1920, H = 1080; // the size of the output picture (applySize)
 const KEY = { magenta: '#ff00ff', green: '#00b140' }, STORE = 'nbia.corner.v1', MAX_VIDEO_MB = 80, FPS = 60;
 const $ = id => document.getElementById(id);
 const canvas = $('c');
@@ -161,6 +162,25 @@ function tick(now) {
   last = now; requestAnimationFrame(tick);
 }
 
+// ───────────────────────── output size (the whole picture: 16:9, 9:16, 4:5 …) ─────────────────────────
+/** Makes the preview canvas, the export canvas and the preview frame the size of the chosen output picture. */
+function applySize() {
+  ({ w: W, h: H } = outSize(cfg));
+  for (const c of [canvas, off]) { if (c.width !== W) c.width = W; if (c.height !== H) c.height = H; }
+  const st = $('stage'); st.style.aspectRatio = `${W} / ${H}`; st.style.width = `min(100%, 960px, calc(72vh * ${W / H}))`; // a tall picture is shown smaller so that it fits the window
+}
+function bindSize() {
+  const sel = $('outPreset'); sel.innerHTML = OUT_PRESETS.map(p => `<option value="${p.id}">${p.label}</option>`).join('') + '<option value="custom">Egyéni méret</option>';
+  const show = force => {
+    const { w, h } = outSize(cfg), m = OUT_PRESETS.find(p => p.w === w && p.h === h); sel.value = m ? m.id : 'custom';
+    for (const [id, v] of [['outW', w], ['outH', h]]) { const el = $(id); if (force || document.activeElement !== el) el.value = v; }
+    $('outInfo').textContent = `Most: ${w} × ${h} px (${(w / h).toFixed(3)} : 1).`;
+  };
+  sel.onchange = () => { const p = OUT_PRESETS.find(q => q.id === sel.value); if (p) { cfg.outW = p.w; cfg.outH = p.h; } applySize(); save(); show(true); updateStatus(); paint(); };
+  for (const id of ['outW', 'outH']) $(id).oninput = () => { const v = parseFloat($(id).value); if (v > 0) { cfg[id] = v; applySize(); save(); show(); paint(); } };
+  show(); applySize();
+}
+
 // ───────────────────────── editor ─────────────────────────
 async function readImage(file, max, png) {
   const bmp = await createImageBitmap(file), k = Math.min(1, max / Math.max(bmp.width, bmp.height));
@@ -237,7 +257,7 @@ function bind() {
   shows = [];
   const num = (id, get, set, lo, hi) => { const el = $(id); el.value = get(); el.oninput = () => { const v = parseFloat(el.value); if (Number.isFinite(v)) { set(lim(v, lo, hi)); changed(); } }; };
   num('scale', () => cfg.scale, v => { cfg.scale = v; }, 10, 500); num('pad', () => cfg.pad, v => { cfg.pad = v; }, 0, 60); num('radius', () => cfg.radius, v => { cfg.radius = v; }, 0, 80);
-  num('mx', () => cfg.mx, v => { cfg.mx = v; }, -500, 1900); num('my', () => cfg.my, v => { cfg.my = v; }, -500, 1000);
+  num('mx', () => cfg.mx, v => { cfg.mx = v; }, -500, 4096); num('my', () => cfg.my, v => { cfg.my = v; }, -500, 4096);
   num('fillA', () => cfg.fillA, v => { cfg.fillA = v; }, 0, 100); num('pBgA', () => cfg.panelBgA, v => { cfg.panelBgA = v; }, 0, 100); num('fAngle', () => cfg.fill.angle, v => { cfg.fill.angle = v; }, 0, 360);
   const hold = $('hold'); hold.value = cfg.hold > 0 ? cfg.hold : ''; hold.oninput = () => { const v = parseFloat(hold.value); cfg.hold = Number.isFinite(v) && v > 0 ? lim(v, 0.5, 120) : 0; changed(); };
   // size: width / headline / total height each on their own; the optional 'arányos' tick scales the whole box (width, headline, panel) together
@@ -249,7 +269,7 @@ function bind() {
   $('hhPx').oninput = () => { const v = parseFloat($('hhPx').value); if (v > 0) { cfg.hh = lim(v, 20, 400); changed(); } };
   $('lock').checked = !!cfg.lock; $('lock').onchange = () => { cfg.lock = $('lock').checked; save(); };
   syncPx();
-  num('cx', () => Math.round(cfg.cx), v => { cfg.cx = v; }, -1000, 2920); num('cy', () => Math.round(cfg.cy), v => { cfg.cy = v; }, -1000, 2080);
+  num('cx', () => Math.round(cfg.cx), v => { cfg.cx = v; }, -1000, 8000); num('cy', () => Math.round(cfg.cy), v => { cfg.cy = v; }, -1000, 8000);
   $('free').onchange = () => { // switching to free keeps the box where it is: (cx, cy) start at its present middle point
     if ($('free').checked) { const L = layout(cfg); cfg.cx = Math.round(L.x + L.w / 2); cfg.cy = Math.round(L.y + L.h / 2); $('cx').value = cfg.cx; $('cy').value = cfg.cy; }
     cfg.free = $('free').checked; fillFrom(); changed();
@@ -290,6 +310,7 @@ function bind() {
   for (const b of boxes) { if (b.dataset.key in mem) b.open = !!mem[b.dataset.key]; b.ontoggle = keep; }
   $('openAll').onclick = () => { boxes.forEach(b => { b.open = true; }); keep(); };
   $('closeAll').onclick = () => { boxes.forEach(b => { b.open = false; }); keep(); };
+  bindSize();
   showKind(); updateStatus();
 }
 

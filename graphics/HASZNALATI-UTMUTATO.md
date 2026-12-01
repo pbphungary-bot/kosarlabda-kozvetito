@@ -18,6 +18,9 @@ Telefonon és tableten mindkettő használható. Ha valami furcsán néz ki, a f
 4. Egyedi igény: **Sablon fül** → válassz sablont → **Mezők fül** → szöveg/szín/méret átírása, vagy **Elrendezés fül** → elemek húzása és „Mentés alapként”.
 5. Játékos-különleges grafika: sablon *Játékos-különleges*, csapat és játékos kiválasztása, fotó feltöltése (áttetsző PNG), a sztori és a karrier-/egyéb oszlopok kézzel.
 
+## Kimeneti méret (mindkét betétnél)
+A *Kimeneti méret (képarány)* szakaszban a teljes kép mérete választható: 16:9 (alap), 9:16, 4:5, 1:1, 4:3, 3:4 vagy egyéni szélesség × magasság. Az elemek helye px-ben marad, váltás után érdemes igazítani.
+
 ## Sarok betét (animált, `graphics/corner.html`; a Stúdió fejlécében: „Sarok betét”)
 1. Felül a **címsor** (szöveg vagy kép), alatta egy panel **QR-kóddal (linkből is), képpel vagy videóval**.
 2. A doboz színe **egyszínű vagy színátmenet**, a színek **hex kóddal** is beírhatók.
@@ -34,6 +37,7 @@ Telefonon és tableten mindkettő használható. Ha valami furcsán néz ki, a f
 2c. **Videó a telefonban:** forgás közben az első képkockán áll, a telefon megérkezésekor indul, a végén az utolsó képkockán marad, és csak utána távozik a telefon.
 3. **A teljes videó hossza** megadható (ezredmásodpercre is, pl. `12.345`).
 4. **Videó mentése:** *Magenta* / *Zöld* háttérrel pontos, szaggatásmentes MP4 (kocka-kockánként számolja ki; kicsit tovább tart, mint a videó) – OBS-ben / vágóprogramban kulcsolható; *Átlátszó* háttérrel VP9 WebM OBS-hez (valós idejű felvétel, csak Chrome / Edge). Közben tartsd előtérben a lapot.
+4b. **Elemek megjelenése:** a tábla, a QR és a telefon külön **elrejthető** (*látszik* jelölő), a tábla és a QR-kód pedig **időzíthető** (*megjelenik / eltűnik* másodperc a kör elejétől; üresen az egész körben látszik). A színek hex kóddal is megadhatók.
 5. Függőleges (kb. 1080 × 2250 px) képek / videók töltik ki a telefon képernyőjét vágás nélkül. Részletek: `graphics/README.md`, „Webshop betét”.
 
 ## Ha valami nem stimmel

@@ -103,7 +103,7 @@
     </details>
     <details class="box" data-key="place" open>
       <summary><h2>Hely és mozgás</h2></summary>
-      <div class="row"><label class="chk" title="Bekapcsolva a doboz bárhová tehető: megadod a közepének X és Y helyét (px, a 1920 × 1080-as képen)"><input type="checkbox" id="free"> Szabad elhelyezés (a közepe X, Y px)</label></div>
+      <div class="row"><label class="chk" title="Bekapcsolva a doboz bárhová tehető: megadod a közepének X és Y helyét (px, a kimeneti képen)"><input type="checkbox" id="free"> Szabad elhelyezés (a közepe X, Y px)</label></div>
       <div class="row" id="cornerRow"><label>Sarok <select id="corner"><option value="bl">Bal alsó</option><option value="br">Jobb alsó</option><option value="tl">Bal felső</option><option value="tr">Jobb felső</option></select></label></div>
       <div class="row" id="marginRow"><label>távolság a széltől px <input type="number" id="mx" step="5"></label><label>a másik szélről px <input type="number" id="my" step="5"></label></div>
       <div class="row" id="freeRow"><label>X (a közepe) px <input type="number" id="cx" step="5"></label><label>Y (a közepe) px <input type="number" id="cy" step="5"></label></div>
@@ -111,6 +111,13 @@
       <div class="row"><label>A szöveg helye <select id="order"><option value="auto">Automatikus (felülről bejövőnél alul)</option><option value="first">Fent (utána az extra QR, a kép / videó)</option><option value="last">Lent (felül a kép / videó, aztán az extra QR)</option></select></label></div>
       <div class="row"><label>Nyitva marad (mp) <input type="number" id="hold" step="0.5" min="0.5" placeholder="auto"></label></div>
       <small class="hint" id="lenInfo"></small>
+    </details>
+    <details class="box" data-key="canvas">
+      <summary><h2>Kimeneti méret (képarány)</h2></summary>
+      <div class="row"><label>Képarány <select id="outPreset"></select></label></div>
+      <div class="row"><label>szélesség px <input type="number" id="outW" step="2" min="200" max="4096"></label><label>magasság px <input type="number" id="outH" step="2" min="200" max="4096"></label></div>
+      <small class="hint" id="outInfo"></small>
+      <small class="hint">A teljes kép (az előnézet, a PNG-kocka és a videó) mérete. Az elemek helye px-ben marad: a méret váltása után a pozíciót (és a méretet) érdemes az új képhez igazítani. A videó méretének párosnak kell lennie (ezért a páratlan szám lefelé kerekítve páros lesz). A nagyon nagy képet a böngésző kocka-kocka kódolója nem biztos, hogy tudja – ilyenkor valós idejű felvételre vált.</small>
     </details>
     <button id="reset">Mindent alaphelyzetbe</button>
   </div>

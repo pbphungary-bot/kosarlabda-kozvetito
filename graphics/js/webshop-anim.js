@@ -14,6 +14,7 @@ export const WEBSHOP_DEFAULTS = {
   fade: 0.4, // cross-fade seconds between slides
   tilt: true, // the phone sways a little while it shows a slide
   motion: 'rotate', // how the phone arrives / leaves: 'rotate' (turns in from the side, like the sample) | 'slide' (slides up from below the picture edge)
+  outW: 1920, outH: 1080, // the size of the whole output picture in px (see OUT_PRESETS)
   x: 244, y: 165, scale: 100, // column centre x, top of the plate (px of 1920×1080), size of everything in %
   // size of each object in px, width and height SEPARATELY (the column re-stacks itself); the defaults are the sample's sizes
   plateW: 343, plateH: 115, qrW: 177, qrH: 175, phoneW: 238, phoneH: 476,
@@ -21,10 +22,26 @@ export const WEBSHOP_DEFAULTS = {
   plateBg: '#ffffff', plateBgA: 100, qrBg: '#ffffff', qrBgA: 100, screenBg: '#6b6f78', screenBgA: 100,
   plateDy: 0, qrDy: 0, phoneDy: 0, // each part's own vertical shift in px (down is +), on top of the stacked column; there is no x shift: the parts share the column's centre line
   plateLock: false, qrLock: false, phoneLock: false, // 'proportional' tick per object: changing its width or height scales the other one with it (the editor only; not used by the drawing)
+  plateShow: true, qrShow: true, phoneShow: true, // hide an object altogether (owner 2026-12-01); a hidden object keeps its slot, nothing else moves
+  plateOn: 0, plateOff: 0, qrOn: 0, qrOff: 0, // seconds from the start of the loop when the plate / the QR tile appears and when it goes again (0 = as before: from the start / until the end of the loop); the phone has no timer
   plateBorder: true, qrBorder: true, // the thin gold edge of the plate / QR tile
   bg: 'transparent', // background of the video export: transparent (VP9 WebM with alpha, for OBS) | magenta | green (key colours)
 };
 
+/** The output picture (owner 2026-12-01: "the 1920 × 1080 should be changeable – 4:5, 9:16 …", for both insert pages). The default is the broadcast picture. */
+export const OUT_PRESETS = [
+  { id: '16:9', w: 1920, h: 1080, label: '16:9 fekvő – 1920 × 1080 (alap)' },
+  { id: '9:16', w: 1080, h: 1920, label: '9:16 álló (Reels / Story) – 1080 × 1920' },
+  { id: '4:5', w: 1080, h: 1350, label: '4:5 álló – 1080 × 1350' },
+  { id: '1:1', w: 1080, h: 1080, label: '1:1 négyzet – 1080 × 1080' },
+  { id: '4:3', w: 1440, h: 1080, label: '4:3 fekvő – 1440 × 1080' },
+  { id: '3:4', w: 1080, h: 1440, label: '3:4 álló – 1080 × 1440' },
+];
+/** Width and height of the output picture in px: a silly / missing number = the default, limited to 200–4096, always even (video encoders need even sizes). */
+export function outSize(cfg) {
+  const f = (v, d) => { v = Math.round(+v); if (!(v > 0)) return d; v = Math.max(200, Math.min(4096, v)); return v - (v % 2); };
+  return { w: f(cfg && cfg.outW, 1920), h: f(cfg && cfg.outH, 1080) };
+}
 export const SLIDE_DIST = 700; // px the phone travels below its place when it is off screen (motion 'slide')
 export const T = { plateIn: 0.5, qrIn: 0.5, qrDelay: 0.3, phoneIn: 1.2, phoneDelay: 0.8, phoneOut: 0.9, plateOut: 0.4, tail: 0.7 };
 /** Seconds of one loop that are not slides (the plate / QR / phone coming and going). */
@@ -72,9 +89,10 @@ export function timeline(cfg) {
  */
 export function stateAt(tRaw, cfg) {
   const tl = timeline(cfg), t = ((tRaw % tl.total) + tl.total) % tl.total;
-  const plateIn = easeOut(t / T.plateIn), plateOut = 1 - clamp01((t - tl.outEnd) / T.plateOut);
-  const qrIn = easeOut((t - T.qrDelay) / T.qrIn);
-  const a = Math.min(plateOut, 1);
+  // plate / QR tile: they come in at their own 'on' second (default the start of the loop) and fade out from their own 'off' second (default the natural end)
+  const win = key => { const on = Math.max(0, +cfg[key + 'On'] || 0), off = +cfg[key + 'Off'] > 0 ? +cfg[key + 'Off'] : tl.outEnd; return { on, out: 1 - clamp01((t - off) / T.plateOut) }; };
+  const wp = win('plate'), wq = win('qr');
+  const plateIn = easeOut((t - wp.on) / T.plateIn), qrIn = easeOut((t - wq.on - T.qrDelay) / T.qrIn);
   const enter = easeOut((t - tl.phoneStart) / T.phoneIn), leave = easeInOut((t - tl.showEnd) / T.phoneOut);
   // 'rotate': the phone arrives edge-on, shows its back first (angle 200° → 0°) and leaves by turning away again (0° → -150°)
   // 'slide': it stays front-on, rises from below the picture edge and sinks back the same way
@@ -91,13 +109,15 @@ export function stateAt(tRaw, cfg) {
   const mix = j === i || t >= tl.showEnd ? 0 : clamp01((into - (dur - fade)) / fade);
   return {
     t, total: tl.total,
-    plate: { a: a * plateIn, dx: -(1 - plateIn) * 260 },
-    qr: { a: a * qrIn, dy: -(1 - qrIn) * 40 },
-    phone: { a: visible ? 1 : 0, ang, dx: slide ? 0 : -(1 - enter) * 230 - leave * 230, dy: slide ? ((1 - enter) + leave) * SLIDE_DIST : 0, sway },
+    plate: { a: wp.out * plateIn, dx: -(1 - plateIn) * 260 },
+    qr: { a: wq.out * qrIn, dy: -(1 - qrIn) * 40 },
+    phone: { a: visible ? 1 : 0, ang, dx: slide ? 0 : -(1 - enter) * 230 - leave * 230, dy: slide ? ((1 - enter) + leave) * slideDist(cfg) : 0, sway },
     photo: { i, j, mix, li: Math.max(0, Math.min(into, dur - 0.004)), lj: 0 }, // li stops just before the slide's end: after the last slide a video holds its last frame (never wraps back to its first one) // lj: the next slide waits on its first frame while it fades in and starts playing when it becomes the current slide – no jump back
   };
 }
 
+/** How far (px) the phone sinks / rises when it slides in or out: at least the sample's 700, more on a taller picture so that it is really out of the picture. */
+export function slideDist(cfg) { const L = columnLayout(cfg); return Math.max(SLIDE_DIST, outSize(cfg).h - (L.phoneCy - L.phone.h / 2) + 40); }
 /** The default size (px) of each object: the sample's. */
 export const BASE = { plate: [343, 115], qr: [177, 175], phone: [238, 476] };
 /** Size of an object in px, width and height each on its own (a missing / silly number = the default, limited to 20–1500 px). */
@@ -118,6 +138,12 @@ export function migrateSizes(s) {
     if (s[key] !== undefined) { const k = Math.max(0.2, Math.min(3, (+s[key] || 100) / 100)); if (s[name + 'W'] === undefined) { s[name + 'W'] = Math.round(BASE[name][0] * k); s[name + 'H'] = Math.round(BASE[name][1] * k); } delete s[key]; }
   }
   return s;
+}
+/** '#abc' / 'abc' / '#aabbcc' → '#aabbcc' (lower case); anything else → null (used by the typed hex fields of both insert pages). */
+export function normHex(s) {
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(s || '').trim()); if (!m) return null;
+  let h = m[1].toLowerCase(); if (h.length === 3) h = h.split('').map(c => c + c).join('');
+  return '#' + h;
 }
 /** Hex colour + opacity in % → css rgba(); a silly colour counts as white. */
 export function rgba(hex, pct) {

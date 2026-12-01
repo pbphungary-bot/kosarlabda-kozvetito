@@ -37,6 +37,10 @@
   .photo-row .vthumb { display: grid; place-items: center; background: #2b3340; color: #cfd6e0; font-size: 18px; }
   .photo-row label.dur { display: inline-flex; flex-direction: row; align-items: center; gap: 3px; font-size: 12px; }
   .photo-row .durIn { width: 58px; }
+  .hex { display: inline-flex; gap: 4px; align-items: center; }
+  #plateOn, #plateOff, #qrOn, #qrOff { width: 92px !important; }
+  input.hexT { width: 84px !important; font-family: monospace; }
+  input.hexT.bad { outline: 2px solid #ff6b5e; }
   .sizes { display: grid; gap: 8px; }
   .sizebox { display: grid; gap: 4px; font-size: 12px; border: 1px solid #2b3340; border-radius: 6px; padding: 6px 8px; }
   .qrmake { display: flex; gap: 6px; align-items: center; margin: 6px 0; } .qrmake input { flex: 1; min-width: 0; }
@@ -66,7 +70,7 @@
       <div class="row"><label><input type="radio" name="tMode" value="text"> Szöveg</label><label><input type="radio" name="tMode" value="image"> Kép</label></div>
       <div id="titleText">
         <div class="grid2"><label>1. sor<input type="text" id="line1"></label><label>2. sor<input type="text" id="line2"></label></div>
-        <div class="row"><label>1. sor színe <input type="color" id="c1"></label><label>2. sor színe <input type="color" id="c2"></label></div>
+        <div class="row"><label>1. sor színe <span class="hex"><input type="color" id="c1"><input type="text" id="c1T" class="hexT" maxlength="7" placeholder="#rrggbb"></span></label><label>2. sor színe <span class="hex"><input type="color" id="c2"><input type="text" id="c2T" class="hexT" maxlength="7" placeholder="#rrggbb"></span></label></div>
         <div class="row"><label>Jel (logó) a szöveg előtt <input type="file" id="titleIcon" accept="image/*"></label><button id="clearIcon">Jel törlése</button></div>
       </div>
       <div id="titleImg" hidden>
@@ -101,18 +105,40 @@
       <div class="sizes">
         <div class="sizebox"><b>Cím-tábla</b>
           <div class="srow"><label>szélesség px <input type="number" id="plateWPx" step="10"></label><label>magasság px <input type="number" id="plateHPx" step="10"></label><label title="Csak ezt az elemet mozgatja fel (−) / le (+); a többi nem mozdul. Vízszintesen nem mozog: a közös középvonalon marad.">↕ eltolás px <input type="number" id="plateDy" step="5" placeholder="0"></label><label class="chk" title="Ha be van jelölve, a szélesség vagy a magasság átírásakor a másik is arányosan változik"><input type="checkbox" id="plateLock"> arányos</label></div>
-          <div class="srow"><label>belső szín <input type="color" id="plateBg"></label><label>átlátszatlanság % <input type="number" id="plateBgA" min="0" max="100" step="10"></label><label class="chk"><input type="checkbox" id="plateBorder"> arany keret</label><button type="button" class="ghost fitPic" data-obj="plate">A kép arányához</button></div>
+          <div class="srow"><label>belső szín <span class="hex"><input type="color" id="plateBg"><input type="text" id="plateBgT" class="hexT" maxlength="7" placeholder="#rrggbb"></span></label><label>átlátszatlanság % <input type="number" id="plateBgA" min="0" max="100" step="10"></label><label class="chk"><input type="checkbox" id="plateBorder"> arany keret</label><button type="button" class="ghost fitPic" data-obj="plate">A kép arányához</button></div>
         </div>
         <div class="sizebox"><b>QR-kód</b>
           <div class="srow"><label>szélesség px <input type="number" id="qrWPx" step="10"></label><label>magasság px <input type="number" id="qrHPx" step="10"></label><label title="Csak ezt az elemet mozgatja fel (−) / le (+); a többi nem mozdul. Vízszintesen nem mozog: a közös középvonalon marad.">↕ eltolás px <input type="number" id="qrDy" step="5" placeholder="0"></label><label class="chk" title="Ha be van jelölve, a szélesség vagy a magasság átírásakor a másik is arányosan változik"><input type="checkbox" id="qrLock"> arányos</label></div>
-          <div class="srow"><label>belső szín <input type="color" id="qrBg"></label><label>átlátszatlanság % <input type="number" id="qrBgA" min="0" max="100" step="10"></label><label class="chk"><input type="checkbox" id="qrBorder"> arany keret</label><button type="button" class="ghost fitPic" data-obj="qr">A kép arányához</button></div>
+          <div class="srow"><label>belső szín <span class="hex"><input type="color" id="qrBg"><input type="text" id="qrBgT" class="hexT" maxlength="7" placeholder="#rrggbb"></span></label><label>átlátszatlanság % <input type="number" id="qrBgA" min="0" max="100" step="10"></label><label class="chk"><input type="checkbox" id="qrBorder"> arany keret</label><button type="button" class="ghost fitPic" data-obj="qr">A kép arányához</button></div>
         </div>
         <div class="sizebox"><b>Telefon</b>
           <div class="srow"><label>szélesség px <input type="number" id="phoneWPx" step="10"></label><label>magasság px <input type="number" id="phoneHPx" step="10"></label><label title="Csak ezt az elemet mozgatja fel (−) / le (+); a többi nem mozdul. Vízszintesen nem mozog: a közös középvonalon marad.">↕ eltolás px <input type="number" id="phoneDy" step="5" placeholder="0"></label><label class="chk" title="Ha be van jelölve, a szélesség vagy a magasság átírásakor a másik is arányosan változik"><input type="checkbox" id="phoneLock"> arányos</label></div>
-          <div class="srow"><label>képernyő színe <input type="color" id="screenBg"></label><label>átlátszatlanság % <input type="number" id="screenBgA" min="0" max="100" step="10"></label><button type="button" class="ghost fitPic" data-obj="phone">A 1. kép arányához</button></div>
+          <div class="srow"><label>képernyő színe <span class="hex"><input type="color" id="screenBg"><input type="text" id="screenBgT" class="hexT" maxlength="7" placeholder="#rrggbb"></span></label><label>átlátszatlanság % <input type="number" id="screenBgA" min="0" max="100" step="10"></label><button type="button" class="ghost fitPic" data-obj="phone">A 1. kép arányához</button></div>
         </div>
       </div>
       <small class="hint">A szélesség és a magasság külön állítható, egyik sem hat a másikra. A belső szín 0 % átlátszatlansággal teljesen átlátszó. Az „arányához” gomb a doboz magasságát a benne lévő kép arányához igazítja (a szélesség marad). Az alapméret: tábla 343 × 115, QR 177 × 175, telefon 238 × 476 px. Az elemek egymás alá rendeződnek, ezért ha az egyik nagyobb lesz, a többi lejjebb csúszik.</small>
+    </details>
+    <details class="box" data-key="appear">
+      <summary><h2>Elemek megjelenése</h2></summary>
+      <div class="sizes">
+        <div class="sizebox"><b>Cím-tábla</b>
+          <div class="srow"><label class="chk"><input type="checkbox" id="plateShow"> látszik</label><label title="A kör elejétől számított másodperc, amikor beúszik (üresen: a kör elejétől)">megjelenik (mp) <input type="number" id="plateOn" min="0" step="0.5" placeholder="elejétől"></label><label title="A kör elejétől számított másodperc, amikor eltűnik (üresen: a kör végén)">eltűnik (mp) <input type="number" id="plateOff" min="0" step="0.5" placeholder="a végén"></label></div>
+        </div>
+        <div class="sizebox"><b>QR-kód</b>
+          <div class="srow"><label class="chk"><input type="checkbox" id="qrShow"> látszik</label><label title="A kör elejétől számított másodperc, amikor beúszik (üresen: a kör elejétől)">megjelenik (mp) <input type="number" id="qrOn" min="0" step="0.5" placeholder="elejétől"></label><label title="A kör elejétől számított másodperc, amikor eltűnik (üresen: a kör végén)">eltűnik (mp) <input type="number" id="qrOff" min="0" step="0.5" placeholder="a végén"></label></div>
+        </div>
+        <div class="sizebox"><b>Telefon</b>
+          <div class="srow"><label class="chk"><input type="checkbox" id="phoneShow"> látszik</label><small class="hint">A telefon érkezése és távozása a fotók / videók idejéhez igazodik, nincs külön időzítője.</small></div>
+        </div>
+      </div>
+      <small class="hint">A <b>látszik</b> jelölő kikapcsolásával az elem teljesen elrejthető (a többi nem mozdul, az elrejtett elem helye megmarad). A <b>megjelenik / eltűnik</b> másodperc a kör elejétől számít: így a tábla és a QR-kód nem az egész körben látszik, hanem csak egy részében (üresen: ahogy eddig). A kör hosszát nem változtatják.</small>
+    </details>
+    <details class="box" data-key="canvas">
+      <summary><h2>Kimeneti méret (képarány)</h2></summary>
+      <div class="row"><label>Képarány <select id="outPreset"></select></label></div>
+      <div class="row"><label>szélesség px <input type="number" id="outW" step="2" min="200" max="4096"></label><label>magasság px <input type="number" id="outH" step="2" min="200" max="4096"></label></div>
+      <small class="hint" id="outInfo"></small>
+      <small class="hint">A teljes kép (az előnézet, a PNG-kocka és a videó) mérete. Az elemek helye px-ben marad: a méret váltása után a pozíciót (és a méretet) érdemes az új képhez igazítani. A videó méretének párosnak kell lennie (ezért a páratlan szám lefelé kerekítve páros lesz). A nagyon nagy képet a böngésző kocka-kocka kódolója nem biztos, hogy tudja – ilyenkor valós idejű felvételre vált.</small>
     </details>
     <button id="reset">Mindent alaphelyzetbe</button>
   </div>

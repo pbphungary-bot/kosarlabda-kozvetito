@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CORNER_DEFAULTS, FROM_OF, SIDES, sidesFor, fixPlacement, hasExtraQr, textLast, unrollRect, timeline, stateAt, holdSeconds, layout, wipeRect, slideOffset, gradientLine, normHex, fitRect, T, W, H } from '../graphics/js/corner-anim.js';
+import { CORNER_DEFAULTS, FROM_OF, SIDES, sidesFor, fixPlacement, hasExtraQr, textLast, unrollRect, timeline, stateAt, holdSeconds, layout, wipeRect, slideOffset, gradientLine, normHex, fitRect, outSize, OUT_PRESETS, T, W, H } from '../graphics/js/corner-anim.js';
 
 const cfg = (over = {}) => ({ ...JSON.parse(JSON.stringify(CORNER_DEFAULTS)), ...over });
 
@@ -119,4 +119,14 @@ test('corner: the body unrolls out of the headline – downward, or upward when 
   assert.deepEqual(unrollRect(n, 0.5), [n.x, n.body.y, n.w, n.body.h / 2], 'normal: grows downward from the headline');
   const u = unrollRect(f, 0.5); assert.equal(u[1] + u[3], f.body.y + f.body.h, 'text last: the visible part touches the headline'); assert.equal(u[3], f.body.h / 2);
   assert.deepEqual(unrollRect(f, 1), [f.x, f.body.y, f.w, f.body.h]); assert.equal(unrollRect(n, 0)[3], 0);
+});
+
+test('corner: the output picture can be any ratio – corners and free placement follow it', () => {
+  const v = { outW: 1080, outH: 1920 };
+  const bl = layout(cfg({ ...v, corner: 'bl', from: 'left' })); assert.equal(bl.x, 40); assert.equal(bl.y + bl.h, 1920 - 40, 'bottom-left of a 9:16 picture');
+  const tr = layout(cfg({ ...v, corner: 'tr', from: 'right' })); assert.equal(tr.x + tr.w, 1080 - 40); assert.equal(tr.y, 40);
+  const br = layout(cfg({ outW: 1080, outH: 1350, corner: 'br' })); assert.equal(br.x + br.w, 1040); assert.equal(br.y + br.h, 1350 - 40, '4:5');
+  const f = layout(cfg({ ...v, free: true })); assert.equal(f.x + f.w / 2, 540); assert.equal(f.y + f.h / 2, 960, 'free placement without own numbers: the middle of the picture');
+  const g = layout(cfg({ ...v, free: true, cx: 300, cy: 1700 })); assert.equal(g.x + g.w / 2, 300); assert.equal(g.y + g.h / 2, 1700, 'a point far down a tall picture is allowed');
+  assert.deepEqual(layout(cfg({})).x, 40, 'the default picture is unchanged'); assert.equal(outSize(cfg({})).w, W); assert.ok(OUT_PRESETS.length >= 6);
 });

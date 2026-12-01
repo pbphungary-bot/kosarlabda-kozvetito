@@ -2,14 +2,15 @@
 // Modelled on the owner's sample (2026-11-30): the headline bar wipes in, then the panel unrolls out of it downward, it holds, then the panel
 // rolls back up and the headline wipes out. Pure functions of time (no DOM, no clock): the same t always gives the same picture, so the preview,
 // the video export and the tests agree. The Webshop insert (graphics/webshop.html) is LOCKED and is not touched; only its `rgba` helper is reused.
-import { rgba } from './webshop-anim.js';
-export { rgba };
+import { rgba, normHex, outSize, OUT_PRESETS } from './webshop-anim.js';
+export { rgba, normHex, outSize, OUT_PRESETS };
 
-export const W = 1920, H = 1080;
+export const W = 1920, H = 1080; // the default output picture; the real size is `outSize(cfg)`
 export const CORNER_DEFAULTS = {
+  outW: 1920, outH: 1080, // the size of the whole output picture in px (see OUT_PRESETS)
   corner: 'bl', // bl | br | tl | tr: which corner of the picture the box sits in
   from: 'left', // the side it comes in from: one of the two screen edges next to the corner (see FROM_OF)
-  free: false, cx: 960, cy: 540, // free placement (owner 2026-12-01): when true the box is put by the px position (cx, cy) of its MIDDLE point instead of a corner; it can then come in from any of the four edges
+  free: false, cx: null, cy: null, // (null = the middle of the picture, whatever its size) free placement (owner 2026-12-01): when true the box is put by the px position (cx, cy) of its MIDDLE point instead of a corner; it can then come in from any of the four edges
   mx: 40, my: 40, // distance of the box from the two edges of its corner, px
   w: 300, hh: 70, bh: 300, pad: 8, radius: 0, // box width, headline bar height, panel area height (px), frame thickness around the panel, corner radius
   title: { mode: 'text', line1: 'FEDEZD FEL', line2: 'HUNBASKET WEBSHOP', c1: '#ffffff', c2: '#ffffff', image: null },
@@ -41,12 +42,6 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
 export const easeOut = x => 1 - Math.pow(1 - clamp01(x), 3);
 export const easeInOut = x => { x = clamp01(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
 
-/** '#abc' / 'abc' / '#aabbcc' → '#aabbcc' (lower case); anything else → null. */
-export function normHex(s) {
-  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(s || '').trim()); if (!m) return null;
-  let h = m[1].toLowerCase(); if (h.length === 3) h = h.split('').map(c => c + c).join('');
-  return '#' + h;
-}
 /** Start and end point of a css-style linear gradient (angle in degrees, 0 = to the top, 90 = to the right) across the rectangle (x, y, w, h). */
 export function gradientLine(x, y, w, h, angleDeg) {
   const a = (+angleDeg || 0) * Math.PI / 180, s = Math.sin(a), c = Math.cos(a), len = Math.abs(w * s) + Math.abs(h * c), cx = x + w / 2, cy = y + h / 2;
@@ -84,12 +79,12 @@ export const textLast = cfg => (cfg.order === 'last' ? true : cfg.order === 'fir
  * and, if wanted, the extra QR panel. Normal order from top to bottom: headline, [extra QR], picture / video. Text last: picture / video, [extra QR], headline.
  */
 export function layout(cfg) {
-  const { corner } = fixPlacement(cfg), n = (v, d, lo, hi) => Math.max(lo, Math.min(hi, Number.isFinite(+v) && v !== '' && v !== null ? +v : d));
+  const { corner } = fixPlacement(cfg), { w: W, h: H } = outSize(cfg), n = (v, d, lo, hi) => Math.max(lo, Math.min(hi, Number.isFinite(+v) && v !== '' && v !== null ? +v : d));
   const k = n(cfg.scale, 100, 10, 500) / 100, xq = hasExtraQr(cfg), flip = textLast(cfg);
-  const w = n(cfg.w, 300, 60, 1800) * k, hh = n(cfg.hh, 70, 20, 400) * k, bh = n(cfg.bh, 300, 20, 1000) * k, pad = n(cfg.pad, 8, 0, 60) * k, mx = n(cfg.mx, 40, -500, 1900), my = n(cfg.my, 40, -500, 1000), r = n(cfg.radius, 0, 0, 80) * k;
+  const w = n(cfg.w, 300, 60, 1800) * k, hh = n(cfg.hh, 70, 20, 400) * k, bh = n(cfg.bh, 300, 20, 1000) * k, pad = n(cfg.pad, 8, 0, 60) * k, mx = n(cfg.mx, 40, -500, W), my = n(cfg.my, 40, -500, H), r = n(cfg.radius, 0, 0, 80) * k;
   const qh = xq ? n(cfg.qh, 170, 40, 800) * k : 0, B = bh + qh, h = hh + B; // B = the body: picture / video area + extra QR area
   let x = corner[1] === 'l' ? mx : W - mx - w, y = corner[0] === 't' ? my : H - my - h;
-  if (cfg.free) { x = n(cfg.cx, 960, -1000, 2920) - w / 2; y = n(cfg.cy, 540, -1000, 2080) - h / 2; } // free placement: the middle point of the whole box is (cx, cy)
+  if (cfg.free) { x = n(cfg.cx, W / 2, -1000, W + 1000) - w / 2; y = n(cfg.cy, H / 2, -1000, H + 1000) - h / 2; } // free placement: the middle point of the whole box is (cx, cy)
   const px = x + pad, pw = w - 2 * pad, head = { x, y: flip ? y + B : y, w, h: hh }, body = { x, y: flip ? y : y + hh, w, h: B };
   // between the panels / around them runs the frame (the box colour) `pad` thick; the headline touches the first panel directly
   const panel = flip ? { x: px, y: y + pad, w: pw, h: bh - pad } : { x: px, y: y + hh + qh, w: pw, h: bh - pad };
