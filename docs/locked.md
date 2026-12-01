@@ -4,7 +4,7 @@ Detail file of the project record. The short front page is `MANIFEST.md`; the te
 
 ## 5. LOCKED decisions (do not revisit without being asked)
 - Fonts: **League Gothic Regular/Italic only, everywhere in the graphics** (owner's rule; this also covers the men's referee graphic although its PSD uses Satoshi).
-- Output: transparent 1920×1080 PNG; men and women never mixed; missing data flagged, never invented; data freshness always visible.
+- Output: transparent 1920×1080 PNG (studio templates; the Webshop and Corner insert pages have a selectable output size, owner 2026-12-01); men and women never mixed; missing data flagged, never invented; data freshness always visible.
 - **Frames:** every graphic frame is a shape = *Téglalap* (outline, freely resizable) + *kosárpálya* (court, locked aspect ratio). The court's upper and lower edge sit on the frame's upper and lower border, centred on the frame's axes; if the frame is wider it grows to cover. Court + outline move/scale as one unit. Outline colours: **men `#0b9444`, women `#ef4036`**.
 - **Name order:** foreigners "Given SURNAME", Hungarians "SURNAME Given"; surname highlighted in capitals on photo cards. (Smuda is not Hungarian.)
 - Forma look (see table), no text caption, never larger than a quarter of 1920×1080.
