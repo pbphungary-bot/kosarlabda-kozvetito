@@ -85,5 +85,8 @@ test('both directions for EVERY listed game: Hunbasket code <-> statbuilt id, on
 test('input forms: a link, the code, the bare id, a link ending in the id; unknown = null', async () => {
   const games = await readJson('data/statbuilt_games.json'), by = { men: (await readJson('data/men.json')).matches, women: (await readJson('data/women.json')).matches };
   for (const t of ['hun_134875', 'https://hunbasket.hu/merkozes/x2627/hun/hun_134875', 'https://netcasting4.webpont.com/?hun_134875', '723615', ' 723615 ', 'https://fullfield.info/games/723615']) assert.deepEqual([xFindGame(t, by, games)?.code, xFindGame(t, by, games)?.gid], ['hun_134875', 723615], t);
+  // the bare Hunbasket number works too (owner 2026-12-01, women's Sopron – DVTK whun_135569 <-> 702519), and the two id ranges never collide
+  for (const t of ['whun_135569', '135569', '702519', 'https://hunbasket.hu/merkozes/x2627/whun/whun_135569']) { const h = xFindGame(t, by, games); assert.deepEqual([h?.league, h?.code, h?.gid], ['women', 'whun_135569', 702519], t); }
+  { const all = new Set(); for (const lg of ['men', 'women']) { for (const e of games.leagues[lg].games) all.add(String(e.gid)); } for (const lg of ['men', 'women']) for (const m of by[lg]) assert.ok(!all.has(m.url.split('_').pop()), 'a Hunbasket number is never also a statbuilt id'); }
   assert.equal(xFindGame('999999', by, games), null); assert.equal(xFindGame('hun_000001', by, games), null); assert.equal(xFindGame('', by, games), null);
 });
