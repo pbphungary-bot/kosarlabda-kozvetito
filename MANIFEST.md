@@ -62,7 +62,7 @@ Basketball commentator tool for the Hungarian NB I/A (men + women, always separa
 
 ## 5. Open items (short; full list in `docs/open-items.md`)
 1. ~~Auto-update / version stamp~~ built as the admin "Frissítés most" button (fully automatic updates were not wanted).
-2. Extra live stats from the **statbuilt API** – the API arrived 2026-12-01 and was probed (what it contains, the rules, open questions: `docs/open-items.md` "statbuilt API"); the game-id lists of NB I men (182) and women (110) are recorded and verified (`data/statbuilt_games.json`); next: a fresh session with `/start`, the owner says which advanced stats go on air first (and supplies playoff ids when they exist).
+2. Extra live stats from the **statbuilt API** – the API arrived 2026-12-01 and was probed (what it contains, the rules, open questions: `docs/open-items.md` "statbuilt API"); the game-id lists of NB I men (182) and women (110) are recorded and verified (`data/statbuilt_games.json`); the developer's permission to use the data is granted and the source refreshes every 5 s (we poll at most every 10 s); next: a fresh session with `/start`, the owner says which advanced stats go on air first (playoff / cup ids come later).
 3. Approve `soft` / `clear` looks → mark LOCKED.
 4. First real OBS test on a live game; rotate the tunnel token.
 5. Youth finals graphics (needs mkosz.hu data, not reachable from the sandbox).
