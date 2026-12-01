@@ -659,6 +659,7 @@ const LT = { w: 560, head: 138, pad: 20, box: 190, outlineW: 5 }; // outlineW: w
 const ltRow = n => (n <= 9 ? 64 : 54); // many ticked stats: narrower rows
 const ltScale = n => Math.min(2, 1074 / (LT.head + n * ltRow(n) + LT.pad));
 const ltFont = n => (ltRow(n) - 14) / (64 - 14); // the type follows the box height: with more than 9 stats the rows are narrower, so the numbers and the stat names shrink in the same proportion (1 up to 9 stats); before, they kept their size and stuck out of the boxes
+export const liveTeamSizeN = n => { const S = ltScale(n); return { w: Math.round(LT.w * S), h: Math.round((LT.head + n * ltRow(n) + LT.pad) * S), scale: S, font: ltFont(n) }; };
 export const liveTeamSize = keys => { const n = liveTeamKeys(keys).length, S = ltScale(n); return { w: Math.round(LT.w * S), h: Math.round((LT.head + n * ltRow(n) + LT.pad) * S), scale: S, font: ltFont(n) }; };
 /** The header shared by the live team comparison and the three leaders: both logos with the live score next to them, the period and the game time left in the middle. */
 function liveHeader(S, x, y, w, op, { scores = true, dark = false } = {}) { // dark (the optional team looks, owner 2026-11-26): gold digits in a thin grey outlined box; owner 2026-11-30: the box has NO fill, the court shows through (was near-black at 96.5 %)
@@ -689,8 +690,9 @@ export const TEAM_LOOK_DEFAULT_KEY = 'nbia.live.defaultTeamLook'; // the look th
 export const storedTeamLook = () => { try { const v = globalThis.localStorage?.getItem(TEAM_LOOK_DEFAULT_KEY); return TEAM_LOOKS.includes(v) ? v : null; } catch { return null; } };
 export const teamLook = look => (TEAM_LOOKS.includes(look) ? look : (storedTeamLook() || 'outline'));
 export const SOFT_FILL = { better: 'rgba(120,222,150,0.62)', worse: 'rgba(255,128,118,0.62)', tie: 'rgba(218,220,226,0.62)', tieStroke: '#9fa2aa' }; // the soft look: a light, see-through tint of the box's own colour (the category boxes keep the old dark box with grey text, owner 2026-11-29)
-function liveTeamTpl(id, league, keysIn, lookIn) {
-  const look = teamLook(lookIn), outline = look === 'outline', numbers = look === 'numbers', soft = look === 'soft', clear = look === 'clear', backed = outline || numbers, keys = liveTeamKeys(keysIn), { w, h, scale: S, font: F } = liveTeamSize(keys), ROW = ltRow(keys.length) * S, x = 60, y = 2, C = LIVE_TEAM_COLORS, op = 0.9882; // x / y: the same place as Csapatok összevetése (top-left, owner 2026-11-24)
+/** cat (the advanced-stats graphic, owner 2026-12-01): { keys, stats: [{ key, label }] } replaces the fixed live statistics; everything else (look, geometry, header) is the same code. */
+function liveTeamTpl(id, league, keysIn, lookIn, cat) {
+  const look = teamLook(lookIn), outline = look === 'outline', numbers = look === 'numbers', soft = look === 'soft', clear = look === 'clear', backed = outline || numbers, keys = cat ? cat.keys : liveTeamKeys(keysIn), { w, h, scale: S, font: F } = cat ? liveTeamSizeN(keys.length) : liveTeamSize(keys), ROW = ltRow(keys.length) * S, x = 60, y = 2, C = LIVE_TEAM_COLORS, op = 0.9882; // x / y: the same place as Csapatok összevetése (top-left, owner 2026-11-24)
   const u = v => v * S, W = u(LT.w), HEAD = u(LT.head), PAD = u(LT.pad), BOX = u(LT.box);
   const txt = (size, extra) => ({ type: 'text', size: u(size), tracking: 20, color: C.text, opacity: op, adjust: true, align: 'center', ...extra });
   // optional looks (experiments, owner 2026-11-26), both with a soft dark backing behind the numbers so they read on the court: 'outline' = the better / worse value gets a thick green / red OUTLINE (white numbers); 'numbers' = no outline, the numbers themselves are green / red (white when equal); the colours come from the binder
@@ -702,7 +704,7 @@ function liveTeamTpl(id, league, keysIn, lookIn) {
   const lbW = label => Math.min(midW, u(30 * F * 0.4 * label.length + 24)), lbH = bh => Math.min(bh * 0.66, u(40)); // the label box hugs the text (about 0.4 x the type size per letter)
   els.push(...liveHeader(S, x, y, w, op, { dark: backed || soft || clear }));
   keys.forEach((k, i) => {
-    const d = LIVE_TEAM_STATS.find(q => q.key === k), ry = y + HEAD + i * ROW, g = `${i + 1}. statisztika`, bh = ROW - u(14), by = ry + u(7), cy = by + bh / 2;
+    const d = (cat ? cat.stats : LIVE_TEAM_STATS).find(q => q.key === k), ry = y + HEAD + i * ROW, g = `${i + 1}. statisztika`, bh = ROW - u(14), by = ry + u(7), cy = by + bh / 2;
     const lx = x + PAD, rx = x + w - PAD - BOX;
     els.push(
       box(`r${i}.h.box`, `${d.label} – hazai doboz`, g, lx, by, BOX, bh),
@@ -713,7 +715,7 @@ function liveTeamTpl(id, league, keysIn, lookIn) {
       txt(40 * F, { id: `r${i}.a`, label: `${d.label} – vendég`, group: g, x: rx + BOX / 2, y: cy + 0.3715 * u(40 * F), runs: true, color: backed || clear ? C.text : C.digit, ...(soft ? { outline: ol(u(1.25), '#ffffff', 1) } : clear ? { outline: ol(u(1.25), '#000000', 1) } : {}), maxWidth: BOX - u(12), minScale: 0.5 }),
     );
   });
-  const t = base(id, league, 'liveteam', 'Élő csapat-összevetés (saját)', 'Élő csapat-összevetés', { elements: els, background: null, reference: null, thumb: `templates/${id}/thumb.jpg` });
+  const t = base(id, league, cat ? 'livex' : 'liveteam', cat ? 'Haladó statisztika (saját)' : 'Élő csapat-összevetés (saját)', cat ? 'Haladó statisztika' : 'Élő csapat-összevetés', { elements: els, background: null, reference: null, thumb: `templates/${id}/thumb.jpg` });
   t.panel = { box: [x, y, x + w, y + h], alpha: 0.965 };
   t.inner = { box: [x + 8, y + 8, x + w - 8, y + h - 8], r: 22 };
   t.liveTeam = { keys, scale: S, look: outline ? 'outline' : numbers ? 'numbers' : soft ? 'soft' : clear ? 'clear' : 'fill' };
@@ -776,6 +778,8 @@ function liveLeaderEntry(id, league) {
   return LIVE_LEADER_BUILDERS[id](null);
 }
 
+/** The advanced-stats graphic (statbuilt feed): the live team comparison's look and geometry with its own list of statistics. Not in TEMPLATES (no studio template): built on demand by the overlay / the builder. */
+export function liveXTpl(league, keys, look, stats) { return liveTeamTpl(`livex-${league}`, league, null, look, { keys, stats }); }
 function liveTeamEntry(id, league) {
   LIVE_TEAM_BUILDERS[id] = (keys, look) => liveTeamTpl(id, league, keys, look);
   return LIVE_TEAM_BUILDERS[id](LIVE_TEAM_DEFAULT);

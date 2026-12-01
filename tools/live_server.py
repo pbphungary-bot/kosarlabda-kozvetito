@@ -31,6 +31,12 @@ def load_admin_key():
     if not st.get('admin_key'): st['admin_key'] = secrets.token_urlsafe(12); save_state(st)
     return st['admin_key']
 
+def remember_statbuilt(given):
+    """The statbuilt API token (advanced stats): typed once with --statbuilt-token, then kept only in the private .live-server.json; never printed or logged. Returns the stored token ('' = none)."""
+    st = load_state()
+    if given and st.get('statbuilt_token') != given: st['statbuilt_token'] = given; save_state(st)
+    return st.get('statbuilt_token', '') if not given else given
+
 def remember_tunnel(tunnel_token, public_url):
     """A fixed Cloudflare address is typed once: it is kept in the same private file as the access key (not committed), later starts need no options."""
     st = load_state()
@@ -94,6 +100,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--port', type=int, default=8000)
     ap.add_argument('--token', default=os.environ.get('LIVE_TOKEN', ''))
+    ap.add_argument('--statbuilt-token', default='', help='the statbuilt API token (advanced stats); remembered in the private .live-server.json, never printed')
     ap.add_argument('--no-tunnel', action='store_true')
     ap.add_argument('--no-update', action='store_true', help='do not run git pull before starting')
     ap.add_argument('--tunnel-token', default='', help='token of a named Cloudflare tunnel (fixed address); remembered after the first start')
@@ -102,8 +109,9 @@ def main():
     if not a.no_update: update_repo()
     token = load_token(a.token)
     a.tunnel_token, a.public_url = remember_tunnel(a.tunnel_token, a.public_url)  # given now, or remembered from an earlier start
+    statbuilt = remember_statbuilt(a.statbuilt_token)  # goes to the server through the environment too; empty = the advanced stats are simply unavailable
     admin = load_admin_key()  # goes to the server through the environment (not the command line, which any process list shows); never printed
-    server = Child('a szerver', [sys.executable, os.path.join(ROOT, 'tools', 'serve.py'), str(a.port), '--token', token], env={**os.environ, 'LIVE_ADMIN_KEY': admin, 'LIVE_SUPERVISED': '1'}); server.start()
+    server = Child('a szerver', [sys.executable, os.path.join(ROOT, 'tools', 'serve.py'), str(a.port), '--token', token], env={**os.environ, 'LIVE_ADMIN_KEY': admin, 'LIVE_SUPERVISED': '1', **({'STATBUILT_TOKEN': statbuilt} if statbuilt else {})}); server.start()
     kept = [server]   # restarted when they stop
     procs = []        # the quick tunnel: its address changes with every start, so when it stops everything stops
     try:

@@ -2,6 +2,7 @@
 // the ONE fixed link of the game in OBS follows it, so nothing has to be changed in OBS. The preview below is that very link (what the server sends).
 import { gameCode, decodeFeed, parseGame, playedPlayers, applyOfficialNames, needsOfficialNames } from './live.js';
 import { LIVE_STATS, LIVE_TEAM_STATS, LIVE_VARIANTS, LIVE_CORNERS, liveKeys, liveTeamKeys, TEAM_LOOKS, TEAM_LOOK_LABELS } from './templates.js';
+import { X_GROUPS, X_STATS, X_MAX, xKeys, xHasData, xGameFor } from './statbuilt.js';
 import { OVERLAY_GRAPHICS, fixedLinkQuery, categoryLinkQuery, normOnAir, gameLeague } from './overlay-params.js';
 import { LEADER_COLOR_DEFAULTS, LEADER_SHADOW_DEFAULT, PHOTO_OUTLINE_MAX, photoOutlineSize, normHex } from './binders.js';
 
@@ -10,7 +11,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const ls = { get: k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } } };
 const GRAPHICS = { ...OVERLAY_GRAPHICS, off: 'Nincs adásban' };
 // the choice of this game; every graphic keeps its own ticks while the commentator switches between them
-const S = { game: null, graphic: 'off', players: [], teams: null, side: 'home', player: '', corner: '', variant: '', stats: [], teamStats: [], leaderStats: [], leaderColors: {}, leaderOutlineOn: true, leaderOutlineSize: photoOutlineSize(), leaderShadowOn: true, leaderShadowSize: LEADER_SHADOW_DEFAULT, statOutlineOn: false, statOutlineSize: photoOutlineSize(), statOutlineColor: '#ffffff', teamLook: 'outline', isAdmin: false }; // teamLook = the ONE global look of the server (/live-config); only the owner (admin link) can change it
+const S = { game: null, graphic: 'off', players: [], teams: null, side: 'home', player: '', corner: '', variant: '', stats: [], teamStats: [], leaderStats: [], xStats: [], xData: null, xInfo: '', leaderColors: {}, leaderOutlineOn: true, leaderOutlineSize: photoOutlineSize(), leaderShadowOn: true, leaderShadowSize: LEADER_SHADOW_DEFAULT, statOutlineOn: false, statOutlineSize: photoOutlineSize(), statOutlineColor: '#ffffff', teamLook: 'outline', isAdmin: false }; // teamLook = the ONE global look of the server (/live-config); only the owner (admin link) can change it
 let pushTimer = null, loadSeq = 0, touchSeq = 0, lastGame = null, firstPick = false; // touchSeq rises with every click of the user: a slower reload of the saved state must never overwrite it
 
 { const qt = new URLSearchParams(location.search).get('token'); if (qt) ls.set('nbia.live.token', qt); } // the launcher prints a link that already carries the key
@@ -36,6 +37,13 @@ function optionsHtml() {
   const g = S.graphic;
   if (g === 'liveteam') return `<small class="hint">Pipáld be, mely statisztikák látsszanak (a kipipáltak jelennek meg; alapból egy kész csomag van kipipálva):</small><div class="ticks">${tick('tStat', LIVE_TEAM_STATS, liveTeamKeys(S.teamStats))}</div>
     ${S.isAdmin ? `<label>A jobb / rosszabb érték jelölése (mindenhol egyformán)${lookSelect('teamLook')}</label>` : ''}`;
+  if (g === 'livex') {
+    const on = xKeys(S.xStats);
+    return `<small class="hint">A statbuilt haladó statisztikái: pipáld be, mely sorok látsszanak (legfeljebb ${X_MAX}; a kipipáltak a lista sorrendjében jelennek meg). A halványított sor ehhez a meccshez most nem ad adatot (jelenleg nincs érték vagy nincs kísérlet) – ott a grafikán – jel áll.</small>
+      <div id="xInfo" class="hint">${esc(S.xInfo)}</div>
+      ${X_GROUPS.map(([gk, gl]) => `<fieldset class="xGroup"><legend>${esc(gl)}</legend><div class="ticks">${X_STATS.filter(x => x.group === gk).map(x => `<label title="${esc(x.title)}" class="${S.xData && !xHasData(x, S.xData) ? 'noData' : ''}"><input type="checkbox" class="xStat" value="${x.key}" ${on.includes(x.key) ? 'checked' : ''}> ${esc(x.label)}</label>`).join('')}</div></fieldset>`).join('')}
+      ${S.isAdmin ? `<label>A jobb / rosszabb érték jelölése (mindenhol egyformán)${lookSelect('teamLook')}</label>` : ''}`;
+  }
   if (g === 'liveleaders') return `<small class="hint">Mindkét csapat három legjobb VAL-értékű játékosa (alap: PTS, REB, AST). Pipáld be, mely statisztikák látsszanak:</small><div class="ticks">${tick('lStat', LIVE_STATS, liveKeys(S.leaderStats))}</div>
     <small class="hint">Megjelenés (mindenhol egyformán, nem játékosonként):</small>
     <div class="grid">${[['name', 'Nevek'], ['label', 'Statisztika-nevek (PTS, REB…)'], ['value', 'Számok'], ['outline', 'Fotók körvonala']].map(([k, lab]) => `<label>${lab}<input type="color" class="lColor" data-k="${k}" value="${S.leaderColors[k] || LEADER_COLOR_DEFAULTS[k]}" style="width:60px;padding:0"></label>`).join('')}</div>
@@ -55,6 +63,7 @@ function optionsHtml() {
 }
 function readOptions() {
   if (S.graphic === 'liveteam') { S.teamStats = ticked('tStat'); }
+  if (S.graphic === 'livex') { S.xStats = ticked('xStat').slice(0, X_MAX); }
   if (S.graphic === 'liveleaders') {
     S.leaderStats = ticked('lStat');
     const c = {}; for (const e of document.querySelectorAll('.lColor')) if (e.value && e.value.toLowerCase() !== LEADER_COLOR_DEFAULTS[e.dataset.k]) c[e.dataset.k] = e.value.toLowerCase();
@@ -67,7 +76,7 @@ function readOptions() {
     S.statOutlineOn = !!$('sOutlineOn')?.checked; S.statOutlineSize = Number($('sOutlineSize')?.value ?? S.statOutlineSize); S.statOutlineColor = normHex($('sOutlineColor')?.value) || '#ffffff';
   }
 }
-const payload = () => ({ graphic: S.graphic, side: S.side, player: S.player || undefined, corner: S.corner || undefined, stats: S.stats, teamStats: S.teamStats, leaderStats: S.leaderStats, leaderColors: S.leaderColors, leaderOutlineOn: S.leaderOutlineOn, leaderOutlineSize: S.leaderOutlineSize, statOutlineOn: S.statOutlineOn, statOutlineSize: S.statOutlineSize, statOutlineColor: S.statOutlineColor, leaderShadowOn: S.leaderShadowOn, leaderShadowSize: S.leaderShadowSize }); // no look here: it is the owner's global setting
+const payload = () => ({ graphic: S.graphic, side: S.side, player: S.player || undefined, corner: S.corner || undefined, stats: S.stats, teamStats: S.teamStats, leaderStats: S.leaderStats, xStats: S.xStats, leaderColors: S.leaderColors, leaderOutlineOn: S.leaderOutlineOn, leaderOutlineSize: S.leaderOutlineSize, statOutlineOn: S.statOutlineOn, statOutlineSize: S.statOutlineSize, statOutlineColor: S.statOutlineColor, leaderShadowOn: S.leaderShadowOn, leaderShadowSize: S.leaderShadowSize }); // no look here: it is the owner's global setting
 
 /** The choice goes to the server (a moment after the last click); the OBS overlay and the preview below pick it up by themselves. */
 function pushSoon() { clearTimeout(pushTimer); pushTimer = setTimeout(push, 250); }
@@ -121,7 +130,7 @@ async function loadState(game, t0) { // t0: the click counter when loadGame STAR
     if (t0 !== touchSeq) return;
     if (!(j.rev > 0)) { S.graphic = 'liveteam'; firstPick = true; return; } // nothing was ever put on air for this game: the team comparison is the default (owner 2026-11-27)
     S.graphic = n.graphic; S.side = n.live.side; S.player = n.live.player || ''; S.corner = n.live.corner || '';
-    S.stats = n.live.stats || []; S.teamStats = n.live.teamStats || []; S.leaderStats = n.live.leaderStats || [];
+    S.stats = n.live.stats || []; S.teamStats = n.live.teamStats || []; S.leaderStats = n.live.leaderStats || []; S.xStats = n.live.xStats || [];
     S.leaderColors = n.live.leaderColors || {}; S.leaderOutlineOn = n.live.leaderOutlineOn !== false; S.leaderOutlineSize = n.live.leaderOutlineSize ?? photoOutlineSize(); S.statOutlineOn = n.live.statOutlineOn === true; S.statOutlineSize = n.live.statOutlineSize ?? photoOutlineSize(); S.statOutlineColor = n.live.statOutlineColor || '#ffffff'; S.leaderShadowOn = n.live.leaderShadowOn !== false; S.leaderShadowSize = n.live.leaderShadowSize ?? LEADER_SHADOW_DEFAULT;
   } catch { /* offline: start from nothing */ }
 }
@@ -181,9 +190,25 @@ async function setLook(look) {
   } catch (e) { info.textContent = `Nem sikerült elmenteni: ${e.message}.`; await loadConfig(); }
   $('defaults').innerHTML = defaultsHtml(); if ($('teamLook')) $('teamLook').value = S.teamLook;
 }
+/** The FullField game of this netcasting game and what the statbuilt feed carries for it now (greys the ticks that have no data). */
+async function loadX(game, seq) {
+  try {
+    const lg = gameLeague(game), get = async f => { const r = await fetch(`../data/${f}`, { cache: 'no-store' }); if (!r.ok) throw new Error(f); return r.json(); };
+    const [games, fx] = await Promise.all([get('statbuilt_games.json'), get(`${lg}.json`)]), hit = xGameFor(game, fx.matches, games, lg);
+    if (seq !== loadSeq) return;
+    if (!hit) { S.xData = null; S.xInfo = 'Ez a meccs nincs a haladó statisztika meccslistájában (data/statbuilt_games.json) – a grafika nem tud adatot kapni.'; }
+    else {
+      const r = await fetch(`../stat?gid=${hit.gid}${tokenQ()}`, { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status === 403 ? 'hibás vagy hiányzó kulcs' : `a statisztikai forrás nem érhető el (${r.status})`);
+      S.xData = await r.json();
+      const st = S.xData.state || {}; S.xInfo = `Meccs: ${S.xData.info?.teams?.h?.name || ''} ${st.h ?? ''}–${st.a ?? ''} ${S.xData.info?.teams?.a?.name || ''} (${st.final ? 'vége' : st.live ? 'élő' : 'még nem kezdődött el'}).`;
+    }
+  } catch (e) { S.xData = null; S.xInfo = `A haladó statisztika adatai most nem tölthetők be (${e.message}).`; }
+  if (seq === loadSeq && S.graphic === 'livex' && !document.querySelector('#opts :focus')) $('opts').innerHTML = optionsHtml();
+}
 async function loadGame() {
   const game = gameCode($('game').value), seq = ++loadSeq, t0 = touchSeq;
-  S.players = []; S.teams = null; S.game = game; if (S.game !== lastGame) { S.graphic = 'off'; S.side = 'home'; S.player = ''; S.corner = ''; S.stats = []; S.teamStats = []; S.leaderStats = []; S.leaderColors = {}; S.leaderOutlineOn = true; S.leaderOutlineSize = photoOutlineSize(); S.statOutlineOn = false; S.statOutlineSize = photoOutlineSize(); S.statOutlineColor = '#ffffff'; S.leaderShadowOn = true; S.leaderShadowSize = LEADER_SHADOW_DEFAULT; lastGame = game; }
+  S.players = []; S.teams = null; S.game = game; if (S.game !== lastGame) { S.graphic = 'off'; S.side = 'home'; S.player = ''; S.corner = ''; S.stats = []; S.teamStats = []; S.leaderStats = []; S.xStats = []; S.xData = null; S.xInfo = ''; S.leaderColors = {}; S.leaderOutlineOn = true; S.leaderOutlineSize = photoOutlineSize(); S.statOutlineOn = false; S.statOutlineSize = photoOutlineSize(); S.statOutlineColor = '#ffffff'; S.leaderShadowOn = true; S.leaderShadowSize = LEADER_SHADOW_DEFAULT; lastGame = game; }
   await loadConfig();
   if (seq !== loadSeq) return;
   ls.set('nbia.live.game', $('game').value); ls.set('nbia.live.token', $('token').value.trim());
@@ -192,6 +217,7 @@ async function loadGame() {
   firstPick = false;
   await loadState(game, t0);
   if (seq !== loadSeq) return;
+  loadX(game, seq); // advanced stats: the game's FullField id and a first look at what the feed carries (does not block anything)
   refreshView();
   if (firstPick) { firstPick = false; push(); } // the default (team comparison) goes on air right away; a saved choice, also "Nincs adásban", is never replaced
   try {

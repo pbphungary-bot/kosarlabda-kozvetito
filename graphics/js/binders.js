@@ -4,8 +4,9 @@
 // until the operator types an override.
 import { club, clubIdStrict, logoKeyFor, FORMER_LOGOS } from './clubs.js';
 import { playedPlayers, topByEff, mmss } from './live.js';
-import { SOFT_FILL, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
+import { SOFT_FILL, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey } from './data.js';
+import { xKeys, xStat, xRow, xHeaderGame, xPeriodLabel, xTimeLabel } from './statbuilt.js';
 
 export const MISSING = '—';
 
@@ -705,6 +706,15 @@ function liveHeaderValues(store, lg, game, sel = {}) {
   return v;
 }
 
+/** The look of one value box of the team comparison (shared by the live and the advanced-stats graphic): the number's colour / outline and the box's outline / fill, from which side is better (null = nobody). */
+export function liveCellStyle(look, better, side, TS) {
+  const C = LIVE_TEAM_COLORS;
+  const o = look === 'soft' ? { color: C.digit } : look === 'clear' ? { color: '#ffffff' } : look === 'fill' ? (better === null ? { color: C.digit } : { color: '#ffffff' }) : look === 'numbers' ? { color: better === null ? '#ffffff' : better === side ? C.goodText : C.badText } : { color: '#ffffff' };
+  if (look === 'outline' || look === 'clear') o.outline = { size: Math.round(0.75 * TS.scale * 100) / 100, color: better === null ? '#000000' : better === side ? C.better : C.worse, dx: 0, dy: 0 }; // owner 2026-11-30: a 1.5 px outline in the colour of the box's outline (tie = black), also on the percentage run
+  const fill = better === null ? C.box : better === side ? C.better : C.worse; // default look: better = green box, worse = red box (white digits), tie / nothing to compare = white box
+  const box = look === 'clear' ? { stroke: better === null ? 'rgba(255,255,255,0.55)' : better === side ? C.better : C.worse, source: 'Jelölés: a jobb érték zöld, a rosszabb piros körvonal; a doboz belseje üres (a háttér látszik)' } : look === 'soft' ? { stroke: better === null ? SOFT_FILL.tieStroke : better === side ? C.better : C.worse, fill: better === null ? SOFT_FILL.tie : better === side ? SOFT_FILL.better : SOFT_FILL.worse, source: 'Jelölés: a jobb érték halvány zöld, a rosszabb halvány piros, az egyenlő szürke doboz (számok: fekete, fehér körvonallal)' } : look === 'outline' ? { stroke: better === null ? 'rgba(255,255,255,0.55)' : better === side ? C.better : C.worse, source: 'Jelölés: a jobb érték zöld, a rosszabb piros körvonal' } : look === 'numbers' ? { source: 'Jelölés: a jobb érték zöld, a rosszabb piros szám (egyenlőnél fehér)' } : { fill, source: 'Jelölés: a jobb érték zöld, a rosszabb piros' };
+  return { o, box };
+}
 export function bindLiveTeam(store, lg, game, sel = {}) {
   const v = liveHeaderValues(store, lg, game, sel), when = sel.fetchedAt ? ` – frissítve: ${sel.fetchedAt}` : '', src = LIVE_SRC + when;
   if (!game) return v;
@@ -724,14 +734,34 @@ export function bindLiveTeam(store, lg, game, sel = {}) {
     v[`r${i}.label`] = { text: d.label, source: 'Fix felirat (átírható)' };
     for (const [side, x, id] of [['home', a, `r${i}.h`], ['away', b, `r${i}.a`]]) {
       const look = teamLook(sel.teamLook); // optional looks (owner 2026-11-26): 'outline' = soft dark backing + thick green / red outline, white numbers; 'numbers' = soft dark backing, the numbers are green (better) / red (worse) / white (equal)
-      const o = look === 'soft' ? { color: C.digit } : look === 'clear' ? { color: '#ffffff' } : look === 'fill' ? (better === null ? { color: C.digit } : { color: '#ffffff' }) : look === 'numbers' ? { color: better === null ? '#ffffff' : better === side ? C.goodText : C.badText } : { color: '#ffffff' };
-      if (look === 'outline' || look === 'clear') o.outline = { size: Math.round(0.75 * TS.scale * 100) / 100, color: better === null ? '#000000' : better === side ? C.better : C.worse, dx: 0, dy: 0 }; // owner 2026-11-30: a 1.5 px outline in the colour of the box's outline (tie = black), also on the percentage run
-      const fill = better === null ? C.box : better === side ? C.better : C.worse; // default look: better = green box, worse = red box (white digits), tie / nothing to compare = white box
-      v[`${id}.box`] = look === 'clear' ? { stroke: better === null ? 'rgba(255,255,255,0.55)' : better === side ? C.better : C.worse, source: 'Jelölés: a jobb érték zöld, a rosszabb piros körvonal; a doboz belseje üres (a háttér látszik)' } : look === 'soft' ? { stroke: better === null ? SOFT_FILL.tieStroke : better === side ? C.better : C.worse, fill: better === null ? SOFT_FILL.tie : better === side ? SOFT_FILL.better : SOFT_FILL.worse, source: 'Jelölés: a jobb érték halvány zöld, a rosszabb halvány piros, az egyenlő szürke doboz (számok: fekete, fehér körvonallal)' } : look === 'outline' ? { stroke: better === null ? 'rgba(255,255,255,0.55)' : better === side ? C.better : C.worse, source: 'Jelölés: a jobb érték zöld, a rosszabb piros körvonal' } : look === 'numbers' ? { source: 'Jelölés: a jobb érték zöld, a rosszabb piros szám (egyenlőnél fehér)' } : { fill, source: 'Jelölés: a jobb érték zöld, a rosszabb piros' };
+      const { o, box } = liveCellStyle(look, better, side, TS); v[`${id}.box`] = box;
       if (d.shoot) {
         const main = `${x.m}/${x.a}`, pc = x.pct === null ? null : ` (${Math.round(100 * x.pct)}%)`;
         v[id] = { ...o, text: main + (pc || ''), runs: [{ text: main }, ...(pc ? [{ text: pc, size: small, dy: -(big - small) * 0.3715 }] : [])], source: `${src} – ${d.label}${pc ? '' : ': nincs kísérlet, nincs százalék'}` };
       } else v[id] = { ...o, text: String(x), source: `${src} – ${d.label}` };
+    }
+  });
+  return v;
+}
+
+// ───────────────────────── advanced stats (Haladó statisztika, statbuilt feed; owner 2026-12-01) ─────────────────────────
+const X_SRC = 'statbuilt – haladó statisztika';
+/** Values of the advanced-stats graphic: the live team comparison's header and boxes, with rows from the statbuilt feed. x = the game's JSON (null = nothing yet), names = FullField team id → Hunbasket club name (for the logos). */
+export function bindLiveX(store, lg, x, sel = {}, names = {}) {
+  const when = sel.fetchedAt ? ` – frissítve: ${sel.fetchedAt}` : '', src = X_SRC + when;
+  if (!x) return liveHeaderValues(store, lg, null, sel);
+  const g = xHeaderGame(x, names), v = liveHeaderValues(store, lg, { teams: g.teams, score: g.score, finished: g.finished, clock: { period: g.period, elapsed: 0 } }, { ...sel, fetchedAt: '' });
+  v.clock = { text: xPeriodLabel(g), source: src }; v.time = { text: xTimeLabel(g), source: `${src} – a játékóra` };
+  for (const k of ['scoreH', 'scoreA']) if (v[k]) v[k].source = src + ' – állás';
+  const keys = xKeys(sel.xStats), TS = liveTeamSizeN(keys.length), big = 40 * TS.font * TS.scale, small = Math.round(big * 2 / 3 * 100) / 100, look = teamLook(sel.teamLook);
+  keys.forEach((k, i) => {
+    const d = xStat(k), r = xRow(d, x), better = r.better === 'h' ? 'home' : r.better === 'a' ? 'away' : null;
+    v[`r${i}.label`] = { text: d.label, source: `Fix felirat (átírható) – ${d.title}` };
+    for (const [side, c, id] of [['home', r.h, `r${i}.h`], ['away', r.a, `r${i}.a`]]) {
+      const { o, box } = liveCellStyle(look, better, side, TS);
+      v[`${id}.box`] = box;
+      if (c.pct) v[id] = { ...o, text: c.text + c.pct, runs: [{ text: c.text }, { text: c.pct, size: small, dy: -(big - small) * 0.3715 }], source: `${src} – ${d.title}` };
+      else v[id] = { ...o, text: c.text, ...(c.missing ? { missing: true } : {}), source: c.missing ? `${src} – ${d.title}: a forrás nem ad értéket` : `${src} – ${d.title}` };
     }
   });
   return v;

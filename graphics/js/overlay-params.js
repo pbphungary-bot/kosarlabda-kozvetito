@@ -2,7 +2,7 @@
 // (a cache-refresh hotkey in OBS just reloads the same page) and nothing is shared between sources (any number of games / graphics at once).
 import { gameCode } from './live.js';
 
-export const OVERLAY_GRAPHICS = { livestat: 'Játékos-betét', liveteam: 'Csapatok összevetése', liveleaders: 'Három vezető' };
+export const OVERLAY_GRAPHICS = { livestat: 'Játékos-betét', liveteam: 'Csapatok összevetése', liveleaders: 'Három vezető', livex: 'Haladó statisztika' };
 const list = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean);
 
 /** League of a game from its netcasting code: whun_… = women, hun_… / hunu18_… = men's competitions (the youth codes keep their old names). */
@@ -21,6 +21,7 @@ export function parseOverlay(search) {
     stats: list(q.get('stats')).length ? list(q.get('stats')) : undefined,
     teamStats: list(q.get('teamStats')).length ? list(q.get('teamStats')) : undefined,
     leaderStats: list(q.get('leaderStats')).length ? list(q.get('leaderStats')) : undefined,
+    xStats: list(q.get('xStats')).length ? list(q.get('xStats')) : undefined,
     teamLook: ['outline', 'fill', 'numbers', 'soft', 'clear'].includes(q.get('teamLook')) ? q.get('teamLook') : undefined,
   };
   for (const k of Object.keys(live)) if (live[k] === undefined) delete live[k];
@@ -41,6 +42,7 @@ export function overlayQuery({ game, graphic, live = {}, token = '', refresh = 5
     if (live.stats?.length) q.set('stats', live.stats.join(','));
   }
   if (graphic === 'liveteam' && live.teamStats?.length) q.set('teamStats', live.teamStats.join(','));
+  if (graphic === 'livex' && live.xStats?.length) q.set('xStats', live.xStats.join(','));
   if (graphic === 'liveleaders' && live.leaderStats?.length) q.set('leaderStats', live.leaderStats.join(','));
   if (refresh !== 5) q.set('refresh', String(refresh));
   if (token) q.set('token', token);
@@ -74,7 +76,7 @@ export function normOnAir(raw) {
   if (typeof r.player === 'string' && /^[A-Za-z0-9_-]{1,20}$/.test(r.player)) live.player = r.player;
   if (r.corner === 'gap' || r.corner === 'tl') live.corner = r.corner;
   if (typeof r.variant === 'string' && /^[a-z0-9]{1,20}$/.test(r.variant)) live.variant = r.variant;
-  for (const k of ['stats', 'teamStats', 'leaderStats']) if (keys(r[k]).length) live[k] = keys(r[k]);
+  for (const k of ['stats', 'teamStats', 'leaderStats', 'xStats']) if (keys(r[k]).length) live[k] = keys(r[k]);
   // the look of the three leaders (names, stat names, numbers, photo outline: hex colours; outline / shadow on-off; shadow size 0–40 px) and of the team comparison
   const colors = {}; for (const k of ['name', 'label', 'value', 'outline']) { const c = hex(r.leaderColors?.[k]); if (c) colors[k] = c; }
   if (Object.keys(colors).length) live.leaderColors = colors;

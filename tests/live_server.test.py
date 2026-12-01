@@ -55,5 +55,15 @@ class Supervision(unittest.TestCase):
             c.p.terminate(); c.p.wait(timeout=10)
 
 
+
+class StatbuiltToken(unittest.TestCase):
+    def test_token_is_remembered_in_the_private_file_only(self):
+        mod.STATE = str(Path(tempfile.mkdtemp()) / 'state.json')
+        self.assertEqual(mod.remember_statbuilt(''), '')
+        self.assertEqual(mod.remember_statbuilt('abc-secret'), 'abc-secret')
+        self.assertEqual(mod.remember_statbuilt(''), 'abc-secret', 'remembered for the next start')
+        mod.load_token('k'); mod.load_admin_key()
+        self.assertEqual(mod.load_state().get('statbuilt_token'), 'abc-secret', 'other keys do not wipe it')
+
 if __name__ == '__main__':
     unittest.main()
