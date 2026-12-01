@@ -1,9 +1,10 @@
 // Corner insert: editor + preview + export (page graphics/corner.html). The animation itself is graphics/js/corner-anim.js (a pure function of time).
 // The video handling and the export follow the (finished) Webshop insert, graphics/js/webshop.js, which is NOT touched.
-import { CORNER_DEFAULTS, FROM_OF, W, H, stateAt, timeline, layout, fixPlacement, wipeRect, slideOffset, gradientLine, normHex, fitRect, holdSeconds, rgba } from './corner-anim.js';
+import { CORNER_DEFAULTS, sidesFor, outSize, OUT_PRESETS, stateAt, timeline, layout, fixPlacement, unrollRect, hasExtraQr, wipeRect, slideOffset, gradientLine, normHex, fitRect, holdSeconds, rgba } from './corner-anim.js';
 import { loadFonts, FONT_FAMILIES } from './engine.js';
 import qrcode from '../vendor/qrcode-generator.mjs';
 
+let W = 1920, H = 1080; // the size of the output picture (applySize)
 const KEY = { magenta: '#ff00ff', green: '#00b140' }, STORE = 'nbia.corner.v1', MAX_VIDEO_MB = 80, FPS = 60;
 const $ = id => document.getElementById(id);
 const canvas = $('c');
@@ -106,16 +107,24 @@ function headline(c, r) {
   };
   line(ti.line1, r.y + r.h * (has2 ? 0.4 : 0.52), r.h * (has2 ? 0.58 : 0.74), ti.c1); line(ti.line2, r.y + r.h * 0.82, r.h * 0.2, ti.c2);
 }
-/** The panel under the headline: its background and the picture / QR code / video. */
-function panel(c, P) {
+/** The panel with the picture / video (or, when the panel itself is a QR code, the QR code): its background and the content. */
+function mediaPanel(c, P) {
   ctx.fillStyle = rgba(c.panelBg, c.panelBgA); ctx.fillRect(P.x, P.y, P.w, P.h);
   const k = c.content.kind, inset = k === 'qr' || c.content.fit !== 'cover' ? 8 : 0, a = [P.x + inset, P.y + inset, P.w - 2 * inset, P.h - 2 * inset];
   ctx.save(); ctx.beginPath(); ctx.rect(P.x, P.y, P.w, P.h); ctx.clip();
   const im = k === 'video' ? videoImage(stateAt(t0, c).li) : pic(k === 'qr' ? c.content.qrImage : c.content.image);
   if (im) { const [nw, nh] = dim(im); ctx.drawImage(im, ...fitRect(nw, nh, ...a, k === 'qr' ? 'contain' : c.content.fit)); }
-  else if (k === 'qr') { ctx.fillStyle = '#b8b8b8'; ctx.font = `${Math.min(P.w, P.h) * 0.3}px "${FONT_FAMILIES.regular}"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('QR', P.x + P.w / 2, P.y + P.h / 2); }
+  else if (k === 'qr') placeholderQr(P);
   ctx.restore();
 }
+/** The optional extra QR panel between the headline and the picture / video. */
+function extraQrPanel(c, P) {
+  ctx.fillStyle = rgba(c.panelBg, c.panelBgA); ctx.fillRect(P.x, P.y, P.w, P.h);
+  const im = pic(c.content.xqrImage);
+  if (im) { const [nw, nh] = dim(im); ctx.drawImage(im, ...fitRect(nw, nh, P.x + 8, P.y + 8, P.w - 16, P.h - 16, 'contain')); } else placeholderQr(P);
+}
+function placeholderQr(P) { ctx.fillStyle = '#b8b8b8'; ctx.font = `${Math.min(P.w, P.h) * 0.3}px "${FONT_FAMILIES.regular}"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('QR', P.x + P.w / 2, P.y + P.h / 2); }
+function panels(c, L) { mediaPanel(c, L.panel); if (L.qrPanel) extraQrPanel(c, L.qrPanel); }
 let t0 = 0; // the time of the frame being drawn (panel() asks the state for the video clock)
 /** One frame at `time` into `target` on `bg` (a colour, or null = transparent). Nothing but the config and the time decide the picture. */
 export function drawFrame(target, time, c, bg) {
@@ -128,10 +137,10 @@ export function drawFrame(target, time, c, bg) {
       const [ox, oy] = slideOffset(pl.from, st.slide), wr = wipeRect(L.head, pl.from, st.wipe);
       ctx.save(); ctx.translate(ox, oy);
       ctx.beginPath(); ctx.roundRect(L.x, L.y, L.w, L.h, L.r); ctx.clip(); // the box shape (rounded corners)
-      ctx.beginPath(); ctx.rect(...wr); if (st.unroll > 0) ctx.rect(L.body.x, L.body.y, L.body.w, L.body.h * st.unroll); ctx.clip(); // what is revealed so far
+      ctx.beginPath(); ctx.rect(...wr); if (st.unroll > 0) ctx.rect(...unrollRect(L, st.unroll)); ctx.clip(); // what is revealed so far
       boxFill(L, c);
       ctx.save(); ctx.beginPath(); ctx.rect(L.head.x, L.head.y, L.head.w, L.head.h); ctx.clip(); headline(c, L.head); ctx.restore();
-      if (st.unroll > 0) panel(c, L.panel);
+      if (st.unroll > 0) panels(c, L);
       ctx.restore();
     }
     if (vid && !used && !vid.el.paused) vid.el.pause(); // a video that is not on screen does not keep playing
@@ -153,6 +162,25 @@ function tick(now) {
   last = now; requestAnimationFrame(tick);
 }
 
+// ───────────────────────── output size (the whole picture: 16:9, 9:16, 4:5 …) ─────────────────────────
+/** Makes the preview canvas, the export canvas and the preview frame the size of the chosen output picture. */
+function applySize() {
+  ({ w: W, h: H } = outSize(cfg));
+  for (const c of [canvas, off]) { if (c.width !== W) c.width = W; if (c.height !== H) c.height = H; }
+  const st = $('stage'); st.style.aspectRatio = `${W} / ${H}`; st.style.width = `min(100%, 960px, calc(72vh * ${W / H}))`; // a tall picture is shown smaller so that it fits the window
+}
+function bindSize() {
+  const sel = $('outPreset'); sel.innerHTML = OUT_PRESETS.map(p => `<option value="${p.id}">${p.label}</option>`).join('') + '<option value="custom">Egyéni méret</option>';
+  const show = force => {
+    const { w, h } = outSize(cfg), m = OUT_PRESETS.find(p => p.w === w && p.h === h); sel.value = m ? m.id : 'custom';
+    for (const [id, v] of [['outW', w], ['outH', h]]) { const el = $(id); if (force || document.activeElement !== el) el.value = v; }
+    $('outInfo').textContent = `Most: ${w} × ${h} px (${(w / h).toFixed(3)} : 1).`;
+  };
+  sel.onchange = () => { const p = OUT_PRESETS.find(q => q.id === sel.value); if (p) { cfg.outW = p.w; cfg.outH = p.h; } applySize(); save(); show(true); updateStatus(); paint(); };
+  for (const id of ['outW', 'outH']) $(id).oninput = () => { const v = parseFloat($(id).value); if (v > 0) { cfg[id] = v; applySize(); save(); show(); paint(); } };
+  show(); applySize();
+}
+
 // ───────────────────────── editor ─────────────────────────
 async function readImage(file, max, png) {
   const bmp = await createImageBitmap(file), k = Math.min(1, max / Math.max(bmp.width, bmp.height));
@@ -171,11 +199,14 @@ export function qrDataUrl(text) {
   for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect((k + quiet) * px, (r + quiet) * px, px, px);
   return c.toDataURL('image/png');
 }
-function makeQr() {
-  const url = $('qrUrl').value.trim(); if (!url) { $('warn').textContent = 'Írd be a linket, amiből a QR-kód készül.'; return; }
-  try { cfg.content.qrImage = qrDataUrl(url); cfg.content.url = url; cfg.content.kind = 'qr'; $('warn').textContent = ''; showKind(); changed(); }
+/** Makes a QR code from the link in the field `urlId` and hands the picture to `put` (the main QR panel or the extra one). */
+function makeQrFrom(urlId, put) {
+  const url = $(urlId).value.trim(); if (!url) { $('warn').textContent = 'Írd be a linket, amiből a QR-kód készül.'; return; }
+  try { put(qrDataUrl(url), url); $('warn').textContent = ''; showKind(); changed(); }
   catch (e) { $('warn').textContent = 'Ebből a linkből nem lehet QR-kódot készíteni (túl hosszú?).'; }
 }
+const makeQr = () => makeQrFrom('qrUrl', (img, url) => { cfg.content.qrImage = img; cfg.content.url = url; cfg.content.kind = 'qr'; });
+const makeXqr = () => makeQrFrom('xqrUrl', (img, url) => { cfg.content.xqrImage = img; cfg.content.xurl = url; });
 async function addVideo(file) {
   if (file.size > MAX_VIDEO_MB * 1048576) { $('warn').textContent = `A videó túl nagy (${Math.round(file.size / 1048576)} MB, legfeljebb ${MAX_VIDEO_MB} MB): ${file.name}`; return; }
   dropVideo();
@@ -189,6 +220,7 @@ function updateStatus() {
   const c = cfg.content, miss = [];
   if (c.kind === 'qr' && !c.qrImage) miss.push('QR-kód'); if (c.kind === 'image' && !c.image) miss.push('kép'); if (c.kind === 'video' && !c.vid) miss.push('videó');
   if (cfg.title.mode === 'image' && !cfg.title.image) miss.push('címkép');
+  if (hasExtraQr(cfg) && !c.xqrImage) miss.push('extra QR-kód');
   $('status').textContent = miss.length ? `Hiányzik: ${miss.join(', ')} (üresen jelenik meg).` : '';
   if (cfg.bg === 'transparent' && c.kind === 'video' && c.vid) $('status').textContent += ' Videó + átlátszó háttér: a felvétel valós idejű, a videó szaggathat – a szaggatásmentes, kocka-kocka MP4-hez válassz magenta / zöld hátteret.';
   $('titleText').hidden = cfg.title.mode !== 'text'; $('titleImg').hidden = cfg.title.mode !== 'image';
@@ -199,16 +231,18 @@ function updateStatus() {
 function showKind() {
   const k = cfg.content.kind;
   $('kQr').hidden = k !== 'qr'; $('kImage').hidden = k !== 'image'; $('kVideo').hidden = k !== 'video'; $('fitRow').hidden = k === 'qr';
+  $('xqrBox').hidden = k === 'qr'; $('xqrFields').hidden = !cfg.xqr; // an extra QR code only makes sense next to a picture / video
   for (const r of document.querySelectorAll('input[name=kind]')) r.checked = r.value === k;
 }
 function fillFrom() {
   const pl = fixPlacement(cfg), names = { left: 'Balról', right: 'Jobbról', top: 'Felülről', bottom: 'Alulról' };
-  $('corner').value = pl.corner; $('from').innerHTML = FROM_OF[pl.corner].map(s => `<option value="${s}">${names[s]}</option>`).join(''); $('from').value = pl.from;
+  $('corner').value = pl.corner; $('from').innerHTML = sidesFor(cfg).map(s => `<option value="${s}">${names[s]}</option>`).join(''); $('from').value = pl.from;
   cfg.corner = pl.corner; cfg.from = pl.from;
+  $('free').checked = !!cfg.free; $('cornerRow').hidden = $('marginRow').hidden = !!cfg.free; $('freeRow').hidden = !cfg.free; // a free box has no corner and no margins
 }
 function syncPx() {
   const set = (id, v) => { const el = $(id); if (el && document.activeElement !== el) el.value = v; };
-  set('wPx', Math.round(cfg.w)); set('hhPx', Math.round(cfg.hh)); set('hPx', Math.round(cfg.hh + cfg.bh));
+  set('wPx', Math.round(cfg.w)); set('hhPx', Math.round(cfg.hh)); set('hPx', Math.round(cfg.hh + cfg.bh + (hasExtraQr(cfg) ? +cfg.qh || 170 : 0)));
 }
 function changed() { save(); updateStatus(); syncPx(); paint(); }
 /** colour picker + hex text field, kept in step; a wrong hex code is marked red and the previous colour stays. */
@@ -223,18 +257,23 @@ function bind() {
   shows = [];
   const num = (id, get, set, lo, hi) => { const el = $(id); el.value = get(); el.oninput = () => { const v = parseFloat(el.value); if (Number.isFinite(v)) { set(lim(v, lo, hi)); changed(); } }; };
   num('scale', () => cfg.scale, v => { cfg.scale = v; }, 10, 500); num('pad', () => cfg.pad, v => { cfg.pad = v; }, 0, 60); num('radius', () => cfg.radius, v => { cfg.radius = v; }, 0, 80);
-  num('mx', () => cfg.mx, v => { cfg.mx = v; }, -500, 1900); num('my', () => cfg.my, v => { cfg.my = v; }, -500, 1000);
+  num('mx', () => cfg.mx, v => { cfg.mx = v; }, -500, 4096); num('my', () => cfg.my, v => { cfg.my = v; }, -500, 4096);
   num('fillA', () => cfg.fillA, v => { cfg.fillA = v; }, 0, 100); num('pBgA', () => cfg.panelBgA, v => { cfg.panelBgA = v; }, 0, 100); num('fAngle', () => cfg.fill.angle, v => { cfg.fill.angle = v; }, 0, 360);
   const hold = $('hold'); hold.value = cfg.hold > 0 ? cfg.hold : ''; hold.oninput = () => { const v = parseFloat(hold.value); cfg.hold = Number.isFinite(v) && v > 0 ? lim(v, 0.5, 120) : 0; changed(); };
   // size: width / headline / total height each on their own; the optional 'arányos' tick scales the whole box (width, headline, panel) together
-  let base = { w: 1, hh: 1, bh: 1 }; const grab = () => { base = { w: cfg.w, hh: cfg.hh, bh: cfg.bh }; };
+  let base = { w: 1, hh: 1, bh: 1, qh: 1 }; const grab = () => { base = { w: cfg.w, hh: cfg.hh, bh: cfg.bh, qh: cfg.qh }; };
   for (const id of ['wPx', 'hPx', 'hhPx']) $(id).onfocus = grab;
-  const scaleAll = f => { cfg.w = lim(Math.round(base.w * f * 10) / 10, 60, 1800); cfg.hh = lim(Math.round(base.hh * f * 10) / 10, 20, 400); cfg.bh = lim(Math.round(base.bh * f * 10) / 10, 20, 1000); };
+  const scaleAll = f => { cfg.w = lim(Math.round(base.w * f * 10) / 10, 60, 1800); cfg.hh = lim(Math.round(base.hh * f * 10) / 10, 20, 400); cfg.bh = lim(Math.round(base.bh * f * 10) / 10, 20, 1000); cfg.qh = lim(Math.round(base.qh * f * 10) / 10, 40, 800); };
   $('wPx').oninput = () => { const v = parseFloat($('wPx').value); if (!(v > 0)) return; if ($('lock').checked) scaleAll(v / base.w); else cfg.w = lim(v, 60, 1800); changed(); };
-  $('hPx').oninput = () => { const v = parseFloat($('hPx').value); if (!(v > 0)) return; if ($('lock').checked) scaleAll(v / (base.hh + base.bh)); else cfg.bh = lim(v - cfg.hh, 20, 1000); changed(); };
+  $('hPx').oninput = () => { const v = parseFloat($('hPx').value); if (!(v > 0)) return; const qh = hasExtraQr(cfg) ? +cfg.qh || 170 : 0; if ($('lock').checked) scaleAll(v / (base.hh + base.bh + (hasExtraQr(cfg) ? base.qh : 0))); else cfg.bh = lim(v - cfg.hh - qh, 20, 1000); changed(); };
   $('hhPx').oninput = () => { const v = parseFloat($('hhPx').value); if (v > 0) { cfg.hh = lim(v, 20, 400); changed(); } };
   $('lock').checked = !!cfg.lock; $('lock').onchange = () => { cfg.lock = $('lock').checked; save(); };
   syncPx();
+  num('cx', () => Math.round(cfg.cx), v => { cfg.cx = v; }, -1000, 8000); num('cy', () => Math.round(cfg.cy), v => { cfg.cy = v; }, -1000, 8000);
+  $('free').onchange = () => { // switching to free keeps the box where it is: (cx, cy) start at its present middle point
+    if ($('free').checked) { const L = layout(cfg); cfg.cx = Math.round(L.x + L.w / 2); cfg.cy = Math.round(L.y + L.h / 2); $('cx').value = cfg.cx; $('cy').value = cfg.cy; }
+    cfg.free = $('free').checked; fillFrom(); changed();
+  };
   $('corner').onchange = () => { cfg.corner = $('corner').value; fillFrom(); changed(); }; $('from').onchange = () => { cfg.from = $('from').value; changed(); }; fillFrom();
   for (const r of document.querySelectorAll('input[name=fillMode]')) { r.checked = r.value === cfg.fill.mode; r.onchange = () => { if (r.checked) { cfg.fill.mode = r.value; changed(); } }; }
   shows.push(hexField('f1', 'f1T', () => cfg.fill.c1, v => { cfg.fill.c1 = v; }), hexField('f2', 'f2T', () => cfg.fill.c2, v => { cfg.fill.c2 = v; }), hexField('pBg', 'pBgT', () => cfg.panelBg, v => { cfg.panelBg = v; }),
@@ -248,6 +287,12 @@ function bind() {
   pick('qrFile', 800, true, src => { cfg.content.qrImage = src; cfg.content.url = ''; $('qrUrl').value = ''; });
   pick('imgFile', 1400, false, src => { cfg.content.image = src; });
   $('vidFile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { await addVideo(f); } catch (err) { $('warn').textContent = `Nem olvasható videó: ${f.name}`; } showKind(); changed(); };
+  $('xqr').checked = !!cfg.xqr; $('xqr').onchange = () => { cfg.xqr = $('xqr').checked; showKind(); changed(); };
+  num('qh', () => cfg.qh, v => { cfg.qh = v; }, 40, 800);
+  $('xqrUrl').value = cfg.content.xurl || ''; $('xqrMake').onclick = makeXqr; $('xqrUrl').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); makeXqr(); } };
+  pick('xqrFile', 800, true, src => { cfg.content.xqrImage = src; cfg.content.xurl = ''; $('xqrUrl').value = ''; });
+  $('clearXqr').onclick = () => { cfg.content.xqrImage = null; cfg.content.xurl = ''; $('xqrUrl').value = ''; changed(); };
+  $('order').value = ['first', 'last'].includes(cfg.order) ? cfg.order : 'auto'; $('order').onchange = () => { cfg.order = $('order').value; changed(); };
   $('qrUrl').value = cfg.content.url || ''; $('qrMake').onclick = makeQr; $('qrUrl').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); makeQr(); } };
   $('clearContent').onclick = () => { const k = cfg.content.kind; if (k === 'video') dropVideo(); else if (k === 'image') cfg.content.image = null; else { cfg.content.qrImage = null; cfg.content.url = ''; $('qrUrl').value = ''; } changed(); };
   $('clearTitleImg').onclick = () => { cfg.title.image = null; changed(); };
@@ -265,6 +310,7 @@ function bind() {
   for (const b of boxes) { if (b.dataset.key in mem) b.open = !!mem[b.dataset.key]; b.ontoggle = keep; }
   $('openAll').onclick = () => { boxes.forEach(b => { b.open = true; }); keep(); };
   $('closeAll').onclick = () => { boxes.forEach(b => { b.open = false; }); keep(); };
+  bindSize();
   showKind(); updateStatus();
 }
 

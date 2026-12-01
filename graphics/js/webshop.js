@@ -1,10 +1,11 @@
 // Webshop insert: editor + preview + export (page graphics/webshop.html). Everything on the picture can be swapped: the title plate (text or image),
 // the QR code (image) and the slides on the phone (photos AND short videos). The animation itself is graphics/js/webshop-anim.js (a pure function of time).
-import { WEBSHOP_DEFAULTS, stateAt, timeline, columnLayout, baseSeconds, slideFit, migrateSizes, rgba, objSize, BASE } from './webshop-anim.js';
+import { WEBSHOP_DEFAULTS, stateAt, timeline, columnLayout, baseSeconds, slideFit, migrateSizes, rgba, normHex, outSize, OUT_PRESETS, objSize, BASE } from './webshop-anim.js';
 import { loadFonts, FONT_FAMILIES } from './engine.js';
 import qrcode from '../vendor/qrcode-generator.mjs';
 
-const W = 1920, H = 1080, KEY = { magenta: '#ff00ff', green: '#00b140' };
+let W = 1920, H = 1080; // the size of the output picture (applySize)
+const KEY = { magenta: '#ff00ff', green: '#00b140' };
 const STORE = 'nbia.webshop.v1', MAX_VIDEO_MB = 80;
 const $ = id => document.getElementById(id);
 const canvas = $('c');
@@ -212,9 +213,9 @@ export function drawFrame(target, time, c, bg) {
     if (bg) { ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); }
     const st = stateAt(time, c), s = (+c.scale || 100) / 100, cx = +c.x, top = +c.y, L = columnLayout(c);
     ctx.save(); ctx.translate(cx, top); ctx.scale(s, s); ctx.translate(-cx, -top); // the whole column is scaled about its top-centre point
-    ctx.save(); ctx.translate(cx + st.plate.dx, L.plateTop); ctx.globalAlpha = st.plate.a; plate(c, L.plate.w, L.plate.h); ctx.restore();
-    ctx.save(); ctx.translate(cx, L.qrTop + st.qr.dy); ctx.globalAlpha = st.qr.a; qr(c, L.qr.w, L.qr.h); ctx.restore();
-    phone(cx, L.phoneCy, c, st);
+    if (c.plateShow !== false) { ctx.save(); ctx.translate(cx + st.plate.dx, L.plateTop); ctx.globalAlpha = st.plate.a; plate(c, L.plate.w, L.plate.h); ctx.restore(); }
+    if (c.qrShow !== false) { ctx.save(); ctx.translate(cx, L.qrTop + st.qr.dy); ctx.globalAlpha = st.qr.a; qr(c, L.qr.w, L.qr.h); ctx.restore(); }
+    if (c.phoneShow !== false) phone(cx, L.phoneCy, c, st);
     ctx.restore();
     for (const [id, v] of vids) if (!used.has(id)) { // a video that is not on screen does not keep playing and waits on its first frame, ready for its next turn
       if (!v.el.paused) v.el.pause();
@@ -235,6 +236,25 @@ function tick(now) {
   if (playing && last) { t += (now - last) / 1000; const total = timeline(cfg).total; if (t >= total) t -= total; driving = true; paint(); }
   else if (!recording) driving = false;
   last = now; requestAnimationFrame(tick);
+}
+
+// ───────────────────────── output size (the whole picture: 16:9, 9:16, 4:5 …) ─────────────────────────
+/** Makes the preview canvas, the export canvas and the preview frame the size of the chosen output picture. */
+function applySize() {
+  ({ w: W, h: H } = outSize(cfg));
+  for (const c of [canvas, off]) { if (c.width !== W) c.width = W; if (c.height !== H) c.height = H; }
+  const st = $('stage'); st.style.aspectRatio = `${W} / ${H}`; st.style.width = `min(100%, 960px, calc(72vh * ${W / H}))`; // a tall picture is shown smaller so that it fits the window
+}
+function bindSize() {
+  const sel = $('outPreset'); sel.innerHTML = OUT_PRESETS.map(p => `<option value="${p.id}">${p.label}</option>`).join('') + '<option value="custom">Egyéni méret</option>';
+  const show = force => {
+    const { w, h } = outSize(cfg), m = OUT_PRESETS.find(p => p.w === w && p.h === h); sel.value = m ? m.id : 'custom';
+    for (const [id, v] of [['outW', w], ['outH', h]]) { const el = $(id); if (force || document.activeElement !== el) el.value = v; }
+    $('outInfo').textContent = `Most: ${w} × ${h} px (${(w / h).toFixed(3)} : 1).`;
+  };
+  sel.onchange = () => { const p = OUT_PRESETS.find(q => q.id === sel.value); if (p) { cfg.outW = p.w; cfg.outH = p.h; } applySize(); save(); show(true); updateStatus(); paint(); };
+  for (const [id, key] of [['outW', 'outW'], ['outH', 'outH']]) $(id).oninput = () => { const v = parseFloat($(id).value); if (v > 0) { cfg[key] = v; applySize(); save(); show(); paint(); } };
+  show(); applySize();
 }
 
 // ───────────────────────── editor ─────────────────────────
@@ -339,11 +359,19 @@ function renderSlideList() {
     wrap.appendChild(adj); box.appendChild(wrap);
   });
 }
+/** A colour picker and a typed hex field (3 or 6 digits) kept in step; a wrong code is marked red and the previous colour stays. */
+function hexPair(idC, get, set) {
+  const c = $(idC), tx = $(idC + 'T'), v0 = normHex(get()) || '#000000'; c.value = v0; tx.value = v0; tx.classList.remove('bad');
+  c.oninput = () => { set(c.value); tx.value = c.value; tx.classList.remove('bad'); save(); paint(); };
+  tx.oninput = () => { const h = normHex(tx.value); if (h) { set(h); c.value = h; tx.classList.remove('bad'); save(); paint(); } else tx.classList.add('bad'); };
+}
 function bind() {
-  const blank0 = k => k === 'total' || k === 'videoMax'; // 0 = automatic / the whole video: shown as an empty field
+  const blank0 = k => ['total', 'videoMax', 'plateOn', 'plateOff', 'qrOn', 'qrOff'].includes(k); // 0 = automatic / the whole video: shown as an empty field
   const num = (id, key, min, max) => { const el = $(id); el.value = cfg[key] || (blank0(key) ? '' : cfg[key]); el.oninput = () => { const v = el.value === '' && blank0(key) ? 0 : +el.value; if (Number.isFinite(v)) { cfg[key] = v === 0 && blank0(key) ? 0 : Math.max(min, Math.min(max, v)); changed(); } }; };
-  num('px', 'x', 0, W); num('py', 'y', 0, H); num('scale', 'scale', 20, 300); num('hold', 'hold', 0.5, 30); num('fade', 'fade', 0, 5);
+  num('px', 'x', -1000, 8000); num('py', 'y', -1000, 8000); num('scale', 'scale', 20, 300); num('hold', 'hold', 0.5, 30); num('fade', 'fade', 0, 5);
   num('videoMax', 'videoMax', 1, 120); num('total', 'total', 3, 600);
+  for (const k of ['plate', 'qr']) { num(k + 'On', k + 'On', 0, 600); num(k + 'Off', k + 'Off', 0.1, 600); }
+  for (const k of ['plate', 'qr', 'phone']) { const el = $(k + 'Show'); el.checked = cfg[k + 'Show'] !== false; el.onchange = () => { cfg[k + 'Show'] = el.checked; changed(); }; }
   for (const o of OBJ) {
     const put = (key, v) => { cfg[key] = Math.round(lim(v) * 10) / 10; };
     // 'arányos' tick: the other side follows with the ratio the box had when the field was entered (so typing 4, 48, 480 does not distort it)
@@ -353,7 +381,7 @@ function bind() {
     $(o.h).oninput = () => { const v = parseFloat($(o.h).value); if (v > 0) { put(o.k + 'H', v); if (cfg[o.lock]) put(o.k + 'W', v / ratio); changed(); } };
     $(o.dy).value = cfg[o.dy] || ''; $(o.dy).oninput = () => { const v = parseFloat($(o.dy).value); cfg[o.dy] = Number.isFinite(v) ? Math.max(-2000, Math.min(2000, v)) : 0; changed(); };
     $(o.lock).checked = !!cfg[o.lock]; $(o.lock).onchange = () => { cfg[o.lock] = $(o.lock).checked; save(); };
-    $(o.bg).value = cfg[o.bg]; $(o.bg).oninput = () => { cfg[o.bg] = $(o.bg).value; save(); paint(); };
+    hexPair(o.bg, () => cfg[o.bg], v => { cfg[o.bg] = v; });
     $(o.a).value = cfg[o.a]; $(o.a).oninput = () => { const v = parseFloat($(o.a).value); cfg[o.a] = Number.isFinite(v) ? Math.max(0, Math.min(100, v)) : 100; save(); paint(); };
     if (o.border) { $(o.border).checked = cfg[o.border] !== false; $(o.border).onchange = () => { cfg[o.border] = $(o.border).checked; save(); paint(); }; }
   }
@@ -361,7 +389,8 @@ function bind() {
   syncPx();
   $('motion').value = cfg.motion === 'slide' ? 'slide' : 'rotate'; $('motion').onchange = () => { cfg.motion = $('motion').value; changed(); };
   $('tilt').checked = cfg.tilt !== false; $('tilt').onchange = () => { cfg.tilt = $('tilt').checked; changed(); };
-  for (const [id, k] of [['line1', 'line1'], ['line2', 'line2'], ['c1', 'c1'], ['c2', 'c2']]) { const el = $(id); el.value = cfg.title[k]; el.oninput = () => { cfg.title[k] = el.value; changed(); }; }
+  for (const k of ['line1', 'line2']) { const el = $(k); el.value = cfg.title[k]; el.oninput = () => { cfg.title[k] = el.value; changed(); }; }
+  for (const k of ['c1', 'c2']) hexPair(k, () => cfg.title[k], v => { cfg.title[k] = v; });
   for (const r of document.querySelectorAll('input[name=tMode]')) { r.checked = r.value === cfg.title.mode; r.onchange = () => { if (r.checked) { cfg.title.mode = r.value; changed(); } }; }
   const pick = (id, max, png, set) => { $(id).onchange = async e => { const fs = [...e.target.files]; e.target.value = ''; for (const f of fs) { try { await set(f, await readImage(f, max, png)); } catch (err) { $('warn').textContent = `Nem olvasható kép: ${f.name}`; } } changed(); }; };
   pick('titleImage', 900, true, (f, src) => { cfg.title.image = src; cfg.title.mode = 'image'; document.querySelector('input[name=tMode][value=image]').checked = true; });
@@ -393,6 +422,7 @@ function bind() {
   for (const b of boxes) { if (b.dataset.key in mem) b.open = !!mem[b.dataset.key]; b.ontoggle = keep; }
   $('openAll').onclick = () => { boxes.forEach(b => { b.open = true; }); keep(); };
   $('closeAll').onclick = () => { boxes.forEach(b => { b.open = false; }); keep(); };
+  bindSize();
   renderSlideList(); updateStatus();
 }
 

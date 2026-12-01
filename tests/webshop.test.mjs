@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { WEBSHOP_DEFAULTS, stateAt, timeline, slots, T, OVERHEAD, columnLayout, baseSeconds, objSize, migrateSizes, rgba, BASE } from '../graphics/js/webshop-anim.js';
+import { WEBSHOP_DEFAULTS, stateAt, timeline, slots, T, OVERHEAD, columnLayout, baseSeconds, objSize, migrateSizes, rgba, normHex, outSize, OUT_PRESETS, slideDist, SLIDE_DIST, BASE } from '../graphics/js/webshop-anim.js';
 
 const cfg = (over = {}) => ({ ...JSON.parse(JSON.stringify(WEBSHOP_DEFAULTS)), ...over });
 const photos = n => Array.from({ length: n }, (_, i) => ({ src: 'x' + i }));
@@ -154,4 +154,45 @@ test('webshop: every part can be moved up / down on its own, nothing else moves,
   const tall = columnLayout(cfg({ plateH: 200, qrDy: 40 })); assert.equal(tall.qrTop, columnLayout(cfg({ plateH: 200 })).qrTop + 40, 'the shift is on top of the re-stacked column');
   assert.equal(columnLayout(cfg({ plateDy: 'x' })).plateTop, base.plateTop, 'a silly number counts as 0');
   assert.equal(columnLayout(cfg({ plateDy: 99999 })).plateTop, base.plateTop + 2000, 'limited');
+});
+
+test('webshop: the plate and the QR tile each have their own appear / disappear second (the phone has none); blank = as before', () => {
+  const c0 = cfg({ photos: photos(3) }), tl = timeline(c0);
+  assert.ok(stateAt(2, c0).plate.a > 0.99 && stateAt(2, c0).qr.a > 0.99, 'default: both are there from the start');
+  assert.ok(stateAt(tl.outEnd + 0.5, c0).plate.a < 0.4, 'and leave at the natural end');
+  const c = cfg({ photos: photos(3), qrOn: 3, qrOff: 5, plateOff: 4 });
+  assert.equal(stateAt(1, c).qr.a, 0, 'the QR tile is not there before its second'); assert.ok(stateAt(1, c).plate.a > 0.99, 'the plate is');
+  assert.ok(stateAt(3 + T.qrDelay + T.qrIn + 0.01, c).qr.a > 0.99, 'the QR tile has come in after its second (and its small delay)');
+  assert.ok(stateAt(4.5, c).qr.a > 0.99 && stateAt(5 + T.plateOut + 0.01, c).qr.a === 0, 'it fades out from its off second');
+  assert.ok(stateAt(3.9, c).plate.a > 0.99 && stateAt(4 + T.plateOut + 0.01, c).plate.a === 0, 'the plate has its own off second');
+  assert.ok(stateAt(2, c).phone.a === 1 || stateAt(2, c).phone.a === 0, 'the phone is unaffected: it follows its own timeline');
+  assert.deepEqual(stateAt(tl.showStart + 1, c).phone, stateAt(tl.showStart + 1, c0).phone, 'the timers do not touch the phone');
+  assert.equal(timeline(c).total, tl.total, 'and not the length of the loop');
+  const late = stateAt(0.2, cfg({ plateOn: 2 })).plate; assert.equal(late.a, 0, 'a late plate is not on screen yet'); assert.ok(late.dx < 0, 'and waits outside to slide in');
+  assert.equal(stateAt(3, cfg({ qrOn: 'x', qrOff: -4 })).qr.a > 0.99, true, 'silly numbers count as blank');
+});
+test('webshop: the typed hex colours – short and long form, anything else is refused', () => {
+  assert.equal(normHex('#A3191F'), '#a3191f'); assert.equal(normHex('0af'), '#00aaff');
+  for (const bad of ['', '#12', 'blue', '#gggggg', null]) assert.equal(normHex(bad), null);
+});
+test('webshop: the new settings have defaults that change nothing', () => {
+  assert.equal(WEBSHOP_DEFAULTS.plateShow, true); assert.equal(WEBSHOP_DEFAULTS.qrShow, true); assert.equal(WEBSHOP_DEFAULTS.phoneShow, true);
+  assert.deepEqual([WEBSHOP_DEFAULTS.plateOn, WEBSHOP_DEFAULTS.plateOff, WEBSHOP_DEFAULTS.qrOn, WEBSHOP_DEFAULTS.qrOff], [0, 0, 0, 0]);
+});
+
+test('output size: presets for the usual ratios, custom sizes are limited and made even, the default is the broadcast picture', () => {
+  assert.deepEqual(outSize({}), { w: 1920, h: 1080 }); assert.deepEqual(outSize(cfg({})), { w: 1920, h: 1080 });
+  const by = id => OUT_PRESETS.find(p => p.id === id);
+  for (const [id, a, b] of [['16:9', 16, 9], ['9:16', 9, 16], ['4:5', 4, 5], ['1:1', 1, 1], ['4:3', 4, 3], ['3:4', 3, 4]]) assert.ok(Math.abs(by(id).w / by(id).h - a / b) < 1e-9, id + ' really has that ratio');
+  assert.deepEqual(outSize({ outW: by('9:16').w, outH: by('9:16').h }), { w: 1080, h: 1920 });
+  assert.deepEqual(outSize({ outW: 1001, outH: 501 }), { w: 1000, h: 500 }, 'odd numbers are made even (video encoders need even sizes)');
+  assert.deepEqual(outSize({ outW: 50, outH: 99999 }), { w: 200, h: 4096 }, 'limited to 200–4096');
+  assert.deepEqual(outSize({ outW: 'x', outH: -3 }), { w: 1920, h: 1080 }, 'a silly number counts as the default');
+  for (const p of OUT_PRESETS) assert.ok(p.w % 2 === 0 && p.h % 2 === 0 && p.w <= 1920 && p.h <= 1920, p.id + ' is encoder friendly');
+});
+test('output size: on a taller picture the sliding phone really leaves the picture', () => {
+  assert.equal(slideDist(cfg({})), SLIDE_DIST, 'the usual picture: the sample\'s distance');
+  const tall = cfg({ outW: 1080, outH: 1920, motion: 'slide', photos: photos(2) }), tl = timeline(tall), L = columnLayout(tall), top = L.phoneCy - L.phone.h / 2;
+  assert.ok(top + slideDist(tall) >= 1920, 'below the bottom edge of the 1080 × 1920 picture');
+  assert.ok(top + stateAt(tl.phoneStart + 0.001, tall).phone.dy >= 1920 - 1, 'at the moment it appears it is still outside');
 });

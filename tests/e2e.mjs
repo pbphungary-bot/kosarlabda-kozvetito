@@ -2031,12 +2031,101 @@ try {
     await wp.fill('#scale', '50');
     await wp.waitForFunction(() => Math.abs(window.__corner.layout().w - 150) < 0.01, null, { timeout: 15000 });
     assert.equal((await px(3, 60, 1030))[3] > 0 || (await px(3, 60, 1035))[3] > 0, true, 'the bottom-left corner stays on its margin when scaled'); await wp.fill('#scale', '100');
+    // free placement: the middle point of the box in px, any of the four edges to come in from
+    assert.equal(await wp.isVisible('#cx'), false, 'the X / Y fields are hidden while the box is in a corner');
+    const before = await wp.evaluate(() => { const L = window.__corner.layout(); return [Math.round(L.x + L.w / 2), Math.round(L.y + L.h / 2)]; });
+    await wp.check('#free');
+    assert.equal(await wp.isVisible('#cx'), true); assert.equal(await wp.isVisible('#mx'), false, 'a free box has no margins'); assert.equal(await wp.isVisible('#corner'), false, 'and no corner');
+    assert.deepEqual(await wp.evaluate(() => [...document.querySelectorAll('#from option')].map(o => o.value)), ['left', 'right', 'top', 'bottom'], 'any of the four edges');
+    assert.deepEqual(await wp.evaluate(() => [window.__corner.config().cx, window.__corner.config().cy]), before, 'it starts where the box was (the middle of the box in its corner)');
+    await wp.fill('#cx', '960'); await wp.fill('#cy', '540'); await wp.selectOption('#from', 'right');
+    await wp.waitForFunction(() => window.__corner.config().cx === 960 && window.__corner.config().cy === 540 && window.__corner.config().from === 'right', null, { timeout: 15000 });
+    const Lf = await wp.evaluate(() => window.__corner.layout()); assert.deepEqual([Lf.x + Lf.w / 2, Lf.y + Lf.h / 2], [960, 540], 'the middle point of the box is (960, 540)');
+    assert.equal((await px(3, Lf.x + 4, Lf.y + 3))[3], 255, 'the headline bar sits in the middle of the picture'); assert.equal((await px(3, 60, 690))[3], 0, 'and not in the corner');
+    await wp.fill('#cx', '500'); await wp.fill('#cy', '300');
+    await wp.waitForFunction(() => window.__corner.config().cx === 500 && window.__corner.config().cy === 300, null, { timeout: 15000 });
+    const L2 = await wp.evaluate(() => window.__corner.layout()); assert.deepEqual([L2.x + L2.w / 2, L2.y + L2.h / 2], [500, 300]);
+    await wp.uncheck('#free'); assert.equal(await wp.isVisible('#corner'), true, 'back to the corner placement');
+    assert.equal(await wp.inputValue('#from'), 'left', 'a side that fits the corner');
+    assert.equal((await px(3, 60, 690))[3], 255, 'the box is back in the bottom-left corner');
+    await wp.check('#free'); await wp.fill('#cx', '700'); await wp.fill('#cy', '400');
+    await wp.waitForFunction(() => window.__corner.config().cx === 700, null, { timeout: 15000 });
     // the settings survive a reload
     await wp.waitForFunction(() => { try { return JSON.parse(localStorage.getItem('nbia.corner.v1')).fill.mode === 'gradient'; } catch (e) { return false; } }, null, { timeout: 15000 });
     await wp.reload(); await wp.waitForFunction(() => window.__corner && window.__corner.ready, null, { timeout: 30000 });
     const kept = await wp.evaluate(() => { const c = window.__corner.config(); return [c.fill.mode, c.fill.c2, !!c.content.qrImage, c.corner]; });
     assert.deepEqual(kept, ['gradient', '#0000ff', true, 'bl']);
+    assert.deepEqual(await wp.evaluate(() => { const c = window.__corner.config(); return [c.free, c.cx, c.cy]; }), [true, 700, 400], 'the free position survives a reload');
     await wp.click('#reset'); await wctx.close();
+  });
+
+  await check('Corner insert: an optional extra QR code between headline and picture / video, and the order flips (picture, QR, text) when it comes in from the top', async () => {
+    const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
+    const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/corner.html`);
+    await wp.waitForFunction(() => window.__corner && window.__corner.ready, null, { timeout: 30000 });
+    assert.equal(await wp.isVisible('#xqr'), false, 'a QR-code panel has no extra QR code to add');
+    await wp.check('input[name=kind][value=image]'); assert.equal(await wp.isVisible('#xqr'), true);
+    await wp.setInputFiles('#imgFile', path.join(ROOT, 'tests/fixtures/img/extra-photo.jpg'));
+    await wp.waitForFunction(() => !!window.__corner.config().content.image, null, { timeout: 15000 });
+    const L0 = await wp.evaluate(() => window.__corner.layout()); assert.equal(L0.qrPanel, null, 'off by default');
+    assert.equal(await wp.isVisible('#xqrUrl'), false, 'the fields appear when it is ticked');
+    await wp.check('#xqr'); assert.equal(await wp.isVisible('#xqrUrl'), true);
+    const L1 = await wp.evaluate(() => window.__corner.layout());
+    assert.equal(L1.h, L0.h + 170, 'the box grows by the extra QR panel'); assert.ok(L1.head.y < L1.qrPanel.y && L1.qrPanel.y < L1.panel.y, 'headline, QR code, picture from top to bottom');
+    assert.equal(await wp.inputValue('#hPx'), String(Math.round(L1.h)), 'the height field is headline + panel + QR panel');
+    await wp.fill('#xqrUrl', 'https://example.com/extra'); await wp.press('#xqrUrl', 'Enter');
+    await wp.waitForFunction(() => !!window.__corner.config().content.xqrImage && window.__corner.config().content.xurl === 'https://example.com/extra', null, { timeout: 15000 });
+    const darkIn = r => { const g = window.__corner.draw(3, null).getContext('2d'); let n = 0; for (let y = Math.round(r.y); y < r.y + r.h; y += 3) for (let x = Math.round(r.x); x < r.x + r.w; x += 3) { const d = g.getImageData(x, y, 1, 1).data; if (d[0] < 60 && d[1] < 60 && d[2] < 60 && d[3] === 255) n++; } return n; };
+    await wp.waitForFunction(`(${darkIn.toString()})(${JSON.stringify(L1.qrPanel)}) > 30`, null, { timeout: 15000 }); // decoded asynchronously
+    // the QR panel can be made taller / shorter
+    await wp.fill('#qh', '250'); await wp.waitForFunction(() => window.__corner.layout().qh === 250, null, { timeout: 15000 });
+    // from the top the order flips: picture / video, extra QR, text from top to bottom
+    await wp.selectOption('#corner', 'tr'); await wp.selectOption('#from', 'top');
+    await wp.waitForFunction(() => window.__corner.config().corner === 'tr' && window.__corner.config().from === 'top', null, { timeout: 15000 });
+    const F = await wp.evaluate(() => window.__corner.layout());
+    assert.equal(F.flip, true); assert.ok(F.panel.y < F.qrPanel.y && F.qrPanel.y < F.head.y, 'picture, QR code, text from top to bottom'); assert.equal(F.head.y + F.head.h, F.y + F.h, 'the text is at the bottom of the box');
+    // the text is dark-on-colour at the bottom: the box colour pixel at the bottom edge, the white panel at the top
+    const px = (t, x, y) => wp.evaluate(([t, x, y]) => Array.from(window.__corner.draw(t, null).getContext('2d').getImageData(x, y, 1, 1).data), [t, x, y]);
+    assert.deepEqual((await px(3, F.x + 3, F.y + F.h - 3)).slice(0, 3), [0x1c, 0x2b, 0xb8], 'the coloured headline bar is at the bottom');
+    assert.deepEqual((await px(3, F.x + F.w / 2, F.y + F.pad / 2)).slice(0, 3), [0x1c, 0x2b, 0xb8], 'a thin frame of the box colour runs along the top');
+    // the order can be forced either way
+    await wp.selectOption('#order', 'first'); assert.equal(await wp.evaluate(() => window.__corner.layout().flip), false, 'text first even from the top');
+    await wp.selectOption('#order', 'last'); await wp.selectOption('#corner', 'bl'); await wp.selectOption('#from', 'left');
+    assert.equal(await wp.evaluate(() => window.__corner.layout().flip), true, 'text last even from the side');
+    await wp.selectOption('#order', 'auto'); assert.equal(await wp.evaluate(() => window.__corner.layout().flip), false, 'automatic: from the side the text is on top');
+    // while the panel unrolls it grows out of the headline (upward when the text is last)
+    await wp.selectOption('#corner', 'tl'); await wp.selectOption('#from', 'top');
+    const Fl = await wp.evaluate(() => window.__corner.layout()), tl = await wp.evaluate(() => window.__corner.timeline());
+    const midT = tl.wipeEnd + 0.225; // half way through the unroll
+    const above = await px(midT, Fl.x + Fl.w / 2, Fl.y + 8), near = await px(midT, Fl.x + Fl.w / 2, Fl.y + Fl.h - Fl.hh - 8);
+    assert.equal(above[3], 0, 'the far end of the body is not unrolled yet'); assert.equal(near[3], 255, 'the part next to the headline is');
+    await wp.click('#reset'); await wctx.close();
+  });
+
+  await check('Corner insert: the output picture can be any ratio – corners follow it, PNG frame has the size', async () => {
+    const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 }, acceptDownloads: true }));
+    const wp = await wctx.newPage(); wp.on('dialog', d => d.accept()); await wp.goto(`${URL}/graphics/corner.html`);
+    await wp.waitForFunction(() => window.__corner && window.__corner.ready, null, { timeout: 30000 });
+    await wp.click('#openAll');
+    const px = (t, x, y) => wp.evaluate(([t, x, y]) => Array.from(window.__corner.draw(t, null).getContext('2d').getImageData(x, y, 1, 1).data), [t, x, y]);
+    assert.equal(await wp.evaluate(() => [window.__corner.draw(3, null).width, window.__corner.draw(3, null).height].join('x')), '1920x1080');
+    await wp.selectOption('#outPreset', '4:5');
+    await wp.waitForFunction(() => document.getElementById('c').width === 1080 && document.getElementById('c').height === 1350, null, { timeout: 15000 });
+    const L = await wp.evaluate(() => window.__corner.layout());
+    assert.equal(L.y + L.h, 1350 - 40, 'the bottom-left box sits on the bottom margin of the 4:5 picture');
+    assert.equal((await px(3, 60, 1350 - 60))[3], 255, 'and is drawn there'); assert.equal((await px(3, 60, 600))[3], 0);
+    await wp.selectOption('#outPreset', '9:16'); await wp.selectOption('#corner', 'tr');
+    await wp.waitForFunction(() => document.getElementById('c').height === 1920 && window.__corner.config().corner === 'tr', null, { timeout: 15000 });
+    const R = await wp.evaluate(() => window.__corner.layout()); assert.equal(R.x + R.w, 1080 - 40, 'top-right of a 9:16 picture'); assert.equal((await px(3, 1030, 60))[3], 255, 'drawn in the top-right corner'); assert.equal((await px(3, 1070, 60))[3], 0, 'the margin to the right is empty');
+    await wp.check('#free'); const F = await wp.evaluate(() => window.__corner.layout());
+    await wp.fill('#cx', '540'); await wp.fill('#cy', '1700');
+    await wp.waitForFunction(() => window.__corner.config().cy === 1700, null, { timeout: 15000 });
+    const F2 = await wp.evaluate(() => window.__corner.layout()); assert.deepEqual([F2.x + F2.w / 2, F2.y + F2.h / 2], [540, 1700], 'a free point far down the tall picture');
+    assert.equal((await px(3, 540, 1700))[3], 255);
+    const [png] = await Promise.all([wp.waitForEvent('download', { timeout: 30000 }), wp.click('#png')]);
+    const pf = path.join(out, 'corner-916.png'); await png.saveAs(pf); const b = readFileSync(pf); assert.deepEqual([b.readUInt32BE(16), b.readUInt32BE(20)], [1080, 1920], 'the PNG is 1080 × 1920');
+    await wp.click('#reset'); await wp.waitForFunction(() => document.getElementById('c').width === 1920, null, { timeout: 15000 });
+    await wctx.close();
   });
 
   await check('Corner insert: in real time a video waits on its first frame while the box opens, plays when it is open and holds its last frame while it rolls up', async () => {
@@ -2059,6 +2148,82 @@ try {
     const rolling = inPh(tl.showEnd + 0.05, tl.rollEnd).filter(r => r.unroll > 0.05); assert.ok(rolling.length > 3, 'samples while the panel rolls up');
     assert.ok(rolling.every(r => r.ct > vdur - 0.12), `last frame held while it rolls up (vdur ${vdur}, ${JSON.stringify(rolling.filter(r => !(r.ct > vdur - 0.12)).slice(0, 2))})`);
     await wp.click('#reset'); await wctx.close();
+  });
+
+  await check('Webshop insert: typed hex colours, hide an object, appear / disappear seconds for the plate and the QR tile', async () => {
+    const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
+    const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/webshop.html`);
+    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
+    const px = (t, x, y) => wp.evaluate(([t, x, y]) => Array.from(window.__webshop.draw(t, null).getContext('2d').getImageData(x, y, 1, 1).data), [t, x, y]);
+    // typed hex colours next to every colour picker
+    await wp.fill('#plateBgT', '#ff0000');
+    await wp.waitForFunction(() => window.__webshop.config().plateBg === '#ff0000', null, { timeout: 15000 });
+    const red = await px(3, 80, 172); assert.ok(red[0] > 240 && red[1] < 15 && red[2] < 15, `the plate is red (${red})`);
+    await wp.fill('#plateBgT', '#12'); assert.equal(await wp.evaluate(() => document.getElementById('plateBgT').classList.contains('bad')), true, 'a wrong code is marked'); assert.equal(await wp.evaluate(() => window.__webshop.config().plateBg), '#ff0000', 'the previous colour stays');
+    await wp.fill('#plateBgT', '#00f'); await wp.waitForFunction(() => window.__webshop.config().plateBg === '#0000ff', null, { timeout: 15000 });
+    await wp.fill('#qrBgT', '#123456'); await wp.fill('#screenBgT', '#abcdef'); await wp.fill('#c1T', '#00ff00'); await wp.fill('#c2T', '#ff00ff');
+    await wp.waitForFunction(() => { const c = window.__webshop.config(); return c.qrBg === '#123456' && c.screenBg === '#abcdef' && c.title.c1 === '#00ff00' && c.title.c2 === '#ff00ff'; }, null, { timeout: 15000 });
+    assert.equal(await wp.inputValue('#qrBg'), '#123456', 'the picker follows the typed code');
+    await wp.fill('#plateBgT', '#ffffff'); await wp.fill('#qrBgT', '#ffffff');
+    await wp.waitForFunction(() => window.__webshop.config().plateBg === '#ffffff' && window.__webshop.config().qrBg === '#ffffff', null, { timeout: 15000 });
+    // hide an object: it is gone, the others do not move
+    assert.equal((await px(3, 244, 222))[3], 255); assert.equal((await px(3, 244, 310))[3], 255);
+    await wp.uncheck('#plateShow'); await wp.waitForFunction(() => window.__webshop.config().plateShow === false, null, { timeout: 15000 });
+    assert.equal((await px(3, 244, 222))[3], 0, 'the hidden plate is not drawn'); assert.equal((await px(3, 244, 310))[3], 255, 'the QR tile stays where it was');
+    await wp.check('#plateShow'); await wp.uncheck('#qrShow');
+    assert.equal((await px(3, 244, 310))[3], 0, 'the QR tile can be hidden too'); assert.equal((await px(3, 244, 222))[3], 255);
+    await wp.uncheck('#phoneShow'); const phoneOn = async () => (await px(3, 244, 768))[3]; await wp.waitForFunction(() => window.__webshop.config().phoneShow === false, null, { timeout: 15000 });
+    assert.equal(await phoneOn(), 0, 'the phone can be hidden'); await wp.check('#phoneShow'); await wp.check('#qrShow');
+    await wp.waitForFunction(() => window.__webshop.config().phoneShow !== false && window.__webshop.config().qrShow !== false, null, { timeout: 15000 });
+    assert.equal(await phoneOn(), 255, 'and shown again');
+    // appear / disappear seconds for the QR tile
+    await wp.fill('#qrOn', '2'); await wp.fill('#qrOff', '4');
+    await wp.waitForFunction(() => window.__webshop.config().qrOn === 2 && window.__webshop.config().qrOff === 4, null, { timeout: 15000 });
+    assert.equal((await px(1, 244, 310))[3], 0, 'the QR tile is not there before its second'); assert.equal((await px(1, 244, 222))[3], 255, 'the plate is');
+    assert.equal((await px(3, 244, 310))[3], 255, 'it is there in between'); assert.equal((await px(4.6, 244, 310))[3], 0, 'and gone after its off second');
+    assert.equal((await px(4.6, 244, 222))[3], 255, 'the plate does not follow the QR tile\'s timer');
+    await wp.fill('#plateOff', '2.5'); await wp.waitForFunction(() => window.__webshop.config().plateOff === 2.5, null, { timeout: 15000 });
+    assert.equal((await px(3.5, 244, 222))[3], 0, 'the plate has its own off second');
+    // the settings survive a reload; emptying the fields brings the old behaviour back
+    await wp.reload(); await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 });
+    assert.deepEqual(await wp.evaluate(() => { const c = window.__webshop.config(); return [c.qrOn, c.qrOff, c.plateOff]; }), [2, 4, 2.5]);
+    await wp.click('#openAll'); await wp.fill('#qrOn', ''); await wp.fill('#qrOff', ''); await wp.fill('#plateOff', '');
+    await wp.waitForFunction(() => { const c = window.__webshop.config(); return c.qrOn === 0 && c.qrOff === 0 && c.plateOff === 0; }, null, { timeout: 15000 });
+    assert.equal((await px(4.6, 244, 310))[3], 255, 'blank = the whole loop again');
+    await wp.click('#reset'); await wctx.close();
+  });
+
+  await check('Webshop insert: the output picture can be any ratio (9:16, 4:5, 1:1 …) – preview, PNG frame, custom size, kept after a reload', async () => {
+    const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 }, acceptDownloads: true }));
+    const wp = await wctx.newPage(); wp.on('dialog', d => d.accept()); await wp.goto(`${URL}/graphics/webshop.html`);
+    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
+    const dims = () => wp.evaluate(() => { const c = document.getElementById('c'), o = window.__webshop.draw(3, null), r = document.getElementById('stage').getBoundingClientRect(); return [c.width, c.height, o.width, o.height, Math.round(r.width / r.height * 1000) / 1000]; });
+    assert.deepEqual(await dims(), [1920, 1080, 1920, 1080, 1.778], 'the broadcast picture by default');
+    assert.equal(await wp.inputValue('#outPreset'), '16:9');
+    await wp.selectOption('#outPreset', '9:16');
+    await wp.waitForFunction(() => document.getElementById('c').width === 1080 && document.getElementById('c').height === 1920, null, { timeout: 15000 });
+    const d916 = await dims(); assert.deepEqual(d916.slice(0, 4), [1080, 1920, 1080, 1920], 'preview and export canvas follow'); assert.ok(Math.abs(d916[4] - 0.5625) < 0.01, `the preview frame has the ratio (${d916[4]})`);
+    assert.match(await wp.textContent('#outInfo'), /1080 × 1920/); assert.equal(await wp.inputValue('#outW'), '1080'); assert.equal(await wp.inputValue('#outH'), '1920');
+    const bottom = await wp.evaluate(() => { const g = window.__webshop.draw(3, null).getContext('2d'); return [g.getImageData(244, 768, 1, 1).data[3], g.getImageData(540, 1800, 1, 1).data[3]]; });
+    assert.deepEqual(bottom, [255, 0], 'the objects are where they were (px), the rest of the tall picture is transparent');
+    await wp.selectOption('#outPreset', '4:5'); await wp.waitForFunction(() => document.getElementById('c').height === 1350, null, { timeout: 15000 });
+    assert.deepEqual((await dims()).slice(0, 4), [1080, 1350, 1080, 1350]);
+    // a PNG frame has the new size
+    const [png] = await Promise.all([wp.waitForEvent('download', { timeout: 30000 }), wp.click('#png')]);
+    const pf = path.join(out, 'webshop-45.png'); await png.saveAs(pf); const b = readFileSync(pf);
+    assert.deepEqual([b.readUInt32BE(16), b.readUInt32BE(20)], [1080, 1350], 'the PNG is 1080 × 1350');
+    // a custom size: odd numbers are made even, the preset shows "custom"
+    await wp.fill('#outW', '1001'); await wp.fill('#outH', '501');
+    await wp.waitForFunction(() => document.getElementById('c').width === 1000 && document.getElementById('c').height === 500, null, { timeout: 15000 });
+    assert.equal(await wp.inputValue('#outPreset'), 'custom');
+    await wp.selectOption('#outPreset', '1:1'); await wp.waitForFunction(() => document.getElementById('c').width === 1080 && document.getElementById('c').height === 1080, null, { timeout: 15000 });
+    assert.deepEqual(await wp.evaluate(() => [document.getElementById('outW').value, document.getElementById('outH').value]), ['1080', '1080'], 'the fields show the preset even when one of them was still focused');
+    await wp.waitForFunction(() => { try { const c = JSON.parse(localStorage.getItem('nbia.webshop.v1')); return c.outW === 1080 && c.outH === 1080; } catch (e) { return false; } }, null, { timeout: 15000 });
+    await wp.reload(); await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 });
+    assert.deepEqual((await dims()).slice(0, 4), [1080, 1080, 1080, 1080], 'the size is kept after a reload');
+    assert.equal(await wp.inputValue('#outPreset'), '1:1');
+    await wp.click('#reset'); await wp.waitForFunction(() => document.getElementById('c').width === 1920 && document.getElementById('c').height === 1080, null, { timeout: 15000 });
+    await wctx.close();
   });
 
   await check('Webshop insert: every picture can be fitted, zoomed and shifted on the phone screen', async () => {

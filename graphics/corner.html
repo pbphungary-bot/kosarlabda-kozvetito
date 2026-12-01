@@ -22,6 +22,7 @@
   .tools { display: flex; gap: 6px; margin: 0 0 10px; }
   .tools button { font-size: 12px; padding: 3px 9px; }
   .sticky { position: sticky; top: 10px; }
+  [hidden] { display: none !important; }
   .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
   .row label { display: inline-flex; flex-direction: row; gap: 6px; align-items: center; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -75,6 +76,14 @@
       </div>
       <div class="row" id="fitRow"><label>Illesztés <select id="fit"><option value="contain">Az egész kép látszik</option><option value="cover">Kitölti a panelt</option></select></label><button id="clearContent">Törlés</button></div>
       <div id="contentName" class="hint"></div>
+      <div id="xqrBox">
+        <div class="row"><label class="chk" title="A címsor és a kép / videó közé egy második panel kerül QR-kóddal"><input type="checkbox" id="xqr"> Extra QR-kód a címsor és a kép / videó között</label></div>
+        <div id="xqrFields" hidden>
+          <div class="qrmake"><input type="text" id="xqrUrl" placeholder="Link – ebből készül az extra QR-kód" autocomplete="off" spellcheck="false"><button type="button" id="xqrMake" class="primary">QR-kód készítése</button></div>
+          <div class="row"><label>vagy kész QR-kód képe <input type="file" id="xqrFile" accept="image/*"></label><button id="clearXqr">Törlés</button></div>
+          <div class="row"><label>az extra QR panel magassága px <input type="number" id="qh" min="40" max="800" step="10"></label></div>
+        </div>
+      </div>
     </details>
     <details class="box" data-key="color" open>
       <summary><h2>Doboz színe</h2></summary>
@@ -90,15 +99,25 @@
       <div class="row"><label>Az egész mérete % <input type="number" id="scale" min="10" max="500" step="5"></label></div>
       <div class="row"><label>szélesség px <input type="number" id="wPx" step="10"></label><label>magasság px <input type="number" id="hPx" step="10"></label><label class="chk" title="Ha be van jelölve, a szélesség vagy a magasság átírásakor a másik is arányosan változik"><input type="checkbox" id="lock"> arányos</label></div>
       <div class="row"><label>címsor magassága px <input type="number" id="hhPx" step="5"></label><label>keret a panel körül px <input type="number" id="pad" min="0" max="60" step="1"></label><label>lekerekítés px <input type="number" id="radius" min="0" max="80" step="2"></label></div>
-      <small class="hint">A szélesség és a magasság alapból külön állítható; az <b>arányos</b> jelölővel a másik is követi. A magasság = címsor + panel. Az <b>Az egész mérete %</b> mindent együtt méretez a sarok körül.</small>
+      <small class="hint">A szélesség és a magasság alapból külön állítható; az <b>arányos</b> jelölővel a másik is követi. A magasság = címsor + panel (+ az extra QR panel). Az <b>Az egész mérete %</b> mindent együtt méretez a sarok körül.</small>
     </details>
     <details class="box" data-key="place" open>
       <summary><h2>Hely és mozgás</h2></summary>
-      <div class="row"><label>Sarok <select id="corner"><option value="bl">Bal alsó</option><option value="br">Jobb alsó</option><option value="tl">Bal felső</option><option value="tr">Jobb felső</option></select></label>
-        <label>Honnan jön be <select id="from"></select></label></div>
-      <div class="row"><label>távolság a széltől px <input type="number" id="mx" step="5"></label><label>a másik szélről px <input type="number" id="my" step="5"></label></div>
+      <div class="row"><label class="chk" title="Bekapcsolva a doboz bárhová tehető: megadod a közepének X és Y helyét (px, a kimeneti képen)"><input type="checkbox" id="free"> Szabad elhelyezés (a közepe X, Y px)</label></div>
+      <div class="row" id="cornerRow"><label>Sarok <select id="corner"><option value="bl">Bal alsó</option><option value="br">Jobb alsó</option><option value="tl">Bal felső</option><option value="tr">Jobb felső</option></select></label></div>
+      <div class="row" id="marginRow"><label>távolság a széltől px <input type="number" id="mx" step="5"></label><label>a másik szélről px <input type="number" id="my" step="5"></label></div>
+      <div class="row" id="freeRow"><label>X (a közepe) px <input type="number" id="cx" step="5"></label><label>Y (a közepe) px <input type="number" id="cy" step="5"></label></div>
+      <div class="row"><label>Honnan jön be <select id="from"></select></label></div>
+      <div class="row"><label>A szöveg helye <select id="order"><option value="auto">Automatikus (felülről bejövőnél alul)</option><option value="first">Fent (utána az extra QR, a kép / videó)</option><option value="last">Lent (felül a kép / videó, aztán az extra QR)</option></select></label></div>
       <div class="row"><label>Nyitva marad (mp) <input type="number" id="hold" step="0.5" min="0.5" placeholder="auto"></label></div>
       <small class="hint" id="lenInfo"></small>
+    </details>
+    <details class="box" data-key="canvas">
+      <summary><h2>Kimeneti méret (képarány)</h2></summary>
+      <div class="row"><label>Képarány <select id="outPreset"></select></label></div>
+      <div class="row"><label>szélesség px <input type="number" id="outW" step="2" min="200" max="4096"></label><label>magasság px <input type="number" id="outH" step="2" min="200" max="4096"></label></div>
+      <small class="hint" id="outInfo"></small>
+      <small class="hint">A teljes kép (az előnézet, a PNG-kocka és a videó) mérete. Az elemek helye px-ben marad: a méret váltása után a pozíciót (és a méretet) érdemes az új képhez igazítani. A videó méretének párosnak kell lennie (ezért a páratlan szám lefelé kerekítve páros lesz). A nagyon nagy képet a böngésző kocka-kocka kódolója nem biztos, hogy tudja – ilyenkor valós idejű felvételre vált.</small>
     </details>
     <button id="reset">Mindent alaphelyzetbe</button>
   </div>
