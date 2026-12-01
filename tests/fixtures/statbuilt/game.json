@@ -1,0 +1,712 @@
+{
+ "_fixture": "INVENTED numbers in the shape of the statbuilt API (tests only; not a real game)",
+ "info": {
+  "game": {
+   "id": 700001,
+   "status": "live",
+   "tipoff": "2026-11-15T18:00:00+01:00"
+  },
+  "teams": {
+   "h": {
+    "id": 62097,
+    "name": "NHSZ-Szolnoki Olajbányász",
+    "full_name": "NHSZ-Szolnoki Olajbányász",
+    "abbreviation": "NSO",
+    "score": 61
+   },
+   "a": {
+    "id": 62119,
+    "name": "DEAC",
+    "full_name": "DEAC",
+    "abbreviation": "DEA",
+    "score": 55
+   }
+  }
+ },
+ "state": {
+  "h": 61,
+  "a": 55,
+  "period": "Q3",
+  "clock": "4:07",
+  "live": true,
+  "final": false
+ },
+ "box": {
+  "team": {
+   "h": {
+    "pts": 61,
+    "fgm": 22,
+    "fga": 50,
+    "tpm": 8,
+    "tpa": 20,
+    "ftm": 9,
+    "fta": 12,
+    "oreb": 9,
+    "dreb": 14,
+    "ast": 13,
+    "stl": 4,
+    "blk": 1,
+    "to": 7,
+    "pf": 11
+   },
+   "a": {
+    "pts": 55,
+    "fgm": 20,
+    "fga": 47,
+    "tpm": 5,
+    "tpa": 18,
+    "ftm": 10,
+    "fta": 13,
+    "oreb": 7,
+    "dreb": 12,
+    "ast": 10,
+    "stl": 3,
+    "blk": 2,
+    "to": 9,
+    "pf": 10
+   }
+  }
+ },
+ "ppp": {
+  "h": {
+   "ppp": 1.2,
+   "poss": 51,
+   "pts": 61
+  },
+  "a": {
+   "ppp": 1.1,
+   "poss": 50,
+   "pts": 55
+  }
+ },
+ "playbook": {
+  "h": {
+   "transition": {
+    "poss": 8,
+    "pts": 11,
+    "ppp": 1.38
+   },
+   "off_turnover": {
+    "poss": 0,
+    "pts": 0,
+    "ppp": 0
+   },
+   "offensive_rebound": {
+    "poss": 9,
+    "pts": 10,
+    "ppp": 1.11
+   },
+   "baseline": {
+    "poss": 12,
+    "pts": 9,
+    "ppp": 0.75
+   },
+   "sideline": {
+    "poss": 9,
+    "pts": 8,
+    "ppp": 0.89
+   },
+   "set": {
+    "poss": 5,
+    "pts": 6,
+    "ppp": 1.2
+   }
+  },
+  "a": {
+   "transition": {
+    "poss": 6,
+    "pts": 6,
+    "ppp": 1
+   },
+   "off_turnover": {
+    "poss": 4,
+    "pts": 5,
+    "ppp": 1.25
+   },
+   "offensive_rebound": {
+    "poss": 7,
+    "pts": 7,
+    "ppp": 1
+   },
+   "baseline": {
+    "poss": 10,
+    "pts": 12,
+    "ppp": 1.2
+   },
+   "sideline": {
+    "poss": 8,
+    "pts": 7,
+    "ppp": 0.88
+   },
+   "set": {
+    "poss": 6,
+    "pts": 8,
+    "ppp": 1.33
+   }
+  }
+ },
+ "x": {
+  "drought": {
+   "h": {
+    "now": 40,
+    "longest": 155
+   },
+   "a": {
+    "now": 12,
+    "longest": 201
+   }
+  },
+  "lead": {
+   "changes": 5,
+   "ties": 4,
+   "big": {
+    "h": {
+     "v": 9
+    },
+    "a": {
+     "v": 6
+    }
+   }
+  },
+  "quarters": {
+   "Q1": {
+    "h": 20,
+    "a": 18
+   },
+   "Q2": {
+    "h": 22,
+    "a": 19
+   },
+   "Q3": {
+    "h": 19,
+    "a": 18
+   }
+  },
+  "mix": {
+   "h": {
+    "ftr": 24,
+    "astp": 59,
+    "orebp": 43
+   },
+   "a": {
+    "ftr": 28,
+    "astp": 50,
+    "orebp": 37
+   }
+  },
+  "chance": {
+   "h": {
+    "second": 12,
+    "offto": 9
+   },
+   "a": {
+    "second": 7,
+    "offto": 10
+   }
+  },
+  "fouls": {
+   "team": {
+    "h": 3,
+    "a": 5
+   }
+  },
+  "timeouts": [
+   {
+    "side": "a",
+    "when": "Q2 4:15"
+   },
+   {
+    "side": "h",
+    "when": "Q2 1:55"
+   },
+   {
+    "side": "h",
+    "when": "Q3 6:00"
+   }
+  ]
+ },
+ "tags": {
+  "zones": [
+   {
+    "zone": "RIM",
+    "h": {
+     "a": 15,
+     "m": 10,
+     "pts": 20,
+     "pct": 67,
+     "pps": 1.33
+    },
+    "a": {
+     "a": 14,
+     "m": 9,
+     "pts": 18,
+     "pct": 64,
+     "pps": 1.29
+    }
+   },
+   {
+    "zone": "PAINT",
+    "h": {
+     "a": 8,
+     "m": 3,
+     "pts": 6,
+     "pct": 38,
+     "pps": 0.75
+    },
+    "a": {
+     "a": 6,
+     "m": 3,
+     "pts": 6,
+     "pct": 50,
+     "pps": 1
+    }
+   },
+   {
+    "zone": "NON PAINT",
+    "h": {
+     "a": 7,
+     "m": 1,
+     "pts": 2,
+     "pct": 14,
+     "pps": 0.29
+    },
+    "a": {
+     "a": 9,
+     "m": 3,
+     "pts": 6,
+     "pct": 33,
+     "pps": 0.67
+    }
+   },
+   {
+    "zone": "3C",
+    "h": {
+     "a": 3,
+     "m": 1,
+     "pts": 2,
+     "pct": 33,
+     "pps": 0.67
+    },
+    "a": {
+     "a": 4,
+     "m": 1,
+     "pts": 2,
+     "pct": 25,
+     "pps": 0.5
+    }
+   },
+   {
+    "zone": "3L",
+    "h": {
+     "a": 17,
+     "m": 7,
+     "pts": 14,
+     "pct": 41,
+     "pps": 0.82
+    },
+    "a": {
+     "a": 14,
+     "m": 4,
+     "pts": 8,
+     "pct": 29,
+     "pps": 0.57
+    }
+   },
+   {
+    "zone": "3H",
+    "h": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    },
+    "a": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    }
+   }
+  ],
+  "corner": {
+   "corner": {
+    "h": {
+     "a": 3,
+     "m": 1,
+     "pts": 2,
+     "pct": 33,
+     "pps": 0.67
+    },
+    "a": {
+     "a": 4,
+     "m": 1,
+     "pts": 2,
+     "pct": 25,
+     "pps": 0.5
+    }
+   },
+   "above": {
+    "h": {
+     "a": 17,
+     "m": 7,
+     "pts": 14,
+     "pct": 41,
+     "pps": 0.82
+    },
+    "a": {
+     "a": 14,
+     "m": 4,
+     "pts": 8,
+     "pct": 29,
+     "pps": 0.57
+    }
+   }
+  },
+  "clock": {
+   "early": {
+    "h": {
+     "a": 6,
+     "m": 3,
+     "pts": 6,
+     "pct": 50,
+     "pps": 1
+    },
+    "a": {
+     "a": 5,
+     "m": 2,
+     "pts": 4,
+     "pct": 40,
+     "pps": 0.8
+    }
+   },
+   "mid": {
+    "h": {
+     "a": 20,
+     "m": 8,
+     "pts": 16,
+     "pct": 40,
+     "pps": 0.8
+    },
+    "a": {
+     "a": 22,
+     "m": 9,
+     "pts": 18,
+     "pct": 41,
+     "pps": 0.82
+    }
+   },
+   "late": {
+    "h": {
+     "a": 14,
+     "m": 6,
+     "pts": 12,
+     "pct": 43,
+     "pps": 0.86
+    },
+    "a": {
+     "a": 10,
+     "m": 4,
+     "pts": 8,
+     "pct": 40,
+     "pps": 0.8
+    }
+   }
+  },
+  "catch": {
+   "catch": {
+    "h": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    },
+    "a": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    }
+   },
+   "drib": {
+    "h": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    },
+    "a": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    }
+   }
+  },
+  "dribbles": {
+   "0": {
+    "h": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    },
+    "a": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    }
+   },
+   "1": {
+    "h": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    },
+    "a": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    }
+   },
+   "2+": {
+    "h": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    },
+    "a": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    }
+   }
+  },
+  "contest": {
+   "open": {
+    "h": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    },
+    "a": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    }
+   },
+   "cont": {
+    "h": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    },
+    "a": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    }
+   }
+  },
+  "transition": {
+   "trans": {
+    "h": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    },
+    "a": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    }
+   },
+   "half": {
+    "h": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    },
+    "a": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    }
+   }
+  },
+  "morey": {
+   "h": {
+    "all": 50,
+    "rim": 15,
+    "three": 20,
+    "mid": 15,
+    "pct": 70
+   },
+   "a": {
+    "all": 47,
+    "rim": 14,
+    "three": 18,
+    "mid": 15,
+    "pct": 68
+   }
+  }
+ },
+ "pt": {
+  "pnr": {
+   "handler": {
+    "h": {
+     "a": 10,
+     "m": 4,
+     "pts": 8,
+     "pct": 40,
+     "pps": 0.8
+    },
+    "a": {
+     "a": 8,
+     "m": 3,
+     "pts": 6,
+     "pct": 38,
+     "pps": 0.75
+    }
+   },
+   "roll": {
+    "h": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    },
+    "a": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    }
+   },
+   "pop": {
+    "h": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    },
+    "a": {
+     "a": 0,
+     "m": 0,
+     "pts": 0,
+     "pct": null,
+     "pps": null
+    }
+   }
+  }
+ },
+ "strip": {
+  "cat": {
+   "h": {
+    "onball": {
+     "a": 12,
+     "m": 5,
+     "p": 11
+    },
+    "offball": {
+     "a": 10,
+     "m": 6,
+     "p": 15
+    },
+    "transition": {
+     "a": 4,
+     "m": 2,
+     "p": 5
+    }
+   },
+   "a": {
+    "onball": {
+     "a": 11,
+     "m": 4,
+     "p": 9
+    },
+    "offball": {
+     "a": 9,
+     "m": 3,
+     "p": 8
+    },
+    "transition": {
+     "a": 5,
+     "m": 2,
+     "p": 5
+    }
+   }
+  },
+  "sub": {
+   "h": {
+    "PnR Handler": {
+     "a": 10,
+     "m": 4,
+     "p": 9
+    },
+    "Spot": {
+     "a": 8,
+     "m": 5,
+     "p": 13
+    },
+    "Iso": {
+     "a": 2,
+     "m": 1,
+     "p": 2
+    }
+   },
+   "a": {
+    "PnR Handler": {
+     "a": 8,
+     "m": 3,
+     "p": 7
+    },
+    "Spot": {
+     "a": 7,
+     "m": 2,
+     "p": 5
+    },
+    "Post": {
+     "a": 3,
+     "m": 1,
+     "p": 2
+    }
+   }
+  }
+ }
+}

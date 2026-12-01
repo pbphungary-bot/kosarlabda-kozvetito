@@ -9,7 +9,7 @@ With --token (or the LIVE_TOKEN environment variable) /live only answers request
 import http.server, sys, os, re, time, threading, gzip, json, hmac, subprocess, urllib.request, urllib.parse
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import mkosz_names
+import mkosz_names, statbuilt
 GAME = re.compile(r'^w?hun[a-z0-9]*_\d{3,8}$')
 CACHE_TTL = {'full': 3.0, 'last': 1.5}  # seconds a fetched feed is reused (the feed itself changes about every 5 s)
 STALE_OK = 60.0                         # if the feed server fails, a copy younger than this is still served (marked with X-Live-Stale)
@@ -155,6 +155,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         if u.path == '/live-state': return self._state_get(u)
         if u.path == '/live-config': return self._config_get(u)
         if u.path == '/live-version': return self._version_get(u)
+        if u.path == '/stat': return self._stat(u)
         if u.path != '/live': return super().do_GET()
         q = urllib.parse.parse_qs(u.query); game = (q.get('game') or [''])[0]; kind = (q.get('kind') or ['full'])[0]
         if TOKEN and (q.get('token') or [''])[0] != TOKEN: return self._reply(403, b'token missing or wrong')
@@ -218,6 +219,15 @@ class H(http.server.SimpleHTTPRequestHandler):
         cfg = set_look(look)
         if cfg is None: return self._reply(400, b'unknown look')
         self._reply(200, json.dumps(cfg).encode('utf-8'), ctype='application/json; charset=utf-8')
+    def _stat(self, u):
+        # /stat?gid=723615[&token=..] : the statbuilt advanced-stats JSON of one game (FullField game id); fetched with the secret statbuilt token, cached, at most one upstream request per game every 10 s (tools/statbuilt.py)
+        q = urllib.parse.parse_qs(u.query); gid = (q.get('gid') or [''])[0]
+        if TOKEN and (q.get('token') or [''])[0] != TOKEN: return self._reply(403, b'token missing or wrong')
+        if not statbuilt.GID.match(gid): return self._reply(400, b'bad request')
+        try:
+            body, gz, stale = statbuilt.fetch(gid)
+            self._reply(200, body, gz if 'gzip' in (self.headers.get('Accept-Encoding') or '') else None, stale, ctype='application/json; charset=utf-8')
+        except statbuilt.Unavailable as e: self._reply(502, f'statbuilt: {e}'.encode('utf-8', 'replace')[:200])
     def _mkosz(self, u):
         # /mkosz?game=whunu18_142813[&token=..] : the official spelling of the players' names (JSON), see tools/mkosz_names.py
         q = urllib.parse.parse_qs(u.query); game = (q.get('game') or [''])[0]

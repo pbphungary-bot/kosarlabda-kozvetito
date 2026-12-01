@@ -155,6 +155,7 @@ try {
     assert.equal(v.color, '#1fbf1b');
   });
   await check('presets: save, change, load restores overrides', async () => {
+    const saved = await page.evaluate(() => window.__studio.current().values['home.name'].text); // whatever team the block started with (the checks may be split across processes)
     await page.fill('#presetName', 'E2E intro');
     await page.click('#savePreset');
     await page.locator('.field[data-id="home.name"] textarea').fill('Valami Más');
@@ -162,7 +163,7 @@ try {
     await page.click('#presetList button[data-load="0"]');
     await page.waitForTimeout(500);
     const v = await page.evaluate(() => window.__studio.current().values['home.name']);
-    assert.equal(v.text, 'Falco-Vulcano Energia KC Szombathely');
+    assert.equal(v.text, saved);
     await page.screenshot({ path: path.join(out, 'ui-intro-overrides.png') });
   });
   await check('missing data is flagged in the editor (referees) and manual entry clears the flag', async () => {
@@ -1588,7 +1589,7 @@ try {
     assert.equal(await lp.locator('#defaultLook').count(), 0, 'no look setting on the commentator link'); assert.equal(await lp.isVisible('#defaultsBox'), false);
     await lp.fill('#game', 'https://netcasting4.webpont.com/?whun_135570'); await lp.dispatchEvent('#game', 'change');
     await lp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent));
-    assert.equal(await lp.locator('.catLink').count(), 3, 'three category links under the main link');
+    assert.equal(await lp.locator('.catLink').count(), 4, 'four category links under the main link (team comparison, three leaders, player insert, advanced stats)');
     const link = g => lp.locator(`.catLink[data-g="${g}"]`).inputValue();
     assert.match(await link('liveleaders'), /\/graphics\/overlay\.html\?game=whun_135570&show=liveleaders$/);
     await lp.click('.onairBtn[data-g="liveteam"]'); // the builder puts the team comparison on air
@@ -1632,6 +1633,42 @@ try {
     assert.ok((await opaque(pages[2]))[2] > 5000, 'the last good picture stays');
     await octx.close();
   });
+  await check('Advanced stats (statbuilt): the overlay draws from /stat and keeps the picture when it fails; the builder lists every stat and puts the ticked ones on air', async () => {
+    const fx = readFileSync(path.join(ROOT, 'tests/fixtures/statbuilt/game.json'), 'utf8'), feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
+    const isStat = u => u.pathname === '/stat';
+    const ctx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } }));
+    let hits = 0, asked = '';
+    await ctx.route(isStat, route => { hits++; asked = route.request().url(); route.fulfill({ status: 200, contentType: 'application/json', body: fx }); });
+    await ctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const op = await ctx.newPage();
+    await op.goto(`${URL}/graphics/overlay.html?game=hun_134875&g=livex&xStats=fg,efg,ppp,dlong,z3l&refresh=2`);
+    await op.waitForFunction(() => /61–55/.test(window.__overlay?.status() || ''), null, { timeout: 30000 });
+    assert.ok(await op.evaluate(() => window.__overlay.drawn().startsWith('livex|')));
+    assert.match(asked, /\/stat\?gid=723615/, 'the FullField game id comes from the pair of clubs');
+    assert.ok(!/token=/.test(asked), 'no token in the link means none is sent');
+    const opaque = p => p.evaluate(() => { const c = document.getElementById('c'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return [n, d[3]]; });
+    const [n, corner] = await opaque(op); assert.ok(n > 50000, 'something is drawn'); assert.equal(corner, 0, 'the rest is transparent');
+    const before = hits; await op.waitForTimeout(2600); assert.ok(hits > before, 'polls by itself');
+    await ctx.unroute(isStat); await ctx.route(isStat, route => route.fulfill({ status: 502, body: 'down' }));
+    await op.waitForFunction(() => /hiba/.test(window.__overlay.status()), null, { timeout: 15000 });
+    assert.ok((await opaque(op))[0] > 50000, 'the last good picture stays');
+    // a game that is not in the list: nothing is drawn, a status explains
+    const np = await ctx.newPage(); await np.goto(`${URL}/graphics/overlay.html?game=hun_999999&g=livex&refresh=2`);
+    await np.waitForFunction(() => /nincs a haladó/.test(window.__overlay?.status() || ''), null, { timeout: 15000 });
+    await ctx.unroute(isStat); await ctx.route(isStat, route => route.fulfill({ status: 200, contentType: 'application/json', body: fx }));
+    // the builder: every stat is a tick, the ones without data are greyed, a click puts the choice on air
+    const lp = await ctx.newPage(); await lp.goto(`${URL}/graphics/live.html`);
+    await lp.fill('#game', 'hun_134875'); await lp.dispatchEvent('#game', 'change');
+    await lp.waitForFunction(() => document.querySelectorAll('.onairBtn[data-g="livex"]:not([disabled])').length === 1);
+    await lp.click('.onairBtn[data-g="livex"]');
+    await lp.waitForFunction(() => document.querySelectorAll('.xStat').length >= 80 && document.querySelector('.noData'), null, { timeout: 15000 });
+    assert.ok(await lp.evaluate(() => document.querySelector('.xStat[value="z3h"]').closest('label').classList.contains('noData')), 'a shot group nobody attempted is greyed');
+    assert.ok(!(await lp.evaluate(() => document.querySelector('.xStat[value="fg"]').closest('label').classList.contains('noData'))));
+    await lp.evaluate(() => { document.querySelectorAll('.xStat:checked').forEach(e => { e.checked = false; }); const e = document.querySelector('.xStat[value="z3l"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); });
+    await lp.waitForFunction(() => (window.__builder.state().xStats || []).join() === 'z3l');
+    assert.match(await lp.locator('.catLink[data-g="livex"]').inputValue(), /show=livex/);
+    await ctx.close();
+  });
   await check('OBS overlay: ő / ű lost in the feed are taken from the mkosz.hu names (by player number)', async () => {
     const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whunu18_142813.partial.txt'), 'utf8');
     const nctx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } }));
@@ -1658,7 +1695,7 @@ try {
     await lp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent));
     const link = await lp.inputValue('#link');
     assert.match(link, /\/graphics\/overlay\.html\?game=whun_135563$/, 'the link holds the game only');
-    assert.equal(await lp.locator('.onairBtn').count(), 4, 'three graphics + off');
+    assert.equal(await lp.locator('.onairBtn').count(), 5, 'four graphics + off');
     // the fixed link of the game in OBS (a second page)
     const ov = await bctx.newPage(); await ov.goto(link);
     await ov.waitForFunction(() => document.body.dataset.ready === '1');

@@ -5,14 +5,16 @@ import { loadDashboard } from './data.js';
 import { loadFonts, render, logoOutlines } from './engine.js';
 import { CLUBS, clubIdStrict } from './clubs.js';
 import { parseGame, decodeFeed, feedProblem, applyOfficialNames, needsOfficialNames } from './live.js';
-import { templateById, LIVE_BUILDERS, LIVE_TEAM_BUILDERS, LIVE_LEADER_BUILDERS, liveKeys, liveTeamKeys, liveCorner, bugSizeOf } from './templates.js';
-import { bindLiveStat, bindLiveTeam, bindLiveLeaders } from './binders.js';
+import { templateById, LIVE_BUILDERS, LIVE_TEAM_BUILDERS, LIVE_LEADER_BUILDERS, liveKeys, liveTeamKeys, liveCorner, bugSizeOf, liveXTpl } from './templates.js';
+import { bindLiveStat, bindLiveTeam, bindLiveLeaders, bindLiveX } from './binders.js';
+import { X_STATS, xKeys, xGameFor } from './statbuilt.js';
 import { parseOverlay, normOnAir } from './overlay-params.js';
 import { imageUrl } from './image-urls.js';
 
 const P = parseOverlay(location.search);
 const canvas = document.getElementById('c'), dbg = document.getElementById('dbg');
 const images = {};
+let xGame = undefined, xGames = null, xMatches = null; // advanced stats: the FullField game of this link (undefined = not looked up yet, null = not listed)
 let globalLook = null, drawnKey = '', drawCount = 0, store = null, outlines = {}, photoIds = new Set(), lastText = null, dirty = false, status = 'indul…', officialNames = null, namesTried = 0;
 // What is on air: a link with &g=… shows that one graphic (old direct links); the fixed link of a game (no &g) follows what the builder put on air on the server (/live-state).
 let onAir = P.fixed ? { graphic: P.graphic, live: P.live } : { graphic: P.show || 'off', live: {} }, stateRev = -1;
@@ -100,8 +102,35 @@ async function pollConfig() {
   const j = await r.json();
   if (typeof j.look === 'string' && j.look !== globalLook) { globalLook = j.look; dirty = true; if (onAir.graphic !== 'off') await pollFeed(); }
 }
+/** Advanced stats (statbuilt): the server relays and caches the game's JSON (/stat, at most one upstream request per 10 s); the same redraw rules as the feed. */
+async function pollStat() {
+  if (xGame === undefined) {
+    const get = async f => { const r = await fetch(`../data/${f}?v=${Math.floor(Date.now() / 600000)}`, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+    [xGames, xMatches] = await Promise.all([get('statbuilt_games.json'), get(`${P.league}.json`).then(j => j.matches)]);
+    xGame = xGameFor(P.game, xMatches, xGames, P.league);
+  }
+  if (!xGame) throw new Error('ez a meccs nincs a haladó statisztika meccslistájában');
+  const r = await fetch(new URL(`../stat?gid=${xGame.gid}${P.token ? '&token=' + encodeURIComponent(P.token) : ''}`, location.href), { cache: 'no-store' });
+  if (!r.ok) throw new Error(r.status === 403 ? 'hibás vagy hiányzó token a linkben' : `a statisztikai forrás nem érhető el (${r.status})`);
+  const text = await r.text();
+  if (text !== lastText || dirty) { dirty = false; lastText = text; await drawX(text); }
+}
+async function drawX(text) {
+  const x = JSON.parse(text), sel = { ...onAir.live, teamLook: lookNow(), fetchedAt: '' };
+  const t = liveXTpl(P.league, xKeys(sel.xStats), lookNow(), X_STATS), auto = bindLiveX(store, P.league, x, sel, xGame.names), values = {};
+  for (const el of t.elements) {
+    const v = { ...(auto[el.id] || (el.defaultText ? { text: el.defaultText } : {})) };
+    if (el.runs && !v.runs && v.text !== undefined) v.runs = [{ text: v.text }];
+    values[el.id] = v;
+  }
+  await ensureImages(t, values);
+  render(canvas, t, values, { background: null, images, outlines, baseOpacity: null, safeZone: null });
+  drawnKey = `livex|${lookNow() || ''}`; drawCount++;
+  say(`${x.info?.teams?.h?.abbreviation || ''} ${x.state?.h}–${x.state?.a} ${x.info?.teams?.a?.abbreviation || ''}`);
+}
 async function pollFeed() {
   if (onAir.graphic === 'off') return; // nothing on air: the feed is not even asked
+  if (onAir.graphic === 'livex') return pollStat();
   const url = new URL(`../live?game=${P.game}&kind=full${P.token ? '&token=' + encodeURIComponent(P.token) : ''}`, location.href);
   const r = await fetch(url, { cache: 'no-store' });
   if (!r.ok) throw new Error(r.status === 403 ? 'hibás vagy hiányzó token a linkben' : `a kiszolgáló ${r.status}`);
