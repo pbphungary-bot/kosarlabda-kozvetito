@@ -200,7 +200,7 @@ async function loadX(game, seq) {
     if (!hit) { S.xData = null; S.xInfo = 'Ez a meccs nincs a haladó statisztika meccslistájában (data/statbuilt_games.json) – a grafika nem tud adatot kapni.'; }
     else {
       const r = await fetch(`../stat?gid=${hit.gid}${tokenQ()}`, { cache: 'no-store' });
-      if (!r.ok) throw new Error(r.status === 403 ? 'hibás vagy hiányzó kulcs' : `a statisztikai forrás nem érhető el (${r.status})`);
+      if (!r.ok) throw new Error(r.status === 403 ? 'hibás vagy hiányzó kulcs' : `a statisztikai forrás nem érhető el (${r.status}${r.status === 424 ? ': ' + (await r.text()).slice(0, 120) : ''})`);
       S.xData = await r.json();
       const st = S.xData.state || {}; S.xInfo = `Meccs: ${S.xData.info?.teams?.h?.name || ''} ${st.h ?? ''}–${st.a ?? ''} ${S.xData.info?.teams?.a?.name || ''} (${st.final ? 'vége' : st.live ? 'élő' : 'még nem kezdődött el'}).`;
     }
