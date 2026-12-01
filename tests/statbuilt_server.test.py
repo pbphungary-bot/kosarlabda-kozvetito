@@ -44,5 +44,16 @@ class T(unittest.TestCase):
         self.assertIn(f'gid=700001&token={SECRET}', hits[0], 'the secret goes upstream only')
         self.get(f'?gid=700002&token={KEY}'); self.assertEqual(len(hits), 2, 'another game is another upstream request')
         self.assertNotIn(SECRET.encode(), b)
+    def test_no_token_means_424_with_the_reason_never_502(self):
+        # a server of its own, started WITHOUT any statbuilt token and with no private file: the answer names the reason (Cloudflare would hide the text of a 502)
+        port = free_port(); env = {k: v for k, v in os.environ.items() if k != 'STATBUILT_TOKEN'}; env.update(LIVE_SERVER_FILE='/nonexistent/.live-server.json', LIVE_STATE_FILE='/tmp/statbuilt_test2.state')
+        p = subprocess.Popen([sys.executable, str(ROOT / 'tools' / 'serve.py'), str(port), '--token', KEY], env=env, stdout=subprocess.DEVNULL)
+        try:
+            for _ in range(50):
+                try: socket.create_connection(('127.0.0.1', port), 0.2).close(); break
+                except OSError: time.sleep(0.1)
+            with self.assertRaises(urllib.error.HTTPError) as c: urllib.request.urlopen(f'http://127.0.0.1:{port}/stat?gid=700001&token={KEY}', timeout=5)
+            self.assertEqual(c.exception.code, 424); self.assertIn(b'no statbuilt token', c.exception.read())
+        finally: p.terminate(); p.wait(5)
 
 if __name__ == '__main__': unittest.main()

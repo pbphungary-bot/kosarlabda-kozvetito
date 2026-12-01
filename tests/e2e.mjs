@@ -1660,6 +1660,8 @@ try {
     const lp = await ctx.newPage(); await lp.goto(`${URL}/graphics/live.html`);
     await lp.fill('#game', '723615'); await lp.dispatchEvent('#game', 'change'); // the statbuilt id is turned into the Hunbasket code of the same game
     await lp.waitForFunction(() => document.getElementById('game').value === 'hun_134875', null, { timeout: 15000 });
+    await lp.fill('#game', '134875'); await lp.dispatchEvent('#game', 'change'); // the bare Hunbasket number works as well
+    await lp.waitForFunction(() => document.getElementById('game').value === 'hun_134875', null, { timeout: 15000 });
     await lp.waitForFunction(() => /723615/.test(document.getElementById('idInfo').textContent) && /hun_134875/.test(document.getElementById('idInfo').textContent), null, { timeout: 15000 });
     await lp.waitForFunction(() => document.querySelectorAll('.onairBtn[data-g="livex"]:not([disabled])').length === 1);
     await lp.click('.onairBtn[data-g="livex"]');

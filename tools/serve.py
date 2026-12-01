@@ -227,7 +227,8 @@ class H(http.server.SimpleHTTPRequestHandler):
         try:
             body, gz, stale = statbuilt.fetch(gid)
             self._reply(200, body, gz if 'gzip' in (self.headers.get('Accept-Encoding') or '') else None, stale, ctype='application/json; charset=utf-8')
-        except statbuilt.Unavailable as e: self._reply(502, f'statbuilt: {e}'.encode('utf-8', 'replace')[:200])
+        except statbuilt.Unavailable as e: self._reply(424, f'statbuilt: {e}'.encode('utf-8', 'replace')[:200])  # 424, not 502: Cloudflare replaces an origin 502 with its own page and the reason would be lost
+        except Exception as e: self._reply(424, f'statbuilt: unexpected error ({type(e).__name__})'.encode('utf-8', 'replace')[:200])
     def _mkosz(self, u):
         # /mkosz?game=whunu18_142813[&token=..] : the official spelling of the players' names (JSON), see tools/mkosz_names.py
         q = urllib.parse.parse_qs(u.query); game = (q.get('game') or [''])[0]

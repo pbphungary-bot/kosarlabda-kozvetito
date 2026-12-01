@@ -138,7 +138,7 @@ export function xGameFor(code, matches, games, league) {
 }
 
 /** Both directions of "which game is which" (owner 2026-12-01): a Hunbasket / netcasting game code or link, OR a statbuilt (FullField) game id, in; the other id out.
- *  input: "hun_134875", a Hunbasket / mkosz / netcasting link, "723615" or a link that ends in the statbuilt id. matchesBy: { men: [...], women: [...] } (data/<league>.json `matches`), games: data/statbuilt_games.json.
+ *  input: "hun_134875", a Hunbasket / mkosz / netcasting link, "723615" (statbuilt id) or "134875" (the bare Hunbasket number) or a link that ends in an id. matchesBy: { men: [...], women: [...] } (data/<league>.json `matches`), games: data/statbuilt_games.json.
  *  Returns { league, code, gid, home, away, round } or null (not listed: playoff / cup / youth until their ids are supplied). */
 export function xFindGame(input, matchesBy, games) {
   const text = String(input || '').trim();
@@ -150,7 +150,12 @@ export function xFindGame(input, matchesBy, games) {
       const m = matches.find(e => String(e.url || '').split('/').pop() === code), hit = m && xGameFor(code, matches, games, league);
       if (hit) return { league, code, gid: hit.gid, home: m.home, away: m.away, round: parseInt(m.round, 10) || null };
     } else if (gidText) {
-      const e = L.games.find(q => String(q.gid) === gidText); if (!e) continue;
+      const e = L.games.find(q => String(q.gid) === gidText);
+      if (!e) { // not a statbuilt id: the bare number of a Hunbasket game (whun_135569 -> 135569)
+        const m = matches.find(q => String(q.url || '').split('/').pop().endsWith('_' + gidText)), hit = m && xGameFor(String(m.url).split('/').pop(), matches, games, league);
+        if (hit) return { league, code: String(m.url).split('/').pop(), gid: hit.gid, home: m.home, away: m.away, round: parseInt(m.round, 10) || null };
+        continue;
+      }
       const nm = id => L.teams[String(id)]?.hunbasket, home = nm(e.home), away = nm(e.away);
       const m = matches.find(q => q.home === home && q.away === away);
       return m ? { league, code: String(m.url).split('/').pop(), gid: e.gid, home, away, round: e.round } : null;

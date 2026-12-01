@@ -111,7 +111,7 @@ async function pollStat() {
   }
   if (!xGame) throw new Error('ez a meccs nincs a haladó statisztika meccslistájában');
   const r = await fetch(new URL(`../stat?gid=${xGame.gid}${P.token ? '&token=' + encodeURIComponent(P.token) : ''}`, location.href), { cache: 'no-store' });
-  if (!r.ok) throw new Error(r.status === 403 ? 'hibás vagy hiányzó token a linkben' : `a statisztikai forrás nem érhető el (${r.status})`);
+  if (!r.ok) throw new Error(r.status === 403 ? 'hibás vagy hiányzó token a linkben' : `a statisztikai forrás nem érhető el (${r.status}${r.status === 424 ? ': ' + (await r.text()).slice(0, 120) : ''})`);
   const text = await r.text();
   if (text !== lastText || dirty) { dirty = false; lastText = text; await drawX(text); }
 }

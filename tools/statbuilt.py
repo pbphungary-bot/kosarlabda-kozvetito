@@ -6,7 +6,7 @@
   either. Every client (any number of OBS sources and builders) reads the cached copy. A request that finds the copy older than 10 s fetches again.
 * If the upstream fails, the last good copy is served (marked stale) up to STALE_OK seconds; after that the error is passed on.
 """
-import json, os, re, threading, time, urllib.request
+import json, os, re, socket, ssl, threading, time, urllib.error, urllib.request
 
 MIN_GAP = 10.0         # seconds between two upstream requests of the same game (the developer's request: not more often than every 10 s)
 STALE_OK = 120.0       # a copy this old is still served when the upstream fails
@@ -26,6 +26,24 @@ def token():
 
 class Unavailable(Exception): pass
 
+def tls_context():
+    """The certificate list for the https request: the `certifi` package when it is installed (a clean, current list), else None = Python's own (the system store). Needed on a Windows computer whose
+    store still holds an expired root (error 'certificate has expired'); `python -m pip install certifi` fixes it. Verification is never switched off."""
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception: return None
+
+def why(e, tok=''):
+    """A short, secret-free reason of a failed request: the error class and, for network / certificate errors, their own text (these never contain the URL); the token is scrubbed anyway."""
+    if isinstance(e, urllib.error.HTTPError): out = f'HTTP {e.code}'
+    else:
+        r = e.reason if isinstance(e, urllib.error.URLError) else e
+        out = f'{type(e).__name__}: {type(r).__name__}' if r is not e else type(e).__name__
+        if isinstance(r, (ssl.SSLError, socket.gaierror, TimeoutError, ConnectionError)): out += f': {str(r)[:110]}'
+    if 'CERTIFICATE_VERIFY_FAILED' in out or 'SSLCertVerificationError' in out: out += ' - fix: python -m pip install certifi, then restart'
+    return out.replace(tok, '***') if tok else out
+
 def fetch(gid, now=time.time, opener=urllib.request.urlopen):
     """(body, gz, stale) of one game. Raises Unavailable (text without any secret) when there is no usable copy."""
     import gzip
@@ -43,11 +61,12 @@ def fetch(gid, now=time.time, opener=urllib.request.urlopen):
         entry['t'] = t
         try:
             req = urllib.request.Request(f'{BASE}?gid={gid}&token={tok}', headers={'User-Agent': 'kosarlabda-kozvetito-statbuilt-relay', 'Accept': 'application/json'})
-            with opener(req, timeout=10) as r: body = r.read(3_000_000)
+            ctx = tls_context()
+            with opener(req, timeout=10, **({'context': ctx} if ctx else {})) as r: body = r.read(3_000_000)
             json.loads(body.decode('utf-8'))  # must be JSON
             entry.update(ok=t, body=body, gz=gzip.compress(body, 4), err='')
         except Exception as e:
-            entry['err'] = f'upstream failed ({type(e).__name__})'  # never e's text: it may contain the URL with the token
+            entry['err'] = f'upstream failed ({why(e, tok)})'  # a scrubbed reason, never the raw text (a URL with the token could be in it)
             if not entry['body'] or t - entry['ok'] >= STALE_OK:
                 _cache[gid] = entry; raise Unavailable(entry['err'])
         _cache[gid] = entry
