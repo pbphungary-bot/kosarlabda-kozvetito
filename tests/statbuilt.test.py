@@ -10,7 +10,7 @@ class Resp(io.BytesIO):
 
 class Fake:
     def __init__(self): self.calls = []; self.fail = False; self.body = b'{"state":{"h":1,"a":2}}'
-    def __call__(self, req, timeout=0):
+    def __call__(self, req, timeout=0, **kw):
         self.calls.append(req.full_url)
         if self.fail: raise OSError('boom ' + req.full_url)
         return Resp(self.body)
@@ -39,6 +39,7 @@ class T(unittest.TestCase):
         import ssl, socket, urllib.error
         w = lambda e: statbuilt.why(e, 'TESTTOKEN-not-real')
         self.assertIn('SSLCertVerificationError', w(urllib.error.URLError(ssl.SSLCertVerificationError('certificate verify failed: unable to get local issuer certificate'))))
+        self.assertIn('pip install certifi', w(urllib.error.URLError(ssl.SSLCertVerificationError('certificate verify failed: certificate has expired'))))
         self.assertIn('getaddrinfo failed', w(urllib.error.URLError(socket.gaierror(11001, 'getaddrinfo failed'))))
         self.assertEqual(w(urllib.error.HTTPError('http://x/?token=TESTTOKEN-not-real', 403, 'no', {}, None)), 'HTTP 403')
         self.assertNotIn('TESTTOKEN', w(urllib.error.URLError('bad TESTTOKEN-not-real')))

@@ -26,6 +26,14 @@ def token():
 
 class Unavailable(Exception): pass
 
+def tls_context():
+    """The certificate list for the https request: the `certifi` package when it is installed (a clean, current list), else None = Python's own (the system store). Needed on a Windows computer whose
+    store still holds an expired root (error 'certificate has expired'); `python -m pip install certifi` fixes it. Verification is never switched off."""
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception: return None
+
 def why(e, tok=''):
     """A short, secret-free reason of a failed request: the error class and, for network / certificate errors, their own text (these never contain the URL); the token is scrubbed anyway."""
     if isinstance(e, urllib.error.HTTPError): out = f'HTTP {e.code}'
@@ -33,6 +41,7 @@ def why(e, tok=''):
         r = e.reason if isinstance(e, urllib.error.URLError) else e
         out = f'{type(e).__name__}: {type(r).__name__}' if r is not e else type(e).__name__
         if isinstance(r, (ssl.SSLError, socket.gaierror, TimeoutError, ConnectionError)): out += f': {str(r)[:110]}'
+    if 'CERTIFICATE_VERIFY_FAILED' in out or 'SSLCertVerificationError' in out: out += ' - fix: python -m pip install certifi, then restart'
     return out.replace(tok, '***') if tok else out
 
 def fetch(gid, now=time.time, opener=urllib.request.urlopen):
@@ -52,7 +61,8 @@ def fetch(gid, now=time.time, opener=urllib.request.urlopen):
         entry['t'] = t
         try:
             req = urllib.request.Request(f'{BASE}?gid={gid}&token={tok}', headers={'User-Agent': 'kosarlabda-kozvetito-statbuilt-relay', 'Accept': 'application/json'})
-            with opener(req, timeout=10) as r: body = r.read(3_000_000)
+            ctx = tls_context()
+            with opener(req, timeout=10, **({'context': ctx} if ctx else {})) as r: body = r.read(3_000_000)
             json.loads(body.decode('utf-8'))  # must be JSON
             entry.update(ok=t, body=body, gz=gzip.compress(body, 4), err='')
         except Exception as e:
