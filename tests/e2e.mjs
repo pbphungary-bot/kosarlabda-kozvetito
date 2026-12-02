@@ -1665,10 +1665,13 @@ try {
     await lp.waitForFunction(() => /723615/.test(document.getElementById('idInfo').textContent) && /hun_134875/.test(document.getElementById('idInfo').textContent), null, { timeout: 15000 });
     await lp.waitForFunction(() => document.querySelectorAll('.onairBtn[data-g="livex"]:not([disabled])').length === 1);
     await lp.click('.onairBtn[data-g="livex"]');
-    await lp.waitForFunction(() => document.querySelectorAll('.xStat').length >= 80 && document.querySelector('.noData'), null, { timeout: 15000 });
-    assert.ok(await lp.evaluate(() => document.querySelector('.xStat[value="z3h"]').closest('label').classList.contains('noData')), 'a shot group nobody attempted is greyed');
-    assert.ok(!(await lp.evaluate(() => document.querySelector('.xStat[value="fg"]').closest('label').classList.contains('noData'))));
-    await lp.evaluate(() => { document.querySelectorAll('.xStat:checked').forEach(e => { e.checked = false; }); const e = document.querySelector('.xStat[value="z3l"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); });
+    // rows without data are hidden by themselves (and a category with nothing left disappears); one switch brings them back, greyed
+    await lp.waitForFunction(() => document.querySelectorAll('.xStat').length >= 40 && /üres sor elrejtve/.test(document.getElementById('opts').textContent), null, { timeout: 15000 });
+    assert.equal(await lp.locator('.xStat[value="z3h"]').count(), 0, 'a shot group nobody attempted is hidden'); assert.equal(await lp.locator('.xStat[value="fg"]').count(), 1, 'a row with data stays');
+    assert.equal(await lp.locator('details.xGroup').count(), 8, 'every category still has rows with data here');
+    await lp.check('#xShowEmpty'); await lp.waitForSelector('.xStat[value="z3h"]');
+    assert.ok(await lp.evaluate(() => document.querySelector('.xStat[value="z3h"]').closest('label').classList.contains('noData')), 'with the switch on, the empty row is back and greyed');
+    assert.ok(await lp.locator('.xStat').count() >= 80); await lp.uncheck('#xShowEmpty'); await lp.waitForFunction(() => !document.querySelector('.xStat[value="z3h"]'));    await lp.evaluate(() => { document.querySelectorAll('.xStat:checked').forEach(e => { e.checked = false; }); const e = document.querySelector('.xStat[value="z3l"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); });
     await lp.waitForFunction(() => (window.__builder.state().xStats || []).join() === 'z3l');
     assert.match(await lp.locator('.catLink[data-g="livex"]').inputValue(), /show=livex/);
     await ctx.close();
@@ -1816,6 +1819,35 @@ try {
     assert.equal(await cp3.locator('details.xGroup[open]').count(), 0, 'remembered after a reload');
     await cp3.click('#xOpenAll'); assert.equal(await cp3.locator('details.xGroup[open]').count(), 8);
     await ccx.close(); await bctx.close();
+  });
+
+  await check('Advanced stats: the owner switches rows and categories off for everybody (picker and graphic), a commentator cannot', async () => {
+    const fx = readFileSync(path.join(ROOT, 'tests/fixtures/statbuilt/game.json'), 'utf8'), feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
+    const ctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1500 } }));
+    await ctx.route(u => u.pathname === '/stat', route => route.fulfill({ status: 200, contentType: 'application/json', body: fx })); await ctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const cfg = () => ctx.request.get(`${URL}/live-config`).then(r => r.json());
+    assert.equal((await ctx.request.post(`${URL}/live-config`, { data: { hiddenX: ['ppp'] } })).status(), 403, 'a commentator cannot switch rows off');
+    const ap = await ctx.newPage(); await ap.goto(`${URL}/graphics/live.html?admin=e2e-admin-key`); await ap.waitForSelector('#defaultLook');
+    await ap.click('#defaults details[data-def="hiddenX"] > summary');
+    await ap.uncheck('.hxRow[value="ppp"]');
+    for (let i = 0; i < 40 && !(await cfg()).hiddenX.includes('ppp'); i++) await new Promise(r => setTimeout(r, 250));
+    assert.deepEqual((await cfg()).hiddenX, ['ppp']);
+    await ap.uncheck('.hxCat[data-g="ctx"]'); for (let i = 0; i < 40 && (await cfg()).hiddenX.length < 15; i++) await new Promise(r => setTimeout(r, 250));
+    assert.ok((await cfg()).hiddenX.includes('ccatch') && (await cfg()).hiddenX.includes('ppp'), 'the whole category is switched off');
+    assert.ok(await ap.evaluate(() => document.querySelector('#defaults details[data-def="hiddenX"]').open), 'the panel stays open');
+    // a commentator's list has neither the row nor the category; the graphic drops the row too
+    const cctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1500 } }));
+    await cctx.route(u => u.pathname === '/stat', route => route.fulfill({ status: 200, contentType: 'application/json', body: fx })); await cctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const cp = await cctx.newPage(); await cp.goto(`${URL}/graphics/live.html`); await cp.fill('#game', 'hun_134875'); await cp.dispatchEvent('#game', 'change');
+    await cp.waitForSelector('.onairBtn[data-g="livex"]:not([disabled])'); await cp.click('.onairBtn[data-g="livex"]'); await cp.waitForSelector('.xStat');
+    assert.equal(await cp.locator('.xStat[value="ppp"]').count(), 0, 'the switched-off row is not offered'); assert.equal(await cp.locator('details.xGroup[data-key="ctx"]').count(), 0, 'the switched-off category is not offered');
+    assert.equal(await cp.locator('.xStat[value="efg"]').count(), 1);
+    await cctx.route('**/live-state*', route => route.continue());
+    const ov = await cctx.newPage(); await ov.goto(`${URL}/graphics/overlay.html?game=hun_134875&g=livex&xStats=efg,ppp&refresh=2`);
+    await ov.waitForFunction(() => window.__overlay?.draws() > 0, null, { timeout: 30000 });
+    assert.equal(await ov.evaluate(() => window.__overlay.xKeys()), 'efg', 'the graphic shows the ticked rows without the switched-off one');
+    await ap.check('.hxCat[data-g="ctx"]'); await ap.check('.hxRow[value="ppp"]'); for (let i = 0; i < 40 && (await cfg()).hiddenX.length; i++) await new Promise(r => setTimeout(r, 250));
+    assert.deepEqual((await cfg()).hiddenX, [], 'switched back on'); await cctx.close(); await ctx.close();
   });
 
   await check('Live graphics: the court background is ONE global setting (colour / black and white) that only the admin link changes and every live graphic follows', async () => {
