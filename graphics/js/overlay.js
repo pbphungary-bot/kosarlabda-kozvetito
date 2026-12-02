@@ -10,6 +10,7 @@ import { bindLiveStat, bindLiveTeam, bindLiveLeaders, bindLiveX } from './binder
 import { X_STATS, xVisibleKeys, xGameFor } from './statbuilt.js';
 import { parseOverlay, normOnAir, withDefaults } from './overlay-params.js';
 import { imageUrl } from './image-urls.js';
+import { replayAt } from './replay.js';
 
 const P = parseOverlay(location.search);
 const canvas = document.getElementById('c'), dbg = document.getElementById('dbg');
@@ -123,7 +124,9 @@ async function pollStat() {
   if (text !== lastText || dirty) { dirty = false; lastText = text; await drawX(text); }
 }
 async function drawX(text) {
-  const x = JSON.parse(text), sel = { ...withDefaults(onAir.live, globalDefaults), teamLook: lookNow(), fetchedAt: '', xHidden: globalHidden };
+  let x = JSON.parse(text); const real = x;
+  if (P.at !== null) x = replayAt(x, P.at) || x; // test replay (`&at=25`): a FINISHED game as if it were live at that minute; anything else is left as it is
+  const sel = { ...withDefaults(onAir.live, globalDefaults), teamLook: lookNow(), fetchedAt: '', xHidden: globalHidden };
   lastXKeys = xVisibleKeys(sel.xStats, globalHidden).join();
   const t = liveXTpl(P.league, xVisibleKeys(sel.xStats, globalHidden), lookNow(), X_STATS), auto = bindLiveX(store, P.league, x, sel, xGame.names), values = {};
   for (const el of t.elements) {
@@ -134,7 +137,7 @@ async function drawX(text) {
   await ensureImages(t, values);
   render(canvas, t, values, { background: null, images, outlines, baseOpacity: null, safeZone: null, courtBW: globalBg === 'bw' });
   drawnKey = `livex|${lookNow() || ''}${globalBg === 'bw' ? '|bw' : ''}`; drawCount++;
-  say(`${x.info?.teams?.h?.abbreviation || ''} ${x.state?.h}–${x.state?.a} ${x.info?.teams?.a?.abbreviation || ''}`);
+  say(`${x.info?.teams?.h?.abbreviation || ''} ${x.state?.h}–${x.state?.a} ${x.info?.teams?.a?.abbreviation || ''}${x !== real ? ` (visszajátszás: ${P.at}. perc)` : ''}`);
 }
 async function pollFeed() {
   if (onAir.graphic === 'off') return; // nothing on air: the feed is not even asked
