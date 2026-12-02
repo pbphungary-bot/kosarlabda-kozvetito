@@ -67,6 +67,17 @@ export function categoryLinkQuery({ game, graphic, token = '' }) {
   return q.toString();
 }
 
+/** The owner's default ticks (server /live-config `defaults`) fill every tick list a game has none of: the commentator's own ticks (saved per game) always win; a player-insert package (variant) is a choice too. */
+export const TICK_GROUPS = ['teamStats', 'xStats', 'leaderStats', 'stats'];
+export function withDefaults(live, defaults) {
+  const o = { ...(live || {}) };
+  for (const g of TICK_GROUPS) {
+    if (g === 'stats' && o.variant) continue;
+    if (!(o[g]?.length) && Array.isArray(defaults?.[g]) && defaults[g].length) o[g] = defaults[g];
+  }
+  return o;
+}
+
 /** What the builder puts on air, from the server's JSON: { graphic: 'off' | livestat | liveteam | liveleaders, live: { the ticked stats, player, side… } } (unknown / broken values fall back to "off" and the defaults). */
 export function normOnAir(raw) {
   const r = raw && typeof raw === 'object' ? raw : {};

@@ -28,11 +28,24 @@ except Exception: _state = {}
 LOOKS = ('outline', 'fill', 'numbers', 'soft', 'clear')  # exactly TEAM_LOOKS of graphics/js/templates.js (a test keeps them equal)
 CONFIG_FILE = os.environ.get('LIVE_CONFIG_FILE', '.live-config.json')
 ADMIN_KEY = os.environ.get('LIVE_ADMIN_KEY', '')  # from the private .live-server.json via the launcher; empty = nobody can change the look
-_config = {'look': 'outline', 'rev': 0}
+# The owner's default ticks (2026-12-02): what the owner last ticked in the admin builder is the starting point of EVERY game that has no ticks of its own yet (all graphics, all games);
+# a commentator's own ticks are saved per game (/live-state) and win over it. Lists of statistic keys per tick group; a missing group = the built-in package.
+DEFAULT_GROUPS = ('teamStats', 'xStats', 'leaderStats', 'stats')  # team comparison, advanced stats, three leaders, player insert
+KEY = re.compile(r'^[a-z0-9]{1,12}$')
+def clean_defaults(d):
+    """Only the four known groups, each a list of at most 20 short keys; an empty / missing / broken group is dropped (= the built-in package)."""
+    out = {}
+    for g in DEFAULT_GROUPS:
+        v = (d or {}).get(g) if isinstance(d, dict) else None
+        if isinstance(v, list):
+            keys = [k for k in v if isinstance(k, str) and KEY.match(k)][:20]
+            if keys: out[g] = keys
+    return out
+_config = {'look': 'outline', 'rev': 0, 'defaults': {}}
 _clock = threading.Lock()
 try:
     _c = json.load(open(CONFIG_FILE, encoding='utf-8'))
-    if _c.get('look') in LOOKS: _config = {'look': _c['look'], 'rev': int(_c.get('rev', 0))}
+    _config = {'look': _c['look'] if _c.get('look') in LOOKS else 'outline', 'rev': int(_c.get('rev', 0)), 'defaults': clean_defaults(_c.get('defaults'))}
 except Exception: pass
 
 def is_admin(key):
@@ -42,15 +55,31 @@ def is_admin(key):
 def get_config():
     with _clock: return dict(_config)
 
+def _save_config():
+    try:
+        tmp = CONFIG_FILE + '.tmp'
+        json.dump(_config, open(tmp, 'w', encoding='utf-8')); os.replace(tmp, CONFIG_FILE)
+    except Exception: pass  # the setting still works from memory
+
 def set_look(look):
     """Stores the global look (written atomically, survives a restart). Returns the new config, or None for a look that does not exist."""
     if look not in LOOKS: return None
     with _clock:
         _config['look'] = look; _config['rev'] += 1
-        try:
-            tmp = CONFIG_FILE + '.tmp'
-            json.dump(_config, open(tmp, 'w', encoding='utf-8')); os.replace(tmp, CONFIG_FILE)
-        except Exception: pass  # the look still works from memory
+        _save_config()
+        return dict(_config)
+
+def set_defaults(defaults):
+    """Stores the owner's default ticks (the groups given replace the stored ones; a group sent empty is cleared). Returns the new config, or None when nothing valid was sent."""
+    if not isinstance(defaults, dict) or not any(g in defaults for g in DEFAULT_GROUPS): return None
+    with _clock:
+        new = dict(_config['defaults'])
+        for g in DEFAULT_GROUPS:
+            if g in defaults:
+                c = clean_defaults({g: defaults[g]}).get(g)
+                if c: new[g] = c
+                else: new.pop(g, None)
+        if new != _config['defaults']: _config['defaults'] = new; _config['rev'] += 1; _save_config()
         return dict(_config)
 
 # Version stamp and "Update now" (owner 2026-11-30): the builder shows which code runs; the owner's admin link can pull the newest code and restart the server.
@@ -213,11 +242,18 @@ class H(http.server.SimpleHTTPRequestHandler):
         if not is_admin((q.get('admin') or [''])[0]): return self._reply(403, b'admin key missing or wrong')
         try:
             n = int(self.headers.get('Content-Length') or 0)
-            if n <= 0 or n > 1024: return self._reply(400, b'bad size')
-            look = json.loads(self.rfile.read(n).decode('utf-8')).get('look')
+            if n <= 0 or n > 4096: return self._reply(400, b'bad size')
+            body = json.loads(self.rfile.read(n).decode('utf-8'))
+            if not isinstance(body, dict): return self._reply(400, b'bad json')
         except Exception: return self._reply(400, b'bad json')
-        cfg = set_look(look)
-        if cfg is None: return self._reply(400, b'unknown look')
+        if 'look' not in body and 'defaults' not in body: return self._reply(400, b'nothing to set')
+        cfg = None
+        if 'look' in body:
+            cfg = set_look(body['look'])
+            if cfg is None: return self._reply(400, b'unknown look')
+        if 'defaults' in body:
+            cfg = set_defaults(body['defaults'])
+            if cfg is None: return self._reply(400, b'bad defaults')
         self._reply(200, json.dumps(cfg).encode('utf-8'), ctype='application/json; charset=utf-8')
     def _stat(self, u):
         # /stat?gid=723615[&token=..] : the statbuilt advanced-stats JSON of one game (FullField game id); fetched with the secret statbuilt token, cached, at most one upstream request per game every 10 s (tools/statbuilt.py)

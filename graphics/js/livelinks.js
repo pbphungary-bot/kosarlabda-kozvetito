@@ -11,7 +11,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const ls = { get: k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } } };
 const GRAPHICS = { ...OVERLAY_GRAPHICS, off: 'Nincs adásban' };
 // the choice of this game; every graphic keeps its own ticks while the commentator switches between them
-const S = { game: null, graphic: 'off', players: [], teams: null, side: 'home', player: '', corner: '', variant: '', stats: [], teamStats: [], leaderStats: [], xStats: [], xData: null, xInfo: '', leaderColors: {}, leaderOutlineOn: true, leaderOutlineSize: photoOutlineSize(), leaderShadowOn: true, leaderShadowSize: LEADER_SHADOW_DEFAULT, statOutlineOn: false, statOutlineSize: photoOutlineSize(), statOutlineColor: '#ffffff', teamLook: 'outline', isAdmin: false }; // teamLook = the ONE global look of the server (/live-config); only the owner (admin link) can change it
+const S = { game: null, graphic: 'off', players: [], teams: null, side: 'home', player: '', corner: '', variant: '', stats: [], teamStats: [], leaderStats: [], xStats: [], defaults: {}, xData: null, xInfo: '', leaderColors: {}, leaderOutlineOn: true, leaderOutlineSize: photoOutlineSize(), leaderShadowOn: true, leaderShadowSize: LEADER_SHADOW_DEFAULT, statOutlineOn: false, statOutlineSize: photoOutlineSize(), statOutlineColor: '#ffffff', teamLook: 'outline', isAdmin: false }; // teamLook = the ONE global look of the server (/live-config); only the owner (admin link) can change it
 let pushTimer = null, loadSeq = 0, touchSeq = 0, lastGame = null, firstPick = false; // touchSeq rises with every click of the user: a slower reload of the saved state must never overwrite it
 
 { const qt = new URLSearchParams(location.search).get('token'); if (qt) ls.set('nbia.live.token', qt); } // the launcher prints a link that already carries the key
@@ -24,6 +24,10 @@ $('game').value = ls.get('nbia.live.game');
 
 const adminKey = () => ls.get('nbia.live.admin');
 const tokenQ = () => { const t = $('token').value.trim(); return t ? `&token=${encodeURIComponent(t)}` : ''; };
+/** The ticks shown for a group: the game's own (the commentator's) when it has any, else the owner's default ticks from the server, else (empty) the built-in package. */
+const eff = g => (S[g]?.length ? S[g] : S.defaults?.[g] || []);
+const GROUP_OF = { liveteam: 'teamStats', livex: 'xStats', liveleaders: 'leaderStats', livestat: 'stats' }; // which tick list belongs to which graphic
+const ADMIN_NOTE = () => ''; // (the owner's default ticks have their own panel at the top of the admin page; ticks inside a game are that game's own choice)
 const tick = (cls, list, on) => list.map(x => `<label><input type="checkbox" class="${cls}" value="${x.key}" ${on.includes(x.key) ? 'checked' : ''}> ${x.label}</label>`).join('');
 const ticked = cls => [...document.querySelectorAll('.' + cls + ':checked')].map(e => e.value);
 
@@ -32,19 +36,37 @@ function onAirHtml() {
 }
 /** The look of the team comparison boxes: ONE global setting on the server, shown only to the owner (admin link). */
 const lookSelect = id => `<select id="${id}">${Object.entries(TEAM_LOOK_LABELS).map(([k, l]) => `<option value="${k}" ${S.teamLook === k ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
-const defaultsHtml = () => S.isAdmin ? `<label>Dobozok megjelenése (minden meccsen és minden OBS-forrásban ez látszik)${lookSelect('defaultLook')}</label> <small id="lookInfo" class="hint"></small>` : '';
+/** Draws the admin box again without closing the panels the owner has open. */
+function renderDefaults() { const open = new Set([...document.querySelectorAll('#defaults details[open]')].map(d => d.dataset.def)); $('defaults').innerHTML = defaultsHtml(); for (const d of document.querySelectorAll('#defaults details')) d.open = open.has(d.dataset.def); }
+/** The owner's default ticks (admin page, NO game needed): what is ticked here is the starting point of every game that has no ticks of its own. */
+const DEF_PANELS = [
+  ['teamStats', 'Csapatok összevetése', 'dTeam', () => tick('dTeam', LIVE_TEAM_STATS, liveTeamKeys(S.defaults.teamStats))],
+  ['xStats', 'Haladó statisztika', 'dX', () => { const on = xKeys(S.defaults.xStats); return X_GROUPS.map(([gk, gl]) => `<div class="hint"><b>${esc(gl)}</b></div><div class="ticks">${tick('dX', X_STATS.filter(x => x.group === gk), on)}</div>`).join(''); }],
+  ['leaderStats', 'Három vezető', 'dLead', () => tick('dLead', LIVE_STATS, liveKeys(S.defaults.leaderStats))],
+  ['stats', 'Játékos-betét', 'dStat', () => tick('dStat', LIVE_STATS, liveKeys(S.defaults.stats))],
+];
+const defaultsHtml = () => S.isAdmin ? `<label>Dobozok megjelenése (minden meccsen és minden OBS-forrásban ez látszik)${lookSelect('defaultLook')}</label> <small id="lookInfo" class="hint"></small>
+  <div style="margin-top:10px"><b>Alapértelmezett pipák</b> <small class="hint">(nem kell hozzá meccs: amit itt kipipálsz, azzal indul minden meccs, ahol a közvetítő még nem állított be semmit – az OBS-ben is. A közvetítők saját pipái meccsenként megmaradnak és ezt nem írják át.)</small>
+  ${DEF_PANELS.map(([g, label, cls, html]) => `<details class="xGroup" data-def="${g}"><summary><b>${esc(label)}</b></summary><div>${html()}</div></details>`).join('')}<div id="defInfo" class="hint"></div></div>` : '';
+/** Which categories of the advanced stats are folded away: remembered in this browser only (a convenience of the viewer, like the sections of the Corner / Webshop pages). */
+const X_OPEN = 'nbia.live.xopen';
+function xOpenMap() { try { return JSON.parse(ls.get(X_OPEN) || '{}') || {}; } catch { return {}; } }
+function xRemember() { const o = {}; for (const d of document.querySelectorAll('#opts details.xGroup')) o[d.dataset.key] = d.open; ls.set(X_OPEN, JSON.stringify(o)); }
+function xCounts() { for (const c of document.querySelectorAll('#opts .xCount')) { const d = c.closest('details'); c.textContent = `${d.querySelectorAll('.xStat:checked').length}/${d.querySelectorAll('.xStat').length}`; } }
 function optionsHtml() {
   const g = S.graphic;
-  if (g === 'liveteam') return `<small class="hint">Pipáld be, mely statisztikák látsszanak (a kipipáltak jelennek meg; alapból egy kész csomag van kipipálva):</small><div class="ticks">${tick('tStat', LIVE_TEAM_STATS, liveTeamKeys(S.teamStats))}</div>
+  if (g === 'liveteam') return `<small class="hint">Pipáld be, mely statisztikák látsszanak (a kipipáltak jelennek meg; alapból egy kész csomag van kipipálva):</small><div class="ticks">${tick('tStat', LIVE_TEAM_STATS, liveTeamKeys(eff('teamStats')))}</div>${ADMIN_NOTE()}
     ${S.isAdmin ? `<label>A jobb / rosszabb érték jelölése (mindenhol egyformán)${lookSelect('teamLook')}</label>` : ''}`;
   if (g === 'livex') {
-    const on = xKeys(S.xStats);
-    return `<small class="hint">A statbuilt haladó statisztikái: pipáld be, mely sorok látsszanak (legfeljebb ${X_MAX}; a kipipáltak a lista sorrendjében jelennek meg). A halványított sor ehhez a meccshez most nem ad adatot (jelenleg nincs érték vagy nincs kísérlet) – ott a grafikán – jel áll.</small>
+    const on = xKeys(eff('xStats')), open = xOpenMap();
+    return `<small class="hint">A statbuilt haladó statisztikái: pipáld be, mely sorok látsszanak (legfeljebb ${X_MAX}; a kipipáltak a lista sorrendjében jelennek meg). A halványított sor ehhez a meccshez most nem ad adatot (jelenleg nincs érték vagy nincs kísérlet) – ott a grafikán – jel áll. A kategóriák becsukhatók (a gép megjegyzi).</small>
+      ${ADMIN_NOTE()}
       <div id="xInfo" class="hint">${esc(S.xInfo)}</div>
-      ${X_GROUPS.map(([gk, gl]) => `<fieldset class="xGroup"><legend>${esc(gl)}</legend><div class="ticks">${X_STATS.filter(x => x.group === gk).map(x => `<label title="${esc(x.title)}" class="${S.xData && !xHasData(x, S.xData) ? 'noData' : ''}"><input type="checkbox" class="xStat" value="${x.key}" ${on.includes(x.key) ? 'checked' : ''}> ${esc(x.label)}</label>`).join('')}</div></fieldset>`).join('')}
+      <div class="import-row"><button type="button" id="xOpenAll" class="ghost">Mind kinyit</button> <button type="button" id="xCloseAll" class="ghost">Mind becsuk</button></div>
+      ${X_GROUPS.map(([gk, gl]) => { const list = X_STATS.filter(x => x.group === gk); return `<details class="xGroup" data-key="${gk}" ${open[gk] === false ? '' : 'open'}><summary><b>${esc(gl)}</b> <span class="xCount" data-key="${gk}">${list.filter(x => on.includes(x.key)).length}/${list.length}</span></summary><div class="ticks">${list.map(x => `<label title="${esc(x.title)}" class="${S.xData && !xHasData(x, S.xData) ? 'noData' : ''}"><input type="checkbox" class="xStat" value="${x.key}" ${on.includes(x.key) ? 'checked' : ''}> ${esc(x.label)}</label>`).join('')}</div></details>`; }).join('')}
       ${S.isAdmin ? `<label>A jobb / rosszabb érték jelölése (mindenhol egyformán)${lookSelect('teamLook')}</label>` : ''}`;
   }
-  if (g === 'liveleaders') return `<small class="hint">Mindkét csapat három legjobb VAL-értékű játékosa (alap: PTS, REB, AST). Pipáld be, mely statisztikák látsszanak:</small><div class="ticks">${tick('lStat', LIVE_STATS, liveKeys(S.leaderStats))}</div>
+  if (g === 'liveleaders') return `<small class="hint">Mindkét csapat három legjobb VAL-értékű játékosa (alap: PTS, REB, AST). Pipáld be, mely statisztikák látsszanak:</small><div class="ticks">${tick('lStat', LIVE_STATS, liveKeys(eff('leaderStats')))}</div>${ADMIN_NOTE()}
     <small class="hint">Megjelenés (mindenhol egyformán, nem játékosonként):</small>
     <div class="grid">${[['name', 'Nevek'], ['label', 'Statisztika-nevek (PTS, REB…)'], ['value', 'Számok'], ['outline', 'Fotók körvonala']].map(([k, lab]) => `<label>${lab}<input type="color" class="lColor" data-k="${k}" value="${S.leaderColors[k] || LEADER_COLOR_DEFAULTS[k]}" style="width:60px;padding:0"></label>`).join('')}</div>
     <div class="ticks"><label><input type="checkbox" id="lOutlineOn" ${S.leaderOutlineOn !== false ? 'checked' : ''}> Körvonal a fotók körül</label> <label>Körvonal vastagsága <input type="range" id="lOutlineSize" min="0" max="${PHOTO_OUTLINE_MAX}" step="1" value="${S.leaderOutlineSize}" style="width:140px"> <output id="lOutlineOut">${S.leaderOutlineSize}</output> px</label> <label><input type="checkbox" id="lShadowOn" ${S.leaderShadowOn !== false ? 'checked' : ''}> Árnyék</label>
@@ -56,7 +78,7 @@ function optionsHtml() {
       <label>Játékos<select id="player">${pl.length ? pl.map(p => `<option value="${esc(p.code)}" ${p.code === S.player ? 'selected' : ''}>${esc((p.number ? '#' + p.number + ' ' : '') + p.name)}</option>`).join('') : '<option value="">(a meccs betöltése után)</option>'}</select></label>
       <label>Hely a képen<select id="corner">${Object.entries(LIVE_CORNERS).map(([k, v]) => `<option value="${k}" ${(S.corner || 'gap') === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
       <label>Kész csomag<select id="variant"><option value="">Saját (pipák)</option>${Object.entries(LIVE_VARIANTS).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}</select></label></div>
-      <div class="ticks">${tick('pStat', LIVE_STATS, liveKeys(S.stats.length ? S.stats : undefined))}</div>
+      <div class="ticks">${tick('pStat', LIVE_STATS, liveKeys(S.stats.length ? S.stats : (S.variant ? undefined : S.defaults?.stats)))}</div>${ADMIN_NOTE()}
       <div class="ticks"><label><input type="checkbox" id="sOutlineOn" ${S.statOutlineOn ? 'checked' : ''}> Körvonal a fotó körül</label> <label>Vastagság <input type="range" id="sOutlineSize" min="0" max="${PHOTO_OUTLINE_MAX}" step="1" value="${S.statOutlineSize}" style="width:140px"> <output id="sOutlineOut">${S.statOutlineSize}</output> px</label> <label>Szín <input type="color" id="sOutlineColor" value="${S.statOutlineColor}" style="width:60px;padding:0"></label></div>`;
   }
   return '<small class="hint">Most semmi nincs adásban: az OBS-forrás átlátszó marad. Kattints a fenti gombok egyikére.</small>';
@@ -78,6 +100,19 @@ function readOptions() {
 }
 const payload = () => ({ graphic: S.graphic, side: S.side, player: S.player || undefined, corner: S.corner || undefined, stats: S.stats, teamStats: S.teamStats, leaderStats: S.leaderStats, xStats: S.xStats, leaderColors: S.leaderColors, leaderOutlineOn: S.leaderOutlineOn, leaderOutlineSize: S.leaderOutlineSize, statOutlineOn: S.statOutlineOn, statOutlineSize: S.statOutlineSize, statOutlineColor: S.statOutlineColor, leaderShadowOn: S.leaderShadowOn, leaderShadowSize: S.leaderShadowSize }); // no look here: it is the owner's global setting
 
+/** The owner's default ticks (admin link only): what the admin ticks for a graphic becomes the starting point of every game without ticks of its own, everywhere (server /live-config). */
+let defTimer = null; const defPending = new Map(); // group -> ticked keys not sent yet
+function pushDefaultsSoon(g, keys) { defPending.set(g, keys); clearTimeout(defTimer); defTimer = setTimeout(pushDefaults, 300); }
+async function pushDefaults() {
+  const body = Object.fromEntries(defPending); defPending.clear(); const key = adminKey(); if (!Object.keys(body).length || !key || !S.isAdmin) return;
+  const info = $('defInfo');
+  try {
+    const r = await fetch(`../live-config?${tokenQ().slice(1)}&admin=${encodeURIComponent(key)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ defaults: body }) });
+    if (!r.ok) throw new Error(`a kiszolgáló ${r.status}`);
+    S.defaults = (await r.json()).defaults || {};
+    if (info) info.textContent = 'Elmentve: ez az új alapértelmezés (az új meccsek ezzel indulnak).';
+  } catch (e) { if (info) info.innerHTML = `<span style="color:var(--warn)">Az alapértelmezést nem sikerült elmenteni: ${esc(e.message)}.</span>`; }
+}
 /** The choice goes to the server (a moment after the last click); the OBS overlay and the preview below pick it up by themselves. */
 function pushSoon() { clearTimeout(pushTimer); pushTimer = setTimeout(push, 250); }
 async function push() {
@@ -142,10 +177,11 @@ async function loadConfig() {
     if (!r.ok) throw new Error(`a kiszolgáló ${r.status}`);
     const j = await r.json();
     if (typeof j.look === 'string') S.teamLook = j.look;
+    S.defaults = j.defaults && typeof j.defaults === 'object' ? j.defaults : {};
     S.isAdmin = j.admin === true;
     if (key && !S.isAdmin) { ls.set('nbia.live.admin', ''); $('adminInfo').textContent = 'Az admin kulcs hibás, ezért a megjelenés nem állítható.'; } else $('adminInfo').textContent = '';
   } catch { S.isAdmin = false; } // old server / offline: no look controls (the overlay keeps its look)
-  $('defaultsBox').hidden = !S.isAdmin; $('defaults').innerHTML = defaultsHtml();
+  $('defaultsBox').hidden = !S.isAdmin; renderDefaults();
   loadVersion();
 }
 /** Which code the central computer runs (everybody sees it); the owner (admin link) also sees whether a newer one exists and gets the "Frissítés most" button. */
@@ -188,7 +224,7 @@ async function setLook(look) {
     if (!r.ok) throw new Error(r.status === 403 ? 'hibás kulcs' : `a kiszolgáló ${r.status}`);
     S.teamLook = (await r.json()).look; info.textContent = 'Elmentve – az OBS-ben egy-két másodpercen belül megjelenik.';
   } catch (e) { info.textContent = `Nem sikerült elmenteni: ${e.message}.`; await loadConfig(); }
-  $('defaults').innerHTML = defaultsHtml(); if ($('teamLook')) $('teamLook').value = S.teamLook;
+  renderDefaults(); if ($('teamLook')) $('teamLook').value = S.teamLook;
 }
 /** The FullField game of this netcasting game and what the statbuilt feed carries for it now (greys the ticks that have no data). */
 async function loadX(game, seq) {
@@ -256,7 +292,9 @@ $('opts').addEventListener('change', e => {
   touchSeq++;
   if (e.target.id === 'side') { S.side = e.target.value; S.player = S.players.find(p => p.side === S.side)?.code || ''; $('opts').innerHTML = optionsHtml(); }
   readOptions(); pushSoon();
+  if (e.target.classList?.contains('xStat')) xCounts();
 });
+$('opts').addEventListener('toggle', e => { if (e.target.classList?.contains('xGroup')) xRemember(); }, true); // 'toggle' does not bubble
 $('opts').addEventListener('input', e => { // the slider and the colour pickers act while they are moved (pushes are debounced)
   if (e.target.id === 'lShadowSize') $('lShadowOut').textContent = e.target.value;
   if (e.target.id === 'lOutlineSize') $('lOutlineOut').textContent = e.target.value;
@@ -264,8 +302,12 @@ $('opts').addEventListener('input', e => { // the slider and the colour pickers 
   if (['lShadowSize', 'lOutlineSize', 'sOutlineSize', 'sOutlineColor'].includes(e.target.id) || e.target.classList.contains('lColor')) { touchSeq++; readOptions(); pushSoon(); }
 });
 $('opts').addEventListener('click', e => {
+  if (e.target.id === 'xOpenAll' || e.target.id === 'xCloseAll') { for (const d of document.querySelectorAll('#opts details.xGroup')) d.open = e.target.id === 'xOpenAll'; xRemember(); }
   if (e.target.id === 'lReset') { touchSeq++; S.leaderColors = {}; $('opts').innerHTML = optionsHtml(); pushSoon(); } });
-$('defaults').addEventListener('change', e => { if (e.target.id === 'defaultLook') setLook(e.target.value); });
+$('defaults').addEventListener('change', e => {
+  if (e.target.id === 'defaultLook') return setLook(e.target.value);
+  const p = DEF_PANELS.find(q => q[2] === e.target.className); if (p) pushDefaultsSoon(p[0], ticked(p[2]));
+});
 $('updateNow').onclick = updateNow;
 $('game').onchange = loadGame;
 $('token').onchange = loadGame;

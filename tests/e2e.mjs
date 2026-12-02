@@ -1760,6 +1760,64 @@ try {
     await bctx.close();
   });
 
+  await check('Builder: the owner\'s ticks are the default of every game without ticks of its own; a commentator\'s ticks stay per game; advanced-stat categories fold away', async () => {
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8'), fx = readFileSync(path.join(ROOT, 'tests/fixtures/statbuilt/game.json'), 'utf8');
+    const bctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1500 } }));
+    await bctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    await bctx.route(u => u.pathname === '/stat', route => route.fulfill({ status: 200, contentType: 'application/json', body: fx }));
+    const cfg = () => bctx.request.get(`${URL}/live-config`).then(r => r.json());
+    const until = async (pred, what) => { for (let i = 0; i < 60; i++) { if (pred(await cfg())) return; await new Promise(r => setTimeout(r, 250)); } assert.fail('timeout: ' + what); };
+    const openGame = async (p, code) => { await p.fill('#game', code); await p.dispatchEvent('#game', 'change'); await p.waitForFunction(c => { const st = window.__builder.state(); return st.game === c && st.graphic === 'liveteam'; }, code, { timeout: 15000 }); await p.waitForSelector('.tStat'); }; // wait for the game's own load (the page first shows the game it remembered)
+    const ticked = (p, cls) => p.evaluate(c => [...document.querySelectorAll('.' + c + ':checked')].map(e => e.value).join(), cls);
+    // the owner sets the defaults on the admin page with NO game picked
+    const ap = await bctx.newPage(); await ap.goto(`${URL}/graphics/live.html?admin=e2e-admin-key`); await ap.waitForSelector('#defaultLook');
+    assert.equal(await ap.inputValue('#game'), '', 'no game is picked'); assert.match(await ap.locator('#defaults').innerText(), /Alapértelmezett pipák/);
+    await ap.click('#defaults details[data-def="teamStats"] > summary');
+    await ap.evaluate(() => { document.querySelectorAll('.dTeam:checked').forEach(e => { e.checked = false; }); for (const v of ['fg2', 'oreb']) { const e = document.querySelector(`.dTeam[value="${v}"]`); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); } });
+    await until(c => c.defaults?.teamStats?.join() === 'fg2,oreb', 'team default fg2,oreb');
+    await ap.click('#defaults details[data-def="xStats"] > summary');
+    await ap.evaluate(() => { document.querySelectorAll('.dX:checked').forEach(e => { e.checked = false; }); const e = document.querySelector('.dX[value="ppp"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); });
+    await until(c => c.defaults?.xStats?.join() === 'ppp' && c.defaults?.teamStats?.join() === 'fg2,oreb', 'x default ppp, team default kept');
+    assert.ok(await ap.evaluate(() => document.querySelector('#defaults details[data-def="teamStats"]').open), 'the open panel stays open');
+    // ticking inside a game as the admin is only that game's own choice
+    await ap.fill('#game', 'hun_134875'); await ap.dispatchEvent('#game', 'change'); await ap.waitForSelector('.onairBtn[data-g="liveteam"]:not([disabled])');
+    await ap.click('.onairBtn[data-g="liveteam"]'); await ap.waitForSelector('.tStat');
+    await ap.evaluate(() => { const e = document.querySelector('.tStat[value="tov"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); });
+    await ap.waitForFunction(() => /Elküldve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
+    await new Promise(r => setTimeout(r, 900)); assert.equal((await cfg()).defaults.teamStats.join(), 'fg2,oreb', 'a tick inside a game does not change the default');
+    // a commentator opens ANOTHER game: it starts with the owner's ticks; the overlay of a never-touched game draws them too
+    const ccx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1500 } })); // a commentator's own browser: no admin key
+    await ccx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed })); await ccx.route(u => u.pathname === '/stat', route => route.fulfill({ status: 200, contentType: 'application/json', body: fx }));
+    const cp = await ccx.newPage(); await cp.goto(`${URL}/graphics/live.html`); await openGame(cp, 'hun_134880');
+    assert.equal(await ticked(cp, 'tStat'), 'fg2,oreb', 'the owner\'s default ticks on a fresh game');
+    const ov = await ccx.newPage(); await ov.goto(`${URL}/graphics/overlay.html?game=hun_134880&show=liveteam`);
+    await ov.waitForFunction(() => window.__overlay.drawn().startsWith('liveteam|'), null, { timeout: 30000 });
+    assert.equal(await ov.evaluate(() => window.__overlay.keys()), 'fg2,oreb', 'the overlay of a game nobody touched draws the owner\'s rows');
+    // the commentator changes it: saved for that game only; a later change of the owner does not touch it
+    await cp.evaluate(() => { const e = document.querySelector('.tStat[value="blk"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); });
+    await cp.waitForFunction(() => /Elküldve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
+    assert.equal((await cfg()).defaults.teamStats.join(), 'fg2,oreb', 'a commentator never changes the default');
+    await ov.waitForFunction(() => window.__overlay.keys() === 'fg2,oreb,blk', null, { timeout: 15000 }); // and that game's overlay follows the commentator
+    await ap.evaluate(() => { const e = document.querySelector('.dTeam[value="stl"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); });
+    await until(c => c.defaults?.teamStats?.join() === 'fg2,oreb,stl', 'owner changed the default again');
+    const cp2 = await ccx.newPage(); await cp2.goto(`${URL}/graphics/live.html`); await openGame(cp2, 'hun_134880');
+    await cp2.waitForFunction(() => document.querySelector('.tStat[value="blk"]')?.checked === true, null, { timeout: 15000 });
+    assert.equal(await ticked(cp2, 'tStat'), 'oreb,blk,fg2'.split(',').sort((a, b) => ['fg2', 'oreb', 'blk'].indexOf(a) - ['fg2', 'oreb', 'blk'].indexOf(b)).join(), "the commentator's own ticks of that game stay");
+    const cp3 = await ccx.newPage(); await cp3.goto(`${URL}/graphics/live.html`); await openGame(cp3, 'hun_134881');
+    assert.equal(await ticked(cp3, 'tStat'), 'fg2,oreb,stl', 'a game nobody touched follows the owner\'s newest ticks');
+    // the advanced-stat categories fold away; the state is remembered in this browser; counts follow the ticks
+    await cp3.click('.onairBtn[data-g="livex"]'); await cp3.waitForSelector('details.xGroup');
+    assert.equal(await ticked(cp3, 'xStat'), 'ppp', 'advanced stats start from the owner\'s ticks too');
+    assert.equal(await cp3.locator('details.xGroup[open]').count(), 8, 'all categories open at first');
+    await cp3.click('details.xGroup[data-key="zone"] > summary'); assert.equal(await cp3.locator('details.xGroup[open]').count(), 7);
+    await cp3.click('#xCloseAll'); assert.equal(await cp3.locator('details.xGroup[open]').count(), 0);
+    assert.match(await cp3.locator('.xCount[data-key="eff"]').innerText(), /^1\/3$/, 'the count of ticked rows stays visible when folded');
+    await cp3.reload(); await cp3.fill('#game', 'hun_134881'); await cp3.dispatchEvent('#game', 'change'); await cp3.click('.onairBtn[data-g="livex"]'); await cp3.waitForSelector('details.xGroup');
+    assert.equal(await cp3.locator('details.xGroup[open]').count(), 0, 'remembered after a reload');
+    await cp3.click('#xOpenAll'); assert.equal(await cp3.locator('details.xGroup[open]').count(), 8);
+    await ccx.close(); await bctx.close();
+  });
+
   await check('Builder: the team comparison look is ONE global setting that only the admin link can change', async () => {
     const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
     const bctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1100 } }));
