@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun",
  "season": "x2627",
- "updated_at": "2026-12-01T06:13:26.980611+00:00",
+ "updated_at": "2026-12-02T03:05:15.901113+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135471": {
    "home": "KSC Szekszárd",
@@ -566,8 +566,12 @@
    "home": "Sopron Basket",
    "away": "TFSE",
    "venue": "Novomatic Aréna",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Dr. Popgyákunik Balázs",
+    "Dr. Németh Patrik",
+    "Földesi Ádám"
+   ],
+   "controller": "Tóth Kálmán"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135595": {
    "home": "Csata TKK",
@@ -601,8 +605,12 @@
    "home": "DVTK HUNTHERM",
    "away": "Vasas Akadémia",
    "venue": "DVTK Multifunkciós Sportcsarnok Centerpálya",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Gruber Nikolett Lilla",
+    "Minár László Balázs",
+    "Nepp László Oszkár"
+   ],
+   "controller": "Szabó Anita"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135607": {
    "home": "VBW CEKK Cegléd",
@@ -615,15 +623,23 @@
    "home": "ELTE BEAC Újbuda",
    "away": "ETO Basket",
    "venue": "Gabányi László Sportcsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Major Ádám",
+    "Pozsonyi László",
+    "Lengyel Ádám József"
+   ],
+   "controller": "Vághy Tamás János"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135613": {
    "home": "Csata TKK",
    "away": "BKG-PRIMA Szigetszentmiklós",
    "venue": "E.ON Sportcsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Rózsavölgyi Alexandra",
+    "Rácz Zsolt Róbert",
+    "Jakab László Imre"
+   ],
+   "controller": "Balogh László György"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135615": {
    "home": "Vasas Akadémia",

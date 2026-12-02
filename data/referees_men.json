@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun",
  "season": "x2627",
- "updated_at": "2026-12-01T06:13:26.980611+00:00",
+ "updated_at": "2026-12-02T03:05:15.901113+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134743": {
    "home": "Falco-Vulcano Energia KC Szombathely",
@@ -852,8 +852,12 @@
    "home": "Kometa-KVGY Kaposvári KK",
    "away": "Falco-Vulcano Energia KC Szombathely",
    "venue": "Kaposvár Aréna",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Praksch Péter Árpád",
+    "Földesi Ádám",
+    "Téczely Roland Balázs"
+   ],
+   "controller": "Herczeg Ágoston"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134899": {
    "home": "NHSZ-Szolnoki Olajbányász",
@@ -873,15 +877,23 @@
    "home": "OSE Lions",
    "away": "Alba Fehérvár",
    "venue": "Krajnyik „Akác” András Sportcsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Makrai Márton",
+    "Lengyel Ádám József",
+    "Nepp László Oszkár"
+   ],
+   "controller": "Hartyáni Zsolt"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134905": {
    "home": "Délút-SZTE-Szedeák",
    "away": "Sopron KC",
    "venue": "Városi Sportcsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Kapitány Gellért",
+    "Minár László Balázs",
+    "Jakab László Imre"
+   ],
+   "controller": "Gál János"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134907": {
    "home": "NKA Universitas Pécs",
