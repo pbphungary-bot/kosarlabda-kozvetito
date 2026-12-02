@@ -1818,6 +1818,38 @@ try {
     await ccx.close(); await bctx.close();
   });
 
+  await check('Live graphics: the court background is ONE global setting (colour / black and white) that only the admin link changes and every live graphic follows', async () => {
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8'), fx = readFileSync(path.join(ROOT, 'tests/fixtures/statbuilt/game.json'), 'utf8');
+    const ctx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } }));
+    await ctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    await ctx.route(u => u.pathname === '/stat', route => route.fulfill({ status: 200, contentType: 'application/json', body: fx }));
+    const cfg = () => ctx.request.get(`${URL}/live-config`).then(r => r.json());
+    // every draw with the grey court sets ctx.filter = 'grayscale(1)' once: counted by a spy (the court itself is almost black, so pixel colours alone are a weak signal)
+    await ctx.addInitScript(() => { const d = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'filter'); window.__gray = 0; Object.defineProperty(CanvasRenderingContext2D.prototype, 'filter', { get() { return d.get.call(this); }, set(v) { if (v === 'grayscale(1)') window.__gray++; d.set.call(this, v); } }); });
+    const gray = p => p.evaluate(() => window.__gray);
+    // colourfulness of the court strip between the frame and the boxes (team comparison only: the others lay out differently)
+    const tint = p => p.evaluate(() => { const d = document.getElementById('c').getContext('2d').getImageData(70, 290, 24, 130).data; let t = 0, n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) { t += Math.abs(d[i] - d[i + 1]) + Math.abs(d[i + 1] - d[i + 2]); n++; } return n ? t / n : -1; });
+    const graphics = [['whun_135563', 'liveteam'], ['whun_135563', 'liveleaders'], ['whun_135563', 'livestat'], ['hun_134875', 'livex']];
+    const pages = [];
+    for (const [game, g] of graphics) { const p = await ctx.newPage(); await p.goto(`${URL}/graphics/overlay.html?game=${game}&g=${g}&refresh=2`); await p.waitForFunction(() => window.__overlay?.draws() > 0, null, { timeout: 30000 }); pages.push(p); }
+    assert.equal((await cfg()).background, 'color', 'the coloured court is the default');
+    for (const p of pages) assert.equal(await gray(p), 0, 'the coloured court is drawn as it is');
+    const colour = await tint(pages[0]); assert.ok(colour > 1, `the coloured court has colour in it (${colour})`);
+    // a commentator cannot change it, the owner can; the builder shows the control to the owner only
+    assert.equal((await ctx.request.post(`${URL}/live-config`, { data: { background: 'bw' } })).status(), 403);
+    const cp = await ctx.newPage(); await cp.goto(`${URL}/graphics/live.html`); await cp.waitForSelector('#game'); assert.equal(await cp.locator('#defaultBg').count(), 0, 'no background control for commentators');
+    const ap = await ctx.newPage(); await ap.goto(`${URL}/graphics/live.html?admin=e2e-admin-key`); await ap.waitForSelector('#defaultBg');
+    await ap.selectOption('#defaultBg', 'bw');
+    for (const p of pages) await p.waitForFunction(() => window.__overlay.drawn().endsWith('|bw'), null, { timeout: 20000 });
+    assert.equal((await cfg()).background, 'bw');
+    for (let i = 0; i < pages.length; i++) assert.ok(await gray(pages[i]) > 0, `${graphics[i][1]}: the court is drawn through the grey filter`);
+    const bwTint = await tint(pages[0]); assert.ok(bwTint >= 0 && bwTint < 0.5 && bwTint < colour / 3, `the team comparison's court is grey (${bwTint} against ${colour})`);
+    await ap.reload(); await ap.waitForSelector('#defaultBg'); assert.equal(await ap.inputValue('#defaultBg'), 'bw', 'the control shows the stored setting');
+    await ap.selectOption('#defaultBg', 'color');
+    for (const p of pages) await p.waitForFunction(() => !window.__overlay.drawn().endsWith('|bw'), null, { timeout: 20000 });
+    assert.equal((await cfg()).background, 'color'); await ctx.close();
+  });
+
   await check('Builder: the team comparison look is ONE global setting that only the admin link can change', async () => {
     const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
     const bctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1100 } }));

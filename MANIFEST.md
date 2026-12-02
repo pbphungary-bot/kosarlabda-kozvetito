@@ -44,6 +44,8 @@ Basketball commentator tool for the Hungarian NB I/A (men + women, always separa
 
 - **Owner's default ticks + foldable stat categories (2026-12-02, branch `claude/focused-dirac-vkihwr`):** the admin builder's ticks are the universal default for games without own ticks (`docs/live-system.md` 5e); advanced-stat categories fold away. Labels renaming waits for the owner's in-house decision.
 
+- **Black-and-white court background (2026-12-02, owner asked for all live graphics):** global admin setting, default colour; `docs/live-system.md` 5e. REVIEW.
+
 ## 3. What exists and its status (one line each)
 - **Studio graphics (20 per league), `docs/graphics.md`:** LOCKED: Intro, Csapatstatisztika (player table), Forma (+ two teams), Egymás ellen (look), Extra, live team comparison, live three leaders. REVIEW: Csapatok összevetése, Kulcsjátékosok, Eredmények / Menetrend, Játékos-különleges, Keret (táblás / fotókkal), Következik, live player insert, Vezetőedző nyilatkozata (coach), Játékvezetők.
 - **Output size (2026-12-01):** both insert pages can render 16:9 / 9:16 / 4:5 / 1:1 / 4:3 / 3:4 / custom instead of only 1920 × 1080 (`docs/graphics.md`).

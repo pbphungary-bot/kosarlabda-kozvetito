@@ -245,6 +245,7 @@ function drawFramed(ctx, el, v, assets, report) {
   if (tex && fill !== '') { // the court: its upper and lower edge sit on the frame's upper and lower border, centred on the frame's axes; if the frame is wider than that, the court grows to cover it (aspect ratio always locked)
     ctx.save(); ctx.beginPath(); roundRectPath(ctx, [x0, y0, x1, y1], r); ctx.clip();
     const k = Math.max(h / tex.height, w / tex.width);
+    if (assets.courtBW) ctx.filter = 'grayscale(1)'; // the live graphics' global black-and-white background (owner 2026-12-02); the frame's outline keeps its colour
     ctx.drawImage(tex, cx - tex.width * k / 2, cy - tex.height * k / 2, tex.width * k, tex.height * k);
     ctx.restore();
   } else if (fill) { ctx.beginPath(); roundRectPath(ctx, [x0, y0, x1, y1], r); ctx.fillStyle = fill; ctx.fill(); }

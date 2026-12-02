@@ -16,6 +16,7 @@ const canvas = document.getElementById('c'), dbg = document.getElementById('dbg'
 const images = {};
 let lastKeys = ''; // test hook: the ticked team-comparison rows of the last picture
 let xGame = undefined, xGames = null, xMatches = null; // advanced stats: the FullField game of this link (undefined = not looked up yet, null = not listed)
+let globalBg = 'color'; // the owner's global court background ('color' | 'bw', server /live-config)
 let globalLook = null, globalDefaults = {}, // the owner's default ticks (server /live-config): used for every tick list a game has none of
    drawnKey = '', drawCount = 0, store = null, outlines = {}, photoIds = new Set(), lastText = null, dirty = false, status = 'indul…', officialNames = null, namesTried = 0;
 // What is on air: a link with &g=… shows that one graphic (old direct links); the fixed link of a game (no &g) follows what the builder put on air on the server (/live-state).
@@ -73,8 +74,8 @@ async function draw(text) {
     values[el.id] = x;
   }
   await ensureImages(t, values);
-  render(canvas, t, values, { background: null, images, outlines, baseOpacity: null, safeZone: null });
-  drawnKey = `${onAir.graphic}|${lookNow() || ''}`; drawCount++; // what is on the canvas now (test hook)
+  render(canvas, t, values, { background: null, images, outlines, baseOpacity: null, safeZone: null, courtBW: globalBg === 'bw' });
+  drawnKey = `${onAir.graphic}|${lookNow() || ''}${globalBg === 'bw' ? '|bw' : ''}`; drawCount++; // what is on the canvas now (test hook)
   say(`${game.teams.home.short} ${game.score.home}–${game.score.away} ${game.teams.away.short}`);
 }
 
@@ -103,7 +104,8 @@ async function pollConfig() {
   if (!r.ok) throw new Error(r.status === 403 ? 'hibás vagy hiányzó kulcs a linkben' : `a kiszolgáló ${r.status}`);
   const j = await r.json();
   const d = j.defaults && typeof j.defaults === 'object' ? j.defaults : {}, dKey = JSON.stringify(d);
-  if ((typeof j.look === 'string' && j.look !== globalLook) || dKey !== JSON.stringify(globalDefaults)) { if (typeof j.look === 'string') globalLook = j.look; globalDefaults = d; dirty = true; if (onAir.graphic !== 'off') await pollFeed(); }
+  const bg = j.background === 'bw' ? 'bw' : 'color';
+  if ((typeof j.look === 'string' && j.look !== globalLook) || dKey !== JSON.stringify(globalDefaults) || bg !== globalBg) { if (typeof j.look === 'string') globalLook = j.look; globalDefaults = d; globalBg = bg; dirty = true; if (onAir.graphic !== 'off') await pollFeed(); }
 }
 /** Advanced stats (statbuilt): the server relays and caches the game's JSON (/stat, at most one upstream request per 10 s); the same redraw rules as the feed. */
 async function pollStat() {
@@ -127,8 +129,8 @@ async function drawX(text) {
     values[el.id] = v;
   }
   await ensureImages(t, values);
-  render(canvas, t, values, { background: null, images, outlines, baseOpacity: null, safeZone: null });
-  drawnKey = `livex|${lookNow() || ''}`; drawCount++;
+  render(canvas, t, values, { background: null, images, outlines, baseOpacity: null, safeZone: null, courtBW: globalBg === 'bw' });
+  drawnKey = `livex|${lookNow() || ''}${globalBg === 'bw' ? '|bw' : ''}`; drawCount++;
   say(`${x.info?.teams?.h?.abbreviation || ''} ${x.state?.h}–${x.state?.a} ${x.info?.teams?.a?.abbreviation || ''}`);
 }
 async function pollFeed() {
