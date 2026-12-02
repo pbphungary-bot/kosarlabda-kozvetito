@@ -5,7 +5,7 @@
 
 const num = v => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const side = (o, s) => (o && typeof o === 'object' ? o[s] : undefined);
-const both = f => x => ['h', 'a'].map(s => { try { const v = f(x, s); return v === undefined ? null : v; } catch { return null; } });
+const both = f => (x, ctx) => ['h', 'a'].map(s => { try { const v = f(x, s, ctx); return v === undefined ? null : v; } catch { return null; } }); // ctx: what a row needs besides the feed (the projected score)
 const made = (m, a) => (num(m) === null || num(a) === null ? null : { m, a });
 const tag = o => (o && num(o.a) !== null && num(o.m) !== null ? { m: o.m, a: o.a } : null); // a tagged shot group {a, m, …}
 const tm = (x, s) => x?.box?.team?.[s] || null;
@@ -14,7 +14,7 @@ const pb = (x, s, k) => x?.playbook?.[s]?.[k] || null;
 const q = (x, s, k) => num(x?.x?.quarters?.[k]?.[s]);
 
 export const X_GROUPS = [
-  ['basic', 'Alap'], ['shoot', 'Dobás'], ['eff', 'Hatékonyság'], ['pts', 'Pontok, támadás-típusok'], ['zone', 'Dobási zónák'], ['ctx', 'Dobás-körülmények'], ['play', 'Játékrendszerek'], ['flow', 'Játékmenet'],
+  ['basic', 'Alap'], ['shoot', 'Dobás'], ['eff', 'Hatékonyság'], ['pts', 'Pontok, támadás-típusok'], ['zone', 'Dobási zónák'], ['ctx', 'Dobás-körülmények'], ['play', 'Játékrendszerek'], ['flow', 'Játékmenet'], ['proj', 'HA ÍGY FOLYTATJUK'],
 ];
 const S = [];
 /** kind: int | dec | pct | shoot (made/attempted + %) | time (seconds → m:ss); low = a lower value is the better one; neutral = nobody is marked better */
@@ -85,6 +85,8 @@ add('flow', 'bigl', 'MAX ELŐNY', 'Legnagyobb előny a meccsen (pont)', 'int', (
 add('flow', 'tf', 'CSAPATFAUL', 'Csapatfaul az aktuális negyedben', 'int', (x, s) => num(x?.x?.fouls?.team?.[s]), { low: true });
 add('flow', 'tout', 'IDŐKÉRÉS', 'Kivett időkérések száma', 'int', (x, s) => (Array.isArray(x?.x?.timeouts) ? x.x.timeouts.filter(t => t.side === s).length : null), { neutral: true });
 
+// HA ÍGY FOLYTATJUK (owner 2026-12-02): the projected end score, a playful suggestion (graphics/js/projection.js); only while it means something (live, minute 5–38 of regulation time), else no value
+add('proj', 'proj', 'HA ÍGY FOLYTATJUK', 'Becsült végeredmény – játékos tipp: ha így folytatják a tempót és a hatékonyságot (a csapatok előzetes tudásával súlyozva); csak élő meccsen, a 5. és a 38. perc között', 'int', (x, s, ctx) => (ctx?.proj ? ctx.proj[s === 'h' ? 0 : 1] : null));
 export const X_STATS = S;
 export const X_DEFAULT = ['efg', 'ppp', 'second', 'offto', 'dlong'];
 export const X_MAX = 16; // rows on one graphic (the layout scales down; more would not read)
@@ -101,8 +103,8 @@ export const xStat = key => X_STATS.find(x => x.key === key);
 
 export const fmtTime = sec => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
 /** One row of the graphic: for each side the shown text (+ percentage run for shooting) and the number the two sides are compared by (null = nothing to compare). */
-export function xRow(stat, x) {
-  const [h, a] = stat.get(x);
+export function xRow(stat, x, ctx) {
+  const [h, a] = stat.get(x, ctx);
   const one = v => {
     if (v === null || v === undefined) return { text: '–', cmp: null, missing: true };
     if (stat.kind === 'shoot') { const pct = v.a > 0 ? Math.round(100 * v.m / v.a) : null; return { text: `${v.m}/${v.a}`, pct: pct === null ? null : ` (${pct}%)`, cmp: v.a > 0 ? v.m / v.a : null }; }
@@ -117,8 +119,8 @@ export function xRow(stat, x) {
   return { h: H, a: A, better };
 }
 /** Does the feed carry anything for this stat? (false: no value, or a shot group nobody attempted – the builder greys it) */
-export function xHasData(stat, x) {
-  const v = stat.get(x);
+export function xHasData(stat, x, ctx) {
+  const v = stat.get(x, ctx);
   if (stat.kind === 'shoot') return v.some(o => o && o.a > 0);
   return v.some(o => o !== null);
 }

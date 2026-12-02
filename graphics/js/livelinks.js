@@ -2,6 +2,7 @@
 // the ONE fixed link of the game in OBS follows it, so nothing has to be changed in OBS. The preview below is that very link (what the server sends).
 import { gameCode, decodeFeed, parseGame, playedPlayers, applyOfficialNames, needsOfficialNames } from './live.js';
 import { LIVE_STATS, LIVE_TEAM_STATS, LIVE_VARIANTS, LIVE_CORNERS, liveKeys, liveTeamKeys, TEAM_LOOKS, TEAM_LOOK_LABELS } from './templates.js';
+import { projectionCtx, resultsFromMatches } from './projection.js';
 import { X_GROUPS, X_STATS, X_MAX, xKeys, xHasData, xGameFor, xFindGame } from './statbuilt.js';
 import { OVERLAY_GRAPHICS, fixedLinkQuery, categoryLinkQuery, normOnAir, gameLeague } from './overlay-params.js';
 import { LEADER_COLOR_DEFAULTS, LEADER_SHADOW_DEFAULT, PHOTO_OUTLINE_MAX, photoOutlineSize, normHex } from './binders.js';
@@ -11,7 +12,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const ls = { get: k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } } };
 const GRAPHICS = { ...OVERLAY_GRAPHICS, off: 'Nincs adásban' };
 // the choice of this game; every graphic keeps its own ticks while the commentator switches between them
-const S = { game: null, graphic: 'off', players: [], teams: null, side: 'home', player: '', corner: '', variant: '', stats: [], teamStats: [], leaderStats: [], xStats: [], defaults: {}, xData: null, hiddenX: [], xInfo: '', leaderColors: {}, leaderOutlineOn: true, leaderOutlineSize: photoOutlineSize(), leaderShadowOn: true, leaderShadowSize: LEADER_SHADOW_DEFAULT, statOutlineOn: false, statOutlineSize: photoOutlineSize(), statOutlineColor: '#ffffff', teamLook: 'outline', isAdmin: false }; // teamLook = the ONE global look of the server (/live-config); only the owner (admin link) can change it
+const S = { game: null, graphic: 'off', players: [], teams: null, side: 'home', player: '', corner: '', variant: '', stats: [], teamStats: [], leaderStats: [], xStats: [], defaults: {}, xData: null, xCtx: {}, hiddenX: [], xInfo: '', leaderColors: {}, leaderOutlineOn: true, leaderOutlineSize: photoOutlineSize(), leaderShadowOn: true, leaderShadowSize: LEADER_SHADOW_DEFAULT, statOutlineOn: false, statOutlineSize: photoOutlineSize(), statOutlineColor: '#ffffff', teamLook: 'outline', isAdmin: false }; // teamLook = the ONE global look of the server (/live-config); only the owner (admin link) can change it
 let pushTimer = null, loadSeq = 0, touchSeq = 0, lastGame = null, firstPick = false; // touchSeq rises with every click of the user: a slower reload of the saved state must never overwrite it
 
 { const qt = new URLSearchParams(location.search).get('token'); if (qt) ls.set('nbia.live.token', qt); } // the launcher prints a link that already carries the key
@@ -80,7 +81,7 @@ function optionsHtml() {
     ${S.isAdmin ? `<label>A jobb / rosszabb érték jelölése (mindenhol egyformán)${lookSelect('teamLook')}</label>` : ''}`;
   if (g === 'livex') {
     const on = xKeys(eff('xStats')), open = xOpenMap(), hid = new Set(S.hiddenX), showEmpty = ls.get(X_EMPTY) === '1';
-    const empty = x => !!S.xData && !xHasData(x, S.xData), nEmpty = X_STATS.filter(x => !hid.has(x.key) && empty(x) && !on.includes(x.key)).length;
+    const empty = x => !!S.xData && !xHasData(x, S.xData, S.xCtx), nEmpty = X_STATS.filter(x => !hid.has(x.key) && empty(x) && !on.includes(x.key)).length;
     const visible = x => !hid.has(x.key) && (showEmpty || !empty(x) || on.includes(x.key)); // a row with no data is hidden (a ticked one stays, so it can be unticked); rows the owner switched off are gone for everybody
     return `<small class="hint">A statbuilt haladó statisztikái: pipáld be, mely sorok látsszanak (legfeljebb ${X_MAX}; a kipipáltak a lista sorrendjében jelennek meg). Az ehhez a meccshez most adat nélküli sorok el vannak rejtve (az adat a meccs közben megjelenhet); a grafikán az adat nélküli sor helyén – jel áll. A kategóriák becsukhatók (a gép megjegyzi).</small>
       <div id="xInfo" class="hint">${esc(S.xInfo)}</div>
@@ -261,7 +262,7 @@ async function loadX(game, seq, quiet = false) {
     else {
       const r = await fetch(`../stat?gid=${hit.gid}${tokenQ()}`, { cache: 'no-store' });
       if (!r.ok) throw new Error(r.status === 403 ? 'hibás vagy hiányzó kulcs' : `a statisztikai forrás nem érhető el (${r.status}${r.status === 424 ? ': ' + (await r.text()).slice(0, 120) : ''})`);
-      S.xData = await r.json();
+      S.xData = await r.json(); S.xCtx = projectionCtx(S.xData, resultsFromMatches(fx.matches), hit.names, lg);
       const st = S.xData.state || {}; S.xInfo = `Meccs: ${S.xData.info?.teams?.h?.name || ''} ${st.h ?? ''}–${st.a ?? ''} ${S.xData.info?.teams?.a?.name || ''} (${st.final ? 'vége' : st.live ? 'élő' : 'még nem kezdődött el'}).`;
     }
   } catch (e) { S.xData = null; S.xInfo = `A haladó statisztika adatai most nem tölthetők be (${e.message}).`; }
@@ -361,9 +362,9 @@ async function loadSchedule() {
 $('gamePick').onchange = e => { if (e.target.value) { $('game').value = e.target.value; loadGame(); } };
 setInterval(async () => { // advanced stats: look at the feed again now and then (rows without data may get some during the game); redraw the list only when the hidden set changed and nothing in it is being used
   if (S.graphic !== 'livex' || !S.game || document.hidden) return;
-  const before = JSON.stringify(X_STATS.map(x => xHasData(x, S.xData || {})));
+  const before = JSON.stringify(X_STATS.map(x => xHasData(x, S.xData || {}, S.xCtx)));
   await loadX(S.game, loadSeq, true);
-  if (JSON.stringify(X_STATS.map(x => xHasData(x, S.xData || {}))) !== before && !document.querySelector('#opts :focus')) $('opts').innerHTML = optionsHtml();
+  if (JSON.stringify(X_STATS.map(x => xHasData(x, S.xData || {}, S.xCtx))) !== before && !document.querySelector('#opts :focus')) $('opts').innerHTML = optionsHtml();
 }, 20000);
 window.__builder = { state: () => ({ ...S }), link: () => $('link').value };
 loadSchedule();

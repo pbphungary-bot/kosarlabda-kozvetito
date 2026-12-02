@@ -1668,7 +1668,7 @@ try {
     // rows without data are hidden by themselves (and a category with nothing left disappears); one switch brings them back, greyed
     await lp.waitForFunction(() => document.querySelectorAll('.xStat').length >= 40 && /üres sor elrejtve/.test(document.getElementById('opts').textContent), null, { timeout: 15000 });
     assert.equal(await lp.locator('.xStat[value="z3h"]').count(), 0, 'a shot group nobody attempted is hidden'); assert.equal(await lp.locator('.xStat[value="fg"]').count(), 1, 'a row with data stays');
-    assert.equal(await lp.locator('details.xGroup').count(), 8, 'every category still has rows with data here');
+    assert.equal(await lp.locator('details.xGroup').count(), 9, 'every category has rows with data here (the live fixture also has a projected score)');
     await lp.check('#xShowEmpty'); await lp.waitForSelector('.xStat[value="z3h"]');
     assert.ok(await lp.evaluate(() => document.querySelector('.xStat[value="z3h"]').closest('label').classList.contains('noData')), 'with the switch on, the empty row is back and greyed');
     assert.ok(await lp.locator('.xStat').count() >= 80); await lp.uncheck('#xShowEmpty'); await lp.waitForFunction(() => !document.querySelector('.xStat[value="z3h"]'));    await lp.evaluate(() => { document.querySelectorAll('.xStat:checked').forEach(e => { e.checked = false; }); const e = document.querySelector('.xStat[value="z3l"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); });
@@ -1811,13 +1811,13 @@ try {
     // the advanced-stat categories fold away; the state is remembered in this browser; counts follow the ticks
     await cp3.click('.onairBtn[data-g="livex"]'); await cp3.waitForSelector('details.xGroup');
     assert.equal(await ticked(cp3, 'xStat'), 'ppp', 'advanced stats start from the owner\'s ticks too');
-    assert.equal(await cp3.locator('details.xGroup[open]').count(), 8, 'all categories open at first');
-    await cp3.click('details.xGroup[data-key="zone"] > summary'); assert.equal(await cp3.locator('details.xGroup[open]').count(), 7);
+    assert.equal(await cp3.locator('details.xGroup[open]').count(), 9, 'all categories open at first');
+    await cp3.click('details.xGroup[data-key="zone"] > summary'); assert.equal(await cp3.locator('details.xGroup[open]').count(), 8);
     await cp3.click('#xCloseAll'); assert.equal(await cp3.locator('details.xGroup[open]').count(), 0);
     assert.match(await cp3.locator('.xCount[data-key="eff"]').innerText(), /^1\/3$/, 'the count of ticked rows stays visible when folded');
     await cp3.reload(); await cp3.fill('#game', 'hun_134881'); await cp3.dispatchEvent('#game', 'change'); await cp3.click('.onairBtn[data-g="livex"]'); await cp3.waitForSelector('details.xGroup');
     assert.equal(await cp3.locator('details.xGroup[open]').count(), 0, 'remembered after a reload');
-    await cp3.click('#xOpenAll'); assert.equal(await cp3.locator('details.xGroup[open]').count(), 8);
+    await cp3.click('#xOpenAll'); assert.equal(await cp3.locator('details.xGroup[open]').count(), 9);
     await ccx.close(); await bctx.close();
   });
 
