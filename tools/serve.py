@@ -41,11 +41,13 @@ def clean_defaults(d):
             keys = [k for k in v if isinstance(k, str) and KEY.match(k)][:20]
             if keys: out[g] = keys
     return out
-_config = {'look': 'outline', 'rev': 0, 'defaults': {}}
+# The ONE global background of all live graphics (owner 2026-12-02): the court picture in colour (default) or in black and white.
+BACKGROUNDS = ('color', 'bw')
+_config = {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color'}
 _clock = threading.Lock()
 try:
     _c = json.load(open(CONFIG_FILE, encoding='utf-8'))
-    _config = {'look': _c['look'] if _c.get('look') in LOOKS else 'outline', 'rev': int(_c.get('rev', 0)), 'defaults': clean_defaults(_c.get('defaults'))}
+    _config = {'look': _c['look'] if _c.get('look') in LOOKS else 'outline', 'rev': int(_c.get('rev', 0)), 'defaults': clean_defaults(_c.get('defaults')), 'background': _c['background'] if _c.get('background') in BACKGROUNDS else 'color'}
 except Exception: pass
 
 def is_admin(key):
@@ -67,6 +69,13 @@ def set_look(look):
     with _clock:
         _config['look'] = look; _config['rev'] += 1
         _save_config()
+        return dict(_config)
+
+def set_background(bg):
+    """Stores the global court background ('color' | 'bw'). Returns the new config, or None for a value that does not exist."""
+    if bg not in BACKGROUNDS: return None
+    with _clock:
+        if _config['background'] != bg: _config['background'] = bg; _config['rev'] += 1; _save_config()
         return dict(_config)
 
 def set_defaults(defaults):
@@ -246,11 +255,14 @@ class H(http.server.SimpleHTTPRequestHandler):
             body = json.loads(self.rfile.read(n).decode('utf-8'))
             if not isinstance(body, dict): return self._reply(400, b'bad json')
         except Exception: return self._reply(400, b'bad json')
-        if 'look' not in body and 'defaults' not in body: return self._reply(400, b'nothing to set')
+        if not any(k in body for k in ('look', 'defaults', 'background')): return self._reply(400, b'nothing to set')
         cfg = None
         if 'look' in body:
             cfg = set_look(body['look'])
             if cfg is None: return self._reply(400, b'unknown look')
+        if 'background' in body:
+            cfg = set_background(body['background'])
+            if cfg is None: return self._reply(400, b'unknown background')
         if 'defaults' in body:
             cfg = set_defaults(body['defaults'])
             if cfg is None: return self._reply(400, b'bad defaults')

@@ -36,6 +36,15 @@ function onAirHtml() {
 }
 /** The look of the team comparison boxes: ONE global setting on the server, shown only to the owner (admin link). */
 const lookSelect = id => `<select id="${id}">${Object.entries(TEAM_LOOK_LABELS).map(([k, l]) => `<option value="${k}" ${S.teamLook === k ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+/** The global court background (admin only): the same for every live graphic and OBS source; the overlays pick it up within seconds. */
+async function setBackground(bg) {
+  const info = $('bgInfo'), key = adminKey();
+  try {
+    const r = await fetch(`../live-config?${tokenQ().slice(1)}&admin=${encodeURIComponent(key)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ background: bg }) });
+    if (!r.ok) throw new Error(`a kiszolgáló ${r.status}`);
+    S.background = (await r.json()).background; if (info) info.textContent = 'Elmentve – az OBS-ben egy-két másodpercen belül érvényes.';
+  } catch (e) { if (info) info.innerHTML = `<span style="color:var(--warn)">Nem sikerült elmenteni: ${esc(e.message)}.</span>`; await loadConfig(); }
+}
 /** Draws the admin box again without closing the panels the owner has open. */
 function renderDefaults() { const open = new Set([...document.querySelectorAll('#defaults details[open]')].map(d => d.dataset.def)); $('defaults').innerHTML = defaultsHtml(); for (const d of document.querySelectorAll('#defaults details')) d.open = open.has(d.dataset.def); }
 /** The owner's default ticks (admin page, NO game needed): what is ticked here is the starting point of every game that has no ticks of its own. */
@@ -46,6 +55,7 @@ const DEF_PANELS = [
   ['stats', 'Játékos-betét', 'dStat', () => tick('dStat', LIVE_STATS, liveKeys(S.defaults.stats))],
 ];
 const defaultsHtml = () => S.isAdmin ? `<label>Dobozok megjelenése (minden meccsen és minden OBS-forrásban ez látszik)${lookSelect('defaultLook')}</label> <small id="lookInfo" class="hint"></small>
+  <label>Háttér (a pálya képe; minden élő grafikán és minden OBS-forrásban ez látszik)<select id="defaultBg"><option value="color" ${S.background !== 'bw' ? 'selected' : ''}>Színes (a mostani)</option><option value="bw" ${S.background === 'bw' ? 'selected' : ''}>Fekete-fehér</option></select></label> <small id="bgInfo" class="hint"></small>
   <div style="margin-top:10px"><b>Alapértelmezett pipák</b> <small class="hint">(nem kell hozzá meccs: amit itt kipipálsz, azzal indul minden meccs, ahol a közvetítő még nem állított be semmit – az OBS-ben is. A közvetítők saját pipái meccsenként megmaradnak és ezt nem írják át.)</small>
   ${DEF_PANELS.map(([g, label, cls, html]) => `<details class="xGroup" data-def="${g}"><summary><b>${esc(label)}</b></summary><div>${html()}</div></details>`).join('')}<div id="defInfo" class="hint"></div></div>` : '';
 /** Which categories of the advanced stats are folded away: remembered in this browser only (a convenience of the viewer, like the sections of the Corner / Webshop pages). */
@@ -178,6 +188,7 @@ async function loadConfig() {
     const j = await r.json();
     if (typeof j.look === 'string') S.teamLook = j.look;
     S.defaults = j.defaults && typeof j.defaults === 'object' ? j.defaults : {};
+    S.background = j.background === 'bw' ? 'bw' : 'color';
     S.isAdmin = j.admin === true;
     if (key && !S.isAdmin) { ls.set('nbia.live.admin', ''); $('adminInfo').textContent = 'Az admin kulcs hibás, ezért a megjelenés nem állítható.'; } else $('adminInfo').textContent = '';
   } catch { S.isAdmin = false; } // old server / offline: no look controls (the overlay keeps its look)
@@ -306,6 +317,7 @@ $('opts').addEventListener('click', e => {
   if (e.target.id === 'lReset') { touchSeq++; S.leaderColors = {}; $('opts').innerHTML = optionsHtml(); pushSoon(); } });
 $('defaults').addEventListener('change', e => {
   if (e.target.id === 'defaultLook') return setLook(e.target.value);
+  if (e.target.id === 'defaultBg') return setBackground(e.target.value);
   const p = DEF_PANELS.find(q => q[2] === e.target.className); if (p) pushDefaultsSoon(p[0], ticked(p[2]));
 });
 $('updateNow').onclick = updateNow;
