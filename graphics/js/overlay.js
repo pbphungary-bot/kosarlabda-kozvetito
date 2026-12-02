@@ -7,15 +7,17 @@ import { CLUBS, clubIdStrict } from './clubs.js';
 import { parseGame, decodeFeed, feedProblem, applyOfficialNames, needsOfficialNames } from './live.js';
 import { templateById, LIVE_BUILDERS, LIVE_TEAM_BUILDERS, LIVE_LEADER_BUILDERS, liveKeys, liveTeamKeys, liveCorner, bugSizeOf, liveXTpl } from './templates.js';
 import { bindLiveStat, bindLiveTeam, bindLiveLeaders, bindLiveX } from './binders.js';
-import { X_STATS, xKeys, xGameFor } from './statbuilt.js';
+import { X_STATS, xVisibleKeys, xGameFor } from './statbuilt.js';
 import { parseOverlay, normOnAir, withDefaults } from './overlay-params.js';
 import { imageUrl } from './image-urls.js';
 
 const P = parseOverlay(location.search);
 const canvas = document.getElementById('c'), dbg = document.getElementById('dbg');
 const images = {};
+let lastXKeys = ''; // test hook: the rows of the last advanced-stats picture
 let lastKeys = ''; // test hook: the ticked team-comparison rows of the last picture
 let xGame = undefined, xGames = null, xMatches = null; // advanced stats: the FullField game of this link (undefined = not looked up yet, null = not listed)
+let globalHidden = []; // advanced-stat rows the owner switched off for everybody (server /live-config hiddenX)
 let globalBg = 'color'; // the owner's global court background ('color' | 'bw', server /live-config)
 let globalLook = null, globalDefaults = {}, // the owner's default ticks (server /live-config): used for every tick list a game has none of
    drawnKey = '', drawCount = 0, store = null, outlines = {}, photoIds = new Set(), lastText = null, dirty = false, status = 'indul…', officialNames = null, namesTried = 0;
@@ -104,8 +106,8 @@ async function pollConfig() {
   if (!r.ok) throw new Error(r.status === 403 ? 'hibás vagy hiányzó kulcs a linkben' : `a kiszolgáló ${r.status}`);
   const j = await r.json();
   const d = j.defaults && typeof j.defaults === 'object' ? j.defaults : {}, dKey = JSON.stringify(d);
-  const bg = j.background === 'bw' ? 'bw' : 'color';
-  if ((typeof j.look === 'string' && j.look !== globalLook) || dKey !== JSON.stringify(globalDefaults) || bg !== globalBg) { if (typeof j.look === 'string') globalLook = j.look; globalDefaults = d; globalBg = bg; dirty = true; if (onAir.graphic !== 'off') await pollFeed(); }
+  const bg = j.background === 'bw' ? 'bw' : 'color', hid = Array.isArray(j.hiddenX) ? j.hiddenX : [];
+  if ((typeof j.look === 'string' && j.look !== globalLook) || dKey !== JSON.stringify(globalDefaults) || bg !== globalBg || JSON.stringify(hid) !== JSON.stringify(globalHidden)) { if (typeof j.look === 'string') globalLook = j.look; globalDefaults = d; globalBg = bg; globalHidden = hid; dirty = true; if (onAir.graphic !== 'off') await pollFeed(); }
 }
 /** Advanced stats (statbuilt): the server relays and caches the game's JSON (/stat, at most one upstream request per 10 s); the same redraw rules as the feed. */
 async function pollStat() {
@@ -121,8 +123,9 @@ async function pollStat() {
   if (text !== lastText || dirty) { dirty = false; lastText = text; await drawX(text); }
 }
 async function drawX(text) {
-  const x = JSON.parse(text), sel = { ...withDefaults(onAir.live, globalDefaults), teamLook: lookNow(), fetchedAt: '' };
-  const t = liveXTpl(P.league, xKeys(sel.xStats), lookNow(), X_STATS), auto = bindLiveX(store, P.league, x, sel, xGame.names), values = {};
+  const x = JSON.parse(text), sel = { ...withDefaults(onAir.live, globalDefaults), teamLook: lookNow(), fetchedAt: '', xHidden: globalHidden };
+  lastXKeys = xVisibleKeys(sel.xStats, globalHidden).join();
+  const t = liveXTpl(P.league, xVisibleKeys(sel.xStats, globalHidden), lookNow(), X_STATS), auto = bindLiveX(store, P.league, x, sel, xGame.names), values = {};
   for (const el of t.elements) {
     const v = { ...(auto[el.id] || (el.defaultText ? { text: el.defaultText } : {})) };
     if (el.runs && !v.runs && v.text !== undefined) v.runs = [{ text: v.text }];
@@ -164,4 +167,4 @@ async function main() {
   setInterval(tickFeed, P.refresh * 1000);
 }
 main();
-window.__overlay = { params: P, status: () => status, onAir: () => onAir, drawn: () => drawnKey, draws: () => drawCount, keys: () => lastKeys, names: () => ({ Halasy: officialNames?.['201536'] }) }; // names(): test hook
+window.__overlay = { params: P, status: () => status, onAir: () => onAir, drawn: () => drawnKey, draws: () => drawCount, keys: () => lastKeys, xKeys: () => lastXKeys, names: () => ({ Halasy: officialNames?.['201536'] }) }; // names(): test hook

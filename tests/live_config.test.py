@@ -37,7 +37,7 @@ class LiveConfig(unittest.TestCase):
     def tearDown(self): self.s.stop()
 
     def test_default_is_outline_and_needs_the_access_key(self):
-        self.assertEqual(call(self.s.port, f'?token={KEY}'), (200, {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color'}))
+        self.assertEqual(call(self.s.port, f'?token={KEY}'), (200, {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': []}))
         self.assertEqual(call(self.s.port)[0], 403)
 
     def test_only_the_right_admin_key_changes_the_look(self):
@@ -45,7 +45,7 @@ class LiveConfig(unittest.TestCase):
         self.assertEqual(call(self.s.port, f'?token={KEY}&admin=wrong', {'look': 'soft'})[0], 403, 'wrong admin key')
         self.assertEqual(call(self.s.port, f'?admin={ADMIN}', {'look': 'soft'})[0], 403, 'the access key is still needed')
         self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['look'], 'outline', 'nothing changed so far')
-        self.assertEqual(call(self.s.port, f'?token={KEY}&admin={ADMIN}', {'look': 'soft'}), (200, {'look': 'soft', 'rev': 1, 'defaults': {}, 'background': 'color'}))
+        self.assertEqual(call(self.s.port, f'?token={KEY}&admin={ADMIN}', {'look': 'soft'}), (200, {'look': 'soft', 'rev': 1, 'defaults': {}, 'background': 'color', 'hiddenX': []}))
         self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['look'], 'soft')
 
     def test_only_known_looks(self):
@@ -77,6 +77,16 @@ class LiveConfig(unittest.TestCase):
         self.s.stop(); self.s = Server(self.cfg); self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['background'], 'bw', 'survives a restart')
         self.assertEqual(call(self.s.port, adm, {'background': 'color', 'look': 'soft'})[1]['background'], 'color')
 
+    def test_hidden_advanced_stat_rows_are_the_owners_global_list(self):
+        adm = f'?token={KEY}&admin={ADMIN}'
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['hiddenX'], [])
+        self.assertEqual(call(self.s.port, f'?token={KEY}', {'hiddenX': ['ppp']})[0], 403, 'a commentator cannot hide rows')
+        c, j = call(self.s.port, adm, {'hiddenX': ['ppp', 'z3h', 'bad key!', 7, 'ppp']}); self.assertEqual((c, j['hiddenX'], j['rev']), (200, ['ppp', 'z3h'], 1))
+        self.assertEqual(call(self.s.port, adm, {'hiddenX': ['z3h', 'ppp']})[1]['rev'], 1, 'no change, no new revision')
+        self.assertEqual(call(self.s.port, adm, {'hiddenX': 'ppp'})[0], 400)
+        self.s.stop(); self.s = Server(self.cfg); self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['hiddenX'], ['ppp', 'z3h'])
+        self.assertEqual(call(self.s.port, adm, {'hiddenX': []})[1]['hiddenX'], [], 'an empty list shows everything again')
+
     def test_admin_check_and_no_admin_key_leak(self):
         self.assertTrue(call(self.s.port, f'?token={KEY}&admin={ADMIN}')[1]['admin'])
         self.assertFalse(call(self.s.port, f'?token={KEY}&admin=wrong')[1]['admin'])
@@ -86,7 +96,7 @@ class LiveConfig(unittest.TestCase):
         call(self.s.port, f'?token={KEY}&admin={ADMIN}', {'look': 'clear'}); self.s.stop()
         self.assertEqual(json.load(open(self.cfg, encoding='utf-8'))['look'], 'clear')
         self.s = Server(self.cfg)
-        self.assertEqual(call(self.s.port, f'?token={KEY}')[1], {'look': 'clear', 'rev': 1, 'defaults': {}, 'background': 'color'})
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1], {'look': 'clear', 'rev': 1, 'defaults': {}, 'background': 'color', 'hiddenX': []})
 
     def test_without_an_admin_key_nobody_can_change_it(self):
         self.s.stop(); self.s = Server(self.cfg, admin='')

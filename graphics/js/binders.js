@@ -6,7 +6,8 @@ import { club, clubIdStrict, logoKeyFor, FORMER_LOGOS } from './clubs.js';
 import { playedPlayers, topByEff, mmss } from './live.js';
 import { SOFT_FILL, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey } from './data.js';
-import { xKeys, xStat, xRow, xHeaderGame, xPeriodLabel, xTimeLabel } from './statbuilt.js';
+import { projectionCtx, resultsFromStore } from './projection.js';
+import { xVisibleKeys, xStat, xRow, xHeaderGame, xPeriodLabel, xTimeLabel } from './statbuilt.js';
 
 export const MISSING = '—';
 
@@ -753,9 +754,9 @@ export function bindLiveX(store, lg, x, sel = {}, names = {}) {
   const g = xHeaderGame(x, names), v = liveHeaderValues(store, lg, { teams: g.teams, score: g.score, finished: g.finished, clock: { period: g.period, elapsed: 0 } }, { ...sel, fetchedAt: '' });
   v.clock = { text: xPeriodLabel(g), source: src }; v.time = { text: xTimeLabel(g), source: `${src} – a játékóra` };
   for (const k of ['scoreH', 'scoreA']) if (v[k]) v[k].source = src + ' – állás';
-  const keys = xKeys(sel.xStats), TS = liveTeamSizeN(keys.length), big = 40 * TS.font * TS.scale, small = Math.round(big * 2 / 3 * 100) / 100, look = teamLook(sel.teamLook);
+  const ctx = projectionCtx(x, resultsFromStore(store, lg), names, lg), keys = xVisibleKeys(sel.xStats, sel.xHidden), TS = liveTeamSizeN(keys.length), big = 40 * TS.font * TS.scale, small = Math.round(big * 2 / 3 * 100) / 100, look = teamLook(sel.teamLook);
   keys.forEach((k, i) => {
-    const d = xStat(k), r = xRow(d, x), better = r.better === 'h' ? 'home' : r.better === 'a' ? 'away' : null;
+    const d = xStat(k), r = xRow(d, x, ctx), better = r.better === 'h' ? 'home' : r.better === 'a' ? 'away' : null;
     v[`r${i}.label`] = { text: d.label, source: `Fix felirat (átírható) – ${d.title}` };
     for (const [side, c, id] of [['home', r.h, `r${i}.h`], ['away', r.a, `r${i}.a`]]) {
       const { o, box } = liveCellStyle(look, better, side, TS);

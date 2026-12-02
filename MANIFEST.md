@@ -46,6 +46,8 @@ Basketball commentator tool for the Hungarian NB I/A (men + women, always separa
 
 - **Black-and-white court background (2026-12-02, owner asked for all live graphics):** global admin setting, default colour; `docs/live-system.md` 5e. REVIEW.
 
+- **Owner's names + hiding (2026-12-02, branch `claude/focused-dirac-vkihwr`, PR 1 of 2):** advanced-stat renames per the owner's list, empty rows hide themselves, admin off-list; the projected score **HA ÍGY FOLYTATJUK** is in the same PR (backtested on 41 finished games, `docs/live-system.md` 5e). Names of the "after …" family are proposals awaiting approval.
+
 ## 3. What exists and its status (one line each)
 - **Studio graphics (20 per league), `docs/graphics.md`:** LOCKED: Intro, Csapatstatisztika (player table), Forma (+ two teams), Egymás ellen (look), Extra, live team comparison, live three leaders. REVIEW: Csapatok összevetése, Kulcsjátékosok, Eredmények / Menetrend, Játékos-különleges, Keret (táblás / fotókkal), Következik, live player insert, Vezetőedző nyilatkozata (coach), Játékvezetők.
 - **Output size (2026-12-01):** both insert pages can render 16:9 / 9:16 / 4:5 / 1:1 / 4:3 / 3:4 / custom instead of only 1920 × 1080 (`docs/graphics.md`).

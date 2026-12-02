@@ -1,7 +1,7 @@
 // The statbuilt advanced-stats rows (graphics/js/statbuilt.js) on an invented fixture in the API's shape (tests/fixtures/statbuilt/game.json).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { xFindGame, X_STATS, X_GROUPS, X_DEFAULT, X_MAX, xKeys, xStat, xRow, xHasData, xHeaderGame, xPeriodLabel, xTimeLabel, xGameFor, fmtTime } from '../graphics/js/statbuilt.js';
+import { xVisibleKeys, xFindGame, X_STATS, X_GROUPS, X_DEFAULT, X_MAX, xKeys, xStat, xRow, xHasData, xHeaderGame, xPeriodLabel, xTimeLabel, xGameFor, fmtTime } from '../graphics/js/statbuilt.js';
 import { overlayQuery, parseOverlay, normOnAir, OVERLAY_GRAPHICS } from '../graphics/js/overlay-params.js';
 import { liveXTpl } from '../graphics/js/templates.js';
 import { bindLiveX } from '../graphics/js/binders.js';
@@ -89,4 +89,20 @@ test('input forms: a link, the code, the bare id, a link ending in the id; unkno
   for (const t of ['whun_135569', '135569', '702519', 'https://hunbasket.hu/merkozes/x2627/whun/whun_135569']) { const h = xFindGame(t, by, games); assert.deepEqual([h?.league, h?.code, h?.gid], ['women', 'whun_135569', 702519], t); }
   { const all = new Set(); for (const lg of ['men', 'women']) { for (const e of games.leagues[lg].games) all.add(String(e.gid)); } for (const lg of ['men', 'women']) for (const m of by[lg]) assert.ok(!all.has(m.url.split('_').pop()), 'a Hunbasket number is never also a statbuilt id'); }
   assert.equal(xFindGame('999999', by, games), null); assert.equal(xFindGame('hun_000001', by, games), null); assert.equal(xFindGame('', by, games), null);
+});
+
+test("the owner's names (2026-12-02): renames, one naming style for the family, no 'karika' / 'lövés' anywhere", () => {
+  const label = k => xStat(k).label;
+  assert.deepEqual(['second', 'offto', 'transpts', 'dlong', 'dnow', 'ppp', 'zrim', 'zpaint', 'zrimp', 'zpaintp'].map(label), ['PT 2. ESÉLYBŐL', 'PT ELADOTTBÓL', 'PT INDÍTÁSBÓL', 'MAX. KOSÁRCSEND', 'AKT. KOSÁRCSEND', 'PT/BIRTOKLÁS', 'GYŰRŰ', 'FESTÉKBŐL', 'GYŰRŰ PT/ZÓNA', 'FESTÉKBŐL PT/ZÓNA']);
+  assert.equal(X_GROUPS.find(g => g[0] === 'shoot')[1], 'Dobás');
+  assert.ok(X_STATS.filter(x => x.key.endsWith('ppp') && x.key !== 'ppp').every(x => /PPP$/.test(x.label)), 'efficiency rows of the family end in PPP (PPP stays elsewhere)');
+  assert.ok(X_STATS.filter(x => /pts$/.test(x.key) && x.group === 'pts').every(x => /^PT /.test(x.label)), 'points rows of the family start with PT');
+  assert.ok(X_STATS.filter(x => /^z.+p$/.test(x.key) && x.group === 'zone').every(x => /PT\/ZÓNA$/.test(x.label)), 'zone points per shot are PT/ZÓNA');
+  const all = JSON.stringify([X_GROUPS, X_STATS.map(x => [x.label, x.title])]).toLowerCase();
+  assert.ok(!/karika|lövés|lövész|pps/.test(all), 'the old words are gone from every name and hover text');
+});
+test('rows the owner switched off are never shown; the default package and a last row take over when nothing is left', () => {
+  assert.deepEqual(xVisibleKeys(['fg', 'ppp'], ['ppp']), ['fg']); assert.deepEqual(xVisibleKeys(['ppp'], ['ppp']), X_DEFAULT.filter(k => k !== 'ppp'));
+  assert.deepEqual(xVisibleKeys(undefined, []), X_DEFAULT); assert.deepEqual(xVisibleKeys(['fg'], undefined), ['fg']);
+  assert.equal(xVisibleKeys(['fg'], X_STATS.map(x => x.key).filter(k => k !== 'pts')).join(), 'pts', 'everything off but one row: that row');
 });

@@ -5,7 +5,7 @@
 
 const num = v => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const side = (o, s) => (o && typeof o === 'object' ? o[s] : undefined);
-const both = f => x => ['h', 'a'].map(s => { try { const v = f(x, s); return v === undefined ? null : v; } catch { return null; } });
+const both = f => (x, ctx) => ['h', 'a'].map(s => { try { const v = f(x, s, ctx); return v === undefined ? null : v; } catch { return null; } }); // ctx: what a row needs besides the feed (the projected score)
 const made = (m, a) => (num(m) === null || num(a) === null ? null : { m, a });
 const tag = o => (o && num(o.a) !== null && num(o.m) !== null ? { m: o.m, a: o.a } : null); // a tagged shot group {a, m, …}
 const tm = (x, s) => x?.box?.team?.[s] || null;
@@ -14,7 +14,7 @@ const pb = (x, s, k) => x?.playbook?.[s]?.[k] || null;
 const q = (x, s, k) => num(x?.x?.quarters?.[k]?.[s]);
 
 export const X_GROUPS = [
-  ['basic', 'Alap'], ['shoot', 'Lövés'], ['eff', 'Hatékonyság'], ['pts', 'Pontok, támadás-típusok'], ['zone', 'Lövészónák'], ['ctx', 'Lövés-körülmények'], ['play', 'Játékrendszerek'], ['flow', 'Játékmenet'],
+  ['basic', 'Alap'], ['shoot', 'Dobás'], ['eff', 'Hatékonyság'], ['pts', 'Pontok, támadás-típusok'], ['zone', 'Dobási zónák'], ['ctx', 'Dobás-körülmények'], ['play', 'Játékrendszerek'], ['flow', 'Játékmenet'], ['proj', 'HA ÍGY FOLYTATJUK'],
 ];
 const S = [];
 /** kind: int | dec | pct | shoot (made/attempted + %) | time (seconds → m:ss); low = a lower value is the better one; neutral = nobody is marked better */
@@ -30,7 +30,7 @@ add('basic', 'stl', 'STL', 'Labdaszerzés', 'int', (x, s) => num(tm(x, s)?.stl))
 add('basic', 'blk', 'BLK', 'Blokk', 'int', (x, s) => num(tm(x, s)?.blk));
 add('basic', 'tov', 'TOV', 'Eladott labda', 'int', (x, s) => num(tm(x, s)?.to), { low: true });
 add('basic', 'pf', 'FAULT', 'Személyi hiba', 'int', (x, s) => num(tm(x, s)?.pf), { low: true });
-// Lövés
+// Dobás (the owner's word for shooting, 2026-12-02)
 add('shoot', 'fg', 'FG', 'Mezőnydobás', 'shoot', (x, s) => made(tm(x, s)?.fgm, tm(x, s)?.fga));
 add('shoot', 'fg2', '2P', 'Kétpontos', 'shoot', (x, s) => { const t = tm(x, s); return t ? made(t.fgm - t.tpm, t.fga - t.tpa) : null; });
 add('shoot', 'fg3', '3P', 'Hárompontos', 'shoot', (x, s) => made(tm(x, s)?.tpm, tm(x, s)?.tpa));
@@ -43,25 +43,27 @@ add('shoot', 'orebp', 'OREB %', 'Támadó lepattanó-arány (a saját lepattanó
 add('shoot', 'fgpts', 'FG PTS', 'Mezőnyből szerzett pont', 'int', (x, s) => num(mix(x, s)?.fgpts));
 // Hatékonyság
 add('eff', 'poss', 'BIRTOK', 'Támadások (birtoklások) száma', 'int', (x, s) => num(x?.ppp?.[s]?.poss), { neutral: true });
-add('eff', 'ppp', 'PPP', 'Pont támadásonként', 'dec', (x, s) => (num(x?.ppp?.[s]?.poss) > 0 ? num(x?.ppp?.[s]?.ppp) : null));
-add('eff', 'morey', 'MOREY %', 'Karika alatti + hárompontos kísérletek aránya az összes dobásból', 'pct', (x, s) => num(x?.tags?.morey?.[s]?.pct));
+add('eff', 'ppp', 'PT/BIRTOKLÁS', 'Pont támadásonként (birtoklásonként, PPP)', 'dec', (x, s) => (num(x?.ppp?.[s]?.poss) > 0 ? num(x?.ppp?.[s]?.ppp) : null));
+add('eff', 'morey', 'MOREY %', 'Gyűrű alatti + hárompontos kísérletek aránya az összes dobásból', 'pct', (x, s) => num(x?.tags?.morey?.[s]?.pct));
 // Pontok, támadás-típusok
-add('pts', 'second', '2. ESÉLY PTS', 'Második esély pontok (támadó lepattanó után)', 'int', (x, s) => num(x?.x?.chance?.[s]?.second));
-add('pts', 'offto', 'PTS OFF TO', 'Pont az ellenfél eladott labdái után', 'int', (x, s) => num(x?.x?.chance?.[s]?.offto));
-for (const [k, label, title] of [['transition', 'GYORS', 'gyors támadás'], ['off_turnover', 'TO UTÁN', 'labdaszerzés / eladott labda utáni támadás'], ['offensive_rebound', 'OREB UTÁN', 'támadó lepattanó utáni támadás'], ['baseline', 'ALAPV.', 'alapvonali bedobás utáni támadás'], ['sideline', 'OLDALV.', 'oldalvonali bedobás utáni támadás'], ['set', 'FELÁLLT', 'felállt támadás']]) {
-  add('pts', `${k === 'off_turnover' ? 'offt' : k === 'offensive_rebound' ? 'offr' : k.slice(0, 5)}pts`, `${label} PTS`, `Pont – ${title}`, 'int', (x, s) => num(pb(x, s, k)?.pts));
-  add('pts', `${k === 'off_turnover' ? 'offt' : k === 'offensive_rebound' ? 'offr' : k.slice(0, 5)}ppp`, `${label} PPP`, `Pont támadásonként – ${title}`, 'dec', (x, s) => (num(pb(x, s, k)?.poss) > 0 ? num(pb(x, s, k)?.ppp) : null)); // no possession of that kind: no value (not 0.00)
+add('pts', 'second', 'PT 2. ESÉLYBŐL', 'Második esély pontok (támadó lepattanó után)', 'int', (x, s) => num(x?.x?.chance?.[s]?.second));
+add('pts', 'offto', 'PT ELADOTTBÓL', 'Pont az ellenfél eladott labdái után', 'int', (x, s) => num(x?.x?.chance?.[s]?.offto));
+// The "after …" family, one naming style (owner 2026-12-02): points = "PT <honnan>", efficiency = "<honnan> PPP"
+for (const [k, pts, ppp, title] of [['transition', 'PT INDÍTÁSBÓL', 'INDÍTÁS PPP', 'gyors támadás (indítás)'], ['off_turnover', 'PT ELADOTT UTÁN', 'ELADOTT UTÁN PPP', 'labdaszerzés / eladott labda utáni támadás'], ['offensive_rebound', 'PT LEPATTANÓ UTÁN', 'LEPATTANÓ UTÁN PPP', 'támadó lepattanó utáni támadás'], ['baseline', 'PT ALAPVONALRÓL', 'ALAPVONAL PPP', 'alapvonali bedobás utáni támadás'], ['sideline', 'PT OLDALVONALRÓL', 'OLDALVONAL PPP', 'oldalvonali bedobás utáni támadás'], ['set', 'PT FELÁLLTBÓL', 'FELÁLLT PPP', 'felállt támadás']]) {
+  const id = k === 'off_turnover' ? 'offt' : k === 'offensive_rebound' ? 'offr' : k.slice(0, 5);
+  add('pts', `${id}pts`, pts, `Pont – ${title}`, 'int', (x, s) => num(pb(x, s, k)?.pts));
+  add('pts', `${id}ppp`, ppp, `Pont támadásonként (PPP) – ${title}`, 'dec', (x, s) => (num(pb(x, s, k)?.poss) > 0 ? num(pb(x, s, k)?.ppp) : null)); // no possession of that kind: no value (not 0.00)
 }
 for (const k of ['Q1', 'Q2', 'Q3', 'Q4']) add('flow', `q${k[1]}`, `${k[1]}. NEGYED`, `${k[1]}. negyed pontjai`, 'int', (x, s) => q(x, s, k));
-// Lövészónák (tags.zones: attempts, makes, points, % and points per shot)
-const ZONES = { RIM: ['KARIKA', 'A karika alatt'], PAINT: ['FESTETT', 'Festett terület (a karika alatt kívül)'], 'NON PAINT': ['KÖZÉPTÁV', 'Közép-távoli (festetten kívüli kétpontos)'], '3C': ['SAROK 3', 'Sarok hármas'], '3L': ['3 KÜLSŐ', 'Hármas a sarkon kívülről'], '3H': ['3 HOSSZÚ', 'Hármas (3H zóna)'] };
+// Dobási zónák (tags.zones: attempts, makes, points, % and points per shot)
+const ZONES = { RIM: ['GYŰRŰ', 'A gyűrű alatt'], PAINT: ['FESTÉKBŐL', 'Festett terület, a gyűrű alatti részt kivéve'], 'NON PAINT': ['KÖZÉPTÁV', 'Közép-távoli (festetten kívüli kétpontos)'], '3C': ['SAROK 3', 'Sarok hármas'], '3L': ['3 KÜLSŐ', 'Hármas a sarkon kívülről'], '3H': ['3 HOSSZÚ', 'Hármas (3H zóna)'] };
 const zone = (x, z, s) => (x?.tags?.zones || []).find(e => e.zone === z)?.[s] || null;
 for (const [z, [label, title]] of Object.entries(ZONES)) {
   const k = z.replace(/\W/g, '').toLowerCase();
   add('zone', `z${k}`, label, `${title} – találat / kísérlet`, 'shoot', (x, s) => tag(zone(x, z, s)));
-  add('zone', `z${k}p`, `${label} PPS`, `${title} – pont lövésenként`, 'dec', (x, s) => num(zone(x, z, s)?.pps));
+  add('zone', `z${k}p`, `${label} PT/ZÓNA`, `${title} – pont dobásonként`, 'dec', (x, s) => num(zone(x, z, s)?.pps));
 }
-// Lövés-körülmények (shot tags; the tagging covers only some games, so a group with no shots on either side is greyed in the builder)
+// Dobás-körülmények (shot tags; the tagging covers only some games, so a group with no shots on either side is greyed in the builder)
 const grp = (path, label, title, key) => add('ctx', key, label, `${title} – találat / kísérlet`, 'shoot', (x, s) => { let o = x?.tags; for (const p of path) o = o?.[p]; return tag(o?.[s]); });
 grp(['corner', 'corner'], 'SAROK', 'Sarokból', 'ccorner'); grp(['corner', 'above'], 'NEM SAROK', 'Nem a sarokból (hármas)', 'cabove');
 grp(['clock', 'early'], 'KORÁN', 'Támadás elején (24–17 mp)', 'cearly'); grp(['clock', 'mid'], 'KÖZBEN', 'Támadás közepén (16–9 mp)', 'cmid'); grp(['clock', 'late'], 'KÉSŐN', 'Támadás végén (8–0 mp)', 'clate');
@@ -77,23 +79,32 @@ for (const [p, key, label, title] of [['PnR Handler', 'sprnr', 'PNR', 'Pick-and-
 for (const [p, key, label, title] of [['onball', 'conb', 'LABDÁVAL', 'Labdával (on-ball) játék'], ['offball', 'coff', 'LABDA NÉLKÜL', 'Labda nélküli (off-ball) játék'], ['transition', 'ctra', 'ÁTMENET', 'Átmenet (transition)']])
   add('play', key, label, `${title} – találat / kísérlet`, 'shoot', (x, s) => tag(x?.strip?.cat?.[s]?.[p]));
 // Játékmenet
-add('flow', 'dlong', 'LEGH. SZÜNET', 'Leghosszabb pontszerzés nélküli szakasz (idő)', 'time', (x, s) => num(x?.x?.drought?.[s]?.longest), { low: true });
-add('flow', 'dnow', 'JELEN. SZÜNET', 'Jelenlegi pontszerzés nélküli szakasz (idő)', 'time', (x, s) => num(x?.x?.drought?.[s]?.now), { low: true });
+add('flow', 'dlong', 'MAX. KOSÁRCSEND', 'Leghosszabb pontszerzés nélküli szakasz (idő)', 'time', (x, s) => num(x?.x?.drought?.[s]?.longest), { low: true });
+add('flow', 'dnow', 'AKT. KOSÁRCSEND', 'Jelenlegi pontszerzés nélküli szakasz (idő)', 'time', (x, s) => num(x?.x?.drought?.[s]?.now), { low: true });
 add('flow', 'bigl', 'MAX ELŐNY', 'Legnagyobb előny a meccsen (pont)', 'int', (x, s) => num(x?.x?.lead?.big?.[s]?.v));
 add('flow', 'tf', 'CSAPATFAUL', 'Csapatfaul az aktuális negyedben', 'int', (x, s) => num(x?.x?.fouls?.team?.[s]), { low: true });
 add('flow', 'tout', 'IDŐKÉRÉS', 'Kivett időkérések száma', 'int', (x, s) => (Array.isArray(x?.x?.timeouts) ? x.x.timeouts.filter(t => t.side === s).length : null), { neutral: true });
 
+// HA ÍGY FOLYTATJUK (owner 2026-12-02): the projected end score, a playful suggestion (graphics/js/projection.js); only while it means something (live, minute 5–38 of regulation time), else no value
+add('proj', 'proj', 'HA ÍGY FOLYTATJUK', 'Becsült végeredmény – játékos tipp: ha így folytatják a tempót és a hatékonyságot (a csapatok előzetes tudásával súlyozva); csak élő meccsen, a 5. és a 38. perc között', 'int', (x, s, ctx) => (ctx?.proj ? ctx.proj[s === 'h' ? 0 : 1] : null));
 export const X_STATS = S;
 export const X_DEFAULT = ['efg', 'ppp', 'second', 'offto', 'dlong'];
 export const X_MAX = 16; // rows on one graphic (the layout scales down; more would not read)
 /** The ticked keys in catalog order, known keys only, at most X_MAX; nothing valid = the default package. */
 export const xKeys = keys => { const k = X_STATS.map(x => x.key).filter(x => (keys || []).includes(x)).slice(0, X_MAX); return k.length ? k : X_DEFAULT.slice(); };
+/** The rows that really appear: the ticked ones without the rows the owner switched off for everybody (server `hiddenX`); if nothing is left, the default package (without hidden rows), else one row. */
+export function xVisibleKeys(keys, hidden = []) {
+  const h = new Set(hidden || []), k = xKeys(keys).filter(x => !h.has(x));
+  if (k.length) return k;
+  const d = X_DEFAULT.filter(x => !h.has(x)); if (d.length) return d;
+  return X_STATS.map(x => x.key).filter(x => !h.has(x)).slice(0, 1);
+}
 export const xStat = key => X_STATS.find(x => x.key === key);
 
 export const fmtTime = sec => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
 /** One row of the graphic: for each side the shown text (+ percentage run for shooting) and the number the two sides are compared by (null = nothing to compare). */
-export function xRow(stat, x) {
-  const [h, a] = stat.get(x);
+export function xRow(stat, x, ctx) {
+  const [h, a] = stat.get(x, ctx);
   const one = v => {
     if (v === null || v === undefined) return { text: '–', cmp: null, missing: true };
     if (stat.kind === 'shoot') { const pct = v.a > 0 ? Math.round(100 * v.m / v.a) : null; return { text: `${v.m}/${v.a}`, pct: pct === null ? null : ` (${pct}%)`, cmp: v.a > 0 ? v.m / v.a : null }; }
@@ -108,8 +119,8 @@ export function xRow(stat, x) {
   return { h: H, a: A, better };
 }
 /** Does the feed carry anything for this stat? (false: no value, or a shot group nobody attempted – the builder greys it) */
-export function xHasData(stat, x) {
-  const v = stat.get(x);
+export function xHasData(stat, x, ctx) {
+  const v = stat.get(x, ctx);
   if (stat.kind === 'shoot') return v.some(o => o && o.a > 0);
   return v.some(o => o !== null);
 }
