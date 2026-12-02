@@ -46,8 +46,11 @@ add('eff', 'poss', 'BIRTOK', 'Támadások (birtoklások) száma', 'int', (x, s) 
 add('eff', 'ppp', 'PT/BIRTOKLÁS', 'Pont támadásonként (birtoklásonként, PPP)', 'dec', (x, s) => (num(x?.ppp?.[s]?.poss) > 0 ? num(x?.ppp?.[s]?.ppp) : null));
 add('eff', 'morey', 'MOREY %', 'Gyűrű alatti + hárompontos kísérletek aránya az összes dobásból', 'pct', (x, s) => num(x?.tags?.morey?.[s]?.pct));
 // Pontok, támadás-típusok
-add('pts', 'second', 'PT 2. ESÉLYBŐL', 'Második esély pontok (támadó lepattanó után)', 'int', (x, s) => num(x?.x?.chance?.[s]?.second));
-add('pts', 'offto', 'PT ELADOTTBÓL', 'Pont az ellenfél eladott labdái után', 'int', (x, s) => num(x?.x?.chance?.[s]?.offto));
+// kind 'pn' = points with a count in brackets, like the shooting rows' percentage (owner 2026-12-02): the points, and (the number of events they came from)
+const pn = (p, n) => (num(p) === null ? null : { p, n: num(n) });
+const other = s => (s === 'h' ? 'a' : 'h');
+add('pts', 'second', 'PT 2. ESÉLYBŐL', 'Második esély pontok (támadó lepattanó után); zárójelben: a csapat támadó lepattanóinak száma', 'pn', (x, s) => pn(x?.x?.chance?.[s]?.second, tm(x, s)?.oreb));
+add('pts', 'offto', 'PT ELADOTTBÓL', 'Pont az ellenfél eladott labdái után; zárójelben: az ellenfél eladott labdáinak száma', 'pn', (x, s) => pn(x?.x?.chance?.[s]?.offto, tm(x, other(s))?.to));
 // The "after …" family, one naming style (owner 2026-12-02): points = "PT <honnan>", efficiency = "<honnan> PPP"
 for (const [k, pts, ppp, title] of [['transition', 'PT INDÍTÁSBÓL', 'INDÍTÁS PPP', 'gyors támadás (indítás)'], ['off_turnover', 'PT ELADOTT UTÁN', 'ELADOTT UTÁN PPP', 'labdaszerzés / eladott labda utáni támadás'], ['offensive_rebound', 'PT LEPATTANÓ UTÁN', 'LEPATTANÓ UTÁN PPP', 'támadó lepattanó utáni támadás'], ['baseline', 'PT ALAPVONALRÓL', 'ALAPVONAL PPP', 'alapvonali bedobás utáni támadás'], ['sideline', 'PT OLDALVONALRÓL', 'OLDALVONAL PPP', 'oldalvonali bedobás utáni támadás'], ['set', 'PT FELÁLLTBÓL', 'FELÁLLT PPP', 'felállt támadás']]) {
   const id = k === 'off_turnover' ? 'offt' : k === 'offensive_rebound' ? 'offr' : k.slice(0, 5);
@@ -108,6 +111,7 @@ export function xRow(stat, x, ctx) {
   const one = v => {
     if (v === null || v === undefined) return { text: '–', cmp: null, missing: true };
     if (stat.kind === 'shoot') { const pct = v.a > 0 ? Math.round(100 * v.m / v.a) : null; return { text: `${v.m}/${v.a}`, pct: pct === null ? null : ` (${pct}%)`, cmp: v.a > 0 ? v.m / v.a : null }; }
+    if (stat.kind === 'pn') return { text: String(v.p), pct: v.n === null ? null : ` (${v.n})`, cmp: v.p }; // points, the count after them in brackets at 2/3 size
     if (stat.kind === 'pct') return { text: `${v}%`, cmp: v };
     if (stat.kind === 'dec') return { text: v.toFixed(2), cmp: v };
     if (stat.kind === 'time') return { text: fmtTime(v), cmp: v };
