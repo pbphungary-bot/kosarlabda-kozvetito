@@ -37,7 +37,7 @@ class LiveConfig(unittest.TestCase):
     def tearDown(self): self.s.stop()
 
     def test_default_is_outline_and_needs_the_access_key(self):
-        self.assertEqual(call(self.s.port, f'?token={KEY}'), (200, {'look': 'outline', 'rev': 0}))
+        self.assertEqual(call(self.s.port, f'?token={KEY}'), (200, {'look': 'outline', 'rev': 0, 'defaults': {}}))
         self.assertEqual(call(self.s.port)[0], 403)
 
     def test_only_the_right_admin_key_changes_the_look(self):
@@ -45,12 +45,27 @@ class LiveConfig(unittest.TestCase):
         self.assertEqual(call(self.s.port, f'?token={KEY}&admin=wrong', {'look': 'soft'})[0], 403, 'wrong admin key')
         self.assertEqual(call(self.s.port, f'?admin={ADMIN}', {'look': 'soft'})[0], 403, 'the access key is still needed')
         self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['look'], 'outline', 'nothing changed so far')
-        self.assertEqual(call(self.s.port, f'?token={KEY}&admin={ADMIN}', {'look': 'soft'}), (200, {'look': 'soft', 'rev': 1}))
+        self.assertEqual(call(self.s.port, f'?token={KEY}&admin={ADMIN}', {'look': 'soft'}), (200, {'look': 'soft', 'rev': 1, 'defaults': {}}))
         self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['look'], 'soft')
 
     def test_only_known_looks(self):
         for look in ('nope', '', None, 5): self.assertEqual(call(self.s.port, f'?token={KEY}&admin={ADMIN}', {'look': look})[0], 400)
         self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['look'], 'outline')
+
+    def test_default_ticks_are_the_owners_only_and_survive_a_restart(self):
+        adm = f'?token={KEY}&admin={ADMIN}'
+        self.assertEqual(call(self.s.port, f'?token={KEY}', {'defaults': {'xStats': ['efg']}})[0], 403, 'a commentator cannot set them')
+        c, j = call(self.s.port, adm, {'defaults': {'teamStats': ['fg', 'reb'], 'xStats': ['efg', 'ppp']}})
+        self.assertEqual((c, j['defaults'], j['rev']), (200, {'teamStats': ['fg', 'reb'], 'xStats': ['efg', 'ppp']}, 1))
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['defaults']['xStats'], ['efg', 'ppp'], 'everybody reads them')
+        # one group replaced, one cleared (= back to the built-in package); unknown groups and bad keys never get in; the look is untouched
+        c, j = call(self.s.port, adm, {'defaults': {'teamStats': [], 'leaderStats': ['pts', 'bad key!', 5], 'evil': ['x']}})
+        self.assertEqual(j['defaults'], {'xStats': ['efg', 'ppp'], 'leaderStats': ['pts']}); self.assertEqual(j['look'], 'outline')
+        before = j['rev']; self.assertEqual(call(self.s.port, adm, {'defaults': {'xStats': ['efg', 'ppp']}})[1]['rev'], before, 'no change, no new revision')
+        self.assertEqual(call(self.s.port, adm, {'defaults': 5})[0], 400); self.assertEqual(call(self.s.port, adm, {'defaults': {'evil': ['x']}})[0], 400); self.assertEqual(call(self.s.port, adm, {})[0], 400)
+        both = call(self.s.port, adm, {'look': 'soft', 'defaults': {'stats': ['pts']}})[1]; self.assertEqual((both['look'], both['defaults']['stats']), ('soft', ['pts']))
+        self.s.stop(); self.s = Server(self.cfg)
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['defaults'], {'xStats': ['efg', 'ppp'], 'leaderStats': ['pts'], 'stats': ['pts']})
 
     def test_admin_check_and_no_admin_key_leak(self):
         self.assertTrue(call(self.s.port, f'?token={KEY}&admin={ADMIN}')[1]['admin'])
@@ -61,7 +76,7 @@ class LiveConfig(unittest.TestCase):
         call(self.s.port, f'?token={KEY}&admin={ADMIN}', {'look': 'clear'}); self.s.stop()
         self.assertEqual(json.load(open(self.cfg, encoding='utf-8'))['look'], 'clear')
         self.s = Server(self.cfg)
-        self.assertEqual(call(self.s.port, f'?token={KEY}')[1], {'look': 'clear', 'rev': 1})
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1], {'look': 'clear', 'rev': 1, 'defaults': {}})
 
     def test_without_an_admin_key_nobody_can_change_it(self):
         self.s.stop(); self.s = Server(self.cfg, admin='')

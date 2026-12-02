@@ -77,3 +77,14 @@ test('category links: one link per live graphic of a game (game + graphic + key 
   assert.equal(parseOverlay('?game=whun_135563&show=bogus').show, null, 'an unknown show value is ignored');
   assert.equal(parseOverlay('?game=whun_135563').show, null, 'the main link has no show: it follows what is on air');
 });
+
+import { withDefaults } from '../graphics/js/overlay-params.js';
+test("the owner's default ticks fill only the tick lists a game has none of (owner 2026-12-02)", () => {
+  const d = { teamStats: ['fg2', 'oreb'], xStats: ['ppp'], leaderStats: ['pts'], stats: ['pts', 'reb'] };
+  assert.deepEqual(withDefaults({ side: 'home' }, d), { side: 'home', teamStats: ['fg2', 'oreb'], xStats: ['ppp'], leaderStats: ['pts'], stats: ['pts', 'reb'] });
+  assert.deepEqual(withDefaults({ teamStats: ['blk'], xStats: [] }, d).teamStats, ['blk'], "a commentator's own ticks win");
+  assert.deepEqual(withDefaults({ xStats: [] }, d).xStats, ['ppp'], 'an empty list is "nothing chosen yet"');
+  assert.equal(withDefaults({ variant: 'basic' }, d).stats, undefined, 'a chosen player-insert package is a choice too');
+  assert.deepEqual(withDefaults({ teamStats: ['fg'] }, {}), { teamStats: ['fg'] }); assert.deepEqual(withDefaults(undefined, undefined), {});
+  assert.deepEqual(withDefaults({ teamStats: ['fg'] }, { teamStats: 'bad', xStats: [] }), { teamStats: ['fg'] }, 'broken defaults are ignored');
+});

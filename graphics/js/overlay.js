@@ -8,14 +8,16 @@ import { parseGame, decodeFeed, feedProblem, applyOfficialNames, needsOfficialNa
 import { templateById, LIVE_BUILDERS, LIVE_TEAM_BUILDERS, LIVE_LEADER_BUILDERS, liveKeys, liveTeamKeys, liveCorner, bugSizeOf, liveXTpl } from './templates.js';
 import { bindLiveStat, bindLiveTeam, bindLiveLeaders, bindLiveX } from './binders.js';
 import { X_STATS, xKeys, xGameFor } from './statbuilt.js';
-import { parseOverlay, normOnAir } from './overlay-params.js';
+import { parseOverlay, normOnAir, withDefaults } from './overlay-params.js';
 import { imageUrl } from './image-urls.js';
 
 const P = parseOverlay(location.search);
 const canvas = document.getElementById('c'), dbg = document.getElementById('dbg');
 const images = {};
+let lastKeys = ''; // test hook: the ticked team-comparison rows of the last picture
 let xGame = undefined, xGames = null, xMatches = null; // advanced stats: the FullField game of this link (undefined = not looked up yet, null = not listed)
-let globalLook = null, drawnKey = '', drawCount = 0, store = null, outlines = {}, photoIds = new Set(), lastText = null, dirty = false, status = 'indul…', officialNames = null, namesTried = 0;
+let globalLook = null, globalDefaults = {}, // the owner's default ticks (server /live-config): used for every tick list a game has none of
+   drawnKey = '', drawCount = 0, store = null, outlines = {}, photoIds = new Set(), lastText = null, dirty = false, status = 'indul…', officialNames = null, namesTried = 0;
 // What is on air: a link with &g=… shows that one graphic (old direct links); the fixed link of a game (no &g) follows what the builder put on air on the server (/live-state).
 let onAir = P.fixed ? { graphic: P.graphic, live: P.live } : { graphic: P.show || 'off', live: {} }, stateRev = -1;
 // The look of the team comparison is ONE global setting of the server (/live-config, only the owner changes it); a look saved in a game's state or typed in an old link is ignored while the server answers.
@@ -44,14 +46,14 @@ async function ensureImages(t, values) {
 
 /** The template for this link: the ticked statistics decide its geometry, as in the studio. */
 function buildTemplate(game) {
-  const t = templateById(`${onAir.graphic}-${P.league}`), L = onAir.live;
+  const t = templateById(`${onAir.graphic}-${P.league}`), L = withDefaults(onAir.live, globalDefaults);
   if (onAir.graphic === 'liveleaders') return LIVE_LEADER_BUILDERS[t.id](liveKeys(L.leaderStats));
-  if (onAir.graphic === 'liveteam') return LIVE_TEAM_BUILDERS[t.id](liveTeamKeys(L.teamStats), lookNow());
+  if (onAir.graphic === 'liveteam') { lastKeys = liveTeamKeys(L.teamStats).join(); return LIVE_TEAM_BUILDERS[t.id](liveTeamKeys(L.teamStats), lookNow()); }
   const h = game.teams.home, homeId = clubIdStrict(P.league, h.short) || clubIdStrict(P.league, h.name); // which score bug the broadcast carries (the host club decides)
   return LIVE_BUILDERS[t.id](liveKeys(Array.isArray(L.stats) && L.stats.length ? L.stats : L.variant), liveCorner(L.corner), homeId ? bugSizeOf(P.league, homeId) : 'large');
 }
 function bind(game) {
-  const sel = { ...onAir.live, teamLook: lookNow(), fetchedAt: '' }, lg = P.league;
+  const sel = { ...withDefaults(onAir.live, globalDefaults), teamLook: lookNow(), fetchedAt: '' }, lg = P.league;
   return onAir.graphic === 'liveleaders' ? bindLiveLeaders(store, lg, game, sel, photoIds) : onAir.graphic === 'liveteam' ? bindLiveTeam(store, lg, game, sel) : bindLiveStat(store, lg, game, sel, photoIds);
 }
 
@@ -100,7 +102,8 @@ async function pollConfig() {
   const r = await fetch(new URL(`../live-config${P.token ? '?token=' + encodeURIComponent(P.token) : ''}`, location.href), { cache: 'no-store' });
   if (!r.ok) throw new Error(r.status === 403 ? 'hibás vagy hiányzó kulcs a linkben' : `a kiszolgáló ${r.status}`);
   const j = await r.json();
-  if (typeof j.look === 'string' && j.look !== globalLook) { globalLook = j.look; dirty = true; if (onAir.graphic !== 'off') await pollFeed(); }
+  const d = j.defaults && typeof j.defaults === 'object' ? j.defaults : {}, dKey = JSON.stringify(d);
+  if ((typeof j.look === 'string' && j.look !== globalLook) || dKey !== JSON.stringify(globalDefaults)) { if (typeof j.look === 'string') globalLook = j.look; globalDefaults = d; dirty = true; if (onAir.graphic !== 'off') await pollFeed(); }
 }
 /** Advanced stats (statbuilt): the server relays and caches the game's JSON (/stat, at most one upstream request per 10 s); the same redraw rules as the feed. */
 async function pollStat() {
@@ -116,7 +119,7 @@ async function pollStat() {
   if (text !== lastText || dirty) { dirty = false; lastText = text; await drawX(text); }
 }
 async function drawX(text) {
-  const x = JSON.parse(text), sel = { ...onAir.live, teamLook: lookNow(), fetchedAt: '' };
+  const x = JSON.parse(text), sel = { ...withDefaults(onAir.live, globalDefaults), teamLook: lookNow(), fetchedAt: '' };
   const t = liveXTpl(P.league, xKeys(sel.xStats), lookNow(), X_STATS), auto = bindLiveX(store, P.league, x, sel, xGame.names), values = {};
   for (const el of t.elements) {
     const v = { ...(auto[el.id] || (el.defaultText ? { text: el.defaultText } : {})) };
@@ -159,4 +162,4 @@ async function main() {
   setInterval(tickFeed, P.refresh * 1000);
 }
 main();
-window.__overlay = { params: P, status: () => status, onAir: () => onAir, drawn: () => drawnKey, draws: () => drawCount, names: () => ({ Halasy: officialNames?.['201536'] }) }; // names(): test hook
+window.__overlay = { params: P, status: () => status, onAir: () => onAir, drawn: () => drawnKey, draws: () => drawCount, keys: () => lastKeys, names: () => ({ Halasy: officialNames?.['201536'] }) }; // names(): test hook
