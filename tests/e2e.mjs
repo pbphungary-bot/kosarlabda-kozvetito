@@ -1769,16 +1769,22 @@ try {
     const until = async (pred, what) => { for (let i = 0; i < 60; i++) { if (pred(await cfg())) return; await new Promise(r => setTimeout(r, 250)); } assert.fail('timeout: ' + what); };
     const openGame = async (p, code) => { await p.fill('#game', code); await p.dispatchEvent('#game', 'change'); await p.waitForFunction(c => { const st = window.__builder.state(); return st.game === c && st.graphic === 'liveteam'; }, code, { timeout: 15000 }); await p.waitForSelector('.tStat'); }; // wait for the game's own load (the page first shows the game it remembered)
     const ticked = (p, cls) => p.evaluate(c => [...document.querySelectorAll('.' + c + ':checked')].map(e => e.value).join(), cls);
-    // the owner ticks the team comparison and the advanced stats on game A
+    // the owner sets the defaults on the admin page with NO game picked
     const ap = await bctx.newPage(); await ap.goto(`${URL}/graphics/live.html?admin=e2e-admin-key`); await ap.waitForSelector('#defaultLook');
+    assert.equal(await ap.inputValue('#game'), '', 'no game is picked'); assert.match(await ap.locator('#defaults').innerText(), /Alapértelmezett pipák/);
+    await ap.click('#defaults details[data-def="teamStats"] > summary');
+    await ap.evaluate(() => { document.querySelectorAll('.dTeam:checked').forEach(e => { e.checked = false; }); for (const v of ['fg2', 'oreb']) { const e = document.querySelector(`.dTeam[value="${v}"]`); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); } });
+    await until(c => c.defaults?.teamStats?.join() === 'fg2,oreb', 'team default fg2,oreb');
+    await ap.click('#defaults details[data-def="xStats"] > summary');
+    await ap.evaluate(() => { document.querySelectorAll('.dX:checked').forEach(e => { e.checked = false; }); const e = document.querySelector('.dX[value="ppp"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); });
+    await until(c => c.defaults?.xStats?.join() === 'ppp' && c.defaults?.teamStats?.join() === 'fg2,oreb', 'x default ppp, team default kept');
+    assert.ok(await ap.evaluate(() => document.querySelector('#defaults details[data-def="teamStats"]').open), 'the open panel stays open');
+    // ticking inside a game as the admin is only that game's own choice
     await ap.fill('#game', 'hun_134875'); await ap.dispatchEvent('#game', 'change'); await ap.waitForSelector('.onairBtn[data-g="liveteam"]:not([disabled])');
     await ap.click('.onairBtn[data-g="liveteam"]'); await ap.waitForSelector('.tStat');
-    assert.match(await ap.locator('#opts').innerText(), /alapértelmezés/, 'the owner is told that the ticks become the default');
-    await ap.evaluate(() => { document.querySelectorAll('.tStat:checked').forEach(e => { e.checked = false; }); for (const v of ['fg2', 'oreb']) { const e = document.querySelector(`.tStat[value="${v}"]`); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); } });
-    await until(c => c.defaults?.teamStats?.join() === 'fg2,oreb', 'team default fg2,oreb');
-    await ap.click('.onairBtn[data-g="livex"]'); await ap.waitForSelector('.xStat');
-    await ap.evaluate(() => { document.querySelectorAll('.xStat:checked').forEach(e => { e.checked = false; }); const e = document.querySelector('.xStat[value="ppp"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); });
-    await until(c => c.defaults?.xStats?.join() === 'ppp' && c.defaults?.teamStats?.join() === 'fg2,oreb', 'x default ppp, team default kept');
+    await ap.evaluate(() => { const e = document.querySelector('.tStat[value="tov"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); });
+    await ap.waitForFunction(() => /Elküldve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
+    await new Promise(r => setTimeout(r, 900)); assert.equal((await cfg()).defaults.teamStats.join(), 'fg2,oreb', 'a tick inside a game does not change the default');
     // a commentator opens ANOTHER game: it starts with the owner's ticks; the overlay of a never-touched game draws them too
     const ccx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1500 } })); // a commentator's own browser: no admin key
     await ccx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed })); await ccx.route(u => u.pathname === '/stat', route => route.fulfill({ status: 200, contentType: 'application/json', body: fx }));
@@ -1792,8 +1798,7 @@ try {
     await cp.waitForFunction(() => /Elküldve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
     assert.equal((await cfg()).defaults.teamStats.join(), 'fg2,oreb', 'a commentator never changes the default');
     await ov.waitForFunction(() => window.__overlay.keys() === 'fg2,oreb,blk', null, { timeout: 15000 }); // and that game's overlay follows the commentator
-    await ap.click('.onairBtn[data-g="liveteam"]'); await ap.waitForSelector('.tStat');
-    await ap.evaluate(() => { const e = document.querySelector('.tStat[value="stl"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); });
+    await ap.evaluate(() => { const e = document.querySelector('.dTeam[value="stl"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); });
     await until(c => c.defaults?.teamStats?.join() === 'fg2,oreb,stl', 'owner changed the default again');
     const cp2 = await ccx.newPage(); await cp2.goto(`${URL}/graphics/live.html`); await openGame(cp2, 'hun_134880');
     await cp2.waitForFunction(() => document.querySelector('.tStat[value="blk"]')?.checked === true, null, { timeout: 15000 });
