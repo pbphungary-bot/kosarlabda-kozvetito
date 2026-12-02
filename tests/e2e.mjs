@@ -1850,6 +1850,23 @@ try {
     assert.deepEqual((await cfg()).hiddenX, [], 'switched back on'); await cctx.close(); await ctx.close();
   });
 
+  await check('Advanced stats: a finished game can be replayed at a minute (link &at=), a live link is never replayed', async () => {
+    const live = JSON.parse(readFileSync(path.join(ROOT, 'tests/fixtures/statbuilt/game.json'), 'utf8'));
+    const ev = (per, clock, side, kind, pts = 0) => ({ per, clock, side, kind, pts });
+    const oldest = [ev('Q1', '9:00', 'h', 'p2m', 2), ev('Q1', '8:00', 'a', 'tpm', 3), ev('Q2', '5:00', 'h', 'ftm', 1), ev('Q3', '5:00', 'a', 'p2m', 2), ev('Q3', '4:00', 'h', 'tpm', 3), ev('Q4', '1:00', 'a', 'p2m', 2)];
+    const fin = { ...live, state: { h: 6, a: 7, period: 'Q4', clock: '0:00', live: false, final: true }, feed: [...oldest].reverse() };
+    const ctx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } })); let body = JSON.stringify(fin);
+    await ctx.route(u => u.pathname === '/stat', route => route.fulfill({ status: 200, contentType: 'application/json', body }));
+    const p = await ctx.newPage(); await p.goto(`${URL}/graphics/overlay.html?game=hun_134875&g=livex&xStats=fg,proj&at=25&refresh=2`);
+    await p.waitForFunction(() => /visszajátszás: 25\. perc/.test(window.__overlay?.status() || ''), null, { timeout: 30000 });
+    assert.match(await p.evaluate(() => window.__overlay.status()), /NSO 3–5 DEA/, 'the score of minute 25 (Q3 5:00) from the play-by-play, not the final one');
+    const q = await ctx.newPage(); await q.goto(`${URL}/graphics/overlay.html?game=hun_134875&g=livex&xStats=fg,proj&refresh=2`);
+    await q.waitForFunction(() => /NSO 6–7 DEA/.test(window.__overlay?.status() || ''), null, { timeout: 30000 }); assert.ok(!/visszajátszás/.test(await q.evaluate(() => window.__overlay.status())), 'without &at= the game is shown as it is');
+    body = JSON.stringify(live); const r = await ctx.newPage(); await r.goto(`${URL}/graphics/overlay.html?game=hun_134875&g=livex&xStats=fg&at=10&refresh=2`);
+    await r.waitForFunction(() => /NSO 61–55 DEA/.test(window.__overlay?.status() || ''), null, { timeout: 30000 }); assert.ok(!/visszajátszás/.test(await r.evaluate(() => window.__overlay.status())), 'a live game is never replayed');
+    await ctx.close();
+  });
+
   await check('Live graphics: the court background is ONE global setting (colour / black and white) that only the admin link changes and every live graphic follows', async () => {
     const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8'), fx = readFileSync(path.join(ROOT, 'tests/fixtures/statbuilt/game.json'), 'utf8');
     const ctx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } }));

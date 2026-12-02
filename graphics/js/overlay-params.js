@@ -27,7 +27,7 @@ export function parseOverlay(search) {
   for (const k of Object.keys(live)) if (live[k] === undefined) delete live[k];
   const refresh = Math.min(60, Math.max(2, Number(q.get('refresh')) || 5));
   const show = OVERLAY_GRAPHICS[q.get('show')] ? q.get('show') : null; // a link of one category: always this graphic, with the builder's settings (see categoryLinkQuery)
-  return { game, graphic, show, fixed: q.has('g'), league: game ? gameLeague(game) : 'men', templateId: game ? `${graphic}-${gameLeague(game)}` : null, live, refresh, token: q.get('token') || '', debug: q.get('debug') === '1' };
+  return { game, graphic, show, fixed: q.has('g'), league: game ? gameLeague(game) : 'men', templateId: game ? `${graphic}-${gameLeague(game)}` : null, live, refresh, token: q.get('token') || '', debug: q.get('debug') === '1', at: q.has('at') && Number.isFinite(Number(q.get('at'))) && q.get('at') !== '' ? Number(q.get('at')) : null };  // at: test replay of a finished game at that minute (advanced stats only)
 }
 
 /** Settings → query string (the link maker). Only what differs from the defaults is written, so the links stay short. */
