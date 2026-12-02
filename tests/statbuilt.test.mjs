@@ -106,3 +106,13 @@ test('rows the owner switched off are never shown; the default package and a las
   assert.deepEqual(xVisibleKeys(undefined, []), X_DEFAULT); assert.deepEqual(xVisibleKeys(['fg'], undefined), ['fg']);
   assert.equal(xVisibleKeys(['fg'], X_STATS.map(x => x.key).filter(k => k !== 'pts')).join(), 'pts', 'everything off but one row: that row');
 });
+
+test('points with a count in brackets (owner 2026-12-02): second-chance points + own offensive rebounds, points off turnovers + the OPPONENT\'s turnovers', () => {
+  const sc = row('second'), of = row('offto');
+  assert.deepEqual([sc.h.text, sc.h.pct, sc.a.text, sc.a.pct], ['12', ' (9)', '7', ' (7)'], 'fixture: home 12 pts from 9 offensive rebounds, away 7 from 7');
+  assert.deepEqual([of.h.text, of.h.pct, of.a.text, of.a.pct], ['9', ' (9)', '10', ' (7)'], 'home scored 9 off the 9 turnovers of the AWAY team; away scored 10 off the 7 of the HOME team');
+  assert.equal(sc.better, 'h'); assert.equal(of.better, 'a', 'compared by the points, not by the count');
+  const noCount = xRow(xStat('second'), { x: { chance: { h: { second: 5 }, a: { second: 4 } } } });
+  assert.deepEqual([noCount.h.text, noCount.h.pct], ['5', null], 'no count in the feed: just the points, no empty brackets');
+  assert.equal(xRow(xStat('offto'), {}).h.text, '–'); assert.equal(xHasData(xStat('second'), x), true); assert.equal(xHasData(xStat('second'), {}), false);
+});
