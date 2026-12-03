@@ -77,7 +77,7 @@ export function zonePoly(z) {
   return pts;
 }
 const centroid = z => { const p = z.rect ? [(z.rect[0] + z.rect[1]) / 2, (z.rect[2] + z.rect[3]) / 2] : (() => { const r = (z.r[0] + z.r[1]) / 2, a = (z.a[0] + z.a[1]) / 2 * Math.PI / 180; return z.a[0] === -180 ? [0, HOOP.y + 0.0] : [HOOP.u + r * Math.sin(a), HOOP.y + r * Math.cos(a)]; })(); return p; };
-const ZLABEL = ['GYŰRŰ', 'KÖZELI 2 · BAL', 'KÖZELI 2 · KÖZÉP', 'KÖZELI 2 · JOBB', 'TÁVOLI 2 · BAL SAROK', 'TÁVOLI 2 · BAL', 'TÁVOLI 2 · KÖZÉP', 'TÁVOLI 2 · JOBB', 'TÁVOLI 2 · JOBB SAROK', 'HÁROM · BAL SAROK', 'HÁROM · BAL', 'HÁROM · KÖZÉP', 'HÁROM · JOBB', 'HÁROM · JOBB SAROK'];
+const _ZLABEL = ['GYŰRŰ', 'KÖZELI 2 · BAL', 'KÖZELI 2 · KÖZÉP', 'KÖZELI 2 · JOBB', 'TÁVOLI 2 · BAL SAROK', 'TÁVOLI 2 · BAL', 'TÁVOLI 2 · KÖZÉP', 'TÁVOLI 2 · JOBB', 'TÁVOLI 2 · JOBB SAROK', 'HÁROM · BAL SAROK', 'HÁROM · BAL', 'HÁROM · KÖZÉP', 'HÁROM · JOBB', 'HÁROM · JOBB SAROK'];
 
 /** Draws a flat picture lying on the floor (rows scaled by the perspective), so a logo / a team name looks painted on the court. */
 function floorImage(ctx, img, P, u0, u1, y0, y1, alpha) {
@@ -119,7 +119,12 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
   poly(ctx, P, [[-2.45, 0], [2.45, 0], [2.45, 5.8], [-2.45, 5.8]]); ctx.fillStyle = rgba(c1, 0.3); ctx.fill();
   // team name behind the baseline + logo in the paint (cross-fade with the season)
   ctx.globalAlpha = fadeIn * (1 - fadeOut);
-  if (S.team) { const ti = textImage(S.team.toUpperCase(), 'rgba(255,255,255,0.8)'), hm = 1.7, wm = Math.min(14, hm * ti.width / ti.height); floorImage(ctx, ti, P, -wm / 2, wm / 2, -2.5, -2.5 + hm, 1); }
+  if (S.team) {
+    const ti = textImage(S.team.toUpperCase(), 'rgba(255,255,255,0.8)'), hm = 1.7, wm = Math.min(11, hm * ti.width / ti.height), lg = S.logo && S.logo.width ? S.logo : null, lh = 2.9, lwm = lg ? lh * Math.min(1.6, lg.width / lg.height) : 0, gapm = lg ? 0.5 : 0;
+    const x0 = -(wm + lwm + gapm) / 2;
+    if (lg) floorImage(ctx, lg, P, x0, x0 + lwm, -3.0, -3.0 + lh, 0.95);
+    floorImage(ctx, ti, P, x0 + lwm + gapm, x0 + lwm + gapm + wm, -2.5, -2.5 + hm, 1);
+  }
   if (S.logo && S.logo.width) { const sz = 3.4, ar = S.logo.width / S.logo.height, w = ar >= 1 ? sz : sz * ar, h = ar >= 1 ? sz / ar : sz; floorImage(ctx, S.logo, P, -w / 2, w / 2, 2.2, 2.2 + h, 0.75); }
   ctx.globalAlpha = 1;
   // zones: faint fills + outlines, the one being played glows, counts appear when a zone starts
@@ -130,13 +135,6 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
     poly(ctx, P, zonePoly(z)); ctx.fillStyle = rgba('#ffffff', live ? 0.0 : 0.035); ctx.fill();
     if (live) { ctx.fillStyle = rgba(c1, 0.38); ctx.fill(); }
     ctx.strokeStyle = rgba('#ffffff', live ? 0.9 : 0.3); ctx.lineWidth = live ? lw * 2 : lw * 0.9; ctx.setLineDash(live ? [] : [lw * 4, lw * 4]); ctx.stroke(); ctx.setLineDash([]);
-    if (o && tp >= o.first - 0.2) {
-      let a = ease((tp - o.first + 0.2) / 0.4) * (1 - fadeOut); if (!live && !played) a *= 0.6;
-      const [cu, cy] = centroid(z), q = P(cu, cy, 0), fs = Math.max(11, q.k * 0.42);
-      ctx.globalAlpha = a * (live ? 1 : 0.8); ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = `italic ${fs}px "League Gothic Studio Italic", sans-serif`;
-      if (zi) { ctx.fillText(`${o.made}/${o.att}`, q.x, q.y - fs * 0.05); ctx.fillStyle = rgba('#ffffff', 0.7); ctx.font = `italic ${fs * 0.72}px "League Gothic Studio Italic", sans-serif`; ctx.fillText(`${(o.made / o.att * 100).toFixed(0)}%`, q.x, q.y + fs * 0.8); }
-      ctx.globalAlpha = 1; ctx.textAlign = 'left';
-    }
   });
   for (const pass of [0, 1]) for (const l of LINES) {
     ctx.beginPath(); l.forEach(([u, y], i) => { const q = P(u, y, 0); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); });
@@ -171,12 +169,13 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
   ctx.font = `italic ${mid}px ${F}`; ctx.fillStyle = rgba('#ffffff', 0.8); ctx.globalAlpha = fadeIn; ctx.fillText((S.team || '').toUpperCase(), px, m + big * 0.85 + mid * 1.15); ctx.globalAlpha = 1;
   ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.globalAlpha = fadeIn; ctx.font = `italic ${Math.round(big * 1.35)}px ${F}`; ctx.fillText(S.label, W - m, m + big * 1.1);
   ctx.font = `italic ${mid * 1.15}px ${F}`; ctx.fillStyle = rgba('#ffffff', 0.9);
-  ctx.fillText(`${madeNow} / ${attNow}  ·  ${attNow ? (madeNow / attNow * 100).toFixed(1) + '%' : '–'}`, W - m, m + big * 1.1 + mid * 1.5); ctx.globalAlpha = 1;
+  ctx.fillText(`${madeNow} / ${attNow}  ·  ${attNow ? (madeNow / attNow * 100).toFixed(1) + '%' : '–'}`, W - m, m + big * 1.1 + mid * 1.5);
+  const cm = seasons.slice(0, si).reduce((a, x) => a + x.made, 0) + madeNow, ca = seasons.slice(0, si).reduce((a, x) => a + x.att, 0) + attNow; // all shots so far over the seasons
+  ctx.font = `italic ${mid * 0.9}px ${F}`; ctx.fillStyle = rgba('#ffffff', 0.7); ctx.fillText(`ÖSSZESEN  ${cm} / ${ca}  ·  ${ca ? (cm / ca * 100).toFixed(1) + '%' : '–'}`, W - m, m + big * 1.1 + mid * 2.65); ctx.globalAlpha = 1;
   // legend + zone caption
   ctx.textAlign = 'left'; ctx.font = `italic ${Math.round(mid * 0.8)}px ${F}`;
   [['#2fe27b', 'BEDOBOTT'], ['#ff4d4d', 'KIHAGYOTT']].forEach(([c, tx], i) => { const x = m + i * mid * 5.4, y = H - m; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + mid * 0.3, y - mid * 0.3, mid * 0.28, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillText(tx, x + mid * 0.8, y); });
   ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillText('ZÓNÁK SZERINT · FORRÁS: HUNBASKET', W - m, H - m);
-  if (lastZone >= 0 && tp >= 0 && tp < cfg.seasonSec + 0.4) { ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = `italic ${Math.round(mid * 1.1)}px ${F}`; ctx.fillText(ZLABEL[lastZone], W / 2, H - m); }
   ctx.textAlign = 'left';
 }
 
