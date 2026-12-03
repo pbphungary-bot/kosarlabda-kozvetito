@@ -196,15 +196,15 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
     // career under the bar: made (green) · ÖSSZESEN made/attempted · missed (red)
     ctx.font = `italic ${Math.round(mid * 1.5)}px ${F}`; ctx.textAlign = 'left'; ctx.fillStyle = '#2fe27b'; ctx.fillText(String(cm), x0, y + bh * 1.75);
     ctx.textAlign = 'right'; ctx.fillStyle = '#ff6b6b'; ctx.fillText(String(ca - cm), x1, y + bh * 1.75);
-    ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = `italic ${Math.round(mid * 1.05)}px ${F}`; ctx.fillText(`ÖSSZESEN  ${cm} / ${ca}`, (x0 + x1) / 2, y + bh * 1.7);
+    ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = `italic ${Math.round(mid * 1.05)}px ${F}`; ctx.fillText(`ÖSSZESEN  ${ca}`, (x0 + x1) / 2, y + bh * 1.7);
     ctx.textAlign = 'left'; ctx.globalAlpha = 1; }
   // every season's shooting on the right (past = final, current = live, coming = dashes)
-  { const y0 = m + big * 1.1 + mid * 2.5, avail = H * 0.9 - y0, rh = Math.min(H * 0.04, avail / Math.max(1, seasons.length)), fs = rh * 0.74, pw = W * 0.22, x1 = W - m, x0 = x1 - pw;
+  { const y0 = m + big * 1.1 + mid * 2.5, avail = H * 0.9 - y0, rh = Math.min(H * 0.04, avail / Math.max(1, seasons.length)), fs = rh * 0.74, pw = fs * 9.8, x1 = W - m, x0 = x1 - pw;
     ctx.fillStyle = 'rgba(0,0,0,.32)'; ctx.fillRect(x0 - rh * 0.4, y0 - rh * 0.3, pw + rh * 0.8, rh * seasons.length + rh * 0.5);
     seasons.forEach((sx, i) => { const yy = y0 + i * rh, cur = i === si, done = i < si, ma = cur ? madeNow : sx.made, at = cur ? attNow : sx.att, show = done || cur;
       if (cur) { ctx.fillStyle = rgba(c1, 0.55); ctx.fillRect(x0 - rh * 0.4, yy - rh * 0.05, pw + rh * 0.8, rh); }
       ctx.font = `italic ${fs}px ${F}`; ctx.globalAlpha = show ? 1 : 0.4; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(sx.label.slice(0, 4) + '/' + sx.label.slice(7), x0, yy + rh * 0.78);
-      ctx.textAlign = 'right'; ctx.fillText(show && at ? `${(ma / at * 100).toFixed(1)}%` : '–', x1, yy + rh * 0.78); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillText(show ? `${ma} / ${at}` : '', x1 - fs * 3.6, yy + rh * 0.78); ctx.globalAlpha = 1; });
+      ctx.textAlign = 'right'; ctx.fillText(show && at ? `${(ma / at * 100).toFixed(1)}%` : '–', x1, yy + rh * 0.78); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillText(show ? `${ma} / ${at}` : '', x1 - fs * 3.3, yy + rh * 0.78); ctx.globalAlpha = 1; });
     ctx.textAlign = 'left'; }
   // legend + zone caption
   ctx.textAlign = 'left'; ctx.font = `italic ${Math.round(mid * 0.8)}px ${F}`;
