@@ -1,0 +1,155 @@
+{
+ "updated_at": "2026-12-03T00:00:00Z",
+ "source": "hunbasket.hu",
+ "teams": {
+  "9001": {
+   "name": "Alba Fehérvár",
+   "seasons": {
+    "2022/2023": [
+     {
+      "zone": "Gyűrű",
+      "made": 742,
+      "att": 1071
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 44,
+      "att": 119
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 43,
+      "att": 125
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 34,
+      "att": 97
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 3,
+      "att": 7
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 14,
+      "att": 27
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 5,
+      "att": 16
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 4,
+      "att": 14
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 8,
+      "att": 22
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 30,
+      "att": 65
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 99,
+      "att": 270
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 45,
+      "att": 172
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 95,
+      "att": 284
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 39,
+      "att": 96
+     }
+    ],
+    "2024/2025": [
+     {
+      "zone": "Gyűrű",
+      "made": 598,
+      "att": 878
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 39,
+      "att": 96
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 48,
+      "att": 121
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 36,
+      "att": 86
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 0,
+      "att": 12
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 13,
+      "att": 32
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 14,
+      "att": 35
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 11,
+      "att": 22
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 16,
+      "att": 40
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 42,
+      "att": 95
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 115,
+      "att": 317
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 66,
+      "att": 192
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 120,
+      "att": 334
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 43,
+      "att": 110
+     }
+    ]
+   }
+  }
+ }
+}

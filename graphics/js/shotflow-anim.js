@@ -99,8 +99,9 @@ const textCache = new Map();
 function textImage(txt, c) {
   const key = txt + c; if (textCache.has(key)) return textCache.get(key);
   const h = 200, cv = document.createElement('canvas'), x = cv.getContext('2d'); x.font = `italic ${h}px "League Gothic Studio Italic", sans-serif`; if ('letterSpacing' in x) x.letterSpacing = `${h * 0.05}px`;
-  cv.width = Math.ceil(x.measureText(txt).width) + 30; cv.height = h * 1.1; x.font = `italic ${h}px "League Gothic Studio Italic", sans-serif`; if ('letterSpacing' in x) x.letterSpacing = `${h * 0.05}px`;
-  x.fillStyle = c; x.textBaseline = 'alphabetic'; x.fillText(txt, 15, h * 0.9); textCache.set(key, cv); return cv;
+  // room for the slant of the last italic letter (and the trailing letter spacing)
+  cv.width = Math.ceil(x.measureText(txt).width + h * 0.45); cv.height = h * 1.1; x.font = `italic ${h}px "League Gothic Studio Italic", sans-serif`; if ('letterSpacing' in x) x.letterSpacing = `${h * 0.05}px`;
+  x.fillStyle = c; x.textBaseline = 'alphabetic'; x.fillText(txt, h * 0.12, h * 0.9); textCache.set(key, cv); return cv;
 }
 
 function poly(ctx, P, pts, z = 0) { ctx.beginPath(); pts.forEach(([u, y], i) => { const q = P(u, y, z); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }); ctx.closePath(); }
@@ -170,9 +171,9 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
   const m = Math.round(hs * 0.045), big = Math.round(hs * 0.085), mid = Math.round(hs * 0.04), F = `"League Gothic Studio Italic", sans-serif`;
   ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#fff';
   const px = m + (cfg.photo ? Math.round(hs * 0.15) + m * 0.6 : 0);
-  if (cfg.photo) { const r = Math.round(hs * 0.075); ctx.save(); ctx.beginPath(); ctx.arc(m + r, m + r, r, 0, 7); ctx.clip(); try { ctx.drawImage(cfg.photo, m, m, r * 2, r * 2); } catch (e) { /* not ready */ } ctx.restore(); ctx.strokeStyle = c1; ctx.lineWidth = lw * 2; ctx.beginPath(); ctx.arc(m + r, m + r, r, 0, 7); ctx.stroke(); }
+  if (cfg.photo) { const r = Math.round(hs * 0.075); ctx.save(); ctx.beginPath(); ctx.arc(m + r, m + r, r, 0, 7); ctx.clip(); try { if (cfg.photoContain) { const w = cfg.photo.width, h = cfg.photo.height, sc = Math.min(r * 1.5 / w, r * 1.5 / h); ctx.fillStyle = 'rgba(255,255,255,.1)'; ctx.fillRect(m, m, r * 2, r * 2); ctx.drawImage(cfg.photo, m + r - w * sc / 2, m + r - h * sc / 2, w * sc, h * sc); } else ctx.drawImage(cfg.photo, m, m, r * 2, r * 2); } catch (e) { /* not ready */ } ctx.restore(); ctx.strokeStyle = c1; ctx.lineWidth = lw * 2; ctx.beginPath(); ctx.arc(m + r, m + r, r, 0, 7); ctx.stroke(); }
   { const nm = (cfg.name || '').toUpperCase(), maxW = (portrait ? W - m - px - hs * 0.62 : W * 0.37 - px - m * 0.5); let fz = big; ctx.font = `italic ${fz}px ${F}`; const w0 = ctx.measureText(nm).width; if (w0 > maxW) { fz = Math.floor(fz * maxW / w0); ctx.font = `italic ${fz}px ${F}`; } ctx.fillText(nm, px, m + big * 0.85); }
-  ctx.font = `italic ${mid}px ${F}`; ctx.fillStyle = rgba('#ffffff', 0.8); ctx.globalAlpha = fadeIn; ctx.fillText((S.team || '').toUpperCase(), px, m + big * 0.85 + mid * 1.15); ctx.globalAlpha = 1;
+  ctx.font = `italic ${mid}px ${F}`; ctx.fillStyle = rgba('#ffffff', 0.8); ctx.globalAlpha = fadeIn; if (S.team && S.team !== cfg.name) ctx.fillText(S.team.toUpperCase(), px, m + big * 0.85 + mid * 1.15); ctx.globalAlpha = 1;
   ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.globalAlpha = fadeIn; ctx.font = `italic ${Math.round(big * 1.35)}px ${F}`; ctx.fillText(S.label, W - m, m + big * 1.1);
   ctx.font = `italic ${mid * 1.15}px ${F}`; ctx.fillStyle = rgba('#ffffff', 0.9);
   ctx.fillText(`${madeNow} / ${attNow}  ·  ${attNow ? (madeNow / attNow * 100).toFixed(1) + '%' : '–'}`, W - m, m + big * 1.1 + mid * 1.5); // the season's own count, under the year

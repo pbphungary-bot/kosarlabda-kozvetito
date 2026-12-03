@@ -8,24 +8,44 @@ const q = new URLSearchParams(location.search), FPS = 60;
 const img = src => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
 const total = () => timeline(cfg, seasons).total;
 
+let rows = [], ticks = new Set(), pickSeq = 0;
+const fileOf = lg => ($('mode').value === 'team' ? `../data/zone_history_teams_${lg}.json` : `../data/zone_history_${lg}.json`);
 async function load() {
-  const lg = $('league').value;
-  try { hist = await (await fetch(`../data/zone_history_${lg}.json`)).json(); } catch (e) { hist = { players: {} }; }
-  const ids = Object.keys(hist.players).filter(i => Object.keys(hist.players[i].seasons).length).sort((a, b) => hist.players[a].name.localeCompare(hist.players[b].name, 'hu'));
-  $('player').innerHTML = ids.map(i => { const p = hist.players[i], ts = Object.keys(p.teams || {}).sort(), tm = ts.length ? p.teams[ts[ts.length - 1]] : ''; return `<option value="${i}">${p.name}${tm ? ' – ' + tm : ''}</option>`; }).join('');
-  if (q.get('player') && ids.includes(q.get('player'))) $('player').value = q.get('player');
-  $('warn').textContent = ids.length ? '' : 'Ehhez a ligához még nincs letöltött zóna-adat.';
-  if (ids.length) await pick(); else { seasons = []; ctx.clearRect(0, 0, cv.width, cv.height); }
+  const lg = $('league').value, team = $('mode').value === 'team';
+  try { hist = await (await fetch(fileOf(lg))).json(); } catch (e) { hist = {}; }
+  const items = team ? hist.teams || {} : hist.players || {}, ids = Object.keys(items).filter(i => Object.keys(items[i].seasons).length).sort((a, b) => items[a].name.localeCompare(items[b].name, 'hu'));
+  hist.items = items;
+  $('player').innerHTML = ids.map(i => { const p = items[i], ts = Object.keys(p.teams || {}).sort(), tm = !team && ts.length ? p.teams[ts[ts.length - 1]] : ''; return `<option value="${i}">${p.name}${tm ? ' – ' + tm : ''}</option>`; }).join('');
+  const want = q.get(team ? 'team' : 'player'); if (want && ids.includes(want)) $('player').value = want;
+  $('warn').textContent = ids.length ? '' : 'Ehhez még nincs letöltött zóna-adat.';
+  if (ids.length) await pick(); else { seasons = []; rows = []; $('seasons').innerHTML = ''; ctx.clearRect(0, 0, cv.width, cv.height); }
 }
 async function pick() {
-  const id = $('player').value, p = hist.players[id], lg = $('league').value, rows = [];
+  const my = ++pickSeq, id = $('player').value, p = hist.items[id], lg = $('league').value, team = $('mode').value === 'team', all = [];
+  let crest = null;
+  if (team) { const cid = historyClubId(lg, p.name), c = cid ? club(lg, cid) : null; crest = cid ? await img(`logos/${logoKeyFor(lg, cid, '2026-09-01')}.png`) : null; p.disp = c ? c.short : p.name; p.brand = c ? c.brand : null; p.cid = cid; }
   for (const l of Object.keys(p.seasons).sort()) { // crest + brand colour only for a club the registry knows by that exact name; else just the name
-    const team = (p.teams || {})[l] || '', cid = team ? historyClubId(lg, team) : null, c = cid ? club(lg, cid) : null;
-    rows.push({ label: l, zones: p.seasons[l], team: c ? c.short : team, brand: c ? c.brand : null, logo: cid ? await img(`logos/${logoKeyFor(lg, cid, l.slice(0, 4) + '-09-01')}.png`) : null });
+    if (team) { all.push({ label: l, zones: p.seasons[l], team: p.disp, brand: p.brand, logo: crest }); continue; }
+    const tm = (p.teams || {})[l] || '', cid = tm ? historyClubId(lg, tm) : null, c = cid ? club(lg, cid) : null;
+    all.push({ label: l, zones: p.seasons[l], team: c ? c.short : tm, brand: c ? c.brand : null, logo: cid ? await img(`logos/${logoKeyFor(lg, cid, l.slice(0, 4) + '-09-01')}.png`) : null });
   }
-  seasons = buildSeasons(rows, id); photo = await img(`players/${id}.webp`);
-  cfg = { name: p.name, photo }; sync(); t = 0; playing = false; $('play').textContent = 'Lejátszás'; frame();
+  const ph = team ? crest : await img(`players/${id}.webp`); if (my !== pickSeq) return; // a newer pick started meanwhile
+  rows = all; ticks = new Set(rows.map(r => r.label)); photo = ph;
+  cfg = { name: team ? p.disp : p.name, photo, photoContain: team }; renderTicks(); applySeasons(true);
 }
+/** The seasons ticked in the list are the ones that play (and count); the order stays chronological. */
+function applySeasons(reset) {
+  const id = $('player').value; seasons = buildSeasons(rows.filter(r => ticks.has(r.label)), id); sync();
+  if (reset) { t = 0; playing = false; $('play').textContent = 'Lejátszás'; }
+  else t = Math.min(t, Math.max(0, total() - 0.001));
+  $('warn').textContent = seasons.length ? '' : 'Jelölj ki legalább egy szezont.'; if (seasons.length) frame(); else ctx.clearRect(0, 0, cv.width, cv.height);
+}
+function renderTicks() {
+  $('seasons').innerHTML = rows.map(r => `<label class="chk"><input type="checkbox" data-s="${r.label}" ${ticks.has(r.label) ? 'checked' : ''}> ${r.label.slice(0, 4)}/${r.label.slice(7)} <small class="hint">(${r.zones.reduce((a, z) => a + z.att, 0)})</small></label>`).join('');
+}
+$('seasons').onchange = e => { const l = e.target.dataset.s; if (!l) return; e.target.checked ? ticks.add(l) : ticks.delete(l); applySeasons(false); };
+$('allSeasons').onclick = () => { ticks = new Set(rows.map(r => r.label)); renderTicks(); applySeasons(false); };
+$('noSeasons').onclick = () => { ticks = new Set(); renderTicks(); applySeasons(false); };
 function size() { const [w, h] = $('size').value.split('x').map(Number); return { w, h }; }
 function sync() { Object.assign(cfg, { c1: $('c1').value, c2: $('c2').value, autoColor: $('auto').checked, seasonSec: +$('sec').value || 7, gapSec: $('gap').value === '' ? 0.017 : +$('gap').value }); }
 function frame() {
@@ -36,7 +56,7 @@ function frame() {
 function tick(now) { if (!playing) return; t += (now - last) / 1000; last = now; if (t >= total()) { t = total(); playing = false; $('play').textContent = 'Lejátszás'; } frame(); if (playing) requestAnimationFrame(tick); }
 $('play').onclick = () => { if (playing) { playing = false; $('play').textContent = 'Lejátszás'; return; } sync(); if (t >= total() - 0.01) t = 0; playing = true; $('play').textContent = 'Szünet'; last = performance.now(); requestAnimationFrame(tick); };
 $('scrub').oninput = () => { playing = false; $('play').textContent = 'Lejátszás'; t = $('scrub').value / 1000 * total(); frame(); };
-$('player').onchange = pick; $('league').onchange = load; $('size').onchange = () => { const s = size(); cv.width = s.w; cv.height = s.h; frame(); };
+$('player').onchange = pick; $('league').onchange = load; $('mode').onchange = load; $('size').onchange = () => { const s = size(); cv.width = s.w; cv.height = s.h; frame(); };
 for (const id of ['c1', 'c2', 'sec', 'auto', 'gap']) $(id).oninput = () => { sync(); frame(); };
 
 // ───────────── export ─────────────
@@ -82,6 +102,6 @@ $('mp4').onclick = () => run('mp4'); $('webm').onclick = () => run('webm'); $('p
 
 (async () => {
   try { await loadFonts('fonts/'); } catch (e) { /* falls back to a system font */ }
-  window.__shotflow = { seek(x) { playing = false; sync(); t = x; frame(); }, total, config: () => cfg, seasons: () => seasons, mp4: () => exportMp4(), ready: null };
+  window.__shotflow = { seek(x) { playing = false; sync(); t = x; frame(); }, total, config: () => cfg, seasons: () => seasons, ticks: () => [...ticks], mp4: () => exportMp4(), ready: null };
   window.__shotflow.ready = load();
 })();
