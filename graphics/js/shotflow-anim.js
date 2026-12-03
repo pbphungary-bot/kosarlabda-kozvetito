@@ -117,7 +117,7 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
   poly(ctx, P, [[-9, -3.6], [9, -3.6], [9, 14], [-9, 14]]); const af = ctx.createLinearGradient(0, P(0, -3.6, 0).y, 0, P(0, 14, 0).y); af.addColorStop(0, mix(c2, c1, 0.28)); af.addColorStop(1, mix(c2, c1, 0.1)); ctx.fillStyle = af; ctx.fill();
   poly(ctx, P, [[-7.5, 0], [7.5, 0], [7.5, 14], [-7.5, 14]]); const fl = ctx.createLinearGradient(0, P(0, 0, 0).y, 0, P(0, 14, 0).y); fl.addColorStop(0, mix(c2, c1, 0.5)); fl.addColorStop(1, mix(c2, '#000000', 0.25)); ctx.fillStyle = fl; ctx.fill();
   poly(ctx, P, [[-2.45, 0], [2.45, 0], [2.45, 5.8], [-2.45, 5.8]]); ctx.fillStyle = rgba(c1, 0.3); ctx.fill();
-  // team name behind the baseline + logo in the paint (cross-fade with the season)
+  // crest + team name behind the baseline (cross-fade with the season)
   ctx.globalAlpha = fadeIn * (1 - fadeOut);
   if (S.team) {
     const ti = textImage(S.team.toUpperCase(), 'rgba(255,255,255,0.8)'), hm = 1.7, wm = Math.min(11, hm * ti.width / ti.height), lg = S.logo && S.logo.width ? S.logo : null, lh = 2.9, lwm = lg ? lh * Math.min(1.6, lg.width / lg.height) : 0, gapm = lg ? 0.5 : 0;
@@ -125,7 +125,6 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
     if (lg) floorImage(ctx, lg, P, x0, x0 + lwm, -3.0, -3.0 + lh, 0.95);
     floorImage(ctx, ti, P, x0 + lwm + gapm, x0 + lwm + gapm + wm, -2.5, -2.5 + hm, 1);
   }
-  if (S.logo && S.logo.width) { const sz = 3.4, ar = S.logo.width / S.logo.height, w = ar >= 1 ? sz : sz * ar, h = ar >= 1 ? sz / ar : sz; floorImage(ctx, S.logo, P, -w / 2, w / 2, 2.2, 2.2 + h, 0.75); }
   ctx.globalAlpha = 1;
   // zones: faint fills + outlines, the one being played glows, counts appear when a zone starts
   const lastZone = (() => { let z = -1; S.shots.forEach((s, i) => { if (tp >= i * gap) z = s.zi; }); return z; })(), zst = {};
