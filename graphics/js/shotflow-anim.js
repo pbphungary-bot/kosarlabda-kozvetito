@@ -172,6 +172,18 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
   ctx.fillText(`${madeNow} / ${attNow}  ·  ${attNow ? (madeNow / attNow * 100).toFixed(1) + '%' : '–'}`, W - m, m + big * 1.1 + mid * 1.5);
   const cm = seasons.slice(0, si).reduce((a, x) => a + x.made, 0) + madeNow, ca = seasons.slice(0, si).reduce((a, x) => a + x.att, 0) + attNow; // all shots so far over the seasons
   ctx.font = `italic ${mid * 0.9}px ${F}`; ctx.fillStyle = rgba('#ffffff', 0.7); ctx.fillText(`ÖSSZESEN  ${cm} / ${ca}  ·  ${ca ? (cm / ca * 100).toFixed(1) + '%' : '–'}`, W - m, m + big * 1.1 + mid * 2.65); ctx.globalAlpha = 1;
+  // meter between the player and the season: green = made, red = missed, the white marker slides with the shooting percentage
+  { const x0 = W * 0.37, x1 = W * 0.72, bw = x1 - x0, bh = Math.round(H * 0.026), y = m + big * 0.78, r = bh / 2, miss = attNow - madeNow, share = attNow ? madeNow / attNow : 0.5;
+    ctx.globalAlpha = fadeIn; ctx.textAlign = 'center';
+    ctx.font = `italic ${Math.round(mid * 1.3)}px ${F}`; ctx.fillStyle = '#fff'; ctx.fillText(attNow ? (share * 100).toFixed(1) + '%' : '–', (x0 + x1) / 2, y - bh * 1.1);
+    const rr = (x, w, col) => { if (w <= 0) return; ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y - r, w, bh, r) : ctx.rect(x, y - r, w, bh); ctx.fill(); };
+    rr(x0, bw, 'rgba(255,255,255,.14)');
+    if (attNow) { const mw = bw * share; ctx.save(); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y - r, bw, bh, r) : ctx.rect(x0, y - r, bw, bh); ctx.clip();
+      const gg = ctx.createLinearGradient(x0, 0, x0 + mw, 0); gg.addColorStop(0, '#1fbf62'); gg.addColorStop(1, '#2fe27b'); ctx.fillStyle = gg; ctx.fillRect(x0, y - r, mw, bh);
+      const rg = ctx.createLinearGradient(x0 + mw, 0, x1, 0); rg.addColorStop(0, '#ff4d4d'); rg.addColorStop(1, '#d93a3a'); ctx.fillStyle = rg; ctx.fillRect(x0 + mw, y - r, bw - mw, bh); ctx.restore();
+      ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = bh * 0.5; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0 + mw - lw * 1.5, y - bh * 0.95, lw * 3, bh * 1.9, lw) : ctx.rect(x0 + mw - lw * 1.5, y - bh * 0.95, lw * 3, bh * 1.9); ctx.fill(); ctx.shadowBlur = 0; }
+    ctx.textAlign = 'left'; ctx.font = `italic ${Math.round(mid * 0.95)}px ${F}`; ctx.fillStyle = '#2fe27b'; ctx.fillText(`BEDOBOTT  ${madeNow}`, x0, y + bh * 2.3);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#ff6b6b'; ctx.fillText(`KIHAGYOTT  ${miss}`, x1, y + bh * 2.3); ctx.textAlign = 'left'; ctx.globalAlpha = 1; }
   // legend + zone caption
   ctx.textAlign = 'left'; ctx.font = `italic ${Math.round(mid * 0.8)}px ${F}`;
   [['#2fe27b', 'BEDOBOTT'], ['#ff4d4d', 'KIHAGYOTT']].forEach(([c, tx], i) => { const x = m + i * mid * 5.4, y = H - m; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + mid * 0.3, y - mid * 0.3, mid * 0.28, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillText(tx, x + mid * 0.8, y); });
