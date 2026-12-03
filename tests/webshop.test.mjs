@@ -52,6 +52,16 @@ test('webshop: the phone spins about its own axis in place (default), squeezes i
   const mid = stateAt(tl.showStart + 1, sl).phone; assert.equal(mid.dy, 0, 'in place while the photos run');
   const out = stateAt(tl.showEnd + tl.hold * 0 + 0.8, sl).phone; assert.ok(out.dy > 300, 'sinks back down at the end');
 });
+test('webshop: the sway can be a constant swing about the vertical axis (angle, speed), joined smoothly to the come-in and go-out', () => {
+  const c = cfg({ photos: photos(2), swayKind: 'yaw', swayAngle: 30, swayPeriod: 4 }), tl = timeline(c), deg = r => r * 180 / Math.PI;
+  assert.equal(stateAt(tl.showStart + 1, c).phone.sway, 0, 'no in-plane rock any more');
+  assert.ok(Math.abs(stateAt(tl.showStart + 0.001, c).phone.ang) < 0.01 && Math.abs(stateAt(tl.showEnd - 0.001, c).phone.ang) < 0.01, 'starts and ends at 0° (no jump into / out of the come-in and go-out)');
+  let max = 0, min = 0; for (let x = tl.showStart + 1; x < tl.showEnd - 1; x += 0.05) { const a = deg(stateAt(x, c).phone.ang); max = Math.max(max, a); min = Math.min(min, a); }
+  assert.ok(max > 28 && max <= 30.001 && min < -28 && min >= -30.001, `swings about ±30° (${min.toFixed(1)} … ${max.toFixed(1)})`);
+  const big = cfg({ photos: photos(2), swayKind: 'yaw', swayAngle: 170 }); let m2 = 0; for (let x = timeline(big).showStart + 1; x < timeline(big).showEnd - 1; x += 0.05) m2 = Math.max(m2, Math.abs(deg(stateAt(x, big).phone.ang))); assert.ok(m2 <= 80.001, 'limited to 80° so the screen always faces the camera');
+  const off = cfg({ photos: photos(2), swayKind: 'yaw', tilt: false }); assert.equal(stateAt(timeline(off).showStart + 1.3, off).phone.ang, 0, 'the sway tick switches it off');
+  const old = cfg({ photos: photos(2) }); assert.ok(Math.abs(stateAt(timeline(old).showStart + 1.3, old).phone.sway) > 0, 'the old small rock is still the default');
+});
 test('webshop: the sway can be switched off', () => {
   const c = cfg({ photos: photos(2), tilt: false }), tl = timeline(c);
   assert.equal(stateAt(tl.showStart + 1, c).phone.sway, 0);

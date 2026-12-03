@@ -13,6 +13,7 @@ export const WEBSHOP_DEFAULTS = {
   total: 0, // length of the whole loop in seconds; 0 = automatic (the sum of the parts)
   fade: 0.4, // cross-fade seconds between slides
   tilt: true, // the phone sways a little while it shows a slide
+  swayKind: 'tilt', swayAngle: 25, swayPeriod: 4, // what the sway is: 'tilt' (the old small in-plane rock) | 'yaw' (a constant swing about its own vertical axis, like the come-in / go-out): amplitude in degrees (0–80, so the screen always faces the camera) and seconds per full back-and-forth (1–20)
   turnIn: 1.2, turnOut: 0.9, // the phone's tempo: seconds it takes to come in / to go out (0.3–5)
   spinAngle: 75, spinDir: 'left', // 'spin': how far it swings in degrees (0 = none, up to 360) and which edge is nearer at the start ('left' | 'right'); it swings back the same way when it leaves
   motion: 'spin', // how the phone arrives / leaves: 'spin' (a real turn about its own vertical axis, in place, with perspective and thickness – owner 2026-12-03) | 'side' (the old squeeze-in from the side, like the first sample) | 'slide' (slides up from below the picture edge)
@@ -113,7 +114,11 @@ export function stateAt(tRaw, cfg) {
   const spinA = Number.isFinite(+cfg.spinAngle) && cfg.spinAngle !== '' && cfg.spinAngle !== null ? Math.max(0, Math.min(360, +cfg.spinAngle)) : 75, spinS = cfg.spinDir === 'right' ? -1 : 1;
   const ang = slide ? 0 : mode === 'spin' ? spinS * spinA * ((1 - easeOut(su)) + easeInOut(sv)) * Math.PI / 180 : (200 * (1 - enter) - 150 * leave) * Math.PI / 180;
   const visible = t >= tl.phoneStart && t < tl.outEnd;
-  const sway = cfg.tilt === false || t < tl.showStart || t >= tl.showEnd ? 0 : Math.sin((t - tl.showStart) * 1.3) * 0.035;
+  const swaying = cfg.tilt !== false && t >= tl.showStart && t < tl.showEnd, yawKind = cfg.swayKind === 'yaw';
+  const sway = swaying && !yawKind ? Math.sin((t - tl.showStart) * 1.3) * 0.035 : 0;
+  // constant swing about the phone's own vertical axis while the slides run: it starts and ends at 0° (smooth 0.8 s ramps), so it joins the come-in and the go-out without a jump
+  const yawA = Math.max(0, Math.min(80, Number.isFinite(+cfg.swayAngle) && cfg.swayAngle !== '' && cfg.swayAngle !== null ? +cfg.swayAngle : 25)), yawP = Math.max(1, Math.min(20, +cfg.swayPeriod > 0 ? +cfg.swayPeriod : 4));
+  const yaw = swaying && yawKind ? yawA * Math.sin(2 * Math.PI * (t - tl.showStart) / yawP) * easeInOut(clamp01((t - tl.showStart) / 0.8)) * easeInOut(clamp01((tl.showEnd - t) / 0.8)) * Math.PI / 180 : 0;
   const n = tl.durs.length, ts = Math.max(0, Math.min(t, tl.showEnd) - tl.showStart);
   let i = 0;
   while (i + 1 < n && ts >= tl.starts[i + 1]) i++; // before the show starts: the first slide; after it: the last one
@@ -126,8 +131,8 @@ export function stateAt(tRaw, cfg) {
     plate: { a: wp.out * plateIn, dx: -(1 - plateIn) * 260 },
     qr: { a: wq.out * qrIn, dy: -(1 - qrIn) * 40 },
     phone: mode === 'spin'
-      ? { a: visible ? Math.min(clamp01(su / 0.2), 1 - clamp01((sv - 0.6) / 0.4)) : 0, ang, dx: 0, dy: 0, sway, sc: (0.8 + 0.2 * easeOut(clamp01(su * 1.6))) * (1 - 0.2 * sv * sv) }
-      : { a: visible ? 1 : 0, ang, dx: slide ? 0 : -(1 - enter) * 230 - leave * 230, dy: slide ? ((1 - enter) + leave) * slideDist(cfg) : 0, sway },
+      ? { a: visible ? Math.min(clamp01(su / 0.2), 1 - clamp01((sv - 0.6) / 0.4)) : 0, ang: ang + yaw, yaw, dx: 0, dy: 0, sway, sc: (0.8 + 0.2 * easeOut(clamp01(su * 1.6))) * (1 - 0.2 * sv * sv) }
+      : { a: visible ? 1 : 0, ang: ang + yaw, yaw, dx: slide ? 0 : -(1 - enter) * 230 - leave * 230, dy: slide ? ((1 - enter) + leave) * slideDist(cfg) : 0, sway },
     photo: { i, j, mix, li: Math.max(0, Math.min(into, dur - 0.004)), lj: 0 }, // li stops just before the slide's end: after the last slide a video holds its last frame (never wraps back to its first one) // lj: the next slide waits on its first frame while it fades in and starts playing when it becomes the current slide – no jump back
   };
 }

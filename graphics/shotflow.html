@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dobástérkép animáció</title>
+<link rel="stylesheet" href="css/studio.css">
+<style>
+  body { max-width: 1500px; margin: 0 auto; padding: 18px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  canvas { width: 100%; background: #000; border-radius: 8px; display: block; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+  #scrub { flex: 1; min-width: 240px; }
+  .hint { color: #9aa0ad; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Dobástérkép animáció</h1>
+<small class="hint">Egy játékos összes dobása szezonról szezonra, zónák szerint (Hunbasket). A találatok zöldek, a kihagyottak pirosak; a zónák közelről kifelé játszódnak le. A pontok helye a zónán belül állandó, de nem valódi koordináta.</small>
+<div class="row">
+  <label>Liga <select id="league"><option value="men">Férfi</option><option value="women">Női</option></select></label>
+  <label>Játékos <select id="player"></select></label>
+  <label><input type="checkbox" id="auto" checked> Csapatszín automatikusan</label>
+  <label>Szín 1 <input type="color" id="c1" value="#f28c1b"></label>
+  <label>Szín 2 <input type="color" id="c2" value="#1b1d2a"></label>
+  <label>Mp / szezon <input type="number" id="sec" value="7" min="2" max="30" step="0.5"></label>
+  <label>Méret <select id="size"><option value="1920x1080">1920×1080</option><option value="1280x720">1280×720</option><option value="3840x2160">3840×2160</option></select></label>
+</div>
+<div class="row">
+  <button id="play">Lejátszás</button>
+  <input type="range" id="scrub" min="0" max="1000" value="0">
+  <span id="clock" class="hint"></span>
+  <button id="mp4">MP4 mentése</button>
+  <button id="webm">Átlátszatlan WebM (valós idejű)</button>
+  <button id="png">PNG (állókép)</button>
+</div>
+<div class="row"><small class="hint" id="status"></small><small class="hint" id="warn" style="color:#e9a23b"></small></div>
+<canvas id="cv" width="1920" height="1080"></canvas>
+<script type="module" src="js/shotflow.js"></script>
+</body>
+</html>

@@ -2721,6 +2721,32 @@ try {
     await wp.click('#reset'); await wctx.close();
   });
 
+  await check('Webshop insert: the sway can be a constant swing about the vertical axis (kind, angle, speed), kept after a reload', async () => {
+    const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
+    const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/webshop.html`);
+    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
+    assert.equal(await wp.isVisible('#swayRow'), false, 'the old rock is the default: no angle row');
+    await wp.selectOption('#swayKind', 'yaw'); assert.equal(await wp.isVisible('#swayRow'), true);
+    await wp.fill('#swayAngle', '30'); await wp.fill('#swayPeriod', '3'); await wp.fill('#hold', '8'); // an 8 s slide: the sway runs undisturbed between the come-in and the go-out
+    const r = await wp.evaluate(() => { const c = window.__webshop.config(), tl = window.__webshop.timeline(); let mx = 0; for (let x = tl.showStart + 1; x < tl.showEnd - 1; x += 0.05) { window.__webshop.seek(x); mx = Math.max(mx, Math.abs(window.__webshop.state().phone.ang)); } return { c: [c.swayKind, c.swayAngle, c.swayPeriod], mx }; });
+    assert.deepEqual(r.c, ['yaw', 30, 3]); assert.ok(r.mx > 0.45 && r.mx < 0.55, `swings about 30° (${(r.mx * 180 / Math.PI).toFixed(1)}°)`);
+    await wp.reload(); await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
+    assert.equal(await wp.inputValue('#swayKind'), 'yaw'); assert.equal(await wp.inputValue('#swayAngle'), '30');
+    await wp.click('#reset'); await wctx.close();
+  });
+
+  await check('Shot-flow page: players from the zone history, seasons, frame drawn, size choice, PNG download', async () => {
+    const sctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 }, acceptDownloads: true }));
+    const sp = await sctx.newPage(); await sp.goto(`${URL}/graphics/shotflow.html`);
+    await sp.waitForFunction(() => window.__shotflow && window.__shotflow.ready, null, { timeout: 30000 }); await sp.evaluate(() => window.__shotflow.ready); await sp.waitForTimeout(300);
+    assert.ok(await sp.locator('#player option').count() >= 1, 'a player is listed');
+    const r = await sp.evaluate(() => { const s = window.__shotflow, ss = s.seasons(); s.seek(3); const x = document.getElementById('cv').getContext('2d').getImageData(960, 540, 1, 1).data; return { n: ss.length, att: ss.reduce((a, z) => a + z.att, 0), total: s.total(), px: [...x] }; });
+    assert.ok(r.n >= 1 && r.att > 0 && r.total > 5 && r.px[3] === 255, JSON.stringify(r));
+    await sp.selectOption('#size', '1280x720'); assert.equal(await sp.evaluate(() => document.getElementById('cv').width), 1280);
+    const [dl] = await Promise.all([sp.waitForEvent('download', { timeout: 20000 }), sp.click('#png')]); assert.ok(/\.png$/.test(dl.suggestedFilename()), dl.suggestedFilename());
+    await sctx.close();
+  });
+
 } finally {
   await browser.close();
   server.kill();

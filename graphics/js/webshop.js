@@ -252,12 +252,13 @@ function phoneSpin(cx, cy, c, st) {
     if (wd > 0.0005) sg.drawImage(fc, i * K, 0, Math.min(K, FW - i * K), FH, xl, -h / 2 * f, wd + 0.5, h * f);
     xl = xr; fl = fr;
   }
-  ctx.save(); ctx.translate(cx, cy); ctx.rotate(p.sway); ctx.scale(sc, sc); ctx.globalAlpha = Math.max(0, Math.min(1, p.a));
+  ctx.save(); ctx.translate(cx + (p.dx || 0), cy + (p.dy || 0)); ctx.rotate(p.sway); ctx.scale(sc, sc); ctx.globalAlpha = Math.max(0, Math.min(1, p.a));
   ctx.drawImage(stageCv, -SW / 2 / k, -SH / 2 / k, SW / k, SH / k); ctx.restore();
 }
 function phone(cx, cy, c, st) {
   const p = st.phone; if (!p.a) return;
-  if (c.motion !== 'slide' && c.motion !== 'side' && (Math.abs(Math.sin(p.ang)) > 1e-3 || Math.cos(p.ang) < 0 || p.a < 1 || (p.sc ?? 1) < 0.9999)) return phoneSpin(cx, cy, c, st); // 'spin' (also an old saved 'rotate'): in place, front-on and full size it is the plain flat phone below
+  const flatMotion = c.motion === 'slide' || c.motion === 'side';
+  if ((!flatMotion && (Math.abs(Math.sin(p.ang)) > 1e-3 || Math.cos(p.ang) < 0 || p.a < 1 || (p.sc ?? 1) < 0.9999)) || (flatMotion && Math.abs(p.yaw || 0) > 1e-4)) return phoneSpin(cx, cy, c, st); // 'spin' (also an old saved 'rotate'): in place, front-on and full size it is the plain flat phone below
   const L = columnLayout(c).phone, w = L.w, h = L.h, rs = Math.min(w / 238, h / 476); // rs: the corners, the inset and the speaker follow the smaller side
   const cs = Math.cos(p.ang), back = cs < 0, sx = Math.abs(cs) < 0.035 ? 0.035 : Math.abs(cs);
   ctx.save(); ctx.translate(cx + p.dx, cy + p.dy); ctx.rotate(p.sway);
@@ -459,6 +460,15 @@ function bind() {
   if (cfg.motion === 'rotate') cfg.motion = 'spin'; // the old default name: the new turn about its own axis (the old squeeze-in is 'side')
   $('motion').value = cfg.motion === 'slide' ? 'slide' : cfg.motion === 'side' ? 'side' : 'spin'; $('motion').onchange = () => { cfg.motion = $('motion').value; changed(); };
   $('tilt').checked = cfg.tilt !== false; $('tilt').onchange = () => { cfg.tilt = $('tilt').checked; changed(); };
+  { // what the sway is: the small old rock, or a constant swing about the vertical axis (angle + seconds per swing)
+    const kind = $('swayKind'), ang = $('swayAngle'), per = $('swayPeriod'), row = $('swayRow');
+    kind.value = cfg.swayKind === 'yaw' ? 'yaw' : 'tilt'; ang.value = cfg.swayAngle ?? 25; per.value = cfg.swayPeriod ?? 4;
+    const vis = () => { row.hidden = kind.value !== 'yaw'; };
+    kind.onchange = () => { cfg.swayKind = kind.value; vis(); changed(); };
+    ang.oninput = () => { const v = parseFloat(ang.value); if (Number.isFinite(v)) { cfg.swayAngle = Math.max(0, Math.min(80, v)); changed(); } };
+    per.oninput = () => { const v = parseFloat(per.value); if (v > 0) { cfg.swayPeriod = Math.max(1, Math.min(20, v)); changed(); } };
+    vis();
+  }
   for (const k of ['line1', 'line2']) { const el = $(k); el.value = cfg.title[k]; el.oninput = () => { cfg.title[k] = el.value; changed(); }; }
   for (const k of ['c1', 'c2']) hexPair(k, () => cfg.title[k], v => { cfg.title[k] = v; });
   for (const r of document.querySelectorAll('input[name=tMode]')) { r.checked = r.value === cfg.title.mode; r.onchange = () => { if (r.checked) { cfg.title.mode = r.value; changed(); } }; }
