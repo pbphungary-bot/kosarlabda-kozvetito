@@ -17,6 +17,7 @@ export function parseOverlay(search) {
     side: q.get('side') === 'away' ? 'away' : 'home',
     player: q.get('player') || null,
     corner: q.get('corner') || undefined,
+    auto: q.get('auto') === '1' || undefined, // single-player graphic follows the last scorer
     variant: q.get('variant') || undefined,
     stats: list(q.get('stats')).length ? list(q.get('stats')) : undefined,
     teamStats: list(q.get('teamStats')).length ? list(q.get('teamStats')) : undefined,
@@ -39,6 +40,7 @@ export function overlayQuery({ game, graphic, live = {}, token = '', refresh = 3
     if (live.side === 'away') q.set('side', 'away');
     if (live.player) q.set('player', live.player);
     if (live.corner) q.set('corner', live.corner);
+    if (live.auto) q.set('auto', '1');
     if (live.stats?.length) q.set('stats', live.stats.join(','));
   }
   if (graphic === 'liveteam' && live.teamStats?.length) q.set('teamStats', live.teamStats.join(','));
@@ -86,6 +88,7 @@ export function normOnAir(raw) {
   const live = { side: r.side === 'away' ? 'away' : 'home' };
   if (typeof r.player === 'string' && /^[A-Za-z0-9_-]{1,20}$/.test(r.player)) live.player = r.player;
   if (r.corner === 'gap' || r.corner === 'tl') live.corner = r.corner;
+  if (r.auto === true) live.auto = true; // single-player graphic: always the last scorer (the manual player is only the start)
   if (typeof r.variant === 'string' && /^[a-z0-9]{1,20}$/.test(r.variant)) live.variant = r.variant;
   for (const k of ['stats', 'teamStats', 'leaderStats', 'xStats']) if (keys(r[k]).length) live[k] = keys(r[k]);
   // the look of the three leaders (names, stat names, numbers, photo outline: hex colours; outline / shadow on-off; shadow size 0–40 px) and of the team comparison

@@ -2683,6 +2683,29 @@ try {
     await wp.click('#reset'); await wctx.close();
   });
 
+  await check('Overlay: the player insert can follow the last scorer (auto) and the builder tick ends when a player is picked by hand', async () => {
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
+    const bctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1100 } }));
+    await bctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const { parseGame, decodeFeed } = await import('../graphics/js/live.js');
+    const want = parseGame(decodeFeed(feed), 'whun_135563').lastScore;
+    const op = await bctx.newPage(); await op.goto(`${URL}/graphics/overlay.html?game=whun_135563&g=livestat&auto=1&refresh=2`);
+    await op.waitForFunction(() => window.__overlay.drawn().startsWith('livestat|') && window.__overlay.auto(), null, { timeout: 30000 });
+    assert.equal(await op.evaluate(() => window.__overlay.auto()), want.code, 'the last scorer of the game is on screen, not the first player of the list');
+    // the builder: the tick is on after it is set, and picking a player by hand switches it off
+    const lp = await bctx.newPage(); await lp.goto(`${URL}/graphics/live.html`);
+    await lp.fill('#game', 'https://netcasting4.webpont.com/?whun_135563'); await lp.dispatchEvent('#game', 'change');
+    await lp.waitForFunction(() => /–/.test(document.getElementById('gameInfo').textContent));
+    await lp.click('.onairBtn[data-g="livestat"]'); await lp.waitForSelector('#autoScorer');
+    await lp.check('#autoScorer');
+    await lp.waitForFunction(async () => { const r = await fetch('../live-state?game=whun_135563'); return (await r.json()).state?.auto === true; }, null, { timeout: 15000 });
+    const opts = await lp.$$eval('#player option', os => os.map(o => o.value).filter(Boolean)); assert.ok(opts.length > 2);
+    await lp.selectOption('#player', opts[1]);
+    assert.equal(await lp.isChecked('#autoScorer'), false, 'a manual pick ends the automatic mode');
+    await lp.waitForFunction(async () => { const r = await fetch('../live-state?game=whun_135563'); return (await r.json()).state?.auto !== true; }, null, { timeout: 15000 });
+    await bctx.close();
+  });
+
 } finally {
   await browser.close();
   server.kill();

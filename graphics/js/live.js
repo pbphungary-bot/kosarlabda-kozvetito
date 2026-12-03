@@ -70,14 +70,14 @@ export function parseGame(feed, code = null) {
   const team = { home: blank(), away: blank() };
   const quarters = { home: [], away: [] }, foulsByPeriod = { home: [], away: [] }; // points and team fouls per period (index 0 = 1st quarter)
   const addTo = (arr, period, n) => { while (arr.length < period) arr.push(0); arr[period - 1] += n; };
-  let periodEnds = 0, lastGt = 0, timeouts = { home: 0, away: 0 };
+  let periodEnds = 0, lastGt = 0, timeouts = { home: 0, away: 0 }, lastScore = null; // lastScore: the newest made shot (free throws too) of a known player
   for (const e of feed.f) {
     const ha = e[1] === '1' ? 'h' : 'a', s = side(ha), kod = Number(e[2]), type = Number(e[6]);
     const gt = Number(e.gt); if (Number.isFinite(gt) && gt > lastGt) lastGt = gt; // elapsed game time in seconds
     const p = e[3] ? get(e[3], ha) : null;
     const bump = (k, n = 1) => { if (p) p.stat[k] += n; team[s][k] += n; };
     switch (kod) {
-      case 1000: { const pts = SHOT_POINTS[type] ?? 2; addTo(quarters[s], gameClock(gt).period, pts); const k = pts === 3 ? 'fg3' : pts === 1 ? 'ft' : 'fg2'; bump(k + 'm'); bump(k + 'a'); bump('pts', pts); break; }
+      case 1000: { const pts = SHOT_POINTS[type] ?? 2; if (p) lastScore = { code: p.code, side: s, gt, pts }; addTo(quarters[s], gameClock(gt).period, pts); const k = pts === 3 ? 'fg3' : pts === 1 ? 'ft' : 'fg2'; bump(k + 'm'); bump(k + 'a'); bump('pts', pts); break; }
       case 1001: { const pts = SHOT_POINTS[type] ?? 2; bump((pts === 3 ? 'fg3' : pts === 1 ? 'ft' : 'fg2') + 'a'); break; }
       case 1002: bump('dreb'); break;
       case 1003: bump('oreb'); break;
@@ -117,10 +117,25 @@ export function parseGame(feed, code = null) {
       home: { hunbasketId: i.hid || null, name: clean(i.h2 || i.h), short: clean(i.h), color: clubColor(i.hcolors), team: team.home, timeouts: timeouts.home },
       away: { hunbasketId: i.aid || null, name: clean(i.a2 || i.a), short: clean(i.a), color: clubColor(i.acolors), team: team.away, timeouts: timeouts.away },
     },
-    quarters, foulsByPeriod,
+    quarters, foulsByPeriod, lastScore,
     players: list,
     eventCount: feed.f.length,
   };
+}
+
+/** Seconds the single-player graphic keeps a player on screen before it follows the next scorer (owner 2026-12-03: "always the LAST SCORER", a short hold so quick baskets do not flicker). */
+export const AUTO_HOLD_MS = 8000;
+/**
+ * The "last scorer" mode of the single-player graphic: state = { code, side, since } | null (what is shown and since when, ms), `latest` = game.lastScore.
+ * A new scorer replaces the shown player once the shown one has been on screen for `hold` ms; before the first basket nothing changes (null stays null).
+ * Returns the new state; `waiting` tells that a newer scorer is queued (the caller redraws on every tick until it is shown).
+ */
+export function nextAutoPlayer(state, latest, now, hold = AUTO_HOLD_MS) {
+  if (!latest) return { state, waiting: false };
+  if (!state) return { state: { code: latest.code, side: latest.side, since: now }, waiting: false };
+  if (latest.code === state.code) return { state, waiting: false };
+  if (now - state.since >= hold) return { state: { code: latest.code, side: latest.side, since: now }, waiting: false };
+  return { state, waiting: true };
 }
 
 /** Period and elapsed time from the game seconds of the feed (4 × 10 min, overtimes 5 min). */

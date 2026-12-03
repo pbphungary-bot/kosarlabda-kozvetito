@@ -4,7 +4,7 @@
 import { loadDashboard } from './data.js';
 import { loadFonts, render, logoOutlines } from './engine.js';
 import { CLUBS, clubIdStrict } from './clubs.js';
-import { parseGame, decodeFeed, feedProblem, applyOfficialNames, needsOfficialNames } from './live.js';
+import { parseGame, decodeFeed, feedProblem, applyOfficialNames, needsOfficialNames, nextAutoPlayer } from './live.js';
 import { templateById, LIVE_BUILDERS, LIVE_TEAM_BUILDERS, LIVE_LEADER_BUILDERS, liveKeys, liveTeamKeys, liveCorner, bugSizeOf, liveXTpl } from './templates.js';
 import { bindLiveStat, bindLiveTeam, bindLiveLeaders, bindLiveX } from './binders.js';
 import { X_STATS, xVisibleKeys, xGameFor } from './statbuilt.js';
@@ -56,8 +56,13 @@ function buildTemplate(game) {
   const h = game.teams.home, homeId = clubIdStrict(P.league, h.short) || clubIdStrict(P.league, h.name); // which score bug the broadcast carries (the host club decides)
   return LIVE_BUILDERS[t.id](liveKeys(Array.isArray(L.stats) && L.stats.length ? L.stats : L.variant), liveCorner(L.corner), homeId ? bugSizeOf(P.league, homeId) : 'large');
 }
+let autoState = null, autoWaiting = false; // last-scorer mode of the single-player graphic: who is shown and since when (page memory only; a reload starts from the manual player)
 function bind(game) {
   const sel = { ...withDefaults(onAir.live, globalDefaults), teamLook: lookNow(), fetchedAt: '' }, lg = P.league;
+  if (onAir.graphic === 'livestat' && sel.auto) {
+    ({ state: autoState, waiting: autoWaiting } = nextAutoPlayer(autoState, game.lastScore, Date.now()));
+    if (autoState) { sel.player = autoState.code; sel.side = autoState.side; }
+  } else { autoState = null; autoWaiting = false; }
   return onAir.graphic === 'liveleaders' ? bindLiveLeaders(store, lg, game, sel, photoIds) : onAir.graphic === 'liveteam' ? bindLiveTeam(store, lg, game, sel) : bindLiveStat(store, lg, game, sel, photoIds);
 }
 
@@ -146,7 +151,7 @@ async function pollFeed() {
   const r = await fetch(url, { cache: 'no-store' });
   if (!r.ok) throw new Error(r.status === 403 ? 'hibás vagy hiányzó token a linkben' : `a kiszolgáló ${r.status}`);
   const text = await r.text();
-  if (text !== lastText || dirty) { dirty = false; lastText = text; await draw(text); } // unchanged feed and choice → nothing to redraw
+  if (text !== lastText || dirty || autoWaiting) { dirty = false; lastText = text; await draw(text); } // unchanged feed and choice → nothing to redraw (a queued last scorer is re-checked on every tick)
 }
 // two independent timers (no clock arithmetic): the feed every `refresh` seconds, the builder's choice every 1.5 s (fixed link only); an error keeps the last good picture
 const guarded = fn => { let busy = false; return async () => { if (busy) return; busy = true; try { await fn(); } catch (e) { say(`hiba: ${e.message} (az utolsó jó kép marad)`); console.warn('overlay', e); } finally { busy = false; } }; };
@@ -170,4 +175,4 @@ async function main() {
   setInterval(tickFeed, P.refresh * 1000);
 }
 main();
-window.__overlay = { params: P, status: () => status, onAir: () => onAir, drawn: () => drawnKey, draws: () => drawCount, keys: () => lastKeys, xKeys: () => lastXKeys, names: () => ({ Halasy: officialNames?.['201536'] }) }; // names(): test hook
+window.__overlay = { params: P, status: () => status, onAir: () => onAir, drawn: () => drawnKey, draws: () => drawCount, keys: () => lastKeys, xKeys: () => lastXKeys, auto: () => (autoState ? autoState.code : null), names: () => ({ Halasy: officialNames?.['201536'] }) }; // names(): test hook

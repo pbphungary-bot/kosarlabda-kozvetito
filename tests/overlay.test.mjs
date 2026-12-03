@@ -88,3 +88,11 @@ test("the owner's default ticks fill only the tick lists a game has none of (own
   assert.deepEqual(withDefaults({ teamStats: ['fg'] }, {}), { teamStats: ['fg'] }); assert.deepEqual(withDefaults(undefined, undefined), {});
   assert.deepEqual(withDefaults({ teamStats: ['fg'] }, { teamStats: 'bad', xStats: [] }), { teamStats: ['fg'] }, 'broken defaults are ignored');
 });
+
+test('overlay link: auto (last scorer) is carried by the link and by the server state', () => {
+  assert.equal(parseOverlay('?game=whun_1234&g=livestat&auto=1').live.auto, true);
+  assert.equal(parseOverlay('?game=whun_1234&g=livestat').live.auto, undefined);
+  assert.match(overlayQuery({ game: 'whun_1234', graphic: 'livestat', live: { auto: true } }), /auto=1/);
+  assert.equal(normOnAir({ graphic: 'livestat', auto: true }).live.auto, true);
+  assert.equal(normOnAir({ graphic: 'livestat', auto: 'yes' }).live.auto, undefined, 'only a real true');
+});
