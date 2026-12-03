@@ -27,9 +27,14 @@ def main():
         for pid in ids:
             pl = pp[pid]
             ent = out['players'].setdefault(pid, {'name': pl['name'], 'seasons': {}})
-            labels = sorted({r['label'] for r in pl['career'].get('regular', []) if LABEL.match(r['label'])})
+            rows = [r for r in pl['career'].get('regular', []) if LABEL.match(r['label'])]
+            labels = sorted({r['label'] for r in rows})
+            teams = {}
+            for r in rows:
+                teams[r['label']] = r.get('team') or teams.get(r['label'])  # a season with two clubs: the later row (the club he ended it at)
             for lab in labels:
                 if lab in ent['seasons']:
+                    ent.setdefault('teams', {})[lab] = teams.get(lab)
                     continue
                 code = 'x' + lab[2:4] + lab[7:9]
                 url = re.sub(r'/x\d{4}/', f'/{code}/', pl['url'])
@@ -39,7 +44,7 @@ def main():
                     print('skip', pid, lab, e); time.sleep(2); continue
                 zs = [{'zone': z['zone'], 'made': split(z['made_att'])[0], 'att': split(z['made_att'])[1]} for z in d['zones']]
                 if sum(z['att'] for z in zs):
-                    ent['seasons'][lab] = zs
+                    ent['seasons'][lab] = zs; ent.setdefault('teams', {})[lab] = teams.get(lab)
                 print(pid, lab, sum(z['att'] for z in zs)); time.sleep(2)
         out['updated_at'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()); out['source'] = 'hunbasket.hu'
         path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')

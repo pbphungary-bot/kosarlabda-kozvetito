@@ -147,6 +147,10 @@
       "att": 0
      }
     ]
+   },
+   "teams": {
+    "2025/2026": "Alba Fehérvár",
+    "2026/2027": "Alba Fehérvár"
    }
   },
   "A53266": {
@@ -872,9 +876,21 @@
       "att": 1
      }
     ]
+   },
+   "teams": {
+    "2017/2018": "Falco KC",
+    "2018/2019": "Falco KC",
+    "2019/2020": "Falco KC",
+    "2020/2021": "Falco KC",
+    "2021/2022": "Falco-Volvo Alpok Auto Szombathely",
+    "2022/2023": "Falco-Vulcano Energia KC Szombathely",
+    "2023/2024": "Falco-Vulcano Energia KC Szombathely",
+    "2024/2025": "Falco-Vulcano Energia KC Szombathely",
+    "2025/2026": "Falco-Vulcano Energia KC Szombathely",
+    "2026/2027": "Falco-Vulcano Energia KC Szombathely"
    }
   }
  },
- "updated_at": "2026-12-03T15:32:08Z",
+ "updated_at": "2026-12-03T15:42:50Z",
  "source": "hunbasket.hu"
 }

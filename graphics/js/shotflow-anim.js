@@ -4,9 +4,9 @@
 export const HOOP = { u: 0, y: 1.575, z: 3.05 };
 export const ZONES = [ // data-order name → polar sector around the hoop (r0..r1 metres, a0..a1 degrees from straight ahead; negative = screen-left); rect = corner boxes
   { n: 'Gyűrű', r: [0.15, 1.2], a: [-180, 180] },
-  { n: 'Közeli 2 pontos bal', r: [1.35, 4.0], a: [-100, -28] }, { n: 'Közeli 2 pontos közép', r: [1.35, 4.2], a: [-28, 28] }, { n: 'Közeli 2 pontos jobb', r: [1.35, 4.0], a: [28, 100] },
-  { n: 'Távoli 2 pontos bal sarok', rect: [-6.3, -3.4, 0.4, 2.6] }, { n: 'Távoli 2 pontos bal', r: [4.2, 6.4], a: [-80, -26] }, { n: 'Távoli 2 pontos közép', r: [4.3, 6.4], a: [-26, 26] }, { n: 'Távoli 2 pontos jobb', r: [4.2, 6.4], a: [26, 80] }, { n: 'Távoli 2 pontos jobb sarok', rect: [3.4, 6.3, 0.4, 2.6] },
-  { n: '3 pontos bal sarok', rect: [-7.1, -6.7, 0.4, 3.0] }, { n: '3 pontos bal', r: [6.95, 8.4], a: [-72, -26] }, { n: '3 pontos közép', r: [7.0, 8.6], a: [-26, 26] }, { n: '3 pontos jobb', r: [6.95, 8.4], a: [26, 72] }, { n: '3 pontos jobb sarok', rect: [6.7, 7.1, 0.4, 3.0] },
+  { n: 'Közeli 2 pontos bal', r: [1.35, 4.0], a: [-80, -28] }, { n: 'Közeli 2 pontos közép', r: [1.35, 4.2], a: [-28, 28] }, { n: 'Közeli 2 pontos jobb', r: [1.35, 4.0], a: [28, 80] },
+  { n: 'Távoli 2 pontos bal sarok', rect: [-6.3, -3.4, 0.4, 2.6] }, { n: 'Távoli 2 pontos bal', r: [4.2, 6.4], a: [-62, -26] }, { n: 'Távoli 2 pontos közép', r: [4.3, 6.4], a: [-26, 26] }, { n: 'Távoli 2 pontos jobb', r: [4.2, 6.4], a: [26, 62] }, { n: 'Távoli 2 pontos jobb sarok', rect: [3.4, 6.3, 0.4, 2.6] },
+  { n: '3 pontos bal sarok', rect: [-7.1, -6.7, 0.4, 3.0] }, { n: '3 pontos bal', r: [6.95, 8.4], a: [-60, -26] }, { n: '3 pontos közép', r: [7.0, 8.6], a: [-26, 26] }, { n: '3 pontos jobb', r: [6.95, 8.4], a: [26, 60] }, { n: '3 pontos jobb sarok', rect: [6.7, 7.1, 0.4, 3.0] },
 ];
 const ORDER = ZONES.map((z, i) => ({ i, d: z.rect ? 5.5 + (z.n.includes('3 pontos') ? 2 : 0) : (z.r[0] + z.r[1]) / 2 })).sort((a, b) => a.d - b.d).map(o => o.i);
 
@@ -31,7 +31,7 @@ export function buildSeasons(seasons, seedKey = '') {
       flags.forEach(made => { const p = spot(z, r(), r()); shots.push({ ...p, made, zi, j: r() }); });
     }
     const made = shots.filter(x => x.made).length;
-    return { label: s.label, shots, made, att: shots.length };
+    return { label: s.label, team: s.team || '', brand: s.brand || null, logo: s.logo || null, shots, made, att: shots.length };
   });
 }
 
@@ -43,94 +43,167 @@ export function timeline(cfg, seasons) {
 
 // ── camera ──
 function camera(W, H, t, drift) {
-  const yaw = Math.sin(t * 0.35) * 0.08 * drift, pitch = (47 + Math.sin(t * 0.23) * 2.5 * drift) * Math.PI / 180, d = 13.5, F = H * 1.05;
-  const T = { u: 0, y: 4.6, z: 0.6 }, cp = Math.cos(pitch), sp = Math.sin(pitch);
-  const C = { u: 0, y: T.y + d * cp, z: d * sp };
+  const yaw = Math.sin(t * 0.35) * 0.07 * drift, pitch = (46 + Math.sin(t * 0.23) * 2.5 * drift) * Math.PI / 180, d = 13.8, F = H * 1.0;
+  const T = { u: 0, y: 4.4, z: 0.4 }, cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const C = { u: 0, y: T.y + d * cp, z: d * sp + T.z };
   return (u, y, z) => {
     const du = u - T.u, dy = y - T.y, cy = Math.cos(yaw), sy = Math.sin(yaw);
     const ru = du * cy - dy * sy, ry = du * sy + dy * cy; // yaw drift around the target
-    const pu = ru - (C.u - T.u), py = ry + T.y - C.y, pz = z - C.z;
+    const pu = ru, py = ry + T.y - C.y, pz = z - C.z;
     const depth = -py * cp - pz * sp, up = -py * sp + pz * cp; // forward (0,-cp,-sp), up (0,-sp,cp)
-    const k = F / depth; return { x: W / 2 + pu * k, y: H * 0.58 - up * k, k };
+    const k = F / depth; return { x: W / 2 + pu * k, y: H * 0.6 - up * k, k };
   };
 }
 const mix = (a, b, f) => { const pa = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16)); return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * f).toString(16).padStart(2, '0')).join(''); };
 const rgba = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
 const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+const clampU = u => Math.max(-7.5, Math.min(7.5, u));
 
 function courtLines() { // polylines in court metres
-  const L = [], arc = (r, a0, a1, n = 48, cy = HOOP.y) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return [r * Math.sin(a), cy + r * Math.cos(a)]; });
-  L.push([[-7.5, 0], [7.5, 0], [7.5, 14], [-7.5, 14], [-7.5, 0]]); // outline
-  L.push([[-2.45, 0], [-2.45, 5.8], [2.45, 5.8], [2.45, 0]]); // paint
-  L.push(arc(1.8, -180, 180, 40, 5.8)); // free-throw circle
-  L.push(arc(1.25, -90, 90, 24)); // restricted area
-  const ac = Math.acos(6.6 / 6.75) * 180 / Math.PI; // 3 pt: corners at 6.6 m, arc 6.75
-  L.push([[-6.6, 0], [-6.6, HOOP.y + 6.75 * Math.cos((90 - ac) * Math.PI / 180) * 0 + 6.75 * Math.sin(ac * Math.PI / 180) * 0 + 0.9]]);
+  const arc = (r, a0, a1, n = 48, cy = HOOP.y) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return [r * Math.sin(a), cy + r * Math.cos(a)]; });
   const a3 = Math.asin(6.6 / 6.75) * 180 / Math.PI, yc = HOOP.y + 6.75 * Math.cos(a3 * Math.PI / 180);
-  L.pop(); L.push([[-6.6, 0], [-6.6, yc]], [[6.6, 0], [6.6, yc]], arc(6.75, -a3, a3, 64));
-  return L;
+  return [[[-7.5, 0], [7.5, 0], [7.5, 14], [-7.5, 14], [-7.5, 0]], [[-2.45, 0], [-2.45, 5.8], [2.45, 5.8], [2.45, 0]], arc(1.8, -180, 180, 40, 5.8), arc(1.25, -90, 90, 24),
+    [[-6.6, 0], [-6.6, yc]], [[6.6, 0], [6.6, yc]], arc(6.75, -a3, a3, 64)];
 }
 const LINES = courtLines();
 
+/** Outline of a zone on the floor, as court-metre points. */
+export function zonePoly(z) {
+  if (z.rect) { const [u0, u1, y0, y1] = z.rect; return [[u0, y0], [u1, y0], [u1, y1], [u0, y1]]; }
+  if (z.a[0] === -180) return Array.from({ length: 33 }, (_, i) => { const a = i / 32 * 2 * Math.PI; return [HOOP.u + z.r[1] * Math.sin(a), HOOP.y + z.r[1] * Math.cos(a)]; });
+  const pts = [], n = 14, pt = (r, a) => { const ar = a * Math.PI / 180; return [clampU(HOOP.u + r * Math.sin(ar)), Math.min(14, Math.max(0.05, HOOP.y + r * Math.cos(ar)))]; };
+  for (let i = 0; i <= n; i++) pts.push(pt(z.r[1], z.a[0] + (z.a[1] - z.a[0]) * i / n));
+  for (let i = n; i >= 0; i--) pts.push(pt(z.r[0], z.a[0] + (z.a[1] - z.a[0]) * i / n));
+  return pts;
+}
+const centroid = z => { const p = z.rect ? [(z.rect[0] + z.rect[1]) / 2, (z.rect[2] + z.rect[3]) / 2] : (() => { const r = (z.r[0] + z.r[1]) / 2, a = (z.a[0] + z.a[1]) / 2 * Math.PI / 180; return z.a[0] === -180 ? [0, HOOP.y + 0.0] : [HOOP.u + r * Math.sin(a), HOOP.y + r * Math.cos(a)]; })(); return p; };
+const ZLABEL = ['GYŰRŰ', 'KÖZELI 2 · BAL', 'KÖZELI 2 · KÖZÉP', 'KÖZELI 2 · JOBB', 'TÁVOLI 2 · BAL SAROK', 'TÁVOLI 2 · BAL', 'TÁVOLI 2 · KÖZÉP', 'TÁVOLI 2 · JOBB', 'TÁVOLI 2 · JOBB SAROK', 'HÁROM · BAL SAROK', 'HÁROM · BAL', 'HÁROM · KÖZÉP', 'HÁROM · JOBB', 'HÁROM · JOBB SAROK'];
+
+/** Draws a flat picture lying on the floor (rows scaled by the perspective), so a logo / a team name looks painted on the court. */
+function floorImage(ctx, img, P, u0, u1, y0, y1, alpha) {
+  const w = img.width, h = img.height; if (!w || !h) return;
+  const rows = Math.min(h, 90); ctx.save(); ctx.globalAlpha *= alpha;
+  for (let r = 0; r < rows; r++) {
+    const sy = Math.floor(r * h / rows), sh = Math.max(1, Math.floor((r + 1) * h / rows) - sy);
+    const ya = y0 + (y1 - y0) * (r / rows), yb = y0 + (y1 - y0) * ((r + 1) / rows); // source top = far (small y0), bottom = near (y1)
+    const A = P(u0, ya, 0), B = P(u1, ya, 0), C = P(u0, yb, 0);
+    const vx = (B.x - A.x) / w, vy = (B.y - A.y) / w, wx = (C.x - A.x), wy = (C.y - A.y);
+    ctx.setTransform(vx, vy, wx / sh, wy / sh, A.x, A.y); // (setTransform is absolute: the pages draw at identity scale)
+    ctx.drawImage(img, 0, sy, w, sh, 0, 0, w, sh + 0.6);
+  }
+  ctx.restore();
+}
+const textCache = new Map();
+function textImage(txt, c) {
+  const key = txt + c; if (textCache.has(key)) return textCache.get(key);
+  const h = 200, cv = document.createElement('canvas'), x = cv.getContext('2d'); x.font = `italic ${h}px "League Gothic Studio Italic", sans-serif`; if ('letterSpacing' in x) x.letterSpacing = `${h * 0.05}px`;
+  cv.width = Math.ceil(x.measureText(txt).width) + 30; cv.height = h * 1.1; x.font = `italic ${h}px "League Gothic Studio Italic", sans-serif`; if ('letterSpacing' in x) x.letterSpacing = `${h * 0.05}px`;
+  x.fillStyle = c; x.textBaseline = 'alphabetic'; x.fillText(txt, 15, h * 0.9); textCache.set(key, cv); return cv;
+}
+
+function poly(ctx, P, pts, z = 0) { ctx.beginPath(); pts.forEach(([u, y], i) => { const q = P(u, y, z); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }); ctx.closePath(); }
+
 export function drawFrame(ctx, W, H, cfg0, t, seasons) {
   const cfg = { ...DEFAULTS, ...cfg0 }, tl = timeline(cfg, seasons), P = camera(W, H, t, cfg.drift);
-  ctx.clearRect(0, 0, W, H);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
+  let si = tl.rows.findIndex(r => t < r.end); if (si < 0) si = seasons.length - 1;
+  const S = seasons[si], row = tl.rows[si], n = S.att, tp = t - row.play, gap = cfg.seasonSec / Math.max(1, n);
+  const c1 = cfg.autoColor !== false && S.brand ? S.brand : cfg.c1, c2 = cfg.c2;
+  const fadeOut = ease((t - (row.end - 0.5)) / 0.5) * (si < seasons.length - 1 ? 1 : 0), fadeIn = ease((t - row.start) / 0.5), lw = Math.max(1.5, H / 420);
   // background
-  const bg = ctx.createRadialGradient(W / 2, H * 0.35, H * 0.1, W / 2, H * 0.5, H * 0.95); bg.addColorStop(0, mix(cfg.c2, cfg.c1, 0.22)); bg.addColorStop(1, mix(cfg.c2, '#000000', 0.55));
+  const bg = ctx.createRadialGradient(W / 2, H * 0.35, H * 0.1, W / 2, H * 0.5, H * 0.95); bg.addColorStop(0, mix(c2, c1, 0.22)); bg.addColorStop(1, mix(c2, '#000000', 0.55));
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  // floor
-  const quad = [[-7.5, 0], [7.5, 0], [7.5, 14], [-7.5, 14]].map(([u, y]) => P(u, y, 0));
-  ctx.beginPath(); quad.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.closePath();
-  const fl = ctx.createLinearGradient(0, quad[0].y, 0, quad[3].y); fl.addColorStop(0, mix(cfg.c2, cfg.c1, 0.5)); fl.addColorStop(1, mix(cfg.c2, '#000000', 0.25));
-  ctx.fillStyle = fl; ctx.fill();
-  // paint area tint
-  const pa = [[-2.45, 0], [2.45, 0], [2.45, 5.8], [-2.45, 5.8]].map(([u, y]) => P(u, y, 0));
-  ctx.beginPath(); pa.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.closePath(); ctx.fillStyle = rgba(cfg.c1, 0.28); ctx.fill();
-  const lw = Math.max(1.5, H / 420);
+  // floor (apron behind the baseline + court)
+  poly(ctx, P, [[-9, -3.6], [9, -3.6], [9, 14], [-9, 14]]); const af = ctx.createLinearGradient(0, P(0, -3.6, 0).y, 0, P(0, 14, 0).y); af.addColorStop(0, mix(c2, c1, 0.28)); af.addColorStop(1, mix(c2, c1, 0.1)); ctx.fillStyle = af; ctx.fill();
+  poly(ctx, P, [[-7.5, 0], [7.5, 0], [7.5, 14], [-7.5, 14]]); const fl = ctx.createLinearGradient(0, P(0, 0, 0).y, 0, P(0, 14, 0).y); fl.addColorStop(0, mix(c2, c1, 0.5)); fl.addColorStop(1, mix(c2, '#000000', 0.25)); ctx.fillStyle = fl; ctx.fill();
+  poly(ctx, P, [[-2.45, 0], [2.45, 0], [2.45, 5.8], [-2.45, 5.8]]); ctx.fillStyle = rgba(c1, 0.3); ctx.fill();
+  // team name behind the baseline + logo in the paint (cross-fade with the season)
+  ctx.globalAlpha = fadeIn * (1 - fadeOut);
+  if (S.team) { const ti = textImage(S.team.toUpperCase(), 'rgba(255,255,255,0.8)'), hm = 1.7, wm = Math.min(14, hm * ti.width / ti.height); floorImage(ctx, ti, P, -wm / 2, wm / 2, -2.5, -2.5 + hm, 1); }
+  if (S.logo && S.logo.width) { const sz = 3.4, ar = S.logo.width / S.logo.height, w = ar >= 1 ? sz : sz * ar, h = ar >= 1 ? sz / ar : sz; floorImage(ctx, S.logo, P, -w / 2, w / 2, 2.2, 2.2 + h, 0.75); }
+  ctx.globalAlpha = 1;
+  // zones: faint fills + outlines, the one being played glows, counts appear when a zone starts
+  const lastZone = (() => { let z = -1; S.shots.forEach((s, i) => { if (tp >= i * gap) z = s.zi; }); return z; })(), zst = {};
+  S.shots.forEach((s, i) => { const o = zst[s.zi] || (zst[s.zi] = { made: 0, att: 0, first: i * gap, last: i * gap }); o.att++; o.last = i * gap; if (s.made) o.made++; });
+  ZONES.forEach((z, zi) => {
+    const o = zst[zi], live = tp >= 0 && zi === lastZone, played = o && tp > o.last + 0.5;
+    poly(ctx, P, zonePoly(z)); ctx.fillStyle = rgba('#ffffff', live ? 0.0 : 0.035); ctx.fill();
+    if (live) { ctx.fillStyle = rgba(c1, 0.38); ctx.fill(); }
+    ctx.strokeStyle = rgba('#ffffff', live ? 0.9 : 0.3); ctx.lineWidth = live ? lw * 2 : lw * 0.9; ctx.setLineDash(live ? [] : [lw * 4, lw * 4]); ctx.stroke(); ctx.setLineDash([]);
+    if (o && tp >= o.first - 0.2) {
+      let a = ease((tp - o.first + 0.2) / 0.4) * (1 - fadeOut); if (!live && !played) a *= 0.6;
+      const [cu, cy] = centroid(z), q = P(cu, cy, 0), fs = Math.max(11, q.k * 0.42);
+      ctx.globalAlpha = a * (live ? 1 : 0.8); ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = `italic ${fs}px "League Gothic Studio Italic", sans-serif`;
+      if (zi) { ctx.fillText(`${o.made}/${o.att}`, q.x, q.y - fs * 0.05); ctx.fillStyle = rgba('#ffffff', 0.7); ctx.font = `italic ${fs * 0.72}px "League Gothic Studio Italic", sans-serif`; ctx.fillText(`${(o.made / o.att * 100).toFixed(0)}%`, q.x, q.y + fs * 0.8); }
+      ctx.globalAlpha = 1; ctx.textAlign = 'left';
+    }
+  });
   for (const pass of [0, 1]) for (const l of LINES) {
     ctx.beginPath(); l.forEach(([u, y], i) => { const q = P(u, y, 0); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); });
     ctx.lineJoin = 'round'; ctx.strokeStyle = pass ? 'rgba(255,255,255,.85)' : 'rgba(255,255,255,.18)'; ctx.lineWidth = pass ? lw : lw * 4.5; ctx.stroke();
   }
-  // which season is on
-  let si = tl.rows.findIndex(r => t < r.end); if (si < 0) si = seasons.length - 1;
-  const S = seasons[si], row = tl.rows[si], n = S.att, tp = t - row.play, gap = cfg.seasonSec / Math.max(1, n);
-  const fadeOut = ease((t - (row.end - 0.5)) / 0.5) * (si < seasons.length - 1 ? 1 : 0), fadeIn = ease((t - row.start) / 0.4);
-  // landed dots, then flying arcs
-  const flying = [];
-  let madeNow = 0, attNow = 0;
+  // landed dots + flying shots
+  const flying = []; let madeNow = 0, attNow = 0, kick = 0;
   S.shots.forEach((s, i) => {
-    const t0 = i * gap, el = tp - t0; if (el < 0) return;
+    const el = tp - i * gap; if (el < 0) return;
     const f = el / cfg.flight;
-    if (f >= 1) { attNow++; if (s.made) madeNow++; const q = P(s.u, s.y, 0); const col = s.made ? '#2fe27b' : '#ff4d4d', age = Math.min(1, (el - cfg.flight) / 0.5);
-      ctx.fillStyle = rgba(col, (0.5 + 0.35 * (1 - age)) * (1 - fadeOut)); ctx.beginPath(); ctx.ellipse(q.x, q.y, 0.17 * q.k, 0.17 * q.k * 0.62, 0, 0, 7); ctx.fill(); }
+    if (f >= 1) { attNow++; if (s.made) { madeNow++; const g = el - cfg.flight; if (g < 0.45) kick = Math.max(kick, Math.sin(Math.PI * g / 0.45)); }
+      const q = P(s.u, s.y, 0), col = s.made ? '#2fe27b' : '#ff4d4d', age = Math.min(1, (el - cfg.flight) / 0.5);
+      ctx.fillStyle = rgba(col, (0.55 + 0.35 * (1 - age)) * (1 - fadeOut)); ctx.beginPath(); ctx.ellipse(q.x, q.y, 0.17 * q.k, 0.17 * q.k * 0.62, 0, 0, 7); ctx.fill();
+      if (age < 1) { ctx.strokeStyle = rgba(col, 0.8 * (1 - age)); ctx.lineWidth = lw * 1.5; ctx.beginPath(); ctx.ellipse(q.x, q.y, (0.17 + 0.5 * age) * q.k, (0.17 + 0.5 * age) * q.k * 0.62, 0, 0, 7); ctx.stroke(); } }
     else flying.push([s, f]);
   });
-  const hoopP = P(HOOP.u, HOOP.y, HOOP.z);
+  // backboard, support, net, rim (drawn before the flying balls so the balls go in front)
+  drawHoop(ctx, P, lw, kick);
   for (const [s, f] of flying) {
     const dist = Math.hypot(s.u - HOOP.u, s.y - HOOP.y), apex = 0.7 + dist * 0.17, col = s.made ? '#2fe27b' : '#ff4d4d';
     const pos = ff => { const z = 2.0 + (HOOP.z - 2.0) * ff + 4 * apex * ff * (1 - ff), mu = s.made ? 0 : (s.j - 0.5) * 0.5; return P(s.u + (HOOP.u + mu - s.u) * ff, s.y + (HOOP.y + mu * 0.6 - s.y) * ff, z); };
     ctx.beginPath(); for (let k = 0; k <= 14; k++) { const q = pos(Math.max(0, f - 0.35) + (f - Math.max(0, f - 0.35)) * k / 14); k ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }
-    ctx.strokeStyle = rgba(col, 0.75 * (1 - fadeOut)); ctx.lineWidth = lw * 1.6; ctx.lineCap = 'round'; ctx.stroke();
-    const h = pos(f); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(h.x, h.y, lw * 1.8, 0, 7); ctx.fill();
+    ctx.strokeStyle = rgba(col, 0.8 * (1 - fadeOut)); ctx.lineWidth = lw * 1.8; ctx.lineCap = 'round'; ctx.stroke();
+    const h = pos(f); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(h.x, h.y, lw * 1.9, 0, 7); ctx.fill();
   }
-  // hoop + backboard
-  const bb = [[-0.9, -0.15, 2.9], [0.9, -0.15, 2.9], [0.9, -0.15, 3.95], [-0.9, -0.15, 3.95]].map(p => P(HOOP.u + p[0], 0 + p[1] + 0.9, p[2]));
-  ctx.beginPath(); bb.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.closePath(); ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = lw; ctx.stroke();
-  ctx.beginPath(); for (let k = 0; k <= 36; k++) { const a = k / 36 * 2 * Math.PI, q = P(HOOP.u + Math.sin(a) * 0.23, HOOP.y + Math.cos(a) * 0.23, HOOP.z); k ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }
-  ctx.strokeStyle = '#ff7a1a'; ctx.lineWidth = lw * 2.2; ctx.stroke();
   // header
-  const m = Math.round(H * 0.045), big = Math.round(H * 0.085), mid = Math.round(H * 0.04);
+  const m = Math.round(H * 0.045), big = Math.round(H * 0.085), mid = Math.round(H * 0.04), F = `"League Gothic Studio Italic", sans-serif`;
   ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#fff';
   const px = m + (cfg.photo ? Math.round(H * 0.15) + m * 0.6 : 0);
-  if (cfg.photo) { const r = Math.round(H * 0.075); ctx.save(); ctx.beginPath(); ctx.arc(m + r, m + r, r, 0, 7); ctx.clip(); try { ctx.drawImage(cfg.photo, m, m, r * 2, r * 2); } catch (e) { /* not ready */ } ctx.restore(); ctx.strokeStyle = cfg.c1; ctx.lineWidth = lw * 2; ctx.beginPath(); ctx.arc(m + r, m + r, r, 0, 7); ctx.stroke(); }
-  ctx.font = `italic ${big}px "League Gothic Studio Italic", sans-serif`; ctx.fillText((cfg.name || '').toUpperCase(), px, m + big * 0.85);
-  ctx.font = `italic ${mid}px "League Gothic Studio Italic", sans-serif`; ctx.fillStyle = rgba('#ffffff', 0.8); ctx.fillText((cfg.team || '').toUpperCase(), px, m + big * 0.85 + mid * 1.15);
-  ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.globalAlpha = fadeIn; ctx.font = `italic ${Math.round(big * 1.35)}px "League Gothic Studio Italic", sans-serif`; ctx.fillText(S.label, W - m, m + big * 1.1);
-  ctx.font = `italic ${mid * 1.15}px "League Gothic Studio Italic", sans-serif`; ctx.fillStyle = rgba('#ffffff', 0.9);
-  const pct = attNow ? (madeNow / attNow * 100).toFixed(1) : '–';
-  ctx.fillText(`${madeNow} / ${attNow}  ·  ${pct}%`, W - m, m + big * 1.1 + mid * 1.5); ctx.globalAlpha = 1;
-  // legend
-  ctx.textAlign = 'left'; ctx.font = `italic ${Math.round(mid * 0.8)}px "League Gothic Studio Italic", sans-serif`;
-  [['#2fe27b', 'TALÁLAT'], ['#ff4d4d', 'KIHAGYOTT']].forEach(([c, tx], i) => { const x = m + i * mid * 5.2, y = H - m; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + mid * 0.3, y - mid * 0.3, mid * 0.28, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillText(tx, x + mid * 0.8, y); });
-  ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillText('ZÓNÁK SZERINT · FORRÁS: HUNBASKET', W - m, H - m); ctx.textAlign = 'left';
+  if (cfg.photo) { const r = Math.round(H * 0.075); ctx.save(); ctx.beginPath(); ctx.arc(m + r, m + r, r, 0, 7); ctx.clip(); try { ctx.drawImage(cfg.photo, m, m, r * 2, r * 2); } catch (e) { /* not ready */ } ctx.restore(); ctx.strokeStyle = c1; ctx.lineWidth = lw * 2; ctx.beginPath(); ctx.arc(m + r, m + r, r, 0, 7); ctx.stroke(); }
+  ctx.font = `italic ${big}px ${F}`; ctx.fillText((cfg.name || '').toUpperCase(), px, m + big * 0.85);
+  ctx.font = `italic ${mid}px ${F}`; ctx.fillStyle = rgba('#ffffff', 0.8); ctx.globalAlpha = fadeIn; ctx.fillText((S.team || '').toUpperCase(), px, m + big * 0.85 + mid * 1.15); ctx.globalAlpha = 1;
+  ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.globalAlpha = fadeIn; ctx.font = `italic ${Math.round(big * 1.35)}px ${F}`; ctx.fillText(S.label, W - m, m + big * 1.1);
+  ctx.font = `italic ${mid * 1.15}px ${F}`; ctx.fillStyle = rgba('#ffffff', 0.9);
+  ctx.fillText(`${madeNow} / ${attNow}  ·  ${attNow ? (madeNow / attNow * 100).toFixed(1) + '%' : '–'}`, W - m, m + big * 1.1 + mid * 1.5); ctx.globalAlpha = 1;
+  // legend + zone caption
+  ctx.textAlign = 'left'; ctx.font = `italic ${Math.round(mid * 0.8)}px ${F}`;
+  [['#2fe27b', 'BEDOBOTT'], ['#ff4d4d', 'KIHAGYOTT']].forEach(([c, tx], i) => { const x = m + i * mid * 5.4, y = H - m; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + mid * 0.3, y - mid * 0.3, mid * 0.28, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillText(tx, x + mid * 0.8, y); });
+  ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillText('ZÓNÁK SZERINT · FORRÁS: HUNBASKET', W - m, H - m);
+  if (lastZone >= 0 && tp >= 0 && tp < cfg.seasonSec + 0.4) { ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = `italic ${Math.round(mid * 1.1)}px ${F}`; ctx.fillText(ZLABEL[lastZone], W / 2, H - m); }
+  ctx.textAlign = 'left';
+}
+
+function drawHoop(ctx, P, lw, kick) {
+  const bu = HOOP.u, by = 1.2, zb = 2.9, zt = 3.95, hw = 0.9; // glass 1.8 × 1.05 m, its face at y 1.2 m, rim centre 0.375 m in front of it
+  const line = (a, b, col, w) => { const p = P(...a), q = P(...b); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); };
+  // stanchion (pole behind the baseline + arm to the board)
+  line([bu, -1.1, 0], [bu, -1.1, 3.4], '#2a2d38', lw * 7); line([bu, -1.1, 3.4], [bu, by - 0.05, 3.4], '#2a2d38', lw * 5); line([bu, -1.1, 3.4], [bu, -1.1, 3.4], '#2a2d38', lw);
+  // glass: gradient + frame + shooter's square + reflection streaks
+  const c = [[-hw, zb], [hw, zb], [hw, zt], [-hw, zt]].map(([du, z]) => P(bu + du, by, z));
+  ctx.beginPath(); c.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.closePath();
+  const g = ctx.createLinearGradient(c[3].x, c[3].y, c[1].x, c[1].y); g.addColorStop(0, 'rgba(255,255,255,.34)'); g.addColorStop(0.5, 'rgba(190,215,255,.12)'); g.addColorStop(1, 'rgba(255,255,255,.26)');
+  ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = lw * 2.2; ctx.lineJoin = 'round'; ctx.stroke();
+  const sq = [[-0.295, 3.05], [0.295, 3.05], [0.295, 3.5], [-0.295, 3.5]].map(([du, z]) => P(bu + du, by - 0.01, z));
+  ctx.beginPath(); sq.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.closePath(); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = lw * 1.6; ctx.stroke();
+  ctx.save(); ctx.beginPath(); c.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.closePath(); ctx.clip();
+  for (const [a, b] of [[-0.45, -0.15], [0.05, 0.12]]) { const r = [[a, zb], [b, zb], [b + 0.5, zt], [a + 0.5, zt]].map(([du, z]) => P(bu + du, by, z)); ctx.beginPath(); r.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.closePath(); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill(); }
+  ctx.restore();
+  // rim bracket
+  line([bu, by, 3.05], [bu, HOOP.y - 0.23, 3.05], '#d9531a', lw * 3);
+  // net: 12 twisted strings + 4 rings, flares and lengthens when a basket drops
+  const N = 12, rings = 5, r0 = 0.23, r1 = 0.14 * (1 + 0.3 * kick), len = 0.45 + 0.16 * kick, tw = 0.5;
+  const nodeAt = (i, k) => { const f = k / rings, a = (i / N) * 2 * Math.PI + tw * f, r = r0 + (r1 - r0) * f; return P(HOOP.u + Math.sin(a) * r, HOOP.y + Math.cos(a) * r, HOOP.z - len * f); };
+  ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = lw * 0.9;
+  for (let i = 0; i < N; i++) { ctx.beginPath(); for (let k = 0; k <= rings; k++) { const q = nodeAt(i, k); k ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); } ctx.stroke(); }
+  for (let k = 1; k <= rings; k++) { ctx.beginPath(); for (let i = 0; i <= N; i++) { const q = nodeAt(i % N, k); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); } ctx.stroke(); }
+  // rim (thick, lit)
+  ctx.beginPath(); for (let k = 0; k <= 48; k++) { const a = k / 48 * 2 * Math.PI, q = P(HOOP.u + Math.sin(a) * r0, HOOP.y + Math.cos(a) * r0, HOOP.z); k ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }
+  ctx.strokeStyle = '#ff6a1a'; ctx.lineWidth = lw * 3.2; ctx.stroke(); ctx.strokeStyle = 'rgba(255,200,150,.7)'; ctx.lineWidth = lw * 1; ctx.stroke();
 }

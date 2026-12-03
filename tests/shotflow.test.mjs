@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { buildSeasons, ZONES, zonePoly, timeline } from '../graphics/js/shotflow-anim.js';
+
+const zones = ZONES.map((z, i) => ({ zone: z.n, made: i === 0 ? 5 : 1, att: i === 0 ? 8 : 3 }));
+test('shot counts are the real zone counts, rim zone plays first, 3-pointers last', () => {
+  const [s] = buildSeasons([{ label: '2022/2023', zones, team: 'X' }], 'p');
+  assert.equal(s.att, 8 + 13 * 3); assert.equal(s.made, 5 + 13);
+  assert.equal(s.shots[0].zi, 0);
+  assert.ok(ZONES[s.shots.at(-1).zi].n.startsWith('3 pontos'));
+});
+test('the spread is stable (same input, same dots)', () => {
+  const a = buildSeasons([{ label: 'a', zones }], 'p'), b = buildSeasons([{ label: 'a', zones }], 'p');
+  assert.deepEqual(a, b);
+});
+test('every zone has an outline and the timeline adds up', () => {
+  for (const z of ZONES) assert.ok(zonePoly(z).length >= 4);
+  const ss = buildSeasons([{ label: 'a', zones }, { label: 'b', zones }]);
+  assert.equal(timeline({ seasonSec: 5, introSec: 1, holdSec: 1 }, ss).total, 14);
+});
