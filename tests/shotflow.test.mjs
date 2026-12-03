@@ -28,3 +28,11 @@ test('the pause between seasons is adjustable down to a hard cut', () => {
   const a = timeline({ seasonSec: 7, gapSec: 0 }, ss), b = timeline({ seasonSec: 7, gapSec: 1 }, ss);
   assert.equal(a.rows[1].start, 7); assert.equal(b.rows[1].start, 8);
 });
+test('rim, mid-range, threes stay in phases, but the order inside a phase is shuffled and differs per season', () => {
+  const [a, b] = buildSeasons([{ label: 'a', zones }, { label: 'b', zones }], 'p');
+  const g = x => x.zi === 0 ? 0 : ZONES[x.zi].n.includes('3 pontos') ? 2 : 1;
+  for (const s of [a, b]) { const gs = s.shots.map(g); assert.deepEqual(gs, [...gs].sort()); }
+  const mid = s => s.shots.filter(x => g(x) === 1).map(x => x.zi).join();
+  assert.notEqual(mid(a), mid(b));
+  assert.notEqual(mid(a), [...a.shots.filter(x => g(x) === 1)].map(x => x.zi).sort((x, y) => x - y).join());
+});
