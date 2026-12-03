@@ -8,3 +8,4 @@ node_modules/
 .live-state.json*
 .live-server.log
 .live-config.json*
+data/.alumni_roster_*.json

@@ -14,7 +14,7 @@ async function load() {
   const lg = $('league').value, team = $('mode').value === 'team';
   try { hist = await (await fetch(fileOf(lg))).json(); } catch (e) { hist = {}; }
   const items = team ? hist.teams || {} : hist.players || {}, ids = Object.keys(items).filter(i => Object.keys(items[i].seasons).length).sort((a, b) => items[a].name.localeCompare(items[b].name, 'hu'));
-  hist.items = items;
+  hist.items = items; $('find').value = '';
   $('player').innerHTML = ids.map(i => { const p = items[i], ts = Object.keys(p.teams || {}).sort(), tm = !team && ts.length ? p.teams[ts[ts.length - 1]] : ''; return `<option value="${i}">${p.name}${tm ? ' – ' + tm : ''}</option>`; }).join('');
   const want = q.get(team ? 'team' : 'player'); if (want && ids.includes(want)) $('player').value = want;
   $('warn').textContent = ids.length ? '' : 'Ehhez még nincs letöltött zóna-adat.';
@@ -56,6 +56,9 @@ function frame() {
 function tick(now) { if (!playing) return; t += (now - last) / 1000; last = now; if (t >= total()) { t = total(); playing = false; $('play').textContent = 'Lejátszás'; } frame(); if (playing) requestAnimationFrame(tick); }
 $('play').onclick = () => { if (playing) { playing = false; $('play').textContent = 'Lejátszás'; return; } sync(); if (t >= total() - 0.01) t = 0; playing = true; $('play').textContent = 'Szünet'; last = performance.now(); requestAnimationFrame(tick); };
 $('scrub').oninput = () => { playing = false; $('play').textContent = 'Lejátszás'; t = $('scrub').value / 1000 * total(); frame(); };
+/** Typing in the search box keeps only the names that contain the text (accents and case ignored); the first match is picked. */
+const fold = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+$('find').oninput = () => { const f = fold($('find').value.trim()); let first = null; for (const o of $('player').options) { o.hidden = !!f && !fold(o.textContent).includes(f); if (!o.hidden && !first) first = o; } if (first && $('player').selectedOptions[0]?.hidden) { $('player').value = first.value; pick(); } };
 $('player').onchange = pick; $('league').onchange = load; $('mode').onchange = load; $('size').onchange = () => { const s = size(); cv.width = s.w; cv.height = s.h; frame(); };
 for (const id of ['c1', 'c2', 'sec', 'auto', 'gap']) $(id).oninput = () => { sync(); frame(); };
 

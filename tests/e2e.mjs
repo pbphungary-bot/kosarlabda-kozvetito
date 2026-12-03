@@ -2742,6 +2742,8 @@ try {
     assert.ok(await sp.locator('#player option').count() >= 1, 'a player is listed');
     const r = await sp.evaluate(() => { const s = window.__shotflow, ss = s.seasons(); s.seek(3); const x = document.getElementById('cv').getContext('2d').getImageData(960, 540, 1, 1).data; return { n: ss.length, att: ss.reduce((a, z) => a + z.att, 0), total: s.total(), px: [...x] }; });
     assert.ok(r.n >= 1 && r.att > 0 && r.total > 5 && r.px[3] === 255, JSON.stringify(r));
+    await sp.fill('#find', 'zzzz'); assert.equal(await sp.evaluate(() => document.querySelector('#player option').hidden), true, 'a name that does not match is hidden');
+    await sp.fill('#find', 'perl'); assert.equal(await sp.evaluate(() => document.querySelector('#player option').hidden), false, 'accent-free, case-free match');
     await sp.selectOption('#size', '1280x720'); assert.equal(await sp.evaluate(() => document.getElementById('cv').width), 1280);
     const [dl] = await Promise.all([sp.waitForEvent('download', { timeout: 20000 }), sp.click('#png')]); assert.ok(/\.png$/.test(dl.suggestedFilename()), dl.suggestedFilename());
     await sctx.close();
