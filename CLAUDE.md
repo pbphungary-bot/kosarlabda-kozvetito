@@ -40,6 +40,8 @@ There is no build step and no root `package.json`: everything is static files (E
 
 **Live on air (OBS):** fixed link per game `graphics/overlay.html?game=<code>&token=…`, the commentator page `graphics/live.html` is the on-air controller (`/live-state`); **the team comparison look is ONE global server setting (`/live-config`, admin key, `.live-config.json`; the owner changes it with `live.html?token=…&admin=<key>`; the key lives in the private `.live-server.json`, never print or commit it)**; the overlay never draws errors (last good picture stays). The central computer must be restarted to get new server code, or the owner presses *Frissítés most* on the admin link (`/live-update`, `/live-version`; `LIVE_SUPERVISED`). Details, looks, number outline, score boxes: `docs/architecture-features.md` and `docs/live-system.md`.
 
+**Advanced stats (statbuilt, 2026-12):** server relay `/stat` (token only in the private `.live-server.json`, one upstream request per game every 10 s), the live graphic `livex`, the owner's global settings in `/live-config` (look, default ticks, court background, hidden rows), the projected score and the test replay `&at=`: everything is in `docs/statbuilt.md` – read it before touching any of it; never commit raw statbuilt data or the token.
+
 **Player lists and names:** foreign players "Given SURNAME", Hungarians "SURNAME Given" (`displayName`, `isForeign`) in EVERY graphic that lists players. Details: `docs/architecture-features.md`.
 
 **Own jersey numbers (2026-11-27):** stored per player and team in `sel.numOv[teamId][playerKey]`, never per row index. Details: `docs/architecture-features.md`.
