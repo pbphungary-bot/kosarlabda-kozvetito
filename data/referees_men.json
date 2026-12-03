@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun",
  "season": "x2627",
- "updated_at": "2026-12-02T03:05:15.901113+00:00",
+ "updated_at": "2026-12-03T02:41:20.228440+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134743": {
    "home": "Falco-Vulcano Energia KC Szombathely",
@@ -870,8 +870,12 @@
    "home": "PHOENIX Fóti Tigrisek",
    "away": "Endo Plus Service-Honvéd",
    "venue": "PHOENIX Sportcsarnok Fót",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Cziffra Csaba Zsolt",
+    "Dr. Popgyákunik Balázs",
+    "Szőts Dávid István"
+   ],
+   "controller": "Hoffmann Gergely"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134903": {
    "home": "OSE Lions",
