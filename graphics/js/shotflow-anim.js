@@ -56,7 +56,7 @@ function camera(W, H, t, drift, total, portrait) {
     const ru = du * cy - dy * sy, ry = du * sy + dy * cy; // yaw drift around the target
     const pu = ru, py = ry + T.y - C.y, pz = z - C.z;
     const depth = -py * cp - pz * sp, up = -py * sp + pz * cp; // forward (0,-cp,-sp), up (0,-sp,cp)
-    const k = F / depth; return { x: W / 2 + pu * k, y: H * (portrait ? 0.5 : 0.6) - up * k, k };
+    const k = F / depth; return { x: W / 2 + pu * k, y: H * (portrait ? 0.58 : 0.6) - up * k, k };
   };
 }
 const mix = (a, b, f) => { const pa = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16)); return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * f).toString(16).padStart(2, '0')).join(''); };
