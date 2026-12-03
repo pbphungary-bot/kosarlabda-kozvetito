@@ -171,18 +171,31 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
   ctx.fillText(`${madeNow} / ${attNow}  ·  ${attNow ? (madeNow / attNow * 100).toFixed(1) + '%' : '–'}`, W - m, m + big * 1.1 + mid * 1.5);
   const cm = seasons.slice(0, si).reduce((a, x) => a + x.made, 0) + madeNow, ca = seasons.slice(0, si).reduce((a, x) => a + x.att, 0) + attNow; // all shots so far over the seasons
   ctx.font = `italic ${mid * 0.9}px ${F}`; ctx.fillStyle = rgba('#ffffff', 0.7); ctx.fillText(`ÖSSZESEN  ${cm} / ${ca}  ·  ${ca ? (cm / ca * 100).toFixed(1) + '%' : '–'}`, W - m, m + big * 1.1 + mid * 2.65); ctx.globalAlpha = 1;
-  // meter between the player and the season: green = made, red = missed, the white marker slides with the shooting percentage
-  { const x0 = W * 0.37, x1 = W * 0.72, bw = x1 - x0, bh = Math.round(H * 0.026), y = m + big * 0.78, r = bh / 2, miss = attNow - madeNow, share = attNow ? madeNow / attNow : 0.5;
+  // meter between the player and the season: slanted glass bar, green = made, red = missed, a badge with the percentage slides along the seam
+  { const x0 = W * 0.37, x1 = W * 0.72, bw = x1 - x0, bh = Math.round(H * 0.05), y = m + big * 0.72, sk = bh * 0.45, miss = attNow - madeNow, share = attNow ? madeNow / attNow : 0.5;
+    const body = (xa, xb) => { ctx.beginPath(); ctx.moveTo(xa + sk, y - bh / 2); ctx.lineTo(xb + sk, y - bh / 2); ctx.lineTo(xb, y + bh / 2); ctx.lineTo(xa, y + bh / 2); ctx.closePath(); };
     ctx.globalAlpha = fadeIn; ctx.textAlign = 'center';
-    ctx.font = `italic ${Math.round(mid * 1.3)}px ${F}`; ctx.fillStyle = '#fff'; ctx.fillText(attNow ? (share * 100).toFixed(1) + '%' : '–', (x0 + x1) / 2, y - bh * 1.1);
-    const rr = (x, w, col) => { if (w <= 0) return; ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y - r, w, bh, r) : ctx.rect(x, y - r, w, bh); ctx.fill(); };
-    rr(x0, bw, 'rgba(255,255,255,.14)');
-    if (attNow) { const mw = bw * share; ctx.save(); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y - r, bw, bh, r) : ctx.rect(x0, y - r, bw, bh); ctx.clip();
-      const gg = ctx.createLinearGradient(x0, 0, x0 + mw, 0); gg.addColorStop(0, '#1fbf62'); gg.addColorStop(1, '#2fe27b'); ctx.fillStyle = gg; ctx.fillRect(x0, y - r, mw, bh);
-      const rg = ctx.createLinearGradient(x0 + mw, 0, x1, 0); rg.addColorStop(0, '#ff4d4d'); rg.addColorStop(1, '#d93a3a'); ctx.fillStyle = rg; ctx.fillRect(x0 + mw, y - r, bw - mw, bh); ctx.restore();
-      ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = bh * 0.5; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0 + mw - lw * 1.5, y - bh * 0.95, lw * 3, bh * 1.9, lw) : ctx.rect(x0 + mw - lw * 1.5, y - bh * 0.95, lw * 3, bh * 1.9); ctx.fill(); ctx.shadowBlur = 0; }
-    ctx.textAlign = 'left'; ctx.font = `italic ${Math.round(mid * 0.95)}px ${F}`; ctx.fillStyle = '#2fe27b'; ctx.fillText(`BEDOBOTT  ${madeNow}`, x0, y + bh * 2.3);
-    ctx.textAlign = 'right'; ctx.fillStyle = '#ff6b6b'; ctx.fillText(`KIHAGYOTT  ${miss}`, x1, y + bh * 2.3); ctx.textAlign = 'left'; ctx.globalAlpha = 1; }
+    body(x0, x1); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = lw * 1.4; ctx.stroke();
+    const mx = x0 + bw * share; // the seam
+    if (attNow) {
+      ctx.save(); body(x0, x1); ctx.clip();
+      const gg = ctx.createLinearGradient(0, y - bh / 2, 0, y + bh / 2); gg.addColorStop(0, '#5cf5a0'); gg.addColorStop(0.5, '#1fbf62'); gg.addColorStop(1, '#0e7a3e'); ctx.fillStyle = gg; ctx.fillRect(x0, y - bh / 2, mx - x0 + sk * 0.5, bh);
+      const rg = ctx.createLinearGradient(0, y - bh / 2, 0, y + bh / 2); rg.addColorStop(0, '#ff8a8a'); rg.addColorStop(0.5, '#e63b3b'); rg.addColorStop(1, '#8e1c1c'); ctx.fillStyle = rg; ctx.beginPath(); ctx.moveTo(mx + sk * 0.5 + sk * 0.5, y - bh / 2); ctx.lineTo(x1 + sk, y - bh / 2); ctx.lineTo(x1 + sk, y + bh / 2); ctx.lineTo(mx - sk * 0.5 + sk * 0.5, y + bh / 2); ctx.closePath(); ctx.fill();
+      // slow sheen sweeping along the bar + top gloss + 10 % ticks
+      const sx = x0 + ((t * 0.18) % 1.4 - 0.2) * bw, sh = ctx.createLinearGradient(sx - bw * 0.08, 0, sx + bw * 0.08, 0); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(0.5, 'rgba(255,255,255,.28)'); sh.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = sh; ctx.fillRect(x0, y - bh / 2, bw + sk, bh);
+      ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fillRect(x0, y - bh / 2, bw + sk, bh * 0.42);
+      ctx.strokeStyle = 'rgba(0,0,0,.28)'; ctx.lineWidth = lw; for (let k = 1; k < 10; k++) { const tx = x0 + bw * k / 10; ctx.beginPath(); ctx.moveTo(tx + sk, y - bh / 2); ctx.lineTo(tx, y + bh / 2); ctx.stroke(); }
+      ctx.restore();
+      // glow along the seam
+      ctx.save(); ctx.shadowColor = 'rgba(255,255,255,.9)'; ctx.shadowBlur = bh * 0.8; ctx.strokeStyle = '#fff'; ctx.lineWidth = lw * 2.4; ctx.beginPath(); ctx.moveTo(mx + sk, y - bh / 2 - lw * 2); ctx.lineTo(mx, y + bh / 2 + lw * 2); ctx.stroke(); ctx.restore();
+      // percentage badge riding the seam
+      const bwid = bh * 2.5, bhgt = bh * 0.95, bx = Math.min(x1 - bwid / 2, Math.max(x0 + bwid / 2, mx + sk / 2)), by = y - bh / 2 - bhgt * 0.95 - lw * 3;
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = bh * 0.4; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(bx - bwid / 2 + sk * 0.4, by); ctx.lineTo(bx + bwid / 2 + sk * 0.4, by); ctx.lineTo(bx + bwid / 2 - sk * 0.4, by + bhgt); ctx.lineTo(bx + bhgt * 0.0 + 0.2 * bwid, by + bhgt); ctx.lineTo(mx + sk / 2, by + bhgt + bh * 0.3); ctx.lineTo(bx - 0.2 * bwid, by + bhgt); ctx.lineTo(bx - bwid / 2 - sk * 0.4, by + bhgt); ctx.closePath(); ctx.fill(); ctx.restore();
+      ctx.fillStyle = '#10131c'; ctx.font = `italic ${Math.round(bhgt * 0.9)}px ${F}`; ctx.fillText((share * 100).toFixed(1) + '%', bx, by + bhgt * 0.8);
+    } else { ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.font = `italic ${Math.round(bh * 0.8)}px ${F}`; ctx.fillText('–', (x0 + x1) / 2, y + bh * 0.28); }
+    ctx.font = `italic ${Math.round(mid * 1.05)}px ${F}`; ctx.textAlign = 'left'; ctx.fillStyle = '#2fe27b'; ctx.fillText('BEDOBOTT', x0, y + bh * 1.35); ctx.fillStyle = '#fff'; ctx.font = `italic ${Math.round(mid * 1.3)}px ${F}`; ctx.fillText(String(madeNow), x0 + mid * 3.4, y + bh * 1.4);
+    ctx.textAlign = 'right'; ctx.font = `italic ${Math.round(mid * 1.05)}px ${F}`; ctx.fillStyle = '#ff6b6b'; ctx.fillText('KIHAGYOTT', x1, y + bh * 1.35); ctx.fillStyle = '#fff'; ctx.font = `italic ${Math.round(mid * 1.3)}px ${F}`; ctx.fillText(String(miss), x1 - mid * 4.3, y + bh * 1.4);
+    ctx.textAlign = 'left'; ctx.globalAlpha = 1; }
   // legend + zone caption
   ctx.textAlign = 'left'; ctx.font = `italic ${Math.round(mid * 0.8)}px ${F}`;
   [['#2fe27b', 'BEDOBOTT'], ['#ff4d4d', 'KIHAGYOTT']].forEach(([c, tx], i) => { const x = m + i * mid * 5.4, y = H - m; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + mid * 0.3, y - mid * 0.3, mid * 0.28, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillText(tx, x + mid * 0.8, y); });
