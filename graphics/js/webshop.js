@@ -3,6 +3,7 @@
 import { WEBSHOP_DEFAULTS, stateAt, timeline, columnLayout, baseSeconds, slideFit, migrateSizes, rgba, normHex, outSize, OUT_PRESETS, objSize, BASE } from './webshop-anim.js';
 import { loadFonts, FONT_FAMILIES } from './engine.js';
 import qrcode from '../vendor/qrcode-generator.mjs';
+import { SOUND_DEFAULTS, SOUND_HTML, INTRO_ID, normSound, webshopCues, loadBuffers, renderMix, pickAudioCodec, encodeAudio, scheduleCues, makePreview, bindSoundUi } from './soundmix.js';
 
 let W = 1920, H = 1080; // the size of the output picture (applySize)
 const KEY = { magenta: '#ff00ff', green: '#00b140' };
@@ -20,7 +21,7 @@ function load() {
   try {
     const s = migrateSizes(JSON.parse(localStorage.getItem(STORE) || 'null'));
     if (s && s.videoMax === 6) s.videoMax = 0; // 6 s was the old default cap; the default is now the video's whole length
-    if (s && typeof s === 'object') return { ...d, ...s, title: { ...d.title, ...(s.title || {}) }, qr: { ...d.qr, ...(s.qr || {}) }, photos: Array.isArray(s.photos) ? s.photos.filter(p => p && (p.src || (p.kind === 'video' && p.vid))) : [] };
+    if (s && typeof s === 'object') return { ...d, ...s, title: { ...d.title, ...(s.title || {}) }, qr: { ...d.qr, ...(s.qr || {}) }, sound: normSound(s.sound), photos: Array.isArray(s.photos) ? s.photos.filter(p => p && (p.src || (p.kind === 'video' && p.vid))) : [] };
   } catch (e) { /* private mode / bad data: defaults */ }
   return d;
 }
@@ -62,6 +63,7 @@ async function restoreVideos() {
   if (lost) { $('warn').textContent = `${lost} videó nem található a böngésző tárhelyében (törölték?): töltsd fel újra.`; save(); }
 }
 function dropVideo(p) { // a deleted video slide frees its file too
+  preview.forget(p.vid);
   const v = vids.get(p.vid); if (v) { v.el.pause(); URL.revokeObjectURL(v.url); vids.delete(p.vid); }
   idb.del(p.vid).catch(() => {});
 }
@@ -233,7 +235,7 @@ function paint() {
   $('seek').max = total.toFixed(2); $('seek').value = t; $('time').textContent = `${t.toFixed(1)} / ${total.toFixed(1)} s`;
 }
 function tick(now) {
-  if (playing && last) { t += (now - last) / 1000; const total = timeline(cfg).total; if (t >= total) t -= total; driving = true; paint(); }
+  if (playing && last) { t += (now - last) / 1000; const total = timeline(cfg).total; if (t >= total) { t -= total; preview.start(t); } driving = true; paint(); }
   else if (!recording) driving = false;
   last = now; requestAnimationFrame(tick);
 }
@@ -317,7 +319,7 @@ function makeQr() {
   try { cfg.qr.image = qrDataUrl(url); cfg.qr.url = url; $('warn').textContent = ''; changed(); }
   catch (e) { $('warn').textContent = 'Ebből a linkből nem lehet QR-kódot készíteni (túl hosszú?).'; }
 }
-function changed() { save(); renderSlideList(); updateStatus(); syncPx(); paint(); }
+function changed() { save(); renderSlideList(); updateStatus(); syncPx(); paint(); if (playing) preview.start(t); }
 function updateStatus() {
   const miss = [];
   if (!cfg.qr.image) miss.push('QR-kód');
@@ -408,11 +410,11 @@ function bind() {
   $('clearIcon').onclick = () => { cfg.title.icon = null; changed(); };
   $('clearQr').onclick = () => { cfg.qr.image = null; delete cfg.qr.url; $('qrUrl').value = ''; changed(); };
   $('clearTitleImg').onclick = () => { cfg.title.image = null; changed(); };
-  $('play').onclick = () => { playing = !playing; $('play').textContent = playing ? 'Szünet' : 'Lejátszás'; last = 0; if (!playing) { driving = false; paint(); } };
-  $('seek').oninput = () => { playing = false; driving = false; $('play').textContent = 'Lejátszás'; t = +$('seek').value; paint(); };
+  $('play').onclick = () => { playing = !playing; $('play').textContent = playing ? 'Szünet' : 'Lejátszás'; last = 0; if (!playing) { driving = false; preview.stop(); paint(); } else preview.start(t); };
+  $('seek').oninput = () => { preview.stop(); playing = false; driving = false; $('play').textContent = 'Lejátszás'; t = +$('seek').value; paint(); };
   $('bgView').value = bgView; $('bgView').onchange = () => { bgView = $('bgView').value; paint(); };
   $('keyBg').value = cfg.bg; $('keyBg').onchange = () => { cfg.bg = $('keyBg').value; save(); updateStatus(); };
-  $('reset').onclick = () => { if (confirm('Minden beállítás és feltöltött kép / videó törlése?')) { for (const p of cfg.photos) if (p.kind === 'video') dropVideo(p); cfg = clone(WEBSHOP_DEFAULTS); try { localStorage.removeItem(STORE); } catch (e) { /* ignore */ } bind(); changed(); } };
+  $('reset').onclick = () => { if (confirm('Minden beállítás és feltöltött kép / videó törlése?')) { for (const p of cfg.photos) if (p.kind === 'video') dropVideo(p); idb.del(INTRO_ID).catch(() => {}); preview.forget(INTRO_ID); cfg = clone(WEBSHOP_DEFAULTS); try { localStorage.removeItem(STORE); } catch (e) { /* ignore */ } bind(); changed(); } };
   $('png').onclick = () => download(canvasToBlobFrame(t), 'webshop.png');
   $('video').onclick = recordVideo;
   // closeable sections: the open / closed state is remembered per browser
@@ -422,10 +424,22 @@ function bind() {
   for (const b of boxes) { if (b.dataset.key in mem) b.open = !!mem[b.dataset.key]; b.ontoggle = keep; }
   $('openAll').onclick = () => { boxes.forEach(b => { b.open = true; }); keep(); };
   $('closeAll').onclick = () => { boxes.forEach(b => { b.open = false; }); keep(); };
+  $('soundBody').innerHTML = SOUND_HTML;
+  bindSoundUi({ $, getCfg: () => cfg, save, idb, preview, onChange: () => { updateStatus(); if (playing) preview.start(t); else preview.stop(); } });
   bindSize();
   renderSlideList(); updateStatus();
 }
 
+// ───────────────────────── sound (graphics/js/soundmix.js; off by default) ─────────────────────────
+const soundCues = () => webshopCues(cfg, timeline(cfg));
+const preview = makePreview(soundCues, () => timeline(cfg).total, id => idb.get(id));
+/** The whole loop's sound for an export: { mix, note } – mix null = silent file; note says why when sound was asked for but could not be added. */
+async function exportSound(total) {
+  const cues = soundCues(); if (!cues.length) return { mix: null, note: cfg.sound && cfg.sound.on ? 'Nincs mit hangosítani (nincs videó a diák között és nincs hangeffekt).' : '' };
+  const bufs = await loadBuffers(cues, id => idb.get(id), preview.cache), silent = cues.filter(c => !bufs.get(c.id)).map(c => c.label);
+  const mix = await renderMix(cues, bufs, total);
+  return { mix, bufs, cues, note: silent.length ? `Nincs hang ebben: ${silent.join(', ')}.` : '' };
+}
 // ───────────────────────── export ─────────────────────────
 const off = document.createElement('canvas'); off.width = W; off.height = H;
 function canvasToBlobFrame(time) { drawFrame(off, time, cfg, null); return new Promise(res => off.toBlob(res, 'image/png')); }
@@ -465,7 +479,10 @@ async function exportMp4(key, total) {
   const conf = { codec: 'avc1.64002A', width: W, height: H, bitrate: 16e6, framerate: FPS, latencyMode: 'quality' };
   const sup = await VideoEncoder.isConfigSupported(conf).catch(() => null); if (!sup || !sup.supported) return null;
   const { Muxer, ArrayBufferTarget } = await import('../vendor/mp4-muxer.mjs');
-  const target = new ArrayBufferTarget(), muxer = new Muxer({ target, video: { codec: 'avc', width: W, height: H }, fastStart: 'in-memory' }); // no frameRate: the timestamps stay exact (the length is exact to the microsecond)
+  const snd = await exportSound(total); let codec = null;
+  if (snd.mix) { codec = await pickAudioCodec(snd.mix.sampleRate); if (!codec) snd.note = 'Ez a böngésző nem tud hangot kódolni az MP4-be (sem AAC-t, sem Opust): a fájl hang nélkül készült.'; }
+  if (snd.note) $('warn').textContent = snd.note;
+  const target = new ArrayBufferTarget(), muxer = new Muxer({ target, video: { codec: 'avc', width: W, height: H }, ...(codec ? { audio: { codec: codec.mux, numberOfChannels: 2, sampleRate: snd.mix.sampleRate } } : {}), fastStart: 'in-memory' }); // no frameRate: the timestamps stay exact (the length is exact to the microsecond)
   let err = null; const enc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: e => { err = e; } });
   enc.configure(conf);
   const n = Math.max(1, Math.ceil(total * FPS - 1e-9)); // enough 1/60 s frames to cover the length; the last one is shortened so the file lasts exactly `total`
@@ -478,7 +495,9 @@ async function exportMp4(key, total) {
     while (enc.encodeQueueSize > 8) await new Promise(r => setTimeout(r, 4));
     if (i % 10 === 0) { $('status').textContent = `Kocka-kocka felvétel… ${Math.round(100 * i / n)} % (${i}/${n} kocka)`; await new Promise(r => setTimeout(r, 0)); } // let the page breathe
   }
-  await enc.flush(); if (err) throw err; muxer.finalize();
+  await enc.flush(); if (err) throw err;
+  if (codec) await encodeAudio(snd.mix, muxer, codec);
+  muxer.finalize();
   return new Blob([target.buffer], { type: 'video/mp4' });
 }
 /**
@@ -489,7 +508,7 @@ async function recordVideo() {
   if (recording) return;
   const clear = cfg.bg === 'transparent', key = clear ? null : (KEY[cfg.bg] || KEY.magenta), total = timeline(cfg).total;
   recording = true; driving = false; $('video').disabled = true;
-  const wasPlaying = playing; playing = false; // the preview stands still: it would fight the export over the video elements
+  const wasPlaying = playing; playing = false; preview.stop(); // the preview stands still: it would fight the export over the video elements
   try {
     if (!clear) {
       let blob = null;
@@ -501,15 +520,19 @@ async function recordVideo() {
     if (!mime) { $('warn').textContent = clear ? 'Az átlátszó videót csak Chrome / Edge tudja menteni (VP9 WebM) – vagy válassz magenta / zöld hátteret.' : 'Ez a böngésző nem tud videót rögzíteni – használd a PNG-képet vagy egy Chrome / Edge böngészőt.'; return; }
     await Promise.all([...vids.values()].map(v => { v.el.pause(); return seekTo(v.el, 0); })); // every video waits on its first frame, so no slide has to seek in the middle of the recording
     driving = true;
-    const rec = new MediaRecorder(off.captureStream(60), { mimeType: mime, videoBitsPerSecond: 12e6 }), chunks = [];
+    const snd = await exportSound(total); if (snd.note) $('warn').textContent = snd.note;
+    let stream = off.captureStream(60), ac = null, dest = null;
+    if (snd.mix) { ac = new AudioContext(); dest = ac.createMediaStreamDestination(); await ac.resume().catch(() => {}); stream = new MediaStream([...stream.getVideoTracks(), ...dest.stream.getAudioTracks()]); }
+    const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 12e6 }), chunks = [];
     rec.ondataavailable = e => e.data.size && chunks.push(e.data);
     const done = new Promise(res => { rec.onstop = res; });
     rec.start(); const t0 = performance.now();
+    if (ac) scheduleCues(ac, dest, snd.cues, snd.bufs, 0, ac.currentTime + 0.02, total); // the sound starts together with the picture's clock
     await new Promise(res => { const step = () => { const el = (performance.now() - t0) / 1000; drawFrame(off, Math.min(el, total - 0.001), cfg, key); $('status').textContent = `Valós idejű felvétel… ${Math.round(100 * el / total)} %`; el >= total ? res() : requestAnimationFrame(step); }; step(); });
-    rec.stop(); await done; driving = false;
+    rec.stop(); await done; driving = false; if (ac) ac.close().catch(() => {});
     await download(new Blob(chunks, { type: mime.split(';')[0] }), 'webshop.' + (mime.startsWith('video/mp4') ? 'mp4' : 'webm'));
   } finally {
-    recording = false; driving = false; playing = wasPlaying; last = 0; $('video').disabled = false; paint(); updateStatus();
+    recording = false; driving = false; playing = wasPlaying; last = 0; $('video').disabled = false; paint(); updateStatus(); if (wasPlaying) preview.start(t);
   }
 }
 
@@ -519,5 +542,5 @@ async function recordVideo() {
   await restoreVideos();
   bind(); paint(); requestAnimationFrame(tick);
   // hooks for the tests: pure time travel, no timers
-  window.__webshop = { seek: x => { playing = false; driving = false; t = x; paint(); }, config: () => cfg, state: () => stateAt(t, cfg), total: () => timeline(cfg).total, timeline: () => timeline(cfg), draw: (x, bg) => { driving = false; drawFrame(off, x, cfg, bg); return off; }, play: x => { t = x; playing = true; last = 0; $('play').textContent = 'Szünet'; }, videoProbe: id => { const v = vids.get(id); return v ? { ct: v.el.currentTime, paused: v.el.paused, ended: v.el.ended } : null; }, videoReady: id => { const v = vids.get(id); return !!v && v.el.readyState >= 2; }, ready: true };
+  window.__webshop = { seek: x => { playing = false; driving = false; t = x; paint(); }, config: () => cfg, soundCues: () => soundCues(), state: () => stateAt(t, cfg), total: () => timeline(cfg).total, timeline: () => timeline(cfg), draw: (x, bg) => { driving = false; drawFrame(off, x, cfg, bg); return off; }, play: x => { t = x; playing = true; last = 0; $('play').textContent = 'Szünet'; }, videoProbe: id => { const v = vids.get(id); return v ? { ct: v.el.currentTime, paused: v.el.paused, ended: v.el.ended } : null; }, videoReady: id => { const v = vids.get(id); return !!v && v.el.readyState >= 2; }, ready: true };
 })();

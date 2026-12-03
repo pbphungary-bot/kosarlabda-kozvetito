@@ -11,7 +11,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mkosz_names, statbuilt
 GAME = re.compile(r'^w?hun[a-z0-9]*_\d{3,8}$')
-CACHE_TTL = {'full': 3.0, 'last': 1.5}  # seconds a fetched feed is reused (the feed itself changes about every 5 s)
+CACHE_TTL = {'full': 2.0, 'last': 1.5}  # seconds a fetched feed is reused (the feed itself changes about every 5 s)
 STALE_OK = 60.0                         # if the feed server fails, a copy younger than this is still served (marked with X-Live-Stale)
 _names = {}                             # game -> {'t': time, 'body': bytes}: the official player names from the mkosz.hu match page (10 minutes)
 _cache = {}                             # (game, kind) -> {'t': time, 'body': bytes, 'gz': bytes}
