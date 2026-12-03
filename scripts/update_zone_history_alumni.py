@@ -44,7 +44,9 @@ def main():
         players = roster_players(league)
         path = ROOT / 'data' / f'zone_history_{league}.json'
         out = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {'players': {}}
-        todo = [(pid, p) for pid, p in players.items() if pid not in out['players']]
+        chk = ROOT / 'data' / f'.alumni_roster_{league}_checked.json'  # players already looked at (also those without zone data), so a restart does not repeat them
+        checked = set(json.loads(chk.read_text(encoding='utf-8'))) if chk.exists() else set()
+        todo = [(pid, p) for pid, p in players.items() if pid not in out['players'] and pid not in checked]
         print(league, len(players), 'in past rosters,', len(todo), 'new')
         for pid, p in todo:
             try:
@@ -69,6 +71,7 @@ def main():
             if ent['seasons']:
                 out['players'][pid] = ent
             print(pid, p['name'], len(ent['seasons']))
+            checked.add(pid); chk.write_text(json.dumps(sorted(checked)), encoding='utf-8')
             out['updated_at'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()); out['source'] = 'hunbasket.hu'
             path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
 

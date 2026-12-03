@@ -96580,8 +96580,234 @@
    "teams": {
     "2018/2019": "Körmend"
    }
+  },
+  "A74684": {
+   "name": "PRICE Timothy Terell",
+   "seasons": {
+    "2018/2019": [
+     {
+      "zone": "Gyűrű",
+      "made": 92,
+      "att": 139
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 7,
+      "att": 28
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 7,
+      "att": 18
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 4,
+      "att": 21
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 1,
+      "att": 4
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 3,
+      "att": 8
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 5,
+      "att": 8
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 2,
+      "att": 2
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 5,
+      "att": 17
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 11,
+      "att": 18
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 23,
+      "att": 58
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 18,
+      "att": 39
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 14,
+      "att": 45
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 3,
+      "att": 9
+     }
+    ],
+    "2019/2020": [
+     {
+      "zone": "Gyűrű",
+      "made": 11,
+      "att": 17
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 1,
+      "att": 2
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 0,
+      "att": 4
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 1,
+      "att": 5
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 0,
+      "att": 1
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 0,
+      "att": 1
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 2,
+      "att": 4
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 1,
+      "att": 3
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 0,
+      "att": 1
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 4,
+      "att": 15
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 3,
+      "att": 9
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 1,
+      "att": 5
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 1,
+      "att": 2
+     }
+    ],
+    "2021/2022": [
+     {
+      "zone": "Gyűrű",
+      "made": 60,
+      "att": 105
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 7,
+      "att": 24
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 6,
+      "att": 24
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 6,
+      "att": 23
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 2,
+      "att": 2
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 5,
+      "att": 8
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 3,
+      "att": 7
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 0,
+      "att": 2
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 2,
+      "att": 5
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 5,
+      "att": 15
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 14,
+      "att": 32
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 8,
+      "att": 25
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 13,
+      "att": 37
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 6,
+      "att": 13
+     }
+    ]
+   },
+   "teams": {
+    "2018/2019": "Körmend",
+    "2019/2020": "Szolnoki Olajbányász",
+    "2021/2022": "Kaposvári KK"
+   }
   }
  },
- "updated_at": "2026-12-03T23:01:11Z",
+ "updated_at": "2026-12-03T23:33:16Z",
  "source": "hunbasket.hu"
 }
