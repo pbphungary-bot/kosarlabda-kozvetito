@@ -27,7 +27,7 @@ async function pick() {
   cfg = { name: p.name, photo }; sync(); t = 0; playing = false; $('play').textContent = 'Lejátszás'; frame();
 }
 function size() { const [w, h] = $('size').value.split('x').map(Number); return { w, h }; }
-function sync() { Object.assign(cfg, { c1: $('c1').value, c2: $('c2').value, autoColor: $('auto').checked, seasonSec: +$('sec').value || 7, gapSec: $('gap').value === '' ? 0.15 : +$('gap').value }); }
+function sync() { Object.assign(cfg, { c1: $('c1').value, c2: $('c2').value, autoColor: $('auto').checked, seasonSec: +$('sec').value || 7, gapSec: $('gap').value === '' ? 0.017 : +$('gap').value }); }
 function frame() {
   if (!seasons.length) return; const tt = total();
   drawFrame(ctx, cv.width, cv.height, cfg, Math.min(t, tt - 0.0001), seasons);

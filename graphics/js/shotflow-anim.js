@@ -35,7 +35,7 @@ export function buildSeasons(seasons, seedKey = '') {
   });
 }
 
-export const DEFAULTS = { seasonSec: 7, gapSec: 0.15, endHold: 2.5, flight: 0.62, c1: '#f28c1b', c2: '#1b1d2a', name: '', team: '', photo: null, drift: 1 };
+export const DEFAULTS = { seasonSec: 7, gapSec: 0.017, endHold: 2.5, flight: 0.62, c1: '#f28c1b', c2: '#1b1d2a', name: '', team: '', photo: null, drift: 1 };
 /** The pause between two seasons (gapSec, 0 = hard cut) is split into a tiny lead-in and a short hold; the crossfade is at most as long as the pause. */
 export function phases(cfg) { const g = Math.max(0, +cfg.gapSec >= 0 ? +cfg.gapSec : DEFAULTS.gapSec); return { introSec: cfg.introSec ?? g * 0.3, holdSec: cfg.holdSec ?? g * 0.7, fade: cfg.fade ?? Math.min(0.16, Math.max(0.001, g * 0.9)) }; }
 export function timeline(cfg, seasons) {
