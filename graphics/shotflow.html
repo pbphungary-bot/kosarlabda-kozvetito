@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dobástérkép animáció</title>
+<link rel="stylesheet" href="css/studio.css">
+<style>
+  body { max-width: 1500px; margin: 0 auto; padding: 18px; }
+  canvas { width: 100%; background: #000; border-radius: 8px; display: block; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+</style>
+</head>
+<body>
+<h1>Dobástérkép animáció (előzetes)</h1>
+<div class="row">
+  <label>Játékos <select id="player"></select></label>
+  <label>Liga <select id="league"><option value="men">Férfi</option><option value="women">Női</option></select></label>
+  <label>Szín 1 <input type="color" id="c1" value="#f28c1b"></label>
+  <label>Szín 2 <input type="color" id="c2" value="#1b1d2a"></label>
+  <label>Mp / szezon <input type="number" id="sec" value="7" min="2" max="30" step="0.5"></label>
+  <button id="play">Lejátszás</button>
+</div>
+<canvas id="cv" width="1920" height="1080"></canvas>
+<script type="module" src="js/shotflow.js"></script>
+</body>
+</html>
