@@ -27,7 +27,7 @@ async function pick() {
   cfg = { name: p.name, photo }; sync(); t = 0; playing = false; $('play').textContent = 'Lejátszás'; frame();
 }
 function size() { const [w, h] = $('size').value.split('x').map(Number); return { w, h }; }
-function sync() { Object.assign(cfg, { c1: $('c1').value, c2: $('c2').value, autoColor: $('auto').checked, seasonSec: +$('sec').value || 7 }); }
+function sync() { Object.assign(cfg, { c1: $('c1').value, c2: $('c2').value, autoColor: $('auto').checked, seasonSec: +$('sec').value || 7, gapSec: $('gap').value === '' ? 0.15 : +$('gap').value }); }
 function frame() {
   if (!seasons.length) return; const tt = total();
   drawFrame(ctx, cv.width, cv.height, cfg, Math.min(t, tt - 0.0001), seasons);
@@ -37,7 +37,7 @@ function tick(now) { if (!playing) return; t += (now - last) / 1000; last = now;
 $('play').onclick = () => { if (playing) { playing = false; $('play').textContent = 'Lejátszás'; return; } sync(); if (t >= total() - 0.01) t = 0; playing = true; $('play').textContent = 'Szünet'; last = performance.now(); requestAnimationFrame(tick); };
 $('scrub').oninput = () => { playing = false; $('play').textContent = 'Lejátszás'; t = $('scrub').value / 1000 * total(); frame(); };
 $('player').onchange = pick; $('league').onchange = load; $('size').onchange = () => { const s = size(); cv.width = s.w; cv.height = s.h; frame(); };
-for (const id of ['c1', 'c2', 'sec', 'auto']) $(id).oninput = () => { sync(); frame(); };
+for (const id of ['c1', 'c2', 'sec', 'auto', 'gap']) $(id).oninput = () => { sync(); frame(); };
 
 // ───────────── export ─────────────
 async function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }

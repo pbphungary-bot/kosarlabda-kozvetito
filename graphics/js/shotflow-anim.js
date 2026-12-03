@@ -35,9 +35,11 @@ export function buildSeasons(seasons, seedKey = '') {
   });
 }
 
-export const DEFAULTS = { seasonSec: 7, introSec: 0.08, holdSec: 0.22, endHold: 2.5, fade: 0.16, flight: 0.62, c1: '#f28c1b', c2: '#1b1d2a', name: '', team: '', photo: null, drift: 1 };
+export const DEFAULTS = { seasonSec: 7, gapSec: 0.15, endHold: 2.5, flight: 0.62, c1: '#f28c1b', c2: '#1b1d2a', name: '', team: '', photo: null, drift: 1 };
+/** The pause between two seasons (gapSec, 0 = hard cut) is split into a tiny lead-in and a short hold; the crossfade is at most as long as the pause. */
+export function phases(cfg) { const g = Math.max(0, +cfg.gapSec >= 0 ? +cfg.gapSec : DEFAULTS.gapSec); return { introSec: cfg.introSec ?? g * 0.3, holdSec: cfg.holdSec ?? g * 0.7, fade: cfg.fade ?? Math.min(0.16, Math.max(0.001, g * 0.9)) }; }
 export function timeline(cfg, seasons) {
-  const c = { ...DEFAULTS, ...cfg }; let t = 0; const rows = seasons.map((s, i) => { const r = { start: t, play: t + c.introSec, end: t + c.introSec + c.seasonSec + c.holdSec + (i === seasons.length - 1 ? c.endHold : 0) }; t = r.end; return r; }); // seasons follow each other almost at once; only the film's last picture stays
+  const c = { ...DEFAULTS, ...cfg, ...phases(cfg) }; let t = 0; const rows = seasons.map((s, i) => { const r = { start: t, play: t + c.introSec, end: t + c.introSec + c.seasonSec + c.holdSec + (i === seasons.length - 1 ? c.endHold : 0) }; t = r.end; return r; }); // seasons follow each other almost at once; only the film's last picture stays
   return { rows, total: t };
 }
 
@@ -104,7 +106,7 @@ function textImage(txt, c) {
 function poly(ctx, P, pts, z = 0) { ctx.beginPath(); pts.forEach(([u, y], i) => { const q = P(u, y, z); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }); ctx.closePath(); }
 
 export function drawFrame(ctx, W, H, cfg0, t, seasons) {
-  const cfg = { ...DEFAULTS, ...cfg0 }, tl = timeline(cfg, seasons), P = camera(W, H, t, cfg.drift, tl.total, H > W * 1.05);
+  const cfg = { ...DEFAULTS, ...cfg0, ...phases(cfg0) }, tl = timeline(cfg, seasons), P = camera(W, H, t, cfg.drift, tl.total, H > W * 1.05);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
   let si = tl.rows.findIndex(r => t < r.end); if (si < 0) si = seasons.length - 1;
   const S = seasons[si], row = tl.rows[si], n = S.att, tp = t - row.play, gap = Math.max(0, cfg.seasonSec - cfg.flight) / Math.max(1, n); // the last shot lands exactly when the season's play time is over
