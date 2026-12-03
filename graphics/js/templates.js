@@ -230,9 +230,9 @@ function intro(id, league, psd, g) {
 function referees(id, league, psd, g) {
   const nm = { type: 'text', adjust: true, group: 'Játékvezetők', x: 969, size: 58.333, tracking: 10, color: WHITE_TXT, caps: true, outline: ol(5, '#030303'), align: 'left', maxWidth: 430 };
   const els = [
-    { id: 'ref1', label: '1. játékvezető', ...nm, y: 779 },
-    { id: 'ref2', label: '2. játékvezető', ...nm, y: 833 },
-    { id: 'ref3', label: '3. játékvezető', ...nm, y: 887 },
+    { id: 'ref1', label: '1. játékvezető', ...nm, y: 768 },
+    { id: 'ref2', label: '2. játékvezető', ...nm, y: 829 },
+    { id: 'ref3', label: '3. játékvezető', ...nm, y: 890 },
     { id: 'controller.label', type: 'text', label: 'Ellenőr felirat', group: 'Ellenőr', x: 590, y: 954, size: 45.833, tracking: 25, color: '#fffefe', outline: ol(5, '#030303'), align: 'left', fixed: true, defaultText: 'MKOSZ Ellenőr:' },
     { id: 'controller', type: 'text', adjust: true, label: 'MKOSZ ellenőr', group: 'Ellenőr', x: 967, y: 954, size: 45.833, tracking: 25, color: '#fffefe', outline: ol(5, '#030303'), align: 'left', maxWidth: 430 },
   ];

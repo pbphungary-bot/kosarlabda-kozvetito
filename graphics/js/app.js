@@ -452,6 +452,19 @@ async function renderCoachStatements(C) {
   draw();
 }
 
+/** Switch the team line; a new team starts from a clean slate in every graphic that depends on it. */
+function setTeam(id, usesTeam) {
+  const s = sel();
+  s.teamId = id; s.ps = null; s.players = null; s.games = null; s.customRows = null; s.gameFilter = null;
+  if (s.coach) { s.coach.oppId = undefined; if (s.coach.srcTitle) { s.coach.quote = ''; s.coach.name = null; s.coach.srcTitle = null; s.coach.srcUrl = null; } }
+  if (usesTeam) resetTemplateOverrides(); else resetMatchOverrides();
+}
+/** After a match is picked: the team line follows the HOME team of that match (the owner's partners). */
+function followHomeTeam(usesTeam) {
+  const m = currentMatch(), id = m?.homeId;
+  if (id && CLUBS[state.league][id] && id !== sel().teamId) setTeam(id, usesTeam);
+}
+
 /** The match and team pickers: two fixed lines at the very top of the page, the same for every graphic (owner 2026-11-27).
  *  The one the current graphic does not use is dimmed, but still works (match and team are shared by all graphics of a league). */
 const MATCH_TYPES = ['intro', 'comparison', 'playercompare', 'nextmatch', 'formpair', 'h2h', 'referees'];
@@ -480,19 +493,16 @@ function renderPickBar() {
   $('matchSel').onchange = e => {
     if (e.target.value === '__custom') { const m = currentMatch(); s.custom = { homeId: m?.homeId || Object.keys(CLUBS[lg])[0], awayId: m?.awayId || Object.keys(CLUBS[lg])[1] }; }
     else { s.custom = null; s.matchKey = e.target.value; }
-    resetMatchOverrides(); update(true);
+    resetMatchOverrides();
+    followHomeTeam(usesTeam); // owner 2026-12-03: a new match puts the home team (the partners) into the team line too
+    update(true);
   };
   $('showPast').onchange = e => { s.showPast = e.target.checked; renderSelection(); update(true); };
   if (custom) {
-    $('customHome').onchange = e => { s.custom.homeId = e.target.value; resetMatchOverrides(); update(true); };
+    $('customHome').onchange = e => { s.custom.homeId = e.target.value; resetMatchOverrides(); followHomeTeam(usesTeam); update(true); };
     $('customAway').onchange = e => { s.custom.awayId = e.target.value; resetMatchOverrides(); update(true); };
   }
-  $('teamSel').onchange = e => { // a new team starts from a clean slate in every graphic that depends on it
-    s.teamId = e.target.value; s.ps = null; s.players = null; s.games = null; s.customRows = null; s.gameFilter = null;
-    if (s.coach) { s.coach.oppId = undefined; if (s.coach.srcTitle) { s.coach.quote = ''; s.coach.name = null; s.coach.srcTitle = null; s.coach.srcUrl = null; } }
-    if (usesTeam) resetTemplateOverrides(); else resetMatchOverrides();
-    update(true);
-  };
+  $('teamSel').onchange = e => { setTeam(e.target.value, usesTeam); update(true); };
   const stack = $('topStack');
   if (stack) document.documentElement.style.setProperty('--top-h', stack.offsetHeight + 'px');
 }

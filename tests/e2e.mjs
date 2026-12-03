@@ -495,6 +495,15 @@ try {
     await page.click('#excelClear');
     await page.waitForTimeout(300);
   });
+  await check('picking a match puts its home team into the team line', async () => {
+    await page.click('.league-toggle button[data-league="men"]');
+    await page.click('#templateList button[data-id="intro-men"]');
+    await page.waitForTimeout(300);
+    const pick = await page.evaluate(() => { const s = window.__studio.store, up = s.upcoming('men'); const cur = document.querySelector('#teamSel').value; const m = up.find(x => x.homeId !== cur && x.homeId); return { url: m.url, home: m.homeId }; });
+    await page.selectOption('#matchSel', pick.url);
+    await page.waitForTimeout(400);
+    assert.equal(await page.inputValue('#teamSel'), pick.home);
+  });
   await check('referees graphic and intro venue fill in from the Hunbasket full schedule (women PSD sample game)', async () => {
     await page.click('.league-toggle button[data-league="women"]');
     await page.click('#templateList button[data-id="referees-women"]');
