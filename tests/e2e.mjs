@@ -2727,8 +2727,8 @@ try {
     await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
     assert.equal(await wp.isVisible('#swayRow'), false, 'the old rock is the default: no angle row');
     await wp.selectOption('#swayKind', 'yaw'); assert.equal(await wp.isVisible('#swayRow'), true);
-    await wp.fill('#swayAngle', '30'); await wp.fill('#swayPeriod', '3');
-    const r = await wp.evaluate(() => { const c = window.__webshop.config(), tl = window.__webshop.timeline(); let mx = 0; for (let x = tl.showStart + 1; x < tl.showStart + 4; x += 0.05) { window.__webshop.seek(x); mx = Math.max(mx, Math.abs(window.__webshop.state().phone.ang)); } return { c: [c.swayKind, c.swayAngle, c.swayPeriod], mx }; });
+    await wp.fill('#swayAngle', '30'); await wp.fill('#swayPeriod', '3'); await wp.fill('#hold', '8'); // an 8 s slide: the sway runs undisturbed between the come-in and the go-out
+    const r = await wp.evaluate(() => { const c = window.__webshop.config(), tl = window.__webshop.timeline(); let mx = 0; for (let x = tl.showStart + 1; x < tl.showEnd - 1; x += 0.05) { window.__webshop.seek(x); mx = Math.max(mx, Math.abs(window.__webshop.state().phone.ang)); } return { c: [c.swayKind, c.swayAngle, c.swayPeriod], mx }; });
     assert.deepEqual(r.c, ['yaw', 30, 3]); assert.ok(r.mx > 0.45 && r.mx < 0.55, `swings about 30° (${(r.mx * 180 / Math.PI).toFixed(1)}°)`);
     await wp.reload(); await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
     assert.equal(await wp.inputValue('#swayKind'), 'yaw'); assert.equal(await wp.inputValue('#swayAngle'), '30');
