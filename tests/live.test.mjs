@@ -376,3 +376,16 @@ test('team comparison, optional looks (owner 2026-11-26): soft dark backing in b
   assert.equal(tie['r2.h'].color, '#ffffff'); assert.equal(tie['r2.a'].color, '#ffffff', 'equal: white numbers');
   assert.equal(bindLiveTeam(store, 'women', g2, { teamStats: keys, teamLook: 'outline' })['r2.h.box'].stroke, 'rgba(255,255,255,0.55)', 'equal: faint white outline');
 });
+
+test('last scorer: parseGame knows the newest made shot, nextAutoPlayer follows it with a hold', async () => {
+  const { nextAutoPlayer, AUTO_HOLD_MS } = await import('../graphics/js/live.js');
+  const g = parseGame(decodeFeed(raw), 'whun_135563');
+  assert.ok(g.lastScore && g.lastScore.code && ['home', 'away'].includes(g.lastScore.side) && g.lastScore.pts >= 1, 'the game has a last scorer');
+  const made = decodeFeed(raw).f.filter(e => Number(e[2]) === 1000 && e[3]); assert.equal(g.lastScore.code, made[made.length - 1][3].trim(), 'the last made shot in the feed order');
+  const a = { code: 'A', side: 'home' }, b = { code: 'B', side: 'away' };
+  assert.deepEqual(nextAutoPlayer(null, null, 0), { state: null, waiting: false }, 'before the first basket nothing changes');
+  let r = nextAutoPlayer(null, a, 1000); assert.deepEqual(r.state, { code: 'A', side: 'home', since: 1000 });
+  r = nextAutoPlayer(r.state, b, 1000 + AUTO_HOLD_MS - 1); assert.equal(r.state.code, 'A', 'held'); assert.equal(r.waiting, true);
+  r = nextAutoPlayer(r.state, b, 1000 + AUTO_HOLD_MS); assert.deepEqual([r.state.code, r.state.side, r.waiting], ['B', 'away', false], 'switches when the hold is over');
+  r = nextAutoPlayer(r.state, b, 99999); assert.equal(r.state.since, 1000 + AUTO_HOLD_MS, 'the same scorer again changes nothing');
+});

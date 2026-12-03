@@ -32,8 +32,20 @@ test('webshop: photos run in order, each cross-fades into the next, the last one
   assert.equal(stateAt(tl.showStart + 2.5, c).photo.i, 1);
   const last = stateAt(tl.showStart + 5.9, c).photo; assert.equal(last.i, 2); assert.equal(last.mix, 0);
 });
-test('webshop: the phone either turns in from the side or slides up from below (motion)', () => {
-  const rot = cfg({ photos: photos(2) }), sl = cfg({ photos: photos(2), motion: 'slide' }), tl = timeline(rot);
+test('webshop: the phone spins about its own axis in place (default), squeezes in from the side (old) or slides up from below (motion)', () => {
+  const sp = cfg({ photos: photos(2) }), tls = timeline(sp);
+  assert.equal(sp.motion, 'spin', 'the spin is the default');
+  for (const x of [tls.phoneStart + 0.05, tls.phoneStart + 0.6, tls.showEnd + 0.4]) { const q = stateAt(x, sp).phone; assert.ok(q.dx === 0 && q.dy === 0, 'never moves sideways or up / down'); }
+  assert.ok(stateAt(tls.phoneStart + 0.01, sp).phone.a < 0.2, 'fades in while it starts turning'); assert.ok(Math.abs(Math.abs(stateAt(tls.phoneStart + 0.001, sp).phone.ang) - 75 * Math.PI / 180) < 0.01, 'starts 75° off front-on: a swing, never a full turn');
+  const settled = stateAt(tls.showStart + 0.5, sp).phone; assert.deepEqual([settled.a, settled.ang, settled.sc], [1, 0, 1], 'front-on, full size while the photos run');
+  const endS = stateAt(tls.outEnd - 0.001, sp).phone; assert.ok(Math.abs(Math.abs(endS.ang) - 75 * Math.PI / 180) < 0.01 && endS.a < 0.05, 'swung back to the same angle and faded out at the end');
+  assert.ok(Math.abs(stateAt(tls.phoneStart + 0.001, sp).phone.ang) > 0 && stateAt(tls.phoneStart + 0.001, sp).phone.ang === -stateAt(tls.phoneStart + 0.001, cfg({ photos: photos(2), spinDir: 'right' })).phone.ang, 'the side can be chosen');
+  const wide = cfg({ photos: photos(2), spinAngle: 200 }), none = cfg({ photos: photos(2), spinAngle: 0 }); assert.ok(Math.abs(stateAt(timeline(wide).phoneStart + 0.001, wide).phone.ang) > Math.PI, 'a bigger angle is allowed'); assert.equal(stateAt(timeline(none).phoneStart + 0.001, none).phone.ang, 0, '0° = no turn, only the fade');
+  const fast = cfg({ photos: photos(2), turnIn: 0.5, turnOut: 0.4 }), tf = timeline(fast), tn = timeline(cfg({ photos: photos(2) }));
+  assert.ok(Math.abs(tf.showStart - tf.phoneStart - 0.5) < 1e-9 && Math.abs(tf.outEnd - tf.showEnd - 0.4) < 1e-9, 'the tempo sets how long the phone takes'); assert.ok(Math.abs((tn.total - tf.total) - (1.2 + 0.9 - 0.5 - 0.4)) < 1e-9, 'and the loop gets shorter by the same amount');
+  const fixed = cfg({ photos: photos(2), turnIn: 2, turnOut: 2, total: 20 }); assert.ok(Math.abs(timeline(fixed).total - 20) < 1e-9, 'a fixed total length still holds with a slower phone');
+  assert.equal(cfg({ motion: 'rotate', photos: photos(2) }).motion, 'rotate'); assert.ok(stateAt(tls.phoneStart + 0.6, cfg({ motion: 'rotate', photos: photos(2) })).phone.dx === 0, 'an old saved rotate is treated as the spin');
+  const rot = cfg({ photos: photos(2), motion: 'side' }), sl = cfg({ photos: photos(2), motion: 'slide' }), tl = timeline(rot);
   const a = stateAt(tl.phoneStart + 0.05, rot).phone; assert.ok(Math.abs(a.ang) > 2.5, 'starts turned away (back of the phone)'); assert.ok(a.dx < 0 && a.dy === 0);
   assert.equal(stateAt(tl.showStart + 1, rot).phone.ang, 0, 'front-on while the photos run');
   const b = stateAt(tl.phoneStart + 0.05, sl).phone; assert.equal(b.ang, 0); assert.equal(b.dx, 0); assert.ok(b.dy > 500, 'starts below the picture edge');

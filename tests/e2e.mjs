@@ -2001,11 +2001,11 @@ try {
     assert.equal((await px(1.0, 244, 768))[3], 0, 'sliding phone: not yet in place at 1.0 s');
     assert.equal((await px(tShow, 244, 768))[3], 255, 'sliding phone: in place while the photos run');
     assert.ok(await wp.evaluate(() => window.__webshop.state().phone.ang === 0), 'sliding phone stays front-on');
-    await wp.selectOption('#motion', 'rotate');
+    await wp.selectOption('#motion', 'spin');
     // everything is remembered after a reload
     await wp.reload(); await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
     const kept = await wp.evaluate(() => { const c = window.__webshop.config(); return [c.photos.length, !!c.qr.image, c.title.mode, c.motion]; });
-    assert.deepEqual(kept, [2, true, 'image', 'rotate'], 'photos, QR and title survive a reload');
+    assert.deepEqual(kept, [2, true, 'image', 'spin'], 'photos, QR and title survive a reload');
     await wp.click('#reset'); // confirm dialog
     await wctx.close();
   });
@@ -2660,6 +2660,64 @@ try {
     const [wm] = await Promise.all([wp.waitForEvent('download', { timeout: 180000 }), wp.click('#video')]);
     const wf = path.join(out, 'corner-sound.webm'); await wm.saveAs(wf);
     assert.ok(readFileSync(wf).includes(Buffer.from('A_OPUS')), 'the real-time WebM has an Opus audio track');
+    await wp.click('#reset'); await wctx.close();
+  });
+
+  await check('Webshop insert: a single title line stands in the middle of the plate, two lines with long vowels keep apart', async () => {
+    const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
+    const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/webshop.html`);
+    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 });
+    // ink rows (red line 1 / green line 2) inside the plate (x 244 ± 160, y 165 … 280 at the default size, full opacity at t = 2)
+    const rows = () => wp.evaluate(() => {
+      const c = window.__webshop.draw(2, null), d = c.getContext('2d').getImageData(100, 170, 290, 105).data, red = [], green = [];
+      for (let y = 0; y < 105; y++) for (let x = 0; x < 290; x++) { const i = (y * 290 + x) * 4; if (d[i + 3] > 200 && d[i] > 120 && d[i + 1] < 70 && d[i + 2] < 70) { red.push(y + 170); break; } }
+      for (let y = 0; y < 105; y++) for (let x = 0; x < 290; x++) { const i = (y * 290 + x) * 4; if (d[i + 3] > 200 && d[i + 1] > 80 && d[i] < 60 && d[i + 2] < 100) { green.push(y + 170); break; } }
+      return { red, green };
+    });
+    await wp.fill('#line1', 'Csak egy sor'); await wp.fill('#line2', ''); await wp.waitForTimeout(300);
+    let r = await rows(); assert.ok(r.red.length > 20 && !r.green.length, 'only line 1 is drawn');
+    const mid = (Math.min(...r.red) + Math.max(...r.red)) / 2; assert.ok(Math.abs(mid - (165 + 115 / 2)) < 5, `one line is in the middle of the plate (${mid})`);
+    await wp.fill('#line1', 'ŐRSÉGI ŰR'); await wp.fill('#line2', 'ÖRÖMŰZŐK'); await wp.waitForTimeout(300);
+    r = await rows(); assert.ok(r.red.length && r.green.length);
+    assert.ok(Math.min(...r.green) - Math.max(...r.red) >= 3, `a clear gap between the lines (${Math.max(...r.red)} / ${Math.min(...r.green)})`);
+    await wp.click('#reset'); await wctx.close();
+  });
+
+  await check('Overlay: the player insert can follow the last scorer (auto) and the builder tick ends when a player is picked by hand', async () => {
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
+    const bctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1100 } }));
+    await bctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const { parseGame, decodeFeed } = await import('../graphics/js/live.js');
+    const want = parseGame(decodeFeed(feed), 'whun_135563').lastScore;
+    const op = await bctx.newPage(); await op.goto(`${URL}/graphics/overlay.html?game=whun_135563&g=livestat&auto=1&refresh=2`);
+    await op.waitForFunction(() => window.__overlay.drawn().startsWith('livestat|') && window.__overlay.auto(), null, { timeout: 30000 });
+    assert.equal(await op.evaluate(() => window.__overlay.auto()), want.code, 'the last scorer of the game is on screen, not the first player of the list');
+    // the builder: the tick is on after it is set, and picking a player by hand switches it off
+    const lp = await bctx.newPage(); await lp.goto(`${URL}/graphics/live.html`);
+    await lp.fill('#game', 'https://netcasting4.webpont.com/?whun_135563'); await lp.dispatchEvent('#game', 'change');
+    await lp.waitForFunction(() => /–/.test(document.getElementById('gameInfo').textContent));
+    await lp.click('.onairBtn[data-g="livestat"]'); await lp.waitForSelector('#autoScorer');
+    await lp.check('#autoScorer');
+    await lp.waitForFunction(async () => { const r = await fetch('../live-state?game=whun_135563'); return (await r.json()).state?.auto === true; }, null, { timeout: 15000 });
+    const opts = await lp.$$eval('#player option', os => os.map(o => o.value).filter(Boolean)); assert.ok(opts.length > 2);
+    await lp.selectOption('#player', opts[1]);
+    assert.equal(await lp.isChecked('#autoScorer'), false, 'a manual pick ends the automatic mode');
+    await lp.waitForFunction(async () => { const r = await fetch('../live-state?game=whun_135563'); return (await r.json()).state?.auto !== true; }, null, { timeout: 15000 });
+    await bctx.close();
+  });
+
+  await check('Webshop insert: the phone swing angle, side and tempo can be set (and kept after a reload)', async () => {
+    const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
+    const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/webshop.html`);
+    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
+    assert.equal(await wp.inputValue('#spinAngle'), '75'); assert.equal(await wp.isVisible('#spinRow'), true);
+    await wp.fill('#spinAngle', '40'); await wp.selectOption('#spinDir', 'right'); await wp.fill('#turnIn', '0.6'); await wp.fill('#turnOut', '0.5');
+    const r = await wp.evaluate(() => { const c = window.__webshop.config(), tl = window.__webshop.timeline(), a = window.__webshop.state(); return { c: [c.spinAngle, c.spinDir, c.turnIn, c.turnOut], inS: tl.showStart - tl.phoneStart, outS: tl.outEnd - tl.showEnd }; });
+    assert.deepEqual(r.c, [40, 'right', 0.6, 0.5]); assert.ok(Math.abs(r.inS - 0.6) < 1e-9 && Math.abs(r.outS - 0.5) < 1e-9, 'the timeline follows the tempo');
+    await wp.selectOption('#motion', 'slide'); assert.equal(await wp.isVisible('#spinRow'), false, 'the angle row is only for the spin');
+    await wp.selectOption('#motion', 'spin'); assert.equal(await wp.isVisible('#spinRow'), true);
+    await wp.reload(); await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
+    assert.equal(await wp.inputValue('#spinAngle'), '40'); assert.equal(await wp.inputValue('#spinDir'), 'right'); assert.equal(await wp.inputValue('#turnIn'), '0.6');
     await wp.click('#reset'); await wctx.close();
   });
 
