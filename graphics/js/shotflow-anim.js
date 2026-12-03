@@ -42,8 +42,8 @@ export function timeline(cfg, seasons) {
 }
 
 // ── camera ──
-function camera(W, H, t, drift) {
-  const yaw = Math.sin(t * 0.35) * 0.07 * drift, pitch = (46 + Math.sin(t * 0.23) * 2.5 * drift) * Math.PI / 180, d = 13.8, F = H * 1.0;
+function camera(W, H, t, drift, total) {
+  const yaw = Math.sin(t * 0.35) * 0.07 * drift, pitch = (46 + Math.sin(t * 0.23) * 2.5 * drift) * Math.PI / 180, d = 15.2 - 1.5 * Math.min(1, t / Math.max(1, total)) + Math.sin(t * 0.17) * 0.25 * drift, F = H * 1.0; // a slow push-in over the whole film
   const T = { u: 0, y: 4.4, z: 0.4 }, cp = Math.cos(pitch), sp = Math.sin(pitch);
   const C = { u: 0, y: T.y + d * cp, z: d * sp + T.z };
   return (u, y, z) => {
@@ -104,7 +104,7 @@ function textImage(txt, c) {
 function poly(ctx, P, pts, z = 0) { ctx.beginPath(); pts.forEach(([u, y], i) => { const q = P(u, y, z); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }); ctx.closePath(); }
 
 export function drawFrame(ctx, W, H, cfg0, t, seasons) {
-  const cfg = { ...DEFAULTS, ...cfg0 }, tl = timeline(cfg, seasons), P = camera(W, H, t, cfg.drift);
+  const cfg = { ...DEFAULTS, ...cfg0 }, tl = timeline(cfg, seasons), P = camera(W, H, t, cfg.drift, tl.total);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
   let si = tl.rows.findIndex(r => t < r.end); if (si < 0) si = seasons.length - 1;
   const S = seasons[si], row = tl.rows[si], n = S.att, tp = t - row.play, gap = cfg.seasonSec / Math.max(1, n);
@@ -146,7 +146,7 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
     const f = el / cfg.flight;
     if (f >= 1) { attNow++; if (s.made) { madeNow++; const g = el - cfg.flight; if (g < 0.45) kick = Math.max(kick, Math.sin(Math.PI * g / 0.45)); }
       const q = P(s.u, s.y, 0), col = s.made ? '#2fe27b' : '#ff4d4d', age = Math.min(1, (el - cfg.flight) / 0.5);
-      ctx.fillStyle = rgba(col, (0.55 + 0.35 * (1 - age)) * (1 - fadeOut)); ctx.beginPath(); ctx.ellipse(q.x, q.y, 0.17 * q.k, 0.17 * q.k * 0.62, 0, 0, 7); ctx.fill();
+      ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = age < 1 ? lw * 8 * (1 - age) : 0; ctx.fillStyle = rgba(col, (0.55 + 0.35 * (1 - age)) * (1 - fadeOut)); ctx.beginPath(); ctx.ellipse(q.x, q.y, 0.17 * q.k, 0.17 * q.k * 0.62, 0, 0, 7); ctx.fill(); ctx.restore();
       if (age < 1) { ctx.strokeStyle = rgba(col, 0.8 * (1 - age)); ctx.lineWidth = lw * 1.5; ctx.beginPath(); ctx.ellipse(q.x, q.y, (0.17 + 0.5 * age) * q.k, (0.17 + 0.5 * age) * q.k * 0.62, 0, 0, 7); ctx.stroke(); } }
     else flying.push([s, f]);
   });
@@ -156,9 +156,11 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
     const dist = Math.hypot(s.u - HOOP.u, s.y - HOOP.y), apex = 0.7 + dist * 0.17, col = s.made ? '#2fe27b' : '#ff4d4d';
     const pos = ff => { const z = 2.0 + (HOOP.z - 2.0) * ff + 4 * apex * ff * (1 - ff), mu = s.made ? 0 : (s.j - 0.5) * 0.5; return P(s.u + (HOOP.u + mu - s.u) * ff, s.y + (HOOP.y + mu * 0.6 - s.y) * ff, z); };
     ctx.beginPath(); for (let k = 0; k <= 14; k++) { const q = pos(Math.max(0, f - 0.35) + (f - Math.max(0, f - 0.35)) * k / 14); k ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }
-    ctx.strokeStyle = rgba(col, 0.8 * (1 - fadeOut)); ctx.lineWidth = lw * 1.8; ctx.lineCap = 'round'; ctx.stroke();
-    const h = pos(f); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(h.x, h.y, lw * 1.9, 0, 7); ctx.fill();
+    ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = lw * 9; ctx.strokeStyle = rgba(col, 0.85 * (1 - fadeOut)); ctx.lineWidth = lw * 1.8; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore();
+    const h = pos(f); ctx.save(); ctx.shadowColor = '#fff'; ctx.shadowBlur = lw * 10; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(h.x, h.y, lw * 2.1, 0, 7); ctx.fill(); ctx.restore();
   }
+  if (kick > 0) { const h = P(HOOP.u, HOOP.y, HOOP.z - 0.2), gr = ctx.createRadialGradient(h.x, h.y, 0, h.x, h.y, h.k * 1.6); gr.addColorStop(0, `rgba(80,255,150,${0.55 * kick})`); gr.addColorStop(1, 'rgba(80,255,150,0)'); ctx.fillStyle = gr; ctx.fillRect(h.x - h.k * 1.6, h.y - h.k * 1.6, h.k * 3.2, h.k * 3.2); }
+  const vg = ctx.createRadialGradient(W / 2, H * 0.52, H * 0.45, W / 2, H * 0.52, H * 1.05); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.5)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   // header
   const m = Math.round(H * 0.045), big = Math.round(H * 0.085), mid = Math.round(H * 0.04), F = `"League Gothic Studio Italic", sans-serif`;
   ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#fff';

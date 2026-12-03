@@ -19,15 +19,20 @@ def split(ma):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    only = next((a.split('=')[1] for a in sys.argv if a.startswith('--league=')), None)
     for league in ('men', 'women'):
+        if only and league != only:
+            continue
         pp = json.loads((ROOT / 'data' / f'player_pages_{league}.json').read_text(encoding='utf-8'))['players']
         path = ROOT / 'data' / f'zone_history_{league}.json'
         out = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {'players': {}}
         ids = [i for i in pp if '--all' in sys.argv or i in args]
-        for pid in ids:
+        for n, pid in enumerate(ids):
+            if n % 3 == 2:
+                path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')  # keep progress
             pl = pp[pid]
             ent = out['players'].setdefault(pid, {'name': pl['name'], 'seasons': {}})
-            rows = [r for r in pl['career'].get('regular', []) if LABEL.match(r['label'])]
+            rows = [r for r in pl['career'].get('regular', []) if LABEL.match(r['label']) and int(r['label'][:4]) >= 2016]  # Hunbasket has no zone data before about 2017/18
             labels = sorted({r['label'] for r in rows})
             teams = {}
             for r in rows:

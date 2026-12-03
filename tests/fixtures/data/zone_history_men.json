@@ -1,0 +1,159 @@
+{
+ "updated_at": "2026-12-03T00:00:00Z",
+ "source": "hunbasket.hu",
+ "players": {
+  "A53266": {
+   "name": "PERL Zoltán",
+   "seasons": {
+    "2022/2023": [
+     {
+      "zone": "Gyűrű",
+      "made": 157,
+      "att": 218
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 17,
+      "att": 37
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 22,
+      "att": 45
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 7,
+      "att": 18
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 0,
+      "att": 1
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 5,
+      "att": 8
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 8,
+      "att": 12
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 1,
+      "att": 4
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 2,
+      "att": 6
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 0,
+      "att": 3
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 13,
+      "att": 37
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 3,
+      "att": 16
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 14,
+      "att": 42
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 1,
+      "att": 3
+     }
+    ],
+    "2023/2024": [
+     {
+      "zone": "Gyűrű",
+      "made": 164,
+      "att": 222
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 15,
+      "att": 31
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 15,
+      "att": 40
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 14,
+      "att": 27
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 3,
+      "att": 7
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 9,
+      "att": 14
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 8,
+      "att": 12
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 1,
+      "att": 3
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 5,
+      "att": 11
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 1,
+      "att": 5
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 14,
+      "att": 38
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 4,
+      "att": 17
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 16,
+      "att": 35
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 4,
+      "att": 4
+     }
+    ]
+   },
+   "teams": {
+    "2022/2023": "Falco-Vulcano Energia KC Szombathely",
+    "2023/2024": "Falco-Vulcano Energia KC Szombathely"
+   }
+  }
+ }
+}

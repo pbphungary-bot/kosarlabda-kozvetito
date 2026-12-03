@@ -2735,6 +2735,18 @@ try {
     await wp.click('#reset'); await wctx.close();
   });
 
+  await check('Shot-flow page: players from the zone history, seasons, frame drawn, size choice, PNG download', async () => {
+    const sctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 }, acceptDownloads: true }));
+    const sp = await sctx.newPage(); await sp.goto(`${URL}/graphics/shotflow.html`);
+    await sp.waitForFunction(() => window.__shotflow && window.__shotflow.ready, null, { timeout: 30000 }); await sp.evaluate(() => window.__shotflow.ready); await sp.waitForTimeout(300);
+    assert.ok(await sp.locator('#player option').count() >= 1, 'a player is listed');
+    const r = await sp.evaluate(() => { const s = window.__shotflow, ss = s.seasons(); s.seek(3); const x = document.getElementById('cv').getContext('2d').getImageData(960, 540, 1, 1).data; return { n: ss.length, att: ss.reduce((a, z) => a + z.att, 0), total: s.total(), px: [...x] }; });
+    assert.ok(r.n >= 1 && r.att > 0 && r.total > 5 && r.px[3] === 255, JSON.stringify(r));
+    await sp.selectOption('#size', '1280x720'); assert.equal(await sp.evaluate(() => document.getElementById('cv').width), 1280);
+    const [dl] = await Promise.all([sp.waitForEvent('download', { timeout: 20000 }), sp.click('#png')]); assert.ok(/\.png$/.test(dl.suggestedFilename()), dl.suggestedFilename());
+    await sctx.close();
+  });
+
 } finally {
   await browser.close();
   server.kill();
