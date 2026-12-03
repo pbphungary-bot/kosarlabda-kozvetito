@@ -193,6 +193,8 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
       ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = bh * 0.4; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(bx - bwid / 2 + sk * 0.4, by); ctx.lineTo(bx + bwid / 2 + sk * 0.4, by); ctx.lineTo(bx + bwid / 2 - sk * 0.4, by + bhgt); ctx.lineTo(bx + bhgt * 0.0 + 0.2 * bwid, by + bhgt); ctx.lineTo(mx + sk / 2, by + bhgt + bh * 0.3); ctx.lineTo(bx - 0.2 * bwid, by + bhgt); ctx.lineTo(bx - bwid / 2 - sk * 0.4, by + bhgt); ctx.closePath(); ctx.fill(); ctx.restore();
       ctx.fillStyle = '#10131c'; ctx.font = `italic ${Math.round(bhgt * 0.9)}px ${F}`; ctx.fillText((share * 100).toFixed(1) + '%', bx, by + bhgt * 0.8);
     } else { ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.font = `italic ${Math.round(bh * 0.8)}px ${F}`; ctx.fillText('–', (x0 + x1) / 2, y + bh * 0.28); }
+    ctx.font = `italic ${Math.round(mid * 1.05)}px ${F}`; ctx.textAlign = 'left'; ctx.fillStyle = '#2fe27b'; ctx.fillText('BEDOBOTT', x0 + sk, y - bh * 0.68);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#ff6b6b'; ctx.fillText('KIHAGYOTT', x1 + sk, y - bh * 0.68);
     // career under the bar: made (green) · ÖSSZESEN made/attempted · missed (red)
     ctx.font = `italic ${Math.round(mid * 1.5)}px ${F}`; ctx.textAlign = 'left'; ctx.fillStyle = '#2fe27b'; ctx.fillText(String(cm), x0, y + bh * 1.75);
     ctx.textAlign = 'right'; ctx.fillStyle = '#ff6b6b'; ctx.fillText(String(ca - cm), x1, y + bh * 1.75);
@@ -208,8 +210,7 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
     ctx.textAlign = 'left'; }
   // legend + zone caption
   ctx.textAlign = 'left'; ctx.font = `italic ${Math.round(mid * 0.8)}px ${F}`;
-  [['#2fe27b', 'BEDOBOTT'], ['#ff4d4d', 'KIHAGYOTT']].forEach(([c, tx], i) => { const x = m + i * mid * 5.4, y = H - m; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + mid * 0.3, y - mid * 0.3, mid * 0.28, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillText(tx, x + mid * 0.8, y); });
-  ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillText('ZÓNÁK SZERINT · FORRÁS: HUNBASKET', W - m, H - m);
+  ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillText('ZÓNÁK SZERINT', W - m, H - m - mid * 0.85); ctx.fillText('FORRÁS: HUNBASKET.HU', W - m, H - m);
   ctx.textAlign = 'left';
 }
 
