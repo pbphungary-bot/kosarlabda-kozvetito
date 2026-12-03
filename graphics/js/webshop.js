@@ -428,6 +428,15 @@ function hexPair(idC, get, set) {
 function bind() {
   const blank0 = k => ['total', 'videoMax', 'plateOn', 'plateOff', 'qrOn', 'qrOff'].includes(k); // 0 = automatic / the whole video: shown as an empty field
   const num = (id, key, min, max) => { const el = $(id); el.value = cfg[key] || (blank0(key) ? '' : cfg[key]); el.oninput = () => { const v = el.value === '' && blank0(key) ? 0 : +el.value; if (Number.isFinite(v)) { cfg[key] = v === 0 && blank0(key) ? 0 : Math.max(min, Math.min(max, v)); changed(); } }; };
+  { // the phone's swing angle, side and tempo (the angle is only used by the 'spin' motion)
+    const ang = $('spinAngle'), dir = $('spinDir'), tin = $('turnIn'), tout = $('turnOut'), row = $('spinRow');
+    ang.value = cfg.spinAngle ?? 75; dir.value = cfg.spinDir === 'right' ? 'right' : 'left'; tin.value = cfg.turnIn ?? 1.2; tout.value = cfg.turnOut ?? 0.9;
+    ang.oninput = () => { const v = parseFloat(ang.value); if (Number.isFinite(v)) { cfg.spinAngle = Math.max(0, Math.min(360, v)); changed(); } };
+    dir.onchange = () => { cfg.spinDir = dir.value; changed(); };
+    tin.oninput = () => { const v = parseFloat(tin.value); if (v > 0) { cfg.turnIn = Math.max(0.3, Math.min(5, v)); changed(); } };
+    tout.oninput = () => { const v = parseFloat(tout.value); if (v > 0) { cfg.turnOut = Math.max(0.3, Math.min(5, v)); changed(); } };
+    row.hidden = cfg.motion === 'slide' || cfg.motion === 'side'; $('motion').addEventListener('change', () => { row.hidden = $('motion').value !== 'spin'; });
+  }
   num('px', 'x', -1000, 8000); num('py', 'y', -1000, 8000); num('scale', 'scale', 20, 300); num('hold', 'hold', 0.5, 30); num('fade', 'fade', 0, 5);
   num('videoMax', 'videoMax', 1, 120); num('total', 'total', 3, 600);
   for (const k of ['plate', 'qr']) { num(k + 'On', k + 'On', 0, 600); num(k + 'Off', k + 'Off', 0.1, 600); }

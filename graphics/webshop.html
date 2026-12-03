@@ -22,6 +22,7 @@
   .layout { display: grid; grid-template-columns: 380px 1fr; gap: 16px; align-items: start; }
   .box { background: var(--panel, #1b2129); border-radius: 8px; padding: 12px 14px; margin: 0 0 12px; }
   .box h2 { font-size: 15px; margin: 0 0 8px; }
+  [hidden] { display: none !important; }
   .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
   .row label { display: inline-flex; flex-direction: row; gap: 6px; align-items: center; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -93,6 +94,8 @@
       <summary><h2>Mozgás és időzítés</h2></summary>
       <div class="row"><label>A telefon érkezése és távozása
         <select id="motion"><option value="spin">Forgás a saját tengelye körül (függőleges)</option><option value="side">Befordulás oldalról (a régi)</option><option value="slide">Felcsúszás alulról</option></select></label></div>
+      <div class="row" id="spinRow"><label title="Mennyit fordul a telefon a saját függőleges tengelye körül, mielőtt szemben áll (0 = nem fordul, csak beúszik; legfeljebb 360)">Forgás szöge (°) <input type="number" id="spinAngle" min="0" max="360" step="5"></label><label>Melyik él van közelebb induláskor <select id="spinDir"><option value="left">a bal</option><option value="right">a jobb</option></select></label></div>
+      <div class="row"><label title="Mennyi idő alatt jön be a telefon (0,3–5 mp)">Beérkezés (mp) <input type="number" id="turnIn" min="0.3" max="5" step="0.1"></label><label title="Mennyi idő alatt megy el a telefon (0,3–5 mp)">Távozás (mp) <input type="number" id="turnOut" min="0.3" max="5" step="0.1"></label><small class="hint">A telefon tempója: minél kisebb a szám, annál gyorsabb. A kör hosszát is változtatja (kivéve ha fix hosszt adsz meg).</small></div>
       <div class="row"><label>Egy fotó ideje (mp) <input type="number" id="hold" step="0.5"></label><label title="Üresen: a videó teljes hossza (a telefon csak a videó végén távozik)">Videó legfeljebb (mp) <input type="number" id="videoMax" step="1" placeholder="egész videó"></label><label>Átúszás (mp) <input type="number" id="fade" step="0.1"></label></div>
       <div class="row"><label><b>A teljes videó hossza (mp)</b> <input type="number" id="total" step="0.001" min="3" placeholder="automatikus (pl. 12.345)"></label></div>
       <small class="hint" id="lenInfo"></small>

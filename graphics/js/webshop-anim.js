@@ -13,6 +13,8 @@ export const WEBSHOP_DEFAULTS = {
   total: 0, // length of the whole loop in seconds; 0 = automatic (the sum of the parts)
   fade: 0.4, // cross-fade seconds between slides
   tilt: true, // the phone sways a little while it shows a slide
+  turnIn: 1.2, turnOut: 0.9, // the phone's tempo: seconds it takes to come in / to go out (0.3–5)
+  spinAngle: 75, spinDir: 'left', // 'spin': how far it swings in degrees (0 = none, up to 360) and which edge is nearer at the start ('left' | 'right'); it swings back the same way when it leaves
   motion: 'spin', // how the phone arrives / leaves: 'spin' (a real turn about its own vertical axis, in place, with perspective and thickness – owner 2026-12-03) | 'side' (the old squeeze-in from the side, like the first sample) | 'slide' (slides up from below the picture edge)
   outW: 1920, outH: 1080, // the size of the whole output picture in px (see OUT_PRESETS)
   x: 244, y: 165, scale: 100, // column centre x, top of the plate (px of 1920×1080), size of everything in %
@@ -46,6 +48,13 @@ export const SLIDE_DIST = 700; // px the phone travels below its place when it i
 export const T = { plateIn: 0.5, qrIn: 0.5, qrDelay: 0.3, phoneIn: 1.2, phoneDelay: 0.8, phoneOut: 0.9, plateOut: 0.4, tail: 0.7 };
 /** Seconds of one loop that are not slides (the plate / QR / phone coming and going). */
 export const OVERHEAD = T.phoneDelay + T.phoneIn + T.phoneOut + T.plateOut + T.tail;
+/** Seconds the phone takes to come in / to go out: the operator's tempo (cfg.turnIn / cfg.turnOut), else the sample's 1.2 / 0.9; limited to 0.3–5 s. */
+export function phoneTimes(cfg) {
+  const f = (v, d) => (+v > 0 ? Math.max(0.3, Math.min(5, +v)) : d);
+  return { inS: f(cfg && cfg.turnIn, T.phoneIn), outS: f(cfg && cfg.turnOut, T.phoneOut) };
+}
+/** Seconds of one loop that are not slides, for this config (the phone's tempo is part of it). */
+export const overheadOf = cfg => { const { inS, outS } = phoneTimes(cfg); return T.phoneDelay + inS + outS + T.plateOut + T.tail; };
 export const MIN_SLIDE = 0.3;
 
 const clamp01 = x => Math.max(0, Math.min(1, x));
@@ -69,7 +78,7 @@ export function timeline(cfg) {
   const base = list.map(p => baseSeconds(p, cfg)), sum = base.reduce((a, b) => a + b, 0), want = +cfg.total;
   let durs = base, fits = true;
   if (want > 0) { // fixed total: the slides share what is left after the plate / phone coming and going
-    const room = want - OVERHEAD;
+    const room = want - overheadOf(cfg);
     fits = room >= MIN_SLIDE * list.length - 1e-9;
     // a video keeps its own length (the phone must not leave before it has ended): the photos (and slides with their own seconds) share the rest.
     // Only when they cannot (no photos, or too little time left for them) is everything scaled in proportion.
@@ -78,8 +87,9 @@ export function timeline(cfg) {
     else { const k = room / sum; durs = base.map(b => Math.max(MIN_SLIDE, b * k)); }
   }
   const starts = []; let acc = 0; for (const d of durs) { starts.push(acc); acc += d; }
-  const phoneStart = T.phoneDelay, showStart = phoneStart + T.phoneIn, showEnd = showStart + acc, outEnd = showEnd + T.phoneOut;
-  return { hold: Math.max(0.5, +cfg.hold || 2), durs, starts, phoneStart, showStart, showEnd, outEnd, total: outEnd + T.plateOut + T.tail, fits, minTotal: OVERHEAD + MIN_SLIDE * list.length };
+  const { inS, outS } = phoneTimes(cfg);
+  const phoneStart = T.phoneDelay, showStart = phoneStart + inS, showEnd = showStart + acc, outEnd = showEnd + outS;
+  return { hold: Math.max(0.5, +cfg.hold || 2), durs, starts, phoneStart, showStart, showEnd, outEnd, inS, outS, total: outEnd + T.plateOut + T.tail, fits, minTotal: overheadOf(cfg) + MIN_SLIDE * list.length };
 }
 
 /**
@@ -93,14 +103,15 @@ export function stateAt(tRaw, cfg) {
   const win = key => { const on = Math.max(0, +cfg[key + 'On'] || 0), off = +cfg[key + 'Off'] > 0 ? +cfg[key + 'Off'] : tl.outEnd; return { on, out: 1 - clamp01((t - off) / T.plateOut) }; };
   const wp = win('plate'), wq = win('qr');
   const plateIn = easeOut((t - wp.on) / T.plateIn), qrIn = easeOut((t - wq.on - T.qrDelay) / T.qrIn);
-  const enter = easeOut((t - tl.phoneStart) / T.phoneIn), leave = easeInOut((t - tl.showEnd) / T.phoneOut);
+  const enter = easeOut((t - tl.phoneStart) / tl.inS), leave = easeInOut((t - tl.showEnd) / tl.outS);
   // 'rotate': the phone arrives edge-on, shows its back first (angle 200° → 0°) and leaves by turning away again (0° → -150°)
   // 'slide': it stays front-on, rises from below the picture edge and sinks back the same way
   const mode = cfg.motion === 'slide' ? 'slide' : cfg.motion === 'side' ? 'side' : 'spin'; // an old saved 'rotate' is the new spin
   const slide = mode === 'slide';
-  // spin: 1.25 turns about the phone's own vertical axis while it fades / grows in (starts edge-on), a half turn away while it leaves; it never moves sideways
-  const su = clamp01((t - tl.phoneStart) / T.phoneIn), sv = clamp01((t - tl.showEnd) / T.phoneOut);
-  const ang = slide ? 0 : mode === 'spin' ? ((1 - easeOut(su)) * 450 - easeInOut(sv) * 180) * Math.PI / 180 : (200 * (1 - enter) - 150 * leave) * Math.PI / 180;
+  // spin: the phone swings about its own vertical axis by the chosen angle (default 75°, never a full turn unless the operator asks for it) while it fades / grows in and swings back the same way when it leaves; it never moves sideways
+  const su = clamp01((t - tl.phoneStart) / tl.inS), sv = clamp01((t - tl.showEnd) / tl.outS);
+  const spinA = Number.isFinite(+cfg.spinAngle) && cfg.spinAngle !== '' && cfg.spinAngle !== null ? Math.max(0, Math.min(360, +cfg.spinAngle)) : 75, spinS = cfg.spinDir === 'right' ? -1 : 1;
+  const ang = slide ? 0 : mode === 'spin' ? spinS * spinA * ((1 - easeOut(su)) + easeInOut(sv)) * Math.PI / 180 : (200 * (1 - enter) - 150 * leave) * Math.PI / 180;
   const visible = t >= tl.phoneStart && t < tl.outEnd;
   const sway = cfg.tilt === false || t < tl.showStart || t >= tl.showEnd ? 0 : Math.sin((t - tl.showStart) * 1.3) * 0.035;
   const n = tl.durs.length, ts = Math.max(0, Math.min(t, tl.showEnd) - tl.showStart);

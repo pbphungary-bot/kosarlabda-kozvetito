@@ -2706,6 +2706,21 @@ try {
     await bctx.close();
   });
 
+  await check('Webshop insert: the phone swing angle, side and tempo can be set (and kept after a reload)', async () => {
+    const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
+    const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/webshop.html`);
+    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
+    assert.equal(await wp.inputValue('#spinAngle'), '75'); assert.equal(await wp.isVisible('#spinRow'), true);
+    await wp.fill('#spinAngle', '40'); await wp.selectOption('#spinDir', 'right'); await wp.fill('#turnIn', '0.6'); await wp.fill('#turnOut', '0.5');
+    const r = await wp.evaluate(() => { const c = window.__webshop.config(), tl = window.__webshop.timeline(), a = window.__webshop.state(); return { c: [c.spinAngle, c.spinDir, c.turnIn, c.turnOut], inS: tl.showStart - tl.phoneStart, outS: tl.outEnd - tl.showEnd }; });
+    assert.deepEqual(r.c, [40, 'right', 0.6, 0.5]); assert.ok(Math.abs(r.inS - 0.6) < 1e-9 && Math.abs(r.outS - 0.5) < 1e-9, 'the timeline follows the tempo');
+    await wp.selectOption('#motion', 'slide'); assert.equal(await wp.isVisible('#spinRow'), false, 'the angle row is only for the spin');
+    await wp.selectOption('#motion', 'spin'); assert.equal(await wp.isVisible('#spinRow'), true);
+    await wp.reload(); await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
+    assert.equal(await wp.inputValue('#spinAngle'), '40'); assert.equal(await wp.inputValue('#spinDir'), 'right'); assert.equal(await wp.inputValue('#turnIn'), '0.6');
+    await wp.click('#reset'); await wctx.close();
+  });
+
 } finally {
   await browser.close();
   server.kill();
