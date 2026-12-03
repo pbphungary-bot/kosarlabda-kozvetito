@@ -73962,8 +73962,634 @@
    "teams": {
     "2024/2025": "Vasas Akadémia"
    }
+  },
+  "B12557": {
+   "name": "FILIPOWICZ Vanda Etelka",
+   "seasons": {
+    "2020/2021": [
+     {
+      "zone": "Gyűrű",
+      "made": 1,
+      "att": 1
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 0,
+      "att": 1
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 0,
+      "att": 1
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 0,
+      "att": 0
+     }
+    ],
+    "2023/2024": [
+     {
+      "zone": "Gyűrű",
+      "made": 0,
+      "att": 1
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 0,
+      "att": 1
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 0,
+      "att": 0
+     }
+    ]
+   },
+   "teams": {
+    "2020/2021": "VBW CEKK Cegléd",
+    "2023/2024": "VBW CEKK Cegléd"
+   }
+  },
+  "B12498": {
+   "name": "GORJANáCZ Ágnes",
+   "seasons": {
+    "2020/2021": [
+     {
+      "zone": "Gyűrű",
+      "made": 8,
+      "att": 23
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 0,
+      "att": 2
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 0,
+      "att": 3
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 1,
+      "att": 5
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 0,
+      "att": 2
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 0,
+      "att": 2
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 1,
+      "att": 1
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 0,
+      "att": 2
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 2,
+      "att": 9
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 1,
+      "att": 7
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 1,
+      "att": 4
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 2,
+      "att": 12
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 2,
+      "att": 17
+     }
+    ]
+   },
+   "teams": {
+    "2020/2021": "VBW CEKK Cegléd"
+   }
+  },
+  "B50303": {
+   "name": "BAUGH Victoria Alexandria",
+   "seasons": {
+    "2021/2022": [
+     {
+      "zone": "Gyűrű",
+      "made": 38,
+      "att": 61
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 3,
+      "att": 6
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 2,
+      "att": 7
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 2,
+      "att": 4
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 2,
+      "att": 4
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 0,
+      "att": 1
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 0,
+      "att": 0
+     }
+    ]
+   },
+   "teams": {
+    "2021/2022": "VBW CEKK Cegléd"
+   }
+  },
+  "B32541": {
+   "name": "RéVéSZ Luca",
+   "seasons": {
+    "2020/2021": [
+     {
+      "zone": "Gyűrű",
+      "made": 10,
+      "att": 20
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 1,
+      "att": 2
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 0,
+      "att": 3
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 1,
+      "att": 3
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 0,
+      "att": 2
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 1,
+      "att": 1
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 0,
+      "att": 2
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 2,
+      "att": 7
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 4,
+      "att": 10
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 0,
+      "att": 1
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 6,
+      "att": 12
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 5,
+      "att": 9
+     }
+    ],
+    "2021/2022": [
+     {
+      "zone": "Gyűrű",
+      "made": 20,
+      "att": 27
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 0,
+      "att": 6
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 0,
+      "att": 2
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 0,
+      "att": 1
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 0,
+      "att": 3
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 0,
+      "att": 1
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 0,
+      "att": 2
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 1,
+      "att": 2
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 1,
+      "att": 4
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 1,
+      "att": 4
+     }
+    ]
+   },
+   "teams": {
+    "2020/2021": "VBW CEKK Cegléd",
+    "2021/2022": "PINKK-PVSK U23"
+   }
+  },
+  "B13301": {
+   "name": "SOTIRIOU Aikaterina",
+   "seasons": {
+    "2020/2021": [
+     {
+      "zone": "Gyűrű",
+      "made": 54,
+      "att": 89
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 3,
+      "att": 11
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 8,
+      "att": 13
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 6,
+      "att": 21
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 0,
+      "att": 1
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 2,
+      "att": 5
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 0,
+      "att": 4
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 0,
+      "att": 3
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 1,
+      "att": 3
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 2,
+      "att": 5
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 7,
+      "att": 20
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 3,
+      "att": 25
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 14,
+      "att": 28
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 1,
+      "att": 5
+     }
+    ]
+   },
+   "teams": {
+    "2020/2021": "VBW CEKK Cegléd"
+   }
+  },
+  "B11177": {
+   "name": "BOZóKI Bettina",
+   "seasons": {
+    "2020/2021": [
+     {
+      "zone": "Gyűrű",
+      "made": 19,
+      "att": 29
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 1,
+      "att": 4
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 2,
+      "att": 4
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 4,
+      "att": 6
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 2,
+      "att": 2
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 1,
+      "att": 2
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 3,
+      "att": 6
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 2,
+      "att": 4
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 1,
+      "att": 2
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 4,
+      "att": 7
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 7,
+      "att": 14
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 4,
+      "att": 12
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 1,
+      "att": 1
+     }
+    ]
+   },
+   "teams": {
+    "2020/2021": "VBW CEKK Cegléd"
+   }
   }
  },
- "updated_at": "2026-12-03T20:24:12Z",
+ "updated_at": "2026-12-03T20:28:40Z",
  "source": "hunbasket.hu"
 }
