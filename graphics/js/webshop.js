@@ -123,13 +123,21 @@ function plate(c, w, h) {
   const ic = pic(ti.icon), iw = Math.min(98 * k, w * 0.3), tx = ic ? x + 12 + iw + 8 : x + 20, tw = Math.max(10, w - (tx - x) - 14);
   if (ic) fit(ic, x + 12, 10 * k, iw, h - 20 * k, false);
   ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'center';
-  const line = (s, y, col) => {
-    s = String(s || '').toLocaleUpperCase('hu-HU'); if (!s) return;
-    const fam = `"${FONT_FAMILIES.regular}"`; let px = 58 * k; ctx.font = `${px}px ${fam}`;
-    const m = ctx.measureText(s).width; if (m > tw) { px = px * tw / m; ctx.font = `${px}px ${fam}`; }
-    ctx.fillStyle = col; ctx.fillText(s, tx + tw / 2, y);
-  };
-  line(ti.line1, 60 * k, ti.c1); line(ti.line2, 106 * k, ti.c2);
+  // Owner 2026-12-03: a single line stands in the MIDDLE of the box, and with two lines the real ink height of each (long vowels Ő / Ű rise above the capitals) decides
+  // the layout, so the second line's accents never touch the first line. Lines are centred together; if they do not fit the plate's height both get smaller.
+  const fam = `"${FONT_FAMILIES.regular}"`, up = v => String(v || '').toLocaleUpperCase('hu-HU');
+  const L = [[up(ti.line1), ti.c1], [up(ti.line2), ti.c2]].filter(l => l[0]);
+  if (!L.length) return;
+  const fitPx = txt => { let px = 58 * k; ctx.font = `${px}px ${fam}`; const m = ctx.measureText(txt).width; if (m > tw) px = px * tw / m; return px; };
+  const ink = (txt, px) => { ctx.font = `${px}px ${fam}`; ctx.textAlign = 'center'; const m = ctx.measureText(txt); return Math.max(m.actualBoundingBoxAscent || 0, 0.72 * px); }; // at least the capital height
+  let px = L.map(l => fitPx(l[0]));
+  if (L.length === 2) {
+    const room = h - 2 * 11 * k, need = () => px.reduce((a, v, i) => a + ink(L[i][0], v), 0) + 0.14 * Math.min(...px);
+    const n = need(); if (n > room) px = px.map(v => v * room / n);
+  }
+  const asc = L.map((l, i) => ink(l[0], px[i])), gap = L.length === 2 ? 0.14 * Math.min(...px) : 0, total = asc.reduce((a, v) => a + v, 0) + gap;
+  let y = (h - total) / 2;
+  L.forEach((l, i) => { y += asc[i]; ctx.font = `${px[i]}px ${fam}`; ctx.fillStyle = l[1]; ctx.fillText(l[0], tx + tw / 2, y); y += gap; });
 }
 /** The QR tile (w × h), top-centre at the origin. */
 function qr(c, w, h) {

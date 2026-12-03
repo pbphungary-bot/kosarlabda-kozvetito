@@ -2663,6 +2663,26 @@ try {
     await wp.click('#reset'); await wctx.close();
   });
 
+  await check('Webshop insert: a single title line stands in the middle of the plate, two lines with long vowels keep apart', async () => {
+    const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
+    const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/webshop.html`);
+    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 });
+    // ink rows (red line 1 / green line 2) inside the plate (x 244 ± 160, y 165 … 280 at the default size, full opacity at t = 2)
+    const rows = () => wp.evaluate(() => {
+      const c = window.__webshop.draw(2, null), d = c.getContext('2d').getImageData(100, 170, 290, 105).data, red = [], green = [];
+      for (let y = 0; y < 105; y++) for (let x = 0; x < 290; x++) { const i = (y * 290 + x) * 4; if (d[i + 3] > 200 && d[i] > 120 && d[i + 1] < 70 && d[i + 2] < 70) { red.push(y + 170); break; } }
+      for (let y = 0; y < 105; y++) for (let x = 0; x < 290; x++) { const i = (y * 290 + x) * 4; if (d[i + 3] > 200 && d[i + 1] > 80 && d[i] < 60 && d[i + 2] < 100) { green.push(y + 170); break; } }
+      return { red, green };
+    });
+    await wp.fill('#line1', 'Csak egy sor'); await wp.fill('#line2', ''); await wp.waitForTimeout(300);
+    let r = await rows(); assert.ok(r.red.length > 20 && !r.green.length, 'only line 1 is drawn');
+    const mid = (Math.min(...r.red) + Math.max(...r.red)) / 2; assert.ok(Math.abs(mid - (165 + 115 / 2)) < 5, `one line is in the middle of the plate (${mid})`);
+    await wp.fill('#line1', 'ŐRSÉGI ŰR'); await wp.fill('#line2', 'ÖRÖMŰZŐK'); await wp.waitForTimeout(300);
+    r = await rows(); assert.ok(r.red.length && r.green.length);
+    assert.ok(Math.min(...r.green) - Math.max(...r.red) >= 3, `a clear gap between the lines (${Math.max(...r.red)} / ${Math.min(...r.green)})`);
+    await wp.click('#reset'); await wctx.close();
+  });
+
 } finally {
   await browser.close();
   server.kill();
