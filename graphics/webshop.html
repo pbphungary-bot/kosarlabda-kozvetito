@@ -100,7 +100,8 @@
       <div class="row"><label><b>A teljes videó hossza (mp)</b> <input type="number" id="total" step="0.001" min="3" placeholder="automatikus (pl. 12.345)"></label></div>
       <small class="hint" id="lenInfo"></small>
       <small class="hint">Ha megadod, a fotók ideje arányosan igazodik (a videók a saját hosszukban maradnak), hogy a kész videó pontosan ennyi ideig tartson (a telefon érkezése és távozása kb. 4 mp-et visz el). Ezredmásodperc pontossággal is megadható (pl. 12.345): a magenta / zöld MP4 hossza pontosan ennyi lesz.</small>
-      <div class="row"><label><input type="checkbox" id="tilt"> A telefon kissé ringatózik</label></div>
+      <div class="row"><label><input type="checkbox" id="tilt"> A telefon ringatózik</label><label>Milyen <select id="swayKind"><option value="tilt">Kis döntés (a régi)</option><option value="yaw">Folyamatos forgás a függőleges tengely körül</option></select></label></div>
+      <div class="row" id="swayRow"><label title="Mennyire fordul ki a telefon jobbra-balra (0–80°: a képernyő végig szembenéz)">Szög (±°) <input type="number" id="swayAngle" min="0" max="80" step="1"></label><label title="Mennyi idő alatt jár végig egy teljes oda-vissza lengést (1–20 mp)">Egy lengés (mp) <input type="number" id="swayPeriod" min="1" max="20" step="0.5"></label><small class="hint">Az elejét és a végét simán veszi át: a beérkezés és a távozás forgásához folytonosan kapcsolódik.</small></div>
       <div class="row"><label>X (közép) <input type="number" id="px"></label><label>Y (tábla teteje) <input type="number" id="py"></label><label>Az egész mérete % <input type="number" id="scale"></label></div>
     </details>
     <details class="box" data-key="sizes">
