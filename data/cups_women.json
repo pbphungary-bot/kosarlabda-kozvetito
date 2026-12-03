@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-26T06:28:24.201Z",
+ "updated_at": "2026-12-03T13:48:12.021Z",
  "source": "FIBA / Basketball Champions League (hivatalos játéklista)",
  "games": [
   {
@@ -228,8 +228,11 @@
    "away": "Hozono Global Jairis",
    "homeId": "dvtkhuntherm",
    "awayId": null,
-   "status": "scheduled",
-   "score": null,
+   "status": "finished",
+   "score": {
+    "home": 50,
+    "away": 61
+   },
    "venue": "DVTK Arena",
    "round": "Regular Season 2"
   },
@@ -243,8 +246,11 @@
    "away": "SL Benfica",
    "homeId": "sopronbasket",
    "awayId": null,
-   "status": "scheduled",
-   "score": null,
+   "status": "finished",
+   "score": {
+    "home": 71,
+    "away": 62
+   },
    "venue": "Arena Sopron",
    "round": "Regular Season 2"
   }
