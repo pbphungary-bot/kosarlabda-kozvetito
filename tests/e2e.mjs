@@ -2611,6 +2611,58 @@ try {
     await wp.click('#reset'); await wctx.close();
   });
 
+  await check('Webshop insert: optional sound – the clip own audio plus a soundbite end up in the MP4 (AAC / Opus) and the transparent WebM (Opus)', async () => {
+    const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 }, acceptDownloads: true }));
+    const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/webshop.html`);
+    await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
+    await wp.setInputFiles('#photoFiles', path.join(ROOT, 'tests/fixtures/img/clip-audio.webm'));
+    await wp.waitForFunction(() => { const c = window.__webshop.config(); return c.photos.length === 1 && window.__webshop.videoReady(c.photos[0].vid); }, null, { timeout: 30000 });
+    assert.equal(await wp.evaluate(() => (window.__webshop.config().sound || {}).on === true), false, 'sound is off by default');
+    await wp.check('#sndOn');
+    await wp.setInputFiles('#sndIntro', path.join(ROOT, 'tests/fixtures/img/bite.wav'));
+    await wp.waitForFunction(() => window.__webshop.config().sound.introId === 'snd-intro', null, { timeout: 15000 });
+    const cues = await wp.evaluate(() => window.__webshop.soundCues());
+    assert.equal(cues.length, 2, 'the clip and the soundbite');
+    await wp.selectOption('#keyBg', 'magenta');
+    const aac = await wp.evaluate(async () => typeof AudioEncoder === 'function' && (await Promise.all(['mp4a.40.2', 'opus'].map(c => AudioEncoder.isConfigSupported({ codec: c, sampleRate: 48000, numberOfChannels: 2, bitrate: 192000 }).catch(() => ({}))))).some(r => r.supported === true));
+    const h264 = await wp.evaluate(async () => typeof VideoEncoder === 'function' && (await VideoEncoder.isConfigSupported({ codec: 'avc1.64002A', width: 1920, height: 1080, bitrate: 16e6, framerate: 60 }).catch(() => ({}))).supported === true);
+    const [dl] = await Promise.all([wp.waitForEvent('download', { timeout: 180000 }), wp.click('#video')]);
+    const file = path.join(out, 'webshop-sound.mp4'); await dl.saveAs(file); const bytes = readFileSync(file);
+    if (h264 && aac) assert.ok((bytes.includes(Buffer.from('mp4a')) || bytes.includes(Buffer.from('Opus'))) && bytes.includes(Buffer.from('soun')), 'the MP4 has an audio track (AAC or Opus)');
+    else if (h264) assert.match(await wp.textContent('#warn'), /hang nélkül/, 'no audio encoder: the page says the file has no sound');
+    await wp.selectOption('#keyBg', 'transparent');
+    const [wm] = await Promise.all([wp.waitForEvent('download', { timeout: 180000 }), wp.click('#video')]);
+    const wf = path.join(out, 'webshop-sound.webm'); await wm.saveAs(wf);
+    assert.ok(readFileSync(wf).includes(Buffer.from('A_OPUS')), 'the real-time WebM has an Opus audio track');
+    await wp.click('#reset'); await wctx.close();
+  });
+
+  await check('Corner insert: optional sound – the clip own audio plus a soundbite end up in the MP4 (AAC / Opus) and the transparent WebM (Opus)', async () => {
+    const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 }, acceptDownloads: true }));
+    const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/corner.html`);
+    await wp.waitForFunction(() => window.__corner && window.__corner.ready, null, { timeout: 30000 }); await wp.click('#openAll');
+    await wp.check('input[name=kind][value=video]'); await wp.setInputFiles('#vidFile', path.join(ROOT, 'tests/fixtures/img/clip-audio.webm'));
+    await wp.waitForFunction(() => window.__corner.videoReady(), null, { timeout: 30000 });
+    assert.equal(await wp.evaluate(() => (window.__corner.config().sound || {}).on === true), false, 'sound is off by default');
+    await wp.check('#sndOn');
+    await wp.setInputFiles('#sndIntro', path.join(ROOT, 'tests/fixtures/img/bite.wav'));
+    await wp.waitForFunction(() => window.__corner.config().sound.introId === 'snd-intro', null, { timeout: 15000 });
+    const cues = await wp.evaluate(() => window.__corner.soundCues());
+    assert.equal(cues.length, 2, 'the clip and the soundbite');
+    await wp.selectOption('#keyBg', 'magenta');
+    const aac = await wp.evaluate(async () => typeof AudioEncoder === 'function' && (await Promise.all(['mp4a.40.2', 'opus'].map(c => AudioEncoder.isConfigSupported({ codec: c, sampleRate: 48000, numberOfChannels: 2, bitrate: 192000 }).catch(() => ({}))))).some(r => r.supported === true));
+    const h264 = await wp.evaluate(async () => typeof VideoEncoder === 'function' && (await VideoEncoder.isConfigSupported({ codec: 'avc1.64002A', width: 1920, height: 1080, bitrate: 16e6, framerate: 60 }).catch(() => ({}))).supported === true);
+    const [dl] = await Promise.all([wp.waitForEvent('download', { timeout: 180000 }), wp.click('#video')]);
+    const file = path.join(out, 'corner-sound.mp4'); await dl.saveAs(file); const bytes = readFileSync(file);
+    if (h264 && aac) assert.ok((bytes.includes(Buffer.from('mp4a')) || bytes.includes(Buffer.from('Opus'))) && bytes.includes(Buffer.from('soun')), 'the MP4 has an audio track (AAC or Opus)');
+    else if (h264) assert.match(await wp.textContent('#warn'), /hang nélkül/, 'no audio encoder: the page says the file has no sound');
+    await wp.selectOption('#keyBg', 'transparent');
+    const [wm] = await Promise.all([wp.waitForEvent('download', { timeout: 180000 }), wp.click('#video')]);
+    const wf = path.join(out, 'corner-sound.webm'); await wm.saveAs(wf);
+    assert.ok(readFileSync(wf).includes(Buffer.from('A_OPUS')), 'the real-time WebM has an Opus audio track');
+    await wp.click('#reset'); await wctx.close();
+  });
+
 } finally {
   await browser.close();
   server.kill();

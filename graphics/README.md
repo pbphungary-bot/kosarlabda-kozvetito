@@ -43,6 +43,7 @@ Megnyitás: <http://localhost:8000/graphics/> (a repó gyökeréből indítsd; G
 ## Használat adás előtt
 
 1. Válaszd a **Férfi / Női** bajnokságot, majd a **sablont**.
+1c. **Hang a Webshop és a Sarok betéten:** mindkét oldalon van egy **Hang** szakasz (alapból kikapcsolva). Bekapcsolva a **videó saját hangja** pontosan akkor indul, amikor a videó (Webshop: amikor a telefon megérkezett; Sarok: amikor a doboz kinyílt); a bejövetel (becsúszás) néma, de ide egy **hangeffekt** (hangfájl, legfeljebb 20 MB) tehető, a kör elejétől megadott másodperccel és hangerővel. Az előnézet is hallható (egy kattintás után). A kocka-kocka MP4 hangja AAC vagy Opus, az átlátszó WebM hangja Opus. Ha egy videóban nincs hang, kiírja.
 1b. A felső sávban a **Mérkőzés** kiválasztása a **Csapat** sorba is automatikusan a mérkőzés **hazai** csapatát állítja (a partnerek); utána a csapat kézzel átállítható.
 1a. A sablonok **sorrendje** (férfi és női ugyanaz): Intro, Következik, Játékvezetők, Keret (tábla), Keret (fotókkal), Csapatok összevetése, Csapatstatisztika, Eredmények, Eredmények (színes sorok), Menetrend, Forma, Forma (két csapat), Egymás ellen, Kulcsjátékosok, Játékos-különleges, Vezetőedző nyilatkozata, Extra (MKOSZ), majd a három élő grafika. A teljes csomag (ZIP) fájljai ugyanebben a sorrendben vannak megszámozva.
 2. Válaszd ki a **mérkőzést** (összevetés, intro, játékvezetők) vagy a **csapatot** (eredmények, menetrend, játékos-táblázat).

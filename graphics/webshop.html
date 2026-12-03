@@ -133,6 +133,10 @@
       </div>
       <small class="hint">A <b>látszik</b> jelölő kikapcsolásával az elem teljesen elrejthető (a többi nem mozdul, az elrejtett elem helye megmarad). A <b>megjelenik / eltűnik</b> másodperc a kör elejétől számít: így a tábla és a QR-kód nem az egész körben látszik, hanem csak egy részében (üresen: ahogy eddig). A kör hosszát nem változtatják.</small>
     </details>
+    <details class="box" data-key="sound">
+      <summary><h2>Hang</h2></summary>
+      <div id="soundBody"></div>
+    </details>
     <details class="box" data-key="canvas">
       <summary><h2>Kimeneti méret (képarány)</h2></summary>
       <div class="row"><label>Képarány <select id="outPreset"></select></label></div>
@@ -157,7 +161,7 @@
     </div>
     <div id="status" class="status"></div>
     <div id="warn" class="warn"></div>
-    <details class="exportnote"><summary>A videó mentéséről</summary>    <div><b>Magenta / zöld háttér:</b> a videót a böngésző <b>kocka-kockánként számolja ki</b> (MP4, pontosan 60 kép/mp, a telefonban futó videó is szaggatásmentes, a gép sebességétől függetlenül; kicsit tovább tarthat, mint maga a videó). Az <b>átlátszó</b> videó VP9 WebM (60 kép/mp, hang nélkül): az OBS-ben Média forrásként vagy Böngésző forrásként teheted be, és a háttér átlátszó marad. Ezt csak a Chrome / Edge tudja menteni, és a böngésző csak <b>valós időben</b> tudja felvenni (pont a videó hosszáig tart; ha a telefonban videó fut és a gép lassú, az szaggathat – ilyenkor a magenta háttér a biztos).</div>
+    <details class="exportnote"><summary>A videó mentéséről</summary>    <div><b>Magenta / zöld háttér:</b> a videót a böngésző <b>kocka-kockánként számolja ki</b> (MP4, pontosan 60 kép/mp, a telefonban futó videó is szaggatásmentes, a gép sebességétől függetlenül; kicsit tovább tarthat, mint maga a videó). Az <b>átlátszó</b> videó VP9 WebM (60 kép/mp; alapból hang nélkül, a <i>Hang</i> szakasz bekapcsolásával hanggal): az OBS-ben Média forrásként vagy Böngésző forrásként teheted be, és a háttér átlátszó marad. Ezt csak a Chrome / Edge tudja menteni, és a böngésző csak <b>valós időben</b> tudja felvenni (pont a videó hosszáig tart; ha a telefonban videó fut és a gép lassú, az szaggathat – ilyenkor a magenta háttér a biztos).</div>
 </details>
   </div>
 </div>
