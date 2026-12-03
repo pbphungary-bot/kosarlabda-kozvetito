@@ -2001,11 +2001,11 @@ try {
     assert.equal((await px(1.0, 244, 768))[3], 0, 'sliding phone: not yet in place at 1.0 s');
     assert.equal((await px(tShow, 244, 768))[3], 255, 'sliding phone: in place while the photos run');
     assert.ok(await wp.evaluate(() => window.__webshop.state().phone.ang === 0), 'sliding phone stays front-on');
-    await wp.selectOption('#motion', 'rotate');
+    await wp.selectOption('#motion', 'spin');
     // everything is remembered after a reload
     await wp.reload(); await wp.waitForFunction(() => window.__webshop && window.__webshop.ready, null, { timeout: 30000 }); await wp.click('#openAll');
     const kept = await wp.evaluate(() => { const c = window.__webshop.config(); return [c.photos.length, !!c.qr.image, c.title.mode, c.motion]; });
-    assert.deepEqual(kept, [2, true, 'image', 'rotate'], 'photos, QR and title survive a reload');
+    assert.deepEqual(kept, [2, true, 'image', 'spin'], 'photos, QR and title survive a reload');
     await wp.click('#reset'); // confirm dialog
     await wctx.close();
   });

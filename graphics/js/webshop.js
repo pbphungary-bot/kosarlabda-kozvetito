@@ -182,14 +182,10 @@ function drawBars(im, p, rect, bx, by, bw, bh) {
   bar(e.l, bx, y0, x - bx, y1 - y0); bar(e.r, x + iw, y0, bx + bw - (x + iw), y1 - y0);
   bar(e.t, x0, by, x1 - x0, y - by); bar(e.b, x0, y + ih, x1 - x0, by + bh - (y + ih));
 }
-function phone(cx, cy, c, st) {
-  const p = st.phone; if (!p.a) return;
-  const L = columnLayout(c).phone, w = L.w, h = L.h, rs = Math.min(w / 238, h / 476); // rs: the corners, the inset and the speaker follow the smaller side
-  const cs = Math.cos(p.ang), back = cs < 0, sx = Math.abs(cs) < 0.035 ? 0.035 : Math.abs(cs);
-  ctx.save(); ctx.translate(cx + p.dx, cy + p.dy); ctx.rotate(p.sway);
-  ctx.transform(sx, Math.sin(p.ang) * 0.09, 0, 1, 0, 0); // a cheap turn about the vertical axis: squeeze + a little perspective shear
+/** One face of the phone, flat, centred at the origin of the current context: the body with the slideshow screen (front) or the camera block (back). */
+function phoneFace(c, st, back, w, h, rs, shadow) {
   const m = 9 * rs, sw = w - 2 * m, sh = h - 2 * m, R = 38 * rs;
-  ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 24 * rs; ctx.shadowOffsetY = 8 * rs;
+  if (shadow) { ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 24 * rs; ctx.shadowOffsetY = 8 * rs; }
   ctx.fillStyle = '#16181c';
   if (back) { rr(-w / 2, -h / 2, w, h, R); ctx.fill(); }
   else { ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, R); ctx.roundRect(-sw / 2, -sh / 2, sw, sh, 30 * rs); ctx.fill('evenodd'); } // the body with a hole where the screen is, so a transparent screen is see-through
@@ -213,6 +209,60 @@ function phone(cx, cy, c, st) {
     ctx.restore();
     ctx.fillStyle = '#0b0c0e'; rr(-34 * rs, -h / 2 + 18 * rs, 68 * rs, 18 * rs, 9 * rs); ctx.fill(); // speaker slot
   }
+}
+const faceCv = [null, null], stageCv = document.createElement('canvas'); // flat renderings of the front / back face (re-used every frame) and the stage the spinning phone is put together on
+/** The outline of the phone's rounded body as points (x, y), clockwise. */
+function bodyOutline(w, h, R, n = 8) {
+  const pts = [], cs = [[w / 2 - R, -h / 2 + R, -90], [w / 2 - R, h / 2 - R, 0], [-w / 2 + R, h / 2 - R, 90], [-w / 2 + R, -h / 2 + R, 180]];
+  for (const [cx, cy, a0] of cs) for (let i = 0; i <= n; i++) { const a = (a0 + 90 * i / n) * Math.PI / 180; pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); }
+  return pts;
+}
+/**
+ * The phone turning about its OWN vertical axis, in place (owner 2026-12-03: the old squeeze-in from the side looked amateur): real perspective (the near edge is taller than the far one),
+ * the body has a thickness (the rim is extruded between the two faces) and only the face that looks at the camera is drawn, cut into 1 px columns that are projected one by one.
+ * It is put together on a stage at full opacity and drawn once with the fade, so overlapping layers never show through each other.
+ */
+function phoneSpin(cx, cy, c, st) {
+  const p = st.phone, L = columnLayout(c).phone, w = L.w, h = L.h, rs = Math.min(w / 238, h / 476), sc = p.sc ?? 1;
+  const th = p.ang, cosT = Math.cos(th), sinT = Math.sin(th), front = cosT >= 0, half = 7 * rs, D = 3 * h, R = 38 * rs;
+  const k = Math.min(3, Math.max(1, ctx.getTransform().a)), K = 2 * k, SW = Math.ceil(w * 1.7 * k), SH = Math.ceil(h * 1.4 * k);
+  // flat picture of the face that looks at the camera
+  const fi = front ? 0 : 1; let fc = faceCv[fi]; if (!fc) fc = faceCv[fi] = document.createElement('canvas');
+  const FW = Math.ceil(w * K), FH = Math.ceil(h * K); if (fc.width !== FW) fc.width = FW; if (fc.height !== FH) fc.height = FH;
+  const keep = ctx; ctx = fc.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, FW, FH);
+  try { ctx.scale(K, K); ctx.translate(w / 2, h / 2); phoneFace(c, st, !front, w, h, rs, false); } finally { ctx = keep; }
+  if (stageCv.width !== SW) stageCv.width = SW; if (stageCv.height !== SH) stageCv.height = SH;
+  const sg = stageCv.getContext('2d'); sg.setTransform(1, 0, 0, 1, 0, 0); sg.clearRect(0, 0, SW, SH); sg.scale(k, k); sg.translate(SW / 2 / k, SH / 2 / k);
+  const proj = (x, y, z) => { const X = x * cosT + z * sinT, Zc = -x * sinT + z * cosT, f = D / (D - Zc); return [X * f, y * f]; };
+  // the rim: the body's outline drawn at depths from the far face to the near one (the far face is z = -half when the front looks at us)
+  const out = bodyOutline(w, h, R), far = front ? -half : half, near = -far, steps = 7;
+  for (let i = 0; i <= steps; i++) {
+    const z = far + (near - far) * i / steps;
+    sg.beginPath(); out.forEach(([x, y], j) => { const [X, Y] = proj(x, y, z); j ? sg.lineTo(X, Y) : sg.moveTo(X, Y); }); sg.closePath();
+    if (i === 0) { sg.shadowColor = 'rgba(0,0,0,.45)'; sg.shadowBlur = 24 * rs; sg.shadowOffsetY = 8 * rs; }
+    sg.fillStyle = i === steps ? '#2b2e35' : '#1d2025'; sg.fill(); sg.shadowColor = 'transparent';
+    if (i === steps) { sg.lineWidth = 1.5; sg.strokeStyle = '#3a3e46'; sg.stroke(); }
+  }
+  // the near face, column by column (art columns run left → right on screen for both faces; seen from behind the art is mirrored in body coordinates)
+  const z0 = near, n = Math.ceil(w);
+  const col = i => { const u = Math.min(w, i) - w / 2, x = front ? u : -u, X = x * cosT + z0 * sinT, Zc = -x * sinT + z0 * cosT, f = D / (D - Zc); return [X * f, f]; };
+  let [xl, fl] = col(0);
+  for (let i = 0; i < n; i++) {
+    const [xr, fr] = col(i + 1), f = (fl + fr) / 2, wd = xr - xl;
+    if (wd > 0.0005) sg.drawImage(fc, i * K, 0, Math.min(K, FW - i * K), FH, xl, -h / 2 * f, wd + 0.5, h * f);
+    xl = xr; fl = fr;
+  }
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(p.sway); ctx.scale(sc, sc); ctx.globalAlpha = Math.max(0, Math.min(1, p.a));
+  ctx.drawImage(stageCv, -SW / 2 / k, -SH / 2 / k, SW / k, SH / k); ctx.restore();
+}
+function phone(cx, cy, c, st) {
+  const p = st.phone; if (!p.a) return;
+  if (c.motion !== 'slide' && c.motion !== 'side' && (Math.abs(Math.sin(p.ang)) > 1e-3 || Math.cos(p.ang) < 0 || p.a < 1 || (p.sc ?? 1) < 0.9999)) return phoneSpin(cx, cy, c, st); // 'spin' (also an old saved 'rotate'): in place, front-on and full size it is the plain flat phone below
+  const L = columnLayout(c).phone, w = L.w, h = L.h, rs = Math.min(w / 238, h / 476); // rs: the corners, the inset and the speaker follow the smaller side
+  const cs = Math.cos(p.ang), back = cs < 0, sx = Math.abs(cs) < 0.035 ? 0.035 : Math.abs(cs);
+  ctx.save(); ctx.translate(cx + p.dx, cy + p.dy); ctx.rotate(p.sway);
+  ctx.transform(sx, Math.sin(p.ang) * 0.09, 0, 1, 0, 0); // the old 'side' turn: a cheap squeeze + a little shear
+  phoneFace(c, st, back, w, h, rs, true);
   ctx.restore();
 }
 /** One frame at `time` into `target` on `bg` (a colour, or null = transparent). Nothing but the config and the time decide the picture. */
@@ -397,7 +447,8 @@ function bind() {
   }
   document.querySelectorAll('.fitPic').forEach(btn => { btn.onclick = () => fitToPicture(btn.dataset.obj); });
   syncPx();
-  $('motion').value = cfg.motion === 'slide' ? 'slide' : 'rotate'; $('motion').onchange = () => { cfg.motion = $('motion').value; changed(); };
+  if (cfg.motion === 'rotate') cfg.motion = 'spin'; // the old default name: the new turn about its own axis (the old squeeze-in is 'side')
+  $('motion').value = cfg.motion === 'slide' ? 'slide' : cfg.motion === 'side' ? 'side' : 'spin'; $('motion').onchange = () => { cfg.motion = $('motion').value; changed(); };
   $('tilt').checked = cfg.tilt !== false; $('tilt').onchange = () => { cfg.tilt = $('tilt').checked; changed(); };
   for (const k of ['line1', 'line2']) { const el = $(k); el.value = cfg.title[k]; el.oninput = () => { cfg.title[k] = el.value; changed(); }; }
   for (const k of ['c1', 'c2']) hexPair(k, () => cfg.title[k], v => { cfg.title[k] = v; });
