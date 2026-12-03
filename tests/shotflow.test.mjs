@@ -23,3 +23,8 @@ test('seasons follow each other almost at once, only the last picture stays', as
   assert.ok(tl.rows[1].start - tl.rows[0].start < 7.6, 'gap between two seasons stays well under a second');
   assert.ok(tl.rows[1].end - tl.rows[1].start > tl.rows[0].end - tl.rows[0].start, 'the last season holds longer');
 });
+test('the pause between seasons is adjustable down to a hard cut', () => {
+  const ss = buildSeasons([{ label: 'a', zones }, { label: 'b', zones }]);
+  const a = timeline({ seasonSec: 7, gapSec: 0 }, ss), b = timeline({ seasonSec: 7, gapSec: 1 }, ss);
+  assert.equal(a.rows[1].start, 7); assert.equal(b.rows[1].start, 8);
+});

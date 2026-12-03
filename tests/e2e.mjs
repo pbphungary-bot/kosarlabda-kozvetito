@@ -2742,8 +2742,25 @@ try {
     assert.ok(await sp.locator('#player option').count() >= 1, 'a player is listed');
     const r = await sp.evaluate(() => { const s = window.__shotflow, ss = s.seasons(); s.seek(3); const x = document.getElementById('cv').getContext('2d').getImageData(960, 540, 1, 1).data; return { n: ss.length, att: ss.reduce((a, z) => a + z.att, 0), total: s.total(), px: [...x] }; });
     assert.ok(r.n >= 1 && r.att > 0 && r.total > 5 && r.px[3] === 255, JSON.stringify(r));
+    await sp.fill('#find', 'zzzz'); assert.equal(await sp.evaluate(() => document.querySelector('#player option').hidden), true, 'a name that does not match is hidden');
+    await sp.fill('#find', 'perl'); assert.equal(await sp.evaluate(() => document.querySelector('#player option').hidden), false, 'accent-free, case-free match');
     await sp.selectOption('#size', '1280x720'); assert.equal(await sp.evaluate(() => document.getElementById('cv').width), 1280);
     const [dl] = await Promise.all([sp.waitForEvent('download', { timeout: 20000 }), sp.click('#png')]); assert.ok(/\.png$/.test(dl.suggestedFilename()), dl.suggestedFilename());
+    await sctx.close();
+  });
+
+  await check('Shot-flow page: team mode with the club crest, and the seasons can be ticked', async () => {
+    const sctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
+    const sp = await sctx.newPage(); await sp.goto(`${URL}/graphics/shotflow.html`);
+    await sp.waitForFunction(() => window.__shotflow && window.__shotflow.ready, null, { timeout: 30000 }); await sp.evaluate(() => window.__shotflow.ready);
+    await sp.selectOption('#mode', 'team'); await sp.waitForFunction(() => window.__shotflow.seasons().length === 2 && window.__shotflow.config().photoContain, null, { timeout: 15000 });
+    assert.equal(await sp.locator('#seasons input').count(), 2, 'one tick per available season');
+    const all = await sp.evaluate(() => ({ n: window.__shotflow.seasons().length, att: window.__shotflow.seasons().reduce((a, z) => a + z.att, 0), total: window.__shotflow.total() }));
+    await sp.uncheck('#seasons input >> nth=0');
+    const one = await sp.evaluate(() => ({ n: window.__shotflow.seasons().length, att: window.__shotflow.seasons().reduce((a, z) => a + z.att, 0), total: window.__shotflow.total(), ticks: window.__shotflow.ticks() }));
+    assert.equal(one.n, 1); assert.ok(one.att < all.att && one.total < all.total && one.ticks.length === 1, JSON.stringify([all, one]));
+    await sp.click('#noSeasons'); assert.ok((await sp.textContent('#warn')).includes('legalább egy'), 'asks for at least one season');
+    await sp.click('#allSeasons'); assert.equal(await sp.evaluate(() => window.__shotflow.seasons().length), 2);
     await sctx.close();
   });
 

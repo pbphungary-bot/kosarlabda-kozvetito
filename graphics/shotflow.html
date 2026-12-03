@@ -18,14 +18,18 @@
 <h1>Dobástérkép animáció</h1>
 <small class="hint">Egy játékos összes dobása szezonról szezonra, zónák szerint (Hunbasket). A találatok zöldek, a kihagyottak pirosak; a zónák közelről kifelé játszódnak le. A pontok helye a zónán belül állandó, de nem valódi koordináta.</small>
 <div class="row">
+  <label>Mód <select id="mode"><option value="player">Játékos</option><option value="team">Csapat</option></select></label>
   <label>Liga <select id="league"><option value="men">Férfi</option><option value="women">Női</option></select></label>
-  <label>Játékos <select id="player"></select></label>
+  <label>Keresés <input type="search" id="find" placeholder="név…" style="width:130px"></label>
+  <label>Kiválasztott <select id="player"></select></label>
   <label><input type="checkbox" id="auto" checked> Csapatszín automatikusan</label>
   <label>Szín 1 <input type="color" id="c1" value="#f28c1b"></label>
   <label>Szín 2 <input type="color" id="c2" value="#1b1d2a"></label>
   <label>Mp / szezon <input type="number" id="sec" value="7" min="2" max="30" step="0.5"></label>
+  <label>Szezonváltás (mp) <input type="number" id="gap" value="0.017" min="0" max="3" step="0.001"></label>
   <label>Méret <select id="size"><option value="1920x1080">1920×1080</option><option value="1280x720">1280×720</option><option value="3840x2160">3840×2160</option><option value="1080x1920">1080×1920 (Instagram álló, 9:16)</option><option value="1080x1350">1080×1350 (Instagram 4:5)</option></select></label>
 </div>
+<div class="row"><b>Szezonok:</b> <span id="seasons" class="row" style="margin:0"></span> <button id="allSeasons" class="ghost">Mind</button> <button id="noSeasons" class="ghost">Egyik sem</button></div>
 <div class="row">
   <button id="play">Lejátszás</button>
   <input type="range" id="scrub" min="0" max="1000" value="0">
