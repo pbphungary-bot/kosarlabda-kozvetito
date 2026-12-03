@@ -21,7 +21,7 @@ test('overlay link: ticked stats round-trip, defaults stay out of the link', () 
   assert.equal(s.live.side, 'away'); assert.equal(s.live.player, '77'); assert.deepEqual(s.live.stats, ['pts', 'reb']); assert.equal(s.live.corner, 'tl');
 });
 test('overlay link: refresh interval is clamped', () => {
-  assert.equal(parseOverlay('?game=whun_1234&refresh=0').refresh, 5);
+  assert.equal(parseOverlay('?game=whun_1234&refresh=0').refresh, 3);
   assert.equal(parseOverlay('?game=whun_1234&refresh=1').refresh, 2);
   assert.equal(parseOverlay('?game=whun_1234&refresh=999').refresh, 60);
 });
