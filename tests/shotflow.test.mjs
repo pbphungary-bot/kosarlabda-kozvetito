@@ -16,5 +16,10 @@ test('the spread is stable (same input, same dots)', () => {
 test('every zone has an outline and the timeline adds up', () => {
   for (const z of ZONES) assert.ok(zonePoly(z).length >= 4);
   const ss = buildSeasons([{ label: 'a', zones }, { label: 'b', zones }]);
-  assert.equal(timeline({ seasonSec: 5, introSec: 1, holdSec: 1 }, ss).total, 14);
+  assert.equal(timeline({ seasonSec: 5, introSec: 1, holdSec: 1, endHold: 0 }, ss).total, 14);
+});
+test('seasons follow each other almost at once, only the last picture stays', async () => {
+  const ss = buildSeasons([{ label: 'a', zones }, { label: 'b', zones }]), tl = timeline({ seasonSec: 7 }, ss);
+  assert.ok(tl.rows[1].start - tl.rows[0].start < 7.6, 'gap between two seasons stays well under a second');
+  assert.ok(tl.rows[1].end - tl.rows[1].start > tl.rows[0].end - tl.rows[0].start, 'the last season holds longer');
 });

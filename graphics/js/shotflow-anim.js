@@ -35,15 +35,15 @@ export function buildSeasons(seasons, seedKey = '') {
   });
 }
 
-export const DEFAULTS = { seasonSec: 7, introSec: 0.7, holdSec: 1.4, flight: 0.62, c1: '#f28c1b', c2: '#1b1d2a', name: '', team: '', photo: null, drift: 1 };
+export const DEFAULTS = { seasonSec: 7, introSec: 0.08, holdSec: 0.22, endHold: 2.5, fade: 0.16, flight: 0.62, c1: '#f28c1b', c2: '#1b1d2a', name: '', team: '', photo: null, drift: 1 };
 export function timeline(cfg, seasons) {
-  const c = { ...DEFAULTS, ...cfg }; let t = 0; const rows = seasons.map(s => { const r = { start: t, play: t + c.introSec, end: t + c.introSec + c.seasonSec + c.holdSec }; t = r.end; return r; });
+  const c = { ...DEFAULTS, ...cfg }; let t = 0; const rows = seasons.map((s, i) => { const r = { start: t, play: t + c.introSec, end: t + c.introSec + c.seasonSec + c.holdSec + (i === seasons.length - 1 ? c.endHold : 0) }; t = r.end; return r; }); // seasons follow each other almost at once; only the film's last picture stays
   return { rows, total: t };
 }
 
 // ── camera ──
-function camera(W, H, t, drift, total) {
-  const yaw = Math.sin(t * 0.35) * 0.07 * drift, pitch = (46 + Math.sin(t * 0.23) * 2.5 * drift) * Math.PI / 180, d = 15.2 - 1.5 * Math.min(1, t / Math.max(1, total)) + Math.sin(t * 0.17) * 0.25 * drift, F = H * 1.0; // a slow push-in over the whole film
+function camera(W, H, t, drift, total, portrait) {
+  const yaw = Math.sin(t * 0.35) * 0.07 * drift, pitch = ((portrait ? 52 : 46) + Math.sin(t * 0.23) * 2.5 * drift) * Math.PI / 180, d = 15.2 - 1.5 * Math.min(1, t / Math.max(1, total)) + Math.sin(t * 0.17) * 0.25 * drift, F = portrait ? W * 0.92 : H * 1.0; // a slow push-in over the whole film
   const T = { u: 0, y: 4.4, z: 0.4 }, cp = Math.cos(pitch), sp = Math.sin(pitch);
   const C = { u: 0, y: T.y + d * cp, z: d * sp + T.z };
   return (u, y, z) => {
@@ -51,7 +51,7 @@ function camera(W, H, t, drift, total) {
     const ru = du * cy - dy * sy, ry = du * sy + dy * cy; // yaw drift around the target
     const pu = ru, py = ry + T.y - C.y, pz = z - C.z;
     const depth = -py * cp - pz * sp, up = -py * sp + pz * cp; // forward (0,-cp,-sp), up (0,-sp,cp)
-    const k = F / depth; return { x: W / 2 + pu * k, y: H * 0.6 - up * k, k };
+    const k = F / depth; return { x: W / 2 + pu * k, y: H * (portrait ? 0.5 : 0.6) - up * k, k };
   };
 }
 const mix = (a, b, f) => { const pa = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16)); return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * f).toString(16).padStart(2, '0')).join(''); };
@@ -104,15 +104,17 @@ function textImage(txt, c) {
 function poly(ctx, P, pts, z = 0) { ctx.beginPath(); pts.forEach(([u, y], i) => { const q = P(u, y, z); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }); ctx.closePath(); }
 
 export function drawFrame(ctx, W, H, cfg0, t, seasons) {
-  const cfg = { ...DEFAULTS, ...cfg0 }, tl = timeline(cfg, seasons), P = camera(W, H, t, cfg.drift, tl.total);
+  const cfg = { ...DEFAULTS, ...cfg0 }, tl = timeline(cfg, seasons), P = camera(W, H, t, cfg.drift, tl.total, H > W * 1.05);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
   let si = tl.rows.findIndex(r => t < r.end); if (si < 0) si = seasons.length - 1;
-  const S = seasons[si], row = tl.rows[si], n = S.att, tp = t - row.play, gap = cfg.seasonSec / Math.max(1, n);
+  const S = seasons[si], row = tl.rows[si], n = S.att, tp = t - row.play, gap = Math.max(0, cfg.seasonSec - cfg.flight) / Math.max(1, n); // the last shot lands exactly when the season's play time is over
   const c1 = cfg.autoColor !== false && S.brand ? S.brand : cfg.c1, c2 = cfg.c2;
-  const fadeOut = ease((t - (row.end - 0.5)) / 0.5) * (si < seasons.length - 1 ? 1 : 0), fadeIn = ease((t - row.start) / 0.5), lw = Math.max(1.5, H / 420);
+  const portrait = H > W * 1.05, hs = portrait ? W * 0.78 : H; // standing picture (Instagram): everything is sized from the width
+  const fadeOut = ease((t - (row.end - cfg.fade)) / cfg.fade) * (si < seasons.length - 1 ? 1 : 0), fadeIn = ease((t - row.start) / cfg.fade), lw = Math.max(1.5, hs / 420);
   // background
   const bg = ctx.createRadialGradient(W / 2, H * 0.35, H * 0.1, W / 2, H * 0.5, H * 0.95); bg.addColorStop(0, mix(c2, c1, 0.22)); bg.addColorStop(1, mix(c2, '#000000', 0.55));
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  drawStands(ctx, P, c1, c2, lw);
   // floor (apron behind the baseline + court)
   poly(ctx, P, [[-9, -3.6], [9, -3.6], [9, 14], [-9, 14]]); const af = ctx.createLinearGradient(0, P(0, -3.6, 0).y, 0, P(0, 14, 0).y); af.addColorStop(0, mix(c2, c1, 0.28)); af.addColorStop(1, mix(c2, c1, 0.1)); ctx.fillStyle = af; ctx.fill();
   poly(ctx, P, [[-7.5, 0], [7.5, 0], [7.5, 14], [-7.5, 14]]); const fl = ctx.createLinearGradient(0, P(0, 0, 0).y, 0, P(0, 14, 0).y); fl.addColorStop(0, mix(c2, c1, 0.5)); fl.addColorStop(1, mix(c2, '#000000', 0.25)); ctx.fillStyle = fl; ctx.fill();
@@ -153,20 +155,21 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
   // backboard, support, net, rim (drawn before the flying balls so the balls go in front)
   drawHoop(ctx, P, lw, kick);
   for (const [s, f] of flying) {
-    const dist = Math.hypot(s.u - HOOP.u, s.y - HOOP.y), apex = 0.7 + dist * 0.17, col = s.made ? '#2fe27b' : '#ff4d4d';
-    const pos = ff => { const z = 2.0 + (HOOP.z - 2.0) * ff + 4 * apex * ff * (1 - ff), mu = s.made ? 0 : (s.j - 0.5) * 0.5; return P(s.u + (HOOP.u + mu - s.u) * ff, s.y + (HOOP.y + mu * 0.6 - s.y) * ff, z); };
+    const dist = Math.hypot(s.u - HOOP.u, s.y - HOOP.y), apex = 1.0 + dist * 0.2, col = s.made ? '#2fe27b' : '#ff4d4d';
+    const pos = ff => { const z = HOOP.z * ff + 4 * apex * ff * (1 - ff)  /* every shot leaves the floor spot of its zone */, mu = s.made ? 0 : (s.j - 0.5) * 0.5; return P(s.u + (HOOP.u + mu - s.u) * ff, s.y + (HOOP.y + mu * 0.6 - s.y) * ff, z); };
     ctx.beginPath(); for (let k = 0; k <= 14; k++) { const q = pos(Math.max(0, f - 0.35) + (f - Math.max(0, f - 0.35)) * k / 14); k ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }
     ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = lw * 9; ctx.strokeStyle = rgba(col, 0.85 * (1 - fadeOut)); ctx.lineWidth = lw * 1.8; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore();
+    if (f < 0.35) { const q0 = P(s.u, s.y, 0), a0 = f / 0.35; ctx.strokeStyle = rgba(col, 0.9 * (1 - a0)); ctx.lineWidth = lw * 1.6; ctx.beginPath(); ctx.ellipse(q0.x, q0.y, (0.1 + 0.45 * a0) * q0.k, (0.1 + 0.45 * a0) * q0.k * 0.62, 0, 0, 7); ctx.stroke(); }
     const h = pos(f); ctx.save(); ctx.shadowColor = '#fff'; ctx.shadowBlur = lw * 10; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(h.x, h.y, lw * 2.1, 0, 7); ctx.fill(); ctx.restore();
   }
   if (kick > 0) { const h = P(HOOP.u, HOOP.y, HOOP.z - 0.2), gr = ctx.createRadialGradient(h.x, h.y, 0, h.x, h.y, h.k * 1.6); gr.addColorStop(0, `rgba(80,255,150,${0.55 * kick})`); gr.addColorStop(1, 'rgba(80,255,150,0)'); ctx.fillStyle = gr; ctx.fillRect(h.x - h.k * 1.6, h.y - h.k * 1.6, h.k * 3.2, h.k * 3.2); }
-  const vg = ctx.createRadialGradient(W / 2, H * 0.52, H * 0.45, W / 2, H * 0.52, H * 1.05); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.5)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  const vg = ctx.createRadialGradient(W / 2, H * 0.52, Math.min(H, W) * 0.45, W / 2, H * 0.52, Math.max(H, W) * 0.95); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.5)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   // header
-  const m = Math.round(H * 0.045), big = Math.round(H * 0.085), mid = Math.round(H * 0.04), F = `"League Gothic Studio Italic", sans-serif`;
+  const m = Math.round(hs * 0.045), big = Math.round(hs * 0.085), mid = Math.round(hs * 0.04), F = `"League Gothic Studio Italic", sans-serif`;
   ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#fff';
-  const px = m + (cfg.photo ? Math.round(H * 0.15) + m * 0.6 : 0);
-  if (cfg.photo) { const r = Math.round(H * 0.075); ctx.save(); ctx.beginPath(); ctx.arc(m + r, m + r, r, 0, 7); ctx.clip(); try { ctx.drawImage(cfg.photo, m, m, r * 2, r * 2); } catch (e) { /* not ready */ } ctx.restore(); ctx.strokeStyle = c1; ctx.lineWidth = lw * 2; ctx.beginPath(); ctx.arc(m + r, m + r, r, 0, 7); ctx.stroke(); }
-  ctx.font = `italic ${big}px ${F}`; ctx.fillText((cfg.name || '').toUpperCase(), px, m + big * 0.85);
+  const px = m + (cfg.photo ? Math.round(hs * 0.15) + m * 0.6 : 0);
+  if (cfg.photo) { const r = Math.round(hs * 0.075); ctx.save(); ctx.beginPath(); ctx.arc(m + r, m + r, r, 0, 7); ctx.clip(); try { ctx.drawImage(cfg.photo, m, m, r * 2, r * 2); } catch (e) { /* not ready */ } ctx.restore(); ctx.strokeStyle = c1; ctx.lineWidth = lw * 2; ctx.beginPath(); ctx.arc(m + r, m + r, r, 0, 7); ctx.stroke(); }
+  { const nm = (cfg.name || '').toUpperCase(), maxW = (portrait ? W - m - px - hs * 0.62 : W * 0.37 - px - m * 0.5); let fz = big; ctx.font = `italic ${fz}px ${F}`; const w0 = ctx.measureText(nm).width; if (w0 > maxW) { fz = Math.floor(fz * maxW / w0); ctx.font = `italic ${fz}px ${F}`; } ctx.fillText(nm, px, m + big * 0.85); }
   ctx.font = `italic ${mid}px ${F}`; ctx.fillStyle = rgba('#ffffff', 0.8); ctx.globalAlpha = fadeIn; ctx.fillText((S.team || '').toUpperCase(), px, m + big * 0.85 + mid * 1.15); ctx.globalAlpha = 1;
   ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.globalAlpha = fadeIn; ctx.font = `italic ${Math.round(big * 1.35)}px ${F}`; ctx.fillText(S.label, W - m, m + big * 1.1);
   ctx.font = `italic ${mid * 1.15}px ${F}`; ctx.fillStyle = rgba('#ffffff', 0.9);
@@ -174,7 +177,7 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
   const cm = seasons.slice(0, si).reduce((a, x) => a + x.made, 0) + madeNow, ca = seasons.slice(0, si).reduce((a, x) => a + x.att, 0) + attNow; // all shots so far over the seasons
   ctx.globalAlpha = 1;
   // meter between the player and the season: slanted glass bar, green = made, red = missed, a badge with the percentage slides along the seam
-  { const x0 = W * 0.37, x1 = W * 0.72, bw = x1 - x0, bh = Math.round(H * 0.05), y = m + big * 0.72, sk = bh * 0.45, share = ca ? cm / ca : 0.5; // the meter counts ALL shots over the seasons played so far
+  { const bh = Math.round(hs * 0.05), x0 = portrait ? W * 0.09 : W * 0.37, x1 = portrait ? W * 0.86 : W * 0.72, bw = x1 - x0, y = portrait ? m + Math.round(hs * 0.15) + bh * 2.9 : m + big * 0.72, sk = bh * 0.45, share = ca ? cm / ca : 0.5; // the meter counts ALL shots over the seasons played so far
     const body = (xa, xb) => { ctx.beginPath(); ctx.moveTo(xa + sk, y - bh / 2); ctx.lineTo(xb + sk, y - bh / 2); ctx.lineTo(xb, y + bh / 2); ctx.lineTo(xa, y + bh / 2); ctx.closePath(); };
     ctx.globalAlpha = fadeIn; ctx.textAlign = 'center';
     body(x0, x1); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = lw * 1.4; ctx.stroke();
@@ -202,18 +205,45 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
     ctx.textAlign = 'right'; ctx.fillStyle = '#ff6b6b'; ctx.fillText(String(ca - cm), x1, y + bh * 1.75);
     ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = `italic ${Math.round(mid * 1.05)}px ${F}`; ctx.fillText(`ÖSSZESEN  ${ca}`, (x0 + x1) / 2, y + bh * 1.7);
     ctx.textAlign = 'left'; ctx.globalAlpha = 1; }
-  // every season's shooting on the right (past = final, current = live, coming = dashes)
-  { const y0 = m + big * 1.1 + mid * 2.5, avail = H * 0.9 - y0, rh = Math.min(H * 0.04, avail / Math.max(1, seasons.length)), fs = rh * 0.74, pw = fs * 9.8, x1 = W - m, x0 = x1 - pw;
-    ctx.fillStyle = 'rgba(0,0,0,.32)'; ctx.fillRect(x0 - rh * 0.4, y0 - rh * 0.3, pw + rh * 0.8, rh * seasons.length + rh * 0.5);
-    seasons.forEach((sx, i) => { const yy = y0 + i * rh, cur = i === si, done = i < si, ma = cur ? madeNow : sx.made, at = cur ? attNow : sx.att, show = done || cur;
-      if (cur) { ctx.fillStyle = rgba(c1, 0.55); ctx.fillRect(x0 - rh * 0.4, yy - rh * 0.05, pw + rh * 0.8, rh); }
-      ctx.font = `italic ${fs}px ${F}`; ctx.globalAlpha = show ? 1 : 0.4; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(sx.label.slice(0, 4) + '/' + sx.label.slice(7), x0, yy + rh * 0.78);
+  // every season's shooting (past = final, current = live, coming = dashes): a column on the right, or at the bottom of a standing picture
+  { const cols = portrait ? (seasons.length > 14 ? 3 : seasons.length > 7 ? 2 : 1) : 1, per = Math.ceil(seasons.length / cols);
+    const y0 = portrait ? 0 : m + big * 1.1 + mid * 2.5, avail = portrait ? hs * 0.5 : H * 0.9 - y0, rh = Math.min(hs * (portrait ? 0.05 : 0.04), avail / Math.max(1, per)), fs = rh * 0.74, pw = fs * 9.8;
+    const gapc = fs * 1.6, totW = cols * pw + (cols - 1) * gapc, yTop = portrait ? H - m - mid * 2.6 - per * rh : y0, xLeft = portrait ? (W - totW) / 2 : W - m - pw;
+    ctx.fillStyle = 'rgba(0,0,0,.32)'; for (let c = 0; c < cols; c++) { const rowsC = Math.min(per, seasons.length - c * per), xc = xLeft + c * (pw + gapc); ctx.fillRect(xc - rh * 0.4, yTop - rh * 0.3, pw + rh * 0.8, rh * rowsC + rh * 0.5); }
+    seasons.forEach((sx, i) => { const c = Math.floor(i / per), xc = xLeft + c * (pw + gapc), x1 = xc + pw, yy = yTop + (i % per) * rh, cur = i === si, done = i < si, ma = cur ? madeNow : sx.made, at = cur ? attNow : sx.att, show = done || cur;
+      if (cur) { ctx.fillStyle = rgba(c1, 0.55); ctx.fillRect(xc - rh * 0.4, yy - rh * 0.05, pw + rh * 0.8, rh); }
+      ctx.font = `italic ${fs}px ${F}`; ctx.globalAlpha = show ? 1 : 0.4; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(sx.label.slice(0, 4) + '/' + sx.label.slice(7), xc, yy + rh * 0.78);
       ctx.textAlign = 'right'; ctx.fillText(show && at ? `${(ma / at * 100).toFixed(1)}%` : '–', x1, yy + rh * 0.78); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillText(show ? `${ma} / ${at}` : '', x1 - fs * 3.3, yy + rh * 0.78); ctx.globalAlpha = 1; });
     ctx.textAlign = 'left'; }
   // legend + zone caption
   ctx.textAlign = 'left'; ctx.font = `italic ${Math.round(mid * 0.8)}px ${F}`;
-  ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillText('ZÓNÁK SZERINT', W - m, H - m - mid * 0.85); ctx.fillText('FORRÁS: HUNBASKET.HU', W - m, H - m);
+  ctx.textAlign = portrait ? 'center' : 'right'; ctx.fillStyle = 'rgba(255,255,255,.6)'; const cx = portrait ? W / 2 : W - m; ctx.fillText('ZÓNÁK SZERINT', cx, H - m - mid * 0.85); ctx.fillText('FORRÁS: HUNBASKET.HU', cx, H - m);
   ctx.textAlign = 'left';
+}
+
+/** Solid seating bowl round the court (no spectators): stepped rows of seat blocks behind the baseline and along both sidelines, with a team-coloured advertising wall. */
+function drawStands(ctx, P, c1, c2, lw) {
+  const ROWS = 7, DEP = 0.9, RISE = 0.4, EDGE = 9, BACK = -3.6, Y1 = 17, SEAT = 0.56;
+  const quad = (pts, fill) => { ctx.beginPath(); pts.forEach(([u, y, z], i) => { const q = P(u, y, z); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); };
+  const tone = (k, j) => { const sec = Math.floor(j / 8) % 2, f = 1 - k / (ROWS + 2); return sec ? mix(mix(c2, '#000000', 0.5), c1, 0.09 * f + 0.02) : mix(c2, '#000000', 0.5 + 0.35 * (1 - f)); };
+  const dark = k => mix(c2, '#000000', 0.75 + 0.2 * (k / ROWS));
+  const stand = (side) => { // side: 'L', 'R' (sidelines) or 'B' (behind the baseline)
+    for (let k = ROWS - 1; k >= 0; k--) {
+      const z0 = 0.5 + k * RISE, z1 = z0 + RISE, d0 = k * DEP, d1 = d0 + DEP;
+      if (side === 'B') {
+        const ya = BACK - d0, yb = BACK - d1, uMax = EDGE + ROWS * DEP;
+        quad([[-uMax, ya, z0 - RISE], [uMax, ya, z0 - RISE], [uMax, ya, z0], [-uMax, ya, z0]], dark(k)); // riser (faces the court)
+        for (let j = 0, u = -uMax; u < uMax - 0.01; j++, u += SEAT) quad([[u, ya, z0], [Math.min(uMax, u + SEAT - 0.05), ya, z0], [Math.min(uMax, u + SEAT - 0.05), yb, z0 + 0.04], [u, yb, z0 + 0.04]], tone(k, j));
+      } else {
+        const sg = side === 'L' ? -1 : 1, ua = sg * (EDGE + d0), ub = sg * (EDGE + d1), yMin = BACK - ROWS * DEP;
+        quad([[ua, yMin, z0 - RISE], [ua, Y1, z0 - RISE], [ua, Y1, z0], [ua, yMin, z0]], dark(k));
+        for (let j = 0, y = yMin; y < Y1 - 0.01; j++, y += SEAT) quad([[ua, y, z0], [ua, Math.min(Y1, y + SEAT - 0.05), z0], [ub, Math.min(Y1, y + SEAT - 0.05), z0 + 0.04], [ub, y, z0 + 0.04]], tone(k, j));
+      }
+    }
+  };
+  stand('B'); stand('L'); stand('R');
+  // advertising wall round the court, in the club colour
+  for (const [a, b] of [[[-EDGE, BACK, 0], [-EDGE, Y1, 0]], [[EDGE, BACK, 0], [EDGE, Y1, 0]], [[-EDGE, BACK, 0], [EDGE, BACK, 0]]]) quad([a, b, [b[0], b[1], 0.55], [a[0], a[1], 0.55]], mix(c2, c1, 0.55));
 }
 
 function drawHoop(ctx, P, lw, kick) {
