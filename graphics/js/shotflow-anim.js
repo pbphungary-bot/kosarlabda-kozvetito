@@ -168,9 +168,9 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
   ctx.font = `italic ${mid}px ${F}`; ctx.fillStyle = rgba('#ffffff', 0.8); ctx.globalAlpha = fadeIn; ctx.fillText((S.team || '').toUpperCase(), px, m + big * 0.85 + mid * 1.15); ctx.globalAlpha = 1;
   ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.globalAlpha = fadeIn; ctx.font = `italic ${Math.round(big * 1.35)}px ${F}`; ctx.fillText(S.label, W - m, m + big * 1.1);
   ctx.font = `italic ${mid * 1.15}px ${F}`; ctx.fillStyle = rgba('#ffffff', 0.9);
-  ctx.fillText(`${madeNow} / ${attNow}  ·  ${attNow ? (madeNow / attNow * 100).toFixed(1) + '%' : '–'}`, W - m, m + big * 1.1 + mid * 1.5);
+  ctx.fillText(`${madeNow} / ${attNow}  ·  ${attNow ? (madeNow / attNow * 100).toFixed(1) + '%' : '–'}`, W - m, m + big * 1.1 + mid * 1.5); // the season's own count, under the year
   const cm = seasons.slice(0, si).reduce((a, x) => a + x.made, 0) + madeNow, ca = seasons.slice(0, si).reduce((a, x) => a + x.att, 0) + attNow; // all shots so far over the seasons
-  ctx.font = `italic ${mid * 0.9}px ${F}`; ctx.fillStyle = rgba('#ffffff', 0.7); ctx.fillText(`ÖSSZESEN  ${cm} / ${ca}  ·  ${ca ? (cm / ca * 100).toFixed(1) + '%' : '–'}`, W - m, m + big * 1.1 + mid * 2.65); ctx.globalAlpha = 1;
+  ctx.globalAlpha = 1;
   // meter between the player and the season: slanted glass bar, green = made, red = missed, a badge with the percentage slides along the seam
   { const x0 = W * 0.37, x1 = W * 0.72, bw = x1 - x0, bh = Math.round(H * 0.05), y = m + big * 0.72, sk = bh * 0.45, share = ca ? cm / ca : 0.5; // the meter counts ALL shots over the seasons played so far
     const body = (xa, xb) => { ctx.beginPath(); ctx.moveTo(xa + sk, y - bh / 2); ctx.lineTo(xb + sk, y - bh / 2); ctx.lineTo(xb, y + bh / 2); ctx.lineTo(xa, y + bh / 2); ctx.closePath(); };
@@ -193,7 +193,19 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
       ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = bh * 0.4; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(bx - bwid / 2 + sk * 0.4, by); ctx.lineTo(bx + bwid / 2 + sk * 0.4, by); ctx.lineTo(bx + bwid / 2 - sk * 0.4, by + bhgt); ctx.lineTo(bx + bhgt * 0.0 + 0.2 * bwid, by + bhgt); ctx.lineTo(mx + sk / 2, by + bhgt + bh * 0.3); ctx.lineTo(bx - 0.2 * bwid, by + bhgt); ctx.lineTo(bx - bwid / 2 - sk * 0.4, by + bhgt); ctx.closePath(); ctx.fill(); ctx.restore();
       ctx.fillStyle = '#10131c'; ctx.font = `italic ${Math.round(bhgt * 0.9)}px ${F}`; ctx.fillText((share * 100).toFixed(1) + '%', bx, by + bhgt * 0.8);
     } else { ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.font = `italic ${Math.round(bh * 0.8)}px ${F}`; ctx.fillText('–', (x0 + x1) / 2, y + bh * 0.28); }
+    // career under the bar: made (green) · ÖSSZESEN made/attempted · missed (red)
+    ctx.font = `italic ${Math.round(mid * 1.5)}px ${F}`; ctx.textAlign = 'left'; ctx.fillStyle = '#2fe27b'; ctx.fillText(String(cm), x0, y + bh * 1.75);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#ff6b6b'; ctx.fillText(String(ca - cm), x1, y + bh * 1.75);
+    ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = `italic ${Math.round(mid * 1.05)}px ${F}`; ctx.fillText(`ÖSSZESEN  ${cm} / ${ca}`, (x0 + x1) / 2, y + bh * 1.7);
     ctx.textAlign = 'left'; ctx.globalAlpha = 1; }
+  // every season's shooting on the right (past = final, current = live, coming = dashes)
+  { const y0 = m + big * 1.1 + mid * 2.5, avail = H * 0.9 - y0, rh = Math.min(H * 0.04, avail / Math.max(1, seasons.length)), fs = rh * 0.74, pw = W * 0.22, x1 = W - m, x0 = x1 - pw;
+    ctx.fillStyle = 'rgba(0,0,0,.32)'; ctx.fillRect(x0 - rh * 0.4, y0 - rh * 0.3, pw + rh * 0.8, rh * seasons.length + rh * 0.5);
+    seasons.forEach((sx, i) => { const yy = y0 + i * rh, cur = i === si, done = i < si, ma = cur ? madeNow : sx.made, at = cur ? attNow : sx.att, show = done || cur;
+      if (cur) { ctx.fillStyle = rgba(c1, 0.55); ctx.fillRect(x0 - rh * 0.4, yy - rh * 0.05, pw + rh * 0.8, rh); }
+      ctx.font = `italic ${fs}px ${F}`; ctx.globalAlpha = show ? 1 : 0.4; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(sx.label.slice(0, 4) + '/' + sx.label.slice(7), x0, yy + rh * 0.78);
+      ctx.textAlign = 'right'; ctx.fillText(show && at ? `${(ma / at * 100).toFixed(1)}%` : '–', x1, yy + rh * 0.78); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillText(show ? `${ma} / ${at}` : '', x1 - fs * 3.6, yy + rh * 0.78); ctx.globalAlpha = 1; });
+    ctx.textAlign = 'left'; }
   // legend + zone caption
   ctx.textAlign = 'left'; ctx.font = `italic ${Math.round(mid * 0.8)}px ${F}`;
   [['#2fe27b', 'BEDOBOTT'], ['#ff4d4d', 'KIHAGYOTT']].forEach(([c, tx], i) => { const x = m + i * mid * 5.4, y = H - m; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + mid * 0.3, y - mid * 0.3, mid * 0.28, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillText(tx, x + mid * 0.8, y); });
