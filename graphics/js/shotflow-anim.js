@@ -155,10 +155,11 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
   // backboard, support, net, rim (drawn before the flying balls so the balls go in front)
   drawHoop(ctx, P, lw, kick);
   for (const [s, f] of flying) {
-    const dist = Math.hypot(s.u - HOOP.u, s.y - HOOP.y), apex = 0.7 + dist * 0.17, col = s.made ? '#2fe27b' : '#ff4d4d';
-    const pos = ff => { const z = 2.0 + (HOOP.z - 2.0) * ff + 4 * apex * ff * (1 - ff), mu = s.made ? 0 : (s.j - 0.5) * 0.5; return P(s.u + (HOOP.u + mu - s.u) * ff, s.y + (HOOP.y + mu * 0.6 - s.y) * ff, z); };
+    const dist = Math.hypot(s.u - HOOP.u, s.y - HOOP.y), apex = 1.0 + dist * 0.2, col = s.made ? '#2fe27b' : '#ff4d4d';
+    const pos = ff => { const z = HOOP.z * ff + 4 * apex * ff * (1 - ff)  /* every shot leaves the floor spot of its zone */, mu = s.made ? 0 : (s.j - 0.5) * 0.5; return P(s.u + (HOOP.u + mu - s.u) * ff, s.y + (HOOP.y + mu * 0.6 - s.y) * ff, z); };
     ctx.beginPath(); for (let k = 0; k <= 14; k++) { const q = pos(Math.max(0, f - 0.35) + (f - Math.max(0, f - 0.35)) * k / 14); k ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }
     ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = lw * 9; ctx.strokeStyle = rgba(col, 0.85 * (1 - fadeOut)); ctx.lineWidth = lw * 1.8; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore();
+    if (f < 0.35) { const q0 = P(s.u, s.y, 0), a0 = f / 0.35; ctx.strokeStyle = rgba(col, 0.9 * (1 - a0)); ctx.lineWidth = lw * 1.6; ctx.beginPath(); ctx.ellipse(q0.x, q0.y, (0.1 + 0.45 * a0) * q0.k, (0.1 + 0.45 * a0) * q0.k * 0.62, 0, 0, 7); ctx.stroke(); }
     const h = pos(f); ctx.save(); ctx.shadowColor = '#fff'; ctx.shadowBlur = lw * 10; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(h.x, h.y, lw * 2.1, 0, 7); ctx.fill(); ctx.restore();
   }
   if (kick > 0) { const h = P(HOOP.u, HOOP.y, HOOP.z - 0.2), gr = ctx.createRadialGradient(h.x, h.y, 0, h.x, h.y, h.k * 1.6); gr.addColorStop(0, `rgba(80,255,150,${0.55 * kick})`); gr.addColorStop(1, 'rgba(80,255,150,0)'); ctx.fillStyle = gr; ctx.fillRect(h.x - h.k * 1.6, h.y - h.k * 1.6, h.k * 3.2, h.k * 3.2); }
