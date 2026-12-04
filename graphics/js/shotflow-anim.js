@@ -250,6 +250,8 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
   { const bh = Math.round(hs * 0.05), x0 = portrait ? W * 0.09 : W * 0.37, x1 = portrait ? W * 0.86 : W * 0.68, bw = x1 - x0, y = portrait ? m + Math.round(hs * 0.15) + bh * 2.9 : m + big * 0.72, sk = bh * 0.45, share = ca ? cm / ca : 0.5; // the meter counts ALL shots over the seasons played so far
     const body = (xa, xb) => { ctx.beginPath(); ctx.moveTo(xa + sk, y - bh / 2); ctx.lineTo(xb + sk, y - bh / 2); ctx.lineTo(xb, y + bh / 2); ctx.lineTo(xa, y + bh / 2); ctx.closePath(); };
     ctx.globalAlpha = fadeIn; ctx.textAlign = 'center';
+    { const OFF = 20000; ctx.save(); ctx.fillStyle = '#000'; ctx.shadowColor = 'rgba(0,0,0,.85)'; ctx.shadowBlur = bh * 2.4; ctx.shadowOffsetX = OFF; for (let k = 0; k < 2; k++) ctx.fillRect(x0 - bh * 0.5 - OFF, y - bh * 1.35, bw + sk + bh, bh * 3.45); ctx.restore(); } // a soft dark cloud only (the shape itself is cast off-screen), no board
+    ctx.shadowColor = 'rgba(0,0,0,.92)'; ctx.shadowBlur = bh * 0.75; ctx.shadowOffsetY = bh * 0.12; // a soft dark shadow lifts the meter (labels, bar, counts) off the background
     body(x0, x1); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = lw * 1.4; ctx.stroke();
     const mx = x0 + bw * share; // the seam
     if (ca) {
@@ -274,7 +276,7 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
     ctx.font = `italic ${Math.round(mid * 1.5)}px ${F}`; ctx.textAlign = 'left'; ctx.fillStyle = '#2fe27b'; ctx.fillText(String(cm), x0, y + bh * 1.75);
     ctx.textAlign = 'right'; ctx.fillStyle = '#ff6b6b'; ctx.fillText(String(ca - cm), x1, y + bh * 1.75);
     ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = `italic ${Math.round(mid * 1.05)}px ${F}`; ctx.fillText(`ÖSSZESEN  ${ca}`, (x0 + x1) / 2, y + bh * 1.7);
-    ctx.textAlign = 'left'; ctx.globalAlpha = 1; }
+    ctx.shadowColor = 'rgba(0,0,0,0)'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.textAlign = 'left'; ctx.globalAlpha = 1; }
   const ZT = cfg.allComps ? 'ZÓNÁK SZERINT (ALAPSZAKASZ, PLAYOFF, KUPA)' : 'ZÓNÁK SZERINT'; // a player's zone numbers count every series of the season
   // every season's shooting (past = final, current = live, coming = dashes): a column on the right, or at the bottom of a standing picture
   { const cols = portrait ? (seasons.length > 14 ? 3 : seasons.length > 7 ? 2 : 1) : 1, per = Math.ceil(seasons.length / cols);
