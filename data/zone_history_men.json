@@ -128329,8 +128329,168 @@
     "2021/2022": "Körmend",
     "2024/2025": "Sopron KC"
    }
+  },
+  "A405362": {
+   "name": "THOMPSON Joshua Chandler",
+   "seasons": {
+    "2025/2026": [
+     {
+      "zone": "Gyűrű",
+      "made": 93,
+      "att": 150
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 10,
+      "att": 17
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 9,
+      "att": 24
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 7,
+      "att": 19
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 1,
+      "att": 4
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 4,
+      "att": 9
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 0,
+      "att": 3
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 3,
+      "att": 10
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 4,
+      "att": 14
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 20,
+      "att": 56
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 12,
+      "att": 28
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 14,
+      "att": 63
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 5,
+      "att": 21
+     }
+    ]
+   },
+   "teams": {
+    "2025/2026": "Sopron KC"
+   }
+  },
+  "A53787": {
+   "name": "NELSON Luke Isaiah",
+   "seasons": {
+    "2025/2026": [
+     {
+      "zone": "Gyűrű",
+      "made": 35,
+      "att": 58
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 1,
+      "att": 5
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 0,
+      "att": 2
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 3,
+      "att": 6
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 1,
+      "att": 3
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 3,
+      "att": 4
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 0,
+      "att": 1
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 2,
+      "att": 7
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 6,
+      "att": 8
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 9,
+      "att": 35
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 7,
+      "att": 21
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 18,
+      "att": 51
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 2,
+      "att": 7
+     }
+    ]
+   },
+   "teams": {
+    "2025/2026": "Sopron KC"
+   }
   }
  },
- "updated_at": "2026-12-04T01:07:37Z",
+ "updated_at": "2026-12-04T01:07:54Z",
  "source": "hunbasket.hu"
 }
