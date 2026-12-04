@@ -3,7 +3,7 @@ import { loadFonts } from './engine.js';
 import { historyClubId, club, logoKeyFor } from './clubs.js';
 import { buildSeasons, drawFrame, timeline } from './shotflow-anim.js';
 const $ = id => document.getElementById(id), cv = $('cv'), ctx = cv.getContext('2d');
-let hist = null, seasons = [], cfg = {}, t = 0, playing = false, last = 0, photo = null, busy = false, ownPhoto = null, origPhoto = null;
+let partners = [], partnersAll = [], hist = null, seasons = [], cfg = {}, t = 0, playing = false, last = 0, photo = null, busy = false, ownPhoto = null, origPhoto = null;
 const q = new URLSearchParams(location.search), FPS = 60;
 const img = src => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
 const total = () => timeline(cfg, seasons).total;
@@ -31,7 +31,21 @@ async function pick() {
   }
   const ph = team ? crest : await img(`players/${id}.webp`); if (my !== pickSeq) return; // a newer pick started meanwhile
   rows = all; ticks = new Set(rows.map(r => r.label)); origPhoto = ph; ownPhoto = team ? null : await loadOwn(id); if (my !== pickSeq) return; photo = ownPhoto && $('photoSrc').value === 'mine' ? ownPhoto : ph;
-  cfg = { name: team ? p.disp : p.name, photo, photoContain: team, allComps: !team }; showPhotoBox(team); renderTicks(); applySeasons(true);
+  cfg = { name: team ? p.disp : p.name, photo, photoContain: team, allComps: !team, partners }; showPhotoBox(team); renderTicks(); applySeasons(true);
+}
+/** Hunbasket partner logos on the LED boards: each one can be ticked off (kept in this browser). */
+function isDark(im) { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 32, 32); let sum = 0, w = 0; const d = x.getImageData(0, 0, 32, 32).data; for (let i = 0; i < d.length; i += 4) { const a = d[i + 3] / 255; if (a > 0.3) { sum += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255 * a; w += a; } } return w > 0 && sum / w < 0.5; }
+const offKey = 'shotflow.partners.off';
+function partnersOff() { try { return new Set(JSON.parse(localStorage.getItem(offKey) || '[]')); } catch (e) { return new Set(); } }
+function applyPartners() { const off = partnersOff(); partners = partnersAll.filter(p => !off.has(p.name)); cfg.partners = partners; }
+function initPartners() {
+  $('partnerList').innerHTML = partnersAll.map(p => `<label class="chk"><input type="checkbox" data-n="${p.name.replace(/"/g, '&quot;')}"> ${p.name}</label>`).join('') + ' <button type="button" id="partnersAll">Mind</button> <button type="button" id="partnersNone">Egyik sem</button>';
+  const off = partnersOff(); $('partnerList').querySelectorAll('input[data-n]').forEach(cb => { cb.checked = !off.has(cb.dataset.n); });
+  const save = () => { const offNow = [...$('partnerList').querySelectorAll('input[data-n]')].filter(c => !c.checked).map(c => c.dataset.n); try { localStorage.setItem(offKey, JSON.stringify(offNow)); } catch (e) { /* storage blocked */ } applyPartners(); frame(); };
+  $('partnerList').onchange = save;
+  $('partnersAll').onclick = () => { $('partnerList').querySelectorAll('input[data-n]').forEach(c => { c.checked = true; }); save(); };
+  $('partnersNone').onclick = () => { $('partnerList').querySelectorAll('input[data-n]').forEach(c => { c.checked = false; }); save(); };
+  partners = partnersAll.filter(p => !off.has(p.name));
 }
 /** Own player photo (player mode): kept in THIS browser only (never uploaded anywhere, the repo is public), one per player; a switch picks the original or the uploaded one. */
 const ownKey = id => `shotflow.photo.${$('league').value}.${id}`;
@@ -64,7 +78,7 @@ $('seasons').onchange = e => { const l = e.target.dataset.s; if (!l) return; e.t
 $('allSeasons').onclick = () => { ticks = new Set(rows.map(r => r.label)); renderTicks(); applySeasons(false); };
 $('noSeasons').onclick = () => { ticks = new Set(); renderTicks(); applySeasons(false); };
 function size() { const [w, h] = $('size').value.split('x').map(Number); return { w, h }; }
-function sync() { Object.assign(cfg, { c1: $('c1').value, c2: $('c2').value, autoColor: $('auto').checked, heat: $('heat').checked, drone: $('drone').checked, droneAmt: $('droneAmt').value === '' ? 1 : +$('droneAmt').value, seasonSec: +$('sec').value || 7, gapSec: $('gap').value === '' ? 0.017 : +$('gap').value }); }
+function sync() { Object.assign(cfg, { c1: $('c1').value, c2: $('c2').value, autoColor: $('auto').checked, heat: $('heat').checked, drone: $('drone').checked, boards: $('boards').checked, droneAmt: $('droneAmt').value === '' ? 1 : +$('droneAmt').value, seasonSec: +$('sec').value || 7, gapSec: $('gap').value === '' ? 0.017 : +$('gap').value }); }
 function frame() {
   if (!seasons.length) return; const tt = total();
   drawFrame(ctx, cv.width, cv.height, cfg, Math.min(t, tt - 0.0001), seasons);
@@ -77,7 +91,7 @@ $('scrub').oninput = () => { playing = false; $('play').textContent = 'Lejátsz�
 const fold = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 $('find').oninput = () => { const f = fold($('find').value.trim()); let first = null; for (const o of $('player').options) { o.hidden = !!f && !fold(o.textContent).includes(f); if (!o.hidden && !first) first = o; } if (first && $('player').selectedOptions[0]?.hidden) { $('player').value = first.value; pick(); } };
 $('player').onchange = pick; $('league').onchange = load; $('mode').onchange = load; $('size').onchange = () => { const s = size(); cv.width = s.w; cv.height = s.h; frame(); };
-for (const id of ['c1', 'c2', 'sec', 'auto', 'gap', 'heat', 'drone', 'droneAmt']) $(id).oninput = () => { sync(); frame(); };
+for (const id of ['c1', 'c2', 'sec', 'auto', 'gap', 'heat', 'drone', 'droneAmt', 'boards']) $(id).oninput = () => { sync(); frame(); };
 
 // ───────────── export ─────────────
 async function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
@@ -122,6 +136,8 @@ $('mp4').onclick = () => run('mp4'); $('webm').onclick = () => run('webm'); $('p
 
 (async () => {
   try { await loadFonts('fonts/'); } catch (e) { /* falls back to a system font */ }
+  try { const pj = await (await fetch('assets/partners/partners.json')).json(); partnersAll = (await Promise.all(pj.partners.map(async p => ({ ...p, img: await img('assets/partners/' + p.file) })))).filter(p => p.img); partnersAll.forEach(p => { p.dark = isDark(p.img); }); } catch (e) { partnersAll = []; } // Hunbasket partner logos for the LED boards
+  initPartners();
   window.__shotflow = { seek(x) { playing = false; sync(); t = x; frame(); }, total, config: () => cfg, seasons: () => seasons, ticks: () => [...ticks], mp4: () => exportMp4(), ready: null };
   window.__shotflow.ready = load();
 })();

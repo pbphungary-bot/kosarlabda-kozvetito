@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse
 sys.path.insert(0, str(Path(__file__).parent))
 from update_player_pages import get  # noqa: E402
-from PIL import Image  # noqa: E402
+from PIL import Image, ImageDraw  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'graphics' / 'assets' / 'partners'
@@ -20,13 +20,17 @@ def fetch_bytes(url):
         return r.read()
 
 
+LABELS = {'Hunbasket': 'Hunbasket', 'tippmixpro.hu': 'Tippmix Pro', 'wing.hu': 'Wing', 'kh.hu': 'K&H', 'snickersmagyarorszag': 'Snickers', 'erstebank.hu': 'Erste Bank', 'leier.eu': 'Leier', 'volkswagen.hu': 'Volkswagen', 'ursa.hu': 'URSA', 'teva.hu': 'Teva', 'market.hu': 'Market', 'lakeside.accenthotels.com': 'Lakeside (Accent Hotels)', 'mol.hu': 'MOL', 'vantagetowers.com': 'Vantage Towers', 'cib.hu': 'CIB', 'totisport.hu': 'Totisport', 'masusz.hu': 'masusz.hu', 'sportmerchandise.hu': 'Sport Merchandise', 'telekom.hu': 'Telekom'}  # display names for the tick list
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     html = get(BASE)
     seg = html[html.find('home-logos'):][:30000]
     found = [('Hunbasket', BASE, urljoin(BASE, '/img/hunbaskettv_logo_2.png'))]
     for m in re.finditer(r'<a[^>]*href="([^"]*)"[^>]*>\s*<img[^>]*src="([^"]*sponsors[^"]*)"', seg):
-        host = urlparse(m.group(1)).netloc.replace('www.', '') or m.group(1)
+        u = urlparse(m.group(1)); host = u.netloc.replace('www.', '') or m.group(1)
+        if host == 'facebook.com': host = u.path.strip('/').split('/')[-1] or host  # a partner that only has a Facebook page (Snickers)
         found.append((host, m.group(1), urljoin(BASE, m.group(2))))
     out = []
     for i, (name, link, src) in enumerate(found):
@@ -34,12 +38,16 @@ def main():
             im = Image.open(io.BytesIO(fetch_bytes(src))).convert('RGBA')
         except Exception as e:
             print('skip', name, e); continue
+        for corner in ((0, 0), (im.width - 1, 0), (0, im.height - 1), (im.width - 1, im.height - 1)):  # a logo on an opaque white background: the white that touches the border becomes transparent (the LED boards are black)
+            r, g, b, al = im.getpixel(corner)
+            if al > 250 and min(r, g, b) > 235:
+                ImageDraw.floodfill(im, corner, (0, 0, 0, 0), thresh=40)
         bbox = im.getchannel('A').getbbox() or (0, 0) + im.size
         im = im.crop(bbox)  # trim the empty margin
         k = min(1, 480 / max(im.size)); im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
         fn = f'{i:02d}-{re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")}.png'
         im.save(OUT / fn, optimize=True)
-        out.append({'name': name, 'link': link, 'file': fn, 'w': im.width, 'h': im.height})
+        out.append({'name': LABELS.get(name, name), 'link': link, 'file': fn, 'w': im.width, 'h': im.height})
         print(fn, im.size)
     (OUT / 'partners.json').write_text(json.dumps({'source': BASE, 'partners': out}, ensure_ascii=False, indent=1), encoding='utf-8')
 

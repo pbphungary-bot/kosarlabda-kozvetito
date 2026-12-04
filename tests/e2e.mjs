@@ -2798,6 +2798,20 @@ try {
     await sctx.close();
   });
 
+  await check('Shot-flow page: Hunbasket partner logos on the LED boards, each partner can be ticked off (kept in the browser)', async () => {
+    const sctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
+    const sp = await sctx.newPage(); await sp.goto(`${URL}/graphics/shotflow.html`);
+    await sp.waitForFunction(() => window.__shotflow && window.__shotflow.ready, null, { timeout: 30000 }); await sp.evaluate(() => window.__shotflow.ready);
+    const n = await sp.locator('#partnerList input[data-n]').count(); assert.ok(n >= 10, `partners listed (${n})`);
+    assert.equal(await sp.evaluate(() => window.__shotflow.config().partners.length), n, 'all of them are on the boards');
+    await sp.click('summary:has-text("Partnerek")'); // the list is folded away until opened
+    await sp.locator('#partnerList input[data-n]').nth(1).uncheck();
+    assert.equal(await sp.evaluate(() => window.__shotflow.config().partners.length), n - 1, 'one ticked off');
+    await sp.reload(); await sp.waitForFunction(() => window.__shotflow && window.__shotflow.ready, null, { timeout: 30000 }); await sp.evaluate(() => window.__shotflow.ready);
+    assert.equal(await sp.locator('#partnerList input[data-n]:checked').count(), n - 1, 'remembered after a reload');
+    await sp.click('summary:has-text("Partnerek")'); await sp.click('#partnersAll'); assert.equal(await sp.evaluate(() => window.__shotflow.config().partners.length), n);
+    await sctx.close();
+  });
   await check('Shot-flow page: team mode with the club crest, and the seasons can be ticked', async () => {
     const sctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
     const sp = await sctx.newPage(); await sp.goto(`${URL}/graphics/shotflow.html`);

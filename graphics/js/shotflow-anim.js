@@ -38,7 +38,7 @@ export function buildSeasons(seasons, seedKey = '') {
   });
 }
 
-export const DEFAULTS = { seasonSec: 7, gapSec: 0.017, endHold: 5, flight: 0.62, c1: '#f28c1b', c2: '#1b1d2a', name: '', team: '', photo: null, drift: 1, heat: true, drone: true, droneAmt: 1 };
+export const DEFAULTS = { seasonSec: 7, gapSec: 0.017, endHold: 5, flight: 0.62, c1: '#f28c1b', c2: '#1b1d2a', name: '', team: '', photo: null, drift: 1, heat: true, drone: true, droneAmt: 1, boards: true, partners: [] };
 /** The pause between two seasons (gapSec, 0 = hard cut) is split into a tiny lead-in and a short hold; the crossfade is at most as long as the pause. */
 export function phases(cfg) { const g = Math.max(0, +cfg.gapSec >= 0 ? +cfg.gapSec : DEFAULTS.gapSec); return { introSec: cfg.introSec ?? g * 0.3, holdSec: cfg.holdSec ?? g * 0.7, fade: cfg.fade ?? Math.min(0.16, Math.max(0.001, g * 0.9)) }; }
 export function timeline(cfg, seasons) {
@@ -161,12 +161,14 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
   // background
   const bg = ctx.createRadialGradient(W / 2, H * 0.35, H * 0.1, W / 2, H * 0.5, H * 0.95); bg.addColorStop(0, mix(c2, c1, 0.22)); bg.addColorStop(1, mix(c2, '#000000', 0.55));
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  drawStands(ctx, P, c1, c2, lw);
+  const pars = cfg.boards !== false && cfg.partners && cfg.partners.length ? cfg.partners : null;
+  drawStands(ctx, P, c1, c2, lw, pars);
   // floor (apron behind the baseline + court)
   poly(ctx, P, [[-9, -3.6], [9, -3.6], [9, 14], [-9, 14]]); const af = ctx.createLinearGradient(0, P(0, -3.6, 0).y, 0, P(0, 14, 0).y); af.addColorStop(0, mix(c2, c1, 0.28)); af.addColorStop(1, mix(c2, c1, 0.1)); ctx.fillStyle = af; ctx.fill();
   poly(ctx, P, [[-7.5, 0], [7.5, 0], [7.5, 14], [-7.5, 14]]); const fl = ctx.createLinearGradient(0, P(0, 0, 0).y, 0, P(0, 14, 0).y); fl.addColorStop(0, mix(c2, c1, 0.5)); fl.addColorStop(1, mix(c2, '#000000', 0.25)); ctx.fillStyle = fl; ctx.fill();
   poly(ctx, P, [[-2.45, 0], [2.45, 0], [2.45, 5.8], [-2.45, 5.8]]); ctx.fillStyle = rgba(c1, 0.3); ctx.fill();
   drawStanchion(ctx, P, lw);
+  if (pars) drawBoards(ctx, P, t, c1, lw, pars); // the boards stand in front of the pole's foot
   // crest + team name (+ the season, a little smaller) behind the baseline, cross-fading with the season
   ctx.globalAlpha = fadeIn * (1 - fadeOut);
   if (S.team) {
@@ -288,7 +290,7 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
 }
 
 /** Solid seating bowl round the court (no spectators): stepped rows of seat blocks behind the baseline and along both sidelines, with a team-coloured advertising wall. */
-function drawStands(ctx, P, c1, c2, lw) {
+function drawStands(ctx, P, c1, c2, lw, partners) {
   const ROWS = 7, DEP = 0.9, RISE = 0.4, EDGE = 9, BACK = -3.6, Y1 = 17, SEAT = 0.56;
   const quad = (pts, fill) => { ctx.beginPath(); pts.forEach(([u, y, z], i) => { const q = P(u, y, z); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); };
   const tone = (k, j) => { const sec = Math.floor(j / 8) % 2, f = 1 - k / (ROWS + 2); return sec ? mix(mix(c2, '#000000', 0.5), c1, 0.09 * f + 0.02) : mix(c2, '#000000', 0.5 + 0.35 * (1 - f)); };
@@ -308,8 +310,28 @@ function drawStands(ctx, P, c1, c2, lw) {
     }
   };
   stand('B'); stand('L'); stand('R');
-  // advertising wall round the court, in the club colour
-  for (const [a, b] of [[[-EDGE, BACK, 0], [-EDGE, Y1, 0]], [[EDGE, BACK, 0], [EDGE, Y1, 0]], [[-EDGE, BACK, 0], [EDGE, BACK, 0]]]) quad([a, b, [b[0], b[1], 0.55], [a[0], a[1], 0.55]], mix(c2, c1, 0.55));
+  if (!partners || !partners.length) for (const [a, b] of [[[-EDGE, BACK, 0], [-EDGE, Y1, 0]], [[EDGE, BACK, 0], [EDGE, Y1, 0]], [[-EDGE, BACK, 0], [EDGE, BACK, 0]]]) quad([a, b, [b[0], b[1], 0.55], [a[0], a[1], 0.55]], mix(c2, c1, 0.55)); // no partner logos: the plain advertising wall in the club colour
+}
+
+/** LED advertising boards round the court (baseline + both sidelines) carrying the Hunbasket partner logos, rotating with a cross-fade (a function of time only). */
+function drawBoards(ctx, P, t, c1, lw, partners) {
+  const EDGE = 9, BACK = -3.6, Y1 = 17, FH = 1.25, PW = 2.6, ROT = 5.5, FADE = 0.7, n = partners.length, K = Math.SQRT1_2; // FH = length of the board's face; it leans back 45° (outwards), so it faces the camera above
+  const edges = [{ o: [-EDGE, BACK], d: [1, 0], nrm: [0, -1], len: 2 * EDGE }, { o: [-EDGE, BACK], d: [0, 1], nrm: [-1, 0], len: Y1 - BACK }, { o: [EDGE, BACK], d: [0, 1], nrm: [1, 0], len: Y1 - BACK }];
+  let pid = 0;
+  edges.forEach((e, ei) => {
+    const cnt = Math.max(1, Math.round(e.len / PW)), w = e.len / cnt, pt = (x, f) => P(e.o[0] + e.d[0] * x + e.nrm[0] * f * K, e.o[1] + e.d[1] * x + e.nrm[1] * f * K, f * K); // x along the board, f along the leaning face
+    for (let i = 0; i < cnt; i++, pid++) {
+      const x0 = i * w, x1 = x0 + w, a = pt(x0, FH), b = pt(x1, FH), c = pt(x1, 0), d = pt(x0, 0);
+      ctx.beginPath(); [a, b, c, d].forEach((q, j) => j ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.closePath(); ctx.fillStyle = '#020307'; ctx.fill(); // black LED board
+      const px0 = x0 + w * 0.05, px1 = x1 - w * 0.05, z1 = FH * 0.92, z0 = FH * 0.08, pw = px1 - px0, ph = z1 - z0;
+      const ph0 = (t + pid * 0.9) / ROT, k = Math.floor(ph0), f = ph0 - k, fade = Math.max(0, Math.min(1, (f - (1 - FADE / ROT)) / (FADE / ROT))), s = fade * fade * (3 - 2 * fade);
+      for (const [kk, al] of [[k, 1 - s], [k + 1, s]]) { if (al <= 0.01) continue; const pr = partners[(pid * 5 + kk) % n], im = pr && pr.img; if (!im || !im.width) continue;
+        const sc = Math.min(pw * 0.8 / im.width, ph * 0.72 / im.height) ,  lwM = im.width * sc, lhM = im.height * sc, lx = px0 + (pw - lwM) / 2, lz = z0 + (ph + lhM) / 2, A = pt(lx, lz), B = pt(lx + lwM, lz), C = pt(lx, lz - lhM);
+        ctx.save(); ctx.globalAlpha = al; if (pr.dark) { ctx.shadowColor = 'rgba(255,255,255,.95)'; ctx.shadowBlur = 9; } /* a dark logo on the black board gets a white halo */ ctx.setTransform((B.x - A.x) / im.width, (B.y - A.y) / im.width, (C.x - A.x) / im.height, (C.y - A.y) / im.height, A.x, A.y); ctx.drawImage(im, 0, 0); ctx.restore(); }
+      ctx.beginPath(); [a, b, c, d].forEach((q, j) => j ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.closePath(); ctx.fillStyle = 'rgba(0,0,0,.34)'; ctx.fill(); // dims the whole board: the logos are not too bright
+    }
+    ctx.save(); ctx.shadowColor = c1; ctx.shadowBlur = lw * 6; ctx.strokeStyle = mix(c1, '#ffffff', 0.45); ctx.lineWidth = lw * 1.6; const s0 = pt(0, FH), s1 = pt(e.len, FH); ctx.beginPath(); ctx.moveTo(s0.x, s0.y); ctx.lineTo(s1.x, s1.y); ctx.stroke(); ctx.restore(); // light strip on top of the board
+  });
 }
 
 /** Pole behind the baseline + arm to the board; drawn BEFORE the team name so the name lies over it and is never cut in two. */
