@@ -71,16 +71,24 @@ function rig(W, H, portrait, p) {
 }
 /** Drone flight: starts high near the backboard, sways left and right, drops a little, pulls back, then right and left again (a smooth closed loop through these
  *  poses, a function of time only); after the last shot of the last season the drone rises and looks down for the heat map. amt = strength 0…2. */
-const DRONE_KEYS = [[0, 62, 12.6], [-0.26, 58, 13.2], [0.26, 58, 13.4], [0, 50, 13.6], [0, 46, 16.6], [0.28, 46, 16.2], [-0.28, 47, 15.8]], DRONE_SEG = 4.2, DRONE_NEUTRAL = [0, 47, 14.8];
+const DRONE_KEYS = [[0, 62, 12.6], [-0.26, 58, 13.2], [0.26, 58, 13.4], [0, 50, 13.6], [0, 46, 16.6], [0.28, 46, 16.2], [-0.28, 47, 15.8]], DRONE_SEG = 6, DRONE_NEUTRAL = [0, 47, 14.8];
 function dronePose(t, amt) {
   const n = DRONE_KEYS.length, x = (t / DRONE_SEG) % n, i = Math.floor(x), f = x - i, at = k => DRONE_KEYS[((k % n) + n) % n], P0 = at(i - 1), P1 = at(i), P2 = at(i + 1), P3 = at(i + 2), out = [];
   for (let c = 0; c < 3; c++) { const a = P0[c], b = P1[c], cc = P2[c], dd = P3[c]; out.push(0.5 * (2 * b + (-a + cc) * f + (2 * a - 5 * b + 4 * cc - dd) * f * f + (-a + 3 * b - 3 * cc + dd) * f * f * f)); } // Catmull-Rom: no stops at the poses
   return { yaw: DRONE_NEUTRAL[0] + (out[0] - DRONE_NEUTRAL[0]) * amt, pitch: DRONE_NEUTRAL[1] + (out[1] - DRONE_NEUTRAL[1]) * amt, d: DRONE_NEUTRAL[2] + (out[2] - DRONE_NEUTRAL[2]) * amt };
 }
-function droneCam(W, H, portrait, t, amt, follow, rise) {
-  const a = dronePose(t, amt), lerp = (x, y, f) => x + (y - x) * f, pb = portrait ? 5 : 0, base = { yaw: a.yaw * (portrait ? 0.7 : 1), pitch: a.pitch + pb, d: a.d * (portrait ? 1.08 : 1), tu: follow[0] * amt, ty: 4.4 + follow[1] * amt };
+function droneCam(W, H, portrait, t, amt, rise) {
+  const a = dronePose(t, amt), lerp = (x, y, f) => x + (y - x) * f, pb = portrait ? 5 : 0, base = { yaw: a.yaw * (portrait ? 0.7 : 1), pitch: a.pitch + pb, d: a.d * (portrait ? 1.08 : 1), tu: 0, ty: 4.4 };
   const R = { yaw: 0, pitch: (portrait ? 64 : 60), d: portrait ? 17.2 : 16.4, tu: 0, ty: 5.0 }; // rise: from above, centred
   return rig(W, H, portrait, { yaw: lerp(base.yaw, R.yaw, rise), pitch: lerp(base.pitch, R.pitch, rise), d: lerp(base.d, R.d, rise), tu: lerp(base.tu, R.tu, rise), ty: lerp(base.ty, R.ty, rise) });
+}
+/** The camera of one frame: the drone flight (default) or the old gentle drift. Smooth by construction: it depends on the time only (no shot positions), so it can never shake. */
+export function cameraFor(W, H, cfg0, t, seasons) {
+  const cfg = { ...DEFAULTS, ...cfg0, ...phases(cfg0) }, tl = timeline(cfg, seasons), por = H > W * 1.05;
+  if (cfg.drone === false) return camera(W, H, t, cfg.drift, tl.total, por);
+  let si = tl.rows.findIndex(r => t < r.end); if (si < 0) si = seasons.length - 1;
+  const rise = si === seasons.length - 1 ? ease(((t - tl.rows[si].play) - cfg.seasonSec - 0.2) / 1.8) : 0; // after the last shot of the last season: up and over the court
+  return droneCam(W, H, por, t, Math.max(0, +cfg.droneAmt >= 0 ? +cfg.droneAmt : 1), rise);
 }
 const mix = (a, b, f) => { const pa = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16)); return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * f).toString(16).padStart(2, '0')).join(''); };
 const rgba = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
@@ -150,11 +158,7 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
   let si = tl.rows.findIndex(r => t < r.end); if (si < 0) si = seasons.length - 1;
   const S = seasons[si], row = tl.rows[si], n = S.att, tp = t - row.play, gap = Math.max(0, cfg.seasonSec - cfg.flight) / Math.max(1, n); // the last shot lands exactly when the season's play time is over
-  { const por = H > W * 1.05; // the camera: drone flight (default) or the old gentle drift
-    if (cfg.drone === false) P = camera(W, H, t, cfg.drift, tl.total, por);
-    else { let su = 0, sy = 0, k = 0; if (tp >= 0 && n) for (let j = 0; j < 6; j++) { const sh = S.shots[Math.min(n - 1, Math.max(0, Math.floor((tp - j * 0.15) / Math.max(1e-6, gap))))]; if (sh) { su += sh.u; sy += sh.y; k++; } }
-      const fu = k ? Math.max(-1.4, Math.min(1.4, su / k * 0.22)) : 0, fy = k ? Math.max(-0.5, Math.min(0.9, (sy / k - 5) * 0.08)) : 0, rise = si === seasons.length - 1 ? ease((tp - cfg.seasonSec - 0.2) / 1.8) : 0; // eases a little towards the side of the action, rises for the heat map
-      P = droneCam(W, H, por, t, Math.max(0, +cfg.droneAmt >= 0 ? +cfg.droneAmt : 1), [fu, fy], rise); } }
+  P = cameraFor(W, H, cfg0, t, seasons);
   const c1 = cfg.autoColor !== false && S.brand ? S.brand : cfg.c1, c2 = cfg.c2;
   const portrait = H > W * 1.05, hs = portrait ? W * 0.78 : H; // standing picture (Instagram): everything is sized from the width
   const fadeOut = ease((t - (row.end - cfg.fade)) / cfg.fade) * (si < seasons.length - 1 ? 1 : 0), fadeIn = ease((t - row.start) / cfg.fade), lw = Math.max(1.5, hs / 420);
@@ -316,7 +320,7 @@ function drawStands(ctx, P, c1, c2, lw, partners) {
 /** LED advertising boards round the court (baseline + both sidelines) carrying the Hunbasket partner logos, rotating with a cross-fade (a function of time only). */
 function drawBoards(ctx, P, t, c1, lw, partners) {
   const EDGE = 9, BACK = -3.6, Y1 = 17, FH = 1.25, PW = 2.6, ROT = 5.5, FADE = 0.7, n = partners.length, K = Math.SQRT1_2; // FH = length of the board's face; it leans back 45° (outwards), so it faces the camera above
-  const edges = [{ o: [-EDGE, BACK], d: [1, 0], nrm: [0, -1], len: 2 * EDGE }, { o: [-EDGE, BACK], d: [0, 1], nrm: [-1, 0], len: Y1 - BACK }, { o: [EDGE, BACK], d: [0, 1], nrm: [1, 0], len: Y1 - BACK }];
+  const edges = [{ o: [-EDGE, BACK], d: [1, 0], nrm: [0, -1], len: 2 * EDGE }, { o: [-EDGE, Y1], d: [0, -1], nrm: [-1, 0], len: Y1 - BACK }, { o: [EDGE, BACK], d: [0, 1], nrm: [1, 0], len: Y1 - BACK }];
   let pid = 0;
   edges.forEach((e, ei) => {
     const cnt = Math.max(1, Math.round(e.len / PW)), w = e.len / cnt, pt = (x, f) => P(e.o[0] + e.d[0] * x + e.nrm[0] * f * K, e.o[1] + e.d[1] * x + e.nrm[1] * f * K, f * K); // x along the board, f along the leaning face
