@@ -34,8 +34,10 @@ async function pick() {
   cfg = { name: team ? p.disp : p.name, photo, photoContain: team }; renderTicks(); applySeasons(true);
 }
 /** The seasons ticked in the list are the ones that play (and count); the order stays chronological. */
+/** Every new build gets a fresh random salt, so the shot order differs from run to run (a film stays fixed while it plays or is exported). */
+function rebuild() { seasons = buildSeasons(rows.filter(r => ticks.has(r.label)), $('player').value + '|' + Math.random()); }
 function applySeasons(reset) {
-  const id = $('player').value; seasons = buildSeasons(rows.filter(r => ticks.has(r.label)), id); sync();
+  rebuild(); sync();
   if (reset) { t = 0; playing = false; $('play').textContent = 'Lejátszás'; }
   else t = Math.min(t, Math.max(0, total() - 0.001));
   $('warn').textContent = seasons.length ? '' : 'Jelölj ki legalább egy szezont.'; if (seasons.length) frame(); else ctx.clearRect(0, 0, cv.width, cv.height);
@@ -54,7 +56,7 @@ function frame() {
   $('scrub').value = Math.round(1000 * Math.min(1, t / tt)); $('clock').textContent = `${t.toFixed(1)} / ${tt.toFixed(1)} mp`;
 }
 function tick(now) { if (!playing) return; t += (now - last) / 1000; last = now; if (t >= total()) { t = total(); playing = false; $('play').textContent = 'Lejátszás'; } frame(); if (playing) requestAnimationFrame(tick); }
-$('play').onclick = () => { if (playing) { playing = false; $('play').textContent = 'Lejátszás'; return; } sync(); if (t >= total() - 0.01) t = 0; playing = true; $('play').textContent = 'Szünet'; last = performance.now(); requestAnimationFrame(tick); };
+$('play').onclick = () => { if (playing) { playing = false; $('play').textContent = 'Lejátszás'; return; } sync(); if (t >= total() - 0.01) t = 0; if (t === 0 && seasons.length) rebuild(); playing = true; $('play').textContent = 'Szünet'; last = performance.now(); requestAnimationFrame(tick); };
 $('scrub').oninput = () => { playing = false; $('play').textContent = 'Lejátszás'; t = $('scrub').value / 1000 * total(); frame(); };
 /** Typing in the search box keeps only the names that contain the text (accents and case ignored); the first match is picked. */
 const fold = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -94,7 +96,7 @@ async function exportWebm() {
   rec.stop(); await done; return new Blob(chunks, { type: 'video/webm' });
 }
 async function run(kind) {
-  if (busy || !seasons.length) return; busy = true; playing = false; sync(); $('warn').textContent = ''; for (const b of ['mp4', 'webm', 'png']) $(b).disabled = true;
+  if (busy || !seasons.length) return; busy = true; playing = false; if (kind !== 'png') rebuild(); sync(); $('warn').textContent = ''; for (const b of ['mp4', 'webm', 'png']) $(b).disabled = true;
   try {
     if (kind === 'png') { const c = off(); drawFrame(c.getContext('2d'), c.width, c.height, cfg, Math.min(t, total() - 0.001), seasons); await download(await new Promise(r => c.toBlob(r, 'image/png')), fname('png')); }
     else if (kind === 'mp4') { let b = null; try { b = await exportMp4(); } catch (e) { b = null; } if (b) await download(b, fname('mp4')); else { $('warn').textContent = 'Ez a böngésző nem tud MP4-et kódolni, valós idejű WebM-et készítek.'; const w = await exportWebm(); if (w) await download(w, fname('webm')); } }

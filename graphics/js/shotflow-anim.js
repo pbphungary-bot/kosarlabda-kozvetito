@@ -30,6 +30,9 @@ export function buildSeasons(seasons, seedKey = '') {
       for (let k = flags.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [flags[k], flags[j]] = [flags[j], flags[k]]; }
       flags.forEach(made => { const p = spot(z, r(), r()); shots.push({ ...p, made, zi, j: r() }); });
     }
+    const grp = x => x.zi === 0 ? 0 : ZONES[x.zi].n.includes('3 pontos') ? 2 : 1, rs = rng(hash(seedKey + s.label + '#order')); // rim, then mid-range, then threes; inside each phase the shots come in a random (but repeatable) order
+    shots.forEach(x => { x.g = grp(x); x.o = rs(); });
+    shots.sort((a, b) => a.g - b.g || a.o - b.o);
     const made = shots.filter(x => x.made).length;
     return { label: s.label, team: s.team || '', brand: s.brand || null, logo: s.logo || null, shots, made, att: shots.length };
   });
@@ -53,7 +56,7 @@ function camera(W, H, t, drift, total, portrait) {
     const ru = du * cy - dy * sy, ry = du * sy + dy * cy; // yaw drift around the target
     const pu = ru, py = ry + T.y - C.y, pz = z - C.z;
     const depth = -py * cp - pz * sp, up = -py * sp + pz * cp; // forward (0,-cp,-sp), up (0,-sp,cp)
-    const k = F / depth; return { x: W / 2 + pu * k, y: H * (portrait ? 0.5 : 0.6) - up * k, k };
+    const k = F / depth; return { x: W / 2 + pu * k, y: H * (portrait ? 0.58 : 0.6) - up * k, k };
   };
 }
 const mix = (a, b, f) => { const pa = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16)); return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * f).toString(16).padStart(2, '0')).join(''); };

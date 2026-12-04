@@ -10,8 +10,11 @@
   h1 { font-size: 22px; margin: 0 0 4px; }
   canvas { max-width: 100%; max-height: 84vh; background: #000; border-radius: 8px; display: block; margin: 0 auto; }
   .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
-  #scrub { flex: 1; min-width: 240px; }
+  #scrub { flex: 1; min-width: 140px; }
   .hint { color: #9aa0ad; font-size: 12px; }
+  select, input { max-width: 100%; box-sizing: border-box; } /* a long player name must not widen the page on a phone */
+  html, body { overflow-x: hidden; }
+  label { max-width: 100%; }
 </style>
 </head>
 <body>
