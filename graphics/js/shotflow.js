@@ -49,7 +49,7 @@ $('seasons').onchange = e => { const l = e.target.dataset.s; if (!l) return; e.t
 $('allSeasons').onclick = () => { ticks = new Set(rows.map(r => r.label)); renderTicks(); applySeasons(false); };
 $('noSeasons').onclick = () => { ticks = new Set(); renderTicks(); applySeasons(false); };
 function size() { const [w, h] = $('size').value.split('x').map(Number); return { w, h }; }
-function sync() { Object.assign(cfg, { c1: $('c1').value, c2: $('c2').value, autoColor: $('auto').checked, seasonSec: +$('sec').value || 7, gapSec: $('gap').value === '' ? 0.017 : +$('gap').value }); }
+function sync() { Object.assign(cfg, { c1: $('c1').value, c2: $('c2').value, autoColor: $('auto').checked, heat: $('heat').checked, seasonSec: +$('sec').value || 7, gapSec: $('gap').value === '' ? 0.017 : +$('gap').value }); }
 function frame() {
   if (!seasons.length) return; const tt = total();
   drawFrame(ctx, cv.width, cv.height, cfg, Math.min(t, tt - 0.0001), seasons);
@@ -62,7 +62,7 @@ $('scrub').oninput = () => { playing = false; $('play').textContent = 'Lejátsz�
 const fold = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 $('find').oninput = () => { const f = fold($('find').value.trim()); let first = null; for (const o of $('player').options) { o.hidden = !!f && !fold(o.textContent).includes(f); if (!o.hidden && !first) first = o; } if (first && $('player').selectedOptions[0]?.hidden) { $('player').value = first.value; pick(); } };
 $('player').onchange = pick; $('league').onchange = load; $('mode').onchange = load; $('size').onchange = () => { const s = size(); cv.width = s.w; cv.height = s.h; frame(); };
-for (const id of ['c1', 'c2', 'sec', 'auto', 'gap']) $(id).oninput = () => { sync(); frame(); };
+for (const id of ['c1', 'c2', 'sec', 'auto', 'gap', 'heat']) $(id).oninput = () => { sync(); frame(); };
 
 // ───────────── export ─────────────
 async function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
