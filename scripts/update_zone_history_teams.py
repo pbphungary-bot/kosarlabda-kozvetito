@@ -9,7 +9,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 from update_team_pages import get, parse_team_page  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-FIRST, LAST = 17, 26  # season 2017/18 … 2026/27 (code x1718 … x2627)
+FIRST = 17  # season 2017/18 (code x1718)
+_t = time.gmtime()
+LAST = (_t.tm_year if _t.tm_mon >= 8 else _t.tm_year - 1) - 2000  # the ongoing season (2026/27 = code x2627); it is the one that is read again on every run
 
 
 def split(ma):

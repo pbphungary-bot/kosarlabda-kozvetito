@@ -6687,23 +6687,23 @@
     "2016/2017": [
      {
       "zone": "Gyűrű",
-      "made": 41,
-      "att": 81
+      "made": 62,
+      "att": 125
      },
      {
       "zone": "Közeli 2 pontos bal",
       "made": 2,
-      "att": 7
+      "att": 10
      },
      {
       "zone": "Közeli 2 pontos közép",
-      "made": 2,
-      "att": 11
+      "made": 4,
+      "att": 18
      },
      {
       "zone": "Közeli 2 pontos jobb",
-      "made": 2,
-      "att": 9
+      "made": 4,
+      "att": 15
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -6712,23 +6712,23 @@
      },
      {
       "zone": "Távoli 2 pontos bal",
-      "made": 2,
-      "att": 3
+      "made": 4,
+      "att": 5
      },
      {
       "zone": "Távoli 2 pontos közép",
       "made": 1,
-      "att": 4
+      "att": 6
      },
      {
       "zone": "Távoli 2 pontos jobb",
       "made": 2,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "Távoli 2 pontos jobb sarok",
-      "made": 3,
-      "att": 3
+      "made": 4,
+      "att": 4
      },
      {
       "zone": "3 pontos bal sarok",
@@ -6737,8 +6737,8 @@
      },
      {
       "zone": "3 pontos bal",
-      "made": 0,
-      "att": 3
+      "made": 1,
+      "att": 4
      },
      {
       "zone": "3 pontos közép",
@@ -6748,7 +6748,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 1,
-      "att": 5
+      "att": 7
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -6904,7 +6904,7 @@
      {
       "zone": "Gyűrű",
       "made": 52,
-      "att": 98
+      "att": 103
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -6914,7 +6914,7 @@
      {
       "zone": "Közeli 2 pontos közép",
       "made": 3,
-      "att": 14
+      "att": 15
      },
      {
       "zone": "Közeli 2 pontos jobb",
@@ -6943,8 +6943,8 @@
      },
      {
       "zone": "Távoli 2 pontos jobb sarok",
-      "made": 3,
-      "att": 3
+      "made": 4,
+      "att": 4
      },
      {
       "zone": "3 pontos bal sarok",
@@ -6954,17 +6954,17 @@
      {
       "zone": "3 pontos bal",
       "made": 2,
-      "att": 6
+      "att": 7
      },
      {
       "zone": "3 pontos közép",
       "made": 1,
-      "att": 3
+      "att": 4
      },
      {
       "zone": "3 pontos jobb",
-      "made": 3,
-      "att": 10
+      "made": 4,
+      "att": 11
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -7186,6 +7186,78 @@
       "zone": "3 pontos jobb sarok",
       "made": 0,
       "att": 2
+     }
+    ],
+    "2023/2024": [
+     {
+      "zone": "Gyűrű",
+      "made": 26,
+      "att": 41
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 1,
+      "att": 5
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 2,
+      "att": 9
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 1,
+      "att": 6
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 1,
+      "att": 1
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 1,
+      "att": 3
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 1,
+      "att": 1
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 1,
+      "att": 3
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 1,
+      "att": 1
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 3,
+      "att": 12
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 1,
+      "att": 11
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 5,
+      "att": 18
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 0,
+      "att": 1
      }
     ],
     "2024/2025": [
@@ -7415,13 +7487,15 @@
     "2016/2017": "Dávid Kornél KA",
     "2017/2018": "Dávid Kornél KA",
     "2018/2019": "Dávid Kornél KA",
-    "2019/2020": "ELTE-BEAC Újbuda"
+    "2019/2020": "ELTE-BEAC Újbuda",
+    "2023/2024": "Dávid Kornél KA"
    },
    "est": [
     "2016/2017",
     "2017/2018",
     "2018/2019",
-    "2019/2020"
+    "2019/2020",
+    "2023/2024"
    ]
   },
   "B857721": {

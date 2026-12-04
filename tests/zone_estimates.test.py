@@ -25,5 +25,21 @@ class T(unittest.TestCase):
         self.assertEqual(ue.estimate(NAMES, small, {'2015/2016': (4, 9, 1, 3)}), {})
 
 
+    def test_summary_tab_is_preferred_and_keeps_cup_leagues(self):
+        row = lambda lab, lg, t: {'label': lab, 'team': 'X', 'league': lg, 'total': ['10', '5', '50', '100'] + t + ['0'] * 8}
+        player = {'career': {'regular': [row('2015/2016', 'Férfi NB I. A', ['10', '20', '', '3', '9'])],
+                             'summary': [row('2015/2016', 'Férfi NB I. A / Playoff / Magyar Kupa', ['14', '30', '', '5', '12'])]}}
+        rows, _ = ue.season_rows(player)
+        self.assertEqual(rows['2015/2016'], (14, 30, 5, 12))  # all series together
+        old = {'career': {'regular': player['career']['regular']}}
+        self.assertEqual(ue.season_rows(old)[0]['2015/2016'], (10, 20, 3, 9))  # older data files: regular season only
+
+    def test_current_season_label(self):
+        import time, update_zone_history as uzh
+        self.assertEqual(uzh.current_label(time.strptime('2026-12-04', '%Y-%m-%d')), '2026/2027')
+        self.assertEqual(uzh.current_label(time.strptime('2027-03-10', '%Y-%m-%d')), '2026/2027')
+        self.assertEqual(uzh.current_label(time.strptime('2027-09-02', '%Y-%m-%d')), '2027/2028')
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -118,7 +118,7 @@ def main():
                 data = parse_player_page(get(url))
                 if not data['season'].get('average') or not data['gamelog'] and not data['career']:
                     raise ValueError('no tables')
-                data['career'] = {k: v for k, v in data['career'].items() if k == 'regular'}  # the other career tab repeats it
+                data['career'] = {k: v for k, v in data['career'].items() if k in ('regular', 'summary')}  # 'summary' = every series of a season together (regular + play-off + cup: the same games the zone shooting counts)
                 players[pid] = {'name': name, 'team': team, 'url': url, **data}
             except Exception as e:
                 errors.append(f'{name}: {e}')

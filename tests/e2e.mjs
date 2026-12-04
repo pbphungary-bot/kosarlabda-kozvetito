@@ -2766,6 +2766,22 @@ try {
     await sctx.close();
   });
 
+  await check('Shot-flow page: an own player photo can be uploaded (kept in the browser), switched back to the original and removed', async () => {
+    const sctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
+    const sp = await sctx.newPage(); await sp.goto(`${URL}/graphics/shotflow.html`);
+    await sp.waitForFunction(() => window.__shotflow && window.__shotflow.ready, null, { timeout: 30000 }); await sp.evaluate(() => window.__shotflow.ready);
+    assert.equal(await sp.locator('#photoSrc').isDisabled(), true, 'no upload yet: the switch is off');
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+    await sp.setInputFiles('#photoFile', { name: 'me.png', mimeType: 'image/png', buffer: png });
+    await sp.waitForFunction(() => !document.getElementById('photoSrc').disabled, null, { timeout: 15000 });
+    const own = await sp.evaluate(() => { const c = window.__shotflow.config(); return c.photo && c.photo.width; });
+    assert.equal(await sp.locator('#photoSrc').inputValue(), 'mine'); assert.equal(own, 1, 'the uploaded picture is the one drawn');
+    await sp.selectOption('#photoSrc', 'orig');
+    assert.notEqual(await sp.evaluate(() => { const c = window.__shotflow.config(); return c.photo && c.photo.width; }), 1, 'back to the original');
+    await sp.click('#photoDel'); assert.equal(await sp.locator('#photoSrc').isDisabled(), true, 'removed');
+    await sctx.close();
+  });
+
   await check('Shot-flow page: team mode with the club crest, and the seasons can be ticked', async () => {
     const sctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
     const sp = await sctx.newPage(); await sp.goto(`${URL}/graphics/shotflow.html`);

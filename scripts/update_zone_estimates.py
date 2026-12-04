@@ -60,9 +60,10 @@ def estimate(zone_names, real, rows):
 def season_rows(player):
     """Real season totals of the career table, one entry per season label (several clubs / leagues summed; cups left out)."""
     rows = {}
-    for r in player['career'].get('regular', []):
+    summ = player['career'].get('summary')  # every series of a season together (regular + play-off + cup) = the games the zone shooting counts; older data files only have the regular season
+    for r in (summ or player['career'].get('regular', [])):
         if not LABEL.match(r['label']) or int(r['label'][:4]) < 2000: continue
-        if re.search(r'kupa|cup|szuper', r.get('league') or '', re.I): continue
+        if not summ and re.search(r'kupa|cup|szuper', r.get('league') or '', re.I): continue
         t = r.get('total') or []
         if len(t) < 12: continue
         try: v = [int(x) for x in (t[4], t[5], t[7], t[8])]

@@ -12,6 +12,12 @@ ROOT = Path(__file__).resolve().parent.parent
 LABEL = re.compile(r'^(\d{4})/(\d{4})$')
 
 
+def current_label(now=None):
+    """The ongoing season's label ('2026/2027'): a season starts in August / September."""
+    t = now or time.gmtime(); y = t.tm_year if t.tm_mon >= 8 else t.tm_year - 1
+    return f'{y}/{y + 1}'
+
+
 def split(ma):
     m = re.match(r'(\d+)/(\d+)', ma or '')
     return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
@@ -26,7 +32,8 @@ def main():
         pp = json.loads((ROOT / 'data' / f'player_pages_{league}.json').read_text(encoding='utf-8'))['players']
         path = ROOT / 'data' / f'zone_history_{league}.json'
         out = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {'players': {}}
-        ids = [i for i in pp if '--all' in sys.argv or i in args]
+        cur = current_label() if '--current' in sys.argv else None  # --current: every player of the page data, and the ONGOING season is read again (finished seasons are kept)
+        ids = [i for i in pp if '--all' in sys.argv or '--current' in sys.argv or i in args]
         for n, pid in enumerate(ids):
             if n % 3 == 2:
                 path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')  # keep progress
@@ -38,7 +45,7 @@ def main():
             for r in rows:
                 teams[r['label']] = r.get('team') or teams.get(r['label'])  # a season with two clubs: the later row (the club he ended it at)
             for lab in labels:
-                if lab in ent['seasons'] and lab not in ent.get('est', []):  # an estimated season is replaced as soon as real zone data exists
+                if lab in ent['seasons'] and lab not in ent.get('est', []) and lab != cur:  # an estimated season is replaced as soon as real zone data exists
                     ent.setdefault('teams', {})[lab] = teams.get(lab)
                     continue
                 code = 'x' + lab[2:4] + lab[7:9]
@@ -51,6 +58,7 @@ def main():
                 if sum(z['att'] for z in zs):
                     ent['seasons'][lab] = zs; ent.setdefault('teams', {})[lab] = teams.get(lab); ent['est'] = [x for x in ent.get('est', []) if x != lab]
                 print(pid, lab, sum(z['att'] for z in zs)); time.sleep(2)
+        out['players'] = {k: v for k, v in out['players'].items() if v['seasons']}  # nobody without a single zone season stays in the file
         out['updated_at'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()); out['source'] = 'hunbasket.hu'
         path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
 
