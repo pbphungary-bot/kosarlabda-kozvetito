@@ -38,7 +38,7 @@ export function buildSeasons(seasons, seedKey = '') {
   });
 }
 
-export const DEFAULTS = { seasonSec: 7, gapSec: 0.017, endHold: 5, flight: 0.62, c1: '#f28c1b', c2: '#1b1d2a', name: '', team: '', photo: null, drift: 1, heat: true };
+export const DEFAULTS = { seasonSec: 7, gapSec: 0.017, endHold: 5, flight: 0.62, c1: '#f28c1b', c2: '#1b1d2a', name: '', team: '', photo: null, drift: 1, heat: true, drone: true, droneAmt: 1 };
 /** The pause between two seasons (gapSec, 0 = hard cut) is split into a tiny lead-in and a short hold; the crossfade is at most as long as the pause. */
 export function phases(cfg) { const g = Math.max(0, +cfg.gapSec >= 0 ? +cfg.gapSec : DEFAULTS.gapSec); return { introSec: cfg.introSec ?? g * 0.3, holdSec: cfg.holdSec ?? g * 0.7, fade: cfg.fade ?? Math.min(0.16, Math.max(0.001, g * 0.9)) }; }
 export function timeline(cfg, seasons) {
@@ -58,6 +58,29 @@ function camera(W, H, t, drift, total, portrait) {
     const depth = -py * cp - pz * sp, up = -py * sp + pz * cp; // forward (0,-cp,-sp), up (0,-sp,cp)
     const k = F / depth; return { x: W / 2 + pu * k, y: H * (portrait ? 0.58 : 0.6) - up * k, k };
   };
+}
+/** The perspective projection of a camera that looks at (tu, ty): yaw = orbit angle around the target, pitch = elevation in degrees, d = distance. */
+function rig(W, H, portrait, p) {
+  const yaw = p.yaw, pitch = p.pitch * Math.PI / 180, d = p.d, F = portrait ? W * 0.92 : H * 1.0, T = { u: p.tu || 0, y: p.ty ?? 4.4, z: 0.4 }, cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const C = { u: T.u, y: T.y + d * cp, z: d * sp + T.z };
+  return (u, y, z) => {
+    const du = u - T.u, dy = y - T.y, cy = Math.cos(yaw), sy = Math.sin(yaw), ru = du * cy - dy * sy, ry = du * sy + dy * cy;
+    const pu = ru, py = ry + T.y - C.y, pz = z - C.z, depth = -py * cp - pz * sp, up = -py * sp + pz * cp, k = F / depth;
+    return { x: W / 2 + pu * k, y: H * (portrait ? 0.58 : 0.6) - up * k, k };
+  };
+}
+/** Drone flight: starts high near the backboard, sways left and right, drops a little, pulls back, then right and left again (a smooth closed loop through these
+ *  poses, a function of time only); after the last shot of the last season the drone rises and looks down for the heat map. amt = strength 0…2. */
+const DRONE_KEYS = [[0, 62, 12.6], [-0.26, 58, 13.2], [0.26, 58, 13.4], [0, 50, 13.6], [0, 46, 16.6], [0.28, 46, 16.2], [-0.28, 47, 15.8]], DRONE_SEG = 4.2, DRONE_NEUTRAL = [0, 47, 14.8];
+function dronePose(t, amt) {
+  const n = DRONE_KEYS.length, x = (t / DRONE_SEG) % n, i = Math.floor(x), f = x - i, at = k => DRONE_KEYS[((k % n) + n) % n], P0 = at(i - 1), P1 = at(i), P2 = at(i + 1), P3 = at(i + 2), out = [];
+  for (let c = 0; c < 3; c++) { const a = P0[c], b = P1[c], cc = P2[c], dd = P3[c]; out.push(0.5 * (2 * b + (-a + cc) * f + (2 * a - 5 * b + 4 * cc - dd) * f * f + (-a + 3 * b - 3 * cc + dd) * f * f * f)); } // Catmull-Rom: no stops at the poses
+  return { yaw: DRONE_NEUTRAL[0] + (out[0] - DRONE_NEUTRAL[0]) * amt, pitch: DRONE_NEUTRAL[1] + (out[1] - DRONE_NEUTRAL[1]) * amt, d: DRONE_NEUTRAL[2] + (out[2] - DRONE_NEUTRAL[2]) * amt };
+}
+function droneCam(W, H, portrait, t, amt, follow, rise) {
+  const a = dronePose(t, amt), lerp = (x, y, f) => x + (y - x) * f, pb = portrait ? 5 : 0, base = { yaw: a.yaw * (portrait ? 0.7 : 1), pitch: a.pitch + pb, d: a.d * (portrait ? 1.08 : 1), tu: follow[0] * amt, ty: 4.4 + follow[1] * amt };
+  const R = { yaw: 0, pitch: (portrait ? 64 : 60), d: portrait ? 17.2 : 16.4, tu: 0, ty: 5.0 }; // rise: from above, centred
+  return rig(W, H, portrait, { yaw: lerp(base.yaw, R.yaw, rise), pitch: lerp(base.pitch, R.pitch, rise), d: lerp(base.d, R.d, rise), tu: lerp(base.tu, R.tu, rise), ty: lerp(base.ty, R.ty, rise) });
 }
 const mix = (a, b, f) => { const pa = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16)); return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * f).toString(16).padStart(2, '0')).join(''); };
 const rgba = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
@@ -122,10 +145,16 @@ function visibleCentre(pts, yMax) {
 function poly(ctx, P, pts, z = 0) { ctx.beginPath(); pts.forEach(([u, y], i) => { const q = P(u, y, z); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }); ctx.closePath(); }
 
 export function drawFrame(ctx, W, H, cfg0, t, seasons) {
-  const cfg = { ...DEFAULTS, ...cfg0, ...phases(cfg0) }, tl = timeline(cfg, seasons), P = camera(W, H, t, cfg.drift, tl.total, H > W * 1.05);
+  const cfg = { ...DEFAULTS, ...cfg0, ...phases(cfg0) }, tl = timeline(cfg, seasons);
+  let P;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
   let si = tl.rows.findIndex(r => t < r.end); if (si < 0) si = seasons.length - 1;
   const S = seasons[si], row = tl.rows[si], n = S.att, tp = t - row.play, gap = Math.max(0, cfg.seasonSec - cfg.flight) / Math.max(1, n); // the last shot lands exactly when the season's play time is over
+  { const por = H > W * 1.05; // the camera: drone flight (default) or the old gentle drift
+    if (cfg.drone === false) P = camera(W, H, t, cfg.drift, tl.total, por);
+    else { let su = 0, sy = 0, k = 0; if (tp >= 0 && n) for (let j = 0; j < 6; j++) { const sh = S.shots[Math.min(n - 1, Math.max(0, Math.floor((tp - j * 0.15) / Math.max(1e-6, gap))))]; if (sh) { su += sh.u; sy += sh.y; k++; } }
+      const fu = k ? Math.max(-1.4, Math.min(1.4, su / k * 0.22)) : 0, fy = k ? Math.max(-0.5, Math.min(0.9, (sy / k - 5) * 0.08)) : 0, rise = si === seasons.length - 1 ? ease((tp - cfg.seasonSec - 0.2) / 1.8) : 0; // eases a little towards the side of the action, rises for the heat map
+      P = droneCam(W, H, por, t, Math.max(0, +cfg.droneAmt >= 0 ? +cfg.droneAmt : 1), [fu, fy], rise); } }
   const c1 = cfg.autoColor !== false && S.brand ? S.brand : cfg.c1, c2 = cfg.c2;
   const portrait = H > W * 1.05, hs = portrait ? W * 0.78 : H; // standing picture (Instagram): everything is sized from the width
   const fadeOut = ease((t - (row.end - cfg.fade)) / cfg.fade) * (si < seasons.length - 1 ? 1 : 0), fadeIn = ease((t - row.start) / cfg.fade), lw = Math.max(1.5, hs / 420);
