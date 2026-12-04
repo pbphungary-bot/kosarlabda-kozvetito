@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hunbasket partner logos for the shot-flow animation's LED boards (graphics/assets/partners/ + partners.json).
+"""Hunbasket partner logos for the shot-flow animation's LED boards (graphics/assets/partners/web/ + partners.web.json).
 Reads the "Partnereink" block of https://hunbasket.hu/ (plus the Hunbasket logo itself) and stores every logo as a PNG of at most 480 px.
 Used with the owner's permission (2026-12-04: "we can use Hunbasket and all its partners"). Run by hand when the partner list changes."""
 import io, json, re, sys, urllib.request
@@ -10,7 +10,7 @@ from update_player_pages import get  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'graphics' / 'assets' / 'partners'
+OUT = ROOT / 'graphics' / 'assets' / 'partners' / 'web'  # the web-sized logos of the Hunbasket page; the boards use the owner's own files (prepare_partners.py)
 BASE = 'https://hunbasket.hu/'
 
 
@@ -49,7 +49,7 @@ def main():
         im.save(OUT / fn, optimize=True)
         out.append({'name': LABELS.get(name, name), 'link': link, 'file': fn, 'w': im.width, 'h': im.height})
         print(fn, im.size)
-    (OUT / 'partners.json').write_text(json.dumps({'source': BASE, 'partners': out}, ensure_ascii=False, indent=1), encoding='utf-8')
+    (OUT / 'partners.web.json').write_text(json.dumps({'source': BASE, 'partners': out}, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
 if __name__ == '__main__':
