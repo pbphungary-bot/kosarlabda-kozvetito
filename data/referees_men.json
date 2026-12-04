@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun",
  "season": "x2627",
- "updated_at": "2026-12-03T02:41:20.228440+00:00",
+ "updated_at": "2026-12-04T03:37:20.439425+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134743": {
    "home": "Falco-Vulcano Energia KC Szombathely",
@@ -863,8 +863,12 @@
    "home": "NHSZ-Szolnoki Olajbányász",
    "away": "Atomerőmű SE",
    "venue": "Szolnok Városi Sportcsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Nagy Viktor",
+    "Györfy Rúben",
+    "Jankovics Viktor Zsolt"
+   ],
+   "controller": "Ádám József"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134901": {
    "home": "PHOENIX Fóti Tigrisek",
@@ -903,8 +907,12 @@
    "home": "NKA Universitas Pécs",
    "away": "DEAC",
    "venue": "Nemzeti Kosárlabda Akadémia Fűzy Ákos Centerpálya",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Földházi Tamás Péter",
+    "Horváth Csongor Béla",
+    "Dr. Nagy Zsombor"
+   ],
+   "controller": "Fekete László"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134909": {
    "home": "Duna Aszfalt-DTKH Kecskemét",
