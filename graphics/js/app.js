@@ -99,7 +99,7 @@ const psCache = new Map();
 const tpl = () => {
   const t = templateById(state.template[state.league]);
   if (t.type === 'roster' || t.type === 'rostergrid') { // rows / cards for the real number of players of the chosen team
-    const pl = rosterPlayers(store, t.league, state.sel[t.league]?.teamId, state.sel[t.league]?.numOv?.[state.sel[t.league]?.teamId]);
+    const pl = rosterPlayers(store, t.league, state.sel[t.league]?.teamId, state.sel[t.league]?.numOv?.[state.sel[t.league]?.teamId], state.sel[t.league]?.hideR?.[state.sel[t.league]?.teamId]);
     const n = pl.length || t.rosterN, mask = pl.map(p => (isForeign(p) ? '1' : '0')).join(''); // foreign players: given name above the surname
     const ns = Math.max(0.5, Math.min(2.5, (state.sel[t.league]?.numScale || 100) / 100)); // jersey-number size, all players at once
     const fs = Math.max(0.5, Math.min(2.5, (state.sel[t.league]?.flagScale || 100) / 100)); // flag size, all players at once
@@ -699,6 +699,11 @@ function renderSelection(extra = {}) {
         update(true);
       });
       box.querySelectorAll('.players input[type=checkbox]').forEach(cb => cb.onchange = () => {
+        if (t.type === 'roster' || t.type === 'rostergrid') { // keret: switch a player off / on (kept per team)
+          const all = [...box.querySelectorAll('.players input[type=checkbox]')];
+          if (!all.some(x => x.checked)) { cb.checked = true; toast('Legalább egy játékosnak maradnia kell a grafikán.'); return; }
+          (s.hideR ||= {})[s.teamId] = all.filter(x => !x.checked).map(x => x.value); update(true); return;
+        }
         const keys = [...box.querySelectorAll('.players input[type=checkbox]:checked')].map(x => x.value);
         if (keys.length > TEAMSTATS_MAX) { cb.checked = false; toast(`Legfeljebb ${TEAMSTATS_MAX} játékos fér el a táblán.`); return; }
         s.players = keys; update(false);
@@ -741,9 +746,10 @@ function autoValues() {
     v = bindForm(store, lg, [s.teamId]);
     if (store.playedGames(lg, s.teamId).length < 5) info.notices.push({ text: 'Ennek a csapatnak 5-nél kevesebb lejátszott meccse van: az üres oszlopok nem jelennek meg.' });
   } else if (t.type === 'roster' || t.type === 'rostergrid') {
-    const r = bindRoster(store, lg, s.teamId, t, photoIds, s.numOv?.[s.teamId]);
+    const hideR = s.hideR?.[s.teamId] || [], r = bindRoster(store, lg, s.teamId, t, photoIds, s.numOv?.[s.teamId], hideR);
     v = r.values;
-    info.rowKeys = r.players.map(x => x.key);
+    info.rowKeys = r.players.map(x => x.key); info.rosterAll = r.all; info.rosterHide = hideR;
+    if (hideR.length && r.all.length > r.players.length) info.notices.push({ text: `${r.all.length - r.players.length} játékos nincs kipipálva a listában, ezért nem szerepel a grafikán.` });
     if (r.missing) info.notices.push({ bad: true, text: 'Ehhez a csapathoz nincs Hunbasket keret-adat (data/team_pages_*.json). Töltsd ki kézzel.' });
     else {
       info.notices.push({ text: 'A keret a Hunbasket csapatoldaláról jön (mezszám szerint rendezve). A kapitány-jelölés (©) az adatokban nincs: kézzel írd a név mögé, ha kell. A nevek hosszú, több keresztnevesek lerövidülnek (3 szó).' });
@@ -987,6 +993,10 @@ async function update(full) {
     if (t.type === 'teamstats' && info.players?.length) {
       const shownKeys = new Set(info.shown.map(x => x.key));
       playersHtml = `<label>Megjelenő játékosok (max. ${TEAMSTATS_MAX}; 12 fölött a sorok összébb húzódnak)</label><div class="players">${info.players.map(x => `<label><input type="checkbox" value="${esc(x.key)}" ${shownKeys.has(x.key) ? 'checked' : ''}> <input type="text" class="pnum" data-key="${esc(x.key)}" value="${esc(x.numText ?? '')}" placeholder="?" inputmode="numeric" maxlength="3" title="Mezszám – ha beírod, a sor a mezszám szerinti helyre kerül" aria-label="Mezszám"> ${esc(x.p['Játékos'])} <small>(${esc(x.p['M.'])} m., ${esc(x.p['Idő'])} perc)</small></label>`).join('')}</div>`;
+    }
+    if ((t.type === 'roster' || t.type === 'rostergrid') && info.rosterAll?.length) {
+      const off = new Set(info.rosterHide || []);
+      playersHtml = `<label>Megjelenő játékosok (a kipipálatlan nem kerül a grafikára – pl. aki elhagyta a csapatot, de még rajta van a Hunbasketen)</label><div class="players">${info.rosterAll.map(x => `<label><input type="checkbox" value="${esc(x.key)}" ${off.has(x.key) ? '' : 'checked'}> <input type="text" class="pnum" data-key="${esc(x.key)}" value="${esc(x.number ?? '')}" placeholder="?" inputmode="numeric" maxlength="3" title="Mezszám – ha beírod, a sor a mezszám szerinti helyre kerül" aria-label="Mezszám"> ${esc(x.name)} <small>(${esc(x.position || '')})</small></label>`).join('')}</div>`;
     }
     let gamesHtml = '';
     if (info.candidates) {

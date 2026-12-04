@@ -528,22 +528,23 @@ export function shortName(name) { return parseName(name).surname + ' ' + parseNa
 /** Players of a team page in shirt-number order (the order of the page for equal numbers). */
 /** The squad of a team page, sorted by jersey number. `numOv` ({playerKey: text}): the operator's own numbers (typed into a row's number field) win over the data and
  *  decide the order; such a player carries `numOwn: true`. The key is the player's page URL (name if there is none). */
-export function rosterPlayers(store, lg, teamId, numOv = {}) {
+/** The team page's players with their own numbers applied, sorted by number; `hide` = player keys the operator switched off (someone who left the team but is still on the Hunbasket page). */
+export function rosterPlayers(store, lg, teamId, numOv = {}, hide = []) {
   const page = store.teamPage(lg, teamId);
   if (!page) return [];
   return page.roster.map((p, i) => {
     const key = `r|${p.url || p.name}`, ov = String(numOv?.[key] ?? '').trim();
     return { ...p, i, key, ...(ov !== '' ? { number: ov, numOwn: true } : {}) };
-  }).sort((a, b) => (parseInt(a.number, 10) || 0) - (parseInt(b.number, 10) || 0) || a.i - b.i);
+  }).filter(p => !(hide || []).includes(p.key)).sort((a, b) => (parseInt(a.number, 10) || 0) - (parseInt(b.number, 10) || 0) || a.i - b.i);
 }
 
-export function bindRoster(store, lg, teamId, tpl, photoIds = new Set(), numOv = {}) {
+export function bindRoster(store, lg, teamId, tpl, photoIds = new Set(), numOv = {}, hide = []) {
   const page = store.teamPage(lg, teamId);
-  const players = rosterPlayers(store, lg, teamId, numOv);
+  const players = rosterPlayers(store, lg, teamId, numOv, hide), all = rosterPlayers(store, lg, teamId, numOv); // `all` = also the switched-off players (for the tick list)
   const src = 'Hunbasket csapatoldal (keret)';
   const grid = tpl.type === 'rostergrid';
   const v = { logo: logo(lg, teamId) };
-  if (!page) return { values: v, players, missing: true };
+  if (!page) return { values: v, players, all, missing: true };
   const head = page.coaches.find(x => /vezető/i.test(x.role)), assist = page.coaches.find(x => /másod|segéd/i.test(x.role));
   v['coach.label'] = { text: 'Vezetőedző:', source: 'Fix felirat a PSD-ből' };
   v['coach.name'] = head ? { text: head.name, source: src } : field(null, src);
@@ -576,7 +577,7 @@ export function bindRoster(store, lg, teamId, tpl, photoIds = new Set(), numOv =
       v[`r${i}.year`] = field(p.birth_year, src);
     }
   }
-  return { values: v, players, missing: false };
+  return { values: v, players, all, missing: false };
 }
 
 

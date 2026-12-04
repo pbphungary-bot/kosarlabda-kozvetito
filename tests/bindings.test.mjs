@@ -557,3 +557,20 @@ test('head to head: CSATA shows its earlier "Ludovika" crest for games before th
     if (old) assert.match(v[side].source, /CSATA Ludovika logó/);
   });
 });
+
+test('roster graphics: a player can be switched off (left the team, still on the Hunbasket page); the others close up, nothing else changes', async () => {
+  const store = await loadStore();
+  for (const [lg, id, tid] of [['men', 'falcokc', 'roster-men'], ['women', 'dvtkhuntherm', 'roster-women']]) {
+    const base = rosterPlayers(store, lg, id), gone = base[1];
+    const shown = rosterPlayers(store, lg, id, {}, [gone.key]);
+    assert.equal(shown.length, base.length - 1);
+    assert.ok(!shown.some(p => p.key === gone.key));
+    assert.deepEqual(shown.map(p => p.key), base.filter(p => p.key !== gone.key).map(p => p.key)); // same order
+    for (const type of [tid, tid.replace('roster', 'rostergrid')]) {
+      const t = rosterBuild(tById(type), shown.length), r = bindRoster(store, lg, id, t, new Set(), {}, [gone.key]);
+      assert.equal(r.players.length, base.length - 1);
+      assert.equal(r.all.length, base.length, 'the tick list still has everybody');
+      assert.equal(r.values[`r${shown.length - 1}.num`].text, String(shown.at(-1).number)); // the last row is the last remaining player
+    }
+  }
+});
