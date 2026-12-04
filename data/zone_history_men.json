@@ -113696,8 +113696,161 @@
    "teams": {
     "2019/2020": "Szolnoki Olajbányász"
    }
+  },
+  "A79352": {
+   "name": "JONES Andre",
+   "seasons": {
+    "2019/2020": [
+     {
+      "zone": "Gyűrű",
+      "made": 71,
+      "att": 108
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 4,
+      "att": 14
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 9,
+      "att": 18
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 3,
+      "att": 11
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 1,
+      "att": 6
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 1,
+      "att": 6
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 4,
+      "att": 9
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 1,
+      "att": 4
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 9,
+      "att": 13
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 4,
+      "att": 7
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 17,
+      "att": 45
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 13,
+      "att": 29
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 19,
+      "att": 40
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 2,
+      "att": 6
+     }
+    ],
+    "2022/2023": [
+     {
+      "zone": "Gyűrű",
+      "made": 57,
+      "att": 89
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 15,
+      "att": 31
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 12,
+      "att": 21
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 10,
+      "att": 22
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 1,
+      "att": 7
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 10,
+      "att": 14
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 3,
+      "att": 6
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 4,
+      "att": 6
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 3,
+      "att": 13
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 6,
+      "att": 10
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 14,
+      "att": 30
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 6,
+      "att": 14
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 12,
+      "att": 45
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 7,
+      "att": 20
+     }
+    ]
+   },
+   "teams": {
+    "2019/2020": "Szolnoki Olajbányász",
+    "2022/2023": "Sopron KC"
+   }
   }
  },
- "updated_at": "2026-12-04T00:36:36Z",
+ "updated_at": "2026-12-04T00:36:47Z",
  "source": "hunbasket.hu"
 }
