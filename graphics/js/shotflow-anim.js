@@ -38,7 +38,7 @@ export function buildSeasons(seasons, seedKey = '') {
   });
 }
 
-export const DEFAULTS = { seasonSec: 7, gapSec: 0.017, endHold: 5, flight: 0.62, c1: '#f28c1b', c2: '#1b1d2a', name: '', team: '', photo: null, drift: 1, heat: true };
+export const DEFAULTS = { seasonSec: 7, gapSec: 0.017, endHold: 5, flight: 0.62, c1: '#f28c1b', c2: '#1b1d2a', name: '', team: '', photo: null, drift: 1, heat: true, drone: true, droneAmt: 1, boards: true, partners: [] };
 /** The pause between two seasons (gapSec, 0 = hard cut) is split into a tiny lead-in and a short hold; the crossfade is at most as long as the pause. */
 export function phases(cfg) { const g = Math.max(0, +cfg.gapSec >= 0 ? +cfg.gapSec : DEFAULTS.gapSec); return { introSec: cfg.introSec ?? g * 0.3, holdSec: cfg.holdSec ?? g * 0.7, fade: cfg.fade ?? Math.min(0.16, Math.max(0.001, g * 0.9)) }; }
 export function timeline(cfg, seasons) {
@@ -58,6 +58,29 @@ function camera(W, H, t, drift, total, portrait) {
     const depth = -py * cp - pz * sp, up = -py * sp + pz * cp; // forward (0,-cp,-sp), up (0,-sp,cp)
     const k = F / depth; return { x: W / 2 + pu * k, y: H * (portrait ? 0.58 : 0.6) - up * k, k };
   };
+}
+/** The perspective projection of a camera that looks at (tu, ty): yaw = orbit angle around the target, pitch = elevation in degrees, d = distance. */
+function rig(W, H, portrait, p) {
+  const yaw = p.yaw, pitch = p.pitch * Math.PI / 180, d = p.d, F = portrait ? W * 0.92 : H * 1.0, T = { u: p.tu || 0, y: p.ty ?? 4.4, z: 0.4 }, cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const C = { u: T.u, y: T.y + d * cp, z: d * sp + T.z };
+  return (u, y, z) => {
+    const du = u - T.u, dy = y - T.y, cy = Math.cos(yaw), sy = Math.sin(yaw), ru = du * cy - dy * sy, ry = du * sy + dy * cy;
+    const pu = ru, py = ry + T.y - C.y, pz = z - C.z, depth = -py * cp - pz * sp, up = -py * sp + pz * cp, k = F / depth;
+    return { x: W / 2 + pu * k, y: H * (portrait ? 0.58 : 0.6) - up * k, k };
+  };
+}
+/** Drone flight: starts high near the backboard, sways left and right, drops a little, pulls back, then right and left again (a smooth closed loop through these
+ *  poses, a function of time only); after the last shot of the last season the drone rises and looks down for the heat map. amt = strength 0…2. */
+const DRONE_KEYS = [[0, 62, 12.6], [-0.26, 58, 13.2], [0.26, 58, 13.4], [0, 50, 13.6], [0, 46, 16.6], [0.28, 46, 16.2], [-0.28, 47, 15.8]], DRONE_SEG = 4.2, DRONE_NEUTRAL = [0, 47, 14.8];
+function dronePose(t, amt) {
+  const n = DRONE_KEYS.length, x = (t / DRONE_SEG) % n, i = Math.floor(x), f = x - i, at = k => DRONE_KEYS[((k % n) + n) % n], P0 = at(i - 1), P1 = at(i), P2 = at(i + 1), P3 = at(i + 2), out = [];
+  for (let c = 0; c < 3; c++) { const a = P0[c], b = P1[c], cc = P2[c], dd = P3[c]; out.push(0.5 * (2 * b + (-a + cc) * f + (2 * a - 5 * b + 4 * cc - dd) * f * f + (-a + 3 * b - 3 * cc + dd) * f * f * f)); } // Catmull-Rom: no stops at the poses
+  return { yaw: DRONE_NEUTRAL[0] + (out[0] - DRONE_NEUTRAL[0]) * amt, pitch: DRONE_NEUTRAL[1] + (out[1] - DRONE_NEUTRAL[1]) * amt, d: DRONE_NEUTRAL[2] + (out[2] - DRONE_NEUTRAL[2]) * amt };
+}
+function droneCam(W, H, portrait, t, amt, follow, rise) {
+  const a = dronePose(t, amt), lerp = (x, y, f) => x + (y - x) * f, pb = portrait ? 5 : 0, base = { yaw: a.yaw * (portrait ? 0.7 : 1), pitch: a.pitch + pb, d: a.d * (portrait ? 1.08 : 1), tu: follow[0] * amt, ty: 4.4 + follow[1] * amt };
+  const R = { yaw: 0, pitch: (portrait ? 64 : 60), d: portrait ? 17.2 : 16.4, tu: 0, ty: 5.0 }; // rise: from above, centred
+  return rig(W, H, portrait, { yaw: lerp(base.yaw, R.yaw, rise), pitch: lerp(base.pitch, R.pitch, rise), d: lerp(base.d, R.d, rise), tu: lerp(base.tu, R.tu, rise), ty: lerp(base.ty, R.ty, rise) });
 }
 const mix = (a, b, f) => { const pa = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16)); return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * f).toString(16).padStart(2, '0')).join(''); };
 const rgba = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
@@ -122,22 +145,30 @@ function visibleCentre(pts, yMax) {
 function poly(ctx, P, pts, z = 0) { ctx.beginPath(); pts.forEach(([u, y], i) => { const q = P(u, y, z); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }); ctx.closePath(); }
 
 export function drawFrame(ctx, W, H, cfg0, t, seasons) {
-  const cfg = { ...DEFAULTS, ...cfg0, ...phases(cfg0) }, tl = timeline(cfg, seasons), P = camera(W, H, t, cfg.drift, tl.total, H > W * 1.05);
+  const cfg = { ...DEFAULTS, ...cfg0, ...phases(cfg0) }, tl = timeline(cfg, seasons);
+  let P;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
   let si = tl.rows.findIndex(r => t < r.end); if (si < 0) si = seasons.length - 1;
   const S = seasons[si], row = tl.rows[si], n = S.att, tp = t - row.play, gap = Math.max(0, cfg.seasonSec - cfg.flight) / Math.max(1, n); // the last shot lands exactly when the season's play time is over
+  { const por = H > W * 1.05; // the camera: drone flight (default) or the old gentle drift
+    if (cfg.drone === false) P = camera(W, H, t, cfg.drift, tl.total, por);
+    else { let su = 0, sy = 0, k = 0; if (tp >= 0 && n) for (let j = 0; j < 6; j++) { const sh = S.shots[Math.min(n - 1, Math.max(0, Math.floor((tp - j * 0.15) / Math.max(1e-6, gap))))]; if (sh) { su += sh.u; sy += sh.y; k++; } }
+      const fu = k ? Math.max(-1.4, Math.min(1.4, su / k * 0.22)) : 0, fy = k ? Math.max(-0.5, Math.min(0.9, (sy / k - 5) * 0.08)) : 0, rise = si === seasons.length - 1 ? ease((tp - cfg.seasonSec - 0.2) / 1.8) : 0; // eases a little towards the side of the action, rises for the heat map
+      P = droneCam(W, H, por, t, Math.max(0, +cfg.droneAmt >= 0 ? +cfg.droneAmt : 1), [fu, fy], rise); } }
   const c1 = cfg.autoColor !== false && S.brand ? S.brand : cfg.c1, c2 = cfg.c2;
   const portrait = H > W * 1.05, hs = portrait ? W * 0.78 : H; // standing picture (Instagram): everything is sized from the width
   const fadeOut = ease((t - (row.end - cfg.fade)) / cfg.fade) * (si < seasons.length - 1 ? 1 : 0), fadeIn = ease((t - row.start) / cfg.fade), lw = Math.max(1.5, hs / 420);
   // background
   const bg = ctx.createRadialGradient(W / 2, H * 0.35, H * 0.1, W / 2, H * 0.5, H * 0.95); bg.addColorStop(0, mix(c2, c1, 0.22)); bg.addColorStop(1, mix(c2, '#000000', 0.55));
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  drawStands(ctx, P, c1, c2, lw);
+  const pars = cfg.boards !== false && cfg.partners && cfg.partners.length ? cfg.partners : null;
+  drawStands(ctx, P, c1, c2, lw, pars);
   // floor (apron behind the baseline + court)
   poly(ctx, P, [[-9, -3.6], [9, -3.6], [9, 14], [-9, 14]]); const af = ctx.createLinearGradient(0, P(0, -3.6, 0).y, 0, P(0, 14, 0).y); af.addColorStop(0, mix(c2, c1, 0.28)); af.addColorStop(1, mix(c2, c1, 0.1)); ctx.fillStyle = af; ctx.fill();
   poly(ctx, P, [[-7.5, 0], [7.5, 0], [7.5, 14], [-7.5, 14]]); const fl = ctx.createLinearGradient(0, P(0, 0, 0).y, 0, P(0, 14, 0).y); fl.addColorStop(0, mix(c2, c1, 0.5)); fl.addColorStop(1, mix(c2, '#000000', 0.25)); ctx.fillStyle = fl; ctx.fill();
   poly(ctx, P, [[-2.45, 0], [2.45, 0], [2.45, 5.8], [-2.45, 5.8]]); ctx.fillStyle = rgba(c1, 0.3); ctx.fill();
   drawStanchion(ctx, P, lw);
+  if (pars) drawBoards(ctx, P, t, c1, lw, pars); // the boards stand in front of the pole's foot
   // crest + team name (+ the season, a little smaller) behind the baseline, cross-fading with the season
   ctx.globalAlpha = fadeIn * (1 - fadeOut);
   if (S.team) {
@@ -259,7 +290,7 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
 }
 
 /** Solid seating bowl round the court (no spectators): stepped rows of seat blocks behind the baseline and along both sidelines, with a team-coloured advertising wall. */
-function drawStands(ctx, P, c1, c2, lw) {
+function drawStands(ctx, P, c1, c2, lw, partners) {
   const ROWS = 7, DEP = 0.9, RISE = 0.4, EDGE = 9, BACK = -3.6, Y1 = 17, SEAT = 0.56;
   const quad = (pts, fill) => { ctx.beginPath(); pts.forEach(([u, y, z], i) => { const q = P(u, y, z); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); };
   const tone = (k, j) => { const sec = Math.floor(j / 8) % 2, f = 1 - k / (ROWS + 2); return sec ? mix(mix(c2, '#000000', 0.5), c1, 0.09 * f + 0.02) : mix(c2, '#000000', 0.5 + 0.35 * (1 - f)); };
@@ -279,8 +310,28 @@ function drawStands(ctx, P, c1, c2, lw) {
     }
   };
   stand('B'); stand('L'); stand('R');
-  // advertising wall round the court, in the club colour
-  for (const [a, b] of [[[-EDGE, BACK, 0], [-EDGE, Y1, 0]], [[EDGE, BACK, 0], [EDGE, Y1, 0]], [[-EDGE, BACK, 0], [EDGE, BACK, 0]]]) quad([a, b, [b[0], b[1], 0.55], [a[0], a[1], 0.55]], mix(c2, c1, 0.55));
+  if (!partners || !partners.length) for (const [a, b] of [[[-EDGE, BACK, 0], [-EDGE, Y1, 0]], [[EDGE, BACK, 0], [EDGE, Y1, 0]], [[-EDGE, BACK, 0], [EDGE, BACK, 0]]]) quad([a, b, [b[0], b[1], 0.55], [a[0], a[1], 0.55]], mix(c2, c1, 0.55)); // no partner logos: the plain advertising wall in the club colour
+}
+
+/** LED advertising boards round the court (baseline + both sidelines) carrying the Hunbasket partner logos, rotating with a cross-fade (a function of time only). */
+function drawBoards(ctx, P, t, c1, lw, partners) {
+  const EDGE = 9, BACK = -3.6, Y1 = 17, FH = 1.25, PW = 2.6, ROT = 5.5, FADE = 0.7, n = partners.length, K = Math.SQRT1_2; // FH = length of the board's face; it leans back 45° (outwards), so it faces the camera above
+  const edges = [{ o: [-EDGE, BACK], d: [1, 0], nrm: [0, -1], len: 2 * EDGE }, { o: [-EDGE, BACK], d: [0, 1], nrm: [-1, 0], len: Y1 - BACK }, { o: [EDGE, BACK], d: [0, 1], nrm: [1, 0], len: Y1 - BACK }];
+  let pid = 0;
+  edges.forEach((e, ei) => {
+    const cnt = Math.max(1, Math.round(e.len / PW)), w = e.len / cnt, pt = (x, f) => P(e.o[0] + e.d[0] * x + e.nrm[0] * f * K, e.o[1] + e.d[1] * x + e.nrm[1] * f * K, f * K); // x along the board, f along the leaning face
+    for (let i = 0; i < cnt; i++, pid++) {
+      const x0 = i * w, x1 = x0 + w, a = pt(x0, FH), b = pt(x1, FH), c = pt(x1, 0), d = pt(x0, 0);
+      ctx.beginPath(); [a, b, c, d].forEach((q, j) => j ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.closePath(); ctx.fillStyle = '#020307'; ctx.fill(); // black LED board
+      const px0 = x0 + w * 0.05, px1 = x1 - w * 0.05, z1 = FH * 0.92, z0 = FH * 0.08, pw = px1 - px0, ph = z1 - z0;
+      const ph0 = (t + pid * 0.9) / ROT, k = Math.floor(ph0), f = ph0 - k, fade = Math.max(0, Math.min(1, (f - (1 - FADE / ROT)) / (FADE / ROT))), s = fade * fade * (3 - 2 * fade);
+      for (const [kk, al] of [[k, 1 - s], [k + 1, s]]) { if (al <= 0.01) continue; const pr = partners[(pid * 5 + kk) % n], im = pr && pr.img; if (!im || !im.width) continue;
+        const sc = Math.min(pw * 0.8 / im.width, ph * 0.72 / im.height) ,  lwM = im.width * sc, lhM = im.height * sc, lx = px0 + (pw - lwM) / 2, lz = z0 + (ph + lhM) / 2, A = pt(lx, lz), B = pt(lx + lwM, lz), C = pt(lx, lz - lhM);
+        ctx.save(); ctx.globalAlpha = al; if (pr.dark) { ctx.shadowColor = 'rgba(255,255,255,.95)'; ctx.shadowBlur = 9; } /* a dark logo on the black board gets a white halo */ ctx.setTransform((B.x - A.x) / im.width, (B.y - A.y) / im.width, (C.x - A.x) / im.height, (C.y - A.y) / im.height, A.x, A.y); ctx.drawImage(im, 0, 0); ctx.restore(); }
+      ctx.beginPath(); [a, b, c, d].forEach((q, j) => j ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.closePath(); ctx.fillStyle = 'rgba(0,0,0,.34)'; ctx.fill(); // dims the whole board: the logos are not too bright
+    }
+    ctx.save(); ctx.shadowColor = c1; ctx.shadowBlur = lw * 6; ctx.strokeStyle = mix(c1, '#ffffff', 0.45); ctx.lineWidth = lw * 1.6; const s0 = pt(0, FH), s1 = pt(e.len, FH); ctx.beginPath(); ctx.moveTo(s0.x, s0.y); ctx.lineTo(s1.x, s1.y); ctx.stroke(); ctx.restore(); // light strip on top of the board
+  });
 }
 
 /** Pole behind the baseline + arm to the board; drawn BEFORE the team name so the name lies over it and is never cut in two. */
