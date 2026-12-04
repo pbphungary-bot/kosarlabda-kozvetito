@@ -130,9 +130,8 @@ export function bindTeamstats(store, lg, teamId, tpl, measure, selected, numOv =
   const cols = TEAMSTAT_COLS[lg];
   const g = tpl.geometry;
   const { all, shown } = teamstatPlayers(store, lg, teamId, tpl.rows, selected, numOv);
-  const tc = titleColors(c);
   const v = { 'team.logo': logo(lg, teamId) };
-  v['team.name'] = { text: c.official, source: 'Hivatalos csapatnév (Hunbasket)', color: tc.color, outline: tc.outline };
+  v['team.name'] = { text: c.official, source: 'Hivatalos csapatnév (Hunbasket)', color: '#000000', outline: { size: 4, color: '#ffffff', dx: 0, dy: 0 } }; // owner 2026-12-04: the team name is black with a white edge by default (it was the club colour)
   // centre logo + name as a group, like the designs
   const nameEl = tpl.elements.find(e => e.id === 'team.name');
   const nameW = Math.min(measure(nameEl, c.official.toLocaleUpperCase('hu-HU')), g.nameMax);

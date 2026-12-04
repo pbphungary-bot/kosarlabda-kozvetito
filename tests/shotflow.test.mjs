@@ -36,3 +36,7 @@ test('rim, mid-range, threes stay in phases, but the order inside a phase is shu
   assert.notEqual(mid(a), mid(b));
   assert.notEqual(mid(a), [...a.shots.filter(x => g(x) === 1)].map(x => x.zi).sort((x, y) => x - y).join());
 });
+test('an estimated season keeps its flag (the graphic marks it with a *)', () => {
+  const [a, b] = buildSeasons([{ label: '2012/2013', zones, est: true }, { label: '2022/2023', zones }], 'p');
+  assert.equal(a.est, true); assert.equal(b.est, false);
+});
