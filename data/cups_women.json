@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T13:48:12.021Z",
+ "updated_at": "2026-12-04T09:16:27.998Z",
  "source": "FIBA / Basketball Champions League (hivatalos játéklista)",
  "games": [
   {
@@ -253,6 +253,66 @@
    },
    "venue": "Arena Sopron",
    "round": "Regular Season 2"
+  },
+  {
+   "key": "fiba:135432",
+   "date": "2027-01-07",
+   "time": "00:00",
+   "competition": "EuroCup Women",
+   "compKey": "comp/eurocup-women",
+   "home": "Sopron Basket",
+   "away": "SL Benfica",
+   "homeId": "sopronbasket",
+   "awayId": null,
+   "status": "scheduled",
+   "score": null,
+   "venue": "Arena Sopron",
+   "round": "Play-Off Round 1 3"
+  },
+  {
+   "key": "fiba:135415",
+   "date": "2027-01-07",
+   "time": "00:00",
+   "competition": "EuroCup Women",
+   "compKey": "comp/eurocup-women",
+   "home": "DVTK HUNTHERM",
+   "away": "CIMSA CBK Mersin",
+   "homeId": "dvtkhuntherm",
+   "awayId": null,
+   "status": "scheduled",
+   "score": null,
+   "venue": "DVTK Arena",
+   "round": "Play-Off Round 1 3"
+  },
+  {
+   "key": "fiba:135433",
+   "date": "2027-01-14",
+   "time": "00:00",
+   "competition": "EuroCup Women",
+   "compKey": "comp/eurocup-women",
+   "home": "SL Benfica",
+   "away": "Sopron Basket",
+   "homeId": null,
+   "awayId": "sopronbasket",
+   "status": "scheduled",
+   "score": null,
+   "venue": "Pavilhao Fidelidade",
+   "round": "Play-Off Round 1 3"
+  },
+  {
+   "key": "fiba:135414",
+   "date": "2027-01-14",
+   "time": "00:00",
+   "competition": "EuroCup Women",
+   "compKey": "comp/eurocup-women",
+   "home": "CIMSA CBK Mersin",
+   "away": "DVTK HUNTHERM",
+   "homeId": null,
+   "awayId": "dvtkhuntherm",
+   "status": "scheduled",
+   "score": null,
+   "venue": "Servet Tazegul Spor Salonu",
+   "round": "Play-Off Round 1 3"
   }
  ]
 }
