@@ -240,19 +240,21 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
     ctx.textAlign = 'right'; ctx.fillStyle = '#ff6b6b'; ctx.fillText(String(ca - cm), x1, y + bh * 1.75);
     ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = `italic ${Math.round(mid * 1.05)}px ${F}`; ctx.fillText(`ÖSSZESEN  ${ca}`, (x0 + x1) / 2, y + bh * 1.7);
     ctx.textAlign = 'left'; ctx.globalAlpha = 1; }
+  const ZT = cfg.allComps ? 'ZÓNÁK SZERINT (ALAPSZAKASZ, PLAYOFF, KUPA)' : 'ZÓNÁK SZERINT'; // a player's zone numbers count every series of the season
   // every season's shooting (past = final, current = live, coming = dashes): a column on the right, or at the bottom of a standing picture
   { const cols = portrait ? (seasons.length > 14 ? 3 : seasons.length > 7 ? 2 : 1) : 1, per = Math.ceil(seasons.length / cols);
-    const y0 = portrait ? 0 : m, avail = portrait ? hs * 0.5 : H - m * 2 - mid * 3.6 - y0, rh = Math.min(hs * (portrait ? 0.05 : 0.056), avail / Math.max(1, per)), fs = rh * 0.74, pw = fs * 9.8;
+    const y0 = portrait ? 0 : m, avail = portrait ? hs * 0.5 : H - m * 2 - mid * 3.6 - y0, rh = Math.min(hs * (portrait ? 0.05 : 0.056), avail / Math.max(1, per)), fs = rh * 0.74;
+    ctx.font = `italic ${fs}px ${F}`; const tw = t => ctx.measureText(t).width, wL = Math.max(...seasons.map(x => tw(x.label.slice(0, 4) + '/' + x.label.slice(7) + (x.est ? '*' : '')))), wMA = Math.max(...seasons.map(x => tw(`${x.made} / ${x.att}`))), wP = Math.max(...seasons.map(x => tw(x.att ? (x.made / x.att * 100).toFixed(1) + '%' : '–'))), gcol = fs * 0.45, pw = wL + gcol + wMA + gcol + wP; // the columns sit close together (about 20 px at 1080p): more of the court stays visible
     const gapc = fs * 1.6, totW = cols * pw + (cols - 1) * gapc, yTop = portrait ? H - m - mid * 2.6 - per * rh : y0, xLeft = portrait ? (W - totW) / 2 : W - m - pw;
     ctx.fillStyle = 'rgba(0,0,0,.32)'; for (let c = 0; c < cols; c++) { const rowsC = Math.min(per, seasons.length - c * per), xc = xLeft + c * (pw + gapc); ctx.fillRect(xc - rh * 0.4, yTop - rh * 0.3, pw + rh * 0.8, rh * rowsC + rh * 0.5); }
     seasons.forEach((sx, i) => { const c = Math.floor(i / per), xc = xLeft + c * (pw + gapc), x1 = xc + pw, yy = yTop + (i % per) * rh, cur = i === si, done = i < si, ma = cur ? madeNow : sx.made, at = cur ? attNow : sx.att, show = done || cur;
       if (cur) { ctx.fillStyle = rgba(c1, 0.55); ctx.fillRect(xc - rh * 0.4, yy - rh * 0.05, pw + rh * 0.8, rh); }
       ctx.font = `italic ${fs}px ${F}`; ctx.globalAlpha = show ? 1 : 0.4; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(sx.label.slice(0, 4) + '/' + sx.label.slice(7) + (sx.est ? '*' : ''), xc, yy + rh * 0.78);
-      ctx.textAlign = 'right'; ctx.fillText(show && at ? `${(ma / at * 100).toFixed(1)}%` : '–', x1, yy + rh * 0.78); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillText(show ? `${ma} / ${at}` : '', x1 - fs * 3.3, yy + rh * 0.78); ctx.globalAlpha = 1; });
+      ctx.textAlign = 'right'; ctx.fillText(show && at ? `${(ma / at * 100).toFixed(1)}%` : '–', x1, yy + rh * 0.78); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillText(show ? `${ma} / ${at}` : '', x1 - wP - gcol, yy + rh * 0.78); ctx.globalAlpha = 1; });
     ctx.textAlign = 'left'; }
   // legend + zone caption
   ctx.textAlign = 'left'; ctx.font = `italic ${Math.round(mid * 0.8)}px ${F}`;
-  ctx.textAlign = portrait ? 'center' : 'right'; ctx.fillStyle = 'rgba(255,255,255,.6)'; const cx = portrait ? W / 2 : W - m; const note = seasons.some(x => x.est), up = note ? mid * 0.85 : 0; ctx.fillText('ZÓNÁK SZERINT', cx, H - m - mid * 0.85 - up); ctx.fillText('FORRÁS: HUNBASKET.HU', cx, H - m - up); if (note) ctx.fillText('*-GAL JELÖLTÜK A BECSÜLT ZÓNATERÜLETES SZEZONOKAT', cx, H - m); // estimated seasons (real totals, the zone spread is estimated)
+  ctx.textAlign = portrait ? 'center' : 'right'; ctx.fillStyle = 'rgba(255,255,255,.6)'; const cx = portrait ? W / 2 : W - m; const note = seasons.some(x => x.est), up = note ? mid * 0.85 : 0; ctx.fillText(ZT, cx, H - m - mid * 0.85 - up); ctx.fillText('FORRÁS: HUNBASKET.HU', cx, H - m - up); if (note) ctx.fillText('*-GAL JELÖLTÜK A BECSÜLT ZÓNATERÜLETES SZEZONOKAT', cx, H - m); // estimated seasons (real totals, the zone spread is estimated)
   ctx.textAlign = 'left';
 }
 

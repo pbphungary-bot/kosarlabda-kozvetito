@@ -3,7 +3,7 @@ import { loadFonts } from './engine.js';
 import { historyClubId, club, logoKeyFor } from './clubs.js';
 import { buildSeasons, drawFrame, timeline } from './shotflow-anim.js';
 const $ = id => document.getElementById(id), cv = $('cv'), ctx = cv.getContext('2d');
-let hist = null, seasons = [], cfg = {}, t = 0, playing = false, last = 0, photo = null, busy = false;
+let hist = null, seasons = [], cfg = {}, t = 0, playing = false, last = 0, photo = null, busy = false, ownPhoto = null, origPhoto = null;
 const q = new URLSearchParams(location.search), FPS = 60;
 const img = src => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
 const total = () => timeline(cfg, seasons).total;
@@ -30,9 +30,24 @@ async function pick() {
     all.push({ label: l, zones: p.seasons[l], est: (p.est || []).includes(l), team: c ? c.short : tm, brand: c ? c.brand : null, logo: cid ? await img(`logos/${logoKeyFor(lg, cid, l.slice(0, 4) + '-09-01')}.png`) : null });
   }
   const ph = team ? crest : await img(`players/${id}.webp`); if (my !== pickSeq) return; // a newer pick started meanwhile
-  rows = all; ticks = new Set(rows.map(r => r.label)); photo = ph;
-  cfg = { name: team ? p.disp : p.name, photo, photoContain: team }; renderTicks(); applySeasons(true);
+  rows = all; ticks = new Set(rows.map(r => r.label)); origPhoto = ph; ownPhoto = team ? null : await loadOwn(id); if (my !== pickSeq) return; photo = ownPhoto && $('photoSrc').value === 'mine' ? ownPhoto : ph;
+  cfg = { name: team ? p.disp : p.name, photo, photoContain: team, allComps: !team }; showPhotoBox(team); renderTicks(); applySeasons(true);
 }
+/** Own player photo (player mode): kept in THIS browser only (never uploaded anywhere, the repo is public), one per player; a switch picks the original or the uploaded one. */
+const ownKey = id => `shotflow.photo.${$('league').value}.${id}`;
+async function loadOwn(id) { try { const d = localStorage.getItem(ownKey(id)); const im = d ? await img(d) : null; $('photoSrc').value = im ? ($('photoSrc').dataset.want || 'mine') : 'orig'; return im; } catch (e) { return null; } }
+function showPhotoBox(team) { $('photoBox').hidden = team; $('photoSrc').disabled = !ownPhoto; $('photoDel').disabled = !ownPhoto; $('photoSrc').dataset.want = ''; }
+function usePhoto() { photo = ownPhoto && $('photoSrc').value === 'mine' ? ownPhoto : origPhoto; cfg.photo = photo; frame(); }
+$('photoFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const src = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.onerror = () => r(null); fr.readAsDataURL(f); }), im = src ? await img(src) : null;
+  if (!im) { $('warn').textContent = 'Ezt a képet nem sikerült beolvasni.'; return; }
+  const k = Math.min(1, 700 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+  const small = c.toDataURL('image/jpeg', 0.9); try { localStorage.setItem(ownKey($('player').value), small); } catch (err) { $('warn').textContent = 'A fotó csak erre az oldalbetöltésre marad meg (a böngésző tárhelye megtelt).'; }
+  ownPhoto = await img(small); $('photoSrc').disabled = false; $('photoDel').disabled = false; $('photoSrc').value = 'mine'; usePhoto();
+};
+$('photoSrc').onchange = usePhoto;
+$('photoDel').onclick = () => { try { localStorage.removeItem(ownKey($('player').value)); } catch (e) { /* storage blocked */ } ownPhoto = null; $('photoSrc').value = 'orig'; $('photoSrc').disabled = true; $('photoDel').disabled = true; usePhoto(); };
 /** The seasons ticked in the list are the ones that play (and count); the order stays chronological. */
 /** Every new build gets a fresh random salt, so the shot order differs from run to run (a film stays fixed while it plays or is exported). */
 function rebuild() { seasons = buildSeasons(rows.filter(r => ticks.has(r.label)), $('player').value + '|' + Math.random()); }
