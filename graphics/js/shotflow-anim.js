@@ -181,9 +181,9 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
   if (heat > 0) { // percentage of every zone in the end picture
     const m0 = Math.round(H * 0.03); ctx.save(); ctx.textAlign = 'center'; ctx.globalAlpha = heat; ctx.shadowColor = 'rgba(0,0,0,.75)'; ctx.shadowBlur = lw * 3;
     ZONES.forEach((z, zi) => { const o = zall[zi]; if (!o) return;
-      const pts = zonePoly(z).map(([pu, py]) => P(pu, py, 0)), k0 = P(centroid(z)[0], z.a && z.a[0] === -180 ? HOOP.y + 0.6 : centroid(z)[1], 0).k, fz = Math.max(10, k0 * 0.62), q = visibleCentre(pts, H - m0 - fz * 0.9); // the label sits in the middle of the VISIBLE part of the zone
-      ctx.font = `italic ${fz}px "League Gothic Studio Italic", sans-serif`; ctx.fillStyle = '#fff'; ctx.fillText((o.made / o.att * 100).toFixed(0) + '%', q.x, q.y - fz * 0.12);
-      ctx.font = `italic ${fz * 0.62}px "League Gothic Studio Italic", sans-serif`; ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillText(`(${o.made}/${o.att})`, q.x, q.y - fz * 0.12 + fz * 0.66); });
+      const pts = zonePoly(z).map(([pu, py]) => P(pu, py, 0)), k0 = P(centroid(z)[0], z.a && z.a[0] === -180 ? HOOP.y + 0.6 : centroid(z)[1], 0).k, fz = Math.max(10, k0 * 0.62), yMax = H - m0 * 0.4, q = visibleCentre(pts, yMax), cutZ = pts.some(v => v.y > yMax); if (cutZ) q.y = Math.min(q.y + (yMax - q.y) * 0.6, yMax - fz * 0.7); // the label sits in the middle of the VISIBLE part of the zone
+      ctx.font = `italic ${fz}px "League Gothic Studio Italic", sans-serif`; ctx.fillStyle = '#fff'; ctx.fillText((o.made / o.att * 100).toFixed(0) + '%', q.x, q.y + fz * 0.0);
+      ctx.font = `italic ${fz * 0.62}px "League Gothic Studio Italic", sans-serif`; ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillText(`(${o.made}/${o.att})`, q.x, q.y + fz * 0.66); });
     ctx.restore();
   }
   // backboard, support, net, rim (drawn before the flying balls so the balls go in front)
