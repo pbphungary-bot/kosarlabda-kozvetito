@@ -34,7 +34,7 @@ async function pick() {
   cfg = { name: team ? p.disp : p.name, photo, photoContain: team, allComps: !team, partners }; showPhotoBox(team); renderTicks(); applySeasons(true);
 }
 /** Hunbasket partner logos on the LED boards: each one can be ticked off (kept in this browser). */
-function isDark(im) { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 32, 32); let sum = 0, w = 0; const d = x.getImageData(0, 0, 32, 32).data; for (let i = 0; i < d.length; i += 4) { const a = d[i + 3] / 255; if (a > 0.3) { sum += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255 * a; w += a; } } return w > 0 && sum / w < 0.5; }
+function isDark(im) { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 32, 32); let sum = 0, w = 0, clear = 0; const d = x.getImageData(0, 0, 32, 32).data; for (let i = 0; i < d.length; i += 4) { const a = d[i + 3] / 255; if (a < 0.3) clear++; if (a > 0.3) { sum += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255 * a; w += a; } } return w > 0 && clear > 100 && sum / w < 0.5; } // dark AND a transparent background (a solid tile needs no halo)
 const offKey = 'shotflow.partners.off';
 function partnersOff() { try { return new Set(JSON.parse(localStorage.getItem(offKey) || '[]')); } catch (e) { return new Set(); } }
 function applyPartners() { const off = partnersOff(); partners = partnersAll.filter(p => !off.has(p.name)); cfg.partners = partners; }

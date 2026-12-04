@@ -1,0 +1,138 @@
+{
+ "source": "https://hunbasket.hu/",
+ "partners": [
+  {
+   "name": "Hunbasket",
+   "link": "https://hunbasket.hu/",
+   "file": "00-hunbasket.png",
+   "w": 469,
+   "h": 257
+  },
+  {
+   "name": "Tippmix Pro",
+   "link": "https://www.tippmixpro.hu/",
+   "file": "01-tippmixpro-hu.png",
+   "w": 414,
+   "h": 110
+  },
+  {
+   "name": "Wing",
+   "link": "https://wing.hu/hu",
+   "file": "02-wing-hu.png",
+   "w": 356,
+   "h": 67
+  },
+  {
+   "name": "K&H",
+   "link": "https://www.kh.hu",
+   "file": "03-kh-hu.png",
+   "w": 414,
+   "h": 110
+  },
+  {
+   "name": "Snickers",
+   "link": "https://www.facebook.com/snickersmagyarorszag",
+   "file": "04-snickersmagyarorszag.png",
+   "w": 414,
+   "h": 110
+  },
+  {
+   "name": "Erste Bank",
+   "link": "https://www.erstebank.hu/hu/ebhnyito",
+   "file": "05-erstebank-hu.png",
+   "w": 414,
+   "h": 110
+  },
+  {
+   "name": "Leier",
+   "link": "http://www.leier.eu/home",
+   "file": "06-leier-eu.png",
+   "w": 414,
+   "h": 110
+  },
+  {
+   "name": "Volkswagen",
+   "link": "https://www.volkswagen.hu/",
+   "file": "07-volkswagen-hu.png",
+   "w": 414,
+   "h": 110
+  },
+  {
+   "name": "URSA",
+   "link": "https://www.ursa.hu/",
+   "file": "08-ursa-hu.png",
+   "w": 202,
+   "h": 108
+  },
+  {
+   "name": "Teva",
+   "link": "https://www.teva.hu/",
+   "file": "09-teva-hu.png",
+   "w": 276,
+   "h": 97
+  },
+  {
+   "name": "Market",
+   "link": "https://www.market.hu/",
+   "file": "10-market-hu.png",
+   "w": 257,
+   "h": 102
+  },
+  {
+   "name": "Lakeside (Accent Hotels)",
+   "link": "https://lakeside.accenthotels.com/hu",
+   "file": "11-lakeside-accenthotels-com.png",
+   "w": 276,
+   "h": 110
+  },
+  {
+   "name": "MOL",
+   "link": "https://mol.hu/",
+   "file": "12-mol-hu.png",
+   "w": 177,
+   "h": 109
+  },
+  {
+   "name": "Vantage Towers",
+   "link": "https://www.vantagetowers.com/",
+   "file": "13-vantagetowers-com.png",
+   "w": 201,
+   "h": 110
+  },
+  {
+   "name": "CIB",
+   "link": "https://www.cib.hu/",
+   "file": "14-cib-hu.png",
+   "w": 414,
+   "h": 104
+  },
+  {
+   "name": "Totisport",
+   "link": "https://www.totisport.hu/",
+   "file": "15-totisport-hu.png",
+   "w": 210,
+   "h": 108
+  },
+  {
+   "name": "masusz.hu",
+   "link": "https://masusz.hu/index.html",
+   "file": "16-masusz-hu.png",
+   "w": 337,
+   "h": 106
+  },
+  {
+   "name": "Sport Merchandise",
+   "link": "https://sportmerchandise.hu/",
+   "file": "17-sportmerchandise-hu.png",
+   "w": 279,
+   "h": 110
+  },
+  {
+   "name": "Telekom",
+   "link": "https://www.telekom.hu/",
+   "file": "18-telekom-hu.png",
+   "w": 92,
+   "h": 110
+  }
+ ]
+}
