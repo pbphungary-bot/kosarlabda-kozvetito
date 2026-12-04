@@ -250,6 +250,23 @@ try {
       assert.equal(await page.locator(`.field[data-id="r${lastRow}.num"] input.txt`).inputValue(), '', 'the row field is back to automatic');
     }
   });
+  await check('roster graphics (Keret, Keret fotókkal): a player can be ticked off the list (left the team) and back on, the other rows close up', async () => {
+    await page.click('.league-toggle button[data-league="women"]');
+    for (const id of ['roster-women', 'rostergrid-women']) {
+      await page.waitForSelector(`#templateList button[data-id="${id}"]`);
+      await page.click(`#templateList button[data-id="${id}"]`);
+      await page.selectOption('#teamSel', 'dvtkhuntherm');
+      await page.waitForSelector('.players input[type=checkbox]');
+      const rows = () => page.locator('.field').evaluateAll(els => els.filter(e => /^r\d+\.num$/.test(e.dataset.id)).length);
+      const n = await rows(), boxes = await page.locator('.players input[type=checkbox]').count();
+      assert.equal(boxes, n, 'every player of the page is in the tick list');
+      await page.locator('.players input[type=checkbox]').nth(1).uncheck();
+      await page.waitForFunction(k => [...document.querySelectorAll('.field')].filter(e => /^r\d+\.num$/.test(e.dataset.id)).length === k, n - 1, { timeout: 15000 });
+      assert.equal(await page.locator('.players input[type=checkbox]').count(), n, 'the switched-off player stays in the list');
+      await page.locator('.players input[type=checkbox]').nth(1).check();
+      await page.waitForFunction(k => [...document.querySelectorAll('.field')].filter(e => /^r\d+\.num$/.test(e.dataset.id)).length === k, n, { timeout: 15000 });
+    }
+  });
   await check('excel import: several files at once, league auto-detected, graphic uses Excel values, persists, can be switched off', async () => {
     await page.click('.league-toggle button[data-league="men"]'); // wrong league selected on purpose
     await page.click('#templateList button[data-id="comparison-men"]');
