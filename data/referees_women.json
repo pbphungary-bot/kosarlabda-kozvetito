@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun",
  "season": "x2627",
- "updated_at": "2026-12-04T03:37:20.439425+00:00",
+ "updated_at": "2026-12-04T13:50:08.863774+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135471": {
    "home": "KSC Szekszárd",
@@ -595,8 +595,12 @@
    "home": "BKG-PRIMA Szigetszentmiklós",
    "away": "ETO Basket",
    "venue": "Szigetszentmiklósi Városi Sport- és Rendezvénycsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Kovács Nimród János",
+    "Gombos Márk Bálint",
+    "Farkas Péter Gábor"
+   ],
+   "controller": "Balog György Attila"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135603": {
    "home": "NKA Universitas Pécs",

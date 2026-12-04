@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun",
  "season": "x2627",
- "updated_at": "2026-12-04T03:37:20.439425+00:00",
+ "updated_at": "2026-12-04T13:50:08.863774+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134743": {
    "home": "Falco-Vulcano Energia KC Szombathely",
@@ -471,8 +471,12 @@
    "home": "Falco-Vulcano Energia KC Szombathely",
    "away": "DEAC",
    "venue": "Arena Savaria",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Goda László",
+    "Söjtöry Tamás Ferenc",
+    "Kapusi Gábor"
+   ],
+   "controller": "Németh Csaba János"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134829": {
    "home": "Egis Körmend",
@@ -898,7 +902,7 @@
    "venue": "Városi Sportcsarnok",
    "referees": [
     "Kapitány Gellért",
-    "Minár László Balázs",
+    "Rácz Zsolt Róbert",
     "Jakab László Imre"
    ],
    "controller": "Gál János"
