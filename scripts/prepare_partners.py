@@ -18,6 +18,7 @@ PARTNERS = [
     ('Market', 'market_logo-w másolat.png'),
     ('MOL', 'mol log másolat.png'),
     ('Teva', 'teva png.png'),
+    ('Totisport', 'TotiSport másolat.png'),
 ]
 
 

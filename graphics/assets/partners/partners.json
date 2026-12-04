@@ -42,6 +42,12 @@
    "file": "board/teva.png",
    "w": 600,
    "h": 220
+  },
+  {
+   "name": "Totisport",
+   "file": "board/totisport.png",
+   "w": 600,
+   "h": 393
   }
  ]
 }
