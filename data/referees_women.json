@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun",
  "season": "x2627",
- "updated_at": "2026-12-04T13:50:08.863774+00:00",
+ "updated_at": "2026-12-04T21:42:33.479078+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135471": {
    "home": "KSC Szekszárd",
@@ -559,8 +559,12 @@
    "home": "DVTK HUNTHERM",
    "away": "NKA Universitas Pécs",
    "venue": "DVTK Multifunkciós Sportcsarnok Centerpálya",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Benczur Tamás",
+    "Rózsavölgyi Alexandra",
+    "Szőts Dávid István"
+   ],
+   "controller": "Missura Gábor Jenő"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135593": {
    "home": "Sopron Basket",
@@ -606,8 +610,12 @@
    "home": "NKA Universitas Pécs",
    "away": "KSC Szekszárd",
    "venue": "Lauber Dezső Városi Sportcsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Goda László",
+    "Jankovics Viktor Zsolt",
+    "Nyilas István"
+   ],
+   "controller": "Farkas Gábor"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135605": {
    "home": "DVTK HUNTHERM",
@@ -624,8 +632,12 @@
    "home": "VBW CEKK Cegléd",
    "away": "Sopron Basket",
    "venue": "Ceglédi Kosárlabda Csarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Kapitány Gellért",
+    "Nagy Bence László",
+    "Farkas Péter Gábor"
+   ],
+   "controller": "Reisz Péter"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135611": {
    "home": "ELTE BEAC Újbuda",

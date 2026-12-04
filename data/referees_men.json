@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun",
  "season": "x2627",
- "updated_at": "2026-12-04T13:50:08.863774+00:00",
+ "updated_at": "2026-12-04T21:42:33.479078+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134743": {
    "home": "Falco-Vulcano Energia KC Szombathely",
@@ -922,8 +922,12 @@
    "home": "Duna Aszfalt-DTKH Kecskemét",
    "away": "Egis Körmend",
    "venue": "Messzi István Sportcsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Benczur Tamás",
+    "Dr. Popgyákunik Balázs",
+    "Minár László Balázs"
+   ],
+   "controller": "Dr. Gincsai János Péter"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134911": {
    "home": "Falco-Vulcano Energia KC Szombathely",
