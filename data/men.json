@@ -854,6 +854,16 @@
     },
     {
       "round": "13.",
+      "home": "Falco-Vulcano Energia KC Szombathely",
+      "away": "NHSZ-Szolnoki Olajbányász",
+      "result": "Előzetes",
+      "date": "2026. 12. 19.",
+      "time": "16:30",
+      "status": "scheduled",
+      "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134911"
+    },
+    {
+      "round": "13.",
       "home": "Alba Fehérvár",
       "away": "NKA Universitas Pécs",
       "result": "Előzetes",
@@ -891,16 +901,6 @@
       "time": "18:00",
       "status": "scheduled",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134923"
-    },
-    {
-      "round": "13.",
-      "home": "Falco-Vulcano Energia KC Szombathely",
-      "away": "NHSZ-Szolnoki Olajbányász",
-      "result": "Előzetes",
-      "date": "2026. 12. 19.",
-      "time": "18:00",
-      "status": "scheduled",
-      "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134911"
     },
     {
       "round": "13.",
@@ -1823,5 +1823,5 @@
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_135095"
     }
   ],
-  "updated_at": "2026-11-21T19:14:39.056426+00:00"
+  "updated_at": "2026-12-04T04:09:53.794746+00:00"
 }
