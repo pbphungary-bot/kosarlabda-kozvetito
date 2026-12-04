@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildSeasons, ZONES, zonePoly, timeline } from '../graphics/js/shotflow-anim.js';
+import { buildSeasons, ZONES, zonePoly, timeline, cameraFor, HOOP } from '../graphics/js/shotflow-anim.js';
 
 const zones = ZONES.map((z, i) => ({ zone: z.n, made: i === 0 ? 5 : 1, att: i === 0 ? 8 : 3 }));
 test('shot counts are the real zone counts, rim zone plays first, 3-pointers last', () => {
@@ -39,4 +39,19 @@ test('rim, mid-range, threes stay in phases, but the order inside a phase is shu
 test('an estimated season keeps its flag (the graphic marks it with a *)', () => {
   const [a, b] = buildSeasons([{ label: '2012/2013', zones, est: true }, { label: '2022/2023', zones }], 'p');
   assert.equal(a.est, true); assert.equal(b.est, false);
+});
+
+test('the drone camera glides: smooth at every strength, no shaking (it depends on the time only)', () => {
+  const ss = buildSeasons([{ label: 'a', zones }, { label: 'b', zones }, { label: 'c', zones }], 'p');
+  for (const amt of [0.1, 1, 2]) {
+    let prev = null, prev2 = null, maxV = 0, maxA = 0;
+    for (let t = 0; t < 60; t += 1 / 60) {
+      const P = cameraFor(1920, 1080, { droneAmt: amt, seasonSec: 7 }, t, ss), p = P(0, HOOP.y, 3), q = P(5, 8, 0), v = [p.x, p.y, q.x, q.y];
+      if (prev) { maxV = Math.max(maxV, ...v.map((x, i) => Math.abs(x - prev[i]))); if (prev2) maxA = Math.max(maxA, ...v.map((x, i) => Math.abs(x - 2 * prev[i] + prev2[i]))); }
+      prev2 = prev; prev = v;
+    }
+    assert.ok(maxV < 4, `speed ${maxV} px per frame at strength ${amt}`);
+    assert.ok(maxA < 0.25, `jerk ${maxA} px per frame² at strength ${amt}`);
+  }
+  assert.ok(cameraFor(1920, 1080, { droneAmt: 1 }, 5, ss)(0, 5, 0).x !== cameraFor(1920, 1080, { droneAmt: 1 }, 5.5, ss)(0, 5, 0).x, 'it does move');
 });
