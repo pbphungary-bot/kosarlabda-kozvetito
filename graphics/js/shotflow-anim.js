@@ -108,6 +108,17 @@ function textImage(txt, c) {
   x.fillStyle = c; x.textBaseline = 'alphabetic'; x.fillText(txt, h * 0.12, asc + 2); textCache.set(key, cv); return cv;
 }
 
+/** Area centre of a screen polygon after cutting it off below yMax (the middle of the part of a zone that is still in the picture). */
+function visibleCentre(pts, yMax) {
+  let poly = pts.slice(), out = [];
+  for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length], ina = a.y <= yMax, inb = b.y <= yMax;
+    if (ina) out.push(a); if (ina !== inb) { const t = (yMax - a.y) / (b.y - a.y); out.push({ x: a.x + (b.x - a.x) * t, y: yMax }); } }
+  if (out.length < 3) return { x: pts.reduce((a, v) => a + v.x, 0) / pts.length, y: Math.min(yMax, pts.reduce((a, v) => a + v.y, 0) / pts.length) };
+  let A = 0, cx = 0, cy = 0;
+  for (let i = 0; i < out.length; i++) { const a = out[i], b = out[(i + 1) % out.length], f = a.x * b.y - b.x * a.y; A += f; cx += (a.x + b.x) * f; cy += (a.y + b.y) * f; }
+  return Math.abs(A) < 1e-6 ? { x: out[0].x, y: Math.min(yMax, out[0].y) } : { x: cx / (3 * A), y: cy / (3 * A) };
+}
+
 function poly(ctx, P, pts, z = 0) { ctx.beginPath(); pts.forEach(([u, y], i) => { const q = P(u, y, z); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }); ctx.closePath(); }
 
 export function drawFrame(ctx, W, H, cfg0, t, seasons) {
@@ -168,8 +179,11 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
     else flying.push([s, f]);
   });
   if (heat > 0) { // percentage of every zone in the end picture
-    ctx.save(); ctx.textAlign = 'center'; ctx.globalAlpha = heat; ctx.shadowColor = 'rgba(0,0,0,.75)'; ctx.shadowBlur = lw * 3;
-    ZONES.forEach((z, zi) => { const o = zall[zi]; if (!o) return; const [cu, cy] = centroid(z), q0 = P(cu, z.a && z.a[0] === -180 ? HOOP.y + 0.6 : cy, 0), fz = Math.max(10, q0.k * 0.62), q = { x: q0.x, y: Math.min(q0.y, H - fz * 2.1) }; ctx.font = `italic ${fz}px "League Gothic Studio Italic", sans-serif`; ctx.fillStyle = '#fff'; ctx.fillText((o.made / o.att * 100).toFixed(0) + '%', q.x, q.y + fz * 0.1); ctx.font = `italic ${fz * 0.62}px "League Gothic Studio Italic", sans-serif`; ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillText(`${o.made}/${o.att}`, q.x, q.y + fz * 0.1 + fz * 0.68); });
+    const m0 = Math.round(H * 0.03); ctx.save(); ctx.textAlign = 'center'; ctx.globalAlpha = heat; ctx.shadowColor = 'rgba(0,0,0,.75)'; ctx.shadowBlur = lw * 3;
+    ZONES.forEach((z, zi) => { const o = zall[zi]; if (!o) return;
+      const pts = zonePoly(z).map(([pu, py]) => P(pu, py, 0)), k0 = P(centroid(z)[0], z.a && z.a[0] === -180 ? HOOP.y + 0.6 : centroid(z)[1], 0).k, fz = Math.max(10, k0 * 0.62), q = visibleCentre(pts, H - m0 - fz * 0.9); // the label sits in the middle of the VISIBLE part of the zone
+      ctx.font = `italic ${fz}px "League Gothic Studio Italic", sans-serif`; ctx.fillStyle = '#fff'; ctx.fillText((o.made / o.att * 100).toFixed(0) + '%', q.x, q.y - fz * 0.12);
+      ctx.font = `italic ${fz * 0.62}px "League Gothic Studio Italic", sans-serif`; ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillText(`(${o.made}/${o.att})`, q.x, q.y - fz * 0.12 + fz * 0.66); });
     ctx.restore();
   }
   // backboard, support, net, rim (drawn before the flying balls so the balls go in front)
