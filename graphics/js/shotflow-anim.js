@@ -34,7 +34,7 @@ export function buildSeasons(seasons, seedKey = '') {
     shots.forEach(x => { x.g = grp(x); x.o = rs(); });
     shots.sort((a, b) => a.g - b.g || a.o - b.o);
     const made = shots.filter(x => x.made).length;
-    return { label: s.label, team: s.team || '', brand: s.brand || null, logo: s.logo || null, shots, made, att: shots.length };
+    return { label: s.label, est: !!s.est, team: s.team || '', brand: s.brand || null, logo: s.logo || null, shots, made, att: shots.length };
   });
 }
 
@@ -129,7 +129,7 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
   // crest + team name (+ the season, a little smaller) behind the baseline, cross-fading with the season
   ctx.globalAlpha = fadeIn * (1 - fadeOut);
   if (S.team) {
-    const ti = textImage(S.team.toUpperCase(), 'rgba(255,255,255,0.85)'), lg = S.logo && S.logo.width ? S.logo : null, inl = !portrait, si2 = inl ? textImage(S.label.slice(0, 4) + '/' + S.label.slice(7), rgba(mix(c1, '#ffffff', 0.45), 0.95)) : null;
+    const ti = textImage(S.team.toUpperCase(), 'rgba(255,255,255,0.85)'), lg = S.logo && S.logo.width ? S.logo : null, inl = !portrait, si2 = inl ? textImage(S.label.slice(0, 4) + '/' + S.label.slice(7) + (S.est ? '*' : ''), rgba(mix(c1, '#ffffff', 0.45), 0.95)) : null;
     let hm = 2.1, lh = 2.9, wm = Math.min(11, hm * ti.width / ti.height), hs2 = hm * 0.78, ws2 = si2 ? hs2 * si2.width / si2.height : 0, lwm = lg ? lh * Math.min(1.6, lg.width / lg.height) : 0, gapm = lg ? 0.5 : 0, gap2 = si2 ? 0.45 : 0;
     const tot = wm + lwm + gapm + ws2 + gap2, fit = Math.min(1, 15.4 / tot); hm *= fit; lh *= fit; wm *= fit; hs2 *= fit; ws2 *= fit; lwm *= fit; // the whole row stays inside the apron
     const x0 = -(wm + lwm + gapm + ws2 + gap2) / 2, yb = -1.2; // name and season share the bottom line
@@ -232,12 +232,12 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
     ctx.fillStyle = 'rgba(0,0,0,.32)'; for (let c = 0; c < cols; c++) { const rowsC = Math.min(per, seasons.length - c * per), xc = xLeft + c * (pw + gapc); ctx.fillRect(xc - rh * 0.4, yTop - rh * 0.3, pw + rh * 0.8, rh * rowsC + rh * 0.5); }
     seasons.forEach((sx, i) => { const c = Math.floor(i / per), xc = xLeft + c * (pw + gapc), x1 = xc + pw, yy = yTop + (i % per) * rh, cur = i === si, done = i < si, ma = cur ? madeNow : sx.made, at = cur ? attNow : sx.att, show = done || cur;
       if (cur) { ctx.fillStyle = rgba(c1, 0.55); ctx.fillRect(xc - rh * 0.4, yy - rh * 0.05, pw + rh * 0.8, rh); }
-      ctx.font = `italic ${fs}px ${F}`; ctx.globalAlpha = show ? 1 : 0.4; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(sx.label.slice(0, 4) + '/' + sx.label.slice(7), xc, yy + rh * 0.78);
+      ctx.font = `italic ${fs}px ${F}`; ctx.globalAlpha = show ? 1 : 0.4; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(sx.label.slice(0, 4) + '/' + sx.label.slice(7) + (sx.est ? '*' : ''), xc, yy + rh * 0.78);
       ctx.textAlign = 'right'; ctx.fillText(show && at ? `${(ma / at * 100).toFixed(1)}%` : '–', x1, yy + rh * 0.78); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillText(show ? `${ma} / ${at}` : '', x1 - fs * 3.3, yy + rh * 0.78); ctx.globalAlpha = 1; });
     ctx.textAlign = 'left'; }
   // legend + zone caption
   ctx.textAlign = 'left'; ctx.font = `italic ${Math.round(mid * 0.8)}px ${F}`;
-  ctx.textAlign = portrait ? 'center' : 'right'; ctx.fillStyle = 'rgba(255,255,255,.6)'; const cx = portrait ? W / 2 : W - m; ctx.fillText('ZÓNÁK SZERINT', cx, H - m - mid * 0.85); ctx.fillText('FORRÁS: HUNBASKET.HU', cx, H - m);
+  ctx.textAlign = portrait ? 'center' : 'right'; ctx.fillStyle = 'rgba(255,255,255,.6)'; const cx = portrait ? W / 2 : W - m; const note = seasons.some(x => x.est), up = note ? mid * 0.85 : 0; ctx.fillText('ZÓNÁK SZERINT', cx, H - m - mid * 0.85 - up); ctx.fillText('FORRÁS: HUNBASKET.HU', cx, H - m - up); if (note) ctx.fillText('*-GAL JELÖLTÜK A BECSÜLT ZÓNATERÜLETES SZEZONOKAT', cx, H - m); // estimated seasons (real totals, the zone spread is estimated)
   ctx.textAlign = 'left';
 }
 

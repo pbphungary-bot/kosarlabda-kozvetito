@@ -25,9 +25,9 @@ async function pick() {
   let crest = null;
   if (team) { const cid = historyClubId(lg, p.name), c = cid ? club(lg, cid) : null; crest = cid ? await img(`logos/${logoKeyFor(lg, cid, '2026-09-01')}.png`) : null; p.disp = c ? c.short : p.name; p.brand = c ? c.brand : null; p.cid = cid; }
   for (const l of Object.keys(p.seasons).sort()) { // crest + brand colour only for a club the registry knows by that exact name; else just the name
-    if (team) { all.push({ label: l, zones: p.seasons[l], team: p.disp, brand: p.brand, logo: crest }); continue; }
+    if (team) { all.push({ label: l, zones: p.seasons[l], team: p.disp, brand: p.brand, logo: crest, est: false }); continue; }
     const tm = (p.teams || {})[l] || '', cid = tm ? historyClubId(lg, tm) : null, c = cid ? club(lg, cid) : null;
-    all.push({ label: l, zones: p.seasons[l], team: c ? c.short : tm, brand: c ? c.brand : null, logo: cid ? await img(`logos/${logoKeyFor(lg, cid, l.slice(0, 4) + '-09-01')}.png`) : null });
+    all.push({ label: l, zones: p.seasons[l], est: (p.est || []).includes(l), team: c ? c.short : tm, brand: c ? c.brand : null, logo: cid ? await img(`logos/${logoKeyFor(lg, cid, l.slice(0, 4) + '-09-01')}.png`) : null });
   }
   const ph = team ? crest : await img(`players/${id}.webp`); if (my !== pickSeq) return; // a newer pick started meanwhile
   rows = all; ticks = new Set(rows.map(r => r.label)); photo = ph;
@@ -43,7 +43,7 @@ function applySeasons(reset) {
   $('warn').textContent = seasons.length ? '' : 'Jelölj ki legalább egy szezont.'; if (seasons.length) frame(); else ctx.clearRect(0, 0, cv.width, cv.height);
 }
 function renderTicks() {
-  $('seasons').innerHTML = rows.map(r => `<label class="chk"><input type="checkbox" data-s="${r.label}" ${ticks.has(r.label) ? 'checked' : ''}> ${r.label.slice(0, 4)}/${r.label.slice(7)} <small class="hint">(${r.zones.reduce((a, z) => a + z.att, 0)})</small></label>`).join('');
+  $('seasons').innerHTML = rows.map(r => `<label class="chk"><input type="checkbox" data-s="${r.label}" ${ticks.has(r.label) ? 'checked' : ''}> ${r.label.slice(0, 4)}/${r.label.slice(7)}${r.est ? '*' : ''} <small class="hint">(${r.zones.reduce((a, z) => a + z.att, 0)})</small></label>`).join('');
 }
 $('seasons').onchange = e => { const l = e.target.dataset.s; if (!l) return; e.target.checked ? ticks.add(l) : ticks.delete(l); applySeasons(false); };
 $('allSeasons').onclick = () => { ticks = new Set(rows.map(r => r.label)); renderTicks(); applySeasons(false); };
