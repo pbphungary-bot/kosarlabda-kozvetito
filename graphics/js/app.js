@@ -114,7 +114,7 @@ const tpl = () => {
     return psCache.get(key);
   }
   if (t.type === 'teamstats') { // player table: as many rows as players are shown (up to TEAMSTATS_MAX); more than the PSD's rows make the rows tighter
-    const sl = state.sel[t.league], n = sl?.players ? sl.players.length : (store?.players(t.league, sl?.teamId)?.players.length || 0), key = `${t.id}|${n}`;
+    const sl = state.sel[t.league], hideT = sl?.hideT?.[sl?.teamId] || [], n = sl?.players ? sl.players.length : ((store?.players(t.league, sl?.teamId)?.players || []).filter(p => !hideT.includes(`${p['#']}|${p['Játékos']}`)).length), key = `${t.id}|${n}`;
     if (!psCache.has(key)) { if (psCache.size > 40) psCache.clear(); psCache.set(key, TEAMSTATS_BUILDERS[t.id](n)); }
     return psCache.get(key);
   }
@@ -706,7 +706,7 @@ function renderSelection(extra = {}) {
         }
         const keys = [...box.querySelectorAll('.players input[type=checkbox]:checked')].map(x => x.value);
         if (keys.length > TEAMSTATS_MAX) { cb.checked = false; toast(`Legfeljebb ${TEAMSTATS_MAX} játékos fér el a táblán.`); return; }
-        s.players = keys; update(false);
+        s.players = keys; (s.hideT ||= {})[s.teamId] = [...box.querySelectorAll('.players input[type=checkbox]')].filter(x => !x.checked).map(x => x.value); update(false); // remembered per team: the unticked players stay out when you come back
       });
     }
   }
@@ -801,7 +801,7 @@ function autoValues() {
     if (!images['upload/photo']) info.notices.push({ text: 'Nincs fotó feltöltve – a grafika fotó nélkül jelenik meg. Tölts fel egy áttetsző PNG kivágást a Fotó mezővel.' });
     info.notices.push({ text: 'Az alcím és az első oszlop(ok) (pl. karrier, utolsó meccsek) kézzel töltendők: az adatbázisban csak az idei átlag van meg. Az üres mezők nem jelennek meg a képen.' });
   } else if (t.type === 'teamstats') {
-    const r = bindTeamstats(store, lg, s.teamId, t, measureFn, s.players, s.numOv?.[s.teamId]);
+    const r = bindTeamstats(store, lg, s.teamId, t, measureFn, s.players, s.numOv?.[s.teamId], s.hideT?.[s.teamId]);
     v = r.values;
     info.players = r.players; info.shown = r.shown; info.rowKeys = r.shown.map(x => x.key);
     if (r.hidden > 0) info.notices.push({ text: `${r.players.length} játékos van az adatokban, a táblán legfeljebb ${TEAMSTATS_MAX} sor fér el. ${r.hidden} játékos nem látszik (alapból a legkevesebb percet játszók) – a listában módosíthatod.` });

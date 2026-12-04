@@ -574,3 +574,13 @@ test('roster graphics: a player can be switched off (left the team, still on the
     }
   }
 });
+
+test('player table: switched-off players (per team) stay out, the rest keeps its order; an explicit selection still wins', async () => {
+  const store = await loadStore();
+  const base = teamstatPlayers(store, 'men', 'kecskemet', 40), gone = base.shown[2];
+  const r = teamstatPlayers(store, 'men', 'kecskemet', 40, null, {}, [gone.key]);
+  assert.equal(r.all.length, base.all.length, 'the tick list still has everybody');
+  assert.deepEqual(r.shown.map(x => x.key), base.shown.filter(x => x.key !== gone.key).map(x => x.key));
+  const sel = teamstatPlayers(store, 'men', 'kecskemet', 40, [gone.key], {}, [gone.key]);
+  assert.deepEqual(sel.shown.map(x => x.key), [gone.key]);
+});

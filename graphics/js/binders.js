@@ -94,7 +94,7 @@ export function bindComparison(store, lg, homeId, awayId, srcColor) {
 /** Players in display order and which ones fit the design's rows. */
 /** Rows of the player table, sorted by jersey number: the operator's own numbers (`numOv`: {playerKey: text}, typed in the player list) win; a data number shared by several
  *  players of the team (the feed lists many as 0) is unknown and sorts last, so typing the missing numbers in puts the squad in number order. */
-export function teamstatPlayers(store, lg, teamId, rows, selected, numOv = {}) {
+export function teamstatPlayers(store, lg, teamId, rows, selected, numOv = {}, hide = []) {
   const P = store.players(lg, teamId);
   if (!P) return { all: [], shown: [] };
   const count = {};
@@ -106,11 +106,12 @@ export function teamstatPlayers(store, lg, teamId, rows, selected, numOv = {}) {
     return { key, idx: i, p, numText: text, numOwn: own, numShared: !own && !unique, sortNum: text === null ? null : num(text) }; // a data 0 is a real jersey number (owner 2026-12-04): it sorts first; several players sharing a number are still flagged
   }).sort((a, b) => (a.sortNum ?? 999) - (b.sortNum ?? 999) || a.p['Játékos'].localeCompare(b.p['Játékos'], 'hu'));
   let shown;
+  const pool = all.filter(x => !(hide || []).includes(x.key)); // players the operator switched off for this team (left the team, still on the page) stay out
   if (selected) shown = all.filter(x => selected.includes(x.key));
-  else if (all.length <= rows) shown = all;
+  else if (pool.length <= rows) shown = pool;
   else {
     // more players than rows: keep the ones with most minutes per game
-    const keep = new Set([...all].sort((a, b) => (num(b.p['Idő']) ?? 0) - (num(a.p['Idő']) ?? 0)).slice(0, rows).map(x => x.key));
+    const keep = new Set([...pool].sort((a, b) => (num(b.p['Idő']) ?? 0) - (num(a.p['Idő']) ?? 0)).slice(0, rows).map(x => x.key));
     shown = all.filter(x => keep.has(x.key));
   }
   return { all, shown: shown.slice(0, rows) };
@@ -125,11 +126,11 @@ export function teamstatName(roster, statName) {
   return m && isForeign(m) ? displayName(m) : statName;
 }
 
-export function bindTeamstats(store, lg, teamId, tpl, measure, selected, numOv = {}) {
+export function bindTeamstats(store, lg, teamId, tpl, measure, selected, numOv = {}, hide = []) {
   const c = club(lg, teamId);
   const cols = TEAMSTAT_COLS[lg];
   const g = tpl.geometry;
-  const { all, shown } = teamstatPlayers(store, lg, teamId, tpl.rows, selected, numOv);
+  const { all, shown } = teamstatPlayers(store, lg, teamId, tpl.rows, selected, numOv, hide);
   const v = { 'team.logo': logo(lg, teamId) };
   v['team.name'] = { text: c.official, source: 'Hivatalos csapatnév (Hunbasket)', color: '#000000', outline: { size: 4, color: '#ffffff', dx: 0, dy: 0 } }; // owner 2026-12-04: the team name is black with a white edge by default (it was the club colour)
   // centre logo + name as a group, like the designs

@@ -206,6 +206,22 @@ try {
     await page.check('.players input[type=checkbox] >> nth=0');
     await page.screenshot({ path: path.join(out, 'ui-teamstats-men.png') });
   });
+  await check('teamstats: a player ticked off the list stays off for that team after switching teams and back (and the row count follows)', async () => {
+    await page.click('.league-toggle button[data-league="men"]');
+    await page.click('#templateList button[data-id="teamstats-men"]');
+    await page.selectOption('#teamSel', 'kecskemet');
+    await page.waitForFunction(() => document.querySelectorAll('.players input[type=checkbox]').length > 0, null, { timeout: 15000 });
+    const total = await page.locator('.players input[type=checkbox]').count(), on = Math.min(total, 20);
+    const who = await page.locator('.players input[type=checkbox] >> nth=0').getAttribute('value');
+    await page.uncheck('.players input[type=checkbox] >> nth=0');
+    await page.waitForFunction(n => document.querySelectorAll('.players input[type=checkbox]:checked').length === n, on - 1, { timeout: 15000 });
+    await page.selectOption('#teamSel', 'falcokc'); await page.waitForTimeout(400);
+    await page.selectOption('#teamSel', 'kecskemet');
+    await page.waitForFunction(n => document.querySelectorAll('.players input[type=checkbox]:checked').length === n, on - 1, { timeout: 15000 });
+    assert.equal(await page.locator(`.players input[type=checkbox][value="${who}"]`).isChecked(), false, 'still ticked off after coming back');
+    await page.check(`.players input[type=checkbox][value="${who}"]`);
+    await page.waitForFunction(n => document.querySelectorAll('.players input[type=checkbox]:checked').length === n, on, { timeout: 15000 });
+  });
   await check('teamstats: a typed jersey number puts the player into number order (and an empty box takes it back)', async () => {
     await page.click('.league-toggle button[data-league="men"]');
     await page.click('#templateList button[data-id="teamstats-men"]');
