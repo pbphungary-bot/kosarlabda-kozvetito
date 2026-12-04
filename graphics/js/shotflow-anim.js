@@ -299,23 +299,28 @@ export function drawFrame(ctx, W, H, cfg0, t, seasons) {
 function drawStands(ctx, P, c1, c2, lw, partners) {
   const ROWS = 7, DEP = 0.9, RISE = 0.4, EDGE = 9, BACK = -3.6, Y1 = 17, SEAT = 0.56;
   const quad = (pts, fill) => { ctx.beginPath(); pts.forEach(([u, y, z], i) => { const q = P(u, y, z); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); };
-  const tone = (k, j) => { const sec = Math.floor(j / 8) % 2, f = 1 - k / (ROWS + 2); return sec ? mix(mix(c2, '#000000', 0.5), c1, 0.09 * f + 0.02) : mix(c2, '#000000', 0.5 + 0.35 * (1 - f)); };
+  const tone = (k, j) => { const sec = Math.floor(j / 8) % 2, f = 1 - k / (ROWS + 2), v = ((j * 37 + k * 101) % 17) / 17; // a little variation from seat to seat, lighter near the court
+    const base = sec ? mix(mix(c2, '#000000', 0.5), c1, 0.09 * f + 0.02) : mix(c2, '#000000', 0.5 + 0.35 * (1 - f)); return mix(base, '#ffffff', 0.025 + 0.05 * v * f); };
   const dark = k => mix(c2, '#000000', 0.75 + 0.2 * (k / ROWS));
+  const edgeLine = (a, b, k) => { const p = P(...a), q = P(...b); ctx.strokeStyle = rgba(mix(c1, '#ffffff', 0.5), 0.16 * (1 - k / ROWS) + 0.04); ctx.lineWidth = Math.max(1, lw * 0.7); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }; // a thin light edge along every row
   const stand = (side) => { // side: 'L', 'R' (sidelines) or 'B' (behind the baseline)
     for (let k = ROWS - 1; k >= 0; k--) {
       const z0 = 0.5 + k * RISE, z1 = z0 + RISE, d0 = k * DEP, d1 = d0 + DEP;
       if (side === 'B') {
         const ya = BACK - d0, yb = BACK - d1, uMax = EDGE + ROWS * DEP;
         quad([[-uMax, ya, z0 - RISE], [uMax, ya, z0 - RISE], [uMax, ya, z0], [-uMax, ya, z0]], dark(k)); // riser (faces the court)
-        for (let j = 0, u = -uMax; u < uMax - 0.01; j++, u += SEAT) quad([[u, ya, z0], [Math.min(uMax, u + SEAT - 0.05), ya, z0], [Math.min(uMax, u + SEAT - 0.05), yb, z0 + 0.04], [u, yb, z0 + 0.04]], tone(k, j));
+        for (let j = 0, u = -uMax; u < uMax - 0.01; j++, u += SEAT) { if (j % 12 === 11) { u += SEAT * 0.6; continue; } quad([[u, ya, z0], [Math.min(uMax, u + SEAT - 0.05), ya, z0], [Math.min(uMax, u + SEAT - 0.05), yb, z0 + 0.04], [u, yb, z0 + 0.04]], tone(k, j)); } // an aisle every 12 seats
+        edgeLine([-uMax, ya, z0], [uMax, ya, z0], k);
       } else {
         const sg = side === 'L' ? -1 : 1, ua = sg * (EDGE + d0), ub = sg * (EDGE + d1), yMin = BACK - ROWS * DEP;
         quad([[ua, yMin, z0 - RISE], [ua, Y1, z0 - RISE], [ua, Y1, z0], [ua, yMin, z0]], dark(k));
-        for (let j = 0, y = yMin; y < Y1 - 0.01; j++, y += SEAT) quad([[ua, y, z0], [ua, Math.min(Y1, y + SEAT - 0.05), z0], [ub, Math.min(Y1, y + SEAT - 0.05), z0 + 0.04], [ub, y, z0 + 0.04]], tone(k, j));
+        for (let j = 0, y = yMin; y < Y1 - 0.01; j++, y += SEAT) { if (j % 12 === 11) { y += SEAT * 0.6; continue; } quad([[ua, y, z0], [ua, Math.min(Y1, y + SEAT - 0.05), z0], [ub, Math.min(Y1, y + SEAT - 0.05), z0 + 0.04], [ub, y, z0 + 0.04]], tone(k, j)); }
+        edgeLine([ua, yMin, z0], [ua, Y1, z0], k);
       }
     }
   };
   stand('B'); stand('L'); stand('R');
+  { const hz = ctx.createLinearGradient(0, 0, 0, P(0, BACK, 0).y); hz.addColorStop(0, 'rgba(0,0,0,.42)'); hz.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = hz; ctx.fillRect(0, 0, ctx.canvas.width, P(0, BACK, 0).y); } // the top of the bowl fades into the dark
   if (!partners || !partners.length) for (const [a, b] of [[[-EDGE, BACK, 0], [-EDGE, Y1, 0]], [[EDGE, BACK, 0], [EDGE, Y1, 0]], [[-EDGE, BACK, 0], [EDGE, BACK, 0]]]) quad([a, b, [b[0], b[1], 0.55], [a[0], a[1], 0.55]], mix(c2, c1, 0.55)); // no partner logos: the plain advertising wall in the club colour
 }
 
