@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-05T09:34:58.896164+00:00",
+  "checked_at": "2026-12-05T18:28:10.851896+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 1,
+      "added": 4,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -14,7 +14,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 34,
-      "added": 0,
+      "added": 3,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -23,8 +23,8 @@
       "source": "Hunbasket",
       "status": "ok",
       "candidates": 12,
-      "added": 1,
-      "repaired": 9,
+      "added": 0,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 29,
+      "added": 0,
+      "repaired": 30,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -298,8 +298,8 @@
       "listing_pages_failed": 0,
       "candidates": 13,
       "attempted": 13,
-      "already_saved": 10,
-      "added": 0,
+      "already_saved": 9,
+      "added": 1,
       "repaired": 3,
       "article_errors": 0,
       "listing_errors": [],
@@ -368,8 +368,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 10,
+      "added": 1,
+      "repaired": 9,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -555,11 +555,11 @@
       "reason": "articles_available",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
-      "candidates": 31,
+      "candidates": 30,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 30,
+      "added": 1,
+      "repaired": 29,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -567,6 +567,83 @@
     }
   ],
   "articles": [
+    {
+      "source": "Nemzeti Sport",
+      "title": "A Fehérvár legyőzte a Szolnokot a kosárrangadón",
+      "summary": "A Fehérvár legyőzte a Szolnokot a kosárrangadón",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/a-fehervar-legyozte-a-szolnokot-a-kosarrangadon/",
+      "published_at": "2026-12-05T19:11:27+01:00",
+      "summary_method": "headline_fallback",
+      "teams": []
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Idén először termelt 100 pont felett és magabiztosan nyert a Szolnok ellen az Alba",
+      "summary": "A második negyed utolsó szakaszától kezdve uralta a meccset a Fehérvár.",
+      "url": "https://bball1.hu/iden-eloszor-termelt-100-pont-felett-es-magabiztosan-nyert-a-szolnok-ellen-az-alba/",
+      "published_at": "2026-12-05T18:45:29+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "ÉLŐ: szombaton öt mérkőzés a bajnokságban",
+      "summary": "Szombaton 18 órától rendezik a bajnokság 10. fordulójának mérkőzéseit.",
+      "url": "https://wbasket.hu/elo-szombaton-ot-merkozes-a-bajnoksagban/",
+      "published_at": "2026.12.05. 17:49",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Élő közvetítések",
+      "summary": "A 17 órakor kezdődő Alba Fehérvár – NHSZ-Szolnoki Olajbányász mérkőzésről Fullcourtért, klikk ide .",
+      "url": "https://bball1.hu/elo-kozvetitesek-920/",
+      "published_at": "2026-12-05T16:00:36+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Alba Fehérvár",
+        "men|Szolnok"
+      ],
+      "league": "men"
+    },
+    {
+      "source": "Klub: Vasas Akadémia",
+      "title": "Hajszálon múlt a győzelem",
+      "summary": "Kadett/B csapatunk a Kecskeméti KA U16-ot fogadta szerdán hazai pályán.",
+      "url": "https://vasasbasket.hu/index.php/hajszalon-mult-a-gyozelem/",
+      "published_at": "2026-12-05T12:51:14+00:00",
+      "summary_method": "article_body",
+      "publisher_club": "Vasas Akadémia",
+      "league": "women",
+      "teams": [
+        "women|Vasas Akadémia"
+      ]
+    },
+    {
+      "source": "Klub: Délút-SZTE-Szedeák",
+      "title": "Hibátlan mérleggel várhatja a rangadókat U21-es csapatunk",
+      "summary": "Tíz fordulót követően egyedüli veretlenként listavezető a Délút-SZTE-Szedeák U21-es csapata.",
+      "url": "https://szedeak.com/hibatlan-merleggel-varhatja-a-rangadokat-u21-es-csapatunk/",
+      "published_at": "2026-12-05T10:42:34+00:00",
+      "summary_method": "source_description",
+      "publisher_club": "Délút-SZTE-Szedeák",
+      "league": "men",
+      "teams": [
+        "men|Szedeák"
+      ]
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Férfi egyetemi bajnokság: Gálázott a címvédő DEAC a miskolci csúcsrangadón",
+      "summary": "A nyitó negyed derekától egyre nagyobb fölénybe került a címvédő, amely végül magabiztos győzelmet aratott.",
+      "url": "https://bball1.hu/ferfi-egyetemi-bajnoksag-galazott-a-cimvedo-deac-a-miskolci-csucsrangadon/",
+      "published_at": "2026-12-05T10:40:29+01:00",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "men"
+    },
     {
       "source": "Nemzeti Sport",
       "title": "Kosaras csúcsrangadó Szombathelyen",
@@ -578,12 +655,31 @@
     },
     {
       "source": "BB1.hu",
+      "title": "Forray Gábor: A végeredmény reális, a kialakult különbséget viszont már nem tartom annak",
+      "summary": "Sztojan Ivkovics : Gratulálok a csapatoknak.",
+      "url": "https://bball1.hu/forray-gabor-a-vegeredmeny-realis-a-kialakult-kulonbseget-viszont-mar-nem-tartom-annak/",
+      "published_at": "2026-12-05T09:00:09+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "BB1.hu",
       "title": "Foray Gábor: A végeredmény eredmény reális, a kialakult különbséget viszont már nem tartom annak",
       "summary": "Sztojan Ivkovics : Gratulálok a csapatoknak.",
       "url": "https://bball1.hu/foray-gabor-a-vegeredmeny-eredmeny-realis-a-kialakult-kulonbseget-viszont-mar-nem-tartom-annak/",
       "published_at": "2026-12-05T09:00:09+01:00",
       "summary_method": "article_body",
       "teams": []
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Nyilatkozatcsokor a szombati bajnoki mérkőzések előtt",
+      "summary": "A bajnokság 10. fordulójának mérkőzéseit szombaton 18 órától rendezik.",
+      "url": "https://wbasket.hu/nyilatkozatcsokor-a-szombati-bajnoki-merkozesek-elott-43/",
+      "published_at": "2026.12.05. 08:12",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
     },
     {
       "source": "Klub: DVTK HUNTHERM",
@@ -597,6 +693,19 @@
       "teams": [
         "women|DVTK HUNTHERM"
       ]
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Pécsre látogat bajnoki rangadóra a Sopron Basket",
+      "summary": "A bajnokság 10. fordulójában a Sopron Basket az NKA Universitas Pécs vendége lesz.",
+      "url": "https://wbasket.hu/pecsre-latogat-bajnoki-rangadora-a-sopron-basket/",
+      "published_at": "2026.12.05. 07:39",
+      "summary_method": "article_body",
+      "teams": [
+        "women|Sopron Basket",
+        "women|NKA Universitas Pécs"
+      ],
+      "league": "women"
     },
     {
       "source": "Hunbasket",
@@ -14805,6 +14914,19 @@
         "women|Sopron Basket"
       ],
       "league": "women"
+    },
+    {
+      "source": "Klub: TFSE",
+      "title": "Négy pontra felzárkóztunk, de a Baja nyerte a hazai bajnokit",
+      "summary": "Férfi kosárlabdacsapatunk 76–60-as vereséget szenvedett a Foody-BasketBaja ellen az NB I.",
+      "url": "https://tfse.hu/negy-pontra-felzarkoztunk-de-a-baja-nyerte-a-hazai-bajnokit/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "TFSE",
+      "league": "women",
+      "teams": [
+        "women|TFSE"
+      ]
     },
     {
       "source": "Hunbasket",
