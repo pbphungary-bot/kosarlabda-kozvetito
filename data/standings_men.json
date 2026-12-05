@@ -1,41 +1,51 @@
 {
   "competition": "Férfi NB I/A",
   "source": "https://hunbasket.hu/tabella/ferfi",
-  "updated_at": "2026-12-05T00:07:04.848818+00:00",
-  "checked_at": "2026-12-05T17:27:19.356562+00:00",
+  "updated_at": "2026-12-05T23:25:56.991187+00:00",
+  "checked_at": "2026-12-05T23:25:56.991187+00:00",
   "standings": [
     {
       "rank": 1,
       "name": "Atomerőmű SE",
-      "played": 10,
-      "points": 20,
+      "played": 11,
+      "points": 21,
       "wins": 10,
-      "losses": 0,
-      "scored": 1016,
-      "conceded": 783
+      "losses": 1,
+      "scored": 1103,
+      "conceded": 885
     },
     {
       "rank": 2,
       "name": "Falco-Vulcano Energia KC Szombathely",
-      "played": 9,
-      "points": 17,
-      "wins": 8,
+      "played": 10,
+      "points": 19,
+      "wins": 9,
       "losses": 1,
-      "scored": 840,
-      "conceded": 664
+      "scored": 942,
+      "conceded": 751
     },
     {
       "rank": 3,
       "name": "NHSZ-Szolnoki Olajbányász",
-      "played": 10,
-      "points": 18,
+      "played": 11,
+      "points": 19,
       "wins": 8,
-      "losses": 2,
-      "scored": 882,
-      "conceded": 805
+      "losses": 3,
+      "scored": 971,
+      "conceded": 910
     },
     {
       "rank": 4,
+      "name": "Alba Fehérvár",
+      "played": 11,
+      "points": 18,
+      "wins": 7,
+      "losses": 4,
+      "scored": 989,
+      "conceded": 918
+    },
+    {
+      "rank": 5,
       "name": "Endo Plus Service-Honvéd",
       "played": 10,
       "points": 16,
@@ -43,16 +53,6 @@
       "losses": 4,
       "scored": 908,
       "conceded": 901
-    },
-    {
-      "rank": 5,
-      "name": "Alba Fehérvár",
-      "played": 10,
-      "points": 16,
-      "wins": 6,
-      "losses": 4,
-      "scored": 884,
-      "conceded": 829
     },
     {
       "rank": 6,
@@ -66,43 +66,43 @@
     },
     {
       "rank": 7,
-      "name": "Délút-SZTE-Szedeák",
-      "played": 10,
-      "points": 15,
-      "wins": 5,
+      "name": "Sopron KC",
+      "played": 11,
+      "points": 17,
+      "wins": 6,
       "losses": 5,
-      "scored": 794,
-      "conceded": 833
+      "scored": 931,
+      "conceded": 915
     },
     {
       "rank": 8,
-      "name": "Sopron KC",
-      "played": 10,
-      "points": 15,
+      "name": "Egis Körmend",
+      "played": 11,
+      "points": 16,
       "wins": 5,
-      "losses": 5,
-      "scored": 832,
-      "conceded": 842
+      "losses": 6,
+      "scored": 955,
+      "conceded": 1011
     },
     {
       "rank": 9,
-      "name": "PHOENIX Fóti Tigrisek",
-      "played": 10,
-      "points": 15,
+      "name": "Délút-SZTE-Szedeák",
+      "played": 11,
+      "points": 16,
       "wins": 5,
-      "losses": 5,
-      "scored": 820,
-      "conceded": 814
+      "losses": 6,
+      "scored": 881,
+      "conceded": 925
     },
     {
       "rank": 10,
-      "name": "Egis Körmend",
-      "played": 10,
-      "points": 14,
-      "wins": 4,
+      "name": "PHOENIX Fóti Tigrisek",
+      "played": 11,
+      "points": 16,
+      "wins": 5,
       "losses": 6,
-      "scored": 863,
-      "conceded": 924
+      "scored": 893,
+      "conceded": 913
     },
     {
       "rank": 11,
