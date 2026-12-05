@@ -1,8 +1,8 @@
 {
   "competition": "Férfi NB I/A",
   "source": "https://hunbasket.hu/tabella/ferfi",
-  "updated_at": "2026-11-22T11:16:53.762911+00:00",
-  "checked_at": "2026-12-04T17:21:06.027215+00:00",
+  "updated_at": "2026-12-05T00:07:04.848818+00:00",
+  "checked_at": "2026-12-05T00:07:04.848818+00:00",
   "standings": [
     {
       "rank": 1,
@@ -107,42 +107,42 @@
     {
       "rank": 11,
       "name": "OSE Lions",
-      "played": 10,
-      "points": 13,
+      "played": 11,
+      "points": 14,
       "wins": 3,
-      "losses": 7,
-      "scored": 834,
-      "conceded": 903
+      "losses": 8,
+      "scored": 905,
+      "conceded": 993
     },
     {
       "rank": 12,
       "name": "DEAC",
-      "played": 9,
-      "points": 10,
-      "wins": 1,
+      "played": 10,
+      "points": 12,
+      "wins": 2,
       "losses": 8,
-      "scored": 744,
-      "conceded": 815
+      "scored": 834,
+      "conceded": 886
     },
     {
       "rank": 13,
-      "name": "NKA Universitas Pécs",
-      "played": 10,
-      "points": 11,
-      "wins": 1,
+      "name": "Duna Aszfalt-DTKH Kecskemét",
+      "played": 11,
+      "points": 13,
+      "wins": 2,
       "losses": 9,
-      "scored": 798,
-      "conceded": 919
+      "scored": 810,
+      "conceded": 967
     },
     {
       "rank": 14,
-      "name": "Duna Aszfalt-DTKH Kecskemét",
-      "played": 10,
-      "points": 11,
+      "name": "NKA Universitas Pécs",
+      "played": 11,
+      "points": 12,
       "wins": 1,
-      "losses": 9,
-      "scored": 726,
-      "conceded": 892
+      "losses": 10,
+      "scored": 873,
+      "conceded": 1003
     }
   ]
 }
