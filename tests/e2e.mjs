@@ -2730,6 +2730,7 @@ try {
     await lp.fill('#game', 'https://netcasting4.webpont.com/?whun_135563'); await lp.dispatchEvent('#game', 'change');
     await lp.waitForFunction(() => /–/.test(document.getElementById('gameInfo').textContent));
     await lp.click('.onairBtn[data-g="livestat"]'); await lp.waitForSelector('#autoScorer');
+    assert.equal(await lp.isChecked('#autoScorer'), true, 'a game that was never set up starts with the last scorer on automatically');
     await lp.check('#autoScorer');
     await lp.waitForFunction(async () => { const r = await fetch('../live-state?game=whun_135563'); return (await r.json()).state?.auto === true; }, null, { timeout: 15000 });
     const opts = await lp.$$eval('#player option', os => os.map(o => o.value).filter(Boolean)); assert.ok(opts.length > 2);
