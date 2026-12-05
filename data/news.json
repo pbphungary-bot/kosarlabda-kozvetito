@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-05T01:33:16.315476+00:00",
+  "checked_at": "2026-12-05T09:34:58.896164+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 2,
+      "added": 1,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -46,9 +46,9 @@
     {
       "source": "Nemzeti Sport",
       "status": "ok",
-      "candidates": 50,
+      "candidates": 49,
       "added": 1,
-      "repaired": 49,
+      "repaired": 48,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 30,
+      "added": 1,
+      "repaired": 29,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -100,8 +100,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 9,
+      "added": 0,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -164,8 +164,8 @@
       "candidates": 14,
       "attempted": 14,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 13,
+      "added": 0,
+      "repaired": 14,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 14,
@@ -195,8 +195,8 @@
       "listing_pages_failed": 0,
       "candidates": 12,
       "attempted": 12,
-      "already_saved": 11,
-      "added": 1,
+      "already_saved": 12,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
@@ -368,8 +368,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 9,
+      "added": 0,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -567,6 +567,46 @@
     }
   ],
   "articles": [
+    {
+      "source": "Nemzeti Sport",
+      "title": "Kosaras csúcsrangadó Szombathelyen",
+      "summary": "Kosaras csúcsrangadó Szombathelyen",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/kosaras-csucsrangado-szombathelyen/",
+      "published_at": "2026-12-05T09:57:41+01:00",
+      "summary_method": "headline_fallback",
+      "teams": []
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Foray Gábor: A végeredmény eredmény reális, a kialakult különbséget viszont már nem tartom annak",
+      "summary": "Sztojan Ivkovics : Gratulálok a csapatoknak.",
+      "url": "https://bball1.hu/foray-gabor-a-vegeredmeny-eredmeny-realis-a-kialakult-kulonbseget-viszont-mar-nem-tartom-annak/",
+      "published_at": "2026-12-05T09:00:09+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "Klub: DVTK HUNTHERM",
+      "title": "Ma itthon játszik a DVTK HUNTHERM",
+      "summary": "Magyar Gergely: - Szeretnénk tovább vinni azt a koncentráltságot és sebességet, amit a spanyolok ellen közel negyven percen keresztül meg tudtunk valósítani.",
+      "url": "http://dvtk.eu/37767-Ma_itthon_jatszik_a_DVTK_HUNTHERM-cikk-kosarlabda/",
+      "published_at": "2026-12-05T08:00:00+01:00",
+      "summary_method": "article_body",
+      "publisher_club": "DVTK HUNTHERM",
+      "league": "women",
+      "teams": [
+        "women|DVTK HUNTHERM"
+      ]
+    },
+    {
+      "source": "Hunbasket",
+      "title": "Jön a szlovének elleni vb-selejtező",
+      "summary": "<div>Holnap este 18 órakor Szlovénia lesz az ellenfelünk a jövő évi vb selejtezőjének 10. fordulójában.",
+      "url": "https://hunbasket.hu/hir/77769/jon-a-szlovenek-elleni-vb-selejtezo/",
+      "published_at": "2026. 12. 05.",
+      "summary_method": "source_description",
+      "teams": []
+    },
     {
       "source": "Klub: NKA Universitas Pécs (férfi)",
       "title": "Csak az utolsó negyedet nyertük meg, ez pedig nem volt elég Kecskeméten",
@@ -767,6 +807,19 @@
     },
     {
       "source": "Klub: DVTK HUNTHERM",
+      "title": "Európa Kupa: A Mersin a következő ellenfél",
+      "summary": "A piros-fehérek négy győzelemmel és két vereséggel, csoportmásodikként biztosították helyüket az egyenes kieséses szakaszban, míg a Mersin mind a hat csoportmérkőzését megnyerte.",
+      "url": "http://dvtk.eu/37760-Europa_Kupa_A_Mersin_a_kovetkezo_ellenfel-cikk-kosarlabda/",
+      "published_at": "2026-12-04T11:48:00+01:00",
+      "summary_method": "article_body",
+      "publisher_club": "DVTK HUNTHERM",
+      "league": "women",
+      "teams": [
+        "women|DVTK HUNTHERM"
+      ]
+    },
+    {
+      "source": "Klub: DVTK HUNTHERM",
       "title": "Európa Kupa párosítás",
       "summary": "A piros-fehérek négy győzelemmel és két vereséggel, csoportmásodikként biztosították helyüket az egyenes kieséses szakaszban, míg a Mersin mind a hat csoportmérkőzését megnyerte.",
       "url": "http://dvtk.eu/37760-Europa_Kupa_parositas-cikk-kosarlabda/",
@@ -880,15 +933,6 @@
       "url": "https://hunbasket.hu/hir/77803/nemeth-istvan-a-tehetseg-utat-tor-maganak/",
       "published_at": "2026. 12. 04.",
       "summary_method": "article_body",
-      "teams": []
-    },
-    {
-      "source": "Hunbasket",
-      "title": "Jön a szlovének elleni vb-selejtező",
-      "summary": "<div>Holnap este 18 órakor Szlovénia lesz az ellenfelünk a jövő évi vb selejtezőjének 10. fordulójában.",
-      "url": "https://hunbasket.hu/hir/77769/jon-a-szlovenek-elleni-vb-selejtezo/",
-      "published_at": "2026. 12. 04.",
-      "summary_method": "source_description",
       "teams": []
     },
     {
@@ -16221,6 +16265,15 @@
       ]
     },
     {
+      "source": "Hunbasket",
+      "title": "Halm Rolland: Ehhez a nagy sikerhez az egész válogatott teljesítményére szükség volt.",
+      "summary": "Halm Rolland: Ehhez a nagy sikerhez az egész válogatott teljesítményére szükség volt.",
+      "url": "https://hunbasket.hu/hir/77808/halm-rolland-ehhez-a-nagy-sikerhez-az-egesz-valogatott-teljesitmenyere-szukseg-volt/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "teams": []
+    },
+    {
       "source": "Klub: Egis Körmend",
       "title": "HIVATALOS: Távozik Xavier Cork!",
       "summary": "Egis Körmend - A háromszoros magyar bajnok, hétszeres kupagyőztes férfi kosárlabda csapat hivatalos oldala.",
@@ -17450,6 +17503,19 @@
       "summary_method": "headline_fallback",
       "teams": [],
       "league": "women"
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "A BAJNOKSÁG EDDIGI LEGNEHEZEBB MECCSE VÁR RÁNK!",
+      "summary": "A BAJNOKSÁG EDDIGI LEGNEHEZEBB MECCSE VÁR RÁNK!",
+      "url": "https://falcokc.com/a-bajnoksag-eddigi-legnehezebb-meccse-var-rank/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
+      ]
     },
     {
       "source": "Klub: Falco KC Szombathely",
