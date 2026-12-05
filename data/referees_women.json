@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun",
  "season": "x2627",
- "updated_at": "2026-12-04T21:42:33.479078+00:00",
+ "updated_at": "2026-12-05T03:10:00.975043+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135471": {
    "home": "KSC Szekszárd",
@@ -592,8 +592,12 @@
    "home": "Vasas Akadémia",
    "away": "KSC Szekszárd",
    "venue": "Pasaréti Sportcentrum",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Major Ádám",
+    "Horváth Csongor Béla",
+    "Fülöp András"
+   ],
+   "controller": "Bognár Tibor"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135601": {
    "home": "BKG-PRIMA Szigetszentmiklós",
