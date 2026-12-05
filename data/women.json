@@ -456,50 +456,50 @@
       "round": "10.",
       "home": "DVTK HUNTHERM",
       "away": "TFSE",
-      "result": "Előzetes",
+      "result": "67–65",
       "date": "2026. 12. 05.",
       "time": "18:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135581"
     },
     {
       "round": "10.",
       "home": "KSC Szekszárd",
       "away": "ETO Basket",
-      "result": "Előzetes",
+      "result": "79–37",
       "date": "2026. 12. 05.",
       "time": "18:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135587"
     },
     {
       "round": "10.",
       "home": "NKA Universitas Pécs",
       "away": "Sopron Basket",
-      "result": "Előzetes",
+      "result": "72–65",
       "date": "2026. 12. 05.",
       "time": "18:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135579"
     },
     {
       "round": "10.",
       "home": "VBW CEKK Cegléd",
       "away": "ELTE BEAC Újbuda",
-      "result": "Előzetes",
+      "result": "87–62",
       "date": "2026. 12. 05.",
       "time": "18:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135583"
     },
     {
       "round": "10.",
       "home": "Vasas Akadémia",
       "away": "BKG-PRIMA Szigetszentmiklós",
-      "result": "Előzetes",
+      "result": "80–71",
       "date": "2026. 12. 05.",
       "time": "18:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135589"
     },
     {
@@ -1103,5 +1103,5 @@
       "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135725"
     }
   ],
-  "updated_at": "2026-11-28T19:00:15.928171+00:00"
+  "updated_at": "2026-12-05T20:57:36.750610+00:00"
 }
