@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-04T18:46:59.348713+00:00",
+  "checked_at": "2026-12-05T01:33:16.315476+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 7,
+      "added": 2,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -14,7 +14,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 34,
-      "added": 2,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -100,8 +100,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 10,
+      "added": 1,
+      "repaired": 9,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -164,8 +164,8 @@
       "candidates": 14,
       "attempted": 14,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 14,
+      "added": 1,
+      "repaired": 13,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 14,
@@ -180,8 +180,8 @@
       "candidates": 16,
       "attempted": 16,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 15,
+      "added": 0,
+      "repaired": 16,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 16,
@@ -195,9 +195,9 @@
       "listing_pages_failed": 0,
       "candidates": 12,
       "attempted": 12,
-      "already_saved": 10,
-      "added": 0,
-      "repaired": 2,
+      "already_saved": 11,
+      "added": 1,
+      "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 12,
@@ -263,8 +263,8 @@
       "candidates": 16,
       "attempted": 16,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 12,
+      "added": 0,
+      "repaired": 13,
       "article_errors": 3,
       "listing_errors": [
         "article https://www.nkapecswomen.hu/tartalmak/Adatkezelesi-tajekoztato/: HTTPError: HTTP Error 404: Not Found",
@@ -298,8 +298,8 @@
       "listing_pages_failed": 0,
       "candidates": 13,
       "attempted": 13,
-      "already_saved": 9,
-      "added": 1,
+      "already_saved": 10,
+      "added": 0,
       "repaired": 3,
       "article_errors": 0,
       "listing_errors": [],
@@ -368,8 +368,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 10,
+      "added": 1,
+      "repaired": 9,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -496,8 +496,8 @@
       "listing_pages_failed": 0,
       "candidates": 24,
       "attempted": 24,
-      "already_saved": 23,
-      "added": 1,
+      "already_saved": 24,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
@@ -568,6 +568,62 @@
   ],
   "articles": [
     {
+      "source": "Klub: NKA Universitas Pécs (férfi)",
+      "title": "Csak az utolsó negyedet nyertük meg, ez pedig nem volt elég Kecskeméten",
+      "summary": "Sajnos nem tudtuk megszerezni az első idegenbeli győzelmünket, a Kecskemét otthonában kilencpontos vereséget szenvedett csapatunk.",
+      "url": "https://www.nkapecs.hu/tartalmak/Csak-az-utolso-negyedet-nyertuk-meg--ez-pedig-nem-volt-eleg-Kecskemeten/",
+      "published_at": "2026-12-04T21:00:00+01:00",
+      "summary_method": "source_description",
+      "publisher_club": "NKA Universitas Pécs (férfi)",
+      "league": "men",
+      "teams": [
+        "men|NKA Pécs"
+      ]
+    },
+    {
+      "source": "Nemzeti Sport",
+      "title": "Férfi kosárlabda NB I: otthon nyert a Kecskemét és a DEAC",
+      "summary": "Férfi kosárlabda NB I: otthon nyert a Kecskemét és a DEAC",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/ferfi-kosarlabda-nb-i-otthon-nyert-a-kecskemet-es-a-deac/",
+      "published_at": "2026-12-04T20:46:50+01:00",
+      "summary_method": "headline_fallback",
+      "teams": [
+        "men|DEAC"
+      ],
+      "league": "men"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Győzelemmel tért vissza Berényi Sándor a debreceni kispadra",
+      "summary": "Alapszakasz, 11. forduló Debrecen, Oláh Gábor utcai Sportcsarnok Nagy Viktor, Csabai-Kaskötő Brigitta, Nyilas István (Dernei Gábor)",
+      "url": "https://bball1.hu/gyozelemmel-tert-vissza-berenyi-sandor-a-debreceni-kispadra/",
+      "published_at": "2026-12-04T20:33:57+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Legyőzte az NKA-t hazai pályán a Kecskemét",
+      "summary": "Kecskemét, Messzi István Sportcsarnok.",
+      "url": "https://bball1.hu/legyozte-az-nka-t-hazai-palyan-a-kecskemet/",
+      "published_at": "2026-12-04T20:06:27+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "Klub: Délút-SZTE-Szedeák",
+      "title": "A Körmend vendégeként térünk vissza a bajnoksághoz",
+      "summary": "Véget ér a szünet, idegenbeli kihívás vár ránk.",
+      "url": "https://szedeak.com/a-kormend-vendegekent-terunk-vissza-a-bajnoksaghoz/",
+      "published_at": "2026-12-04T19:42:57+00:00",
+      "summary_method": "source_description",
+      "publisher_club": "Délút-SZTE-Szedeák",
+      "league": "men",
+      "teams": [
+        "men|Szedeák"
+      ]
+    },
+    {
       "source": "Klub: NKA Universitas Pécs (női)",
       "title": "Zeljko Djokic: „Napról napra fejlődünk csapatként”",
       "summary": "Örökrangadó következik a Lauberben: szombaton 18 órakor a bajnokságban még hibátlan Sopron Basketet fogadjuk.",
@@ -585,6 +641,19 @@
       "title": "Kettős terhelés: a pályán és az egyetemen is helytáll Kertli Ádám",
       "summary": "A válogatott szünetben is készül a Duna Aszfalt-DTKH Kecskemét.",
       "url": "https://ktekosar.hu/hirek/kettos-terheles-a-palyan-es-az-egyetemen-is-helytall-kertli-adam/",
+      "published_at": "2026. 12. 04., 18:00",
+      "summary_method": "article_body",
+      "publisher_club": "Duna Aszfalt-DTKH Kecskemét",
+      "league": "men",
+      "teams": [
+        "men|Kecskemét"
+      ]
+    },
+    {
+      "source": "Klub: Duna Aszfalt-DTKH Kecskemét",
+      "title": "Győzelem a Pécs ellen",
+      "summary": "A szezon eddigi talán legfontosabb hazai bajnokiján az NKA Universitas Pécset fogadta a Duna Aszfalt-DTKH Kecskemét.",
+      "url": "https://ktekosar.hu/hirek/gyozelem-a-pecs-ellen/",
       "published_at": "2026. 12. 04., 18:00",
       "summary_method": "article_body",
       "publisher_club": "Duna Aszfalt-DTKH Kecskemét",
@@ -16230,6 +16299,19 @@
       ]
     },
     {
+      "source": "Klub: DEAC",
+      "title": "Győzelemmel tért vissza Berényi Sándor",
+      "summary": "Tizenkilenc pontos győzelmet aratott a DEAC kosárlabdacspata az NB I.",
+      "url": "https://kosarlabda.deac.hu/hirek/gyozelemmel-tert-vissza-berenyi-sandor/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "DEAC",
+      "league": "men",
+      "teams": [
+        "men|DEAC"
+      ]
+    },
+    {
       "source": "Klub: TFSE",
       "title": "Győzelemmel mutatkoztunk be az NB I. B-ben!",
       "summary": "Győzelemmel indítottuk történetünk első szezonját az NB I.",
@@ -16321,6 +16403,18 @@
       "published_at": null,
       "summary_method": "headline_fallback",
       "teams": [],
+      "league": "men"
+    },
+    {
+      "source": "Hunbasket",
+      "title": "Férfi NB I: Hazai pályán nyert a KTE és a DEAC",
+      "summary": "Férfi NB I: Hazai pályán nyert a KTE és a DEAC",
+      "url": "https://hunbasket.hu/hir/77810/ferfi-nb-i-hazai-palyan-nyert-a-kte-es-a-deac/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "teams": [
+        "men|DEAC"
+      ],
       "league": "men"
     },
     {
