@@ -1,16 +1,16 @@
 {
-  "checked_at": "2026-12-06T16:53:02.669284+00:00",
+  "checked_at": "2026-12-06T23:07:41.912470+00:00",
   "statistics": {
-    "total": 1547,
-    "fresh": 783,
-    "fresh_with_summary": 567,
+    "total": 1548,
+    "fresh": 782,
+    "fresh_with_summary": 568,
     "missing_dates": 321,
     "headline_only": 651,
     "untagged": 654,
     "sources_ok": 21,
     "sources_partial": 1,
     "sources_failed": 9,
-    "new_articles": 8,
+    "new_articles": 6,
     "sources_total": 31,
     "clubs_with_direct_source_coverage": 17,
     "clubs_configured": 25
@@ -20,7 +20,7 @@
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 1,
+      "added": 0,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -29,7 +29,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 35,
-      "added": 1,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -146,8 +146,8 @@
       "listing_pages_failed": 0,
       "candidates": 11,
       "attempted": 11,
-      "already_saved": 9,
-      "added": 1,
+      "already_saved": 10,
+      "added": 0,
       "repaired": 1,
       "article_errors": 0,
       "listing_errors": [],
@@ -295,14 +295,14 @@
       "reason": "articles_available",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
-      "candidates": 23,
-      "attempted": 23,
+      "candidates": 24,
+      "attempted": 24,
       "already_saved": 23,
-      "added": 0,
+      "added": 1,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
-      "usable_articles": 23,
+      "usable_articles": 24,
       "source_coverage": true
     },
     {
@@ -484,6 +484,8 @@
         "wp-json:HTTPError",
         "sitemap:HTTPError",
         "sitemap:HTTPError",
+        "sitemap:TimeoutError",
+        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
