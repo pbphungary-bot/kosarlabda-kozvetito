@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-06T00:34:52.297187+00:00",
+  "checked_at": "2026-12-06T08:07:54.437774+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 3,
+      "added": 0,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -14,7 +14,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 35,
-      "added": 5,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -23,8 +23,8 @@
       "source": "Hunbasket",
       "status": "ok",
       "candidates": 12,
-      "added": 2,
-      "repaired": 8,
+      "added": 0,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -180,8 +180,8 @@
       "candidates": 16,
       "attempted": 16,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 15,
+      "added": 0,
+      "repaired": 16,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 16,
@@ -263,8 +263,8 @@
       "candidates": 16,
       "attempted": 16,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 12,
+      "added": 0,
+      "repaired": 13,
       "article_errors": 3,
       "listing_errors": [
         "article https://www.nkapecswomen.hu/tartalmak/Adatkezelesi-tajekoztato/: HTTPError: HTTP Error 404: Not Found",
@@ -282,8 +282,8 @@
       "listing_pages_failed": 0,
       "candidates": 23,
       "attempted": 23,
-      "already_saved": 22,
-      "added": 1,
+      "already_saved": 23,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
@@ -298,8 +298,8 @@
       "listing_pages_failed": 0,
       "candidates": 13,
       "attempted": 13,
-      "already_saved": 9,
-      "added": 1,
+      "already_saved": 10,
+      "added": 0,
       "repaired": 3,
       "article_errors": 0,
       "listing_errors": [],
@@ -368,8 +368,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 9,
+      "added": 0,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -469,8 +469,6 @@
         "wp-json:HTTPError",
         "sitemap:HTTPError",
         "sitemap:HTTPError",
-        "sitemap:TimeoutError",
-        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -496,8 +494,8 @@
       "listing_pages_failed": 0,
       "candidates": 24,
       "attempted": 24,
-      "already_saved": 23,
-      "added": 1,
+      "already_saved": 24,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
@@ -558,8 +556,8 @@
       "candidates": 29,
       "attempted": 29,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 28,
+      "added": 0,
+      "repaired": 29,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 29,
@@ -567,6 +565,15 @@
     }
   ],
   "articles": [
+    {
+      "source": "Nemzeti Sport",
+      "title": "Pongó Marcell: A második félidei védekezésünkkel megleptük a Szolnokot",
+      "summary": "Pongó Marcell: A második félidei védekezésünkkel megleptük a Szolnokot",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/pongo-marcell-a-masodik-felidei-vedekezesunkkel-megleptuk-a-szolnokot/",
+      "published_at": "2026-12-06T07:10:30+01:00",
+      "summary_method": "headline_fallback",
+      "teams": []
+    },
     {
       "source": "WBasket.hu",
       "title": "Elvette a Sopron bajnoki veretlenségét a Pécs",
@@ -16736,6 +16743,19 @@
       "title": "GYŰJTSÜNK #EGYÜTT DECEMBERBEN IS!",
       "summary": "GYŰJTSÜNK #EGYÜTT DECEMBERBEN IS!",
       "url": "https://falcokc.com/gyujtsunk-egyutt-decemberben-is/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "GRATULÁLOK A CSAPATOMNAK! – MILOS ÉRTÉKELT",
+      "summary": "GRATULÁLOK A CSAPATOMNAK! – MILOS ÉRTÉKELT",
+      "url": "https://falcokc.com/gratulalok-a-csapatomnak-milos-ertekelt/",
       "published_at": null,
       "summary_method": "headline_fallback",
       "publisher_club": "Falco KC Szombathely",
