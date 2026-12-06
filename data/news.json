@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-06T08:07:54.437774+00:00",
+  "checked_at": "2026-12-06T16:53:02.669284+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 0,
+      "added": 1,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -14,7 +14,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 35,
-      "added": 0,
+      "added": 1,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -47,8 +47,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 49,
-      "added": 1,
-      "repaired": 48,
+      "added": 0,
+      "repaired": 49,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 29,
+      "added": 0,
+      "repaired": 30,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -132,8 +132,8 @@
       "candidates": 11,
       "attempted": 11,
       "already_saved": 9,
-      "added": 0,
-      "repaired": 2,
+      "added": 1,
+      "repaired": 1,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 11,
@@ -566,6 +566,38 @@
   ],
   "articles": [
     {
+      "source": "Klub: DVTK HUNTHERM",
+      "title": "Jegyek a DVTK HUNTHERM – NKA Pécs mérkőzésre",
+      "summary": "2026. december 9., szerda 18:00 (Miskolc, DVTK Aréna) DVTK HUNTHERM – NKA Pécs",
+      "url": "http://dvtk.eu/37772-Jegyek_a_DVTK_HUNTHERM_NKA_Pecs_merkozesre-cikk-kosarlabda/",
+      "published_at": "2026-12-06T15:00:00+01:00",
+      "summary_method": "article_body",
+      "publisher_club": "DVTK HUNTHERM",
+      "league": "women",
+      "teams": [
+        "women|DVTK HUNTHERM"
+      ]
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Nyilatkozatcsokor a szombati bajnoki mérkőzések után",
+      "summary": "Szombaton rendezték a bajnokság 10. fordulójának mérkőzéseit.",
+      "url": "https://wbasket.hu/nyilatkozatcsokor-a-szombati-bajnoki-merkozesek-utan-67/",
+      "published_at": "2026.12.06. 14:59",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Surmann Gábor: Az összkép nem néz ki jól, a játékosaimnak is azt mondtam, hogy ez az első olyan mérkőzésünk, ami nem a vállalható kategóriába sorolandó",
+      "summary": "Zlatko Jovanovics : Elismerés jár a Szolnoknak a küzdőszelleméért, sok sikert kivánok ellenfelünknek.",
+      "url": "https://bball1.hu/surmann-gabor-az-osszkep-nem-nez-ki-jol-a-jatekosaimnak-is-azt-mondtam-hogy-ez-az-elso-olyan-merkozesunk-ami-nem-a-vallalhato-kategoriaba-sorolando/",
+      "published_at": "2026-12-06T09:00:12+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
       "source": "Nemzeti Sport",
       "title": "Pongó Marcell: A második félidei védekezésünkkel megleptük a Szolnokot",
       "summary": "Pongó Marcell: A második félidei védekezésünkkel megleptük a Szolnokot",
@@ -573,6 +605,32 @@
       "published_at": "2026-12-06T07:10:30+01:00",
       "summary_method": "headline_fallback",
       "teams": []
+    },
+    {
+      "source": "Klub: NHSZ-Szolnoki Olajbányász",
+      "title": "Tibor Mirtič piros-feketében!",
+      "summary": "Szlovén válogatott erőcsatárral erősítünk!",
+      "url": "https://olajofficial.hu/2026/12/02/tibor-mirtic-piros-feketeben/",
+      "published_at": "2026.12.06.",
+      "summary_method": "source_description",
+      "publisher_club": "NHSZ-Szolnoki Olajbányász",
+      "league": "men",
+      "teams": [
+        "men|Szolnok"
+      ]
+    },
+    {
+      "source": "Klub: NHSZ-Szolnoki Olajbányász",
+      "title": "Az Alba nyerte a rangadót",
+      "summary": "Fehérvárra látogattunk a 11. forduló egyik rangadóján, a tabella 3. helyezettjeként a közvetlenül mögöttünk álló Alba Fehérvár otthonába.",
+      "url": "https://olajofficial.hu/2026/12/06/az-alba-nyerte-a-rangadot/",
+      "published_at": "2026.12.06.",
+      "summary_method": "article_body",
+      "publisher_club": "NHSZ-Szolnoki Olajbányász",
+      "league": "men",
+      "teams": [
+        "men|Szolnok"
+      ]
     },
     {
       "source": "WBasket.hu",
@@ -1575,19 +1633,6 @@
       "published_at": "2026-12-02T08:13:45+01:00",
       "summary_method": "headline_fallback",
       "teams": []
-    },
-    {
-      "source": "Klub: NHSZ-Szolnoki Olajbányász",
-      "title": "Tibor Mirtič piros-feketében!",
-      "summary": "Szlovén válogatott erőcsatárral erősítünk!",
-      "url": "https://olajofficial.hu/2026/12/02/tibor-mirtic-piros-feketeben/",
-      "published_at": "2026.12.02.",
-      "summary_method": "source_description",
-      "publisher_club": "NHSZ-Szolnoki Olajbányász",
-      "league": "men",
-      "teams": [
-        "men|Szolnok"
-      ]
     },
     {
       "source": "Klub: NHSZ-Szolnoki Olajbányász",
