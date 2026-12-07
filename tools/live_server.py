@@ -104,6 +104,7 @@ def main():
     ap.add_argument('--no-tunnel', action='store_true')
     ap.add_argument('--no-update', action='store_true', help='do not run git pull before starting')
     ap.add_argument('--tunnel-token', default='', help='token of a named Cloudflare tunnel (fixed address); remembered after the first start')
+    ap.add_argument('--tunnel-protocol', default='http2', choices=['http2', 'quic', 'auto'], help='how the tunnel talks to Cloudflare: http2 (TCP, default since 2026-12-05: the QUIC/UDP connection kept failing on the laptop\'s network), quic or auto')
     ap.add_argument('--public-url', default='', help='the fixed address of the named tunnel, e.g. https://live.livegolf.eu; remembered after the first start')
     a = ap.parse_args()
     if not a.no_update: update_repo()
@@ -129,7 +130,7 @@ def main():
                       'https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/ – utána indítsd újra ezt a parancsot.')
                 show(local, token)
             elif a.tunnel_token:
-                tun = Child('az alagút', [cf, 'tunnel', '--no-autoupdate', 'run', '--token', a.tunnel_token]); tun.start(); kept.append(tun)
+                tun = Child('az alagút', [cf, 'tunnel', '--no-autoupdate', '--protocol', a.tunnel_protocol, 'run', '--token', a.tunnel_token]); tun.start(); kept.append(tun)
                 show((a.public_url or '(a Cloudflare-ban beállított cím)').rstrip('/'), token)
             else:
                 t = subprocess.Popen([cf, 'tunnel', '--no-autoupdate', '--url', local], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)

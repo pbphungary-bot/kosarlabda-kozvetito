@@ -41,6 +41,13 @@ A *Kimeneti méret (képarány)* szakaszban a teljes kép mérete választható:
 4b. **Elemek megjelenése:** a tábla, a QR és a telefon külön **elrejthető** (*látszik* jelölő), a tábla és a QR-kód pedig **időzíthető** (*megjelenik / eltűnik* másodperc a kör elejétől; üresen az egész körben látszik). A színek hex kóddal is megadhatók.
 5. Függőleges (kb. 1080 × 2250 px) képek / videók töltik ki a telefon képernyőjét vágás nélkül. Részletek: `graphics/README.md`, „Webshop betét”.
 
+## Dobástérkép animáció (`graphics/shotflow.html`; a Stúdió fejlécében: „Dobástérkép”)
+1. Válassz **Játékos** vagy **Csapat** módot, ligát, majd a nevet (a *Keresés* mezővel gyorsabb).
+2. A **Szezonok** sorban kipipálod, mely szezonok kerüljenek bele (*Mind* / *Egyik sem*). A *\*-gal* jelölt szezon becsült zónaeloszlású (a lövésszámok valódiak).
+3. Beállítások: *Drón-kamera* (és *Erősség*), *Hirdetőtáblák* (a *Partnerek* listában partnerenként ki lehet pipálni), *Zónák %-a a végén*, saját fotó (*Saját fotó*, csak a böngésződben marad meg), méret (16:9, álló 4:5 és 9:16).
+4. **Lejátszás**, majd **MP4 mentése** (képkockánként pontos) / átlátszatlan WebM / PNG állókép.
+5. Az adatok hétfőn és pénteken reggel frissülnek (csak a folyó szezon).
+
 ## Ha valami nem stimmel
 | Jelenség | Mit jelent | Mit tegyél |
 |---|---|---|
