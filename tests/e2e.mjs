@@ -2733,6 +2733,7 @@ try {
     assert.equal(await lp.isChecked('#autoScorer'), true, 'a game that was never set up starts with the last scorer on automatically');
     await lp.check('#autoScorer');
     await lp.waitForFunction(async () => { const r = await fetch('../live-state?game=whun_135563'); return (await r.json()).state?.auto === true; }, null, { timeout: 15000 });
+    await lp.waitForFunction(() => [...document.querySelectorAll('#player option')].filter(o => o.value).length > 2, null, { timeout: 20000 }); // the player list arrives with the feed (with the tick already on by default no click re-renders it)
     const opts = await lp.$$eval('#player option', os => os.map(o => o.value).filter(Boolean)); assert.ok(opts.length > 2);
     await lp.selectOption('#player', opts[1]);
     assert.equal(await lp.isChecked('#autoScorer'), false, 'a manual pick ends the automatic mode');
