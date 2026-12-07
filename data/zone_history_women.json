@@ -33889,7 +33889,7 @@
    "teams": {
     "2023/2024": "NKA Universitas Pécs",
     "2025/2026": "NKA Universitas Pécs II.",
-    "2026/2027": "NKA Universitas Pécs II."
+    "2026/2027": "NKA Universitas Pécs"
    }
   },
   "B190316": {
@@ -90386,10 +90386,10 @@
     ]
    },
    "teams": {
-    "2026/2027": "ETO Basket"
+    "2026/2027": "ETO Basket II."
    }
   }
  },
- "updated_at": "2026-12-07T12:22:10Z",
+ "updated_at": "2026-12-07T16:59:06Z",
  "source": "hunbasket.hu"
 }

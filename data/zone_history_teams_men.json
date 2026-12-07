@@ -6747,13 +6747,13 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 228,
-      "att": 359
+      "made": 232,
+      "att": 364
      },
      {
       "zone": "Közeli 2 pontos bal",
       "made": 5,
-      "att": 16
+      "att": 17
      },
      {
       "zone": "Közeli 2 pontos közép",
@@ -6763,7 +6763,7 @@
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 3,
-      "att": 11
+      "att": 12
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -6783,7 +6783,7 @@
      {
       "zone": "Távoli 2 pontos jobb",
       "made": 0,
-      "att": 4
+      "att": 3
      },
      {
       "zone": "Távoli 2 pontos jobb sarok",
@@ -6808,7 +6808,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 22,
-      "att": 90
+      "att": 89
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -7672,12 +7672,12 @@
      {
       "zone": "3 pontos bal",
       "made": 23,
-      "att": 66
+      "att": 65
      },
      {
       "zone": "3 pontos közép",
       "made": 16,
-      "att": 55
+      "att": 54
      },
      {
       "zone": "3 pontos jobb",
@@ -8495,6 +8495,6 @@
    }
   }
  },
- "updated_at": "2026-12-07T12:24:10Z",
+ "updated_at": "2026-12-07T17:01:36Z",
  "source": "hunbasket.hu"
 }

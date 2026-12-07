@@ -2236,12 +2236,12 @@
      {
       "zone": "Gyűrű",
       "made": 34,
-      "att": 49
+      "att": 50
      },
      {
       "zone": "Közeli 2 pontos bal",
       "made": 1,
-      "att": 4
+      "att": 3
      },
      {
       "zone": "Közeli 2 pontos közép",
@@ -2824,8 +2824,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 8,
-      "att": 10
+      "made": 6,
+      "att": 8
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -43864,7 +43864,7 @@
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -43884,7 +43884,7 @@
      {
       "zone": "Távoli 2 pontos jobb",
       "made": 0,
-      "att": 2
+      "att": 1
      },
      {
       "zone": "Távoli 2 pontos jobb sarok",
@@ -47159,7 +47159,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 5,
-      "att": 15
+      "att": 14
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -53797,12 +53797,12 @@
      {
       "zone": "3 pontos bal",
       "made": 0,
-      "att": 10
+      "att": 9
      },
      {
       "zone": "3 pontos közép",
       "made": 2,
-      "att": 9
+      "att": 8
      },
      {
       "zone": "3 pontos jobb",
@@ -54802,7 +54802,7 @@
     ]
    },
    "teams": {
-    "2026/2027": "Délút-SZTE-Szedeák"
+    "2026/2027": "PHOENIX Fóti Tigrisek"
    }
   },
   "A800707": {
@@ -143121,8 +143121,88 @@
    "teams": {
     "2025/2026": "Sopron KC"
    }
+  },
+  "A756735": {
+   "name": "MIRTIC Tibor",
+   "seasons": {
+    "2026/2027": [
+     {
+      "zone": "Gyűrű",
+      "made": 4,
+      "att": 5
+     },
+     {
+      "zone": "Közeli 2 pontos bal",
+      "made": 0,
+      "att": 1
+     },
+     {
+      "zone": "Közeli 2 pontos közép",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos bal sarok",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos bal",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos közép",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos jobb",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "Távoli 2 pontos jobb sarok",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "3 pontos bal sarok",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "3 pontos bal",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "3 pontos közép",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "3 pontos jobb",
+      "made": 0,
+      "att": 0
+     },
+     {
+      "zone": "3 pontos jobb sarok",
+      "made": 0,
+      "att": 0
+     }
+    ]
+   },
+   "teams": {
+    "2026/2027": "NHSZ-Szolnoki Olajbányász"
+   }
   }
  },
- "updated_at": "2026-12-07T12:10:00Z",
+ "updated_at": "2026-12-07T16:45:45Z",
  "source": "hunbasket.hu"
 }
