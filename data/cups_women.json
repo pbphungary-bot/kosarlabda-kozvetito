@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T09:16:27.998Z",
+ "updated_at": "2026-12-07T17:28:45.805Z",
  "source": "FIBA / Basketball Champions League (hivatalos játéklista)",
  "games": [
   {
@@ -256,8 +256,8 @@
   },
   {
    "key": "fiba:135432",
-   "date": "2027-01-07",
-   "time": "00:00",
+   "date": "2027-01-06",
+   "time": "18:00",
    "competition": "EuroCup Women",
    "compKey": "comp/eurocup-women",
    "home": "Sopron Basket",
@@ -272,7 +272,7 @@
   {
    "key": "fiba:135415",
    "date": "2027-01-07",
-   "time": "00:00",
+   "time": "18:00",
    "competition": "EuroCup Women",
    "compKey": "comp/eurocup-women",
    "home": "DVTK HUNTHERM",
@@ -287,7 +287,7 @@
   {
    "key": "fiba:135433",
    "date": "2027-01-14",
-   "time": "00:00",
+   "time": "20:00",
    "competition": "EuroCup Women",
    "compKey": "comp/eurocup-women",
    "home": "SL Benfica",
@@ -302,7 +302,7 @@
   {
    "key": "fiba:135414",
    "date": "2027-01-14",
-   "time": "00:00",
+   "time": "20:00",
    "competition": "EuroCup Women",
    "compKey": "comp/eurocup-women",
    "home": "CIMSA CBK Mersin",
