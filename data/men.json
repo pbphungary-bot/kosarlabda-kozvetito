@@ -974,16 +974,6 @@
     },
     {
       "round": "15.",
-      "home": "Atomerőmű SE",
-      "away": "Egis Körmend",
-      "result": "Előzetes",
-      "date": "2027. 01. 02.",
-      "time": "18:00",
-      "status": "scheduled",
-      "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134947"
-    },
-    {
-      "round": "15.",
       "home": "Falco-Vulcano Energia KC Szombathely",
       "away": "OSE Lions",
       "result": "Előzetes",
@@ -1031,6 +1021,16 @@
       "time": "17:00",
       "status": "scheduled",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134951"
+    },
+    {
+      "round": "15.",
+      "home": "Atomerőmű SE",
+      "away": "Egis Körmend",
+      "result": "Előzetes",
+      "date": "2027. 01. 03.",
+      "time": "18:00",
+      "status": "scheduled",
+      "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134947"
     },
     {
       "round": "15.",
@@ -1823,5 +1823,5 @@
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_135095"
     }
   ],
-  "updated_at": "2026-12-05T20:57:36.749795+00:00"
+  "updated_at": "2026-12-07T23:47:16.237680+00:00"
 }
