@@ -31,7 +31,7 @@ async function pick() {
   }
   const ph = team ? crest : await img(`players/${id}.webp`); if (my !== pickSeq) return; // a newer pick started meanwhile
   rows = all; ticks = new Set(rows.map(r => r.label)); origPhoto = ph; ownPhoto = team ? null : await loadOwn(id); if (my !== pickSeq) return; photo = ownPhoto && $('photoSrc').value === 'mine' ? ownPhoto : ph;
-  cfg = { name: team ? p.disp : p.name, photo, photoContain: team, allComps: !team, partners }; showPhotoBox(team); renderTicks(); applySeasons(true);
+  cfg = { name: team ? p.disp : (nameOv(id) || p.name), photo, photoContain: team, allComps: !team, partners }; showPhotoBox(team); showNameBox(team, p.name); renderTicks(); applySeasons(true);
 }
 /** Hunbasket partner logos on the LED boards: each one can be ticked off (kept in this browser). */
 function isDark(im) { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 32, 32); let sum = 0, w = 0, clear = 0; const d = x.getImageData(0, 0, 32, 32).data; for (let i = 0; i < d.length; i += 4) { const a = d[i + 3] / 255; if (a < 0.3) clear++; if (a > 0.3) { sum += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255 * a; w += a; } } return w > 0 && clear > 100 && sum / w < 0.5; } // dark AND a transparent background (a solid tile needs no halo)
@@ -50,6 +50,14 @@ function initPartners() {
 /** Own player photo (player mode): kept in THIS browser only (never uploaded anywhere, the repo is public), one per player; a switch picks the original or the uploaded one. */
 const ownKey = id => `shotflow.photo.${$('league').value}.${id}`;
 async function loadOwn(id) { try { const d = localStorage.getItem(ownKey(id)); const im = d ? await img(d) : null; $('photoSrc').value = im ? ($('photoSrc').dataset.want || 'mine') : 'orig'; return im; } catch (e) { return null; } }
+const nameKey = id => `shotflow.name.${$('league').value}.${id}`;
+function nameOv(id) { try { return localStorage.getItem(nameKey(id)) || ''; } catch (e) { return ''; } }
+function showNameBox(team, orig) { $('nameBox').hidden = team; $('nameEdit').value = team ? '' : cfg.name; $('nameEdit').dataset.orig = orig; }
+/** A player's name as shown in the graphic can be edited (foreign players: given name first); kept in this browser per league and player, the data is never changed. */
+function setName(v) { const id = $('player').value, orig = $('nameEdit').dataset.orig, nm = (v || '').trim() || orig; try { if (nm === orig) localStorage.removeItem(nameKey(id)); else localStorage.setItem(nameKey(id), nm); } catch (e) { /* storage blocked */ } cfg.name = nm; $('nameEdit').value = nm; frame(); }
+$('nameEdit').onchange = () => setName($('nameEdit').value);
+$('nameSwap').onclick = () => { const w = $('nameEdit').value.trim().split(/\s+/); if (w.length > 1) setName([w[w.length - 1], ...w.slice(0, -1)].join(' ')); };
+$('nameReset').onclick = () => setName('');
 function showPhotoBox(team) { $('photoBox').hidden = team; $('photoSrc').disabled = !ownPhoto; $('photoDel').disabled = !ownPhoto; $('photoSrc').dataset.want = ''; }
 function usePhoto() { photo = ownPhoto && $('photoSrc').value === 'mine' ? ownPhoto : origPhoto; cfg.photo = photo; frame(); }
 $('photoFile').onchange = async e => {
