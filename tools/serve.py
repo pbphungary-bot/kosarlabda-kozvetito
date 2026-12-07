@@ -195,6 +195,11 @@ def official_names(game):
         if hit and time.time() - hit['t'] < 21600: return hit['body']
         raise
 
+class Server(http.server.ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        if isinstance(sys.exc_info()[1], (ConnectionError, TimeoutError)): return  # a client that hung up is normal (2026-12-07: WinError 10053 tracebacks filled the window)
+        super().handle_error(request, client_address)
+
 class H(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         # /live?game=whun_135563&kind=full|last[&token=..] : relay of the public MKOSZ live boxscore feed (the feed server sends no CORS header,
@@ -209,11 +214,9 @@ class H(http.server.SimpleHTTPRequestHandler):
         q = urllib.parse.parse_qs(u.query); game = (q.get('game') or [''])[0]; kind = (q.get('kind') or ['full'])[0]
         if TOKEN and (q.get('token') or [''])[0] != TOKEN: return self._reply(403, b'token missing or wrong')
         if not GAME.match(game) or kind not in CACHE_TTL: return self._reply(400, b'bad request')
-        try:
-            body, gz, stale = fetch_feed(game, kind)
-            self._reply(200, body, gz if 'gzip' in (self.headers.get('Accept-Encoding') or '') else None, stale)
-        except Exception as e:
-            self._reply(502, f'upstream unreachable: {e}'.encode('utf-8', 'replace')[:300])
+        try: body, gz, stale = fetch_feed(game, kind)
+        except Exception as e: return self._reply(502, f'upstream unreachable: {e}'.encode('utf-8', 'replace')[:300])  # only the FETCH is guarded: a client that left while we answered is not "upstream unreachable"
+        self._reply(200, body, gz if 'gzip' in (self.headers.get('Accept-Encoding') or '') else None, stale)
     def do_POST(self):
         # /live-state?game=..[&token=..] with a JSON body {"state": {...}}: the builder puts a graphic on air for a game
         u = urllib.parse.urlparse(self.path)
@@ -299,14 +302,17 @@ class H(http.server.SimpleHTTPRequestHandler):
         try: self._reply(200, official_names(game), ctype='application/json; charset=utf-8')
         except Exception as e: self._reply(502, f'mkosz.hu unreachable: {e}'.encode('utf-8', 'replace')[:300])
     def _reply(self, code, body, gz=None, stale=False, ctype='text/plain; charset=utf-8'):
-        self.send_response(code)
-        self.send_header('Content-Type', ctype)
-        self.send_header('Access-Control-Allow-Origin', '*')
-        if stale: self.send_header('X-Live-Stale', '1')
-        if gz is not None: self.send_header('Content-Encoding', 'gzip'); body = gz
-        self.send_header('Content-Length', str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
+        try:
+            self.send_response(code)
+            self.send_header('Content-Type', ctype)
+            self.send_header('Access-Control-Allow-Origin', '*')
+            if stale: self.send_header('X-Live-Stale', '1')
+            if gz is not None: self.send_header('Content-Encoding', 'gzip'); body = gz
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        except (ConnectionError, TimeoutError):
+            pass  # the client (OBS, a browser, the tunnel) went away while we answered: nothing to send to, nothing to report
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()
@@ -321,4 +327,4 @@ if __name__ == '__main__':
     port = int(args[0]) if args else 8000
     H.extensions_map.update({'.wasm': 'application/wasm', '.onnx': 'application/octet-stream', '.js': 'text/javascript', '.mjs': 'text/javascript', '.otf': 'font/otf'})
     print(f'Grafika Stúdió: http://localhost:{port}/graphics/   Élő linkek: http://localhost:{port}/graphics/live.html' + ('   (token kötelező az élő lekéréshez)' if TOKEN else ''))
-    http.server.ThreadingHTTPServer((host, port), H).serve_forever()
+    Server((host, port), H).serve_forever()
