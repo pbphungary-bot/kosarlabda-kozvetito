@@ -38,6 +38,7 @@ def main():
             if n % 3 == 2:
                 path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')  # keep progress
             pl = pp[pid]
+            known = pid in out['players']  # --current: a player that is already in the file only gets the ONGOING season read again; a new one gets every season
             ent = out['players'].setdefault(pid, {'name': pl['name'], 'seasons': {}})
             rows = [r for r in pl['career'].get('regular', []) if LABEL.match(r['label']) and int(r['label'][:4]) >= 2016]  # Hunbasket has no zone data before about 2017/18
             labels = sorted({r['label'] for r in rows})
@@ -45,6 +46,8 @@ def main():
             for r in rows:
                 teams[r['label']] = r.get('team') or teams.get(r['label'])  # a season with two clubs: the later row (the club he ended it at)
             for lab in labels:
+                if cur and known and lab != cur:  # (without this the estimated / empty seasons of every player were asked again on every run: thousands of requests, hours)
+                    continue
                 if lab in ent['seasons'] and lab not in ent.get('est', []) and lab != cur:  # an estimated season is replaced as soon as real zone data exists
                     ent.setdefault('teams', {})[lab] = teams.get(lab)
                     continue
