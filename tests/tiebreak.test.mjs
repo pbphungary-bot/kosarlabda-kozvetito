@@ -61,3 +61,23 @@ test('mini table: every text of a row (rank, name, figures, results, the diagona
     assert.ok(Math.abs(y - 0.3715 * size - rowMid(r)) < 0.5 || /\.c\d\.0$/.test(el.id) && !val.geom, `${el.id}: middle ${y - 0.3715 * size} vs row ${rowMid(r)}`);
   }
 });
+
+test('Játékvezetők: the accents of the top referee line keep clear of the panel border (inner edge y 705) and the lines keep their spacing', async () => {
+  const { templateById } = await import('../graphics/js/templates.js');
+  for (const id of ['referees-men', 'referees-women']) {
+    const t = templateById(id), r = ['ref1', 'ref2', 'ref3'].map(k => t.elements.find(e => e.id === k)), size = r[0].size;
+    assert.ok(r[0].y - 0.743 * size - 0.2 * size - 2.5 >= 705 + 10, `${id}: top accents at least 10 px below the border`);
+    assert.equal(r[1].y - r[0].y, 61); assert.equal(r[2].y - r[1].y, 61);
+    assert.ok(t.elements.find(e => e.id === 'controller').y - 0.743 * 45.833 - r[2].y >= 15, `${id}: room between the last referee and the controller`);
+  }
+});
+
+test('partner logos: every studio graphic with room carries the Hunbasket · Tippmix · MKOSZ strip, and the binder fills it', async () => {
+  const { TEMPLATES } = await import('../graphics/js/templates.js'), { bindForm, bindH2H, bindNextMatch } = await import('../graphics/js/binders.js'), store = await loadStore();
+  for (const t of TEMPLATES.filter(x => ['form', 'formpair', 'h2h', 'tiebreak', 'nextmatch'].includes(x.type))) assert.ok(t.elements.some(e => e.id === 'strip'), `${t.id} has the strip`);
+  const m = store.upcoming('men')[0];
+  assert.ok(bindForm(store, 'men', ['sopron']).strip.src.startsWith('strip/'));
+  assert.ok(bindNextMatch(store, 'men', m).strip.src.startsWith('strip/'));
+  assert.ok(bindTiebreak(store, 'men', ['sopron', 'bphonved']).strip.geom.box[1] > 300, 'the strip sits below the (resized) panel');
+  assert.equal(bindH2H(store, 'men', 'sopron', 'sopron').strip.visible, false, 'no panel, no strip');
+});

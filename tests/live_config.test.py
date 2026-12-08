@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 KEY, ADMIN = 'access-key', 'owner-admin-key'
+LOGO0 = {'on': False, 'kind': 'tippmix', 'x': 1740, 'y': 70, 'w': 260}
 
 
 def free_port():
@@ -37,7 +38,7 @@ class LiveConfig(unittest.TestCase):
     def tearDown(self): self.s.stop()
 
     def test_default_is_outline_and_needs_the_access_key(self):
-        self.assertEqual(call(self.s.port, f'?token={KEY}'), (200, {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': []}))
+        self.assertEqual(call(self.s.port, f'?token={KEY}'), (200, {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': LOGO0}))
         self.assertEqual(call(self.s.port)[0], 403)
 
     def test_only_the_right_admin_key_changes_the_look(self):
@@ -45,7 +46,7 @@ class LiveConfig(unittest.TestCase):
         self.assertEqual(call(self.s.port, f'?token={KEY}&admin=wrong', {'look': 'soft'})[0], 403, 'wrong admin key')
         self.assertEqual(call(self.s.port, f'?admin={ADMIN}', {'look': 'soft'})[0], 403, 'the access key is still needed')
         self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['look'], 'outline', 'nothing changed so far')
-        self.assertEqual(call(self.s.port, f'?token={KEY}&admin={ADMIN}', {'look': 'soft'}), (200, {'look': 'soft', 'rev': 1, 'defaults': {}, 'background': 'color', 'hiddenX': []}))
+        self.assertEqual(call(self.s.port, f'?token={KEY}&admin={ADMIN}', {'look': 'soft'}), (200, {'look': 'soft', 'rev': 1, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': LOGO0}))
         self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['look'], 'soft')
 
     def test_only_known_looks(self):
@@ -96,7 +97,7 @@ class LiveConfig(unittest.TestCase):
         call(self.s.port, f'?token={KEY}&admin={ADMIN}', {'look': 'clear'}); self.s.stop()
         self.assertEqual(json.load(open(self.cfg, encoding='utf-8'))['look'], 'clear')
         self.s = Server(self.cfg)
-        self.assertEqual(call(self.s.port, f'?token={KEY}')[1], {'look': 'clear', 'rev': 1, 'defaults': {}, 'background': 'color', 'hiddenX': []})
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1], {'look': 'clear', 'rev': 1, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': LOGO0})
 
     def test_without_an_admin_key_nobody_can_change_it(self):
         self.s.stop(); self.s = Server(self.cfg, admin='')
@@ -122,6 +123,26 @@ class LauncherKey(unittest.TestCase):
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf): mod.show('https://x.example', 'tok')
         self.assertNotIn(a, buf.getvalue())
+
+
+class LogoSetting(LiveConfig):
+    def test_logo_is_off_by_default_and_only_the_admin_key_sets_it(self):
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['logo'], LOGO0)
+        body = {'logo': {'on': True, 'kind': 'trio', 'x': 960, 'y': 1000, 'w': 480}}
+        self.assertEqual(call(self.s.port, f'?token={KEY}', body)[0], 403, 'no admin key: a commentator cannot set it')
+        self.assertEqual(call(self.s.port, f'?token={KEY}&admin=wrong', body)[0], 403)
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['logo'], LOGO0, 'nothing changed')
+        st, cfg = call(self.s.port, f'?token={KEY}&admin={ADMIN}', body)
+        self.assertEqual((st, cfg['logo'], cfg['rev']), (200, body['logo'], 1))
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['logo'], body['logo'], 'everybody reads it')
+    def test_logo_fields_are_validated_merged_and_survive_a_restart(self):
+        adm = f'?token={KEY}&admin={ADMIN}'
+        self.assertEqual(call(self.s.port, adm, {'logo': 'x'})[0], 400)
+        cfg = call(self.s.port, adm, {'logo': {'on': True, 'kind': 'nope', 'x': 99999, 'w': 5}})[1]['logo']
+        self.assertEqual(cfg, {**LOGO0, 'on': True}, 'unknown kind / out-of-range numbers fall back to the defaults')
+        self.assertEqual(call(self.s.port, adm, {'logo': {'x': 300}})[1]['logo'], {**LOGO0, 'on': True, 'x': 300}, 'only the given fields change')
+        self.s.stop(); self.s = Server(self.cfg)
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['logo'], {**LOGO0, 'on': True, 'x': 300})
 
 
 if __name__ == '__main__':

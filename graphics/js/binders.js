@@ -5,7 +5,7 @@
 import { club, clubIdStrict, logoKeyFor, FORMER_LOGOS } from './clubs.js';
 import { playedPlayers, topByEff, mmss } from './live.js';
 import { miniTable } from './tiebreak.js';
-import { SOFT_FILL, TB_PANEL, tbWidth, tbHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
+import { SOFT_FILL, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey } from './data.js';
 import { projectionCtx, resultsFromStore } from './projection.js';
 import { xVisibleKeys, xStat, xRow, xHeaderGame, xPeriodLabel, xTimeLabel } from './statbuilt.js';
@@ -48,6 +48,7 @@ const field = (text, source, extra = {}) => (text === null || text === undefined
   : { text: String(text), source, ...extra });
 
 export const SRC_COLOR = '#37b3fd'; // default colour of the data-source name (FULLFIELD.INFO / HUNBASKET.HU) in the subtitle
+const trio = (lg, extra = {}) => ({ src: `strip/playercompare-${lg}`, source: 'Fix logósor (Hunbasket · Tippmix · MKOSZ)', ...extra });
 const logo = (lg, id) => ({ src: `${lg}/${id}`, source: 'Logó a "logók 26-27" PSD-ből' });
 
 // ───────────────────────── comparison ─────────────────────────
@@ -281,6 +282,7 @@ export function bindNextMatch(store, lg, m) {
     'home.logo': logo(lg, m.homeId),
     'away.logo': logo(lg, m.awayId),
     frame: { src: 'nextmatch/frame', source: 'A PSD rejtett „TOP keret” rétege (alapból ki van kapcsolva)' },
+    strip: trio(lg),
   };
 }
 
@@ -586,7 +588,7 @@ export function bindRoster(store, lg, teamId, tpl, photoIds = new Set(), numOv =
 // ───────────────────────── form (last five games) ─────────────────────────
 /** One row per team id: the last five played games (NB I/A and European), oldest left, the latest right. */
 export function bindForm(store, lg, teamIds) {
-  const v = {};
+  const v = { strip: trio(lg) };
   const src = 'Hunbasket menetrend / eredmények (idei meccsek)';
   teamIds.forEach((teamId, r) => {
     const k = `t${r}`;
@@ -621,6 +623,7 @@ export function bindH2H(store, lg, homeId, awayId, rows = H2H_PANEL.rows) {
   const src = 'Hunbasket (2020/21-től) + az idei menetrend';
   const { x, y, w, row, pad } = H2H_PANEL, n = Math.min(rows, games.length), h = pad * 2 + row * n;
   v.panel = n ? { geom: { box: [x + w / 2, y + h / 2, w, h] } } : { visible: false };
+  v.strip = n ? trio(lg, { geom: { box: trioBox(lg, x, y + h + TRIO_GAP) } }) : trio(lg, { visible: false });
   for (let r = 0; r < rows; r++) {
     const g = games[r], e = ['date', 'home', 'away', 'score'].map(k => `h${r}.${k}`);
     if (!g) { v[e[0]] = { text: '', source: 'Nincs ennyi korábbi meccs az adatokban' }; v[e[1]] = { src: '' }; v[e[2]] = { src: '' }; v[e[3]] = { text: '' }; continue; }
@@ -643,6 +646,7 @@ export function bindTiebreak(store, lg, ids) {
   const { rows } = miniTable(store.league(lg).fixtures, chosen, id => store.standing(lg, id));
   const w = tbWidth(n), h = tbHeight(n);
   v.panel = n ? { geom: { box: [x + w / 2, y + h / 2, w, h] } } : { visible: false };
+  v.strip = n ? trio(lg, { geom: { box: trioBox(lg, x, y + h + TRIO_GAP) } }) : trio(lg, { visible: false });
   const T = (text, extra = {}) => ({ text, source: SRC, ...extra });
   v['hdr.wl'] = n ? T('GY–V') : T(''); v['hdr.h2h'] = n ? T('MINI TABELLA') : T(''); v['hdr.all'] = n ? T('ÖSSZ. +/-') : T('');
   for (let j = 0; j < max; j++) v[`hc${j}.logo`] = rows[j] ? logo(lg, rows[j].id) : { src: '' };
