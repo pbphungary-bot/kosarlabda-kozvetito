@@ -71,3 +71,13 @@ test('Játékvezetők: the accents of the top referee line keep clear of the pan
     assert.ok(t.elements.find(e => e.id === 'controller').y - 0.743 * 45.833 - r[2].y >= 15, `${id}: room between the last referee and the controller`);
   }
 });
+
+test('partner logos: every studio graphic with room carries the Hunbasket · Tippmix · MKOSZ strip, and the binder fills it', async () => {
+  const { TEMPLATES } = await import('../graphics/js/templates.js'), { bindForm, bindH2H, bindNextMatch } = await import('../graphics/js/binders.js'), store = await loadStore();
+  for (const t of TEMPLATES.filter(x => ['form', 'formpair', 'h2h', 'tiebreak', 'nextmatch'].includes(x.type))) assert.ok(t.elements.some(e => e.id === 'strip'), `${t.id} has the strip`);
+  const m = store.upcoming('men')[0];
+  assert.ok(bindForm(store, 'men', ['sopron']).strip.src.startsWith('strip/'));
+  assert.ok(bindNextMatch(store, 'men', m).strip.src.startsWith('strip/'));
+  assert.ok(bindTiebreak(store, 'men', ['sopron', 'bphonved']).strip.geom.box[1] > 300, 'the strip sits below the (resized) panel');
+  assert.equal(bindH2H(store, 'men', 'sopron', 'sopron').strip.visible, false, 'no panel, no strip');
+});
