@@ -39,3 +39,25 @@ test('the binder fills one row per chosen club, shrinks the panel and never inve
   assert.equal(v['r0.c0.0'].text, '–', 'the diagonal is a dash');
   assert.equal(bindTiebreak(store, 'men', []).panel.visible, false);
 });
+
+// Layout checks (a wrong picture must fail a test, not only a wrong number): the middle line of a text = its baseline − 0.3715 × its size.
+const mid = el => el.y - 0.3715 * el.size;
+test('Keret (tábla): the jersey number keeps the middle line of the name at every number size', async () => {
+  const { rosterBuild, templateById } = await import('../graphics/js/templates.js');
+  for (const ns of [0.6, 1, 1.4, 2]) {
+    const t = rosterBuild(templateById('roster-women'), 12, '', ns), by = id => t.elements.find(e => e.id === id);
+    for (const i of [0, 5, 11]) assert.ok(Math.abs(mid(by(`r${i}.num`)) - mid(by(`r${i}.name`))) < 0.01, `row ${i}, number size ×${ns}`);
+  }
+});
+test('mini table: every text of a row (rank, name, figures, results, the diagonal dash) stands on the row\'s middle line', async () => {
+  const { TB_PANEL, templateById } = await import('../graphics/js/templates.js'), store = await loadStore();
+  const t = templateById('tiebreak-men'), v = bindTiebreak(store, 'men', ['sopron', 'bphonved', 'kaposvar']);
+  const rowMid = r => TB_PANEL.y + TB_PANEL.pad + TB_PANEL.head + TB_PANEL.row * r + TB_PANEL.row / 2;
+  for (let r = 0; r < 3; r++) for (const el of t.elements.filter(e => e.type === 'text' && e.id.startsWith(`r${r}.`))) {
+    const val = v[el.id]; if (!val || !val.text) continue;
+    if (/\.c\d\.[01]$/.test(el.id) && !/\.c\d\.0$/.test(el.id) && !val.geom) continue; // two stacked meetings: the pair is centred around the middle line instead
+    const y = val.geom?.y ?? el.y, size = el.size;
+    if (/\.c\d\.1$/.test(el.id)) continue;
+    assert.ok(Math.abs(y - 0.3715 * size - rowMid(r)) < 0.5 || /\.c\d\.0$/.test(el.id) && !val.geom, `${el.id}: middle ${y - 0.3715 * size} vs row ${rowMid(r)}`);
+  }
+});
