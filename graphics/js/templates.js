@@ -547,6 +547,43 @@ function h2hTpl(id, league) {
   return t;
 }
 
+// ───────────────────────── Egymás elleni tabella (head-to-head mini table, owner 2026-12-08) ─────────────────────────
+// Up to 6 chosen clubs: left block (order, crest, name, overall W–L, head-to-head +/-, overall +/-), then one column per chosen club with the results of the
+// row's club against it (two meetings at most: every pair meets twice). The panel's width / height follow the real number of clubs (bindTiebreak).
+export const TB_PANEL = { x: 40, y: 40, pad: 24, head: 96, row: 92, foot: 54, max: 6, colW: 142, left: { rank: 56, logo: 84, name: 236, wl: 104, h2h: 124, all: 124 } };
+export const tbWidth = n => { const L = TB_PANEL.left; return TB_PANEL.pad * 2 + L.rank + L.logo + L.name + L.wl + L.h2h + L.all + TB_PANEL.colW * n; };
+export const tbHeight = n => TB_PANEL.pad * 2 + TB_PANEL.head + TB_PANEL.row * n + TB_PANEL.foot;
+function tiebreakTpl(id, league) {
+  const { x, y, pad, head, row, foot, max, colW, left: L } = TB_PANEL, op = 0.9882, w = tbWidth(max), h = tbHeight(max), els = [panelFrame(league, x, y, w, h)];
+  const txt = (size, extra) => ({ type: 'text', group: 'Tabella', size, tracking: 25, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
+  const xs = { rank: x + pad, logo: x + pad + L.rank, name: x + pad + L.rank + L.logo, wl: x + pad + L.rank + L.logo + L.name };
+  xs.h2h = xs.wl + L.wl; xs.all = xs.h2h + L.h2h; xs.mat = xs.all + L.all;
+  const hy = y + pad + head / 2;
+  els.push(
+    txt(22, { id: 'hdr.wl', label: 'Fejléc – győzelem–vereség', x: xs.wl + L.wl / 2, y: hy + 0.3715 * 22, align: 'center', maxWidth: L.wl - 8, minScale: 0.6 }),
+    txt(22, { id: 'hdr.h2h', label: 'Fejléc – egymás elleni +/-', x: xs.h2h + L.h2h / 2, y: hy + 0.3715 * 22, align: 'center', maxWidth: L.h2h - 8, minScale: 0.6 }),
+    txt(22, { id: 'hdr.all', label: 'Fejléc – összesített +/-', x: xs.all + L.all / 2, y: hy + 0.3715 * 22, align: 'center', maxWidth: L.all - 8, minScale: 0.6 }),
+  );
+  for (let j = 0; j < max; j++) els.push({ id: `hc${j}.logo`, type: 'image', label: `${j + 1}. oszlop – logó`, group: 'Tabella', box: [xs.mat + colW * j + colW / 2, hy, 76, 68], fit: 'contain', opacity: op, logoOutline: true });
+  for (let r = 0; r < max; r++) {
+    const cy = y + pad + head + row * r + row / 2, g = `${r + 1}. sor`, base = cy;
+    els.push(
+      txt(44, { id: `r${r}.rank`, label: `${r + 1}. sor – helyezés`, group: g, x: xs.rank + L.rank / 2, y: base + 0.3715 * 44, align: 'center', maxWidth: L.rank - 4, minScale: 0.6 }),
+      { id: `r${r}.logo`, type: 'image', label: `${r + 1}. sor – logó`, group: g, box: [xs.logo + L.logo / 2, cy, 76, 68], fit: 'contain', opacity: op, logoOutline: true },
+      txt(32, { id: `r${r}.name`, label: `${r + 1}. sor – név`, group: g, x: xs.name + 6, y: base + 0.3715 * 32, align: 'left', maxWidth: L.name - 14, minScale: 0.55 }),
+      txt(34, { id: `r${r}.wl`, label: `${r + 1}. sor – győzelem–vereség`, group: g, x: xs.wl + L.wl / 2, y: base + 0.3715 * 34, align: 'center', maxWidth: L.wl - 8, minScale: 0.6 }),
+      txt(34, { id: `r${r}.h2h`, label: `${r + 1}. sor – egymás elleni +/-`, group: g, x: xs.h2h + L.h2h / 2, y: base + 0.3715 * 34, align: 'center', maxWidth: L.h2h - 8, minScale: 0.6 }),
+      txt(34, { id: `r${r}.all`, label: `${r + 1}. sor – összesített +/-`, group: g, x: xs.all + L.all / 2, y: base + 0.3715 * 34, align: 'center', maxWidth: L.all - 8, minScale: 0.6 }),
+    );
+    for (let j = 0; j < max; j++) for (let k = 0; k < 2; k++) els.push(txt(26, { id: `r${r}.c${j}.${k}`, label: `${r + 1}. sor ${j + 1}. oszlop – ${k + 1}. meccs`, group: g, x: xs.mat + colW * j + colW / 2, y: cy + (k ? 0.3715 * 26 + 17 : 0.3715 * 26 - 17), align: 'center', maxWidth: colW - 12, minScale: 0.6 }));
+  }
+  els.push(txt(24, { id: 'foot', label: 'Lábjegyzet – a döntés alapja', x: x + pad + 8, y: y + h - pad - foot / 2 + 0.3715 * 24 + 4, align: 'left', maxWidth: w - pad * 2 - 16, minScale: 0.5 }));
+  const t = base(id, league, 'tiebreak', 'Forma-panel (saját)', 'Egymás elleni tabella', { elements: els, background: null, reference: null, thumb: `templates/${id}/thumb.jpg` });
+  t.panel = { box: [x, y, x + w, y + h], alpha: 0.965 };
+  t.inner = { box: [x + 8, y + 8, x + w - 8, y + h - 8], r: 22 };
+  return t;
+}
+
 // ───────────────────────── Élő statisztika (live player insert) ─────────────────────────
 // A thin pop-up strip for timeouts / quarter breaks: the official roster photo of the chosen player, name and a few statistics from the live boxscore.
 // It must not hide the broadcaster's score bug: both versions of it sit in the bottom-right corner (measured on the owner's screenshots of the two feeds:
@@ -921,6 +958,8 @@ const TEMPLATE_LIST = [
   formTpl('formpair-women', 'women', 2),
   h2hTpl('h2h-men', 'men'),
   h2hTpl('h2h-women', 'women'),
+  tiebreakTpl('tiebreak-men', 'men'),
+  tiebreakTpl('tiebreak-women', 'women'),
   coachTpl('coach-men', 'men'),
   coachTpl('coach-women', 'women'),
   liveEntry('livestat-men', 'men'),
@@ -943,7 +982,7 @@ const TEMPLATE_LIST = [
 ];
 
 /** The order of the graphics in the studio's template list (owner 2026-11-27), the same for men and women; a type not listed here would come last. */
-export const TEMPLATE_ORDER = ['intro', 'nextmatch', 'referees', 'roster', 'rostergrid', 'comparison', 'teamstats', 'results', 'resultrows', 'schedule', 'form', 'formpair', 'h2h', 'playercompare', 'playerspecial', 'coach', 'extra', 'livestat', 'liveteam', 'liveleaders'];
+export const TEMPLATE_ORDER = ['intro', 'nextmatch', 'referees', 'roster', 'rostergrid', 'comparison', 'teamstats', 'results', 'resultrows', 'schedule', 'form', 'formpair', 'h2h', 'tiebreak', 'playercompare', 'playerspecial', 'coach', 'extra', 'livestat', 'liveteam', 'liveleaders'];
 const orderOf = t => { const i = TEMPLATE_ORDER.indexOf(t.type); return i < 0 ? TEMPLATE_ORDER.length : i; };
 export const TEMPLATES = TEMPLATE_LIST.map((t, i) => [t, i]).sort((a, b) => orderOf(a[0]) - orderOf(b[0]) || a[1] - b[1]).map(x => x[0]); // stable: the same type keeps its registry order
 
@@ -963,6 +1002,7 @@ export const TEMPLATE_TYPES = {
   schedule: 'Menetrend',
   referees: 'Játékvezetők',
   h2h: 'Egymás ellen',
+  tiebreak: 'Egymás elleni tabella',
   extra: 'Extra (MKOSZ)',
   livestat: 'Élő statisztika (játékos)',
   liveteam: 'Élő statisztika (csapat-összevetés)',
