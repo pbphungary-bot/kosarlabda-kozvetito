@@ -8,17 +8,23 @@ const st = { a: { wins: 6, losses: 4, scored: 800, conceded: 790 }, b: { wins: 6
 const g = (homeId, awayId, h, a) => ({ homeId, awayId, score: { home: h, away: a }, date: '2026-10-01' });
 const standing = id => st[id] || null;
 
-test('two teams level on wins: the head-to-head point difference decides, even against the overall difference', () => {
+test('two teams level on wins: the point difference of their meetings decides, even against the overall difference', () => {
   const fx = [g('a', 'b', 80, 70), g('b', 'a', 75, 74)]; // a: +10 -1 = +9 head to head, but b has the better overall difference
   const { rows } = miniTable(fx, ['b', 'a'], standing);
   assert.deepEqual(rows.map(r => r.id), ['a', 'b']);
-  assert.equal(rows[0].h2hDiff, 9); assert.equal(rows[0].crit, 'EGYMÁS ELLENI PONTKÜLÖNBSÉG');
+  assert.equal(rows[0].h2hDiff, 9); assert.equal(rows[0].crit, 'A MINI TABELLA PONTKÜLÖNBSÉGE');
 });
-test('three or more teams level on wins: the overall point difference decides, then the points scored', () => {
-  const fx = [g('a', 'b', 90, 60), g('b', 'c', 60, 59), g('c', 'a', 99, 50)];
+test('three teams level on wins, same wins inside the mini table: the mini table point difference decides (only games among them, not the overall one)', () => {
+  const fx = [g('a', 'b', 90, 60), g('b', 'c', 70, 60), g('c', 'a', 99, 50), g('d', 'a', 120, 40)]; // each of a, b, c has one win and one loss inside; the game against d is outside
   const { rows } = miniTable(fx, ['a', 'b', 'c'], standing);
-  assert.deepEqual(rows.map(r => r.id), ['b', 'c', 'a'].sort((x, y) => (st[y].scored - st[y].conceded) - (st[x].scored - st[x].conceded))); // b +80, a +10, c +20
-  assert.equal(rows[0].crit, 'ÖSSZESÍTETT PONTKÜLÖNBSÉG');
+  // a: +30 −49 = −19, b: −30 +10 = −20, c: +49 −10 = +39
+  assert.deepEqual(rows.map(r => r.id), ['c', 'a', 'b']); assert.deepEqual(rows.map(r => r.h2hDiff), [39, -19, -20]);
+  assert.equal(rows[0].crit, 'A MINI TABELLA PONTKÜLÖNBSÉGE');
+});
+test('wins inside the mini table come before its point difference', () => {
+  const fx = [g('b', 'a', 200, 50), g('a', 'b', 51, 50), g('a', 'c', 80, 70), g('c', 'a', 60, 61), g('b', 'c', 59, 60), g('c', 'b', 70, 69)]; // b: 1 win but +147; a: 3 wins; c: 2 wins
+  const { rows } = miniTable(fx, ['a', 'b', 'c'], standing);
+  assert.deepEqual(rows.map(r => r.id), ['a', 'c', 'b']); assert.ok(rows[2].h2hDiff > rows[0].h2hDiff, 'b has the best point difference and still comes last');
 });
 test('wins come first; level groups and a missing standing are reported', () => {
   const { rows } = miniTable([], ['a', 'd', 'zz'], standing);
@@ -32,4 +38,26 @@ test('the binder fills one row per chosen club, shrinks the panel and never inve
   assert.ok(v.panel.geom.box[2] < 1100 && v.panel.geom.box[2] > 600);
   assert.equal(v['r0.c0.0'].text, '–', 'the diagonal is a dash');
   assert.equal(bindTiebreak(store, 'men', []).panel.visible, false);
+});
+
+// Layout checks (a wrong picture must fail a test, not only a wrong number): the middle line of a text = its baseline − 0.3715 × its size.
+const mid = el => el.y - 0.3715 * el.size;
+test('Keret (tábla): the jersey number keeps the middle line of the name at every number size', async () => {
+  const { rosterBuild, templateById } = await import('../graphics/js/templates.js');
+  for (const ns of [0.6, 1, 1.4, 2]) {
+    const t = rosterBuild(templateById('roster-women'), 12, '', ns), by = id => t.elements.find(e => e.id === id);
+    for (const i of [0, 5, 11]) assert.ok(Math.abs(mid(by(`r${i}.num`)) - mid(by(`r${i}.name`))) < 0.01, `row ${i}, number size ×${ns}`);
+  }
+});
+test('mini table: every text of a row (rank, name, figures, results, the diagonal dash) stands on the row\'s middle line', async () => {
+  const { TB_PANEL, templateById } = await import('../graphics/js/templates.js'), store = await loadStore();
+  const t = templateById('tiebreak-men'), v = bindTiebreak(store, 'men', ['sopron', 'bphonved', 'kaposvar']);
+  const rowMid = r => TB_PANEL.y + TB_PANEL.pad + TB_PANEL.head + TB_PANEL.row * r + TB_PANEL.row / 2;
+  for (let r = 0; r < 3; r++) for (const el of t.elements.filter(e => e.type === 'text' && e.id.startsWith(`r${r}.`))) {
+    const val = v[el.id]; if (!val || !val.text) continue;
+    if (/\.c\d\.[01]$/.test(el.id) && !/\.c\d\.0$/.test(el.id) && !val.geom) continue; // two stacked meetings: the pair is centred around the middle line instead
+    const y = val.geom?.y ?? el.y, size = el.size;
+    if (/\.c\d\.1$/.test(el.id)) continue;
+    assert.ok(Math.abs(y - 0.3715 * size - rowMid(r)) < 0.5 || /\.c\d\.0$/.test(el.id) && !val.geom, `${el.id}: middle ${y - 0.3715 * size} vs row ${rowMid(r)}`);
+  }
 });

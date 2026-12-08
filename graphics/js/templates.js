@@ -451,7 +451,7 @@ export function rosterBuild(base, n, mask = '', ns = 1, fs = 1, off = []) {
     for (let i = 0; i < n; i++) {
       const y = g.first + i * pitch, base2 = { type: 'text', group: `${i + 1}. játékos`, y, size: sz, tracking: 25, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, caps: true };
       els.push(
-        { ...base2, id: `r${i}.num`, label: `${i + 1}. mezszám`, x: ROSTER_COLS.num, align: 'center', size: sz * ns, maxWidth: 70 * ns },
+        { ...base2, id: `r${i}.num`, label: `${i + 1}. mezszám`, x: ROSTER_COLS.num, y: y + 0.3715 * sz * (ns - 1), align: 'center', size: sz * ns, maxWidth: 70 * ns }, // a bigger / smaller number keeps the MIDDLE line of the name (the baseline moves by 0.3715 × the size difference)
         { ...base2, id: `r${i}.name`, label: `${i + 1}. név`, x: ROSTER_COLS.name, maxWidth: 420, minScale: 0.5 },
         { id: `r${i}.flag`, type: 'image', label: `${i + 1}. zászló`, group: `${i + 1}. játékos`, box: [ROSTER_COLS.flag, y - 0.3 * sz, 76, 40 * Math.min(1, k + 0.15)], fit: 'contain', opacity: op },
         { ...base2, id: `r${i}.pos`, label: `${i + 1}. poszt`, x: ROSTER_COLS.pos, align: 'center', maxWidth: 110 },
