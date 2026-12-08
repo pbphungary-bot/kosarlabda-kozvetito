@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-07T14:56:39.022658+00:00",
+  "checked_at": "2026-12-08T04:00:52.975004+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 4,
+      "added": 2,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -13,8 +13,8 @@
     {
       "source": "WBasket.hu",
       "status": "ok",
-      "candidates": 35,
-      "added": 6,
+      "candidates": 33,
+      "added": 5,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -23,8 +23,8 @@
       "source": "Hunbasket",
       "status": "ok",
       "candidates": 12,
-      "added": 1,
-      "repaired": 9,
+      "added": 0,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 29,
+      "added": 0,
+      "repaired": 30,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -100,8 +100,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 9,
+      "added": 0,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -116,8 +116,8 @@
       "candidates": 40,
       "attempted": 30,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 29,
+      "added": 0,
+      "repaired": 30,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -131,8 +131,8 @@
       "listing_pages_failed": 0,
       "candidates": 11,
       "attempted": 11,
-      "already_saved": 10,
-      "added": 0,
+      "already_saved": 9,
+      "added": 1,
       "repaired": 1,
       "article_errors": 0,
       "listing_errors": [],
@@ -196,8 +196,8 @@
       "candidates": 12,
       "attempted": 12,
       "already_saved": 11,
-      "added": 1,
-      "repaired": 0,
+      "added": 0,
+      "repaired": 1,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 12,
@@ -263,8 +263,8 @@
       "candidates": 16,
       "attempted": 16,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 12,
+      "added": 0,
+      "repaired": 13,
       "article_errors": 3,
       "listing_errors": [
         "article https://www.nkapecswomen.hu/tartalmak/Adatkezelesi-tajekoztato/: HTTPError: HTTP Error 404: Not Found",
@@ -469,8 +469,6 @@
         "wp-json:HTTPError",
         "sitemap:HTTPError",
         "sitemap:HTTPError",
-        "sitemap:TimeoutError",
-        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -551,22 +549,91 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "ok",
-      "reason": "articles_available",
-      "listing_pages_ok": 2,
-      "listing_pages_failed": 0,
-      "candidates": 29,
-      "attempted": 29,
+      "status": "partial",
+      "reason": "partial_extraction_or_listing_failure",
+      "listing_pages_ok": 1,
+      "listing_pages_failed": 1,
+      "candidates": 22,
+      "attempted": 22,
       "already_saved": 0,
-      "added": 4,
-      "repaired": 25,
+      "added": 0,
+      "repaired": 22,
       "article_errors": 0,
-      "listing_errors": [],
-      "usable_articles": 29,
+      "listing_errors": [
+        "https://tfse.hu/szakosztaly/kosarlabda-nb1-noi/: TimeoutError: The read operation timed out"
+      ],
+      "usable_articles": 22,
       "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "BB1.hu",
+      "title": "Nagy meccset nyert meg Újbudán a ZTE",
+      "summary": "A BKG otthonában szerezte meg második győzelmét a sereghajtó Nyíregyháza.",
+      "url": "https://bball1.hu/nagy-meccset-nyert-ujbudan-a-zte/",
+      "published_at": "2026-12-07T19:39:41+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Kiváló versenyhelyzet alakult ki az U18-as válogatottnál",
+      "summary": "Novemberben bő kerettel edzőtáborozott U18-as válogatottunk.",
+      "url": "https://wbasket.hu/kivalo-versenyhelyzet-alakult-ki-az-u18-as-valogatottnal/",
+      "published_at": "2026.12.07. 19:16",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Endo Plus Service-Honvéd – Kometa-KVGY Kaposvári KK",
+      "summary": "Budapest, Ludovika Aréna, kedd 18:30.",
+      "url": "https://bball1.hu/endo-plus-service-honved-kometa-kvgy-kaposvari-kk-2/",
+      "published_at": "2026-12-07T18:38:43+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Bp. Honvéd",
+        "men|Kaposvár"
+      ],
+      "league": "men"
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Január 6-án fogadja a Sopron a Benficát",
+      "summary": "A Sopron Basket a hivatalos felületein adta hírül, hogy a klub megállapodott a Benfica együttesével az Európa Kupa rájátszás párharc menetrendjéről.",
+      "url": "https://wbasket.hu/januar-6-an-fogadja-a-sopron-a-benficat/",
+      "published_at": "2026.12.07. 16:42",
+      "summary_method": "article_body",
+      "teams": [
+        "women|Sopron Basket"
+      ],
+      "league": "women"
+    },
+    {
+      "source": "Klub: Vasas Akadémia",
+      "title": "A tehetség megvan, de hiányzik a tűz",
+      "summary": "Betegségek által tizedelt kerettel két vereséget, majd egy házon belüli győzelmet könyvelhettek el a hétvégén a Vasas Akadémia serdülő/B kosárlabdázói.",
+      "url": "https://vasasbasket.hu/index.php/a-tehetseg-megvan-de-hianyzik-a-tuz/",
+      "published_at": "2026-12-07T15:12:18+00:00",
+      "summary_method": "article_body",
+      "publisher_club": "Vasas Akadémia",
+      "league": "women",
+      "teams": [
+        "women|Vasas Akadémia"
+      ]
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Heti program: két bajnoki forduló az élvonalban",
+      "summary": "A héten két bajnoki fordulót rendeznek a női élvonalban, a férfiaknál pedig keddtől szombatig minden nap lesz bajnoki találkozó.",
+      "url": "https://wbasket.hu/heti-program-ket-bajnoki-fordulo-az-elvonalban/",
+      "published_at": "2026.12.07. 14:32",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
     {
       "source": "Klub: NKA Universitas Pécs (női)",
       "title": "Studer Ágnes a HUNBASKET Fantasy heti álomcsapatában",
@@ -579,6 +646,16 @@
       "teams": [
         "women|NKA Universitas Pécs"
       ]
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Ők voltak a hétvége legjobbjai",
+      "summary": "A 10. fordulóval folytatódtak a bajnoki küzdelmek.",
+      "url": "https://wbasket.hu/ok-voltak-a-hetvege-legjobbjai-8/",
+      "published_at": "2026.12.07. 12:30",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
     },
     {
       "source": "BB1.hu",
@@ -601,6 +678,18 @@
       "teams": [
         "women|Vasas Akadémia"
       ]
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Képriport: Adventi gyertyagyújtással egybekötött nyitott nap a Darazsak Campuson",
+      "summary": "Vasárnap adventi gyertyagyújtással egybekötött nyitott napot tartott a Soproni Darazsak Sportakadémia a Darazsak Campuson, és még a Mikulás is megérkezett növendékekhez.",
+      "url": "https://wbasket.hu/kepriport-adventi-gyertyagyujtassal-egybekotott-nyitott-nap-a-darazsak-campuson/",
+      "published_at": "2026.12.07. 11:32",
+      "summary_method": "article_body",
+      "teams": [
+        "women|Sopron Basket"
+      ],
+      "league": "women"
     },
     {
       "source": "BB1.hu",
@@ -720,6 +809,32 @@
       ]
     },
     {
+      "source": "Klub: NHSZ-Szolnoki Olajbányász",
+      "title": "Tibor Mirtič piros-feketében!",
+      "summary": "Szlovén válogatott erőcsatárral erősítünk!",
+      "url": "https://olajofficial.hu/2026/12/02/tibor-mirtic-piros-feketeben/",
+      "published_at": "2026.12.07.",
+      "summary_method": "source_description",
+      "publisher_club": "NHSZ-Szolnoki Olajbányász",
+      "league": "men",
+      "teams": [
+        "men|Szolnok"
+      ]
+    },
+    {
+      "source": "Klub: NHSZ-Szolnoki Olajbányász",
+      "title": "A Levicét fogadjuk szerdán",
+      "summary": "Nyolcadik fordulójához érkezett a FIBA Europe Cup, szerdán 18 órától hazai pályán fogadjuk a legutóbbi öt szlovák bajnoki kiírás aranyérmesét, a BK Patrioti Levicét.",
+      "url": "https://olajofficial.hu/2026/12/07/a-levicet-fogadjuk-szerdan/",
+      "published_at": "2026.12.07.",
+      "summary_method": "article_body",
+      "publisher_club": "NHSZ-Szolnoki Olajbányász",
+      "league": "men",
+      "teams": [
+        "men|Szolnok"
+      ]
+    },
+    {
       "source": "Klub: DVTK HUNTHERM",
       "title": "Jegyek a DVTK HUNTHERM – NKA Pécs mérkőzésre",
       "summary": "2026. december 9., szerda 18:00 (Miskolc, DVTK Aréna) DVTK HUNTHERM – NKA Pécs",
@@ -759,19 +874,6 @@
       "published_at": "2026-12-06T07:10:30+01:00",
       "summary_method": "headline_fallback",
       "teams": []
-    },
-    {
-      "source": "Klub: NHSZ-Szolnoki Olajbányász",
-      "title": "Tibor Mirtič piros-feketében!",
-      "summary": "Szlovén válogatott erőcsatárral erősítünk!",
-      "url": "https://olajofficial.hu/2026/12/02/tibor-mirtic-piros-feketeben/",
-      "published_at": "2026.12.06.",
-      "summary_method": "source_description",
-      "publisher_club": "NHSZ-Szolnoki Olajbányász",
-      "league": "men",
-      "teams": [
-        "men|Szolnok"
-      ]
     },
     {
       "source": "Klub: BKG-PRIMA Szigetszentmiklós",
