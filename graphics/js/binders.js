@@ -644,7 +644,7 @@ export function bindTiebreak(store, lg, ids) {
   const w = tbWidth(n), h = tbHeight(n);
   v.panel = n ? { geom: { box: [x + w / 2, y + h / 2, w, h] } } : { visible: false };
   const T = (text, extra = {}) => ({ text, source: SRC, ...extra });
-  v['hdr.wl'] = n ? T('GY–V') : T(''); v['hdr.h2h'] = n ? T('EGYMÁS ELLEN') : T(''); v['hdr.all'] = n ? T('ÖSSZ. +/-') : T('');
+  v['hdr.wl'] = n ? T('GY–V') : T(''); v['hdr.h2h'] = n ? T('MINI TABELLA') : T(''); v['hdr.all'] = n ? T('ÖSSZ. +/-') : T('');
   for (let j = 0; j < max; j++) v[`hc${j}.logo`] = rows[j] ? logo(lg, rows[j].id) : { src: '' };
   const colId = rows.map(r => r.id);
   for (let r = 0; r < max; r++) {
@@ -666,7 +666,7 @@ export function bindTiebreak(store, lg, ids) {
     }
   }
   const crits = [...new Set(rows.map(r => r.crit).filter(Boolean))], footY = y + h - pad - TB_PANEL.foot / 2 + 0.3715 * 24 + 4;
-  v.foot = T(crits.length ? 'Azonos győzelemszámnál: ' + (rows.some(r => r.crit === 'EGYMÁS ELLENI PONTKÜLÖNBSÉG') && crits.length === 1 ? 'két csapatnál az egymás elleni pontkülönbség' : crits.join(' / ').toLowerCase() + ' dönt') + ' · @ = idegenben' : '@ = idegenben játszott meccs', { geom: { y: footY } });
+  v.foot = T((crits.length ? 'Azonos győzelemszámnál: ' + crits.join(' / ').toLowerCase() + ' dönt' : 'Az egymás elleni mutatók az azonos győzelemszámú csapatok mini tabelláját mutatják') + ' · @ = idegenben', { geom: { y: footY } });
   return v;
 }
 

@@ -1,6 +1,6 @@
 // Head-to-head mini table for teams of the owner's choosing (owner 2026-12-08). Pure functions, no DOM.
-// Rule (owner): teams are ordered by wins; of teams level on wins, TWO teams are decided by the point difference of their meetings
-// (head to head), THREE OR MORE by the overall point difference and then the points scored. Nothing is invented: a missing standing is flagged.
+// Rule (owner, corrected 2026-12-08): teams are ordered by wins; clubs level on wins (two or more) are decided by the point difference of THEIR MINI TABLE
+// (only the games among them), then the points scored in it. Inside the mini table the WINS come first; the point difference decides only between clubs level on mini-table wins. Nothing is invented: a missing standing is flagged.
 
 /** Games between the chosen clubs only (finished, with a score). */
 export function meetings(fixtures, ids) {
@@ -31,20 +31,16 @@ export function miniTable(fixtures, ids, standing) {
     r.h2hDiff = r.h2hFor - r.h2hAgainst;
     return r;
   });
-  const order = [...rows].sort((a, b) => b.wins - a.wins);
-  const out = [];
+  const order = [...rows].sort((a, b) => b.wins - a.wins), out = [];
   for (let i = 0; i < order.length;) {
     let j = i; while (j < order.length && order[j].wins === order[i].wins) j++;
     const grp = order.slice(i, j);
-    if (grp.length === 2) { // two teams: their own meetings (the group's two only), then overall difference, then points scored
-      const [a, b] = grp, d = (x, y) => { let s = 0; for (const g of games) { if ((g.homeId === x.id && g.awayId === y.id)) s += g.score.home - g.score.away; else if (g.homeId === y.id && g.awayId === x.id) s += g.score.away - g.score.home; } return s; };
-      const hd = d(a, b);
-      grp.sort((x, y) => (d(y, x) - d(x, y)) || (y.diff - x.diff) || (y.scored - x.scored));
-      const crit = hd !== 0 ? 'EGYMÁS ELLENI PONTKÜLÖNBSÉG' : a.diff !== b.diff ? 'ÖSSZESÍTETT PONTKÜLÖNBSÉG' : 'DOBOTT PONTOK';
-      grp.forEach(r => { r.crit = crit; });
-    } else if (grp.length > 2) { // three or more: overall difference, then points scored
-      grp.sort((x, y) => (y.diff - x.diff) || (y.scored - x.scored));
-      const crit = grp.every(r => r.diff === grp[0].diff) ? 'DOBOTT PONTOK' : 'ÖSSZESÍTETT PONTKÜLÖNBSÉG';
+    if (grp.length > 1) { // the mini table of the clubs level on wins: ONLY the games among them count (owner 2026-12-08)
+      const inGrp = new Set(grp.map(r => r.id));
+      for (const r of grp) { r.h2hW = r.h2hL = r.h2hFor = r.h2hAgainst = 0; for (const [oppId, list] of Object.entries(r.results)) { if (!inGrp.has(oppId)) continue; for (const x of list) { r.h2hFor += x.own; r.h2hAgainst += x.opp; if (x.own > x.opp) r.h2hW++; else if (x.own < x.opp) r.h2hL++; } } r.h2hDiff = r.h2hFor - r.h2hAgainst; }
+      grp.sort((x, y) => (y.h2hW - x.h2hW) || (y.h2hDiff - x.h2hDiff) || (y.h2hFor - x.h2hFor) || (y.diff - x.diff)); // wins INSIDE the mini table first; the point difference only separates clubs with the same mini-table wins (owner 2026-12-08), then points scored in it (then, our assumption, the overall difference)
+      const sameW = grp.every(r => r.h2hW === grp[0].h2hW), sameD = grp.every(r => r.h2hDiff === grp[0].h2hDiff);
+      const crit = !sameW ? 'A MINI TABELLA GYŐZELMEI (egyenlőségnél a pontkülönbsége)' : !sameD ? 'A MINI TABELLA PONTKÜLÖNBSÉGE' : grp.every(r => r.h2hFor === grp[0].h2hFor) ? 'ÖSSZESÍTETT PONTKÜLÖNBSÉG' : 'A MINI TABELLA DOBOTT PONTJAI';
       grp.forEach(r => { r.crit = crit; });
     }
     out.push(...grp); i = j;

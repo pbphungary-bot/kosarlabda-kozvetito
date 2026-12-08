@@ -8,17 +8,23 @@ const st = { a: { wins: 6, losses: 4, scored: 800, conceded: 790 }, b: { wins: 6
 const g = (homeId, awayId, h, a) => ({ homeId, awayId, score: { home: h, away: a }, date: '2026-10-01' });
 const standing = id => st[id] || null;
 
-test('two teams level on wins: the head-to-head point difference decides, even against the overall difference', () => {
+test('two teams level on wins: the point difference of their meetings decides, even against the overall difference', () => {
   const fx = [g('a', 'b', 80, 70), g('b', 'a', 75, 74)]; // a: +10 -1 = +9 head to head, but b has the better overall difference
   const { rows } = miniTable(fx, ['b', 'a'], standing);
   assert.deepEqual(rows.map(r => r.id), ['a', 'b']);
-  assert.equal(rows[0].h2hDiff, 9); assert.equal(rows[0].crit, 'EGYMÁS ELLENI PONTKÜLÖNBSÉG');
+  assert.equal(rows[0].h2hDiff, 9); assert.equal(rows[0].crit, 'A MINI TABELLA PONTKÜLÖNBSÉGE');
 });
-test('three or more teams level on wins: the overall point difference decides, then the points scored', () => {
-  const fx = [g('a', 'b', 90, 60), g('b', 'c', 60, 59), g('c', 'a', 99, 50)];
+test('three teams level on wins, same wins inside the mini table: the mini table point difference decides (only games among them, not the overall one)', () => {
+  const fx = [g('a', 'b', 90, 60), g('b', 'c', 70, 60), g('c', 'a', 99, 50), g('d', 'a', 120, 40)]; // each of a, b, c has one win and one loss inside; the game against d is outside
   const { rows } = miniTable(fx, ['a', 'b', 'c'], standing);
-  assert.deepEqual(rows.map(r => r.id), ['b', 'c', 'a'].sort((x, y) => (st[y].scored - st[y].conceded) - (st[x].scored - st[x].conceded))); // b +80, a +10, c +20
-  assert.equal(rows[0].crit, 'ÖSSZESÍTETT PONTKÜLÖNBSÉG');
+  // a: +30 −49 = −19, b: −30 +10 = −20, c: +49 −10 = +39
+  assert.deepEqual(rows.map(r => r.id), ['c', 'a', 'b']); assert.deepEqual(rows.map(r => r.h2hDiff), [39, -19, -20]);
+  assert.equal(rows[0].crit, 'A MINI TABELLA PONTKÜLÖNBSÉGE');
+});
+test('wins inside the mini table come before its point difference', () => {
+  const fx = [g('b', 'a', 200, 50), g('a', 'b', 51, 50), g('a', 'c', 80, 70), g('c', 'a', 60, 61), g('b', 'c', 59, 60), g('c', 'b', 70, 69)]; // b: 1 win but +147; a: 3 wins; c: 2 wins
+  const { rows } = miniTable(fx, ['a', 'b', 'c'], standing);
+  assert.deepEqual(rows.map(r => r.id), ['a', 'c', 'b']); assert.ok(rows[2].h2hDiff > rows[0].h2hDiff, 'b has the best point difference and still comes last');
 });
 test('wins come first; level groups and a missing standing are reported', () => {
   const { rows } = miniTable([], ['a', 'd', 'zz'], standing);

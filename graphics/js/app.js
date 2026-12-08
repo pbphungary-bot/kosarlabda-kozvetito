@@ -555,7 +555,7 @@ function renderSelection(extra = {}) {
   } else if (t.type === 'tiebreak') {
     $('selectTitle').textContent = '2. Csapatok a mini tabellához';
     const ids = tbIds(s), groups = levelGroups(store.clubs(lg).map(c => c.id), id => store.standing(lg, id)), name = id => esc(club(lg, id).short || club(lg, id).official);
-    box.innerHTML = `<small class="hint">Válassz 2–${TB_PANEL.max} csapatot (a sorrendet a győzelmek, azonos győzelemszámnál a szabály dönti el: két csapatnál az egymás elleni pontkülönbség, három vagy több csapatnál az összesített pontkülönbség, majd a dobott pontok).</small>
+    box.innerHTML = `<small class="hint">Válassz 2–${TB_PANEL.max} csapatot (a sorrendet a győzelmek adják; az azonos győzelemszámú csapatok között a mini tabella dönt – csak az egymás elleni meccseik számítanak: előbb a mini tabellabeli győzelmek, és csak ha azok is azonosak, a mini tabella pontkülönbsége –, majd a mini tabellában dobott pontok).</small>
       <div class="row2" id="tbGroups">${groups.length ? groups.map((g, i) => `<button type="button" class="ghost" data-g="${i}">Azonos győzelemszám: ${g.map(name).join(' · ')}</button>`).join(' ') : '<small class="hint">Most nincs két azonos győzelemszámú csapat a tabellán.</small>'}</div>
       <div class="chk-list" id="tbList">${store.clubs(lg).slice().sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99)).map(c => { const st = store.standing(lg, c.id), on = ids.includes(c.id); return `<label class="chk"><input type="checkbox" data-id="${c.id}" ${on ? 'checked' : ''} ${!on && ids.length >= TB_PANEL.max ? 'disabled' : ''}> ${c.rank ? c.rank + '. ' : ''}${esc(c.short || c.official)}${st ? ` (${st.wins}–${st.losses})` : ''}</label>`; }).join('')}</div>`;
     const set = list => { (s.tb ||= {}).ids = list.slice(0, TB_PANEL.max); renderSelection(); update(true); };
@@ -808,7 +808,7 @@ function autoValues() {
     for (const r of mt.rows) if (r.missing) info.notices.push({ bad: true, text: `${club(lg, r.id).short}: nincs tabella-adat, a győzelem / összesített különbség hiányzik.` });
     const left = store.league(lg).fixtures.filter(g => !g.score && g.homeId && g.awayId && ids.includes(g.homeId) && ids.includes(g.awayId)).length;
     if (left) info.notices.push({ text: `A kiválasztott csapatok között még ${left} meccs hátravan: a mini tabella nem végleges.` });
-    if (mt.rows.some(r => r.crit)) info.notices.push({ text: 'Az azonos győzelemszámú csapatokat a szabály rendezi (két csapat: egymás elleni pontkülönbség; három vagy több: összesített pontkülönbség, majd dobott pontok). Azonos számú győzelem és teljesen azonos mutatók esetén a sorrend kézzel egyeztetendő.' });
+    if (mt.rows.some(r => r.crit)) info.notices.push({ text: 'Az azonos győzelemszámú csapatokat a szabály rendezi (a mini tabellabeli győzelmek, azonos győzelemnél a mini tabella pontkülönbsége, majd a mini tabellában dobott pontok; teljesen azonos mutatóknál az összesített pontkülönbség). Ha a mini tabella nem teljes (hátralévő egymás elleni meccsek), a sorrend még változhat.' });
   } else if (t.type === 'extra') {
     v = {};
     for (const [id, k] of [['frameA', 'A'], ['frameB', 'B']]) {
