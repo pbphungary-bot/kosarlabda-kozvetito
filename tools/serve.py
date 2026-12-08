@@ -46,11 +46,20 @@ BACKGROUNDS = ('color', 'bw')
 def clean_keys(v):
     """A list of at most 120 short statistic keys (the advanced-stats rows the owner switched off); anything else is dropped."""
     return sorted({k for k in v if isinstance(k, str) and KEY.match(k)})[:120] if isinstance(v, list) else []
-_config = {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': []}  # hiddenX: advanced-stat rows the owner switched off for everybody (owner 2026-12-02)
+# The partner logo on every live graphic (owner 2026-12-08): ONE global setting, only the admin key changes it (the commentators cannot touch it). x / y = the middle of the logo in the 1920x1080 picture, w = its width in px.
+LOGO_KINDS = ('tippmix', 'trio')
+LOGO0 = {'on': False, 'kind': 'tippmix', 'x': 1740, 'y': 70, 'w': 260}
+def clean_logo(v):
+    """A valid logo setting: unknown / out-of-range fields fall back to the defaults (a logo off, Tippmix only, top right)."""
+    v = v if isinstance(v, dict) else {}
+    def num(k, lo, hi):
+        x = v.get(k, LOGO0[k]); return int(x) if isinstance(x, (int, float)) and not isinstance(x, bool) and lo <= x <= hi else LOGO0[k]
+    return {'on': v.get('on') is True, 'kind': v['kind'] if v.get('kind') in LOGO_KINDS else LOGO0['kind'], 'x': num('x', 0, 1920), 'y': num('y', 0, 1080), 'w': num('w', 40, 1200)}
+_config = {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': dict(LOGO0)}  # hiddenX: advanced-stat rows the owner switched off for everybody (owner 2026-12-02)
 _clock = threading.Lock()
 try:
     _c = json.load(open(CONFIG_FILE, encoding='utf-8'))
-    _config = {'look': _c['look'] if _c.get('look') in LOOKS else 'outline', 'rev': int(_c.get('rev', 0)), 'defaults': clean_defaults(_c.get('defaults')), 'background': _c['background'] if _c.get('background') in BACKGROUNDS else 'color', 'hiddenX': clean_keys(_c.get('hiddenX'))}
+    _config = {'look': _c['look'] if _c.get('look') in LOOKS else 'outline', 'rev': int(_c.get('rev', 0)), 'defaults': clean_defaults(_c.get('defaults')), 'background': _c['background'] if _c.get('background') in BACKGROUNDS else 'color', 'hiddenX': clean_keys(_c.get('hiddenX')), 'logo': clean_logo(_c.get('logo'))}
 except Exception: pass
 
 def is_admin(key):
@@ -87,6 +96,14 @@ def set_hidden_x(keys):
     new = clean_keys(keys)
     with _clock:
         if new != _config['hiddenX']: _config['hiddenX'] = new; _config['rev'] += 1; _save_config()
+        return dict(_config)
+
+def set_logo(logo):
+    """Stores the global partner logo (the fields given replace the stored ones). Returns the new config, or None when the value is not an object."""
+    if not isinstance(logo, dict): return None
+    with _clock:
+        new = clean_logo({**_config['logo'], **logo})
+        if new != _config['logo']: _config['logo'] = new; _config['rev'] += 1; _save_config()
         return dict(_config)
 
 def set_defaults(defaults):
@@ -269,7 +286,7 @@ class H(http.server.SimpleHTTPRequestHandler):
             body = json.loads(self.rfile.read(n).decode('utf-8'))
             if not isinstance(body, dict): return self._reply(400, b'bad json')
         except Exception: return self._reply(400, b'bad json')
-        if not any(k in body for k in ('look', 'defaults', 'background', 'hiddenX')): return self._reply(400, b'nothing to set')
+        if not any(k in body for k in ('look', 'defaults', 'background', 'hiddenX', 'logo')): return self._reply(400, b'nothing to set')
         cfg = None
         if 'look' in body:
             cfg = set_look(body['look'])
@@ -280,6 +297,9 @@ class H(http.server.SimpleHTTPRequestHandler):
         if 'hiddenX' in body:
             cfg = set_hidden_x(body['hiddenX'])
             if cfg is None: return self._reply(400, b'bad hiddenX')
+        if 'logo' in body:
+            cfg = set_logo(body['logo'])
+            if cfg is None: return self._reply(400, b'bad logo')
         if 'defaults' in body:
             cfg = set_defaults(body['defaults'])
             if cfg is None: return self._reply(400, b'bad defaults')

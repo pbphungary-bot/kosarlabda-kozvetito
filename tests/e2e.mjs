@@ -1892,6 +1892,27 @@ try {
     assert.deepEqual((await cfg()).hiddenX, [], 'switched back on'); await cctx.close(); await ctx.close();
   });
 
+  await check('Live graphics: the owner\'s partner logo (admin only) is drawn on the overlay at the chosen place; a commentator cannot set it', async () => {
+    const fx = readFileSync(path.join(ROOT, 'tests/fixtures/statbuilt/game.json'), 'utf8'), feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
+    const ctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1500 } }));
+    await ctx.route(u => u.pathname === '/stat', route => route.fulfill({ status: 200, contentType: 'application/json', body: fx })); await ctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const cfg = () => ctx.request.get(`${URL}/live-config`).then(r => r.json());
+    assert.equal((await ctx.request.post(`${URL}/live-config`, { data: { logo: { on: true } } })).status(), 403, 'a commentator cannot set the logo');
+    const cp = await ctx.newPage(); await cp.goto(`${URL}/graphics/live.html`); await cp.waitForSelector('#defaultsBox', { state: 'attached' });
+    assert.equal(await cp.locator('#logoOn').count(), 0, 'the commentators\' page has no logo controls');
+    const ap = await ctx.newPage(); await ap.goto(`${URL}/graphics/live.html?admin=e2e-admin-key`); await ap.waitForSelector('#logoOn');
+    await ap.fill('#logoX', '960'); await ap.dispatchEvent('#logoX', 'change'); await ap.fill('#logoY', '1000'); await ap.dispatchEvent('#logoY', 'change'); await ap.fill('#logoW', '300'); await ap.dispatchEvent('#logoW', 'change'); await ap.check('#logoOn');
+    for (let i = 0; i < 40 && !((await cfg()).logo.on && (await cfg()).logo.w === 300 && (await cfg()).logo.x === 960); i++) await new Promise(r => setTimeout(r, 250));
+    assert.deepEqual(await cfg().then(c => c.logo), { on: true, kind: 'tippmix', x: 960, y: 1000, w: 300 });
+    const ov = await ctx.newPage(); await ov.goto(`${URL}/graphics/overlay.html?game=hun_134875&g=livex&xStats=efg&refresh=2`);
+    await ov.waitForFunction(() => window.__overlay?.draws() > 0 && window.__overlay.drawn().endsWith('|logo'), null, { timeout: 30000 });
+    const alpha = () => ov.evaluate(() => { const d = document.getElementById('c').getContext('2d').getImageData(900, 975, 120, 50).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 60) n++; return n; });
+    assert.ok(await alpha() > 300, 'the logo is drawn where the owner put it');
+    await ap.uncheck('#logoOn'); for (let i = 0; i < 40 && (await cfg()).logo.on; i++) await new Promise(r => setTimeout(r, 250));
+    await ov.waitForFunction(() => !window.__overlay.drawn().endsWith('|logo'), null, { timeout: 30000 });
+    assert.equal(await alpha(), 0, 'switched off: nothing is drawn there'); await ctx.close();
+  });
+
   await check('Advanced stats: a finished game can be replayed at a minute (link &at=), a live link is never replayed', async () => {
     const live = JSON.parse(readFileSync(path.join(ROOT, 'tests/fixtures/statbuilt/game.json'), 'utf8'));
     const ev = (per, clock, side, kind, pts = 0) => ({ per, clock, side, kind, pts });
