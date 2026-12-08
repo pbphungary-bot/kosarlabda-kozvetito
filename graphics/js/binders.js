@@ -660,7 +660,7 @@ export function bindTiebreak(store, lg, ids) {
     v[`r${r}.h2h`] = T(`${R.h2hW}–${R.h2hL}  (${sgn(R.h2hDiff)})`, { source: 'A kiválasztott csapatok egymás elleni meccsei' });
     v[`r${r}.all`] = R.missing ? T('–', { missing: true, source: 'Nincs tabella-adat ehhez a csapathoz' }) : T(sgn(R.diff), { color: R.diff > 0 ? WIN : R.diff < 0 ? RED : WHITE_TXT });
     for (let j = 0; j < n; j++) {
-      if (j === r) { v[`r${r}.c${j}.0`] = T('–', { color: '#8d95a3', source: '' }); continue; }
+      if (j === r) { v[`r${r}.c${j}.0`] = T('–', { color: '#8d95a3', source: '', geom: { y: y + pad + head + row * r + row / 2 + 0.3715 * 26 } }); continue; } // the dash of the diagonal stands in the middle of the cell
       const res = (R.results[colId[j]] || []).slice(0, 2), cy = y + pad + head + row * r + row / 2; // one meeting only: it stands in the middle of the cell
       res.forEach((g, k) => { v[`r${r}.c${j}.${k}`] = T(`${g.home ? '' : '@ '}${g.own}–${g.opp}`, { color: g.own > g.opp ? WIN : g.own < g.opp ? RED : WHITE_TXT, source: `${SRC} – ${g.home ? 'hazai' : 'idegenbeli (@)'}${g.date ? ', ' + g.date : ''}`, ...(res.length === 1 ? { geom: { y: cy + 0.3715 * 26 } } : {}) }); });
     }
