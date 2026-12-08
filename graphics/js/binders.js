@@ -4,7 +4,8 @@
 // until the operator types an override.
 import { club, clubIdStrict, logoKeyFor, FORMER_LOGOS } from './clubs.js';
 import { playedPlayers, topByEff, mmss } from './live.js';
-import { SOFT_FILL, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
+import { miniTable } from './tiebreak.js';
+import { SOFT_FILL, TB_PANEL, tbWidth, tbHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey } from './data.js';
 import { projectionCtx, resultsFromStore } from './projection.js';
 import { xVisibleKeys, xStat, xRow, xHeaderGame, xPeriodLabel, xTimeLabel } from './statbuilt.js';
@@ -630,6 +631,42 @@ export function bindH2H(store, lg, homeId, awayId, rows = H2H_PANEL.rows) {
     v[e[1]] = h2hLogo(lg, g.homeId, g.date); v[e[2]] = h2hLogo(lg, g.awayId, g.date);
     v[e[3]] = { text: `${g.home}–${g.away}`, color: own > opp ? WIN : own < opp ? RED : WHITE_TXT, source: `${src} – ${own > opp ? 'a mérkőzés hazai csapatának győzelme' : own < opp ? 'a mérkőzés hazai csapatának veresége' : 'döntetlen'}` };
   }
+  return v;
+}
+
+// ───────────────────────── head-to-head mini table (Egymás elleni tabella) ─────────────────────────
+const sgn = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+/** The mini table of the chosen clubs (2–6): order by wins, ties by the owner's rule (see tiebreak.js). Returns the values; `info` carries the table for the notices. */
+export function bindTiebreak(store, lg, ids) {
+  const v = {}, { x, y, pad, head, row, max } = TB_PANEL, chosen = [...new Set(ids || [])].filter(Boolean).slice(0, max), n = chosen.length;
+  const SRC = 'Hunbasket tabella + az idei menetrend (lejátszott meccsek)';
+  const { rows } = miniTable(store.league(lg).fixtures, chosen, id => store.standing(lg, id));
+  const w = tbWidth(n), h = tbHeight(n);
+  v.panel = n ? { geom: { box: [x + w / 2, y + h / 2, w, h] } } : { visible: false };
+  const T = (text, extra = {}) => ({ text, source: SRC, ...extra });
+  v['hdr.wl'] = n ? T('GY–V') : T(''); v['hdr.h2h'] = n ? T('EGYMÁS ELLEN') : T(''); v['hdr.all'] = n ? T('ÖSSZ. +/-') : T('');
+  for (let j = 0; j < max; j++) v[`hc${j}.logo`] = rows[j] ? logo(lg, rows[j].id) : { src: '' };
+  const colId = rows.map(r => r.id);
+  for (let r = 0; r < max; r++) {
+    const R = rows[r];
+    for (const k of ['rank', 'name', 'wl', 'h2h', 'all']) v[`r${r}.${k}`] = T('');
+    v[`r${r}.logo`] = R ? logo(lg, R.id) : { src: '' };
+    for (let j = 0; j < max; j++) for (let k = 0; k < 2; k++) v[`r${r}.c${j}.${k}`] = T('');
+    if (!R) continue;
+    const c = club(lg, R.id);
+    v[`r${r}.rank`] = T(String(r + 1), { source: 'A mini tabella sorrendje (győzelem, majd a döntő szabály)' });
+    v[`r${r}.name`] = T((c.short || c.official || R.id).toUpperCase());
+    v[`r${r}.wl`] = R.missing ? T('–', { source: 'Nincs tabella-adat ehhez a csapathoz', missing: true }) : T(`${R.wins}–${R.losses}`);
+    v[`r${r}.h2h`] = T(`${R.h2hW}–${R.h2hL}  (${sgn(R.h2hDiff)})`, { source: 'A kiválasztott csapatok egymás elleni meccsei' });
+    v[`r${r}.all`] = R.missing ? T('–', { missing: true, source: 'Nincs tabella-adat ehhez a csapathoz' }) : T(sgn(R.diff), { color: R.diff > 0 ? WIN : R.diff < 0 ? RED : WHITE_TXT });
+    for (let j = 0; j < n; j++) {
+      if (j === r) { v[`r${r}.c${j}.0`] = T('–', { color: '#8d95a3', source: '' }); continue; }
+      const res = (R.results[colId[j]] || []).slice(0, 2), cy = y + pad + head + row * r + row / 2; // one meeting only: it stands in the middle of the cell
+      res.forEach((g, k) => { v[`r${r}.c${j}.${k}`] = T(`${g.home ? '' : '@ '}${g.own}–${g.opp}`, { color: g.own > g.opp ? WIN : g.own < g.opp ? RED : WHITE_TXT, source: `${SRC} – ${g.home ? 'hazai' : 'idegenbeli (@)'}${g.date ? ', ' + g.date : ''}`, ...(res.length === 1 ? { geom: { y: cy + 0.3715 * 26 } } : {}) }); });
+    }
+  }
+  const crits = [...new Set(rows.map(r => r.crit).filter(Boolean))], footY = y + h - pad - TB_PANEL.foot / 2 + 0.3715 * 24 + 4;
+  v.foot = T(crits.length ? 'Azonos győzelemszámnál: ' + (rows.some(r => r.crit === 'EGYMÁS ELLENI PONTKÜLÖNBSÉG') && crits.length === 1 ? 'két csapatnál az egymás elleni pontkülönbség' : crits.join(' / ').toLowerCase() + ' dönt') + ' · @ = idegenben' : '@ = idegenben játszott meccs', { geom: { y: footY } });
   return v;
 }
 

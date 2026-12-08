@@ -1,14 +1,15 @@
+import { levelGroups, miniTable } from './tiebreak.js';
 import { loadDashboard, LEAGUES, SOURCES, gameKey } from './data.js';
 import { readFile } from './xlsx.js';
 import * as LAY from './layout.js';
 import { importWorkbook, detectLeague, clubLabel, parseEredmenyekText, compKey } from './importer.js';
 import { club, CLUBS, clubIdStrict, FORMER_LOGOS } from './clubs.js';
-import { TEMPLATES, TEMPLATE_TYPES, templateById, rosterBuild, psBuild, psNormalize, rosterDims, STAT_ROWS, PC_BUILDERS, pcRowKeys, LIVE_BUILDERS, TEAMSTATS_BUILDERS, TEAMSTATS_MAX, LIVE_TEAM_BUILDERS, TEAM_LOOKS, TEAM_LOOK_LABELS, TEAM_LOOK_DEFAULT_KEY, storedTeamLook, teamLook, LIVE_LEADER_BUILDERS, LIVE_TEAM_STATS, liveTeamKeys, LIVE_VARIANTS, LIVE_STATS, liveKeys, liveVariant, LIVE_CORNERS, liveCorner, BUG, bugSizeOf, COACH_LOOKS, coachLook } from './templates.js';
+import { TB_PANEL, TEMPLATES, TEMPLATE_TYPES, templateById, rosterBuild, psBuild, psNormalize, rosterDims, STAT_ROWS, PC_BUILDERS, pcRowKeys, LIVE_BUILDERS, TEAMSTATS_BUILDERS, TEAMSTATS_MAX, LIVE_TEAM_BUILDERS, TEAM_LOOKS, TEAM_LOOK_LABELS, TEAM_LOOK_DEFAULT_KEY, storedTeamLook, teamLook, LIVE_LEADER_BUILDERS, LIVE_TEAM_STATS, liveTeamKeys, LIVE_VARIANTS, LIVE_STATS, liveKeys, liveVariant, LIVE_CORNERS, liveCorner, BUG, bugSizeOf, COACH_LOOKS, coachLook } from './templates.js';
 import { render, loadFonts, measure, logoOutlines } from './engine.js';
 import { createPanels } from './panels.js';
 import { PACKAGE_ITEMS, fileNameFor, zipName, readmeText, buildZip } from './package.js';
 import {
-  bindComparison, bindPlayerCompare, bindPlayerSpecial, bindRoster, rosterPlayers, isForeign, bindForm, bindH2H, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
+  bindComparison, bindPlayerCompare, bindPlayerSpecial, bindRoster, rosterPlayers, isForeign, bindForm, bindH2H, bindTiebreak, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
   , PHOTO_OUTLINE_MAX, photoOutlineSize
 } from './binders.js';
 import { decodeFeed, parseGame, gameCode, feedUrl, feedProblem, applyOfficialNames, needsOfficialNames } from './live.js';
@@ -471,7 +472,7 @@ const MATCH_TYPES = ['intro', 'comparison', 'playercompare', 'nextmatch', 'formp
 function renderPickBar() {
   const t = tpl(), s = sel(), lg = state.league, bar = $('pickBar');
   if (!bar) return;
-  const isRef = t.type === 'referees', usesMatch = MATCH_TYPES.includes(t.type), usesTeam = !usesMatch && !isLiveType(t.type) && t.type !== 'extra';
+  const isRef = t.type === 'referees', usesMatch = MATCH_TYPES.includes(t.type), usesTeam = !usesMatch && !isLiveType(t.type) && t.type !== 'extra' && t.type !== 'tiebreak';
   const showPast = !!s.showPast;
   const hasRefs = m => !!store.matchStaff(lg, m)?.referees?.length;
   let games = showPast ? store.league(lg).fixtures : store.upcoming(lg);
@@ -509,6 +510,13 @@ function renderPickBar() {
 
 window.addEventListener('resize', () => { const st = $('topStack'); if (st) document.documentElement.style.setProperty('--top-h', st.offsetHeight + 'px'); });
 
+/** The clubs of the head-to-head mini table: the owner's ticks, else the first group of clubs level on wins (the best one), else the top two of the table. */
+function tbIds(s) {
+  const lg = state.league, have = (s.tb?.ids || []).filter(id => store.clubs(lg).some(c => c.id === id));
+  if (s.tb?.ids) return have;
+  const all = store.clubs(lg).filter(c => c.rank).sort((a, b) => a.rank - b.rank).map(c => c.id), g = levelGroups(all, id => store.standing(lg, id))[0];
+  return (g || all.slice(0, 2)).slice(0, TB_PANEL.max);
+}
 function renderSelection(extra = {}) {
   renderPickBar();
   const t = tpl(), s = sel(), lg = state.league;
@@ -544,6 +552,15 @@ function renderSelection(extra = {}) {
     box.innerHTML = livePanelHtml(s);
     wireLivePanel(s);
     liveTimer();
+  } else if (t.type === 'tiebreak') {
+    $('selectTitle').textContent = '2. Csapatok a mini tabellához';
+    const ids = tbIds(s), groups = levelGroups(store.clubs(lg).map(c => c.id), id => store.standing(lg, id)), name = id => esc(club(lg, id).short || club(lg, id).official);
+    box.innerHTML = `<small class="hint">Válassz 2–${TB_PANEL.max} csapatot (a sorrendet a győzelmek, azonos győzelemszámnál a szabály dönti el: két csapatnál az egymás elleni pontkülönbség, három vagy több csapatnál az összesített pontkülönbség, majd a dobott pontok).</small>
+      <div class="row2" id="tbGroups">${groups.length ? groups.map((g, i) => `<button type="button" class="ghost" data-g="${i}">Azonos győzelemszám: ${g.map(name).join(' · ')}</button>`).join(' ') : '<small class="hint">Most nincs két azonos győzelemszámú csapat a tabellán.</small>'}</div>
+      <div class="chk-list" id="tbList">${store.clubs(lg).slice().sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99)).map(c => { const st = store.standing(lg, c.id), on = ids.includes(c.id); return `<label class="chk"><input type="checkbox" data-id="${c.id}" ${on ? 'checked' : ''} ${!on && ids.length >= TB_PANEL.max ? 'disabled' : ''}> ${c.rank ? c.rank + '. ' : ''}${esc(c.short || c.official)}${st ? ` (${st.wins}–${st.losses})` : ''}</label>`; }).join('')}</div>`;
+    const set = list => { (s.tb ||= {}).ids = list.slice(0, TB_PANEL.max); renderSelection(); update(true); };
+    $('tbList').onchange = e => { const id = e.target.dataset.id; if (!id) return; set(e.target.checked ? [...ids, id] : ids.filter(x => x !== id)); };
+    $('tbGroups').onclick = e => { const g = e.target.dataset.g; if (g !== undefined) set(groups[+g]); };
   } else if (t.type === 'extra') {
     $('selectTitle').textContent = '2. Képek és keretek';
     box.innerHTML = extraPanelHtml(s);
@@ -784,6 +801,14 @@ function autoValues() {
       info.notices.push({ text: `Élő adat – ${g.teams.home.short} ${g.score.home}–${g.score.away} ${g.teams.away.short}, frissítve: ${live.fetchedAt}. A hírcsatorna kb. 5 másodpercenként frissül; a „Betöltés” gomb vagy az automatikus frissítés hozza az újat.` });
       if (v.photo && v.photo.src === 'photo/none') info.notices.push({ text: 'Ehhez a játékoshoz nincs letöltött hivatalos fotó: a Hunbasket szürke helyőrzője jelenik meg.' });
     }
+  } else if (t.type === 'tiebreak') {
+    const ids = tbIds(s); v = bindTiebreak(store, lg, ids);
+    const mt = miniTable(store.league(lg).fixtures, ids, id => store.standing(lg, id));
+    if (ids.length < 2) info.notices.push({ text: 'Válassz legalább két csapatot a mini tabellához.' });
+    for (const r of mt.rows) if (r.missing) info.notices.push({ bad: true, text: `${club(lg, r.id).short}: nincs tabella-adat, a győzelem / összesített különbség hiányzik.` });
+    const left = store.league(lg).fixtures.filter(g => !g.score && g.homeId && g.awayId && ids.includes(g.homeId) && ids.includes(g.awayId)).length;
+    if (left) info.notices.push({ text: `A kiválasztott csapatok között még ${left} meccs hátravan: a mini tabella nem végleges.` });
+    if (mt.rows.some(r => r.crit)) info.notices.push({ text: 'Az azonos győzelemszámú csapatokat a szabály rendezi (két csapat: egymás elleni pontkülönbség; három vagy több: összesített pontkülönbség, majd dobott pontok). Azonos számú győzelem és teljesen azonos mutatók esetén a sorrend kézzel egyeztetendő.' });
   } else if (t.type === 'extra') {
     v = {};
     for (const [id, k] of [['frameA', 'A'], ['frameB', 'B']]) {
@@ -955,6 +980,8 @@ function fileName(values) {
   if (t.type === 'intro' || t.type === 'comparison' || t.type === 'playercompare' || t.type === 'referees' || t.type === 'nextmatch' || t.type === 'formpair' || t.type === 'h2h') {
     const m = currentMatch();
     who = m ? `${club(lg, m.homeId)?.short}-${club(lg, m.awayId)?.short}` : 'meccs';
+  } else if (t.type === 'tiebreak') {
+    who = tbIds(s).map(id => club(lg, id)?.short).join('-') || 'csapatok';
   } else if (t.type === 'liveteam' || t.type === 'liveleaders') {
     who = live.game ? `${live.game.teams.home.short}-${live.game.teams.away.short}` : 'meccs';
   } else if (t.type === 'livestat') {
