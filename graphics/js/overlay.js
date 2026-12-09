@@ -6,7 +6,7 @@ import { loadFonts, render, logoOutlines } from './engine.js';
 import { CLUBS, clubIdStrict } from './clubs.js';
 import { parseGame, decodeFeed, feedProblem, applyOfficialNames, needsOfficialNames, nextAutoPlayer } from './live.js';
 import { templateById, LIVE_BUILDERS, LIVE_TEAM_BUILDERS, LIVE_LEADER_BUILDERS, liveKeys, liveTeamKeys, liveCorner, bugSizeOf, liveXTpl, liveStartTemplate, liveCourtTemplate, courtNameSize, courtFitPlace, liveScoreTemplate } from './templates.js';
-import { bindLiveStat, bindLiveTeam, bindLiveLeaders, bindLiveX, bindLiveStart, bindLiveCourt, courtLongestName, bindLiveScore } from './binders.js';
+import { bindLiveStat, bindLiveTeam, bindLiveLeaders, bindLiveX, bindLiveStart, bindLiveCourt, courtLongestName, bindLiveScore, startPoints } from './binders.js';
 import { X_STATS, xVisibleKeys, xGameFor } from './statbuilt.js';
 import { parseOverlay, normOnAir, withDefaults } from './overlay-params.js';
 import { imageUrl } from './image-urls.js';
@@ -51,7 +51,7 @@ async function ensureImages(t, values) {
 
 /** The template for this link: the ticked statistics decide its geometry, as in the studio. */
 function buildTemplate(game) {
-  if (onAir.graphic === 'livestart') { const h0 = game.teams.home, id0 = clubIdStrict(P.league, h0.short) || clubIdStrict(P.league, h0.name); startSize = id0 ? bugSizeOf(P.league, id0) : 'large'; return liveStartTemplate(P.league, startSize); } // Kezdő 5: placed like the player insert (the host club decides the score bug)
+  if (onAir.graphic === 'livestart') { const h0 = game.teams.home, id0 = clubIdStrict(P.league, h0.short) || clubIdStrict(P.league, h0.name); startSize = id0 ? bugSizeOf(P.league, id0) : 'large'; return liveStartTemplate(P.league, startSize, startPoints(game, withDefaults(onAir.live, globalDefaults))); } // Kezdő 5: placed like the player insert (the host club decides the score bug)
   if (onAir.graphic === 'livescore') return liveScoreTemplate(P.league, { mode: onAir.live.scoreMode }); // the small score bug's place (no clock)
   if (onAir.graphic === 'livecourt') { const o = onAir.live; return liveCourtTemplate(P.league, { mode: o.courtMode, scale: o.courtScale, logos: o.courtLogos, nameSize: courtNameSize(courtLongestName(store, P.league, game, o), o.courtScale?.name) }); }
   const t = templateById(`${onAir.graphic}-${P.league}`), L = withDefaults(onAir.live, globalDefaults);
