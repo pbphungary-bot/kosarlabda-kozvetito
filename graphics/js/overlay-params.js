@@ -99,6 +99,10 @@ export function normOnAir(raw) {
   if (r.leaderShadowOn === false) live.leaderShadowOn = false;
   const px = (v, max) => (v !== undefined && v !== null && v !== '' && Number.isFinite(Number(v)) ? Math.min(max, Math.max(0, Number(v))) : undefined);
   if (px(r.leaderOutlineSize, 12) !== undefined) live.leaderOutlineSize = px(r.leaderOutlineSize, 12); // outline thickness of the photos, 0–12 px
+  if (r.startOutlineOn === true) live.startOutlineOn = true; // Kezdő 5: outline around the photos (off by default) and the size of all photos (percent)
+  if (px(r.startOutlineSize, 12) !== undefined) live.startOutlineSize = px(r.startOutlineSize, 12);
+  { const c = hex(r.startOutlineColor); if (c) live.startOutlineColor = c; }
+  if (px(r.startPhotoScale, 160) !== undefined && Number(r.startPhotoScale) >= 100) live.startPhotoScale = Math.round(px(r.startPhotoScale, 160));
   if (r.statOutlineOn === true) live.statOutlineOn = true; // single-player graphic: outline around the picture (off by default)
   if (px(r.statOutlineSize, 12) !== undefined) live.statOutlineSize = px(r.statOutlineSize, 12);
   { const c = hex(r.statOutlineColor); if (c) live.statOutlineColor = c; }

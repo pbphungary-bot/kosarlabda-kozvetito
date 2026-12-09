@@ -6,7 +6,7 @@ import { club, clubIdStrict, logoKeyFor, FORMER_LOGOS } from './clubs.js';
 import { playedPlayers, topByEff, mmss } from './live.js';
 import { startersOf } from './lineup.js';
 import { miniTable } from './tiebreak.js';
-import { SOFT_FILL, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, START_POS, liveStartTextWidth, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
+import { SOFT_FILL, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, LS, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey } from './data.js';
 import { projectionCtx, resultsFromStore } from './projection.js';
 import { xVisibleKeys, xStat, xRow, xHeaderGame, xPeriodLabel, xTimeLabel } from './statbuilt.js';
@@ -740,6 +740,7 @@ const START_NAME_SIZE = 30, START_CHAR_EM = 0.42; // surname size: ONE size for 
 export function bindLiveStart(store, lg, game, sel = {}, photoIds = new Set(), size = 'large') {
   const v = {}, src = LIVE_SRC + (sel.fetchedAt ? ` – frissítve: ${sel.fetchedAt}` : '');
   if (!game) return v;
+  const kPct = startPhotoScale(sel.startPhotoScale), outlineOn = sel.startOutlineOn === true && photoOutlineSize(sel.startOutlineSize) > 0, outlineSize = photoOutlineSize(sel.startOutlineSize), outlineColor = normHex(sel.startOutlineColor) || '#ffffff';
   const names = {}, sides = [['home', 'h'], ['away', 'a']];
   for (const [side] of sides) names[side] = liveStarters(store, lg, game, side, sel.startOrder?.[side]);
   const nameOf = (side, p) => { const r = rosterEntry(store, lg, names[side].teamId, p); return { r, text: parseName(r ? r.name : p.name).surname.toLocaleUpperCase('hu') }; };
@@ -748,16 +749,19 @@ export function bindLiveStart(store, lg, game, sel = {}, photoIds = new Set(), s
   for (const [side, tag] of sides) {
     const { teamId, list } = names[side];
     v[tag === 'h' ? 'logoH' : 'logoA'] = teamId ? logo(lg, teamId) : { src: '', source: 'A klub logója nem található' };
+    v[tag === 'h' ? 'teamH' : 'teamA'] = { text: (teamId ? (club(lg, teamId).short || game.teams[side].short) : game.teams[side].short).toLocaleUpperCase('hu'), source: 'Csapatnév (a klub rövid neve; ha nincs, a hírcsatornáé)' };
     v[tag === 'h' ? 'noteH' : 'noteA'] = list.length ? { text: '', visible: false } : { text: 'A KEZDŐ ÖTÖS MÉG NEM ISMERT', source: 'A hírcsatorna még nem jelöl kezdőket – nem találgatunk', missing: true };
     for (let i = 0; i < 5; i++) {
       const p = list[i], k = `${tag}${i}`;
-      if (!p) { for (const part of ['card', 'photo', 'name', 'num', 'pos']) v[`${k}.${part}`] = { text: '', visible: false }; continue; }
+      if (!p) { for (const part of ['card', 'photo', 'name', 'num']) v[`${k}.${part}`] = { text: '', visible: false }; continue; }
       const { r, text } = nameOf(side, p);
       v[`${k}.card`] = { source: '' };
       v[`${k}.photo`] = photoIds.has(p.code) ? { src: `photo/${p.code}`, source: 'Hunbasket fotó (a keretgrafikáéval azonos)' } : { src: 'photo/none', source: 'Ehhez a játékoshoz nincs letöltött hivatalos fotó: a Hunbasket szürke helyőrzője' };
+      let numGeom = null;
+      if (kPct !== 100) { const G = startCardGeom(size, i, kPct), { cx, top } = startCardOrigin(size, tag === 'h' ? 0 : 1, i); v[`${k}.photo`].geom = { box: [cx + 4 + G.pw / 2, top + LS.row - 3 - G.ph / 2, G.pw, G.ph] }; numGeom = { x: cx + G.ax + G.aw / 2, maxWidth: G.aw }; }
+      if (outlineOn) v[`${k}.photo`].outline = { size: outlineSize, color: outlineColor }; // optional outline around the photos (off by default; owner 2026-12-09, like the player insert)
       v[`${k}.name`] = { text, geom: { size: nameSize }, source: r ? 'Hunbasket csapatoldal (keret) – a név írásmódja' : `${src} – a játékos nincs a Hunbasket keretben, a hírcsatorna írásmódja` };
-      v[`${k}.num`] = p.number !== '' ? { text: p.number, source: src } : { text: '', source: 'Nincs mezszám a hírcsatornában', missing: true };
-      v[`${k}.pos`] = { text: START_POS[i], source: 'Fix: az öt hely mindig PG, SG, SF, PF, C' };
+      v[`${k}.num`] = { ...(p.number !== '' ? { text: p.number, source: src } : { text: '', source: 'Nincs mezszám a hírcsatornában', missing: true }), ...(numGeom ? { geom: numGeom } : {}) };
     }
   }
   return v;

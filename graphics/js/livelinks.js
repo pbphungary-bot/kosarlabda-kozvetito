@@ -7,6 +7,7 @@ import { X_GROUPS, X_STATS, X_MAX, xKeys, xHasData, xGameFor, xFindGame } from '
 import { OVERLAY_GRAPHICS, fixedLinkQuery, categoryLinkQuery, normOnAir, gameLeague } from './overlay-params.js';
 import { LEADER_COLOR_DEFAULTS, LEADER_SHADOW_DEFAULT, PHOTO_OUTLINE_MAX, photoOutlineSize, normHex, liveStarters, parseName } from './binders.js';
 import { moveCode } from './lineup.js';
+import { startPhotoScale, START_PHOTO_MIN, START_PHOTO_MAX } from './templates.js';
 import { loadDashboard } from './data.js';
 
 const $ = id => document.getElementById(id);
@@ -16,7 +17,7 @@ const GRAPHICS = { ...OVERLAY_GRAPHICS, off: 'Nincs adásban' };
 const ADMIN_ONLY = ['livestart']; // graphics only the owner (admin link) sees and can put on air for now (Kezdő 5, owner 2026-12-09)
 const shown = () => Object.entries(GRAPHICS).filter(([k]) => S.isAdmin || !ADMIN_ONLY.includes(k));
 // the choice of this game; every graphic keeps its own ticks while the commentator switches between them
-const S = { logo: { on: false, kind: 'tippmix', x: 1740, y: 70, w: 260 }, game: null, graphic: 'off', players: [], teams: null, side: 'home', player: '', auto: false, corner: '', variant: '', stats: [], teamStats: [], leaderStats: [], xStats: [], defaults: {}, xData: null, xCtx: {}, hiddenX: [], xInfo: '', leaderColors: {}, leaderOutlineOn: true, leaderOutlineSize: photoOutlineSize(), leaderShadowOn: true, leaderShadowSize: LEADER_SHADOW_DEFAULT, statOutlineOn: false, statOutlineSize: photoOutlineSize(), statOutlineColor: '#ffffff', teamLook: 'outline', isAdmin: false, startOrder: {}, parsed: null, store: null }; // teamLook = the ONE global look of the server (/live-config); only the owner (admin link) can change it
+const S = { logo: { on: false, kind: 'tippmix', x: 1740, y: 70, w: 260 }, game: null, graphic: 'off', players: [], teams: null, side: 'home', player: '', auto: false, corner: '', variant: '', stats: [], teamStats: [], leaderStats: [], xStats: [], defaults: {}, xData: null, xCtx: {}, hiddenX: [], xInfo: '', leaderColors: {}, leaderOutlineOn: true, leaderOutlineSize: photoOutlineSize(), leaderShadowOn: true, leaderShadowSize: LEADER_SHADOW_DEFAULT, statOutlineOn: false, statOutlineSize: photoOutlineSize(), statOutlineColor: '#ffffff', teamLook: 'outline', isAdmin: false, startOrder: {}, startOutlineOn: false, startOutlineSize: photoOutlineSize(), startOutlineColor: '#ffffff', startPhotoScale: 100, parsed: null, store: null }; // teamLook = the ONE global look of the server (/live-config); only the owner (admin link) can change it
 let pushTimer = null, loadSeq = 0, touchSeq = 0, lastGame = null, firstPick = false; // touchSeq rises with every click of the user: a slower reload of the saved state must never overwrite it
 
 { const qt = new URLSearchParams(location.search).get('token'); if (qt) ls.set('nbia.live.token', qt); } // the launcher prints a link that already carries the key
@@ -130,13 +131,16 @@ function optionsHtml() {
 function startHtml() {
   const lg = gameLeague(S.game || ''), g = S.parsed;
   const head = '<small class="hint">A kezdő ötös a hírcsatorna jelölése alapján áll össze (hazai felül, vendég alul). Alap sorrend: poszt szerint, azonos posztnál az alacsonyabb elöl. A ↑ / ↓ gombokkal átrendezheted; a sorrend meccsenként megmarad.</small>';
-  if (!g || !S.store) return head + '<small class="hint">A meccs betöltése után jelenik meg a lista.</small>';
-  return head + ['home', 'away'].map(side => {
+  const look = `<div class="ticks"><b>Fotók:</b> <button type="button" class="ghost stSmaller" ${S.startPhotoScale <= START_PHOTO_MIN ? 'disabled' : ''}>Kisebb</button> <button type="button" class="ghost stBigger" ${S.startPhotoScale >= START_PHOTO_MAX ? 'disabled' : ''}>Nagyobb</button> <output id="stSizeOut">${S.startPhotoScale}%</output> <small class="hint">(mind a tíz fotó egyszerre; 10%-os lépések)</small> <button type="button" class="ghost stSizeReset" ${S.startPhotoScale === 100 ? 'disabled' : ''}>100%</button></div>
+    <div class="ticks"><label><input type="checkbox" id="kOutlineOn" ${S.startOutlineOn ? 'checked' : ''}> Körvonal a fotók körül</label> <label>Vastagság <input type="range" id="kOutlineSize" min="0" max="${PHOTO_OUTLINE_MAX}" step="1" value="${S.startOutlineSize}" style="width:140px"> <output id="kOutlineOut">${S.startOutlineSize}</output> px</label> <label>Szín <input type="color" id="kOutlineColor" value="${S.startOutlineColor}" style="width:60px;padding:0"></label></div>`;
+  if (!g || !S.store) return head + look + '<small class="hint">A meccs betöltése után jelenik meg a lista.</small>';
+  return head + look + ['home', 'away'].map(side => {
     const { list } = liveStarters(S.store, lg, g, side, S.startOrder[side]);
     return `<div class="box" style="margin:8px 0"><b>${side === 'home' ? 'Hazai' : 'Vendég'} – ${esc(S.teams?.[side] || '')}</b>${list.length ? list.map((p, i) => `<div class="import-row" data-code="${esc(p.code)}" data-side="${side}">${i + 1}. #${esc(p.number)} ${esc(parseName(p.name).surname)} <button type="button" class="ghost stUp" ${i === 0 ? 'disabled' : ''}>↑</button><button type="button" class="ghost stDown" ${i === list.length - 1 ? 'disabled' : ''}>↓</button></div>`).join('') + `<div class="import-row"><button type="button" class="ghost stReset" data-side="${side}">Alap sorrend</button></div>` : '<small class="hint">A hírcsatorna még nem jelöl kezdőket.</small>'}</div>`;
   }).join('');
 }
 function readOptions() {
+  if (S.graphic === 'livestart') { S.startOutlineOn = !!$('kOutlineOn')?.checked; S.startOutlineSize = Number($('kOutlineSize')?.value ?? S.startOutlineSize); S.startOutlineColor = normHex($('kOutlineColor')?.value) || '#ffffff'; }
   if (S.graphic === 'liveteam') { S.teamStats = ticked('tStat'); }
   if (S.graphic === 'livex') { S.xStats = ticked('xStat').slice(0, X_MAX); }
   if (S.graphic === 'liveleaders') {
@@ -151,7 +155,7 @@ function readOptions() {
     S.statOutlineOn = !!$('sOutlineOn')?.checked; S.statOutlineSize = Number($('sOutlineSize')?.value ?? S.statOutlineSize); S.statOutlineColor = normHex($('sOutlineColor')?.value) || '#ffffff';
   }
 }
-const payload = () => ({ graphic: S.graphic, startOrder: S.startOrder, side: S.side, player: S.player || undefined, auto: S.auto || undefined, corner: S.corner || undefined, stats: S.stats, teamStats: S.teamStats, leaderStats: S.leaderStats, xStats: S.xStats, leaderColors: S.leaderColors, leaderOutlineOn: S.leaderOutlineOn, leaderOutlineSize: S.leaderOutlineSize, statOutlineOn: S.statOutlineOn, statOutlineSize: S.statOutlineSize, statOutlineColor: S.statOutlineColor, leaderShadowOn: S.leaderShadowOn, leaderShadowSize: S.leaderShadowSize }); // no look here: it is the owner's global setting
+const payload = () => ({ graphic: S.graphic, startOrder: S.startOrder, startOutlineOn: S.startOutlineOn, startOutlineSize: S.startOutlineSize, startOutlineColor: S.startOutlineColor, startPhotoScale: S.startPhotoScale, side: S.side, player: S.player || undefined, auto: S.auto || undefined, corner: S.corner || undefined, stats: S.stats, teamStats: S.teamStats, leaderStats: S.leaderStats, xStats: S.xStats, leaderColors: S.leaderColors, leaderOutlineOn: S.leaderOutlineOn, leaderOutlineSize: S.leaderOutlineSize, statOutlineOn: S.statOutlineOn, statOutlineSize: S.statOutlineSize, statOutlineColor: S.statOutlineColor, leaderShadowOn: S.leaderShadowOn, leaderShadowSize: S.leaderShadowSize }); // no look here: it is the owner's global setting
 
 /** The owner's default ticks (admin link only): what the admin ticks for a graphic becomes the starting point of every game without ticks of its own, everywhere (server /live-config). */
 let defTimer = null; const defPending = new Map(); // group -> ticked keys not sent yet
@@ -219,7 +223,7 @@ async function loadState(game, t0) { // t0: the click counter when loadGame STAR
     if (!(j.rev > 0)) { S.graphic = 'liveteam'; firstPick = true; return; } // nothing was ever put on air for this game: the team comparison is the default (owner 2026-11-27)
     S.graphic = n.graphic; S.side = n.live.side; S.player = n.live.player || ''; S.auto = n.live.auto === true; S.corner = n.live.corner || '';
     S.stats = n.live.stats || []; S.teamStats = n.live.teamStats || []; S.leaderStats = n.live.leaderStats || []; S.xStats = n.live.xStats || [];
-    S.leaderColors = n.live.leaderColors || {}; S.leaderOutlineOn = n.live.leaderOutlineOn !== false; S.leaderOutlineSize = n.live.leaderOutlineSize ?? photoOutlineSize(); S.statOutlineOn = n.live.statOutlineOn === true; S.statOutlineSize = n.live.statOutlineSize ?? photoOutlineSize(); S.statOutlineColor = n.live.statOutlineColor || '#ffffff'; S.leaderShadowOn = n.live.leaderShadowOn !== false; S.leaderShadowSize = n.live.leaderShadowSize ?? LEADER_SHADOW_DEFAULT; S.startOrder = n.live.startOrder || {};
+    S.leaderColors = n.live.leaderColors || {}; S.leaderOutlineOn = n.live.leaderOutlineOn !== false; S.leaderOutlineSize = n.live.leaderOutlineSize ?? photoOutlineSize(); S.statOutlineOn = n.live.statOutlineOn === true; S.statOutlineSize = n.live.statOutlineSize ?? photoOutlineSize(); S.statOutlineColor = n.live.statOutlineColor || '#ffffff'; S.leaderShadowOn = n.live.leaderShadowOn !== false; S.leaderShadowSize = n.live.leaderShadowSize ?? LEADER_SHADOW_DEFAULT; S.startOrder = n.live.startOrder || {}; S.startOutlineOn = n.live.startOutlineOn === true; S.startOutlineSize = n.live.startOutlineSize ?? photoOutlineSize(); S.startOutlineColor = n.live.startOutlineColor || '#ffffff'; S.startPhotoScale = startPhotoScale(n.live.startPhotoScale);
   } catch { /* offline: start from nothing */ }
 }
 /** The global look from the server, and whether this browser holds the right admin key (then, and only then, the look controls appear). */
@@ -312,7 +316,7 @@ async function resolveTypedGid() {
 async function loadGame() {
   await resolveTypedGid();
   const game = gameCode($('game').value), seq = ++loadSeq, t0 = touchSeq;
-  S.players = []; S.teams = null; S.game = game; if (S.game !== lastGame) { S.graphic = 'off'; S.side = 'home'; S.player = ''; S.auto = true; S.corner = '';  /* owner 2026-12-05: a new game starts with the last scorer on automatically */ S.stats = []; S.teamStats = []; S.leaderStats = []; S.xStats = []; S.xData = null; S.xInfo = ''; S.leaderColors = {}; S.leaderOutlineOn = true; S.leaderOutlineSize = photoOutlineSize(); S.statOutlineOn = false; S.statOutlineSize = photoOutlineSize(); S.statOutlineColor = '#ffffff'; S.leaderShadowOn = true; S.leaderShadowSize = LEADER_SHADOW_DEFAULT; S.startOrder = {}; S.parsed = null; lastGame = game; }
+  S.players = []; S.teams = null; S.game = game; if (S.game !== lastGame) { S.graphic = 'off'; S.side = 'home'; S.player = ''; S.auto = true; S.corner = '';  /* owner 2026-12-05: a new game starts with the last scorer on automatically */ S.stats = []; S.teamStats = []; S.leaderStats = []; S.xStats = []; S.xData = null; S.xInfo = ''; S.leaderColors = {}; S.leaderOutlineOn = true; S.leaderOutlineSize = photoOutlineSize(); S.statOutlineOn = false; S.statOutlineSize = photoOutlineSize(); S.statOutlineColor = '#ffffff'; S.leaderShadowOn = true; S.leaderShadowSize = LEADER_SHADOW_DEFAULT; S.startOrder = {}; S.startOutlineOn = false; S.startOutlineSize = photoOutlineSize(); S.startOutlineColor = '#ffffff'; S.startPhotoScale = 100; S.parsed = null; lastGame = game; }
   await loadConfig();
   if (seq !== loadSeq) return;
   ls.set('nbia.live.game', $('game').value); ls.set('nbia.live.token', $('token').value.trim());
@@ -358,9 +362,11 @@ $('opts').addEventListener('input', e => { // the slider and the colour pickers 
   if (e.target.id === 'lShadowSize') $('lShadowOut').textContent = e.target.value;
   if (e.target.id === 'lOutlineSize') $('lOutlineOut').textContent = e.target.value;
   if (e.target.id === 'sOutlineSize') $('sOutlineOut').textContent = e.target.value;
-  if (['lShadowSize', 'lOutlineSize', 'sOutlineSize', 'sOutlineColor'].includes(e.target.id) || e.target.classList.contains('lColor')) { touchSeq++; readOptions(); pushSoon(); }
+  if (e.target.id === 'kOutlineSize') $('kOutlineOut').textContent = e.target.value;
+  if (['lShadowSize', 'lOutlineSize', 'sOutlineSize', 'sOutlineColor', 'kOutlineSize', 'kOutlineColor'].includes(e.target.id) || e.target.classList.contains('lColor')) { touchSeq++; readOptions(); pushSoon(); }
 });
 $('opts').addEventListener('click', e => {
+  if (e.target.classList.contains('stBigger') || e.target.classList.contains('stSmaller') || e.target.classList.contains('stSizeReset')) { touchSeq++; S.startPhotoScale = e.target.classList.contains('stSizeReset') ? 100 : startPhotoScale(S.startPhotoScale + (e.target.classList.contains('stBigger') ? 10 : -10)); $('opts').innerHTML = optionsHtml(); pushSoon(); return; }
   const row = e.target.closest('[data-code]'), rb = e.target.closest('.stReset');
   if (rb) { touchSeq++; delete S.startOrder[rb.dataset.side]; $('opts').innerHTML = optionsHtml(); pushSoon(); return; }
   if (row && (e.target.classList.contains('stUp') || e.target.classList.contains('stDown'))) {
