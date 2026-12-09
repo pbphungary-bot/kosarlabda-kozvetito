@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun",
  "season": "x2627",
- "updated_at": "2026-12-08T20:57:04.959938+00:00",
+ "updated_at": "2026-12-09T21:23:16.546386+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134743": {
    "home": "Falco-Vulcano Energia KC Szombathely",
@@ -913,7 +913,7 @@
    "venue": "Nemzeti Kosárlabda Akadémia Fűzy Ákos Centerpálya",
    "referees": [
     "Benczur Tamás",
-    "Horváth Csongor Béla",
+    "Minár László Balázs",
     "Dr. Nagy Zsombor"
    ],
    "controller": "Fekete László"
@@ -961,22 +961,34 @@
    "home": "Alba Fehérvár",
    "away": "NKA Universitas Pécs",
    "venue": "Alba Regia Sportcsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Nagy Viktor",
+    "Pozsonyi László",
+    "Nyilas István"
+   ],
+   "controller": "Bogárdi János"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134921": {
    "home": "Sopron KC",
    "away": "Duna Aszfalt-DTKH Kecskemét",
    "venue": "Novomatic Aréna",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Goda László",
+    "Földesi Ádám",
+    "Szőts Dávid István"
+   ],
+   "controller": "Forrai Sámuel"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134923": {
    "home": "DEAC",
    "away": "Egis Körmend",
    "venue": "Oláh Gábor utcai Sportcsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Cziffra Csaba Zsolt",
+    "Major Ádám",
+    "Jakab László Imre"
+   ],
+   "controller": "Missura Gábor Jenő"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134925": {
    "home": "PHOENIX Fóti Tigrisek",

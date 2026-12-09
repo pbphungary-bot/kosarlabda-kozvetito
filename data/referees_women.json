@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun",
  "season": "x2627",
- "updated_at": "2026-12-08T20:57:04.959938+00:00",
+ "updated_at": "2026-12-09T21:23:16.546386+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135471": {
    "home": "KSC Szekszárd",
@@ -626,8 +626,8 @@
    "away": "Vasas Akadémia",
    "venue": "DVTK Multifunkciós Sportcsarnok Centerpálya",
    "referees": [
+    "Goda László",
     "Gruber Nikolett Lilla",
-    "Minár László Balázs",
     "Nepp László Oszkár"
    ],
    "controller": "Szabó Anita"
@@ -683,8 +683,12 @@
    "home": "VBW CEKK Cegléd",
    "away": "TFSE",
    "venue": "Ceglédi Kosárlabda Csarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Lengyel Ádám József",
+    "Gombos Márk Bálint",
+    "Dr. Nagy Zsombor"
+   ],
+   "controller": "Szabó Anita"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135623": {
    "home": "BKG-PRIMA Szigetszentmiklós",
