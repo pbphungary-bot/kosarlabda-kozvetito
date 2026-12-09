@@ -623,7 +623,7 @@ export function bindH2H(store, lg, homeId, awayId, rows = H2H_PANEL.rows) {
   const src = 'Hunbasket (2020/21-től) + az idei menetrend';
   const { x, y, w, row, pad } = H2H_PANEL, n = Math.min(rows, games.length), h = pad * 2 + row * n;
   v.panel = n ? { geom: { box: [x + w / 2, y + h / 2, w, h] } } : { visible: false };
-  v.strip = n ? trio(lg, { geom: { box: trioBox(lg, x, y + h + TRIO_GAP) } }) : trio(lg, { visible: false });
+  v.strip = n ? trio(lg, { geom: { box: trioBox(lg, x + w / 2, y + h + TRIO_GAP, 1, true) } }) : trio(lg, { visible: false });
   for (let r = 0; r < rows; r++) {
     const g = games[r], e = ['date', 'home', 'away', 'score'].map(k => `h${r}.${k}`);
     if (!g) { v[e[0]] = { text: '', source: 'Nincs ennyi korábbi meccs az adatokban' }; v[e[1]] = { src: '' }; v[e[2]] = { src: '' }; v[e[3]] = { text: '' }; continue; }
@@ -646,7 +646,7 @@ export function bindTiebreak(store, lg, ids) {
   const { rows } = miniTable(store.league(lg).fixtures, chosen, id => store.standing(lg, id));
   const w = tbWidth(n), h = tbHeight(n);
   v.panel = n ? { geom: { box: [x + w / 2, y + h / 2, w, h] } } : { visible: false };
-  v.strip = n ? trio(lg, { geom: { box: trioBox(lg, x, y + h + TRIO_GAP) } }) : trio(lg, { visible: false });
+  v.strip = n ? trio(lg, { geom: { box: trioBox(lg, x + w / 2, y + h + TRIO_GAP, 1, true) } }) : trio(lg, { visible: false });
   const T = (text, extra = {}) => ({ text, source: SRC, ...extra });
   v['hdr.wl'] = n ? T('GY–V') : T(''); v['hdr.h2h'] = n ? T('MINI TABELLA') : T(''); v['hdr.all'] = n ? T('ÖSSZ. +/-') : T('');
   for (let j = 0; j < max; j++) v[`hc${j}.logo`] = rows[j] ? logo(lg, rows[j].id) : { src: '' };
