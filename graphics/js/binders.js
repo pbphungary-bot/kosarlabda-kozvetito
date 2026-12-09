@@ -6,7 +6,7 @@ import { club, clubIdStrict, logoKeyFor, FORMER_LOGOS } from './clubs.js';
 import { playedPlayers, topByEff, mmss } from './live.js';
 import { startersOf } from './lineup.js';
 import { miniTable } from './tiebreak.js';
-import { SOFT_FILL, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, LS, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
+import { SOFT_FILL, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, LS, courtMode, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey } from './data.js';
 import { projectionCtx, resultsFromStore } from './projection.js';
 import { xVisibleKeys, xStat, xRow, xHeaderGame, xPeriodLabel, xTimeLabel } from './statbuilt.js';
@@ -762,6 +762,36 @@ export function bindLiveStart(store, lg, game, sel = {}, photoIds = new Set(), s
       if (outlineOn) v[`${k}.photo`].outline = { size: outlineSize, color: outlineColor }; // optional outline around the photos (off by default; owner 2026-12-09, like the player insert)
       v[`${k}.name`] = { text, geom: { size: nameSize }, source: r ? 'Hunbasket csapatoldal (keret) – a név írásmódja' : `${src} – a játékos nincs a Hunbasket keretben, a hírcsatorna írásmódja` };
       v[`${k}.num`] = { ...(p.number !== '' ? { text: p.number, source: src } : { text: '', source: 'Nincs mezszám a hírcsatornában', missing: true }), ...(numGeom ? { geom: numGeom } : {}) };
+    }
+  }
+  return v;
+}
+
+/** The longest surname (in letters) over the starters of BOTH teams: it decides the one common name size of the court graphic (owner 2026-12-09). */
+export function courtLongestName(store, lg, game, sel = {}) {
+  let longest = 1;
+  for (const side of ['home', 'away']) { const { teamId, list } = liveStarters(store, lg, game, side, sel.startOrder?.[side]); for (const p of list.slice(0, 5)) { const r = rosterEntry(store, lg, teamId, p); longest = Math.max(longest, parseName(r ? r.name : p.name).surname.length); } }
+  return longest;
+}
+/** Kezdő 5 on the court: the same starters / order / names as the card version; photo as it is or inside a circle (the template decides by the mode); outline option. */
+export function bindLiveCourt(store, lg, game, sel = {}, photoIds = new Set()) {
+  const v = {}, src = LIVE_SRC + (sel.fetchedAt ? ` – frissítve: ${sel.fetchedAt}` : ''), circle = courtMode(sel.courtMode) === 'circle';
+  if (!game) return v;
+  const outlineSize = photoOutlineSize(sel.startOutlineSize), outlineOn = sel.startOutlineOn === true && outlineSize > 0, outlineColor = normHex(sel.startOutlineColor) || '#ffffff';
+  v.vs = { src: `vs/${lg}`, source: 'Az Intro grafika VS-je' };
+  for (const [side, tag] of [['home', 'h'], ['away', 'a']]) {
+    const { teamId, list } = liveStarters(store, lg, game, side, sel.startOrder?.[side]), T = tag.toUpperCase();
+    v[`logo${T}`] = teamId ? logo(lg, teamId) : { src: '', source: 'A klub logója nem található' };
+    v[`team${T}`] = { text: (teamId ? (club(lg, teamId).short || game.teams[side].short) : game.teams[side].short).toLocaleUpperCase('hu'), source: 'Csapatnév (a klub rövid neve; ha nincs, a hírcsatornáé)' };
+    v[`note${T}`] = list.length ? { text: '', visible: false } : { text: 'A KEZDŐ ÖTÖS MÉG NEM ISMERT', source: 'A hírcsatorna még nem jelöl kezdőket – nem találgatunk', missing: true };
+    for (let i = 0; i < 5; i++) {
+      const p = list[i], k = `${tag}${i}`;
+      if (!p) { for (const part of ['photo', 'name', 'num']) v[`${k}.${part}`] = { text: '', visible: false }; continue; }
+      const r = rosterEntry(store, lg, teamId, p), has = photoIds.has(p.code);
+      v[`${k}.photo`] = { src: has ? `photo/${p.code}` : 'photo/none', source: has ? 'Hunbasket fotó (a keretgrafikáéval azonos)' : 'Ehhez a játékoshoz nincs letöltött hivatalos fotó: a Hunbasket szürke helyőrzője' };
+      if (outlineOn) { if (circle) { v[`${k}.photo`].stroke = outlineColor; v[`${k}.photo`].sw = outlineSize; } else v[`${k}.photo`].outline = { size: outlineSize, color: outlineColor }; }
+      v[`${k}.name`] = { text: parseName(r ? r.name : p.name).surname.toLocaleUpperCase('hu'), source: r ? 'Hunbasket csapatoldal (keret) – a név írásmódja' : `${src} – a játékos nincs a Hunbasket keretben, a hírcsatorna írásmódja` };
+      v[`${k}.num`] = p.number !== '' ? { text: p.number, source: src } : { text: '', source: 'Nincs mezszám a hírcsatornában', missing: true };
     }
   }
   return v;

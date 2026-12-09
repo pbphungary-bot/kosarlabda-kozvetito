@@ -1642,6 +1642,11 @@ try {
     const ov = await kctx.newPage(); await ov.goto(`${URL}/graphics/overlay.html?game=whun_135588&show=livestart`);
     await ov.waitForFunction(() => window.__overlay.drawn().startsWith('livestart|'), null, { timeout: 30000 });
     await ap.click('#opts .stReset[data-side="home"]'); assert.deepEqual(await rows(), before, 'the reset button restores the default order');
+    await ap.click('.onairBtn[data-g="livecourt"]'); await ap.waitForSelector('#cMode'); assert.equal(await cp.locator('.onairBtn[data-g="livecourt"]').count(), 0, 'the court version is admin only too');
+    await ap.selectOption('#cMode', 'circle'); await ap.click('#opts .cBigger[data-k="photo"]'); await ap.click('#opts .cBigger[data-k="photo"]');
+    await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135588', { cache: 'no-store' })).json(); return j.state.courtMode === 'circle' && j.state.courtScale?.photo === 120; }, null, { timeout: 15000 });
+    const cov = await kctx.newPage(); await cov.goto(`${URL}/graphics/overlay.html?game=whun_135588&show=livecourt`); await cov.waitForFunction(() => window.__overlay.drawn().startsWith('livecourt|'), null, { timeout: 30000 });
+    await ap.click('.onairBtn[data-g="livestart"]'); await ap.waitForSelector('#opts .stBigger');
     await ap.click('#opts .stBigger'); await ap.click('#opts .stBigger'); assert.equal(await ap.textContent('#stSizeOut'), '120%', 'two clicks of "Nagyobb" = +20 % for all photos');
     await ap.check('#kOutlineOn'); await ap.waitForFunction(() => /Elküldve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
     await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135588', { cache: 'no-store' })).json(); return j.state.startPhotoScale === 120 && j.state.startOutlineOn === true; }, null, { timeout: 15000 });
@@ -1769,7 +1774,7 @@ try {
     await lp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent));
     const link = await lp.inputValue('#link');
     assert.match(link, /\/graphics\/overlay\.html\?game=whun_135563$/, 'the link holds the game only');
-    assert.equal(await lp.locator('.onairBtn').count(), 6, 'four graphics + Kezdő 5 (admin only) + off');
+    assert.equal(await lp.locator('.onairBtn').count(), 7, 'four graphics + Kezdő 5 and Kezdő 5 – pálya (admin only) + off');
     // the fixed link of the game in OBS (a second page)
     const ov = await bctx.newPage(); await ov.goto(link);
     await ov.waitForFunction(() => document.body.dataset.ready === '1');

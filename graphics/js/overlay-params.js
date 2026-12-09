@@ -2,7 +2,7 @@
 // (a cache-refresh hotkey in OBS just reloads the same page) and nothing is shared between sources (any number of games / graphics at once).
 import { gameCode } from './live.js';
 
-export const OVERLAY_GRAPHICS = { livestat: 'Játékos-betét', liveteam: 'Csapatok összevetése', liveleaders: 'Három vezető', livex: 'Haladó statisztika', livestart: 'Kezdő 5' };
+export const OVERLAY_GRAPHICS = { livestat: 'Játékos-betét', liveteam: 'Csapatok összevetése', liveleaders: 'Három vezető', livex: 'Haladó statisztika', livestart: 'Kezdő 5', livecourt: 'Kezdő 5 – pálya' };
 const list = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean);
 
 /** League of a game from its netcasting code: whun_… = women, hun_… / hunu18_… = men's competitions (the youth codes keep their old names). */
@@ -99,6 +99,8 @@ export function normOnAir(raw) {
   if (r.leaderShadowOn === false) live.leaderShadowOn = false;
   const px = (v, max) => (v !== undefined && v !== null && v !== '' && Number.isFinite(Number(v)) ? Math.min(max, Math.max(0, Number(v))) : undefined);
   if (px(r.leaderOutlineSize, 12) !== undefined) live.leaderOutlineSize = px(r.leaderOutlineSize, 12); // outline thickness of the photos, 0–12 px
+  if (r.courtMode === 'circle') live.courtMode = 'circle'; // Kezdő 5 – pálya: photos in circles (default: as they are); a size in percent per kind of element (50–180)
+  { const sc = {}; for (const k of ['photo', 'name', 'num', 'logo', 'vs']) { const n = Number(r.courtScale?.[k]); if (Number.isFinite(n) && n >= 50 && n <= 180 && n !== 100) sc[k] = Math.round(n); } if (Object.keys(sc).length) live.courtScale = sc; }
   if (r.startOutlineOn === true) live.startOutlineOn = true; // Kezdő 5: outline around the photos (off by default) and the size of all photos (percent)
   if (px(r.startOutlineSize, 12) !== undefined) live.startOutlineSize = px(r.startOutlineSize, 12);
   { const c = hex(r.startOutlineColor); if (c) live.startOutlineColor = c; }
