@@ -26,13 +26,13 @@ export function parseOverlay(search) {
     teamLook: ['outline', 'fill', 'numbers', 'soft', 'clear'].includes(q.get('teamLook')) ? q.get('teamLook') : undefined,
   };
   for (const k of Object.keys(live)) if (live[k] === undefined) delete live[k];
-  const refresh = Math.min(60, Math.max(2, Number(q.get('refresh')) || 3));
+  const refresh = Math.min(60, Math.max(1, Number(q.get('refresh')) || 1)); // seconds between two asks of the server's feed copy: 1 by default (owner 2026-12-09: as often as possible); an unchanged feed is never redrawn
   const show = OVERLAY_GRAPHICS[q.get('show')] ? q.get('show') : null; // a link of one category: always this graphic, with the builder's settings (see categoryLinkQuery)
   return { game, graphic, show, fixed: q.has('g'), league: game ? gameLeague(game) : 'men', templateId: game ? `${graphic}-${gameLeague(game)}` : null, live, refresh, token: q.get('token') || '', debug: q.get('debug') === '1', at: q.has('at') && Number.isFinite(Number(q.get('at'))) && q.get('at') !== '' ? Number(q.get('at')) : null };  // at: test replay of a finished game at that minute (advanced stats only)
 }
 
 /** Settings → query string (the link maker). Only what differs from the defaults is written, so the links stay short. */
-export function overlayQuery({ game, graphic, live = {}, token = '', refresh = 3 }) {
+export function overlayQuery({ game, graphic, live = {}, token = '', refresh = 1 }) {
   const q = new URLSearchParams();
   q.set('game', gameCode(game) || '');
   q.set('g', OVERLAY_GRAPHICS[graphic] ? graphic : 'liveteam');
@@ -46,7 +46,7 @@ export function overlayQuery({ game, graphic, live = {}, token = '', refresh = 3
   if (graphic === 'liveteam' && live.teamStats?.length) q.set('teamStats', live.teamStats.join(','));
   if (graphic === 'livex' && live.xStats?.length) q.set('xStats', live.xStats.join(','));
   if (graphic === 'liveleaders' && live.leaderStats?.length) q.set('leaderStats', live.leaderStats.join(','));
-  if (refresh !== 3) q.set('refresh', String(refresh));
+  if (refresh !== 1) q.set('refresh', String(refresh));
   if (token) q.set('token', token);
   return q.toString();
 }
@@ -111,6 +111,7 @@ export function normOnAir(raw) {
   if (r.startOutlineOn === true) live.startOutlineOn = true; // Kezdő 5: outline around the photos (off by default) and the size of all photos (percent)
   if (px(r.startOutlineSize, 12) !== undefined) live.startOutlineSize = px(r.startOutlineSize, 12);
   { const c = hex(r.startOutlineColor); if (c) live.startOutlineColor = c; }
+  if (r.startPoints === false) live.startPoints = false; // points + KISPADOK during the game are on unless switched off
   if (px(r.startPhotoScale, 160) !== undefined && Number(r.startPhotoScale) >= 100) live.startPhotoScale = Math.round(px(r.startPhotoScale, 160));
   if (r.statOutlineOn === true) live.statOutlineOn = true; // single-player graphic: outline around the picture (off by default)
   if (px(r.statOutlineSize, 12) !== undefined) live.statOutlineSize = px(r.statOutlineSize, 12);

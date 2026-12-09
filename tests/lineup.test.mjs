@@ -4,8 +4,8 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ROOT, loadStore } from './helpers.mjs';
 import { decodeFeed, parseGame } from '../graphics/js/live.js';
-import { positionRank, heightCm, positionLabel, defaultOrder, startersOf, moveCode } from '../graphics/js/lineup.js';
-import { bindLiveStart, liveStarters, bindLiveCourt, courtLongestName } from '../graphics/js/binders.js';
+import { positionRank, heightCm, positionLabel, defaultOrder, startersOf, moveCode, gameBegun, sidePoints } from '../graphics/js/lineup.js';
+import { bindLiveStart, liveStarters, bindLiveCourt, courtLongestName, startPoints } from '../graphics/js/binders.js';
 import { courtLogoPos, courtFit, courtFitPlace, COURT_LOGO_DEFAULT, liveCourtTemplate, courtScale, courtNameSize, courtMode, COURT_SPOTS, COURT_PANEL, COURT_SIZE_KEYS, startCardGeom, startPhotoScale, startCardOrigin, liveStartTemplate, liveStartSize, BUG, LS, START_POS, liveStartTextWidth } from '../graphics/js/templates.js';
 import { normOnAir, parseOverlay, OVERLAY_GRAPHICS, categoryLinkQuery } from '../graphics/js/overlay-params.js';
 
@@ -37,7 +37,7 @@ test('Kezdő 5: the real game gives the feed starters of each side, with the ros
   }
 });
 test('Kezdő 5: values — surnames only (one size), fixed positions, photos, nothing invented', () => {
-  const v = bindLiveStart(store, 'women', game, {}, new Set());
+  const v = bindLiveStart(store, 'women', game, { startPoints: false }, new Set()); // the plain card (the points have their own test)
   const home = liveStarters(store, 'women', game, 'home').list;
   home.forEach((p, i) => { assert.ok(v[`h${i}.name`].text && v[`h${i}.name`].text === v[`h${i}.name`].text.toLocaleUpperCase('hu'), 'a surname in capitals'); assert.equal(v[`h${i}.photo`].src, 'photo/none', 'no photo file → the grey placeholder, never a made-up photo'); assert.equal(v[`h${i}.num`].text, p.number); });
   for (let i = home.length; i < 5; i++) assert.equal(v[`h${i}.card`].visible, false, 'an empty slot is hidden');
@@ -72,7 +72,7 @@ test('Kezdő 5: outline option and one "larger" setting for ALL photos', () => {
   const off = bindLiveStart(store, 'women', game, {}, new Set());
   assert.deepEqual(on['h0.photo'].outline, { size: 4, color: '#ffc929' }); assert.equal(off['h0.photo'].outline, undefined, 'no outline by default');
   assert.equal(startPhotoScale(undefined), 100); assert.equal(startPhotoScale(500), 160); assert.equal(startPhotoScale(20), 100);
-  const big = bindLiveStart(store, 'women', game, { startPhotoScale: 140 }, new Set()), n = liveStarters(store, 'women', game, 'home').list.length + liveStarters(store, 'women', game, 'away').list.length;
+  const big = bindLiveStart(store, 'women', game, { startPhotoScale: 140, startPoints: false }, new Set()), n = liveStarters(store, 'women', game, 'home').list.length + liveStarters(store, 'women', game, 'away').list.length;
   const boxes = Object.entries(big).filter(([k, x]) => /\.photo$/.test(k) && x.geom); assert.equal(boxes.length, n, 'every photo of every starter grows, none is left out');
   for (const [k, x] of boxes) { const [bx, by, bw, bh] = x.geom.box, tag = k[0], i = Number(k[1]), { cx, top } = startCardOrigin('large', tag === 'h' ? 0 : 1, i), G = startCardGeom('large', i); assert.ok(bw > startCardGeom('large', i, 100).pw, 'larger'); assert.ok(bx - bw / 2 >= cx && bx + bw / 2 <= cx + G.cw && by + bh / 2 <= top + 124 && by - bh / 2 >= top, 'stays inside its card'); const num = big[k.replace('photo', 'num')].geom; assert.ok(num.x - num.maxWidth / 2 >= bx + bw / 2 - 1, 'the number keeps clear of the photo'); }
   assert.equal(normOnAir({ graphic: 'livestart', startPhotoScale: 130, startOutlineOn: true, startOutlineSize: 99, startOutlineColor: 'red' }).live.startPhotoScale, 130);
@@ -120,4 +120,28 @@ test('Kezdő 5: the two graphics keep their OWN outline settings (changing one n
   assert.equal(bindLiveCourt(store, 'women', game, card, new Set())['h0.photo'].outline, undefined, "the card version's outline does not touch the court");
   const n = normOnAir({ graphic: 'livecourt', courtOutlineOn: true, courtOutlineSize: 99, courtOutlineColor: '#00ff00', startOutlineOn: true }).live;
   assert.equal(n.courtOutlineOn, true); assert.equal(n.courtOutlineSize, 12); assert.equal(n.courtOutlineColor, '#00ff00'); assert.equal(n.startOutlineOn, true, 'both sets are kept apart in the saved state');
+});
+
+test('Kezdő 5 points: starters\' points, KISPADOK = everyone else; nothing before the game begins', () => {
+  const h = sidePoints(game, 'home'), a = sidePoints(game, 'away');
+  assert.equal(h.starters + h.bench, game.score.home, 'starters + bench = the team score'); assert.equal(a.starters + a.bench, game.score.away);
+  assert.equal(h.starters, 59); assert.equal(h.bench, 31);
+  assert.ok(gameBegun(game));
+  const fresh = { teams: game.teams, finished: false, score: { home: 0, away: 0 }, players: game.players.map(p => ({ ...p, seconds: 0, stat: { pts: 0 } })) };
+  assert.equal(gameBegun(fresh), false, 'before tip-off: nothing');
+  assert.deepEqual(startPoints(fresh, {}), { points: false, bench: false });
+  assert.equal(Object.keys(bindLiveStart(store, 'women', fresh, {}, new Set())).some(k => /\.pts$|^tot/.test(k)), false, 'the graphic stays as it was before the game');
+  const onlyStarters = { ...fresh, score: { home: 2, away: 0 }, players: fresh.players.map(p => (p.starter ? { ...p, seconds: 60 } : p)) };
+  assert.deepEqual(startPoints(onlyStarters, {}), { points: true, bench: false }, 'no substitution yet: no KISPADOK');
+  const sub = { ...onlyStarters, players: onlyStarters.players.map((p, i, all) => (!p.starter && p.side === 'home' && all.findIndex(q => !q.starter && q.side === 'home') === i ? { ...p, seconds: 30 } : p)) };
+  assert.equal(startPoints(sub, {}).bench, true, 'a bench player has played: KISPADOK appears');
+  assert.deepEqual(startPoints(game, { startPoints: false }), { points: false, bench: false }, 'the commentator can switch the points off');
+  const v = bindLiveStart(store, 'women', game, {}, new Set());
+  assert.equal(v.totH.text, 'KEZDŐK 59 PT'); assert.equal(v['hB.pts'].text, '31 PT'); assert.equal(v['aB.pts'].text, '18 PT');
+  assert.match(v['h0.num'].text, /^#\d+$/, 'the jersey number turns into a small #7'); assert.match(v['h0.pts'].text, /^\d+ PT$/);
+  const t = liveStartTemplate('women', 'large', { points: true, bench: true }), t0 = liveStartTemplate('women', 'large');
+  assert.ok(t.elements.some(e => e.id === 'hdrB') && t.elements.some(e => e.id === 'hB.card'));
+  assert.ok(!t0.elements.some(e => e.id === 'hdrB' || /\.pts$/.test(e.id)), 'without points the template is the old one');
+  assert.ok(startCardGeom('large', 0, 100, true).cw < startCardGeom('large', 0).cw, 'the cards give room to the KISPADOK column');
+  assert.equal(normOnAir({ graphic: 'livestart', startPoints: false }).live.startPoints, false); assert.equal(normOnAir({ graphic: 'livestart' }).live.startPoints, undefined);
 });
