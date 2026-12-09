@@ -882,6 +882,48 @@ function liveStartTpl(id, league, sizeIn) {
 export const liveStartTextWidth = size => { const { w } = liveStartSize(size); return (w - LS.pad * 2 - LS.logo - LS.cardGap * 5) / 5 - 14; }; // width of a card's name line: all surnames share ONE size that makes the longest fit it
 export const liveStartTemplate = (league, size) => liveStartTpl(`livestart-${league}`, league, size);
 
+// ───────────────────────── Élő Kezdő 5 – pálya (live starting five on the court) ─────────────────────────
+// Owner 2026-12-09: the whole picture is the court (same court panel + outline frame as the team-stat graphics, NO dark cards, the court must stay visible); the home team stands on
+// the left half, the away team (mirrored) on the right half, every player on his own spot: PG at the top of the key, SG / SF on the wings, PF / C near the basket. Photos as they are
+// (cut-outs) or inside a circle (choice), outline option, and every kind of element has its own size (photo, surname, number, club logo + name).
+export const COURT_PANEL = { x: 30, y: 30, w: 1860, h: 1020 };
+export const COURT_SPOTS = { home: [[700, 540], [560, 270], [560, 810], [240, 330], [240, 750]], away: [[1220, 540], [1360, 270], [1360, 810], [1680, 330], [1680, 750]] }; // [x, y] of the photo centre per slot (PG, SG, SF, PF, C)
+export const COURT_SIZE_KEYS = ['photo', 'name', 'num', 'logo', 'vs'];
+export const COURT_SIZE_MIN = 50, COURT_SIZE_MAX = 180;
+export const courtScale = v => { const n = Number(v); return v === '' || v == null || !Number.isFinite(n) ? 100 : Math.min(COURT_SIZE_MAX, Math.max(COURT_SIZE_MIN, Math.round(n))); };
+export const courtMode = m => (m === 'circle' ? 'circle' : 'photo');
+const COURT_NAME_W = 220, COURT_CHAR_EM = 0.42; // the longest surname of BOTH teams decides ONE size for all names (it must fit COURT_NAME_W px at 100 %); then the name size button scales it
+/** The common surname size: the largest that fits the longest name into the name width, times the owner's name-size percent. */
+export const courtNameSize = (longest, kPct = 100) => Math.max(10, Math.round(Math.min(40, COURT_NAME_W / (Math.max(1, longest) * COURT_CHAR_EM)) * courtScale(kPct) / 100));
+function liveCourtTpl(id, league, o = {}) {
+  const sc = {}; for (const k of COURT_SIZE_KEYS) sc[k] = courtScale(o.scale?.[k]) / 100;
+  const mode = courtMode(o.mode), ns = o.nameSize || courtNameSize(8, o.scale?.name), op = 0.9882, C = LIVE_COLORS;
+  const txt = (size, extra) => ({ type: 'text', size, tracking: 25, color: '#ffffff', outline: ol(3, '#000000', 1), opacity: op, adjust: true, ...extra });
+  const els = [{ ...panelFrame(league, COURT_PANEL.x, COURT_PANEL.y, COURT_PANEL.w, COURT_PANEL.h), sw: 6, r: 28 }];
+  const pw = 150 * sc.photo, ph = 190 * sc.photo, numSize = Math.round(60 * sc.num);
+  for (const [side, tag, g0] of [['home', 'h', 'Hazai'], ['away', 'a', 'Vendég']]) {
+    COURT_SPOTS[side].forEach(([sx, sy], i) => {
+      const g = `${g0} ${START_POS[i]}`, p = `${tag}${i}`, cy = sy - 30, bottom = cy + (mode === 'circle' ? pw : ph) / 2, nb = bottom + 8 + 0.743 * ns, mb = nb + 8 + 0.743 * numSize;
+      els.push(mode === 'circle'
+        ? { id: `${p}.photo`, type: 'framed', label: `${g} – fotó (kör)`, group: g, box: [sx, cy, pw, pw], fill: 'rgba(0,0,0,0.35)', fit: 'cover', sw: 0, r: pw / 2, opacity: 1 }
+        : { id: `${p}.photo`, type: 'image', label: `${g} – fotó`, group: g, box: [sx, cy, pw, ph], fit: 'contain', anchor: 'bottom', clipInner: true, opacity: 1, outlineAlphaMin: 90 },
+      txt(ns, { id: `${p}.name`, label: `${g} – vezetéknév`, group: g, x: sx, y: nb, align: 'center', color: C.name, tracking: 30 }),
+      txt(numSize, { id: `${p}.num`, label: `${g} – mezszám`, group: g, x: sx, y: mb, align: 'center', color: C.value, maxWidth: 200, minScale: 0.5 }));
+    });
+  }
+  // the middle (owner 2026-12-09): the Intro's "VS" in the centre circle, the two club logos (with the team names) above it
+  const lsz = 150 * sc.logo, ly = 60 + lsz / 2;
+  for (const [tg, g0, lx] of [['H', 'Hazai', 800], ['A', 'Vendég', 1120]]) els.push({ id: `logo${tg}`, type: 'image', label: `${g0} logó`, group: g0, box: [lx, ly, lsz, lsz], fit: 'contain', opacity: op, logoOutline: true, maxOutline: 2 },
+    txt(Math.round(40 * sc.logo), { id: `team${tg}`, label: `${g0} csapatnév`, group: g0, x: lx, y: 60 + lsz + 12 + 0.743 * 40 * sc.logo, align: 'center', maxWidth: 300, minScale: 0.4 }));
+  els.push({ id: 'vs', type: 'image', label: 'VS (mint az Intron)', group: 'Középen', box: [960, 540, 120 * 1.3 * sc.vs, 206 * 1.3 * sc.vs], fit: 'contain', opacity: 1, fixedSrc: true });
+  els.push(txt(36, { id: 'noteH', label: 'Hazai – nincs kezdő', group: 'Hazai', x: 480, y: 540, align: 'center', maxWidth: 600, minScale: 0.5 }), txt(36, { id: 'noteA', label: 'Vendég – nincs kezdő', group: 'Vendég', x: 1440, y: 540, align: 'center', maxWidth: 600, minScale: 0.5 }));
+  const { x, y, w, h } = COURT_PANEL, t = base(id, league, 'livecourt', 'Élő Kezdő 5 – pálya (saját)', 'Élő Kezdő 5 – pálya', { elements: els, background: null, reference: null, thumb: `templates/${id}/thumb.jpg` });
+  t.panel = { box: [x, y, x + w, y + h], alpha: 0.965 };
+  t.inner = { box: [x + 7, y + 7, x + w - 7, y + h - 7], r: 21 };
+  return t;
+}
+export const liveCourtTemplate = (league, opts) => liveCourtTpl(`livecourt-${league}`, league, opts);
+
 // ───────────────────────── Vezetőedző nyilatkozata (coach interview) ─────────────────────────
 // Geometry and type of the owner's prototype "Hegedűs ITW BEAC előtt - 0924.psd" (women); the men's graphic has the same layout with the men's outline colour.
 // Left: the coach's cut-out photo (always an upload); right: the quote (small caps like the PSD or plain capitals, shrinks to fit), name, subtitle; club logo

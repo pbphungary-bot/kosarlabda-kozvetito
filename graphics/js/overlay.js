@@ -5,8 +5,8 @@ import { loadDashboard } from './data.js';
 import { loadFonts, render, logoOutlines } from './engine.js';
 import { CLUBS, clubIdStrict } from './clubs.js';
 import { parseGame, decodeFeed, feedProblem, applyOfficialNames, needsOfficialNames, nextAutoPlayer } from './live.js';
-import { templateById, LIVE_BUILDERS, LIVE_TEAM_BUILDERS, LIVE_LEADER_BUILDERS, liveKeys, liveTeamKeys, liveCorner, bugSizeOf, liveXTpl, liveStartTemplate } from './templates.js';
-import { bindLiveStat, bindLiveTeam, bindLiveLeaders, bindLiveX, bindLiveStart } from './binders.js';
+import { templateById, LIVE_BUILDERS, LIVE_TEAM_BUILDERS, LIVE_LEADER_BUILDERS, liveKeys, liveTeamKeys, liveCorner, bugSizeOf, liveXTpl, liveStartTemplate, liveCourtTemplate, courtNameSize } from './templates.js';
+import { bindLiveStat, bindLiveTeam, bindLiveLeaders, bindLiveX, bindLiveStart, bindLiveCourt, courtLongestName } from './binders.js';
 import { X_STATS, xVisibleKeys, xGameFor } from './statbuilt.js';
 import { parseOverlay, normOnAir, withDefaults } from './overlay-params.js';
 import { imageUrl } from './image-urls.js';
@@ -52,6 +52,7 @@ async function ensureImages(t, values) {
 /** The template for this link: the ticked statistics decide its geometry, as in the studio. */
 function buildTemplate(game) {
   if (onAir.graphic === 'livestart') { const h0 = game.teams.home, id0 = clubIdStrict(P.league, h0.short) || clubIdStrict(P.league, h0.name); startSize = id0 ? bugSizeOf(P.league, id0) : 'large'; return liveStartTemplate(P.league, startSize); } // Kezdő 5: placed like the player insert (the host club decides the score bug)
+  if (onAir.graphic === 'livecourt') { const o = onAir.live; return liveCourtTemplate(P.league, { mode: o.courtMode, scale: o.courtScale, nameSize: courtNameSize(courtLongestName(store, P.league, game, o), o.courtScale?.name) }); }
   const t = templateById(`${onAir.graphic}-${P.league}`), L = withDefaults(onAir.live, globalDefaults);
   if (onAir.graphic === 'liveleaders') return LIVE_LEADER_BUILDERS[t.id](liveKeys(L.leaderStats));
   if (onAir.graphic === 'liveteam') { lastKeys = liveTeamKeys(L.teamStats).join(); return LIVE_TEAM_BUILDERS[t.id](liveTeamKeys(L.teamStats), lookNow()); }
@@ -66,6 +67,7 @@ function bind(game) {
     ({ state: autoState, waiting: autoWaiting } = nextAutoPlayer(autoState, game.lastScore, Date.now()));
     if (autoState) { sel.player = autoState.code; sel.side = autoState.side; }
   } else { autoState = null; autoWaiting = false; }
+  if (onAir.graphic === 'livecourt') return bindLiveCourt(store, lg, game, sel, photoIds);
   if (onAir.graphic === 'livestart') return bindLiveStart(store, lg, game, sel, photoIds, startSize);
   return onAir.graphic === 'liveleaders' ? bindLiveLeaders(store, lg, game, sel, photoIds) : onAir.graphic === 'liveteam' ? bindLiveTeam(store, lg, game, sel) : bindLiveStat(store, lg, game, sel, photoIds);
 }
