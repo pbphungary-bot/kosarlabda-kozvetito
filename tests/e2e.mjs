@@ -1645,6 +1645,8 @@ try {
     await ap.click('.onairBtn[data-g="livecourt"]'); await ap.waitForSelector('#cMode'); assert.equal(await cp.locator('.onairBtn[data-g="livecourt"]').count(), 0, 'the court version is admin only too');
     await ap.selectOption('#cMode', 'circle'); await ap.click('#opts .cBigger[data-k="photo"]'); await ap.click('#opts .cBigger[data-k="photo"]');
     await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135588', { cache: 'no-store' })).json(); return j.state.courtMode === 'circle' && j.state.courtScale?.photo === 120; }, null, { timeout: 15000 });
+    await ap.fill('.cLogo[data-side="home"][data-axis="x"]', '700'); await ap.dispatchEvent('.cLogo[data-side="home"][data-axis="x"]', 'change'); await ap.click('#opts .cFitBigger');
+    await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135588', { cache: 'no-store' })).json(); return j.state.courtLogos?.home?.x === 700 && j.state.courtFit?.s === 90; }, null, { timeout: 15000 });
     const cov = await kctx.newPage(); await cov.goto(`${URL}/graphics/overlay.html?game=whun_135588&show=livecourt`); await cov.waitForFunction(() => window.__overlay.drawn().startsWith('livecourt|'), null, { timeout: 30000 });
     await ap.click('.onairBtn[data-g="livestart"]'); await ap.waitForSelector('#opts .stBigger');
     await ap.click('#opts .stBigger'); await ap.click('#opts .stBigger'); assert.equal(await ap.textContent('#stSizeOut'), '120%', 'two clicks of "Nagyobb" = +20 % for all photos');

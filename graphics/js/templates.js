@@ -888,6 +888,12 @@ export const liveStartTemplate = (league, size) => liveStartTpl(`livestart-${lea
 // (cut-outs) or inside a circle (choice), outline option, and every kind of element has its own size (photo, surname, number, club logo + name).
 export const COURT_PANEL = { x: 30, y: 30, w: 1860, h: 1020 };
 export const COURT_SPOTS = { home: [[700, 540], [560, 270], [560, 810], [240, 330], [240, 750]], away: [[1220, 540], [1360, 270], [1360, 810], [1680, 330], [1680, 750]] }; // [x, y] of the photo centre per slot (PG, SG, SF, PF, C)
+export const COURT_LOGO_DEFAULT = { home: { x: 400, y: 540 }, away: { x: 1520, y: 540 } }; // the club logos stand on the free-throw line of their own half (owner 2026-12-09); the owner can move each one freely (X / Y of its middle)
+export const courtLogoPos = (logos, side) => { const d = COURT_LOGO_DEFAULT[side], n = v => (v !== '' && v != null && Number.isFinite(Number(v)) ? Number(v) : null), x = n(logos?.[side]?.x), y = n(logos?.[side]?.y); return { x: Math.min(1920, Math.max(0, x ?? d.x)), y: Math.min(1080, Math.max(0, y ?? d.y)) }; };
+export const COURT_FIT_MIN = 50, COURT_FIT_MAX = 100, COURT_FIT_DEFAULT = 80, COURT_ANCHORS = { tl: 'Bal felül', tr: 'Jobb felül', bl: 'Bal alul', br: 'Jobb alul', c: 'Középen' };
+/** The whole court graphic can be drawn smaller (default 80 %, top left: the broadcast's score bug at the bottom right stays visible; the owner can still resize the source in OBS). */
+export const courtFit = f => { const n = Number(f?.s); return { s: Number.isFinite(n) && f?.s !== '' && f?.s != null ? Math.min(COURT_FIT_MAX, Math.max(COURT_FIT_MIN, Math.round(n))) : COURT_FIT_DEFAULT, a: COURT_ANCHORS[f?.a] ? f.a : 'tl' }; };
+export const courtFitPlace = (f, W = 1920, H = 1080) => { const { s, a } = courtFit(f), k = s / 100, w = W * k, h = H * k; return { k, x: a === 'tr' || a === 'br' ? W - w : a === 'c' ? (W - w) / 2 : 0, y: a === 'bl' || a === 'br' ? H - h : a === 'c' ? (H - h) / 2 : 0 }; };
 export const COURT_SIZE_KEYS = ['photo', 'name', 'num', 'logo', 'vs'];
 export const COURT_SIZE_MIN = 50, COURT_SIZE_MAX = 180;
 export const courtScale = v => { const n = Number(v); return v === '' || v == null || !Number.isFinite(n) ? 100 : Math.min(COURT_SIZE_MAX, Math.max(COURT_SIZE_MIN, Math.round(n))); };
@@ -911,10 +917,10 @@ function liveCourtTpl(id, league, o = {}) {
       txt(numSize, { id: `${p}.num`, label: `${g} – mezszám`, group: g, x: sx, y: mb, align: 'center', color: C.value, maxWidth: 200, minScale: 0.5 }));
     });
   }
-  // the middle (owner 2026-12-09): the Intro's "VS" in the centre circle, the two club logos (with the team names) above it
-  const lsz = 150 * sc.logo, ly = 60 + lsz / 2;
-  for (const [tg, g0, lx] of [['H', 'Hazai', 800], ['A', 'Vendég', 1120]]) els.push({ id: `logo${tg}`, type: 'image', label: `${g0} logó`, group: g0, box: [lx, ly, lsz, lsz], fit: 'contain', opacity: op, logoOutline: true, maxOutline: 2 },
-    txt(Math.round(40 * sc.logo), { id: `team${tg}`, label: `${g0} csapatnév`, group: g0, x: lx, y: 60 + lsz + 12 + 0.743 * 40 * sc.logo, align: 'center', maxWidth: 300, minScale: 0.4 }));
+  // the middle: the Intro's "VS" in the centre circle; the club logos (with the team names) stand on the free-throw lines by default and can be moved freely
+  const lsz = 150 * sc.logo;
+  for (const [tg, g0, sd] of [['H', 'Hazai', 'home'], ['A', 'Vendég', 'away']]) { const { x: lx, y: ly } = courtLogoPos(o.logos, sd); els.push({ id: `logo${tg}`, type: 'image', label: `${g0} logó`, group: g0, box: [lx, ly, lsz, lsz], fit: 'contain', opacity: op, logoOutline: true, maxOutline: 2 },
+    txt(Math.round(40 * sc.logo), { id: `team${tg}`, label: `${g0} csapatnév`, group: g0, x: lx, y: ly + lsz / 2 + 12 + 0.743 * 40 * sc.logo, align: 'center', maxWidth: 300, minScale: 0.4 })); }
   els.push({ id: 'vs', type: 'image', label: 'VS (mint az Intron)', group: 'Középen', box: [960, 540, 120 * 1.3 * sc.vs, 206 * 1.3 * sc.vs], fit: 'contain', opacity: 1, fixedSrc: true });
   els.push(txt(36, { id: 'noteH', label: 'Hazai – nincs kezdő', group: 'Hazai', x: 480, y: 540, align: 'center', maxWidth: 600, minScale: 0.5 }), txt(36, { id: 'noteA', label: 'Vendég – nincs kezdő', group: 'Vendég', x: 1440, y: 540, align: 'center', maxWidth: 600, minScale: 0.5 }));
   const { x, y, w, h } = COURT_PANEL, t = base(id, league, 'livecourt', 'Élő Kezdő 5 – pálya (saját)', 'Élő Kezdő 5 – pálya', { elements: els, background: null, reference: null, thumb: `templates/${id}/thumb.jpg` });
