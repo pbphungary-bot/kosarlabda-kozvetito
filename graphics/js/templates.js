@@ -832,29 +832,48 @@ function liveTeamEntry(id, league) {
 // Two rows of five cards, home on top, away below, each row with its club logo; per card: official photo, a dot (= starter), the surname, the number and the position.
 // Placed like the live player insert (owner 2026-12-09: "I like the position of the player insert"): in the middle of the gap left of the broadcaster's score bug, on its level.
 export const START_POS = ['PG', 'SG', 'SF', 'PF', 'C']; // the five slots are always these positions, in this order (owner 2026-12-09)
-export const LS = { pad: 10, row: 124, gap: 8, logo: 112, cardGap: 8, photo: 66 };
-export const liveStartSize = size => { const w = size === 'large' ? 1120 : 1300, h = LS.pad * 2 + LS.row * 2 + LS.gap; return { w, h }; };
+export const LS = { pad: 10, head: 34, row: 124, gap: 8, logo: 112, cardGap: 8, photo: 66 };
+export const liveStartSize = size => { const w = size === 'large' ? 1120 : 1300, h = LS.pad * 2 + LS.head + LS.gap + LS.row * 2 + LS.gap; return { w, h }; };
+export const START_PHOTO_MIN = 100, START_PHOTO_MAX = 160; // photo size in percent (the commentator's "larger / smaller" buttons move it by 10 for ALL ten photos at once)
+export const startPhotoScale = v => { const n = Number(v); return v === '' || v == null || !Number.isFinite(n) ? 100 : Math.min(START_PHOTO_MAX, Math.max(START_PHOTO_MIN, Math.round(n))); };
+/** Where a card's photo and number stand for a photo size k (percent): the photo grows up and to the right inside its card (never out of it), the number keeps the room that is left. */
+export function startCardGeom(size, i, kPct = 100) {
+  const { w } = liveStartSize(size), cw = (w - LS.pad * 2 - LS.logo - LS.cardGap * 5) / 5, k = startPhotoScale(kPct) / 100;
+  const pw = Math.min(LS.photo * k, cw * 0.62), ph = Math.min((LS.row - 40) * k, LS.row - 6), aw = cw - pw - 14;
+  return { cw, pw, ph, aw, ax: 4 + pw + 8 }; // ax: left edge of the number area, from the card's left edge
+}
+/** Top-left of a card on the 1920×1080 picture (r = 0 home row, 1 away row; i = column). */
+export function startCardOrigin(size, r, i) {
+  const sz = BUG[size] ? size : 'large', { w, h } = liveStartSize(sz), [x, y] = livePlace(w, h, 'gap', sz), { cw } = startCardGeom(sz, i);
+  return { cx: x + LS.pad + LS.logo + LS.cardGap + i * (cw + LS.cardGap), top: y + LS.pad + LS.head + LS.gap + r * (LS.row + LS.gap) };
+}
 function liveStartTpl(id, league, sizeIn) {
   const size = BUG[sizeIn] ? sizeIn : 'large', { w, h } = liveStartSize(size), [x, y] = livePlace(w, h, 'gap', size), op = 0.9882, sw = 3, C = LIVE_COLORS;
   const txt = (s, extra) => ({ type: 'text', size: s, tracking: 25, color: '#ffffff', outline: ol(2.5, '#000000', 1), opacity: op, adjust: true, ...extra });
-  const cw = (w - LS.pad * 2 - LS.logo - LS.cardGap * 5) / 5, x0 = x + LS.pad + LS.logo + LS.cardGap;
+  const cw = (w - LS.pad * 2 - LS.logo - LS.cardGap * 5) / 5, x0 = x + LS.pad + LS.logo + LS.cardGap, rowTop = r => y + LS.pad + LS.head + LS.gap + r * (LS.row + LS.gap);
   const els = [{ ...panelFrame(league, x, y, w, h), sw, r: 14 }];
+  for (let i = 0; i < 5; i++) { // the position header: the five columns are always PG · SG · SF · PF · C (owner 2026-12-09)
+    const cx = x0 + i * (cw + LS.cardGap);
+    els.push({ id: `hdr${i}.box`, type: 'framed', label: `${START_POS[i]} – fejléc doboz`, group: 'Poszt-fejléc', box: [cx + cw / 2, y + LS.pad + LS.head / 2, cw, LS.head], fill: 'rgba(255,255,255,0.14)', stroke: 'rgba(255,255,255,0.28)', sw: 1.5, r: 8, opacity: op },
+      txt(26, { id: `hdr${i}`, label: `${START_POS[i]} – fejléc`, group: 'Poszt-fejléc', x: cx + cw / 2, y: y + LS.pad + LS.head / 2 + 0.3715 * 26, align: 'center', defaultText: START_POS[i], maxWidth: cw - 8, minScale: 0.6 }));
+  }
   for (const [side, tag, r] of [['home', 'h', 0], ['away', 'a', 1]]) {
-    const top = y + LS.pad + r * (LS.row + LS.gap), g0 = side === 'home' ? 'Hazai' : 'Vendég';
-    els.push({ id: tag === 'h' ? 'logoH' : 'logoA', type: 'image', label: `${g0} logó`, group: g0, box: [x + LS.pad + LS.logo / 2, top + LS.row / 2, LS.logo - 12, LS.row - 16], fit: 'contain', opacity: op, logoOutline: true, maxOutline: 2 });
+    const top = rowTop(r), g0 = side === 'home' ? 'Hazai' : 'Vendég', lx = x + LS.pad + LS.logo / 2;
+    els.push({ id: tag === 'h' ? 'logoH' : 'logoA', type: 'image', label: `${g0} logó`, group: g0, box: [lx, top + 46, LS.logo - 36, LS.logo - 36], fit: 'contain', opacity: op, logoOutline: true, maxOutline: 2 },
+      txt(26, { id: tag === 'h' ? 'teamH' : 'teamA', label: `${g0} csapatnév`, group: g0, x: lx, y: top + LS.row - 14, align: 'center', maxWidth: LS.logo - 6, minScale: 0.4 }));
     for (let i = 0; i < 5; i++) {
-      const cx = x0 + i * (cw + LS.cardGap), g = `${g0} ${i + 1}. játékos`, p = `${tag}${i}`, tx = cx + LS.photo + 12, tw = cw - LS.photo - 18;
+      const cx = x0 + i * (cw + LS.cardGap), g = `${g0} ${i + 1}. játékos`, p = `${tag}${i}`, G = startCardGeom(size, i), ax = cx + G.ax, aw = G.aw; // ax / aw: the area right of the photo, where the number stands
       els.push(
         { id: `${p}.card`, type: 'framed', label: `${g} – kártya`, group: g, box: [cx + cw / 2, top + LS.row / 2, cw, LS.row], fill: 'rgba(0,0,0,0.38)', stroke: 'rgba(255,255,255,0.28)', sw: 1.5, r: 10, opacity: op },
-        { id: `${p}.photo`, type: 'image', label: `${g} – fotó`, group: g, box: [cx + 4 + LS.photo / 2, top + LS.row - 3 - (LS.row - 40) / 2, LS.photo, LS.row - 40], fit: 'contain', anchor: 'bottom', clipInner: true, opacity: 1, outlineAlphaMin: 90 },
+        { id: `${p}.photo`, type: 'image', label: `${g} – fotó`, group: g, box: [cx + 4 + G.pw / 2, top + LS.row - 3 - G.ph / 2, G.pw, G.ph], fit: 'contain', anchor: 'bottom', clipInner: true, opacity: 1, outlineAlphaMin: 90 },
         txt(30, { id: `${p}.name`, label: `${g} – vezetéknév`, group: g, x: cx + cw / 2, y: top + 31, align: 'center', color: C.name, tracking: 30 }),
-        txt(54, { id: `${p}.num`, label: `${g} – mezszám`, group: g, x: tx, y: top + 108, align: 'left', color: C.value, maxWidth: tw * 0.55, minScale: 0.5 }),
-        txt(26, { id: `${p}.pos`, label: `${g} – poszt`, group: g, x: tx + tw, y: top + 108, align: 'right', color: C.label, maxWidth: tw * 0.4, minScale: 0.6 }),
+        txt(64, { id: `${p}.num`, label: `${g} – mezszám`, group: g, x: ax + aw / 2, y: top + 106, align: 'center', color: C.value, maxWidth: aw, minScale: 0.5 }),
       );
     }
   }
-  els.push(txt(30, { id: 'noteH', label: 'Hazai – nincs kezdő', group: 'Hazai', x: x0 + (w - LS.pad * 2 - LS.logo - LS.cardGap) / 2, y: y + LS.pad + LS.row / 2 + 11, align: 'center', maxWidth: 600, minScale: 0.5 }),
-    txt(30, { id: 'noteA', label: 'Vendég – nincs kezdő', group: 'Vendég', x: x0 + (w - LS.pad * 2 - LS.logo - LS.cardGap) / 2, y: y + LS.pad + LS.row + LS.gap + LS.row / 2 + 11, align: 'center', maxWidth: 600, minScale: 0.5 }));
+  const nx = x0 + (w - LS.pad * 2 - LS.logo - LS.cardGap) / 2;
+  els.push(txt(30, { id: 'noteH', label: 'Hazai – nincs kezdő', group: 'Hazai', x: nx, y: rowTop(0) + LS.row / 2 + 11, align: 'center', maxWidth: 600, minScale: 0.5 }),
+    txt(30, { id: 'noteA', label: 'Vendég – nincs kezdő', group: 'Vendég', x: nx, y: rowTop(1) + LS.row / 2 + 11, align: 'center', maxWidth: 600, minScale: 0.5 }));
   const t = base(id, league, 'livestart', 'Élő Kezdő 5 (saját)', 'Élő Kezdő 5', { elements: els, background: null, reference: null, thumb: `templates/${id}/thumb.jpg` });
   t.panel = { box: [x, y, x + w, y + h], alpha: 0.965 };
   t.inner = { box: [x + sw + 1, y + sw + 1, x + w - sw - 1, y + h - sw - 1], r: 11 };

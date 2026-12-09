@@ -1642,6 +1642,9 @@ try {
     const ov = await kctx.newPage(); await ov.goto(`${URL}/graphics/overlay.html?game=whun_135588&show=livestart`);
     await ov.waitForFunction(() => window.__overlay.drawn().startsWith('livestart|'), null, { timeout: 30000 });
     await ap.click('#opts .stReset[data-side="home"]'); assert.deepEqual(await rows(), before, 'the reset button restores the default order');
+    await ap.click('#opts .stBigger'); await ap.click('#opts .stBigger'); assert.equal(await ap.textContent('#stSizeOut'), '120%', 'two clicks of "Nagyobb" = +20 % for all photos');
+    await ap.check('#kOutlineOn'); await ap.waitForFunction(() => /Elküldve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
+    await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135588', { cache: 'no-store' })).json(); return j.state.startPhotoScale === 120 && j.state.startOutlineOn === true; }, null, { timeout: 15000 });
   });
   await check('Builder: a link per live graphic always shows its own graphic, whatever the builder has on air', async () => {
     const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
