@@ -1643,10 +1643,17 @@ try {
     await ov.waitForFunction(() => window.__overlay.drawn().startsWith('livestart|'), null, { timeout: 30000 });
     await ap.click('#opts .stReset[data-side="home"]'); assert.deepEqual(await rows(), before, 'the reset button restores the default order');
     await ap.click('.onairBtn[data-g="livecourt"]'); await ap.waitForSelector('#cMode'); assert.equal(await cp.locator('.onairBtn[data-g="livecourt"]').count(), 0, 'the court version is admin only too');
+    assert.equal(await ap.isChecked('#kOutlineOn'), false, 'the court version starts with its own outline settings');
+    await ap.fill('#kOutlineHex', 'ffc929'); await ap.waitForFunction(() => document.getElementById('kOutlineColor').value === '#ffc929', null, { timeout: 5000 }); // the hexa field drives the colour picker
+    await ap.check('#kOutlineOn');
+    await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135588', { cache: 'no-store' })).json(); return j.state.courtOutlineOn === true && j.state.courtOutlineColor === '#ffc929' && !j.state.startOutlineOn; }, null, { timeout: 15000 });
     await ap.selectOption('#cMode', 'circle'); await ap.click('#opts .cBigger[data-k="photo"]'); await ap.click('#opts .cBigger[data-k="photo"]');
     await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135588', { cache: 'no-store' })).json(); return j.state.courtMode === 'circle' && j.state.courtScale?.photo === 120; }, null, { timeout: 15000 });
+    await ap.fill('.cLogo[data-side="home"][data-axis="x"]', '700'); await ap.dispatchEvent('.cLogo[data-side="home"][data-axis="x"]', 'change'); await ap.click('#opts .cFitBigger');
+    await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135588', { cache: 'no-store' })).json(); return j.state.courtLogos?.home?.x === 700 && j.state.courtFit?.s === 90; }, null, { timeout: 15000 });
     const cov = await kctx.newPage(); await cov.goto(`${URL}/graphics/overlay.html?game=whun_135588&show=livecourt`); await cov.waitForFunction(() => window.__overlay.drawn().startsWith('livecourt|'), null, { timeout: 30000 });
     await ap.click('.onairBtn[data-g="livestart"]'); await ap.waitForSelector('#opts .stBigger');
+    assert.equal(await ap.isChecked('#kOutlineOn'), false, 'changing the court outline did not change the card version'); assert.equal(await ap.inputValue('#kOutlineHex'), '#ffffff');
     await ap.click('#opts .stBigger'); await ap.click('#opts .stBigger'); assert.equal(await ap.textContent('#stSizeOut'), '120%', 'two clicks of "Nagyobb" = +20 % for all photos');
     await ap.check('#kOutlineOn'); await ap.waitForFunction(() => /Elküldve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
     await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135588', { cache: 'no-store' })).json(); return j.state.startPhotoScale === 120 && j.state.startOutlineOn === true; }, null, { timeout: 15000 });

@@ -6,7 +6,7 @@ import { ROOT, loadStore } from './helpers.mjs';
 import { decodeFeed, parseGame } from '../graphics/js/live.js';
 import { positionRank, heightCm, positionLabel, defaultOrder, startersOf, moveCode } from '../graphics/js/lineup.js';
 import { bindLiveStart, liveStarters, bindLiveCourt, courtLongestName } from '../graphics/js/binders.js';
-import { liveCourtTemplate, courtScale, courtNameSize, courtMode, COURT_SPOTS, COURT_PANEL, COURT_SIZE_KEYS, startCardGeom, startPhotoScale, startCardOrigin, liveStartTemplate, liveStartSize, BUG, LS, START_POS, liveStartTextWidth } from '../graphics/js/templates.js';
+import { courtLogoPos, courtFit, courtFitPlace, COURT_LOGO_DEFAULT, liveCourtTemplate, courtScale, courtNameSize, courtMode, COURT_SPOTS, COURT_PANEL, COURT_SIZE_KEYS, startCardGeom, startPhotoScale, startCardOrigin, liveStartTemplate, liveStartSize, BUG, LS, START_POS, liveStartTextWidth } from '../graphics/js/templates.js';
 import { normOnAir, parseOverlay, OVERLAY_GRAPHICS, categoryLinkQuery } from '../graphics/js/overlay-params.js';
 
 const raw = await readFile(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
@@ -86,16 +86,38 @@ test('Kezdő 5 – pálya: ten spots on the court, photo or circle, a size per k
   assert.ok(COURT_SPOTS.home.every(([sx]) => sx < 960) && COURT_SPOTS.away.every(([sx]) => sx > 960), 'home on the left half, away on the right');
   const ph = liveCourtTemplate('men', {}), ci = liveCourtTemplate('men', { mode: 'circle' }), el = (t, id) => t.elements.find(e => e.id === id);
   assert.equal(el(ph, 'h0.photo').type, 'image'); assert.equal(el(ci, 'h0.photo').type, 'framed', 'circle mode: a round frame'); assert.equal(el(ci, 'h0.photo').r, el(ci, 'h0.photo').box[2] / 2);
-  assert.equal(el(ph, 'vs').type, 'image'); assert.ok(el(ph, 'logoH').box[1] < el(ph, 'vs').box[1] - 100, 'the club logos stand ABOVE the VS in the middle'); assert.equal(el(ph, 'vs').box[0], 960);
+  assert.equal(el(ph, 'vs').type, 'image'); assert.equal(el(ph, 'vs').box[0], 960); assert.deepEqual([el(ph, 'logoH').box[0], el(ph, 'logoH').box[1]], [COURT_LOGO_DEFAULT.home.x, 540], 'by default the logos stand on the free-throw lines'); assert.ok(el(ph, 'logoA').box[0] > 960 && el(ph, 'logoH').box[0] < 960);
   for (const k of COURT_SIZE_KEYS) { const big = liveCourtTemplate('men', { scale: { [k]: 150 } }), a = JSON.stringify(ph.elements), b = JSON.stringify(big.elements); assert.notEqual(a, b, `the ${k} size changes the graphic`); }
   assert.ok(el(liveCourtTemplate('men', { scale: { photo: 150 } }), 'h0.photo').box[2] > el(ph, 'h0.photo').box[2], 'the photo size button enlarges ALL photos');
   const longest = courtLongestName(store, 'women', game, {}); assert.ok(longest >= 1);
   assert.equal(courtNameSize(17, 100), courtNameSize(17, 100)); assert.ok(courtNameSize(17, 100) < courtNameSize(5, 100), 'a longer longest name = a smaller common size'); assert.ok(courtNameSize(10, 130) > courtNameSize(10, 100));
   const sz = new Set(['h0', 'h4', 'a0', 'a3'].map(k => el(liveCourtTemplate('women', { nameSize: 30 }), `${k}.name`).size)); assert.equal(sz.size, 1, 'every name has exactly the same size');
-  const v = bindLiveCourt(store, 'women', game, { startOutlineOn: true, startOutlineSize: 4, startOutlineColor: '#ffc929' }, new Set()), vc = bindLiveCourt(store, 'women', game, { courtMode: 'circle', startOutlineOn: true, startOutlineSize: 4, startOutlineColor: '#ffc929' }, new Set());
+  const v = bindLiveCourt(store, 'women', game, { courtOutlineOn: true, courtOutlineSize: 4, courtOutlineColor: '#ffc929' }, new Set()), vc = bindLiveCourt(store, 'women', game, { courtMode: 'circle', courtOutlineOn: true, courtOutlineSize: 4, courtOutlineColor: '#ffc929' }, new Set());
   assert.deepEqual(v['h0.photo'].outline, { size: 4, color: '#ffc929' }); assert.equal(vc['h0.photo'].stroke, '#ffc929'); assert.equal(vc['h0.photo'].sw, 4); assert.equal(v.vs.src, 'vs/women');
   assert.equal(bindLiveCourt(store, 'women', game, {}, new Set())['h0.photo'].outline, undefined, 'no outline by default');
   const n = normOnAir({ graphic: 'livecourt', courtMode: 'circle', courtScale: { photo: 130, name: 999, bogus: 120, num: 100 } }).live;
   assert.equal(n.courtMode, 'circle'); assert.deepEqual(n.courtScale, { photo: 130 }, 'only valid sizes of known elements pass');
   assert.ok(OVERLAY_GRAPHICS.livecourt);
+});
+test('Kezdő 5 – pálya: the logos are freely positionable, the whole graphic can be smaller and stuck to a corner', () => {
+  const t = liveCourtTemplate('men', { logos: { home: { x: 700, y: 200 } } }), el = id => t.elements.find(e => e.id === id);
+  assert.deepEqual([el('logoH').box[0], el('logoH').box[1]], [700, 200]); assert.deepEqual([el('logoA').box[0], el('logoA').box[1]], [COURT_LOGO_DEFAULT.away.x, 540], 'the other logo keeps its default place');
+  assert.equal(el('teamH').x, 700, 'the team name follows its logo'); assert.ok(el('teamH').y > 200);
+  assert.deepEqual(courtLogoPos({ home: { x: 5000, y: -3 } }, 'home'), { x: 1920, y: 0 }, 'clamped to the picture'); assert.deepEqual(courtLogoPos({}, 'away'), COURT_LOGO_DEFAULT.away);
+  assert.deepEqual(courtFit(undefined), { s: 80, a: 'tl' }); assert.deepEqual(courtFit({ s: 10, a: 'x' }), { s: 50, a: 'tl' }); assert.equal(courtFit({ s: 500 }).s, 100);
+  const p = courtFitPlace({ s: 80, a: 'br' }); assert.equal(p.k, 0.8); assert.equal(p.x, 384); assert.equal(p.y, 216);
+  const d = courtFitPlace(undefined); assert.deepEqual([d.x, d.y, d.k], [0, 0, 0.8]);
+  // the default 80 % top-left picture stays clear of the score bug (large bug zone starts at x 1200, y 925)
+  const { x, y, w, h } = COURT_PANEL; assert.ok((y + h) * d.k < 925 || (x + w) * d.k < 1200, 'the default court graphic does not cover the score bug');
+  const n = normOnAir({ graphic: 'livecourt', courtLogos: { home: { x: 700, y: 200 }, away: { x: 'a', y: 5 } }, courtFit: { s: 70, a: 'br' } }).live;
+  assert.deepEqual(n.courtLogos, { home: { x: 700, y: 200 } }, 'a broken pair is dropped'); assert.deepEqual(n.courtFit, { s: 70, a: 'br' });
+});
+test('Kezdő 5: the two graphics keep their OWN outline settings (changing one never changes the other)', () => {
+  const card = { startOutlineOn: true, startOutlineSize: 5, startOutlineColor: '#ff0000' }, court = { courtOutlineOn: true, courtOutlineSize: 2, courtOutlineColor: '#00ff00' };
+  assert.deepEqual(bindLiveStart(store, 'women', game, card, new Set())['h0.photo'].outline, { size: 5, color: '#ff0000' });
+  assert.equal(bindLiveStart(store, 'women', game, court, new Set())['h0.photo'].outline, undefined, "the court's outline does not touch the card version");
+  assert.deepEqual(bindLiveCourt(store, 'women', game, court, new Set())['h0.photo'].outline, { size: 2, color: '#00ff00' });
+  assert.equal(bindLiveCourt(store, 'women', game, card, new Set())['h0.photo'].outline, undefined, "the card version's outline does not touch the court");
+  const n = normOnAir({ graphic: 'livecourt', courtOutlineOn: true, courtOutlineSize: 99, courtOutlineColor: '#00ff00', startOutlineOn: true }).live;
+  assert.equal(n.courtOutlineOn, true); assert.equal(n.courtOutlineSize, 12); assert.equal(n.courtOutlineColor, '#00ff00'); assert.equal(n.startOutlineOn, true, 'both sets are kept apart in the saved state');
 });

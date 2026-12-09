@@ -777,7 +777,7 @@ export function courtLongestName(store, lg, game, sel = {}) {
 export function bindLiveCourt(store, lg, game, sel = {}, photoIds = new Set()) {
   const v = {}, src = LIVE_SRC + (sel.fetchedAt ? ` – frissítve: ${sel.fetchedAt}` : ''), circle = courtMode(sel.courtMode) === 'circle';
   if (!game) return v;
-  const outlineSize = photoOutlineSize(sel.startOutlineSize), outlineOn = sel.startOutlineOn === true && outlineSize > 0, outlineColor = normHex(sel.startOutlineColor) || '#ffffff';
+  const outlineSize = photoOutlineSize(sel.courtOutlineSize), outlineOn = sel.courtOutlineOn === true && outlineSize > 0, outlineColor = normHex(sel.courtOutlineColor) || '#ffffff'; // its own settings, not the card version's
   v.vs = { src: `vs/${lg}`, source: 'Az Intro grafika VS-je' };
   for (const [side, tag] of [['home', 'h'], ['away', 'a']]) {
     const { teamId, list } = liveStarters(store, lg, game, side, sel.startOrder?.[side]), T = tag.toUpperCase();
