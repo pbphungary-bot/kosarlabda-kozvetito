@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-21T15:03:13.544Z",
+ "updated_at": "2026-12-09T19:21:19.374Z",
  "source": "FIBA / Basketball Champions League (hivatalos játéklista)",
  "games": [
   {
@@ -210,8 +210,11 @@
    "away": "Patrioti Levice",
    "homeId": "szolnok",
    "awayId": null,
-   "status": "scheduled",
-   "score": null,
+   "status": "finished",
+   "score": {
+    "home": 92,
+    "away": 93
+   },
    "venue": "Varosi Sportcsarnok",
    "round": "Regular Season 2"
   },
