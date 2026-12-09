@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-08T15:13:05.137002+00:00",
+  "checked_at": "2026-12-09T01:30:37.482124+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 4,
+      "added": 5,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -13,8 +13,8 @@
     {
       "source": "WBasket.hu",
       "status": "ok",
-      "candidates": 33,
-      "added": 0,
+      "candidates": 34,
+      "added": 2,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -23,8 +23,8 @@
       "source": "Hunbasket",
       "status": "ok",
       "candidates": 12,
-      "added": 0,
-      "repaired": 10,
+      "added": 1,
+      "repaired": 9,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -47,8 +47,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 50,
-      "added": 2,
-      "repaired": 48,
+      "added": 1,
+      "repaired": 49,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 2,
-      "repaired": 28,
+      "added": 1,
+      "repaired": 29,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -164,8 +164,8 @@
       "candidates": 14,
       "attempted": 14,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 13,
+      "added": 0,
+      "repaired": 14,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 14,
@@ -180,8 +180,8 @@
       "candidates": 16,
       "attempted": 16,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 16,
+      "added": 1,
+      "repaired": 15,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 16,
@@ -263,8 +263,8 @@
       "candidates": 16,
       "attempted": 16,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 13,
+      "added": 1,
+      "repaired": 12,
       "article_errors": 3,
       "listing_errors": [
         "article https://www.nkapecswomen.hu/tartalmak/Adatkezelesi-tajekoztato/: HTTPError: HTTP Error 404: Not Found",
@@ -298,8 +298,8 @@
       "listing_pages_failed": 0,
       "candidates": 13,
       "attempted": 13,
-      "already_saved": 9,
-      "added": 1,
+      "already_saved": 10,
+      "added": 0,
       "repaired": 3,
       "article_errors": 0,
       "listing_errors": [],
@@ -315,8 +315,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 2,
-      "repaired": 8,
+      "added": 0,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -470,6 +470,7 @@
         "sitemap:HTTPError",
         "sitemap:HTTPError",
         "sitemap:TimeoutError",
+        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -495,8 +496,8 @@
       "listing_pages_failed": 0,
       "candidates": 24,
       "attempted": 24,
-      "already_saved": 22,
-      "added": 2,
+      "already_saved": 24,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
@@ -550,22 +551,138 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "ok",
-      "reason": "articles_available",
+      "status": "partial",
+      "reason": "partial_extraction_or_listing_failure",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
       "candidates": 29,
       "attempted": 29,
       "already_saved": 0,
       "added": 0,
-      "repaired": 29,
-      "article_errors": 0,
-      "listing_errors": [],
-      "usable_articles": 29,
+      "repaired": 26,
+      "article_errors": 3,
+      "listing_errors": [
+        "article https://tfse.hu/elerhetosegek/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/nem-talaltuk-a-ritmust-szekszardon/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/szekszardon-zarjuk-a-valogatott-szunet-elotti-bajnoki-szakaszt/: TimeoutError: The read operation timed out"
+      ],
+      "usable_articles": 26,
       "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "Nemzeti Sport",
+      "title": "A Honvéd magabiztosan verte meg a Kaposvárt a férfi kosárlabda NB I-ben",
+      "summary": "A Honvéd magabiztosan verte meg a Kaposvárt a férfi kosárlabda NB I-ben",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/a-honved-magabiztosan-verte-meg-a-kaposvart-a-ferfi-kosarlabda-nb-i-ben/",
+      "published_at": "2026-12-08T20:48:43+01:00",
+      "summary_method": "headline_fallback",
+      "teams": [
+        "men|Bp. Honvéd"
+      ],
+      "league": "men"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Végig vezetve verte a Honvéd a Kaposvárt",
+      "summary": "Alapszakasz, 11. forduló Budapest, Ludovika Aréna, kedd 18:30 Játékvezetők: Dr.",
+      "url": "https://bball1.hu/vegig-vezetve-verte-a-honved-a-kaposvart/",
+      "published_at": "2026-12-08T20:26:24+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Bp. Honvéd"
+      ],
+      "league": "men"
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "A naptári év utolsó hazai mérkőzésére készül a Sopron Basket",
+      "summary": "Szerdán 18 órától a Sopron Basket a TFSE gárdáját fogadja a bajnokság 11. fordulójában.",
+      "url": "https://wbasket.hu/a-naptari-ev-utolso-hazai-merkozesere-keszul-a-sopron-basket/",
+      "published_at": "2026.12.08. 19:51",
+      "summary_method": "article_body",
+      "teams": [
+        "women|Sopron Basket",
+        "women|TFSE"
+      ],
+      "league": "women"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Falco-Vulcano Energia KC Szombathely – DEAC",
+      "summary": "Szombathely, Arena Savaria, szerda 18:00.",
+      "url": "https://bball1.hu/falco-vulcano-energia-kc-szombathely-deac-9/",
+      "published_at": "2026-12-08T18:59:42+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Falco KC"
+      ],
+      "league": "men"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Anyagi segítséget kér szurkolóitól az Egis Körmend",
+      "summary": "Hivatalos közösségi oldalán fordult segítségért szurkolóihoz az Egis Körmend.",
+      "url": "https://bball1.hu/anyagi-segitseget-ker-szurkoloitol-az-egis-kormend/",
+      "published_at": "2026-12-08T18:45:43+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Körmend"
+      ],
+      "league": "men"
+    },
+    {
+      "source": "Klub: NKA Universitas Pécs (női)",
+      "title": "Zeljko Djokic: „Nagyon koncentráltan és bátran kell játszanunk”",
+      "summary": "Három egymást követő győzelem után újabb rangadó vár csapatunkra: szerdán 18 órakor a DVTK HUNTHERM vendégeként lépünk pályára.",
+      "url": "https://www.nkapecswomen.hu/tartalmak/Zeljko-Djokic-Nagyon-koncentraltan-es-batran-kell-jatszanunk/",
+      "published_at": "2026-12-08T18:00:00+01:00",
+      "summary_method": "source_description",
+      "publisher_club": "NKA Universitas Pécs (női)",
+      "league": "women",
+      "teams": [
+        "women|NKA Universitas Pécs"
+      ]
+    },
+    {
+      "source": "Klub: Sopron KC",
+      "title": "Már online is rendelhetők az SKC támogatói pólói",
+      "summary": "Nagy sikert aratott a Sopron KC támogatói pólóinak értékesítése a szombati, Fót elleni hazai mérkőzésen.",
+      "url": "https://sopronkc.hu/mar-online-is-rendelhetok-az-skc-tamogatoi-poloi/",
+      "published_at": "2026-12-08T17:58:44+00:00",
+      "summary_method": "source_description",
+      "publisher_club": "Sopron KC",
+      "league": "men",
+      "teams": [
+        "men|Sopron"
+      ]
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Élő közvetítés",
+      "summary": "A 18:30-kor kezdődő Endo Plus Service-Honvéd – Kometa-KVGY Kaposvári KK mérkőzésről Fullcourtért, klikk ide .",
+      "url": "https://bball1.hu/elo-kozvetites-174/",
+      "published_at": "2026-12-08T17:24:12+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Bp. Honvéd",
+        "men|Kaposvár"
+      ],
+      "league": "men"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "NHSZ-Szolnoki Olajbányász – Patrioti Levice",
+      "summary": "FIBA Europe Cup, csoportkör, 8. forduló.",
+      "url": "https://bball1.hu/nhsz-szolnoki-olajbanyasz-patrioti-levice-2/",
+      "published_at": "2026-12-08T16:27:29+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Szolnok"
+      ],
+      "league": "men"
+    },
     {
       "source": "Klub: Vasas Akadémia",
       "title": "Félidőhöz érkezik az alapszakasz, szerda este a Szekszárdot fogadjuk Pasaréten",
@@ -618,6 +735,16 @@
       "teams": [
         "women|DVTK HUNTHERM"
       ]
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Egyre jobban szeretnék teljesíteni és fejlődni, célom az NB1 – interjú Tóth Frottival",
+      "summary": "Egyre nagyobb szerepet tölt be a Vasas Akadémia junior csapatánál Tóth Frotti, aki az U18-as válogatott novemberi edzőtáborában is bizonyíthatott.",
+      "url": "https://wbasket.hu/egyre-jobban-szeretnek-teljesiteni-es-fejlodni-celom-az-nb1-interju-toth-frottival/",
+      "published_at": "2026.12.08. 12:14",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
     },
     {
       "source": "Klub: DVTK HUNTHERM",
@@ -15975,6 +16102,19 @@
       ]
     },
     {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "NEM CSAK A PÁLYÁN VÁR RÁD ÉLMÉNY – PROGRAMOKKAL KÉSZÜLÜNK A SZERDAI, DEAC ELLENI MÉRKŐZÉSRE!",
+      "summary": "NEM CSAK A PÁLYÁN VÁR RÁD ÉLMÉNY – PROGRAMOKKAL KÉSZÜLÜNK A SZERDAI, DEAC ELLENI MÉRKŐZÉSRE!",
+      "url": "https://falcokc.com/nem-csak-a-palyan-var-rad-elmeny-programokkal-keszulunk-a-szerdai-deac-elleni-merkozesre/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
+      ]
+    },
+    {
       "source": "Klub: DEAC",
       "title": "NB I. B: Nem hagyott esélyt a PRIMA",
       "summary": "U23-as csapatunk ezúttal csak asszisztálni tudott a helyenként örömkosárlabdát bemutató BKG játékához.",
@@ -17402,6 +17542,18 @@
       "summary_method": "headline_fallback",
       "teams": [
         "men|Falco KC"
+      ],
+      "league": "men"
+    },
+    {
+      "source": "Hunbasket",
+      "title": "Férfi NB I: A Honvéd nyerte a forduló zárómérkőzését",
+      "summary": "Férfi NB I: A Honvéd nyerte a forduló zárómérkőzését",
+      "url": "https://hunbasket.hu/hir/77823/ferfi-nb-i-a-honved-nyerte-a-fordulo-zaromerkozeset/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "teams": [
+        "men|Bp. Honvéd"
       ],
       "league": "men"
     },
