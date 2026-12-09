@@ -1,8 +1,8 @@
 {
   "competition": "Férfi NB I/A",
   "source": "https://hunbasket.hu/tabella/ferfi",
-  "updated_at": "2026-12-05T23:25:56.991187+00:00",
-  "checked_at": "2026-12-08T15:22:46.360128+00:00",
+  "updated_at": "2026-12-09T01:26:12.443900+00:00",
+  "checked_at": "2026-12-09T01:26:12.443900+00:00",
   "standings": [
     {
       "rank": 1,
@@ -36,6 +36,16 @@
     },
     {
       "rank": 4,
+      "name": "Endo Plus Service-Honvéd",
+      "played": 11,
+      "points": 18,
+      "wins": 7,
+      "losses": 4,
+      "scored": 1015,
+      "conceded": 990
+    },
+    {
+      "rank": 5,
       "name": "Alba Fehérvár",
       "played": 11,
       "points": 18,
@@ -45,27 +55,7 @@
       "conceded": 918
     },
     {
-      "rank": 5,
-      "name": "Endo Plus Service-Honvéd",
-      "played": 10,
-      "points": 16,
-      "wins": 6,
-      "losses": 4,
-      "scored": 908,
-      "conceded": 901
-    },
-    {
       "rank": 6,
-      "name": "Kometa-KVGY Kaposvári KK",
-      "played": 10,
-      "points": 16,
-      "wins": 6,
-      "losses": 4,
-      "scored": 939,
-      "conceded": 956
-    },
-    {
-      "rank": 7,
       "name": "Sopron KC",
       "played": 11,
       "points": 17,
@@ -73,6 +63,16 @@
       "losses": 5,
       "scored": 931,
       "conceded": 915
+    },
+    {
+      "rank": 7,
+      "name": "Kometa-KVGY Kaposvári KK",
+      "played": 11,
+      "points": 17,
+      "wins": 6,
+      "losses": 5,
+      "scored": 1028,
+      "conceded": 1063
     },
     {
       "rank": 8,
