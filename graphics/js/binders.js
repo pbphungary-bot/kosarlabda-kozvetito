@@ -5,6 +5,8 @@
 import { club, clubIdStrict, logoKeyFor, FORMER_LOGOS } from './clubs.js';
 import { playedPlayers, topByEff, mmss } from './live.js';
 import { startersOf } from './lineup.js';
+import { timeoutsLeft, teamFouls, periodText, teamCode, scoreMode } from './scoreboard.js';
+import { SB_COLORS } from './templates.js';
 import { miniTable } from './tiebreak.js';
 import { SOFT_FILL, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, LS, courtMode, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey } from './data.js';
@@ -793,6 +795,23 @@ export function bindLiveCourt(store, lg, game, sel = {}, photoIds = new Set()) {
       v[`${k}.name`] = { text: parseName(r ? r.name : p.name).surname.toLocaleUpperCase('hu'), source: r ? 'Hunbasket csapatoldal (keret) – a név írásmódja' : `${src} – a játékos nincs a Hunbasket keretben, a hírcsatorna írásmódja` };
       v[`${k}.num`] = p.number !== '' ? { text: p.number, source: src } : { text: '', source: 'Nincs mezszám a hírcsatornában', missing: true };
     }
+  }
+  return v;
+}
+
+/** The scoreboard bar: short names / logos, the score, the five team-foul segments of the current period (five = bonus, red), the timeouts left in the half and the period. Never a clock. */
+export function bindLiveScore(store, lg, game, sel = {}) {
+  const v = {}, src = LIVE_SRC + (sel.fetchedAt ? ` – frissítve: ${sel.fetchedAt}` : ''), C = SB_COLORS;
+  v.mark = { src: 'partner/hunbasket-mark', source: 'Hunbasket jel (a saját fájl)' };
+  if (!game) return v;
+  v.period = { text: game.finished ? 'VÉGE' : periodText(game.clock.period), source: `${src} – a negyed az utolsó esemény ideje alapján` };
+  for (const [side, tg] of [['home', 'H'], ['away', 'A']]) {
+    const t = game.teams[side], id = clubIdStrict(lg, t.short) || clubIdStrict(lg, t.name) || null, fouls = teamFouls(game, side), { left, allowance } = timeoutsLeft(game, side);
+    v[`name${tg}`] = { text: teamCode(lg, game, side, sel.scoreNames?.[side]), source: sel.scoreNames?.[side] ? 'A közvetítő saját rövid neve' : 'A klub rövidítése (a három klubé: BKG, KSC, ETO; a többi az első három betű)' };
+    v[`logo${tg}`] = id ? logo(lg, id) : { src: '', source: 'A klub logója nem található' };
+    v[`score${tg}`] = { text: String(game.score[side]), source: `${src} – állás` };
+    for (let i = 0; i < 5; i++) v[`f${tg}${i}`] = { fill: fouls >= 5 ? C.segBonus : i < fouls ? C.segOn : C.seg, source: `${src} – a negyed csapathibái: ${fouls}${fouls >= 5 ? ' (büntetődobás)' : ''}` };
+    for (let i = 0; i < 3; i++) v[`to${tg}${i}`] = i >= allowance ? { visible: false } : { fill: i < left ? C.to : C.toUsed, source: `${src} – hátralévő időkérés a félidőben: ${left}/${allowance}` };
   }
   return v;
 }

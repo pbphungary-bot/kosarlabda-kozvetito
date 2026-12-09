@@ -70,6 +70,7 @@ export function parseGame(feed, code = null) {
   const team = { home: blank(), away: blank() };
   const quarters = { home: [], away: [] }, foulsByPeriod = { home: [], away: [] }; // points and team fouls per period (index 0 = 1st quarter)
   const addTo = (arr, period, n) => { while (arr.length < period) arr.push(0); arr[period - 1] += n; };
+  const timeoutsByPeriod = { home: [], away: [] }; // timeouts taken per period (index 0 = 1st quarter): the scoreboard counts what is left in the half
   let periodEnds = 0, lastGt = 0, timeouts = { home: 0, away: 0 }, lastScore = null; // lastScore: the newest made shot (free throws too) of a known player
   for (const e of feed.f) {
     const ha = e[1] === '1' ? 'h' : 'a', s = side(ha), kod = Number(e[2]), type = Number(e[6]);
@@ -93,7 +94,7 @@ export function parseGame(feed, code = null) {
       case 2002: team[s].dreb += 1; break;
       case 2003: team[s].oreb += 1; break;
       case 2005: team[s].tov += 1; break;
-      case 2011: timeouts[s] += 1; break;
+      case 2011: timeouts[s] += 1; addTo(timeoutsByPeriod[s], gameClock(gt).period, 1); break;
       case 1101: periodEnds += 1; break;
       default: break;
     }
@@ -117,7 +118,7 @@ export function parseGame(feed, code = null) {
       home: { hunbasketId: i.hid || null, name: clean(i.h2 || i.h), short: clean(i.h), color: clubColor(i.hcolors), team: team.home, timeouts: timeouts.home },
       away: { hunbasketId: i.aid || null, name: clean(i.a2 || i.a), short: clean(i.a), color: clubColor(i.acolors), team: team.away, timeouts: timeouts.away },
     },
-    quarters, foulsByPeriod, lastScore,
+    quarters, foulsByPeriod, timeoutsByPeriod, lastScore,
     players: list,
     eventCount: feed.f.length,
   };

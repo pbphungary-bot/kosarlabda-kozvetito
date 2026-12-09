@@ -930,6 +930,38 @@ function liveCourtTpl(id, league, o = {}) {
 }
 export const liveCourtTemplate = (league, opts) => liveCourtTpl(`livecourt-${league}`, league, opts);
 
+// ───────────────────────── Élő eredményjelző (live scoreboard) ─────────────────────────
+// The small score bug of the Hunbasket broadcast (owner's screenshot 2026-12-09), drawn by us for the games whose broadcast has none (KSC Szekszárd, BKG, ETO Basket):
+// NB1A | two team blocks (name + white score box, five foul segments above) | Hunbasket mark; the lower row: timeouts left | period | timeouts left. NO clock (owner).
+// It stands exactly where the broadcaster's small bug stands (x 1425–1874, y 958–1034, BUG.small); the OBS source can be moved / resized.
+export const SB = { x: 1425, y: 958, w: 450, h: 76, blocks: [53, 222], nameW: 84, scoreW: 69, strips: [[53, 95], [152, 123], [279, 96]] };
+export const SB_COLORS = { bar: '#070707', edge: '#464646', name: '#2b2b2b', score: '#f2f2f2', strip: '#262626', seg: '#4b4b4b', segOn: '#f2c200', segBonus: '#e0282e', to: '#ffffff', toUsed: '#4b4b4b' };
+function liveScoreTpl(id, league, o = {}) {
+  const mode = o.mode === 'both' || o.mode === 'logo' ? o.mode : 'name', { x, y, w, h } = SB, C = SB_COLORS, op = 1;
+  const txt = (size, extra) => ({ type: 'text', size, tracking: 25, color: '#ffffff', opacity: op, adjust: true, ...extra });
+  const box = (idv, label, bx, by, bw, bh, fill, extra) => ({ id: idv, type: 'framed', label, group: 'Eredményjelző', box: [x + bx + bw / 2, y + by + bh / 2, bw, bh], fill, sw: 0, r: 3, opacity: op, ...extra });
+  const els = [
+    box('bar', 'Háttér', 0, 0, w, h, C.bar, { sw: 1.2, stroke: C.edge, r: 9 }),
+    txt(22, { id: 'league', label: 'Bajnokság felirat', group: 'Eredményjelző', x: x + 27, y: y + 38 + 0.3715 * 22, align: 'center', color: '#d6d6d6', defaultText: 'NB1A', fixed: true }),
+    { id: 'mark', type: 'image', label: 'Hunbasket jel', group: 'Eredményjelző', box: [x + 412, y + 38, 46, 46], fit: 'contain', opacity: op, fixedSrc: true },
+  ];
+  [['H', 'Hazai', 0], ['A', 'Vendég', 1]].forEach(([tg, g0, k]) => {
+    const bx = SB.blocks[k], cy = 7.5 + 17, nx = bx + SB.nameW / 2, sx = bx + SB.nameW + SB.scoreW / 2;
+    els.push(box(`nb${tg}`, `${g0} – névdoboz`, bx, 7.5, SB.nameW, 34, C.name), box(`sb${tg}`, `${g0} – eredménydoboz`, bx + SB.nameW, 7.5, SB.scoreW, 34, C.score));
+    if (mode !== 'logo') els.push(txt(mode === 'both' ? 34 : 38, { id: `name${tg}`, label: `${g0} – rövid név`, group: g0, x: x + (mode === 'both' ? bx + 31 + (SB.nameW - 31) / 2 : nx), y: y + cy + 0.3715 * (mode === 'both' ? 34 : 38), align: 'center', maxWidth: mode === 'both' ? 50 : 78, minScale: 0.5 }));
+    if (mode !== 'name') els.push({ id: `logo${tg}`, type: 'image', label: `${g0} – logó`, group: g0, box: mode === 'both' ? [x + bx + 17, y + cy, 28, 28] : [x + nx, y + cy, 32, 32], fit: 'contain', opacity: op, logoOutline: true, maxOutline: 1 });
+    els.push(txt(40, { id: `score${tg}`, label: `${g0} – eredmény`, group: g0, x: x + sx, y: y + cy + 0.3715 * 40, align: 'center', color: '#0b0b0b', maxWidth: SB.scoreW - 8, minScale: 0.6 }));
+    for (let i = 0; i < 5; i++) els.push(box(`f${tg}${i}`, `${g0} – csapatfault ${i + 1}`, bx + 3 + i * 30, 3, 27, 3.5, C.seg, { r: 1 }));
+    const st = SB.strips[k === 0 ? 0 : 2]; els.push(box(`ts${tg}`, `${g0} – időkérés sáv`, st[0], 45, st[1], 26, C.strip), txt(18, { id: `tl${tg}`, label: `${g0} – TO felirat`, group: g0, x: x + st[0] + 8, y: y + 58 + 0.3715 * 18, align: 'left', color: '#bdbdbd', defaultText: 'TO', fixed: true }));
+    for (let i = 0; i < 3; i++) els.push(box(`to${tg}${i}`, `${g0} – időkérés ${i + 1}`, st[0] + 38 + i * 17 - 5.5, 58 - 5.5, 11, 11, C.to, { r: 5.5 }));
+  });
+  const pr = SB.strips[1];
+  els.push(box('ps', 'Negyed sáv', pr[0], 45, pr[1], 26, C.strip), txt(26, { id: 'period', label: 'Negyed', group: 'Eredményjelző', x: x + pr[0] + pr[1] / 2, y: y + 58 + 0.3715 * 26, align: 'center', maxWidth: pr[1] - 10, minScale: 0.6 }));
+  const t = base(id, league, 'livescore', 'Eredményjelző (saját)', 'Élő eredményjelző', { elements: els, background: null, reference: null, thumb: `templates/${id}/thumb.jpg` });
+  return t;
+}
+export const liveScoreTemplate = (league, opts) => liveScoreTpl(`livescore-${league}`, league, opts);
+
 // ───────────────────────── Vezetőedző nyilatkozata (coach interview) ─────────────────────────
 // Geometry and type of the owner's prototype "Hegedűs ITW BEAC előtt - 0924.psd" (women); the men's graphic has the same layout with the men's outline colour.
 // Left: the coach's cut-out photo (always an upload); right: the quote (small caps like the PSD or plain capitals, shrinks to fit), name, subtitle; club logo
