@@ -74,10 +74,10 @@ test('Játékvezetők: the accents of the top referee line keep clear of the pan
 
 test('partner logos: every studio graphic with room carries the Hunbasket · Tippmix · MKOSZ strip, and the binder fills it', async () => {
   const { TEMPLATES } = await import('../graphics/js/templates.js'), { bindForm, bindH2H, bindNextMatch } = await import('../graphics/js/binders.js'), store = await loadStore();
-  for (const t of TEMPLATES.filter(x => ['form', 'formpair', 'h2h', 'tiebreak', 'nextmatch'].includes(x.type))) assert.ok(t.elements.some(e => e.id === 'strip'), `${t.id} has the strip`);
+  for (const t of TEMPLATES.filter(x => ['form', 'formpair', 'h2h', 'tiebreak', 'nextmatch'].includes(x.type))) { const st = t.elements.find(e => e.id === 'strip'), pn = t.elements.find(e => e.id === 'panel'); assert.ok(st, `${t.id} has the strip`); assert.equal(st.visible, false, `${t.id}: the strip is unticked by default`); if (pn) assert.ok(Math.abs(st.box[0] - pn.box[0]) < 0.5, `${t.id}: the strip is centred under the panel`); }
   const m = store.upcoming('men')[0];
   assert.ok(bindForm(store, 'men', ['sopron']).strip.src.startsWith('strip/'));
   assert.ok(bindNextMatch(store, 'men', m).strip.src.startsWith('strip/'));
-  assert.ok(bindTiebreak(store, 'men', ['sopron', 'bphonved']).strip.geom.box[1] > 300, 'the strip sits below the (resized) panel');
+  { const v = bindTiebreak(store, 'men', ['sopron', 'bphonved']); assert.ok(v.strip.geom.box[1] > 300, 'the strip sits below the (resized) panel'); assert.ok(Math.abs(v.strip.geom.box[0] - v.panel.geom.box[0]) < 0.5, 'and stays centred under it'); }
   assert.equal(bindH2H(store, 'men', 'sopron', 'sopron').strip.visible, false, 'no panel, no strip');
 });

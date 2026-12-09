@@ -74,8 +74,8 @@ export const STAT_ROWS = [
 const PC_STRIP = { men: [382, 427, 60], women: [428, 409, 60] }; // x, width, height of the logo strip crop (templates/playercompare-<lg>/strip.png); it sits 12 px below the panel
 
 /** The partner strip (Hunbasket · Tippmix · MKOSZ, the PSDs' own crop `templates/playercompare-<lg>/strip.png`) as a fixed picture: its box for a top-left corner (x, y) and a width scale (owner 2026-12-08: every graphic carries at least the Tippmix logo, the trio wherever there is room). */
-export const trioBox = (league, x, y, scale = 1) => { const [, w, h] = PC_STRIP[league]; return [x + w * scale / 2, y + h * scale / 2, w * scale, h * scale]; };
-export const trioEl = (league, x, y, scale = 1) => ({ id: 'strip', type: 'image', label: 'Logósor (Hunbasket · Tippmix · MKOSZ)', group: 'Panel', box: trioBox(league, x, y, scale), fit: 'contain', fixedSrc: true, fixedFrame: true });
+export const trioBox = (league, x, y, scale = 1, centred = false) => { const [, w, h] = PC_STRIP[league]; return [centred ? x : x + w * scale / 2, y + h * scale / 2, w * scale, h * scale]; }; // centred: x is the MIDDLE of the strip (under the middle of the panel, as on the PSD graphics)
+export const trioEl = (league, x, y, scale = 1, centred = false) => ({ id: 'strip', type: 'image', label: 'Logósor (Hunbasket · Tippmix · MKOSZ)', group: 'Panel', box: trioBox(league, x, y, scale, centred), fit: 'contain', fixedSrc: true, fixedFrame: true, visible: false }); // off by default (owner 2026-12-09), tick it when wanted
 export const TRIO_GAP = 12; // px between a panel's bottom edge and the strip (as under the key-players panel)
 const PC_ROW0 = 253.5, PC_PITCH = 90.6667, PC_TOP = 2, PC_BELOW = 21.2; // first row's y, row pitch, panel top, space under the last row (from the PSD)
 export const PC_BUILDERS = {}; // template id → (rowKeys) => template (see app.js tpl())
@@ -256,7 +256,7 @@ function nextmatch(id, league) {
     { id: 'home.logo', type: 'image', label: 'Hazai logó', group: 'Hazai', box: [106.5, 165, 100, 100], fit: 'contain', logoOutline: true },
     { id: 'time', label: 'Kezdés időpontja', ...txt, x: 171, y: 186.7, font: 'italic', size: 58.333, maxWidth: 106 },
     { id: 'away.logo', type: 'image', label: 'Vendég logó', group: 'Vendég', box: [330, 165, 100, 100], fit: 'contain', logoOutline: true },
-    trioEl(league, 90, 236, 0.8),
+    trioEl(league, 233, 236, 0.8, true),
   ];
   return base(id, league, 'nextmatch', 'Nex Match graph.psd', 'Következik', {
     elements: els, background: null, reference: 'templates/nextmatch/reference.png', thumb: 'templates/nextmatch/thumb.jpg',
@@ -507,7 +507,7 @@ function panelFrame(league, x, y, w, h) {
 }
 function formTpl(id, league, rows) {
   const { x, y, w, row, pad } = FORM_PANEL, op = 0.9882, h = pad * 2 + row * rows;
-  const els = [panelFrame(league, x, y, w, h), trioEl(league, x, y + h + TRIO_GAP)];
+  const els = [panelFrame(league, x, y, w, h), trioEl(league, x + w / 2, y + h + TRIO_GAP, 1, true)];
   for (let r = 0; r < rows; r++) {
     const top = y + pad + r * row, k = `t${r}`;
     els.push({ id: `${k}.logo`, type: 'image', label: rows > 1 ? `${r + 1}. csapat logója` : 'Csapat logója', group: rows > 1 ? `${r + 1}. csapat` : 'Csapat', box: [x + pad + 85, top + 100, 140, 140], fit: 'contain', opacity: op, logoOutline: true });
@@ -534,7 +534,7 @@ function formTpl(id, league, rows) {
 export const H2H_PANEL = { x: 40, y: 40, w: 680, row: 86, pad: 24, rows: 6 }; // up to 6 meetings; the panel height follows the real number (bindH2H)
 export const H2H_COMP_LIFT = 8; // px the date moves up when a competition label sits under it
 function h2hTpl(id, league) {
-  const { x, y, w, row, pad, rows } = H2H_PANEL, op = 0.9882, h = pad * 2 + row * rows, els = [panelFrame(league, x, y, w, h), trioEl(league, x, y + h + TRIO_GAP)];
+  const { x, y, w, row, pad, rows } = H2H_PANEL, op = 0.9882, h = pad * 2 + row * rows, els = [panelFrame(league, x, y, w, h), trioEl(league, x + w / 2, y + h + TRIO_GAP, 1, true)];
   for (let r = 0; r < rows; r++) {
     const cy = y + pad + row * r + row / 2, g = `${r + 1}. meccs`, base = y + pad + row * r + row / 2;
     const txt = (size, extra) => ({ type: 'text', group: g, size, tracking: 25, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
@@ -560,7 +560,7 @@ export const TB_PANEL = { x: 40, y: 40, pad: 24, head: 96, row: 92, foot: 54, ma
 export const tbWidth = n => { const L = TB_PANEL.left; return TB_PANEL.pad * 2 + L.rank + L.logo + L.name + L.wl + L.h2h + L.all + TB_PANEL.colW * n; };
 export const tbHeight = n => TB_PANEL.pad * 2 + TB_PANEL.head + TB_PANEL.row * n + TB_PANEL.foot;
 function tiebreakTpl(id, league) {
-  const { x, y, pad, head, row, foot, max, colW, left: L } = TB_PANEL, op = 0.9882, w = tbWidth(max), h = tbHeight(max), els = [panelFrame(league, x, y, w, h), trioEl(league, x, y + h + TRIO_GAP)];
+  const { x, y, pad, head, row, foot, max, colW, left: L } = TB_PANEL, op = 0.9882, w = tbWidth(max), h = tbHeight(max), els = [panelFrame(league, x, y, w, h), trioEl(league, x + w / 2, y + h + TRIO_GAP, 1, true)];
   const txt = (size, extra) => ({ type: 'text', group: 'Tabella', size, tracking: 25, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
   const xs = { rank: x + pad, logo: x + pad + L.rank, name: x + pad + L.rank + L.logo, wl: x + pad + L.rank + L.logo + L.name };
   xs.h2h = xs.wl + L.wl; xs.all = xs.h2h + L.h2h; xs.mat = xs.all + L.all;
