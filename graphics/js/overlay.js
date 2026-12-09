@@ -5,8 +5,8 @@ import { loadDashboard } from './data.js';
 import { loadFonts, render, logoOutlines } from './engine.js';
 import { CLUBS, clubIdStrict } from './clubs.js';
 import { parseGame, decodeFeed, feedProblem, applyOfficialNames, needsOfficialNames, nextAutoPlayer } from './live.js';
-import { templateById, LIVE_BUILDERS, LIVE_TEAM_BUILDERS, LIVE_LEADER_BUILDERS, liveKeys, liveTeamKeys, liveCorner, bugSizeOf, liveXTpl } from './templates.js';
-import { bindLiveStat, bindLiveTeam, bindLiveLeaders, bindLiveX } from './binders.js';
+import { templateById, LIVE_BUILDERS, LIVE_TEAM_BUILDERS, LIVE_LEADER_BUILDERS, liveKeys, liveTeamKeys, liveCorner, bugSizeOf, liveXTpl, liveStartTemplate } from './templates.js';
+import { bindLiveStat, bindLiveTeam, bindLiveLeaders, bindLiveX, bindLiveStart } from './binders.js';
 import { X_STATS, xVisibleKeys, xGameFor } from './statbuilt.js';
 import { parseOverlay, normOnAir, withDefaults } from './overlay-params.js';
 import { imageUrl } from './image-urls.js';
@@ -51,12 +51,14 @@ async function ensureImages(t, values) {
 
 /** The template for this link: the ticked statistics decide its geometry, as in the studio. */
 function buildTemplate(game) {
+  if (onAir.graphic === 'livestart') { const h0 = game.teams.home, id0 = clubIdStrict(P.league, h0.short) || clubIdStrict(P.league, h0.name); startSize = id0 ? bugSizeOf(P.league, id0) : 'large'; return liveStartTemplate(P.league, startSize); } // Kezdő 5: placed like the player insert (the host club decides the score bug)
   const t = templateById(`${onAir.graphic}-${P.league}`), L = withDefaults(onAir.live, globalDefaults);
   if (onAir.graphic === 'liveleaders') return LIVE_LEADER_BUILDERS[t.id](liveKeys(L.leaderStats));
   if (onAir.graphic === 'liveteam') { lastKeys = liveTeamKeys(L.teamStats).join(); return LIVE_TEAM_BUILDERS[t.id](liveTeamKeys(L.teamStats), lookNow()); }
   const h = game.teams.home, homeId = clubIdStrict(P.league, h.short) || clubIdStrict(P.league, h.name); // which score bug the broadcast carries (the host club decides)
   return LIVE_BUILDERS[t.id](liveKeys(Array.isArray(L.stats) && L.stats.length ? L.stats : L.variant), liveCorner(L.corner), homeId ? bugSizeOf(P.league, homeId) : 'large');
 }
+let startSize = 'large'; // Kezdő 5: which score bug the host club carries (set when the template is built)
 let autoState = null, autoWaiting = false; // last-scorer mode of the single-player graphic: who is shown and since when (page memory only; a reload starts from the manual player)
 function bind(game) {
   const sel = { ...withDefaults(onAir.live, globalDefaults), teamLook: lookNow(), fetchedAt: '' }, lg = P.league;
@@ -64,6 +66,7 @@ function bind(game) {
     ({ state: autoState, waiting: autoWaiting } = nextAutoPlayer(autoState, game.lastScore, Date.now()));
     if (autoState) { sel.player = autoState.code; sel.side = autoState.side; }
   } else { autoState = null; autoWaiting = false; }
+  if (onAir.graphic === 'livestart') return bindLiveStart(store, lg, game, sel, photoIds, startSize);
   return onAir.graphic === 'liveleaders' ? bindLiveLeaders(store, lg, game, sel, photoIds) : onAir.graphic === 'liveteam' ? bindLiveTeam(store, lg, game, sel) : bindLiveStat(store, lg, game, sel, photoIds);
 }
 

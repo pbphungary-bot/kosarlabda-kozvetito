@@ -1621,6 +1621,28 @@ try {
 
   const isLive = u => u.pathname === '/live'; // exactly the relay: the glob '**/live?*' would also catch /live-state (the ? matches the dash)
   // OBS overlay: any game / graphic from a link alone, transparent, self-updating, survives a reload (the OBS "refresh cache" hotkey)
+  await check('Kezdő 5: only the admin link sees the graphic, the order can be shuffled and the overlay follows it', async () => {
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
+    const kctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1500 } }));
+    await kctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const cp = await kctx.newPage(); await cp.goto(`${URL}/graphics/live.html`); // a commentator: no admin key
+    await cp.fill('#game', 'whun_135588'); await cp.dispatchEvent('#game', 'change');
+    await cp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent));
+    assert.equal(await cp.locator('.onairBtn[data-g="livestart"]').count(), 0, 'no Kezdő 5 button for a commentator'); assert.equal(await cp.locator('.catLink[data-g="livestart"]').count(), 0, 'and no link');
+    const ap = await kctx.newPage(); await ap.goto(`${URL}/graphics/live.html?admin=e2e-admin-key`); await ap.waitForSelector('#defaultLook');
+    await ap.fill('#game', 'whun_135588'); await ap.dispatchEvent('#game', 'change');
+    await ap.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent) && document.querySelector('.onairBtn[data-g="livestart"]:not([disabled])'));
+    assert.match(await ap.locator('.catLink[data-g="livestart"]').inputValue(), /\/graphics\/overlay\.html\?game=whun_135588&show=livestart$/, 'its own link');
+    await ap.click('.onairBtn[data-g="livestart"]'); await ap.waitForSelector('#opts .stUp');
+    const rows = () => ap.$$eval('#opts [data-side="home"][data-code]', r => r.map(e => e.dataset.code));
+    const before = await rows(); assert.ok(before.length >= 2);
+    await ap.locator('#opts [data-side="home"][data-code] .stDown').first().click();
+    await ap.waitForFunction(() => /Elküldve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
+    const after = await rows(); assert.equal(after[0], before[1]); assert.equal(after[1], before[0], 'the first card moved down one place');
+    const ov = await kctx.newPage(); await ov.goto(`${URL}/graphics/overlay.html?game=whun_135588&show=livestart`);
+    await ov.waitForFunction(() => window.__overlay.drawn().startsWith('livestart|'), null, { timeout: 30000 });
+    await ap.click('#opts .stReset[data-side="home"]'); assert.deepEqual(await rows(), before, 'the reset button restores the default order');
+  });
   await check('Builder: a link per live graphic always shows its own graphic, whatever the builder has on air', async () => {
     const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
     const bctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1100 } }));
@@ -1744,7 +1766,7 @@ try {
     await lp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent));
     const link = await lp.inputValue('#link');
     assert.match(link, /\/graphics\/overlay\.html\?game=whun_135563$/, 'the link holds the game only');
-    assert.equal(await lp.locator('.onairBtn').count(), 5, 'four graphics + off');
+    assert.equal(await lp.locator('.onairBtn').count(), 6, 'four graphics + Kezdő 5 (admin only) + off');
     // the fixed link of the game in OBS (a second page)
     const ov = await bctx.newPage(); await ov.goto(link);
     await ov.waitForFunction(() => document.body.dataset.ready === '1');
