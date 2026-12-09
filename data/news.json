@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-09T01:30:37.482124+00:00",
+  "checked_at": "2026-12-09T13:16:12.922817+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 5,
+      "added": 4,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -23,8 +23,8 @@
       "source": "Hunbasket",
       "status": "ok",
       "candidates": 12,
-      "added": 1,
-      "repaired": 9,
+      "added": 0,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -180,8 +180,8 @@
       "candidates": 16,
       "attempted": 16,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 15,
+      "added": 0,
+      "repaired": 16,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 16,
@@ -247,8 +247,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 10,
+      "added": 1,
+      "repaired": 9,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -263,8 +263,8 @@
       "candidates": 16,
       "attempted": 16,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 12,
+      "added": 0,
+      "repaired": 13,
       "article_errors": 3,
       "listing_errors": [
         "article https://www.nkapecswomen.hu/tartalmak/Adatkezelesi-tajekoztato/: HTTPError: HTTP Error 404: Not Found",
@@ -470,7 +470,6 @@
         "sitemap:HTTPError",
         "sitemap:HTTPError",
         "sitemap:TimeoutError",
-        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -555,22 +554,88 @@
       "reason": "partial_extraction_or_listing_failure",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
-      "candidates": 29,
-      "attempted": 29,
+      "candidates": 30,
+      "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 26,
-      "article_errors": 3,
+      "added": 1,
+      "repaired": 28,
+      "article_errors": 1,
       "listing_errors": [
-        "article https://tfse.hu/elerhetosegek/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/nem-talaltuk-a-ritmust-szekszardon/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/szekszardon-zarjuk-a-valogatott-szunet-elotti-bajnoki-szakaszt/: TimeoutError: The read operation timed out"
+        "article https://tfse.hu/a-miskolci-teljesitmenyre-epitve-utazunk-a-listavezetohoz/: TimeoutError: The read operation timed out"
       ],
-      "usable_articles": 26,
+      "usable_articles": 29,
       "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "Nemzeti Sport",
+      "title": "Berényi Sándor: A tízbe jutás a célunk",
+      "summary": "Berényi Sándor: A tízbe jutás a célunk",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/berenyi-sandor-a-tizbe-jutas-a-celunk/",
+      "published_at": "2026-12-09T13:30:53+01:00",
+      "summary_method": "headline_fallback",
+      "teams": []
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Muhamed Pasalic : Ennél sokkal jobb teljesítmény kell tőlünk támadásban és védekezésben is",
+      "summary": "Lakits András : Gratulálok a csapatnak a győzelemhez!",
+      "url": "https://bball1.hu/muhamed-pasalic-ennel-sokkal-jobb-teljesitmeny-kell-tolunk-tamadasban-es-vedekezesben-is/",
+      "published_at": "2026-12-09T13:19:32+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Nyilatkozatcsokor a szerdai bajnoki mérkőzések előtt",
+      "summary": "Szerdán rendezik a bajnokság 11. fordulójának mérkőzéseit.",
+      "url": "https://wbasket.hu/nyilatkozatcsokor-a-szerdai-bajnoki-merkozesek-elott-12/",
+      "published_at": "2026.12.09. 12:12",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "„A szövetség ezért nyilván más partnereket is keres a közeljövőben a tévéközvetítésekre”",
+      "summary": "Az MKOSZ a 2026-27-es szezonra már csak 40 millió forinthoz jutott a közvetítési pénzekből.",
+      "url": "https://bball1.hu/a-szovetseg-ezert-nyilvan-mas-partnereket-is-keres-a-kozeljovoben-a-tevekozvetitesekre/",
+      "published_at": "2026-12-09T11:01:50+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Bosnyák válogatott irányító érkezett Kaposvárra",
+      "summary": "Ryan Woolridge további szerepeltetése a csapatban pedig egyeztetés alatt áll.",
+      "url": "https://bball1.hu/bosnyak-valogatott-iranyito-erkezett-kaposvarra/",
+      "published_at": "2026-12-09T10:10:00+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Flasár Zalán: tizenhatan vagyunk a csapatban, minden percért meg kell küzdeni",
+      "summary": "A válogatottal előre egyeztette, hogy év közben nem tud a csapat rendelkezésére állni.",
+      "url": "https://bball1.hu/flasar-zalan-tizenhatan-vagyunk-a-csapatban-minden-percert-meg-kell-kuzdeni/",
+      "published_at": "2026-12-09T07:58:05+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "Klub: DVTK HUNTHERM",
+      "title": "Ma itthon játszik a DVTK HUNTHERM",
+      "summary": "Magyar Gergely: - Az ellenfél erejét mutatja, hogy elvették legutóbb a Sopron veretlenségét.",
+      "url": "http://dvtk.eu/37782-Ma_itthon_jatszik_a_DVTK_HUNTHERM-cikk-kosarlabda/",
+      "published_at": "2026-12-09T06:00:00+01:00",
+      "summary_method": "article_body",
+      "publisher_club": "DVTK HUNTHERM",
+      "league": "women",
+      "teams": [
+        "women|DVTK HUNTHERM"
+      ]
+    },
     {
       "source": "Nemzeti Sport",
       "title": "A Honvéd magabiztosan verte meg a Kaposvárt a férfi kosárlabda NB I-ben",
@@ -607,6 +672,19 @@
         "women|TFSE"
       ],
       "league": "women"
+    },
+    {
+      "source": "Klub: Csata TKK",
+      "title": "Hazai pályán folytatjuk: az ELTE BEAC Újbuda érkezik az E.ON Sportcsarnokba",
+      "summary": "Az elmúlt hétvégén csapatunk a bajnoki menetrendnek megfelelően pihenőnapos volt, így közel másfél hét telt […]",
+      "url": "https://csatatkk.hu/2026/12/08/hazai-palyan-folytatjuk-az-elte-beac-ujbuda-erkezik-az-e-on-sportcsarnokba/",
+      "published_at": "2026-12-08T19:04:40+00:00",
+      "summary_method": "source_description",
+      "publisher_club": "Csata TKK",
+      "league": "women",
+      "teams": [
+        "women|Csata TTK"
+      ]
     },
     {
       "source": "BB1.hu",
@@ -758,6 +836,18 @@
       "teams": [
         "women|DVTK HUNTHERM"
       ]
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "A saját játéka csiszolására helyezi a hangsúlyt a Sopron",
+      "summary": "Erőltetett menetben van a Sopron Basket, mely múlt héten zárta az Európa Kupa csoportkörét a Benfica ellen.",
+      "url": "https://wbasket.hu/a-sajat-jateka-csiszolasara-helyezi-a-hangsulyt-a-sopron/",
+      "published_at": "2026.12.08. 11:34",
+      "summary_method": "article_body",
+      "teams": [
+        "women|Sopron Basket"
+      ],
+      "league": "women"
     },
     {
       "source": "Nemzeti Sport",
@@ -17595,6 +17685,19 @@
       ]
     },
     {
+      "source": "Klub: TFSE",
+      "title": "Futsal: Gólzáporos hetek és megerősödött pozíciók!",
+      "summary": "Alaposan felpörögtek az események mindkét felnőtt futsalcsapatunk háza táján.",
+      "url": "https://tfse.hu/futsal-golzaporos-hetek-es-megerosodott-poziciok/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "TFSE",
+      "league": "women",
+      "teams": [
+        "women|TFSE"
+      ]
+    },
+    {
       "source": "Klub: Egis Körmend",
       "title": "Fordulatos mérkőzésen, győzelem a Sopron ellen!",
       "summary": "Egis Körmend - A háromszoros magyar bajnok, hétszeres kupagyőztes férfi kosárlabda csapat hivatalos oldala.",
@@ -17832,6 +17935,19 @@
       "title": "Egy csésze Falco-élmény – már kedvenc játékosaid képével is rendelhető a Falco kávé!",
       "summary": "Egy csésze Falco-élmény – már kedvenc játékosaid képével is rendelhető a Falco kávé!",
       "url": "https://falcokc.com/egy-csesze-falco-elmeny-mar-kedvenc-jatekosaid-kepevel-is-rendelheto-a-falco-kave/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "EZT A RITMUST SZERETJÜK – NINCS KÖNNYŰ DOLGUNK, DE ILYEN EZ A DECEMBER!",
+      "summary": "EZT A RITMUST SZERETJÜK – NINCS KÖNNYŰ DOLGUNK, DE ILYEN EZ A DECEMBER!",
+      "url": "https://falcokc.com/ezt-a-ritmust-szeretjuk-nincs-konnyu-dolgunk-de-ilyen-ez-a-december/",
       "published_at": null,
       "summary_method": "headline_fallback",
       "publisher_club": "Falco KC Szombathely",
