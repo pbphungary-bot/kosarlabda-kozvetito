@@ -79,3 +79,11 @@ Moved unchanged from `CLAUDE.md`; the short checklist there lists the most impor
 - **Live positions must follow the graphic, not the picture.** The live graphics grow with the ticked rows, so a fixed pixel position for the partner logo was useless; anchor to a corner of what `render` really drew (`graphicBounds(report)`), keep a fixed position only as an option.
 - **Do not redraw a form while the owner types into it** (the logo fields re-rendered the admin box after every save and swallowed the next field): update only what changed.
 - **"What have you done???" can be your own debug screenshots** (an Intro picture appeared in the Claude window): say plainly that scratch pictures are test output; keep scratch work in the scratchpad and do not open pictures while the owner says stop.
+
+## 2026-12-09 (live graphics: Kezdő 5, court, scoreboard, points)
+- **Show a picture and ask before building a bigger feature** – the owner rejected a mock where the jersey number and the bench points had the same colour/size; two mock rounds were cheaper than a rebuild. Different kinds of numbers need different size AND colour.
+- **Say each label once:** a column header already names it (KISPADOK) – do not repeat it in the card.
+- **Before the game the graphic must stay untouched:** new live content appears only once the game has begun (`gameBegun`) and a bench column only after a bench player played; check this on a fresh (0–0, no court time) game in the unit test.
+- **Template and binder must agree:** anything that changes the layout (here the KISPADOK column) is decided by ONE pure function (`startPoints`) that both call; the overlay rebuilds the template every draw, so it can depend on the game.
+- **A test on a finished fixture game now shows points:** old plain-card tests pass `startPoints: false`.
+- A PR the owner has not merged keeps collecting later commits on the same branch: say so in its title/body (PR #131 now holds polling + points).
