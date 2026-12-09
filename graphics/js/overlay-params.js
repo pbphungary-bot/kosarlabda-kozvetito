@@ -103,6 +103,9 @@ export function normOnAir(raw) {
   { const s = Number(r.courtFit?.s); const f = {}; if (r.courtFit?.s !== '' && r.courtFit?.s != null && Number.isFinite(s)) f.s = Math.min(100, Math.max(50, Math.round(s))); if (['tl', 'tr', 'bl', 'br', 'c'].includes(r.courtFit?.a)) f.a = r.courtFit.a; if (Object.keys(f).length) live.courtFit = f; } // the whole court graphic: size in percent and the corner it sticks to
   if (r.courtMode === 'circle') live.courtMode = 'circle'; // Kezdő 5 – pálya: photos in circles (default: as they are); a size in percent per kind of element (50–180)
   { const sc = {}; for (const k of ['photo', 'name', 'num', 'logo', 'vs']) { const n = Number(r.courtScale?.[k]); if (Number.isFinite(n) && n >= 50 && n <= 180 && n !== 100) sc[k] = Math.round(n); } if (Object.keys(sc).length) live.courtScale = sc; }
+  if (r.courtOutlineOn === true) live.courtOutlineOn = true; // Kezdő 5 – pálya has its OWN outline settings (owner 2026-12-09: the two Kezdő 5 graphics never share a setting)
+  if (px(r.courtOutlineSize, 12) !== undefined) live.courtOutlineSize = px(r.courtOutlineSize, 12);
+  { const c = hex(r.courtOutlineColor); if (c) live.courtOutlineColor = c; }
   if (r.startOutlineOn === true) live.startOutlineOn = true; // Kezdő 5: outline around the photos (off by default) and the size of all photos (percent)
   if (px(r.startOutlineSize, 12) !== undefined) live.startOutlineSize = px(r.startOutlineSize, 12);
   { const c = hex(r.startOutlineColor); if (c) live.startOutlineColor = c; }
