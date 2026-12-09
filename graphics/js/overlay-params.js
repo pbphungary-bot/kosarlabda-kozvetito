@@ -2,7 +2,7 @@
 // (a cache-refresh hotkey in OBS just reloads the same page) and nothing is shared between sources (any number of games / graphics at once).
 import { gameCode } from './live.js';
 
-export const OVERLAY_GRAPHICS = { livestat: 'Játékos-betét', liveteam: 'Csapatok összevetése', liveleaders: 'Három vezető', livex: 'Haladó statisztika' };
+export const OVERLAY_GRAPHICS = { livestat: 'Játékos-betét', liveteam: 'Csapatok összevetése', liveleaders: 'Három vezető', livex: 'Haladó statisztika', livestart: 'Kezdő 5' };
 const list = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean);
 
 /** League of a game from its netcasting code: whun_… = women, hun_… / hunu18_… = men's competitions (the youth codes keep their old names). */
@@ -86,6 +86,7 @@ export function normOnAir(raw) {
   const keys = a => (Array.isArray(a) ? a.map(String).filter(k => /^[a-z0-9]{1,12}$/.test(k)).slice(0, 20) : []);
   const hex = s => (/^#[0-9a-f]{6}$/i.test(String(s ?? '')) ? String(s).toLowerCase() : null);
   const live = { side: r.side === 'away' ? 'away' : 'home' };
+  { const so = {}; for (const sd of ['home', 'away']) { const a = r.startOrder?.[sd]; if (Array.isArray(a)) { const c = a.map(String).filter(k => /^[A-Za-z0-9_-]{1,20}$/.test(k)).slice(0, 12); if (c.length) so[sd] = c; } } if (Object.keys(so).length) live.startOrder = so; } // Kezdő 5: the commentator's own order of the cards (player codes)
   if (typeof r.player === 'string' && /^[A-Za-z0-9_-]{1,20}$/.test(r.player)) live.player = r.player;
   if (r.corner === 'gap' || r.corner === 'tl') live.corner = r.corner;
   if (r.auto === true) live.auto = true; // single-player graphic: always the last scorer (the manual player is only the start)
