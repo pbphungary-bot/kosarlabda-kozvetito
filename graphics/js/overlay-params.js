@@ -26,13 +26,13 @@ export function parseOverlay(search) {
     teamLook: ['outline', 'fill', 'numbers', 'soft', 'clear'].includes(q.get('teamLook')) ? q.get('teamLook') : undefined,
   };
   for (const k of Object.keys(live)) if (live[k] === undefined) delete live[k];
-  const refresh = Math.min(60, Math.max(2, Number(q.get('refresh')) || 3));
+  const refresh = Math.min(60, Math.max(1, Number(q.get('refresh')) || 1)); // seconds between two asks of the server's feed copy: 1 by default (owner 2026-12-09: as often as possible); an unchanged feed is never redrawn
   const show = OVERLAY_GRAPHICS[q.get('show')] ? q.get('show') : null; // a link of one category: always this graphic, with the builder's settings (see categoryLinkQuery)
   return { game, graphic, show, fixed: q.has('g'), league: game ? gameLeague(game) : 'men', templateId: game ? `${graphic}-${gameLeague(game)}` : null, live, refresh, token: q.get('token') || '', debug: q.get('debug') === '1', at: q.has('at') && Number.isFinite(Number(q.get('at'))) && q.get('at') !== '' ? Number(q.get('at')) : null };  // at: test replay of a finished game at that minute (advanced stats only)
 }
 
 /** Settings → query string (the link maker). Only what differs from the defaults is written, so the links stay short. */
-export function overlayQuery({ game, graphic, live = {}, token = '', refresh = 3 }) {
+export function overlayQuery({ game, graphic, live = {}, token = '', refresh = 1 }) {
   const q = new URLSearchParams();
   q.set('game', gameCode(game) || '');
   q.set('g', OVERLAY_GRAPHICS[graphic] ? graphic : 'liveteam');
@@ -46,7 +46,7 @@ export function overlayQuery({ game, graphic, live = {}, token = '', refresh = 3
   if (graphic === 'liveteam' && live.teamStats?.length) q.set('teamStats', live.teamStats.join(','));
   if (graphic === 'livex' && live.xStats?.length) q.set('xStats', live.xStats.join(','));
   if (graphic === 'liveleaders' && live.leaderStats?.length) q.set('leaderStats', live.leaderStats.join(','));
-  if (refresh !== 3) q.set('refresh', String(refresh));
+  if (refresh !== 1) q.set('refresh', String(refresh));
   if (token) q.set('token', token);
   return q.toString();
 }
