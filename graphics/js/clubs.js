@@ -152,3 +152,15 @@ export function club(league, id) {
   const c = CLUBS[league]?.[id];
   return c ? { id, league, ...c, intro: c.intro || c.official } : null;
 }
+
+/** The three-letter code of a club on the scoreboard graphic. The owner's codes first (all 25 clubs of both leagues); any other club: the first three letters of its short name (the builder can override a code per game). */
+export const CLUB_ABBR = { // the owner's lists (2026-12-09), by club id; a club that is not listed gets the first three letters of its short name
+  sopronbasket: 'SOP', dvtkhuntherm: 'DVTK', tfse: 'TFSE', eltebeacujbuda: 'BEAC', csatattk: 'CSAT', nkauniversitaspecs: 'NKA', vasasakademia: 'VAS', davidkornelka: 'CEG',
+  bkgprimaszigetszentmiklos: 'BKG', tarrkscszekszard: 'KSC', sercounigyor: 'ETO',
+  // the men's league (owner 2026-12-09)
+  albafehervar: 'ALBA', atomermomuse: 'ASE', sopron: 'SKC', deac: 'DEAC', bphonved: 'HONV', kaposvar: 'KKK', falcokc: 'FALC', nkapecs: 'NKA', szedeak: 'SZEG', oroszlany: 'OSE', kormend: 'MTE', kecskemet: 'KECS', fot: 'FÓT', szolnok: 'OLAJ' };
+export function clubAbbr(league, id, fallbackName = '') {
+  if (id && CLUB_ABBR[id]) return CLUB_ABBR[id];
+  const name = (id && club(league, id)?.short) || fallbackName;
+  return normalizeTeamName(String(name).split(/[\s-]+/)[0]).toUpperCase().slice(0, 3) || '–';
+}

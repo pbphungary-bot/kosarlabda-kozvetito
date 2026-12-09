@@ -2,7 +2,7 @@
 // (a cache-refresh hotkey in OBS just reloads the same page) and nothing is shared between sources (any number of games / graphics at once).
 import { gameCode } from './live.js';
 
-export const OVERLAY_GRAPHICS = { livestat: 'Játékos-betét', liveteam: 'Csapatok összevetése', liveleaders: 'Három vezető', livex: 'Haladó statisztika', livestart: 'Kezdő 5', livecourt: 'Kezdő 5 – pálya' };
+export const OVERLAY_GRAPHICS = { livestat: 'Játékos-betét', liveteam: 'Csapatok összevetése', liveleaders: 'Három vezető', livex: 'Haladó statisztika', livestart: 'Kezdő 5', livecourt: 'Kezdő 5 – pálya', livescore: 'Eredményjelző' };
 const list = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean);
 
 /** League of a game from its netcasting code: whun_… = women, hun_… / hunu18_… = men's competitions (the youth codes keep their old names). */
@@ -101,6 +101,8 @@ export function normOnAir(raw) {
   if (px(r.leaderOutlineSize, 12) !== undefined) live.leaderOutlineSize = px(r.leaderOutlineSize, 12); // outline thickness of the photos, 0–12 px
   { const lg = {}; for (const sd of ['home', 'away']) { const x = Number(r.courtLogos?.[sd]?.x), y = Number(r.courtLogos?.[sd]?.y); if (r.courtLogos?.[sd]?.x !== '' && r.courtLogos?.[sd]?.x != null && Number.isFinite(x) && r.courtLogos?.[sd]?.y !== '' && r.courtLogos?.[sd]?.y != null && Number.isFinite(y)) lg[sd] = { x: Math.min(1920, Math.max(0, Math.round(x))), y: Math.min(1080, Math.max(0, Math.round(y))) }; } if (Object.keys(lg).length) live.courtLogos = lg; } // Kezdő 5 – pálya: the club logos' own places (middle point, px of the 1920×1080 picture)
   { const s = Number(r.courtFit?.s); const f = {}; if (r.courtFit?.s !== '' && r.courtFit?.s != null && Number.isFinite(s)) f.s = Math.min(100, Math.max(50, Math.round(s))); if (['tl', 'tr', 'bl', 'br', 'c'].includes(r.courtFit?.a)) f.a = r.courtFit.a; if (Object.keys(f).length) live.courtFit = f; } // the whole court graphic: size in percent and the corner it sticks to
+  if (r.scoreMode === 'both' || r.scoreMode === 'logo') live.scoreMode = r.scoreMode; // Eredményjelző: short name only (default) / logo + name / logo only
+  { const sn = {}; for (const sd of ['home', 'away']) { const t = String(r.scoreNames?.[sd] ?? '').trim().toUpperCase().replace(/[^A-Z0-9ÁÉÍÓÖŐÚÜŰ]/g, '').slice(0, 4); if (t) sn[sd] = t; } if (Object.keys(sn).length) live.scoreNames = sn; } // the commentator's own short name of a team for this game
   if (r.courtMode === 'circle') live.courtMode = 'circle'; // Kezdő 5 – pálya: photos in circles (default: as they are); a size in percent per kind of element (50–180)
   { const sc = {}; for (const k of ['photo', 'name', 'num', 'logo', 'vs']) { const n = Number(r.courtScale?.[k]); if (Number.isFinite(n) && n >= 50 && n <= 180 && n !== 100) sc[k] = Math.round(n); } if (Object.keys(sc).length) live.courtScale = sc; }
   if (r.courtOutlineOn === true) live.courtOutlineOn = true; // Kezdő 5 – pálya has its OWN outline settings (owner 2026-12-09: the two Kezdő 5 graphics never share a setting)

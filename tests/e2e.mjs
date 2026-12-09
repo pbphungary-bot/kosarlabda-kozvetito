@@ -1621,6 +1621,21 @@ try {
 
   const isLive = u => u.pathname === '/live'; // exactly the relay: the glob '**/live?*' would also catch /live-state (the ? matches the dash)
   // OBS overlay: any game / graphic from a link alone, transparent, self-updating, survives a reload (the OBS "refresh cache" hotkey)
+  await check('Eredményjelző: every commentator can put it on air, the codes can be typed, and the overlay draws it', async () => {
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
+    const sctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1500 } }));
+    await sctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const cp = await sctx.newPage(); await cp.goto(`${URL}/graphics/live.html`); // a commentator: no admin key
+    await cp.fill('#game', 'whun_135577'); await cp.dispatchEvent('#game', 'change');
+    await cp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent) && document.querySelector('.onairBtn[data-g="livescore"]:not([disabled])'));
+    assert.match(await cp.locator('.catLink[data-g="livescore"]').inputValue(), /\/graphics\/overlay\.html\?game=whun_135577&show=livescore$/);
+    await cp.click('.onairBtn[data-g="livescore"]'); await cp.waitForSelector('#scMode');
+    assert.equal(await cp.getAttribute('.scName[data-side="home"]', 'placeholder'), 'ETO', "the club's own code is the suggestion");
+    await cp.selectOption('#scMode', 'both'); await cp.fill('.scName[data-side="home"]', 'etob'); await cp.dispatchEvent('.scName[data-side="home"]', 'change');
+    await cp.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135577', { cache: 'no-store' })).json(); return j.state.scoreMode === 'both' && j.state.scoreNames?.home === 'ETOB'; }, null, { timeout: 15000 });
+    const ov = await sctx.newPage(); await ov.goto(`${URL}/graphics/overlay.html?game=whun_135577&show=livescore`);
+    await ov.waitForFunction(() => window.__overlay.drawn().startsWith('livescore|') && /90–48/.test(window.__overlay.status()), null, { timeout: 30000 });
+  });
   await check('Kezdő 5: only the admin link sees the graphic, the order can be shuffled and the overlay follows it', async () => {
     const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
     const kctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1500 } }));
@@ -1668,7 +1683,7 @@ try {
     assert.equal(await lp.locator('#defaultLook').count(), 0, 'no look setting on the commentator link'); assert.equal(await lp.isVisible('#defaultsBox'), false);
     await lp.fill('#game', 'https://netcasting4.webpont.com/?whun_135570'); await lp.dispatchEvent('#game', 'change');
     await lp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent));
-    assert.equal(await lp.locator('.catLink').count(), 4, 'four category links under the main link (team comparison, three leaders, player insert, advanced stats)');
+    assert.equal(await lp.locator('.catLink').count(), 5, 'five category links under the main link for a commentator (team comparison, three leaders, player insert, advanced stats, scoreboard)');
     const link = g => lp.locator(`.catLink[data-g="${g}"]`).inputValue();
     assert.match(await link('liveleaders'), /\/graphics\/overlay\.html\?game=whun_135570&show=liveleaders$/);
     await lp.click('.onairBtn[data-g="liveteam"]'); // the builder puts the team comparison on air
@@ -1781,7 +1796,7 @@ try {
     await lp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent));
     const link = await lp.inputValue('#link');
     assert.match(link, /\/graphics\/overlay\.html\?game=whun_135563$/, 'the link holds the game only');
-    assert.equal(await lp.locator('.onairBtn').count(), 7, 'four graphics + Kezdő 5 and Kezdő 5 – pálya (admin only) + off');
+    assert.equal(await lp.locator('.onairBtn').count(), 8, 'four graphics + Eredményjelző + Kezdő 5 and Kezdő 5 – pálya (admin only) + off');
     // the fixed link of the game in OBS (a second page)
     const ov = await bctx.newPage(); await ov.goto(link);
     await ov.waitForFunction(() => document.body.dataset.ready === '1');
