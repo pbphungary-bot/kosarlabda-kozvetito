@@ -1631,8 +1631,8 @@ try {
     assert.match(await cp.locator('.catLink[data-g="livescore"]').inputValue(), /\/graphics\/overlay\.html\?game=whun_135577&show=livescore$/);
     await cp.click('.onairBtn[data-g="livescore"]'); await cp.waitForSelector('#scMode');
     assert.equal(await cp.getAttribute('.scName[data-side="home"]', 'placeholder'), 'ETO', "the club's own code is the suggestion");
-    await cp.selectOption('#scMode', 'both'); await cp.fill('.scName[data-side="home"]', 'etob'); await cp.dispatchEvent('.scName[data-side="home"]', 'change');
-    await cp.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135577', { cache: 'no-store' })).json(); return j.state.scoreMode === 'both' && j.state.scoreNames?.home === 'ETOB'; }, null, { timeout: 15000 });
+    await cp.selectOption('#scMode', 'name'); await cp.fill('.scName[data-side="home"]', 'etob'); await cp.dispatchEvent('.scName[data-side="home"]', 'change');
+    await cp.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135577', { cache: 'no-store' })).json(); return j.state.scoreMode === 'name' && j.state.scoreNames?.home === 'ETOB'; }, null, { timeout: 15000 });
     const ov = await sctx.newPage(); await ov.goto(`${URL}/graphics/overlay.html?game=whun_135577&show=livescore`);
     await ov.waitForFunction(() => window.__overlay.drawn().startsWith('livescore|') && /90–48/.test(window.__overlay.status()), null, { timeout: 30000 });
   });
