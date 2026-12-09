@@ -48,6 +48,13 @@ A *Kimeneti méret (képarány)* szakaszban a teljes kép mérete választható:
 4. **Lejátszás**, majd **MP4 mentése** (képkockánként pontos) / átlátszatlan WebM / PNG állókép.
 5. Az adatok hétfőn és pénteken reggel frissülnek (csak a folyó szezon).
 
+## Újdonságok (2026-12-08 / 09)
+- **Egymás elleni tabella:** új grafika a Stúdióban – 2–6 csapat mini tabellája (azonos győzelemszámnál a mini tabella dönt: előbb az egymás elleni győzelmek, azonosnál a mini tabella pontkülönbsége). Lásd a README-ben.
+- **Logósor** a Forma / Egymás ellen / mini tabella / Következik grafikán: a panel alatt középen, alapból ki van kapcsolva (pipa az elemlistában).
+- **Partner logó az élő grafikákon:** az admin linken, minden élő grafikának külön (sarokhoz kötve, együtt mozog a grafikával); a közvetítők nem érik el.
+- **Dobástérkép:** ovális lelátó; a BEDOBOTT / KIHAGYOTT mérő kisebb és a név és az évad doboz közti rész közepén áll; a játékos neve szerkeszthető (külföldieknél *Keresztnév ↔ vezetéknév* gomb, a böngészőben marad meg).
+- **Keret (tábla):** a mezszám akkor is a név középvonalán marad, ha a *Mezszámok (%)* értéket változtatod. **Játékvezetők:** a három név 8 pixellel lejjebb áll, hogy az ékezetek ne érjenek a keretbe.
+
 ## Ha valami nem stimmel
 | Jelenség | Mit jelent | Mit tegyél |
 |---|---|---|
