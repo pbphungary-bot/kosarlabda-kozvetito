@@ -28,6 +28,7 @@ test('Scoreboard: team fouls of the current period, period text, no clock anywhe
   assert.equal(teamFouls(at(2, { foulsByPeriod: { home: [4, 2], away: [] } }), 'home'), 2); assert.equal(teamFouls(at(3, { foulsByPeriod: { home: [4, 2], away: [] } }), 'home'), 0, 'fouls start again in every period');
   assert.deepEqual([1, 2, 3, 4, 5, 6].map(periodText), ['1ST', '2ND', '3RD', '4TH', 'OT', '2OT']);
   const t = liveScoreTemplate('women', {}); assert.ok(!t.elements.some(e => /clock|time/i.test(e.id)), 'the scoreboard has no clock');
+  const cr = t.elements.find(e => e.id === 'credit'); assert.equal(cr.defaultText, 'AZ MTVA ENGEDÉLYÉVEL'); assert.ok(cr.y > SB.y + SB.h, 'the credit line stands UNDER the bar'); assert.ok(cr.y < 1075 && cr.size >= 18, 'inside the picture, small but readable'); assert.equal(cr.align, 'right'); assert.ok(cr.x <= SB.x + SB.w);
 });
 test("Scoreboard: the owner's codes for all 25 clubs", () => {
   const want = { bkgprimaszigetszentmiklos: 'BKG', csatattk: 'CSAT', dvtkhuntherm: 'DVTK', eltebeacujbuda: 'BEAC', sercounigyor: 'ETO', tarrkscszekszard: 'KSC', nkauniversitaspecs: 'NKA', sopronbasket: 'SOP', tfse: 'TFSE', vasasakademia: 'VAS', davidkornelka: 'CEG' };
@@ -50,7 +51,7 @@ test('Scoreboard: it stands exactly in the small score bug place and the values 
 });
 test('Scoreboard: name modes and the saved settings', () => {
   const el = (t, id) => t.elements.find(e => e.id === id);
-  assert.ok(el(liveScoreTemplate('men', {}), 'nameH') && !el(liveScoreTemplate('men', {}), 'logoH')); assert.ok(el(liveScoreTemplate('men', { mode: 'both' }), 'nameH') && el(liveScoreTemplate('men', { mode: 'both' }), 'logoH')); assert.ok(!el(liveScoreTemplate('men', { mode: 'logo' }), 'nameH') && el(liveScoreTemplate('men', { mode: 'logo' }), 'logoH'));
-  assert.equal(scoreMode('x'), 'name'); assert.ok(OVERLAY_GRAPHICS.livescore);
-  const n = normOnAir({ graphic: 'livescore', scoreMode: 'both', scoreNames: { home: ' so<p>x ', away: '' } }).live; assert.equal(n.scoreMode, 'both'); assert.deepEqual(n.scoreNames, { home: 'SOPX' }, 'letters / digits only, max 4');
+  assert.ok(el(liveScoreTemplate('men', {}), 'nameH') && el(liveScoreTemplate('men', {}), 'logoH'), 'by default: logo + short name'); assert.ok(el(liveScoreTemplate('men', { mode: 'name' }), 'nameH') && !el(liveScoreTemplate('men', { mode: 'name' }), 'logoH')); assert.ok(!el(liveScoreTemplate('men', { mode: 'logo' }), 'nameH') && el(liveScoreTemplate('men', { mode: 'logo' }), 'logoH'));
+  assert.equal(scoreMode('x'), 'both'); assert.ok(OVERLAY_GRAPHICS.livescore);
+  const n = normOnAir({ graphic: 'livescore', scoreMode: 'name', scoreNames: { home: ' so<p>x ', away: '' } }).live; assert.equal(n.scoreMode, 'name'); assert.equal(normOnAir({ graphic: 'livescore', scoreMode: 'both' }).live.scoreMode, undefined, 'logo + name is the default, not stored'); assert.deepEqual(n.scoreNames, { home: 'SOPX' }, 'letters / digits only, max 4');
 });

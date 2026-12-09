@@ -937,7 +937,7 @@ export const liveCourtTemplate = (league, opts) => liveCourtTpl(`livecourt-${lea
 export const SB = { x: 1425, y: 958, w: 450, h: 76, blocks: [53, 222], nameW: 84, scoreW: 69, strips: [[53, 95], [152, 123], [279, 96]] };
 export const SB_COLORS = { bar: '#070707', edge: '#464646', name: '#2b2b2b', score: '#f2f2f2', strip: '#262626', seg: '#4b4b4b', segOn: '#f2c200', segBonus: '#e0282e', to: '#ffffff', toUsed: '#4b4b4b' };
 function liveScoreTpl(id, league, o = {}) {
-  const mode = o.mode === 'both' || o.mode === 'logo' ? o.mode : 'name', { x, y, w, h } = SB, C = SB_COLORS, op = 1;
+  const mode = o.mode === 'name' || o.mode === 'logo' ? o.mode : 'both', { x, y, w, h } = SB, C = SB_COLORS, op = 1;
   const txt = (size, extra) => ({ type: 'text', size, tracking: 25, color: '#ffffff', opacity: op, adjust: true, ...extra });
   const box = (idv, label, bx, by, bw, bh, fill, extra) => ({ id: idv, type: 'framed', label, group: 'Eredményjelző', box: [x + bx + bw / 2, y + by + bh / 2, bw, bh], fill, sw: 0, r: 3, opacity: op, ...extra });
   const els = [
@@ -957,6 +957,7 @@ function liveScoreTpl(id, league, o = {}) {
   });
   const pr = SB.strips[1];
   els.push(box('ps', 'Negyed sáv', pr[0], 45, pr[1], 26, C.strip), txt(26, { id: 'period', label: 'Negyed', group: 'Eredményjelző', x: x + pr[0] + pr[1] / 2, y: y + 58 + 0.3715 * 26, align: 'center', maxWidth: pr[1] - 10, minScale: 0.6 }));
+  els.push(txt(21, { id: 'credit', label: 'Hozzájárulás felirat (a sáv alatt)', group: 'Eredményjelző', x: x + w - 12, y: y + h + 5 + 0.743 * 21, align: 'right', defaultText: 'AZ MTVA ENGEDÉLYÉVEL', fixed: true, outline: ol(3, '#000000', 1), maxWidth: w - 24, minScale: 0.6 })); // under the bar, right-aligned like the broadcast's own credit line (owner 2026-12-09)
   const t = base(id, league, 'livescore', 'Eredményjelző (saját)', 'Élő eredményjelző', { elements: els, background: null, reference: null, thumb: `templates/${id}/thumb.jpg` });
   return t;
 }

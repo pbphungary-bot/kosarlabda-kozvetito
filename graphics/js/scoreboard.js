@@ -16,7 +16,7 @@ export const teamFouls = (game, side) => ((game?.foulsByPeriod?.[side] || [])[(g
 /** "1ST" … "4TH", "OT", "2OT" like the broadcast's bar. */
 export const periodText = period => (period <= 4 ? ['1ST', '2ND', '3RD', '4TH'][Math.max(1, period) - 1] : period === 5 ? 'OT' : `${period - 4}OT`);
 export const SCORE_MODES = { name: 'Csak a rövid név', both: 'Logó + rövid név', logo: 'Csak a logó' };
-export const scoreMode = m => (SCORE_MODES[m] ? m : 'name');
+export const scoreMode = m => (SCORE_MODES[m] ? m : 'both'); // default: logo + short name (owner 2026-12-09: the logos belong on it)
 /** The code shown for a team: the owner's own text for this game when there is one (max 4 letters / digits), else the club's code. */
 export function teamCode(league, game, side, override) {
   const o = String(override ?? '').trim().toUpperCase().replace(/[^A-Z0-9ÁÉÍÓÖŐÚÜŰ]/g, '').slice(0, 4);
