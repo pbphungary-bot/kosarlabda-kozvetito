@@ -71,7 +71,7 @@ Basketball commentator tool for the Hungarian NB I/A (men + women, always separa
 - Start a session with `/start <task>`, end with `/finish`.
 
 ## 3. What exists and its status (one line each)
-- **Studio graphics (20 per league), `docs/graphics.md`:** LOCKED: Intro, Csapatstatisztika (player table), Forma (+ two teams), Egymás ellen (look), Extra, live team comparison, live three leaders. REVIEW: Egymás elleni tabella, Csapatok összevetése, Kulcsjátékosok, Eredmények / Menetrend, Játékos-különleges, Keret (táblás / fotókkal), Következik, live player insert, Vezetőedző nyilatkozata (coach), Játékvezetők.
+- **Studio graphics (21 per league), `docs/graphics.md`:** **LOCKED (owner list 2026-12-10, exactly these six): Intro, Játékvezetők, Csapatok összevetése, Csapatstatisztika, Extra (MKOSZ), Egymás ellen.** Everything else is REVIEW: Következik, Keret (tábla), Keret (fotókkal), Eredmények, Eredmények (színes sorok), Menetrend, Forma, Forma (két csapat), Egymás elleni tabella, Kulcsjátékosok, Játékos-különleges, Vezetőedző nyilatkozata, live player insert, live team comparison, live three leaders (Forma, Forma pair, both live looks and the Keret tick list were LOCKED before and are REVIEW again).
 - **Output size (2026-12-01):** both insert pages can render 16:9 / 9:16 / 4:5 / 1:1 / 4:3 / 3:4 / custom instead of only 1920 × 1080 (`docs/graphics.md`).
 - **Corner insert** (`graphics/corner.html`, 2026-11-30): REVIEW – headline bar + QR / picture / video panel in any corner, solid or gradient hex colours, entry side per corner, sizes (also proportional), same export as the Webshop; details `docs/graphics.md`.
 - **Webshop insert** (`graphics/webshop.html`): **LOCKED (owner 2026-11-30: works well on his machine, transparent WebM looks fantastic, no stutter)** – animated, MP4 / transparent WebM export; do not rework unless asked. Round 4 (2026-11-30): closeable sections, sticky preview, width/height unlinked, QR from a typed link, video holds first frame → plays when the phone has arrived → holds last frame → phone leaves.
@@ -81,7 +81,7 @@ Basketball commentator tool for the Hungarian NB I/A (men + women, always separa
 
 ## 4. LOCKED decisions (one line each – full text in `docs/locked.md`)
 - League Gothic Regular/Italic only, everywhere in the graphics.
-- **Keret player tick list (owner 2026-12-04: "works just perfect"):** both roster graphics list every player of the team page with a tickbox and a number box; an unticked player is left out, kept per team (`sel.hideR`). Do not rework unless asked.
+- **Locked studio graphics (owner list 2026-12-10):** Intro, Játékvezetők, Csapatok összevetése, Csapatstatisztika, Extra (MKOSZ), Egymás ellen; all other studio graphics are REVIEW (the Keret tick list `sel.hideR` is a REVIEW feature again, still in `docs/locked.md`).
 - Output transparent 1920×1080 PNG (studio templates; the two insert pages have a selectable output size, owner 2026-12-01); men and women never mixed; missing data flagged, never invented; freshness always visible.
 - Frames: *Téglalap* outline + *kosárpálya* court, court edges on the frame's borders, move/scale as one; outline colours men `#0b9444`, women `#ef4036`.
 - Name order: foreigners "Given SURNAME", Hungarians "SURNAME Given" (in every graphic that lists players).
