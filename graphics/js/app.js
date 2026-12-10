@@ -9,7 +9,7 @@ import { render, loadFonts, measure, logoOutlines } from './engine.js';
 import { createPanels } from './panels.js';
 import { PACKAGE_ITEMS, fileNameFor, zipName, readmeText, buildZip } from './package.js';
 import {
-  bindComparison, bindPlayerCompare, bindPlayerSpecial, bindRoster, rosterPlayers, isForeign, bindForm, bindH2H, bindTiebreak, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
+  bindComparison, bindPlayerCompare, bindPlayerSpecial, bindRoster, rosterPlayers, isForeign, bindForm, bindH2H, bindTiebreak, applyTiebreakDims, tbDims, TB_DIM_LIMITS, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
   , PHOTO_OUTLINE_MAX, photoOutlineSize
 } from './binders.js';
 import { decodeFeed, parseGame, gameCode, feedUrl, feedProblem, applyOfficialNames, needsOfficialNames } from './live.js';
@@ -594,10 +594,12 @@ function renderSelection(extra = {}) {
     { const lk = (s.tb ||= {}).look ||= {}, cs = overrides()[LAY.CONTENT]?.scale, sw = (k, key) => `<input class="tbHex" data-k="${k}" data-f="${key}" size="7" maxlength="7" placeholder="${key === 'color' ? '#betű' : '#körvonal'}" value="${esc(lk[k]?.[key] || '')}" title="${key === 'color' ? 'Betűszín (üres = automatikus)' : 'A körvonal / árnyék színe (üres = automatikus)'}">`;
       box.insertAdjacentHTML('beforeend', `<details class="tbLook" open><summary><b>Méret és színek</b></summary>
         <div class="row2"><label>Tartalom mérete (%) <input type="number" id="tbSize" min="30" max="200" step="1" placeholder="100" value="${cs ? Math.round(cs * 100) : ''}"></label></div>
+        <div class="row2">${[['row', 'Sorok magassága (px)'], ['nameW', 'Csapatnév oszlop szélessége (px)'], ['colW', 'Eredmény-oszlopok szélessége (px)']].map(([k, l]) => `<label>${l} <input type="number" class="tbDim" data-k="${k}" min="${TB_DIM_LIMITS[k][0]}" max="${TB_DIM_LIMITS[k][1]}" step="2" placeholder="${tbDims()[k]}" value="${s.tb?.dims?.[k] ?? ''}"></label>`).join('')}</div>
         <small class="hint">Színkód pl. #ffcc00; üresen hagyva az automatikus szín marad (a zöld / piros eredményszínek is). Egy-egy mező külön is átállítható a mezőlistában.</small>
         <table class="tbLookTable">${TB_KINDS.map(([k, l]) => `<tr><td>${l}</td><td>${sw(k, 'color')}</td><td>${sw(k, 'outline')}</td></tr>`).join('')}</table>
         <button type="button" class="ghost" id="tbLookReset">Színek vissza az alapra</button></details>`);
       $('tbSize').onchange = e => { const n = parseFloat(e.target.value), o = overrides(); if (n > 0) (o[LAY.CONTENT] ||= {}).scale = n / 100; else if (o[LAY.CONTENT]) { delete o[LAY.CONTENT].scale; if (!Object.keys(o[LAY.CONTENT]).length) delete o[LAY.CONTENT]; } update(true); saveState(); };
+      box.querySelectorAll('.tbDim').forEach(el => { el.onchange = () => { const d = (s.tb.dims ||= {}), n = parseFloat(el.value); if (n > 0) d[el.dataset.k] = tbDims({ [el.dataset.k]: n })[el.dataset.k]; else delete d[el.dataset.k]; el.value = d[el.dataset.k] ?? ''; update(true); saveState(); }; });
       box.querySelectorAll('.tbHex').forEach(el => { el.onchange = () => { const h = normHex(el.value); el.style.outline = h || !el.value ? '' : '2px solid #c00'; if (!h && el.value) return; const d = (lk[el.dataset.k] ||= {}); if (h) d[el.dataset.f] = h; else delete d[el.dataset.f]; el.value = h || ''; update(true); saveState(); }; });
       $('tbLookReset').onclick = () => { s.tb.look = {}; renderSelection(); update(true); saveState(); }; }
 $('tbList').onchange = e => { const id = e.target.dataset.id; if (!id) return; set(e.target.checked ? [...ids, id] : ids.filter(x => x !== id)); };
@@ -843,7 +845,7 @@ function autoValues() {
       if (v.photo && v.photo.src === 'photo/none') info.notices.push({ text: 'Ehhez a játékoshoz nincs letöltött hivatalos fotó: a Hunbasket szürke helyőrzője jelenik meg.' });
     }
   } else if (t.type === 'tiebreak') {
-    const ids = tbIds(s); v = bindTiebreak(store, lg, ids); applyTbLook(v, s.tb?.look || {});
+    const ids = tbIds(s); v = bindTiebreak(store, lg, ids); applyTiebreakDims(v, tpl().elements, s.tb?.dims, ids.length, lg); applyTbLook(v, s.tb?.look || {});
     const mt = miniTable(store.league(lg).fixtures, ids, id => store.standing(lg, id));
     if (ids.length < 2) info.notices.push({ text: 'Válassz legalább két csapatot a mini tabellához.' });
     for (const r of mt.rows) if (r.missing) info.notices.push({ bad: true, text: `${club(lg, r.id).short}: nincs tabella-adat, a győzelem / összesített különbség hiányzik.` });

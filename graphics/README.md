@@ -354,3 +354,4 @@ Saját eredményjelző azokhoz a közvetítésekhez, ahol nincs hivatalos (KSC S
 - **Vezetőedző nyilatkozata:** a nagyra méretezett fotó is megfogható és külön mozgatható; a férfi BB1-előzetesek közül többet felismer.
 - **Forma / Forma (két csapat):** csapat- vagy meccsváltáskor a kézi beállítások törlődnek; külföldi ellenfélnél a sorozat logója jelenik meg, rajta a csapat neve.
 - **Következik:** új, kipipálható háttér (pálya + szegély); alapból ki van kapcsolva.
+- **Minitabella:** a sorok magassága, a csapatnév-oszlop és az eredmény-oszlopok szélessége is állítható (Méret és színek).

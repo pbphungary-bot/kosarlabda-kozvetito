@@ -678,6 +678,38 @@ export function bindTiebreak(store, lg, ids) {
   return v;
 }
 
+/** The Minitabella's row height / width of the name column / width of the result columns, changed by the operator (owner 2026-12-10). Everything is moved from where the template put it:
+ *  rows shift by their share of the extra height, the columns right of the name by the extra name width, the result columns also by their own extra width; the panel, the strip and the footnote follow. */
+export const TB_DIM_LIMITS = { row: [60, 200], nameW: [160, 420], colW: [90, 260] };
+export function tbDims(d = {}) {
+  const L = TB_PANEL.left, pick = (k, def) => { const n = Number(d[k]); const [lo, hi] = TB_DIM_LIMITS[k]; return Number.isFinite(n) && n > 0 ? Math.min(hi, Math.max(lo, n)) : def; };
+  return { row: pick('row', TB_PANEL.row), nameW: pick('nameW', L.name), colW: pick('colW', TB_PANEL.colW) };
+}
+export function applyTiebreakDims(v, elements, dimsIn, n, lg) {
+  const D = tbDims(dimsIn), { x, y, pad, row, colW } = TB_PANEL, L = TB_PANEL.left;
+  const dRow = D.row - row, dName = D.nameW - L.name, dCol = D.colW - colW;
+  if (!dRow && !dName && !dCol) return v;
+  const w = tbWidth(n) + dName + dCol * n, h = tbHeight(n) + dRow * n;
+  if (n) { v.panel = { geom: { box: [x + w / 2, y + h / 2, w, h] } }; v.strip = trio(lg, { geom: { box: trioBox(lg, x + w / 2, y + h + TRIO_GAP, 1, true) } }); }
+  for (const el of elements) {
+    const id = el.id, val = v[id]; if (!val || id === 'panel' || id === 'strip') continue;
+    const mr = /^r(\d+)\./.exec(id), mc = /^hc(\d+)\.logo$/.exec(id), cell = /^r\d+\.c(\d+)\.\d$/.exec(id);
+    let ddx = 0, ddy = 0, dmw = 0;
+    if (mr) ddy = dRow * (+mr[1] + 0.5);
+    if (/^(hdr|r\d+)\.(wl|h2h|all)$/.test(id)) ddx = dName;
+    if (/^r\d+\.name$/.test(id)) dmw = dName;
+    if (mc) ddx = dName + dCol * (+mc[1] + 0.5);
+    if (cell) { ddx = dName + dCol * (+cell[1] + 0.5); }
+    if (id === 'foot') { ddy = dRow * n; dmw = dName + dCol * n; }
+    if (!ddx && !ddy && !dmw) continue;
+    const g = { ...(val.geom || {}) };
+    if (el.type === 'image') { const b = g.box || el.box; g.box = [b[0] + ddx, b[1] + ddy, b[2], b[3]]; }
+    else { g.x = (g.x ?? el.x) + ddx; g.y = (g.y ?? el.y) + ddy; if (dmw || cell) g.maxWidth = (el.maxWidth ?? 0) + dmw + (cell ? dCol : 0); }
+    val.geom = g;
+  }
+  return v;
+}
+
 // ───────────────────────── live player insert (Élő statisztika) ─────────────────────────
 const LIVE_SRC = 'Élő boxscore (MKOSZ netcasting)';
 
