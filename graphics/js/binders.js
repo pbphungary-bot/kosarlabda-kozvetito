@@ -606,7 +606,7 @@ export function bindForm(store, lg, teamIds) {
       v[e[0]] = { src: own > opp ? 'form/win' : 'form/loss', source: own > opp ? 'Győzelem' : 'Vereség' };
       const compLogo = !oppId && m.compKey; // a foreign opponent has no club crest: the competition's logo stands in (owner 2026-12-10)
       v[e[1]] = oppId ? logo(lg, oppId) : compLogo ? { src: m.compKey, source: `A sorozat logója (${m.competition || m.compKey}) – nincs logó a(z) ${oppName} csapathoz` } : { src: '', source: 'Nincs logó ehhez a csapathoz' };
-      v[e[2]] = { text: oppId || compLogo ? '' : String(oppName || '').split(' ').slice(0, 2).join(' '), source: oppId ? 'Van logó' : compLogo ? `${oppName} (a sorozat logója látszik)` : `${oppName} (nincs logó)` };
+      v[e[2]] = { text: oppId ? '' : String(oppName || '').split(' ').slice(0, 2).join(' '), source: oppId ? 'Van logó' : compLogo ? `${oppName} (a neve a sorozat logója fölött áll)` : `${oppName} (nincs logó)` }; // the name stays on the competition logo as before (owner 2026-12-10)
       v[e[3]] = { text: `${home ? '' : '@ '}${own}–${opp}`, source: `${src}${home ? ' – hazai' : ' – idegenbeli (@)'}${m.cup ? ' – kupa/európai' : ''}` };
     }
   });

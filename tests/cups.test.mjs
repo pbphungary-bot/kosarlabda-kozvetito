@@ -56,5 +56,5 @@ test('Forma: the opponent of an international game without a crest shows the com
   const last = [0, 1, 2, 3, 4].map(i => v[`t0.g${i}.score`]).findIndex(x => x.text.includes('56'));
   assert.ok(last >= 0, 'the cup game is among the last five');
   assert.equal(v[`t0.g${last}.logo`].src, 'comp/eurocup-women');
-  assert.equal(v[`t0.g${last}.name`].text, '', 'the logo stands instead of the name');
+  assert.equal(v[`t0.g${last}.name`].text, 'Panathlitikos Sykeon', 'the opponent\'s name stays on top of the competition logo, as before');
 });
