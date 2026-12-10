@@ -37,3 +37,24 @@ test('Store merges automatic cup games; the operator\'s own entry wins', () => {
   assert.equal(f.length, 1); assert.equal(f[0].time, '19:00'); assert.equal(!!f[0].auto, false);
   assert.ok(s.upcomingGames('women', 'dvtkhuntherm').some(m => m.cup));
 });
+
+test('the same European game entered by hand with another spelling / a day off is one line, not two (Menetrend, owner 2026-12-10)', () => {
+  const auto = { date: '2026-09-30', time: '18:00', home: 'DVTK HUNTHERM', away: 'KKZ Crvena Zvezda', homeId: 'dvtkhuntherm', awayId: null, status: 'finished', score: { home: 70, away: 60 }, competition: 'EuroLeague Women', compKey: 'comp/euroleague-women' };
+  const s = new Store({ men: {}, women: { cups: { updated_at: '2026-10-01T05:00:00Z', games: [auto] } } }, new Date('2026-10-02T10:00:00Z'));
+  s.addCup('women', { ...auto, date: '2026-10-01', away: 'Crvena Zvezda', time: '19:00' });
+  const f = s.cupFixtures('women', 'dvtkhuntherm');
+  assert.equal(f.length, 1); assert.equal(f[0].away, 'Crvena Zvezda'); assert.equal(!!f[0].auto, false);
+  s.addCup('women', { ...auto, date: '2026-10-14', away: 'Other' }); // a game two weeks later is a different game
+  assert.equal(s.cupFixtures('women', 'dvtkhuntherm').length, 2);
+});
+
+import { bindForm } from '../graphics/js/binders.js';
+test('Forma: the opponent of an international game without a crest shows the competition logo, not an empty spot (owner 2026-12-10)', () => {
+  const g = { date: '2026-10-14', time: '18:00', home: 'DVTK HUNTHERM', away: 'Panathlitikos Sykeon', homeId: 'dvtkhuntherm', awayId: null, status: 'finished', score: { home: 56, away: 38 }, competition: 'EuroCup Women', compKey: 'comp/eurocup-women' };
+  const s = new Store({ men: {}, women: { cups: { updated_at: '2026-10-15T05:00:00Z', games: [g] } } }, new Date('2026-10-16T10:00:00Z'));
+  const v = bindForm(s, 'women', ['dvtkhuntherm']);
+  const last = [0, 1, 2, 3, 4].map(i => v[`t0.g${i}.score`]).findIndex(x => x.text.includes('56'));
+  assert.ok(last >= 0, 'the cup game is among the last five');
+  assert.equal(v[`t0.g${last}.logo`].src, 'comp/eurocup-women');
+  assert.equal(v[`t0.g${last}.name`].text, '', 'the logo stands instead of the name');
+});

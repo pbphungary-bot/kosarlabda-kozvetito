@@ -604,8 +604,9 @@ export function bindForm(store, lg, teamIds) {
       const home = m.homeId === teamId, own = home ? m.score.home : m.score.away, opp = home ? m.score.away : m.score.home;
       const oppId = home ? m.awayId : m.homeId, oppName = home ? m.away : m.home;
       v[e[0]] = { src: own > opp ? 'form/win' : 'form/loss', source: own > opp ? 'Győzelem' : 'Vereség' };
-      v[e[1]] = oppId ? logo(lg, oppId) : { src: '', source: 'Nincs logó ehhez a csapathoz' };
-      v[e[2]] = { text: oppId ? '' : String(oppName || '').split(' ').slice(0, 2).join(' '), source: oppId ? 'Van logó' : `${oppName} (nincs logó)` };
+      const compLogo = !oppId && m.compKey; // a foreign opponent has no club crest: the competition's logo stands in (owner 2026-12-10)
+      v[e[1]] = oppId ? logo(lg, oppId) : compLogo ? { src: m.compKey, source: `A sorozat logója (${m.competition || m.compKey}) – nincs logó a(z) ${oppName} csapathoz` } : { src: '', source: 'Nincs logó ehhez a csapathoz' };
+      v[e[2]] = { text: oppId || compLogo ? '' : String(oppName || '').split(' ').slice(0, 2).join(' '), source: oppId ? 'Van logó' : compLogo ? `${oppName} (a sorozat logója látszik)` : `${oppName} (nincs logó)` };
       v[e[3]] = { text: `${home ? '' : '@ '}${own}–${opp}`, source: `${src}${home ? ' – hazai' : ' – idegenbeli (@)'}${m.cup ? ' – kupa/európai' : ''}` };
     }
   });

@@ -161,6 +161,16 @@ export class Store {
     for (const g of this.leagues[lg].cups) all[k(g)] = { ...g, auto: true }; // automatic (FIBA) …
     const x = this.#excelOn(lg, 'Cups');
     if (x?.cups) for (const [key, g] of Object.entries(x.cups)) all[key] = g; // … the operator's own entry wins
+    // The same game can arrive twice under different keys: FIBA writes the opponent as "KKZ Crvena Zvezda" (no club id), a pasted / typed entry as "Crvena Zvezda" and/or a day off (late kick-off, time zone) – the key differs, so the Menetrend showed two lines (owner 2026-12-10: DVTK, Sopron). One club plays one game per day in Europe: an own entry replaces the automatic one of the same club, same side, within a day.
+    const day = d => Date.parse(`${d}T12:00:00Z`) / 864e5;
+    for (const [key, g] of Object.entries(all)) {
+      if (g.auto || !g.date) continue;
+      for (const [k2, a] of Object.entries(all)) {
+        if (k2 === key || !a.auto || !a.date) continue;
+        const sameSide = (g.homeId && g.homeId === a.homeId) || (g.awayId && g.awayId === a.awayId);
+        if (sameSide && Math.abs(day(g.date) - day(a.date)) <= 1) delete all[k2];
+      }
+    }
     return Object.entries(all).filter(([, g]) => g.homeId === id || g.awayId === id).map(([cupKey, g]) => ({
       cupKey, idx: -1, round: null, roundNo: null, home: g.home, away: g.away, homeId: g.homeId, awayId: g.awayId,
       date: g.date, time: g.time, status: g.status, score: g.score, url: null, venue: g.venue || null,

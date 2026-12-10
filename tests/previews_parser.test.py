@@ -63,6 +63,18 @@ class Previews(unittest.TestCase):
         items, fetched = mod.build(news, {}, NOW, fetch_fn=lambda u: HTML, max_fetch=5)
         self.assertEqual(fetched, 5); self.assertEqual(len(items), 5)
 
+    def test_headline_halves_rescue_previews_the_news_tagger_tagged_only_once(self):
+        # the real cases of 2026-12: only one (or no) club tag from the generic tagger
+        self.assertEqual(mod.title_teams('Falco-Vulcano Energia KC Szombathely – DEAC', 'men'), ['men|Falco KC', 'men|DEAC'])
+        self.assertEqual(mod.title_teams('DEAC – OSE Lions'), ['men|DEAC', 'men|Oroszlány'])
+        self.assertEqual(mod.title_teams('Duna Aszfalt-DTKH Kecskemét – NKA Universitas Pécs', 'men'), ['men|Kecskemét', 'men|NKA Pécs'])
+        self.assertEqual(mod.title_teams('NHSZ-Szolnoki Olajbányász – Patrioti Levice'), [], 'a foreign opponent is no NB I/A preview')
+        self.assertEqual(mod.title_teams('Újbuda MAFC – ZTE KK'), [])
+        self.assertEqual(mod.title_teams('Magyarország – Szlovénia'), [])
+        news = {'articles': [article('u1', title='Falco KC – DEAC', teams=('men|Falco KC',)), article('u2', title='Magyarország – Szlovénia', teams=())]}
+        out = mod.candidates(news, NOW)
+        self.assertEqual([(a['url'], a['teams']) for a in out], [('u1', ['men|Falco KC', 'men|DEAC'])])
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=1)
