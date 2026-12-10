@@ -58,7 +58,7 @@ function syncLiveSettings() {
     for (const k of LIVE_SHARED) if (from[k] !== undefined) to[k] = JSON.parse(JSON.stringify(from[k]));
   }
 }
-const saveState = () => { syncLiveSettings(); lsSet(LS.state, { league: state.league, template: state.template, sel: state.sel, overrides: state.overrides, zoom: state.zoom, baseOpacity: state.baseOpacity }); };
+const saveState = () => { syncLiveSettings(); lsSet(LS.state, { league: state.league, template: state.template, sel: state.sel, overrides: state.overrides, teamOv: state.teamOv, zoom: state.zoom, baseOpacity: state.baseOpacity }); };
 const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); };
 
 let photoIds = new Set(); // ids of the downloaded player photos (players/index.json); a missing photo shows the placeholder
@@ -456,9 +456,29 @@ async function renderCoachStatements(C) {
 /** Switch the team line; a new team starts from a clean slate in every graphic that depends on it. */
 function setTeam(id, usesTeam) {
   const s = sel();
+  stashRosterOverrides(s.teamId);
+  resetFormOverrides();
   s.teamId = id; s.ps = null; s.players = null; s.games = null; s.customRows = null; s.gameFilter = null;
   if (s.coach) { s.coach.oppId = undefined; if (s.coach.srcTitle) { s.coach.quote = ''; s.coach.name = null; s.coach.srcTitle = null; s.coach.srcUrl = null; } }
   if (usesTeam) resetTemplateOverrides(); else resetMatchOverrides();
+  restoreRosterOverrides(id);
+}
+/** Forma / Forma (két csapat): hand changes (hidden badges, logo choices) belong to the teams shown, so any team or match change starts both Forma graphics clean – whichever graphic is open (owner 2026-12-10). */
+function resetFormOverrides() { for (const t of ['form', 'formpair']) delete state.overrides[`${t}-${state.league}`]; }
+/** Keret (tábla) / Keret (fotókkal): the operator's hand changes are remembered PER TEAM (owner 2026-12-10) – leaving a team files them away, picking it again brings them back automatically; every other team-bound graphic still starts clean. */
+const ROSTER_TYPES = ['roster', 'rostergrid'];
+const rosterIds = () => ROSTER_TYPES.map(t => `${t}-${state.league}`);
+function stashRosterOverrides(oldId) {
+  if (!oldId) return;
+  const store = (state.teamOv ||= {});
+  for (const tid of rosterIds()) {
+    const o = state.overrides[tid];
+    const m = (store[tid] ||= {});
+    if (o && Object.keys(o).length) m[oldId] = JSON.parse(JSON.stringify(o)); else delete m[oldId];
+  }
+}
+function restoreRosterOverrides(newId) {
+  for (const tid of rosterIds()) state.overrides[tid] = JSON.parse(JSON.stringify(state.teamOv?.[tid]?.[newId] || {}));
 }
 /** After a match is picked: the team line follows the HOME team of that match (the owner's partners). */
 function followHomeTeam(usesTeam) {
@@ -494,14 +514,14 @@ function renderPickBar() {
   $('matchSel').onchange = e => {
     if (e.target.value === '__custom') { const m = currentMatch(); s.custom = { homeId: m?.homeId || Object.keys(CLUBS[lg])[0], awayId: m?.awayId || Object.keys(CLUBS[lg])[1] }; }
     else { s.custom = null; s.matchKey = e.target.value; }
-    resetMatchOverrides();
+    resetMatchOverrides(); resetFormOverrides();
     followHomeTeam(usesTeam); // owner 2026-12-03: a new match puts the home team (the partners) into the team line too
     update(true);
   };
   $('showPast').onchange = e => { s.showPast = e.target.checked; renderSelection(); update(true); };
   if (custom) {
-    $('customHome').onchange = e => { s.custom.homeId = e.target.value; resetMatchOverrides(); followHomeTeam(usesTeam); update(true); };
-    $('customAway').onchange = e => { s.custom.awayId = e.target.value; resetMatchOverrides(); update(true); };
+    $('customHome').onchange = e => { s.custom.homeId = e.target.value; resetMatchOverrides(); resetFormOverrides(); followHomeTeam(usesTeam); update(true); };
+    $('customAway').onchange = e => { s.custom.awayId = e.target.value; resetMatchOverrides(); resetFormOverrides(); update(true); };
   }
   $('teamSel').onchange = e => { setTeam(e.target.value, usesTeam); update(true); };
   const stack = $('topStack');
@@ -510,6 +530,17 @@ function renderPickBar() {
 
 window.addEventListener('resize', () => { const st = $('topStack'); if (st) document.documentElement.style.setProperty('--top-h', st.offsetHeight + 'px'); });
 
+/** The kinds of text of the Minitabella that get a common colour / edge colour (owner 2026-12-10). */
+const TB_KINDS = [['hdr', 'Fejlécek'], ['rank', 'Helyezés'], ['name', 'Csapatnév'], ['wl', 'Győzelem–vereség'], ['h2h', 'Mini tabella'], ['all', 'Összesített +/-'], ['cell', 'Az egymás elleni eredmények'], ['foot', 'Lábjegyzet']];
+const tbKind = id => id === 'foot' ? 'foot' : id.startsWith('hdr.') ? 'hdr' : /^r\d+\.c\d+\.\d$/.test(id) ? 'cell' : (/^r\d+\.(rank|name|wl|h2h|all)$/.exec(id) || [])[1] || null;
+function applyTbLook(v, look) {
+  const el = new Map(tpl().elements.map(e => [e.id, e]));
+  for (const [id, val] of Object.entries(v)) {
+    const lk = look[tbKind(id)]; if (!lk || !val || val.src !== undefined) continue;
+    if (lk.color) val.color = lk.color;
+    if (lk.outline && el.get(id)?.outline) val.outline = { ...el.get(id).outline, color: lk.outline };
+  }
+}
 /** The clubs of the head-to-head mini table: the owner's ticks, else the first group of clubs level on wins (the best one), else the top two of the table. */
 function tbIds(s) {
   const lg = state.league, have = (s.tb?.ids || []).filter(id => store.clubs(lg).some(c => c.id === id));
@@ -559,7 +590,17 @@ function renderSelection(extra = {}) {
       <div class="row2" id="tbGroups">${groups.length ? groups.map((g, i) => `<button type="button" class="ghost" data-g="${i}">Azonos győzelemszám: ${g.map(name).join(' · ')}</button>`).join(' ') : '<small class="hint">Most nincs két azonos győzelemszámú csapat a tabellán.</small>'}</div>
       <div class="chk-list" id="tbList">${store.clubs(lg).slice().sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99)).map(c => { const st = store.standing(lg, c.id), on = ids.includes(c.id); return `<label class="chk"><input type="checkbox" data-id="${c.id}" ${on ? 'checked' : ''} ${!on && ids.length >= TB_PANEL.max ? 'disabled' : ''}> ${c.rank ? c.rank + '. ' : ''}${esc(c.short || c.official)}${st ? ` (${st.wins}–${st.losses})` : ''}</label>`; }).join('')}</div>`;
     const set = list => { (s.tb ||= {}).ids = list.slice(0, TB_PANEL.max); renderSelection(); update(true); };
-    $('tbList').onchange = e => { const id = e.target.dataset.id; if (!id) return; set(e.target.checked ? [...ids, id] : ids.filter(x => x !== id)); };
+        // owner 2026-12-10: size of the whole content + colour / edge-shadow colour per kind of text (applies to every row at once; a single field can still be changed in the field list)
+    { const lk = (s.tb ||= {}).look ||= {}, cs = overrides()[LAY.CONTENT]?.scale, sw = (k, key) => `<input class="tbHex" data-k="${k}" data-f="${key}" size="7" maxlength="7" placeholder="${key === 'color' ? '#betű' : '#körvonal'}" value="${esc(lk[k]?.[key] || '')}" title="${key === 'color' ? 'Betűszín (üres = automatikus)' : 'A körvonal / árnyék színe (üres = automatikus)'}">`;
+      box.insertAdjacentHTML('beforeend', `<details class="tbLook" open><summary><b>Méret és színek</b></summary>
+        <div class="row2"><label>Tartalom mérete (%) <input type="number" id="tbSize" min="30" max="200" step="1" placeholder="100" value="${cs ? Math.round(cs * 100) : ''}"></label></div>
+        <small class="hint">Színkód pl. #ffcc00; üresen hagyva az automatikus szín marad (a zöld / piros eredményszínek is). Egy-egy mező külön is átállítható a mezőlistában.</small>
+        <table class="tbLookTable">${TB_KINDS.map(([k, l]) => `<tr><td>${l}</td><td>${sw(k, 'color')}</td><td>${sw(k, 'outline')}</td></tr>`).join('')}</table>
+        <button type="button" class="ghost" id="tbLookReset">Színek vissza az alapra</button></details>`);
+      $('tbSize').onchange = e => { const n = parseFloat(e.target.value), o = overrides(); if (n > 0) (o[LAY.CONTENT] ||= {}).scale = n / 100; else if (o[LAY.CONTENT]) { delete o[LAY.CONTENT].scale; if (!Object.keys(o[LAY.CONTENT]).length) delete o[LAY.CONTENT]; } update(true); saveState(); };
+      box.querySelectorAll('.tbHex').forEach(el => { el.onchange = () => { const h = normHex(el.value); el.style.outline = h || !el.value ? '' : '2px solid #c00'; if (!h && el.value) return; const d = (lk[el.dataset.k] ||= {}); if (h) d[el.dataset.f] = h; else delete d[el.dataset.f]; el.value = h || ''; update(true); saveState(); }; });
+      $('tbLookReset').onclick = () => { s.tb.look = {}; renderSelection(); update(true); saveState(); }; }
+$('tbList').onchange = e => { const id = e.target.dataset.id; if (!id) return; set(e.target.checked ? [...ids, id] : ids.filter(x => x !== id)); };
     $('tbGroups').onclick = e => { const g = e.target.dataset.g; if (g !== undefined) set(groups[+g]); };
   } else if (t.type === 'extra') {
     $('selectTitle').textContent = '2. Képek és keretek';
@@ -802,7 +843,7 @@ function autoValues() {
       if (v.photo && v.photo.src === 'photo/none') info.notices.push({ text: 'Ehhez a játékoshoz nincs letöltött hivatalos fotó: a Hunbasket szürke helyőrzője jelenik meg.' });
     }
   } else if (t.type === 'tiebreak') {
-    const ids = tbIds(s); v = bindTiebreak(store, lg, ids);
+    const ids = tbIds(s); v = bindTiebreak(store, lg, ids); applyTbLook(v, s.tb?.look || {});
     const mt = miniTable(store.league(lg).fixtures, ids, id => store.standing(lg, id));
     if (ids.length < 2) info.notices.push({ text: 'Válassz legalább két csapatot a mini tabellához.' });
     for (const r of mt.rows) if (r.missing) info.notices.push({ bad: true, text: `${club(lg, r.id).short}: nincs tabella-adat, a győzelem / összesített különbség hiányzik.` });
@@ -864,6 +905,7 @@ function mergedValues(auto) {
       x.text = ov.text; x.missing = false; x.overridden = true;
     }
     if (ov.color) { x.color = ov.color; x.overridden = true; }
+    if (ov.outlineColor && el.type === 'text') { const base = a.outline || el.outline; x.outline = { size: 3, dx: 0, dy: 0, ...base, color: ov.outlineColor }; x.overridden = true; } // owner 2026-12-10: own colour of the black edge / shadow around a text
     if (ov.src !== undefined) { x.src = ov.src; x.overridden = true; }
     if (ov.visible !== undefined) x.visible = ov.visible;
     const lay = LAY.effective(bench(), o, el.id);
@@ -889,7 +931,7 @@ function renderFields(values, auto) {
   for (const el of t.elements) {
     const v = values[el.id], a = auto[el.id] || {};
     const ov = o[el.id] || {};
-    const isOv = ov.text !== undefined || ov.color || ov.src !== undefined || ov.visible !== undefined || LAY.KEYS.some(k => ov[k] !== undefined);
+    const isOv = ov.text !== undefined || ov.color || ov.outlineColor || ov.src !== undefined || ov.visible !== undefined || LAY.KEYS.some(k => ov[k] !== undefined);
     const missing = v.missing && !isOv;
     if (only && !missing && !isOv) continue;
     if (el.group !== group) { group = el.group; html += `<div class="group-title">${esc(group)}</div>`; }
@@ -913,6 +955,8 @@ function renderFields(values, auto) {
         ? `<textarea class="txt" rows="2" placeholder="${ph}">${esc(val)}</textarea>`
         : `<input class="txt" value="${esc(val)}" placeholder="${ph}">`}
         <select class="color" title="Szín">${COLORS.map(([c, n]) => `<option value="${c}" ${c === (ov.color || '') ? 'selected' : ''} style="${c ? `background:${c};color:${c === '#000000' || c === '#383838' ? '#fff' : '#000'}` : ''}">${c ? '■ ' + n : 'Auto'}</option>`).join('')}</select>
+        <input class="hex" size="7" maxlength="7" placeholder="#színkód" title="Betűszín megadása színkóddal (pl. #ffcc00)" value="${esc(ov.color && !COLORS.some(([c]) => c === ov.color) ? ov.color : '')}">
+        ${el.outline ? `<input class="ohex" size="7" maxlength="7" placeholder="#körvonal" title="A betű körvonalának / árnyékának színe (színkóddal, pl. #000000)" value="${esc(ov.outlineColor || '')}">` : ''}
         ${isOv ? '<button class="reset" title="Vissza az automatikusra">↺</button>' : ''}</div>`;
       if (el.adjust) {
         html += `<div class="adj"><label>Betűméret (px) <input type="number" class="sz" min="10" max="300" step="1" placeholder="${Math.round(lastReport?.sizes?.[el.id] ?? el.size)}" value="${ov.size || ''}"></label>
@@ -949,6 +993,12 @@ function onFieldEvent(e) {
   if (e.target.classList.contains('vis')) cur.visible = e.target.checked;
   else if (e.target.classList.contains('txt')) { if (e.target.value === '') delete cur.text; else cur.text = e.target.value; }
   else if (e.target.classList.contains('color')) { if (e.target.value) cur.color = e.target.value; else delete cur.color; }
+  else if (e.target.classList.contains('hex') || e.target.classList.contains('ohex')) {
+    const key = e.target.classList.contains('hex') ? 'color' : 'outlineColor', h = normHex(e.target.value);
+    e.target.style.outline = h || !e.target.value ? '' : '2px solid #c00';
+    if (h) cur[key] = h; else if (!e.target.value) delete cur[key]; else return; // a half-typed code waits
+    if (e.type === 'change') { update(true); return; }
+  }
   else if (e.target.classList.contains('src')) cur.src = e.target.value;
   else if (e.target.classList.contains('sz')) { const n = parseFloat(e.target.value); if (n > 0) cur.size = n; else delete cur.size; }
   else if (e.target.classList.contains('dx')) { const n = parseFloat(e.target.value); if (e.target.value !== '' && Number.isFinite(n)) cur.dx = n; else delete cur.dx; }
@@ -958,7 +1008,7 @@ function onFieldEvent(e) {
   if (!Object.keys(cur).length) delete o[id];
   // live state of the field row while typing
   const v = current.auto?.[id] || {};
-  f.classList.toggle('overridden', !!o[id] && (o[id].text !== undefined || !!o[id].color || o[id].src !== undefined || o[id].visible !== undefined || LAY.KEYS.some(k => o[id][k] !== undefined)));
+  f.classList.toggle('overridden', !!o[id] && (o[id].text !== undefined || !!o[id].color || !!o[id].outlineColor || o[id].src !== undefined || o[id].visible !== undefined || LAY.KEYS.some(k => o[id][k] !== undefined)));
   f.classList.toggle('missing', !!v.missing && !(o[id] && o[id].text !== undefined));
   const flag = f.querySelector('.flag');
   if (flag) flag.hidden = !f.classList.contains('missing');
@@ -1408,7 +1458,9 @@ function renderOverlay() {
   if (!on) return;
   const boxes = lastReport?.boxes || {}, g = lastReport?.global, C = lastReport?.content;
   const cFor = id => (C && (C.dx || C.dy || C.scale !== 1) && (id !== 'photo' || C.photo) ? C : null);
-  const ids = Object.keys(boxes).sort((a, b) => boxes[b][2] * boxes[b][3] - boxes[a][2] * boxes[a][3]); // big first: small elements stay on top
+  // big first: small elements stay on top; the frame (panel) is ALWAYS the bottom layer – a photo scaled up beyond the panel used to sort below it, so every click grabbed the background (owner 2026-12-10, coach photo)
+  const isFrame = id => elById(id)?.type === 'framed';
+  const ids = Object.keys(boxes).sort((a, b) => (isFrame(b) - isFrame(a)) || boxes[b][2] * boxes[b][3] - boxes[a][2] * boxes[a][3]);
   const present = new Set(ids);
   ov.querySelectorAll('.hit').forEach(d => { if (!present.has(d.dataset.id)) d.remove(); });
   ids.forEach((id, i) => {

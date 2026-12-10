@@ -65,6 +65,41 @@ def parse_time(value):
         return None
 
 
+# BB1 headlines are "Club – Club" with the clubs' official names. The news collector's generic tagger often finds only ONE of them (e.g. plain "DEAC", "NKA Universitas Pécs" without a gender
+# word, foreign opponents) and the candidate filter then dropped the whole article – the men's coach statements were mostly missing (owner 2026-12-10). So the two halves of the title are
+# resolved here with a title-only table (normalised, accent-free substrings); only a headline whose two halves BOTH resolve to different NB I/A clubs of one league is a preview.
+TITLE_CLUBS = {
+    'men': {'Alba Fehérvár': ['alba fehervar'], 'Atomerőmű SE': ['atomeromu'], 'Bp. Honvéd': ['honved'], 'DEAC': ['deac'], 'Falco KC': ['falco'], 'Kaposvár': ['kaposvari kk', 'kometa'],
+            'Kecskemét': ['kecskemet', 'dtkh'], 'Körmend': ['kormend'], 'Oroszlány': ['ose lions', 'oroszlan'], 'Sopron': ['sopron kc', 'soproni kc'], 'Szedeák': ['szedeak'],
+            'Szolnok': ['szolnok'], 'NKA Pécs': ['nka universitas pecs', 'nka pecs', 'universitas'], 'Fót': ['foti tigris', 'phoenix']},
+    'women': {'Sopron Basket': ['sopron basket'], 'DVTK HUNTHERM': ['dvtk'], 'NKA Universitas Pécs': ['nka universitas pecs', 'nka pecs', 'universitas'], 'TFSE': ['tfse'],
+              'ELTE BEAC Újbuda': ['beac'], 'Vasas Akadémia': ['vasas'], 'Csata TTK': ['csata'], 'BKG-PRIMA Szigetszentmiklós': ['bkg'], 'TARR KSC Szekszárd': ['szekszard', 'tarr'],
+              'SERCO UNI Győr': ['serco', 'eto basket', 'uni gyor'], 'VBW CEKK Cegléd': ['cegled', 'cekk']},
+}
+
+
+def _norm(value):
+    import unicodedata
+    value = unicodedata.normalize('NFD', (value or '').casefold())
+    return re.sub(r'\s+', ' ', ''.join(c for c in value if not unicodedata.combining(c)))
+
+
+def title_teams(title, league_hint=None):
+    """['men|Falco KC', 'men|DEAC'] from a "Club – Club" headline, or [] when the two halves do not resolve to two different clubs of the same league."""
+    halves = re.split(r'\s+[–-]\s+', title or '', maxsplit=1)
+    if len(halves) != 2:
+        return []
+    for league in ([league_hint] if league_hint in TITLE_CLUBS else list(TITLE_CLUBS)):
+        found = []
+        for half in halves:
+            h = _norm(half)
+            hit = next((club for club, keys in TITLE_CLUBS[league].items() if any(k in h for k in keys)), None)
+            found.append(hit)
+        if all(found) and found[0] != found[1]:
+            return [f'{league}|{c}' for c in found]
+    return []
+
+
 def candidates(news, now):
     """News articles that look like match previews: BB1 "Team – Team" with exactly two tagged teams, recent."""
     out = []
@@ -72,8 +107,14 @@ def candidates(news, now):
         t = parse_time(a.get('published_at') or '')
         if a.get('source') not in SOURCES or not t or now - t > timedelta(days=MAX_AGE_DAYS):
             continue
-        if len(a.get('teams') or []) == 2 and TITLE.search(a.get('title', '')) and a.get('url'):
-            out.append(a)
+        if not TITLE.search(a.get('title', '')) or not a.get('url'):
+            continue
+        if len(a.get('teams') or []) != 2:
+            teams = title_teams(a.get('title', ''), a.get('league'))
+            if len(teams) != 2:
+                continue
+            a = dict(a, teams=teams, league=teams[0].split('|')[0])
+        out.append(a)
     return sorted(out, key=lambda a: a['published_at'], reverse=True)
 
 

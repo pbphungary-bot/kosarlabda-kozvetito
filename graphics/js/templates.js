@@ -250,7 +250,9 @@ function referees(id, league, psd, g) {
 // (not offered: in the PSD it overlaps the title and the logos).
 function nextmatch(id, league) {
   const txt = { type: 'text', adjust: true, group: 'Mérkőzés', color: '#ffffff', outline: ol(5, '#000000'), align: 'left', tracking: 10 };
+  // owner 2026-12-10: an optional court + outline panel behind everything (same look as the other panels), a plain tick – off by default, so the see-through version stays and both can be mixed with the gold frame below
   const els = [
+    { ...panelFrame(league, 20, 22, 426, 252), label: 'Háttér (pálya + szegély)', group: 'Megjelenés', visible: false },
     { id: 'frame', type: 'image', label: 'Keret (a PSD rejtett „TOP keret” rétege)', group: 'Megjelenés', box: [960, 540, 1920, 1080], fit: 'contain', visible: false, fixedSrc: 'nextmatch/frame' },
     { id: 'title', label: 'Cím', ...txt, x: 90, y: 93.7, size: 83.333, maxWidth: 320 },
     { id: 'home.logo', type: 'image', label: 'Hazai logó', group: 'Hazai', box: [106.5, 165, 100, 100], fit: 'contain', logoOutline: true },
@@ -584,7 +586,7 @@ function tiebreakTpl(id, league) {
     for (let j = 0; j < max; j++) for (let k = 0; k < 2; k++) els.push(txt(26, { id: `r${r}.c${j}.${k}`, label: `${r + 1}. sor ${j + 1}. oszlop – ${k + 1}. meccs`, group: g, x: xs.mat + colW * j + colW / 2, y: cy + (k ? 0.3715 * 26 + 17 : 0.3715 * 26 - 17), align: 'center', maxWidth: colW - 12, minScale: 0.6 }));
   }
   els.push(txt(24, { id: 'foot', label: 'Lábjegyzet – a döntés alapja', x: x + pad + 8, y: y + h - pad - foot / 2 + 0.3715 * 24 + 4, align: 'left', maxWidth: w - pad * 2 - 16, minScale: 0.5 }));
-  const t = base(id, league, 'tiebreak', 'Forma-panel (saját)', 'Egymás elleni tabella', { elements: els, background: null, reference: null, thumb: `templates/${id}/thumb.jpg` });
+  const t = base(id, league, 'tiebreak', 'Forma-panel (saját)', 'Minitabella', { elements: els, background: null, reference: null, thumb: `templates/${id}/thumb.jpg` });
   t.panel = { box: [x, y, x + w, y + h], alpha: 0.965 };
   t.inner = { box: [x + 8, y + 8, x + w - 8, y + h - 8], r: 22 };
   return t;
@@ -1155,7 +1157,7 @@ export const TEMPLATE_TYPES = {
   schedule: 'Menetrend',
   referees: 'Játékvezetők',
   h2h: 'Egymás ellen',
-  tiebreak: 'Egymás elleni tabella',
+  tiebreak: 'Minitabella',
   extra: 'Extra (MKOSZ)',
   livestat: 'Élő statisztika (játékos)',
   liveteam: 'Élő statisztika (csapat-összevetés)',
