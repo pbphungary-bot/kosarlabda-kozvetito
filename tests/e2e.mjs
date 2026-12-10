@@ -2940,6 +2940,10 @@ try {
     await page.fill('.tbHex[data-k="name"][data-f="color"]', '#123456'); await page.dispatchEvent('.tbHex[data-k="name"][data-f="color"]', 'change');
     await page.fill('.tbHex[data-k="name"][data-f="outline"]', '#abcdef'); await page.dispatchEvent('.tbHex[data-k="name"][data-f="outline"]', 'change');
     await page.waitForFunction(() => window.__studio.current().values?.['r0.name']?.color === '#123456' && window.__studio.current().values['r0.name'].outline?.color === '#abcdef');
+    // each kind of text has its OWN size (not the whole table scaled): the name only
+    await page.fill('.tbSize[data-k="name"]', '40'); await page.dispatchEvent('.tbSize[data-k="name"]', 'change');
+    await page.waitForFunction(() => window.__studio.current().values?.['r0.name']?.size === 40 && window.__studio.current().values?.['r1.name']?.size === 40);
+    assert.equal(await page.evaluate(() => window.__studio.current().values['r0.wl'].size), undefined, 'the other kinds keep their own size');
     // a single field has its own colour-code boxes too
     await page.evaluate(() => { document.querySelector('#fields .field[data-id="r0.rank"] .hex')?.scrollIntoView?.(); });
     assert.ok(await page.locator('#fields .field[data-id="r0.rank"] input.hex').count(), 'colour code box on a field');

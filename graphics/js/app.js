@@ -533,11 +533,14 @@ window.addEventListener('resize', () => { const st = $('topStack'); if (st) docu
 /** The kinds of text of the Minitabella that get a common colour / edge colour (owner 2026-12-10). */
 const TB_KINDS = [['hdr', 'Fejlécek'], ['rank', 'Helyezés'], ['name', 'Csapatnév'], ['wl', 'Győzelem–vereség'], ['h2h', 'Mini tabella'], ['all', 'Összesített +/-'], ['cell', 'Az egymás elleni eredmények'], ['foot', 'Lábjegyzet']];
 const tbKind = id => id === 'foot' ? 'foot' : id.startsWith('hdr.') ? 'hdr' : /^r\d+\.c\d+\.\d$/.test(id) ? 'cell' : (/^r\d+\.(rank|name|wl|h2h|all)$/.exec(id) || [])[1] || null;
+/** The template's own size of a kind of text (the placeholder of its size box). */
+const tbKindSize = k => { const e = tpl().elements.find(x => x.type === 'text' && tbKind(x.id) === k); return e ? Math.round(e.size) : ''; };
 function applyTbLook(v, look) {
   const el = new Map(tpl().elements.map(e => [e.id, e]));
   for (const [id, val] of Object.entries(v)) {
     const lk = look[tbKind(id)]; if (!lk || !val || val.src !== undefined) continue;
     if (lk.color) val.color = lk.color;
+    if (lk.size > 0) val.size = lk.size; // each kind of text has its OWN size, not a scale of the whole (owner 2026-12-10)
     if (lk.outline && el.get(id)?.outline) val.outline = { ...el.get(id).outline, color: lk.outline };
   }
 }
@@ -596,10 +599,11 @@ function renderSelection(extra = {}) {
         <div class="row2"><label>Tartalom mérete (%) <input type="number" id="tbSize" min="30" max="200" step="1" placeholder="100" value="${cs ? Math.round(cs * 100) : ''}"></label></div>
         <div class="row2">${[['row', 'Sorok magassága (px)'], ['nameW', 'Csapatnév oszlop szélessége (px)'], ['colW', 'Eredmény-oszlopok szélessége (px)']].map(([k, l]) => `<label>${l} <input type="number" class="tbDim" data-k="${k}" min="${TB_DIM_LIMITS[k][0]}" max="${TB_DIM_LIMITS[k][1]}" step="2" placeholder="${tbDims()[k]}" value="${s.tb?.dims?.[k] ?? ''}"></label>`).join('')}</div>
         <small class="hint">Színkód pl. #ffcc00; üresen hagyva az automatikus szín marad (a zöld / piros eredményszínek is). Egy-egy mező külön is átállítható a mezőlistában.</small>
-        <table class="tbLookTable">${TB_KINDS.map(([k, l]) => `<tr><td>${l}</td><td>${sw(k, 'color')}</td><td>${sw(k, 'outline')}</td></tr>`).join('')}</table>
+        <table class="tbLookTable"><tr><th></th><th>Betűméret (px)</th><th>Betűszín</th><th>Körvonal / árnyék</th></tr>${TB_KINDS.map(([k, l]) => `<tr><td>${l}</td><td><input type="number" class="tbSize" data-k="${k}" min="8" max="200" step="1" style="width:70px" placeholder="${tbKindSize(k)}" value="${lk[k]?.size ?? ''}" title="Ennek a szövegfajtának a betűmérete (üres = alap); az egyes mezők külön is állíthatók"></td><td>${sw(k, 'color')}</td><td>${sw(k, 'outline')}</td></tr>`).join('')}</table>
         <button type="button" class="ghost" id="tbLookReset">Színek vissza az alapra</button></details>`);
       $('tbSize').onchange = e => { const n = parseFloat(e.target.value), o = overrides(); if (n > 0) (o[LAY.CONTENT] ||= {}).scale = n / 100; else if (o[LAY.CONTENT]) { delete o[LAY.CONTENT].scale; if (!Object.keys(o[LAY.CONTENT]).length) delete o[LAY.CONTENT]; } update(true); saveState(); };
       box.querySelectorAll('.tbDim').forEach(el => { el.onchange = () => { const d = (s.tb.dims ||= {}), n = parseFloat(el.value); if (n > 0) d[el.dataset.k] = tbDims({ [el.dataset.k]: n })[el.dataset.k]; else delete d[el.dataset.k]; el.value = d[el.dataset.k] ?? ''; update(true); saveState(); }; });
+      box.querySelectorAll('.tbSize').forEach(el => { el.onchange = () => { const d = (lk[el.dataset.k] ||= {}), n = parseFloat(el.value); if (n >= 8) d.size = Math.min(200, n); else delete d.size; el.value = d.size ?? ''; update(true); saveState(); }; });
       box.querySelectorAll('.tbHex').forEach(el => { el.onchange = () => { const h = normHex(el.value); el.style.outline = h || !el.value ? '' : '2px solid #c00'; if (!h && el.value) return; const d = (lk[el.dataset.k] ||= {}); if (h) d[el.dataset.f] = h; else delete d[el.dataset.f]; el.value = h || ''; update(true); saveState(); }; });
       $('tbLookReset').onclick = () => { s.tb.look = {}; renderSelection(); update(true); saveState(); }; }
 $('tbList').onchange = e => { const id = e.target.dataset.id; if (!id) return; set(e.target.checked ? [...ids, id] : ids.filter(x => x !== id)); };

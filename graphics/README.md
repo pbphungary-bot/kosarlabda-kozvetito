@@ -355,3 +355,4 @@ Saját eredményjelző azokhoz a közvetítésekhez, ahol nincs hivatalos (KSC S
 - **Forma / Forma (két csapat):** csapat- vagy meccsváltáskor a kézi beállítások törlődnek; külföldi ellenfélnél a sorozat logója jelenik meg, rajta a csapat neve.
 - **Következik:** új, kipipálható háttér (pálya + szegély); alapból ki van kapcsolva.
 - **Minitabella:** a sorok magassága, a csapatnév-oszlop és az eredmény-oszlopok szélessége is állítható (Méret és színek).
+- **Minitabella:** szövegfajtánként külön betűméret is állítható (Méret és színek táblázat), nem egységként.
