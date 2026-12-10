@@ -4,7 +4,7 @@
 // until the operator types an override.
 import { club, clubIdStrict, logoKeyFor, FORMER_LOGOS } from './clubs.js';
 import { playedPlayers, topByEff, mmss } from './live.js';
-import { startersOf } from './lineup.js';
+import { startersOf, gameBegun, sidePoints } from './lineup.js';
 import { timeoutsLeft, teamFouls, periodText, teamCode, scoreMode } from './scoreboard.js';
 import { SB_COLORS } from './templates.js';
 import { miniTable } from './tiebreak.js';
@@ -738,32 +738,56 @@ export function liveStarters(store, lg, game, side, saved) {
   const info = p => { const r = rosterEntry(store, lg, teamId, p); return r ? { pos: r.position, height: r.height } : {}; };
   return { teamId, list: startersOf(game, side, info, saved) };
 }
+/** What the Kezdő 5 card shows besides the starters: `points` once the game has begun (unless the commentator switched them off: sel.startPoints === false), `bench` (the KISPADOK column) once a non-starter has played on either side. Template and binder both ask here, so they always agree. */
+export function startPoints(game, sel = {}) {
+  const points = !!game && sel.startPoints !== false && gameBegun(game);
+  return { points, bench: points && (sidePoints(game, 'home').benchPlayed || sidePoints(game, 'away').benchPlayed) };
+}
+const START_LOGO_X = size => startCardOrigin(size, 0, 0).cx - LS.cardGap - LS.logo / 2;
 const START_NAME_SIZE = 30, START_CHAR_EM = 0.42; // surname size: ONE size for all ten cards (owner 2026-12-09); the longest name decides (average League Gothic capital ≈ 0.42 em incl. tracking)
 export function bindLiveStart(store, lg, game, sel = {}, photoIds = new Set(), size = 'large') {
   const v = {}, src = LIVE_SRC + (sel.fetchedAt ? ` – frissítve: ${sel.fetchedAt}` : '');
   if (!game) return v;
   const kPct = startPhotoScale(sel.startPhotoScale), outlineOn = sel.startOutlineOn === true && photoOutlineSize(sel.startOutlineSize) > 0, outlineSize = photoOutlineSize(sel.startOutlineSize), outlineColor = normHex(sel.startOutlineColor) || '#ffffff';
+  const { points, bench } = startPoints(game, sel), SP = { home: sidePoints(game, 'home'), away: sidePoints(game, 'away') };
   const names = {}, sides = [['home', 'h'], ['away', 'a']];
   for (const [side] of sides) names[side] = liveStarters(store, lg, game, side, sel.startOrder?.[side]);
   const nameOf = (side, p) => { const r = rosterEntry(store, lg, names[side].teamId, p); return { r, text: parseName(r ? r.name : p.name).surname.toLocaleUpperCase('hu') }; };
   const longest = Math.max(1, ...sides.flatMap(([side]) => names[side].list.slice(0, 5).map(p => nameOf(side, p).text.length)));
-  const nameSize = Math.round(Math.min(START_NAME_SIZE, liveStartTextWidth(size) / (longest * START_CHAR_EM)));
+  const nameSize = Math.round(Math.min(START_NAME_SIZE, liveStartTextWidth(size, bench) / (longest * START_CHAR_EM)));
   for (const [side, tag] of sides) {
     const { teamId, list } = names[side];
     v[tag === 'h' ? 'logoH' : 'logoA'] = teamId ? logo(lg, teamId) : { src: '', source: 'A klub logója nem található' };
     v[tag === 'h' ? 'teamH' : 'teamA'] = { text: (teamId ? (club(lg, teamId).short || game.teams[side].short) : game.teams[side].short).toLocaleUpperCase('hu'), source: 'Csapatnév (a klub rövid neve; ha nincs, a hírcsatornáé)' };
     v[tag === 'h' ? 'noteH' : 'noteA'] = list.length ? { text: '', visible: false } : { text: 'A KEZDŐ ÖTÖS MÉG NEM ISMERT', source: 'A hírcsatorna még nem jelöl kezdőket – nem találgatunk', missing: true };
+    const pt = (n, big, color) => ({ text: `${n} PT`, runs: [{ text: String(n) }, { text: ' PT', size: big, color }], source: `${src} – a pontok a hírcsatorna szerint` });
+    if (bench) { // KISPADOK: shown only for a team whose bench has played
+      const on = SP[side].benchPlayed;
+      v[`${tag}B.card`] = on ? { source: '' } : { text: '', visible: false };
+      v[`${tag}B.pts`] = on ? pt(SP[side].bench, 26, '#ffc929') : { text: '', visible: false };
+    }
+    const T = tag.toUpperCase(), lx = START_LOGO_X(size);
+    if (points) { // make room under the club name for the starters' total: smaller logo, name a little higher
+      const top = startCardOrigin(size, tag === 'h' ? 0 : 1, 0, bench).top;
+      v[`logo${T}`].geom = { box: [lx, top + 34, 60, 56] }; v[`team${T}`].geom = { y: top + 82, size: 24 };
+      v[`tot${T}`] = { text: `KEZDŐK ${SP[side].starters} PT`, source: `${src} – a kezdők pontjainak összege` };
+    }
     for (let i = 0; i < 5; i++) {
       const p = list[i], k = `${tag}${i}`;
-      if (!p) { for (const part of ['card', 'photo', 'name', 'num']) v[`${k}.${part}`] = { text: '', visible: false }; continue; }
+      if (!p) { for (const part of ['card', 'photo', 'name', 'num', 'pts']) v[`${k}.${part}`] = { text: '', visible: false }; continue; }
       const { r, text } = nameOf(side, p);
       v[`${k}.card`] = { source: '' };
       v[`${k}.photo`] = photoIds.has(p.code) ? { src: `photo/${p.code}`, source: 'Hunbasket fotó (a keretgrafikáéval azonos)' } : { src: 'photo/none', source: 'Ehhez a játékoshoz nincs letöltött hivatalos fotó: a Hunbasket szürke helyőrzője' };
       let numGeom = null;
-      if (kPct !== 100) { const G = startCardGeom(size, i, kPct), { cx, top } = startCardOrigin(size, tag === 'h' ? 0 : 1, i); v[`${k}.photo`].geom = { box: [cx + 4 + G.pw / 2, top + LS.row - 3 - G.ph / 2, G.pw, G.ph] }; numGeom = { x: cx + G.ax + G.aw / 2, maxWidth: G.aw }; }
+      if (kPct !== 100 || bench) { const G = startCardGeom(size, i, kPct, bench), { cx, top } = startCardOrigin(size, tag === 'h' ? 0 : 1, i, bench); v[`${k}.photo`].geom = { box: [cx + 4 + G.pw / 2, top + LS.row - 3 - G.ph / 2, G.pw, G.ph] }; numGeom = { x: cx + G.ax + G.aw / 2, maxWidth: G.aw }; }
       if (outlineOn) v[`${k}.photo`].outline = { size: outlineSize, color: outlineColor }; // optional outline around the photos (off by default; owner 2026-12-09, like the player insert)
       v[`${k}.name`] = { text, geom: { size: nameSize }, source: r ? 'Hunbasket csapatoldal (keret) – a név írásmódja' : `${src} – a játékos nincs a Hunbasket keretben, a hírcsatorna írásmódja` };
       v[`${k}.num`] = { ...(p.number !== '' ? { text: p.number, source: src } : { text: '', source: 'Nincs mezszám a hírcsatornában', missing: true }), ...(numGeom ? { geom: numGeom } : {}) };
+      if (points) { // during the game: the points are the big number, the jersey number becomes a small white "#7" (owner 2026-12-09)
+        const { cx, top } = startCardOrigin(size, tag === 'h' ? 0 : 1, i, bench), G = startCardGeom(size, i, kPct, bench), gx = cx + G.ax + G.aw / 2;
+        v[`${k}.num`] = { ...(p.number !== '' ? { text: `#${p.number}`, source: src } : { text: '', source: 'Nincs mezszám a hírcsatornában', missing: true }), geom: { x: gx, maxWidth: G.aw, size: 26, y: top + 62, color: '#ffffff' } };
+        v[`${k}.pts`] = { ...pt(SP[side].of(p), 22, '#ffc929'), geom: { x: gx, maxWidth: G.aw } };
+      }
     }
   }
   return v;

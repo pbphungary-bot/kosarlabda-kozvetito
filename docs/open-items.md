@@ -5,6 +5,7 @@ Detail file of the project record. The short front page is `MANIFEST.md`; the te
 ## 6. Open items / ideas
 
 **Open items of 2026-12-08 / 09 (owner session; nothing here is built, none asked for yet unless said):**
+(0) **Live graphics round of 2026-12-09 (all REVIEW, PRs #126–#131):** *Kezdő 5* card + court (admin only), *Eredményjelző* (everyone), 1 s feed polling, points + KISPADOK on the Kezdő 5 card (#131, open). Open: (a) points / KEZDŐK / KISPADOK on the **court** version (idea: points under each number, totals near the club logos, movable like the logos); (b) the Kezdő 5 graphics are still admin only (owner decides when commentators get them); (c) GitHub CI of #126–#131 was not confirmed in the session (check-runs came back empty right after pushing) – run `/check`; (d) the central computer needs `git pull` on `main` (+ restart for the 1 s server cache).
 (1) **Colour-rows *Eredmények*** has no competition-logo column by design (the PSD has none); the plain *Eredmények* does. Offered: add the column (date → logo → match; long names must still fit) – owner has not answered.
 (2) **FIBA Europe Cup** has no logo file in `graphics/assets/competitions/` (only `bcl.png`, two women's files): its rows are flagged "no logo for this series". Needs the owner's picture.
 (3) **European-games data was 18 days old** (chip "Európai meccsek" yellow on 2026-12-09): the FIBA collector / paste route has not refreshed it; Falco's Champions League games after 11-21 may be missing from the results.

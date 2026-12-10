@@ -40,3 +40,18 @@ export function moveCode(codes, code, dir) {
   if (i < 0 || j < 0 || j >= a.length) return a;
   [a[i], a[j]] = [a[j], a[i]]; return a;
 }
+
+// ── Points on the Kezdő 5 graphic (owner 2026-12-09): each starter's points, the starters' total per team, and KISPADOK = everyone who did not start ──
+/** Has the game begun? (some player has court time or a score is on the board); before that the graphic stays exactly as it was. */
+export function gameBegun(game) {
+  if (!game) return false;
+  return !!game.finished || (Number(game.score?.home) || 0) + (Number(game.score?.away) || 0) > 0 || (game.players || []).some(p => (p.seconds ?? 0) > 0);
+}
+const ptsOf = p => Number(p?.stat?.pts) || 0;
+/** Points of the starters (their total and each one) and of the bench of one side. `bench.played` = a non-starter has been on court or acted: until then the KISPADOK card is not shown. */
+export function sidePoints(game, side) {
+  const all = game ? game.players.filter(p => p.side === side) : [];
+  const starters = all.filter(p => p.starter), bench = all.filter(p => !p.starter);
+  const acted = p => (p.seconds ?? 0) > 0 || Object.values(p.stat || {}).some(v => Number(v) > 0);
+  return { starters: starters.reduce((a, p) => a + ptsOf(p), 0), bench: bench.reduce((a, p) => a + ptsOf(p), 0), benchPlayed: bench.some(acted), of: p => ptsOf(p) };
+}
