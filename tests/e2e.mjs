@@ -2944,6 +2944,12 @@ try {
     await page.fill('.tbSize[data-k="name"]', '40'); await page.dispatchEvent('.tbSize[data-k="name"]', 'change');
     await page.waitForFunction(() => window.__studio.current().values?.['r0.name']?.size === 40 && window.__studio.current().values?.['r1.name']?.size === 40);
     assert.equal(await page.evaluate(() => window.__studio.current().values['r0.wl'].size), undefined, 'the other kinds keep their own size');
+    // owner rule: lines are measured against each other – different text sizes, ONE middle line (middle = baseline − 0.3715 × size)
+    await page.fill('.tbSize[data-k="rank"]', '64'); await page.dispatchEvent('.tbSize[data-k="rank"]', 'change');
+    await page.evaluate(() => { (window.__studio.state.overrides['tiebreak-men'] ||= {})['r0.wl'] = { size: 24 }; window.__studio.render(); });
+    await page.waitForFunction(() => window.__studio.current().values?.['r0.rank']?.size === 64);
+    const mids = await page.evaluate(async () => { const { TEMPLATES } = await import('./js/templates.js'), t = TEMPLATES.find(x => x.id === 'tiebreak-men'), v = window.__studio.current().values; return ['r0.rank', 'r0.name', 'r0.wl', 'r0.all'].map(id => { const el = t.elements.find(e => e.id === id), x = v[id]; return Math.round(((x.geom?.y ?? el.y) + (x.dy || 0) - 0.3715 * (x.size ?? el.size)) * 100) / 100; }); });
+    assert.ok(mids.every(m => Math.abs(m - mids[0]) < 0.02), 'one middle line for all sizes: ' + JSON.stringify(mids));
     // a single field has its own colour-code boxes too
     await page.evaluate(() => { document.querySelector('#fields .field[data-id="r0.rank"] .hex')?.scrollIntoView?.(); });
     assert.ok(await page.locator('#fields .field[data-id="r0.rank"] input.hex').count(), 'colour code box on a field');

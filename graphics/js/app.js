@@ -540,7 +540,7 @@ function applyTbLook(v, look) {
   for (const [id, val] of Object.entries(v)) {
     const lk = look[tbKind(id)]; if (!lk || !val || val.src !== undefined) continue;
     if (lk.color) val.color = lk.color;
-    if (lk.size > 0) val.size = lk.size; // each kind of text has its OWN size, not a scale of the whole (owner 2026-12-10)
+    if (lk.size > 0) { val.size = lk.size; val.handSize = lk.size; } // each kind of text has its OWN size, not a scale of the whole (owner 2026-12-10)
     if (lk.outline && el.get(id)?.outline) val.outline = { ...el.get(id).outline, color: lk.outline };
   }
 }
@@ -916,6 +916,9 @@ function mergedValues(auto) {
     if (ov.visible !== undefined) x.visible = ov.visible;
     const lay = LAY.effective(bench(), o, el.id);
     if (lay.size > 0) x.size = lay.size;
+    // Owner rule (2026-12-10, EVERYWHERE): lines are measured against each other and share ONE middle line, whatever their text sizes. A size set by hand (field, layout editor, Minitabella kind) therefore moves the baseline by 0.3715 × the size difference, so the middle of the text stays where the design put it (digits are 0.743 em high).
+    const handSize = lay.size > 0 ? lay.size : a.handSize > 0 ? a.handSize : 0;
+    if (handSize > 0 && el.type === 'text' && !el.wrap && !el.paragraph) { const from = a.handSize > 0 ? el.size : (a.size ?? el.size); if (from > 0 && handSize !== from) x.dy = (x.dy || 0) + 0.3715 * (handSize - from); }
     if (lay.dx) x.dx = lay.dx;
     if (lay.dy) x.dy = lay.dy;
     if (lay.scale > 0 && lay.scale !== 1) x.scale = lay.scale;

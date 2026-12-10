@@ -25,6 +25,9 @@ Text outlines: 3–4 px (PSD stroke), club logos carry the white outline stored 
 - Everything fixed that sits on top of the frame (titles, logo strip) is `statics.png` per template; the logo strip (Hunbasket · Tippmix · MKOSZ) stays below the frame.
 - Photos/content stay inside the frame's inner edge.
 
+## Middle line (owner 2026-12-10, EVERYWHERE)
+Lines of text are measured against each other: texts in one row share one middle line (middle = baseline − 0.3715 × size) even when their sizes differ – symmetrical look. A size set by hand moves the baseline by 0.3715 × the size difference (`mergedValues`).
+
 ## Components (LOCKED where marked; the owner's locked graphics list of 2026-12-10: Intro, Játékvezetők, Csapatok összevetése, Csapatstatisztika, Extra, Egymás ellen)
 - **Intro (LOCKED, owner 2026-11-27):** club logos at y 460 (home) / 458.5 (away); team names size 100, centred on ONE shared middle line (a one-line and a two-line name have the same vertical centre, base line y 794.5), line pitch 94 → about 21 px visible gap between two lines (accent letters poke into it); the red position / W-L line ("(2. hely - 6-0)", `#ef4036` with a white 2 px outline) is size 60 at y 921.5. Values live in `intro()` in `templates.js`.
 - **Form badge (REVIEW since 2026-12-10, was LOCKED):** circle with a dark rim, white 6 px ring, "GY" on green / "V" on red, League Gothic letters; opponent logo (or name) under it; own score first; **@** before the score for away games; latest game on the right; no text caption.
