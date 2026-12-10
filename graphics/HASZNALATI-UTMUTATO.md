@@ -55,6 +55,17 @@ A *Kimeneti méret (képarány)* szakaszban a teljes kép mérete választható:
 - **Dobástérkép:** ovális lelátó; a BEDOBOTT / KIHAGYOTT mérő kisebb és a név és az évad doboz közti rész közepén áll; a játékos neve szerkeszthető (külföldieknél *Keresztnév ↔ vezetéknév* gomb, a böngészőben marad meg).
 - **Keret (tábla):** a mezszám akkor is a név középvonalán marad, ha a *Mezszámok (%)* értéket változtatod. **Játékvezetők:** a három név 8 pixellel lejjebb áll, hogy az ékezetek ne érjenek a keretbe.
 
+## Újdonságok (2026-12-10) – a lezárt grafikák
+- **Lezárt (LOCKED) grafikák:** Intro, Játékvezetők, Csapatok összevetése, Csapatstatisztika, Extra, Egymás ellen, valamint (ezen a napon) Keret (tábla), Keret (fotókkal), Menetrend, Minitabella, Vezetőedző nyilatkozata, Forma, Forma (két csapat), Következik.
+- **Keret:** a kézi módosítások csapatonként megmaradnak; ha visszaválasztod a csapatot, automatikusan visszajönnek.
+- **Menetrend:** egy európai meccs egy sor (a kézzel felvitt meccs lecseréli az automatikus FIBA-sort).
+- **Nemzetközi eredmények:** automatikusan jönnek (FIBA, naponta háromszor); kézzel nem kell beírni.
+- **Minitabella:** *Méret és színek* rész: tartalom mérete, szövegfajtánként külön betűméret, betűszín és körvonal-/árnyékszín (színkóddal), sormagasság és oszlopszélesség. Minden szövegmezőnél külön színkód- és körvonaldoboz is van.
+- **Forma / Forma (két csapat):** csapat- vagy meccsváltáskor a kézi beállítások törlődnek; külföldi ellenfélnél a sorozat logója látszik, rajta a csapat neve.
+- **Következik:** kipipálható háttér (pálya + szegély), alapból ki van kapcsolva.
+- **Vezetőedző nyilatkozata:** a nagyra méretezett fotó is megfogható és külön mozgatható.
+- **Középvonal-szabály:** egy sor szövegei közös középvonalon állnak, bármekkora a betűméretük.
+
 ## Ha valami nem stimmel
 | Jelenség | Mit jelent | Mit tegyél |
 |---|---|---|

@@ -4,6 +4,13 @@ Detail file of the project record. The short front page is `MANIFEST.md`; the te
 
 ## 6. Open items / ideas
 
+**Open items of 2026-12-10 (owner session; nothing here is built, none asked for yet):**
+(a) **Eredmények / Eredmények (színes sorok)** were not changed in this session (only the source of the international results was explained) and stay REVIEW – the owner decides when they are locked.
+(b) **Freshness chip for the cups file:** the men's file looks old when no game changes; a `checked` stamp written by `scripts/update_cups.mjs` (a commit each run) or a smarter chip would remove the false alarm – the owner has not decided.
+(c) **Middle line for auto-shrunk texts:** the middle-line rule moves the baseline for sizes set BY HAND (`mergedValues`); a text the engine shrinks to fit keeps its baseline (not asked). Wrapped / paragraph texts are left alone.
+(d) **Minitabella:** the row-height / column-width boxes were built on a misunderstanding (the owner meant text sizes, which are now per kind) and were kept; remove them if the owner says so.
+(e) **Forma reset:** any team or match change now clears the hand-changed options of BOTH Forma graphics (the owner asked "the team change should change to the proper logos"); if only the logo choices should be cleared, narrow `resetFormOverrides`.
+
 **Open items of 2026-12-08 / 09 (owner session; nothing here is built, none asked for yet unless said):**
 (0) **Live graphics round of 2026-12-09 (all REVIEW, PRs #126–#131):** *Kezdő 5* card + court (admin only), *Eredményjelző* (everyone), 1 s feed polling, points + KISPADOK on the Kezdő 5 card (#131, open). Open: (a) points / KEZDŐK / KISPADOK on the **court** version (idea: points under each number, totals near the club logos, movable like the logos); (b) the Kezdő 5 graphics are still admin only (owner decides when commentators get them); (c) GitHub CI of #126–#131 was not confirmed in the session (check-runs came back empty right after pushing) – run `/check`; (d) the central computer needs `git pull` on `main` (+ restart for the 1 s server cache).
 (1) **Colour-rows *Eredmények*** has no competition-logo column by design (the PSD has none); the plain *Eredmények* does. Offered: add the column (date → logo → match; long names must still fit) – owner has not answered.

@@ -181,7 +181,7 @@ Sablon: *Egymás ellen* – a kiválasztott mérkőzés két csapatának **utols
 
 **Oszlopok együtt mozgatása (Játékos-különleges):** a „Grafika felépítése” dobozban az *Együtt mozgatás* sorban jelöld ki, mit mozgass egyben (oszlop = fejléc + az összes száma; a sorfeliratok és a név külön egység), állítsd be a lépést (px), és a nyilakkal mozgasd. Az egység elemei külön-külön is állíthatók maradnak; a *Kijelöltek helye: alap* gomb visszateszi a kijelölteket a PSD helyére. A mozgatás a megszokott elrendezésbe kerül, így „Mentés alapként” megőrzi.
 
-### Minitabella (korábban: Egymás elleni tabella) – ÁTNÉZÉSRE VÁR (2026-12-08)
+### Minitabella (korábban: Egymás elleni tabella) – KÉSZ (LOCKED, 2026-12-10)
 Sablon: *Minitabella* (férfi / női külön). **2026-12-10:** a kijelölés alatt „Méret és színek” rész: a tartalom mérete (%), szövegfajtánként (fejlécek, helyezés, csapatnév, GY–V, mini tabella, összesített, eredmények, lábjegyzet) betűszín és körvonal-/árnyékszín színkóddal; minden szövegmezőnél külön színkód- és körvonalszín-doboz is van. **2–6 csapatot** választasz ki (jelölőnégyzetek; gomb az azonos győzelemszámú csapatok csoportjaihoz; alapból a tabella legjobb ilyen csoportja). A sorrend: **győzelmek száma**; az **azonos győzelemszámú** csapatokat a **saját mini tabellájuk** rendezi – csak az **egymás elleni meccseik** számítanak: **előbb a mini tabellabeli győzelmek**, és **csak ha azok is azonosak, a mini tabella pontkülönbsége**, majd a mini tabellában dobott pontok (teljesen azonos mutatóknál nálunk az összesített pontkülönbség – ezt a tulajdonos nem mondta, feltevés). Oszlopok: helyezés, logó, név, győzelem–vereség, egymás elleni győzelem–vereség (+/-), összesített +/-, majd minden kiválasztott csapat oszlopa a sor csapatának eredményeivel (zöld győzelem, piros vereség, `@` = idegenben). A lábjegyzet megmondja, mi döntött. Ha a kiválasztott csapatok között még van lejátszatlan meccs, figyelmeztet (a mini tabella még nem végleges). Nincs benne a ZIP-csomagban.
 
 ### Logósor (Hunbasket · Tippmix · MKOSZ) a Forma / Egymás ellen / mini tabella / Következik grafikán (2026-12-09)
@@ -347,6 +347,9 @@ A teljes kép a **pálya** (mint a csapatstatisztika grafikán, a pálya végig 
 Saját eredményjelző azokhoz a közvetítésekhez, ahol nincs hivatalos (KSC Szekszárd, BKG, ETO Basket). A Hunbasket kis eredményjelzőjének helyén áll (jobbra lent), **óra nélkül** (a sáv alatt jobbra: *AZ MTVA ENGEDÉLYÉVEL* felirat): **logó és rövid csapatnév** (alapból mindkettő; választható: csak név vagy csak logó), az állás, a negyed, a negyed **csapathibái** (öt szakasz; az ötödik = büntetődobás, mind piros) és a **hátralévő időkérések** (az első félidőben 2, a másodikban 3, hosszabbításonként 1; nem vihető át). A rövid nevek – női: BKG, CSAT, DVTK, BEAC, ETO, KSC, NKA, SOP, TFSE, VAS, CEG; férfi: ALBA, ASE, SKC, DEAC, HONV, KKK, FALC, NKA, SZEG, OSE, MTE, KECS, FÓT, OLAJ; az adásvezérlőben meccsenként átírható (legfeljebb 4 betű). Mindenki látja az adásvezérlőben, külön linkje van (`overlay.html?game=…&show=livescore`).
 
 
+## 2026-12-10 – kész (LOCKED) grafikák
+A tulajdonos ezen a napon az első hat mellé lezárta (LOCKED) ezeket is: **Keret (tábla), Keret (fotókkal), Menetrend, Minitabella, Vezetőedző nyilatkozata, Forma, Forma (két csapat), Következik**. A lezárt grafikához csak akkor nyúlunk, ha a tulajdonos kéri. Az *Eredmények* (mindkét változat) és a többi grafika átnézésre vár.
+
 ## 2026-12-10 – a tulajdonos listája (mindkét ligára)
 - **Keret (tábla / fotókkal):** a kézi módosítások csapatonként megmaradnak, és ugyanannak a csapatnak a visszaválasztásakor automatikusan visszajönnek.
 - **Menetrend:** egy európai meccs nem jelenik meg kétszer (a kézzel / beillesztve felvitt meccs lecseréli az automatikus FIBA-sort).
@@ -356,3 +359,6 @@ Saját eredményjelző azokhoz a közvetítésekhez, ahol nincs hivatalos (KSC S
 - **Következik:** új, kipipálható háttér (pálya + szegély); alapból ki van kapcsolva.
 - **Minitabella:** a sorok magassága, a csapatnév-oszlop és az eredmény-oszlopok szélessége is állítható (Méret és színek).
 - **Minitabella:** szövegfajtánként külön betűméret is állítható (Méret és színek táblázat), nem egységként.
+- **Középvonal-szabály (mindenhol):** egy sor szövegei közös középvonalon állnak akkor is, ha a betűméretük különböző; a kézzel beállított betűméret a szöveget a középvonal megtartásával mozgatja.
+- **Forma:** külföldi ellenfélnél a sorozat logója jelenik meg, rajta a csapat neve (ahogy korábban a név).
+- **Edzői nyilatkozat:** a férfi BB1-előzetesek felismerése javult (a cím két csapatnevéből is megtalálja a klubokat); a hírgyűjtő továbbra is 15 percenként fut.
