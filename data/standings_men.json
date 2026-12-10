@@ -1,8 +1,8 @@
 {
   "competition": "Férfi NB I/A",
   "source": "https://hunbasket.hu/tabella/ferfi",
-  "updated_at": "2026-12-10T04:30:11.963982+00:00",
-  "checked_at": "2026-12-10T04:30:11.963982+00:00",
+  "updated_at": "2026-12-10T20:04:27.062007+00:00",
+  "checked_at": "2026-12-10T20:04:27.062007+00:00",
   "standings": [
     {
       "rank": 1,
@@ -47,12 +47,12 @@
     {
       "rank": 5,
       "name": "Alba Fehérvár",
-      "played": 11,
-      "points": 18,
+      "played": 12,
+      "points": 19,
       "wins": 7,
-      "losses": 4,
-      "scored": 989,
-      "conceded": 918
+      "losses": 5,
+      "scored": 1088,
+      "conceded": 1022
     },
     {
       "rank": 6,
@@ -107,12 +107,12 @@
     {
       "rank": 11,
       "name": "OSE Lions",
-      "played": 11,
-      "points": 14,
-      "wins": 3,
+      "played": 12,
+      "points": 16,
+      "wins": 4,
       "losses": 8,
-      "scored": 905,
-      "conceded": 993
+      "scored": 1009,
+      "conceded": 1092
     },
     {
       "rank": 12,
