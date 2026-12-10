@@ -2904,6 +2904,7 @@ try {
 
   // ───────────── owner round 2026-12-10 ─────────────
   await check('Keret: the hand changes are remembered per team and come back when the team is picked again (owner 2026-12-10)', async () => {
+    await page.click('.league-toggle button[data-league="men"]'); await page.waitForSelector('#templateList button[data-id="roster-men"]');
     await page.click('#templateList button[data-id="roster-men"]'); await page.waitForSelector('#teamSel');
     await page.selectOption('#teamSel', 'falcokc'); await page.waitForTimeout(300);
     await page.evaluate(() => { (window.__studio.state.overrides['roster-men'] ||= {})['r0.name'] = { color: '#ff0000' }; window.__studio.render(); });
@@ -2913,6 +2914,7 @@ try {
     assert.equal(await page.evaluate(() => window.__studio.state.overrides['roster-men']?.['r0.name']?.color), '#ff0000', 'the first team gets its changes back');
   });
   await check('Forma: a team change drops the hand-changed logo / badge options even when another graphic is open (owner 2026-12-10)', async () => {
+    await page.click('.league-toggle button[data-league="men"]'); await page.waitForSelector('#templateList button[data-id="form-men"]');
     await page.click('#templateList button[data-id="form-men"]'); await page.waitForSelector('#teamSel');
     await page.selectOption('#teamSel', 'falcokc'); await page.waitForTimeout(300);
     await page.evaluate(() => { (window.__studio.state.overrides['form-men'] ||= {})['t0.g0.logo'] = { visible: false }; });
@@ -2921,6 +2923,7 @@ try {
     assert.equal(await page.evaluate(() => window.__studio.state.overrides['form-men']), undefined, 'the Forma changes of the old team are gone');
   });
   await check('Következik: an optional court + outline background can be ticked on (off by default, owner 2026-12-10)', async () => {
+    await page.click('.league-toggle button[data-league="men"]'); await page.waitForSelector('#templateList button[data-id="nextmatch-men"]');
     await page.click('#templateList button[data-id="nextmatch-men"]'); await page.waitForSelector('#teamSel');
     await page.waitForFunction(() => window.__studio.report() && window.__studio.report().boxes);
     assert.equal(await page.evaluate(() => !!window.__studio.report().boxes.panel), false, 'transparent by default');
@@ -2929,6 +2932,7 @@ try {
     const w = await page.evaluate(() => window.__studio.report().boxes.panel[2]); assert.ok(w > 300 && w < 600, `panel width ${w}`);
   });
   await check('Minitabella: renamed, content size and colour / edge colour per kind of text (owner 2026-12-10)', async () => {
+    await page.click('.league-toggle button[data-league="men"]'); await page.waitForSelector('#templateList button[data-id="tiebreak-men"]');
     await page.click('#templateList button[data-id="tiebreak-men"]'); await page.waitForSelector('#tbSize');
     assert.ok((await page.textContent('#templateList button[data-id="tiebreak-men"]')).includes('Minitabella'));
     await page.fill('#tbSize', '80'); await page.dispatchEvent('#tbSize', 'change');
@@ -2942,13 +2946,18 @@ try {
     assert.ok(await page.locator('#fields .field[data-id="r0.rank"] input.ohex').count(), 'edge colour box on a field');
   });
   await check('Coach photo: a photo scaled up beyond the panel can still be grabbed and moved by itself (owner 2026-12-10)', async () => {
+    await page.click('.league-toggle button[data-league="men"]'); await page.waitForSelector('#templateList button[data-id="coach-men"]');
     await page.click('#templateList button[data-id="coach-men"]'); await page.waitForSelector('#coachPhoto');
     await page.setInputFiles('#coachPhoto', path.join(ROOT, 'tests/fixtures/img/extra-photo.jpg'));
     await page.waitForFunction(() => window.__studio.current().values?.photo?.src === 'upload/coachPhoto' && !!window.__studio.report().boxes.photo);
     await page.evaluate(() => { (window.__studio.state.overrides['coach-men'] ||= {}).photo = { scale: 2.5 }; window.__studio.render(); });
     await page.evaluate(() => { const c = document.getElementById('editMode'); if (!c.checked) c.click(); });
     await page.waitForSelector('.hit[data-id="photo"]');
-    const hit = await page.evaluate(() => { const r = document.querySelector('.hit[data-id="photo"]').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+    await page.evaluate(() => document.getElementById('canvas').scrollIntoView({ block: 'center' }));
+    const hit = await page.evaluate(() => { // the middle of the part of the photo that is inside the canvas and the window (a scaled-up photo reaches far outside)
+      const r = document.querySelector('.hit[data-id="photo"]').getBoundingClientRect(), c = document.getElementById('canvas').getBoundingClientRect();
+      const x0 = Math.max(r.left, c.left, 0), x1 = Math.min(r.right, c.right, innerWidth), y0 = Math.max(r.top, c.top, 0), y1 = Math.min(r.bottom, c.bottom, innerHeight);
+      return { x: (x0 + x1) / 2, y: (y0 + y1) / 2 }; });
     assert.equal(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.dataset?.id, [hit.x, hit.y]), 'photo', 'the photo, not the panel, is under the cursor');
     await page.mouse.move(hit.x, hit.y); await page.mouse.down(); await page.mouse.move(hit.x + 50, hit.y + 20, { steps: 5 }); await page.mouse.up();
     const o = await page.evaluate(() => window.__studio.state.overrides['coach-men']);
