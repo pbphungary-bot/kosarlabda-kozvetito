@@ -3,6 +3,7 @@
 Detail file of the project record. The short front page is `MANIFEST.md`; the text below was moved there unchanged.
 
 ## 5. LOCKED decisions (do not revisit without being asked)
+- **Locked studio graphics – the owner's list of 2026-12-10 (replaces every earlier graphic lock):** Intro, Játékvezetők, Csapatok összevetése, Csapatstatisztika, Extra (MKOSZ), Egymás ellen. Every other studio graphic (incl. Forma, Forma (két csapat), the live team comparison and the live three leaders, which were locked before) is REVIEW. Older lock lines below that name a now-REVIEW graphic (Forma look, Keret tick list, live looks) are history, not locks.
 - Fonts: **League Gothic Regular/Italic only, everywhere in the graphics** (owner's rule; this also covers the men's referee graphic although its PSD uses Satoshi).
 - Output: transparent 1920×1080 PNG (studio templates; the Webshop and Corner insert pages have a selectable output size, owner 2026-12-01); men and women never mixed; missing data flagged, never invented; data freshness always visible.
 - **Frames:** every graphic frame is a shape = *Téglalap* (outline, freely resizable) + *kosárpálya* (court, locked aspect ratio). The court's upper and lower edge sit on the frame's upper and lower border, centred on the frame's axes; if the frame is wider it grows to cover. Court + outline move/scale as one unit. Outline colours: **men `#0b9444`, women `#ef4036`**.
