@@ -2965,6 +2965,19 @@ try {
     await page.evaluate(() => { const c = document.getElementById('editMode'); if (c.checked) c.click(); });
   });
 
+  await check('Minitabella: row height and the column widths can be enlarged and the panel grows with them (owner 2026-12-10)', async () => {
+    await page.click('.league-toggle button[data-league="men"]'); await page.waitForSelector('#templateList button[data-id="tiebreak-men"]');
+    await page.click('#templateList button[data-id="tiebreak-men"]'); await page.waitForSelector('.tbDim[data-k="row"]');
+    await page.waitForFunction(() => !!window.__studio.report()?.boxes?.panel);
+    const b0 = await page.evaluate(() => window.__studio.report().boxes.panel.slice());
+    await page.fill('.tbDim[data-k="row"]', '120'); await page.dispatchEvent('.tbDim[data-k="row"]', 'change');
+    await page.fill('.tbDim[data-k="colW"]', '190'); await page.dispatchEvent('.tbDim[data-k="colW"]', 'change');
+    await page.waitForFunction(b => { const p = window.__studio.report().boxes.panel; return p[3] > b[3] + 40 && p[2] > b[2] + 40; }, b0);
+    await page.fill('.tbDim[data-k="row"]', ''); await page.dispatchEvent('.tbDim[data-k="row"]', 'change');
+    await page.fill('.tbDim[data-k="colW"]', ''); await page.dispatchEvent('.tbDim[data-k="colW"]', 'change');
+    await page.waitForFunction(b => { const p = window.__studio.report().boxes.panel; return Math.abs(p[3] - b[3]) < 1 && Math.abs(p[2] - b[2]) < 1; }, b0);
+  });
+
 } finally {
   await browser.close();
   server.kill();

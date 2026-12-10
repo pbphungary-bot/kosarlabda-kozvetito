@@ -81,3 +81,24 @@ test('partner logos: every studio graphic with room carries the Hunbasket · Tip
   { const v = bindTiebreak(store, 'men', ['sopron', 'bphonved']); assert.ok(v.strip.geom.box[1] > 300, 'the strip sits below the (resized) panel'); assert.ok(Math.abs(v.strip.geom.box[0] - v.panel.geom.box[0]) < 0.5, 'and stays centred under it'); }
   assert.equal(bindH2H(store, 'men', 'sopron', 'sopron').strip.visible, false, 'no panel, no strip');
 });
+
+import { applyTiebreakDims, tbDims } from '../graphics/js/binders.js';
+import { TEMPLATES } from '../graphics/js/templates.js';
+test('Minitabella: taller rows and wider columns move every row / column, the panel and the footnote follow (owner 2026-12-10)', async () => {
+  const store = await loadStore(), ids = ['sopron', 'bphonved', 'szedeak'], t = TEMPLATES.find(x => x.id === 'tiebreak-men');
+  const base = bindTiebreak(store, 'men', ids), w0 = base.panel.geom.box[2], h0 = base.panel.geom.box[3];
+  const v = applyTiebreakDims(bindTiebreak(store, 'men', ids), t.elements, { row: 112, nameW: 276, colW: 162 }, ids.length, 'men');
+  const el = id => t.elements.find(e => e.id === id), y = (vals, id) => (vals[id].geom?.y ?? el(id).y);
+  assert.equal(v.panel.geom.box[3] - h0, 20 * 3, 'three rows, 20 px more each');
+  assert.equal(v.panel.geom.box[2] - w0, 40 + 20 * 3, 'name column +40, three result columns +20 each');
+  assert.equal(y(v, 'r2.rank') - y(base, 'r2.rank'), 20 * 2.5, 'row 3 sits 2.5 extra rows lower (its middle moves)');
+  assert.equal(y(v, 'r0.rank') - y(base, 'r0.rank'), 10, 'row 1 moves half an extra row');
+  const x = (vals, id) => (vals[id].geom?.x ?? el(id).x);
+  assert.equal(x(v, 'r0.wl') - x(base, 'r0.wl'), 40, 'columns right of the name move by the extra name width');
+  assert.equal(x(v, 'r0.c2.0') - x(base, 'r0.c2.0'), 40 + 20 * 2.5, 'result column 3 moves by its share');
+  assert.equal(v['r0.c0.0'].geom.maxWidth, 162 - 12, 'result cells get the wider room');
+  assert.ok(Math.abs(y(v, 'foot') - y(base, 'foot') - 60) < 1e-6, 'the footnote follows the panel bottom');
+  const same = applyTiebreakDims(bindTiebreak(store, 'men', ids), t.elements, {}, ids.length, 'men');
+  assert.deepEqual(same.panel, base.panel, 'no change asked = nothing moves');
+  assert.equal(tbDims({ row: 9999 }).row, 200, 'limits');
+});
