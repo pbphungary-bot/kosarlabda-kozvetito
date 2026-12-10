@@ -1,11 +1,21 @@
 {
   "competition": "Férfi NB I/A",
   "source": "https://hunbasket.hu/tabella/ferfi",
-  "updated_at": "2026-12-09T01:26:12.443900+00:00",
-  "checked_at": "2026-12-09T13:32:04.478255+00:00",
+  "updated_at": "2026-12-10T04:30:11.963982+00:00",
+  "checked_at": "2026-12-10T04:30:11.963982+00:00",
   "standings": [
     {
       "rank": 1,
+      "name": "Falco-Vulcano Energia KC Szombathely",
+      "played": 11,
+      "points": 21,
+      "wins": 10,
+      "losses": 1,
+      "scored": 1034,
+      "conceded": 836
+    },
+    {
+      "rank": 2,
       "name": "Atomerőmű SE",
       "played": 11,
       "points": 21,
@@ -13,16 +23,6 @@
       "losses": 1,
       "scored": 1103,
       "conceded": 885
-    },
-    {
-      "rank": 2,
-      "name": "Falco-Vulcano Energia KC Szombathely",
-      "played": 10,
-      "points": 19,
-      "wins": 9,
-      "losses": 1,
-      "scored": 942,
-      "conceded": 751
     },
     {
       "rank": 3,
@@ -117,12 +117,12 @@
     {
       "rank": 12,
       "name": "DEAC",
-      "played": 10,
-      "points": 12,
+      "played": 11,
+      "points": 13,
       "wins": 2,
-      "losses": 8,
-      "scored": 834,
-      "conceded": 886
+      "losses": 9,
+      "scored": 919,
+      "conceded": 978
     },
     {
       "rank": 13,
