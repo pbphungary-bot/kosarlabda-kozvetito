@@ -274,7 +274,10 @@ function playerSelects() {
   const one = (side, id, label) => {
     const opts = playerOptions(store, lg, id);
     const cur = pair[side === 'home' ? 0 : 1];
-    return `<label>${label}<select id="pc_${side}">${opts.map(o => `<option value="${esc(o.key)}" ${o.key === cur?.key ? 'selected' : ''}>${esc(o.name)} (${esc(o.p['P.'] ?? '?')} pont/meccs · ${esc(o.p['M.'] ?? '?')} meccs)</option>`).join('') || '<option>nincs játékosstatisztika</option>'}</select></label>`;
+    const sc = s.pc?.src?.[side] || { kind: 'season' };
+    const srcSel = `<span class="import-row"><select class="pcSrc" data-side="${side}" title="Mit hasonlítson: idei átlag, utolsó N meccs, előző szezon…">${[['season', 'Idei átlag (alapszakasz)'], ['seasonAll', 'Idei átlag (minden sorozat)'], ['last', 'Utolsó N meccs'], ['prev', 'Előző szezon']].map(([v, l]) => `<option value="${v}" ${v === sc.kind ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      <span ${sc.kind === 'last' ? '' : 'hidden'}>N = <input type="number" class="pcN" data-side="${side}" min="1" max="7" value="${sc.n || 3}" style="width:3.5em"></span></span>`;
+    return `<label>${label}<select id="pc_${side}">${opts.map(o => `<option value="${esc(o.key)}" ${o.key === cur?.key ? 'selected' : ''}>${esc(o.name)} (${esc(o.p['P.'] ?? '?')} pont/meccs · ${esc(o.p['M.'] ?? '?')} meccs)</option>`).join('') || '<option>nincs játékosstatisztika</option>'}</select></label>${srcSel}`;
   };
   const up = (side, label) => `<fieldset class="xbox"><legend>${label} – saját fotó</legend><span class="import-row"><input type="file" class="pcUp" data-side="${side}" accept="image/png,image/webp,image/jpeg"> <button type="button" class="pcUpClear ghost" data-side="${side}" ${images['upload/pc' + (side === 'home' ? 'Home' : 'Away')] ? '' : 'disabled'}>Fotó törlése</button></span>${bgHtml('pc' + (side === 'home' ? 'Home' : 'Away'))}</fieldset>`;
   return `<div class="row2">${team('home', T.homeId, 'Hazai')}${team('away', T.awayId, 'Vendég')}</div>${T.own ? '<small class="hint">Egyéni csapatválasztás: a két csapat nem a kiválasztott meccsé. <button type="button" id="pcTeamsReset" class="ghost">Vissza a meccs csapataihoz</button></small>' : ''}<div class="row2">${one('home', T.homeId, 'Hazai játékos')}${one('away', T.awayId, 'Vendég játékos')}</div><div class="row2">${up('home', 'Hazai')}${up('away', 'Vendég')}</div><small class="hint">A feltöltött fotó mindig előnyt élvez a Hunbasket-fotóval és a logóval szemben (átlátszó PNG a legjobb, vagy használd a háttéreltávolítót). Alapból a legjobb pontszerző; a helyezés a liga játékosai között értendő.</small>`;
@@ -574,6 +577,10 @@ function renderSelection(extra = {}) {
     }
     if (t.type === 'playercompare') {
       for (const side of ['home', 'away']) $('pc_' + side).onchange = e => { (s.pc ||= {})[side] = e.target.value; resetDataOverrides(); update(true); };
+      // owner 2026-12-10: season average / last N games (1–7) / previous season per side; ranks exist only for the season average
+      const setSrc = (side, patch) => { const pc = (s.pc ||= {}); pc.src = { ...(pc.src || {}), [side]: { ...(pc.src?.[side] || { kind: 'season' }), ...patch } }; };
+      document.querySelectorAll('.pcSrc').forEach(el => el.onchange = () => { setSrc(el.dataset.side, { kind: el.value }); renderSelection(); update(true); });
+      document.querySelectorAll('.pcN').forEach(el => el.onchange = () => { setSrc(el.dataset.side, { n: Math.min(7, Math.max(1, Math.round(+el.value) || 3)) }); update(true); });
       for (const side of ['home', 'away']) $('pcTeam_' + side).onchange = e => { // any team on either side, also the same one twice; the players start from that team's best scorers again
         const p = (s.pc ||= {}), T = pcTeams(currentMatch());
         p.teamsFor = pcKey(); p.homeTeam = T.homeId; p.awayTeam = T.awayId; p[side + 'Team'] = e.target.value; p.home = p.away = null;
@@ -1062,7 +1069,8 @@ const fetchData = async f => {
 async function update(full) {
   const seq = ++updateSeq;
   if (tpl().type === 'h2h') await store.loadLazy(state.league, 'h2h', fetchData);
-  if (tpl().type === 'playerspecial') { // the big player-page files are only needed here
+  const pcSrc = tpl().type === 'playercompare' && Object.values(sel().pc?.src || {}).some(x => x.kind !== 'season');
+  if (tpl().type === 'playerspecial' || pcSrc) { // the big player-page files are only needed here (and for a key-players side that compares something else than the season average)
     const had = store.lazyLoaded?.[state.league + 'playerPages'];
     await store.loadLazy(state.league, 'playerPages', fetchData);
     if (!had && seq !== updateSeq) return;

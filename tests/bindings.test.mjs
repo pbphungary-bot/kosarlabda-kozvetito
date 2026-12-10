@@ -584,3 +584,22 @@ test('player table: switched-off players (per team) stay out, the rest keeps its
   const sel = teamstatPlayers(store, 'men', 'kecskemet', 40, [gone.key], {}, [gone.key]);
   assert.deepEqual(sel.shown.map(x => x.key), [gone.key]);
 });
+
+test('key players (owner 2026-12-10): a side can compare the last N games; values come from the game log, ranks are switched off for it, the other side keeps its season average', async () => {
+  const store = await loadStore();
+  await store.loadLazy('men', 'playerPages', async f => readJson(`${DATA_DIR}/${f}`));
+  const { playerIdFor, pickPlayer, lastGamesMap } = await import('../graphics/js/binders.js');
+  const hid = 'kecskemet', aid = 'nkapecs';
+  const plain = bindPlayerCompare(store, 'men', hid, aid, {});
+  const v = bindPlayerCompare(store, 'men', hid, aid, { src: { home: { kind: 'last', n: 2 } } });
+  assert.equal(v['away.ppg'].text, plain['away.ppg'].text, 'the other side is untouched');
+  assert.equal(v['away.rank.ppg'].text, plain['away.rank.ppg'].text);
+  assert.equal(v['home.rank.ppg'].visible, false, 'no league rank for a last-N side');
+  assert.match(v.subtitle.text, /utolsó|nincs adat/);
+  const hp = pickPlayer(store, 'men', hid), pid = playerIdFor(store, 'men', hid, hp.name), page = store.playerPage('men', pid);
+  if (page?.gamelog?.length) {
+    const m = lastGamesMap(page, 2);
+    assert.equal(v['home.ppg'].text, Number(m['P.']).toFixed(1));
+  } else assert.ok(v['home.ppg'].missing, 'no game log: flagged, never invented');
+  assert.ok(page?.gamelog?.length, 'the fixture has a game log for the default home player (otherwise this test proves nothing)');
+});

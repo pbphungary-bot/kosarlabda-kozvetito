@@ -60,7 +60,7 @@ test('player special: font sizes are adjustable (group settings and every text h
   assert.ok(t.elements.filter(e => e.type === 'text').every(e => e.adjust));
 });
 
-import { lastGamesMap, careerMap, playerIdFor } from '../graphics/js/binders.js';
+import { lastGamesMap, careerMap, playerIdFor, seasonRowMap, pageSeason } from '../graphics/js/binders.js';
 const sample = JSON.parse(await readFile(`${ROOT}/tests/fixtures/player-page-sample.json`, 'utf8'));
 test('player page data: last N games and career averages are computed from the real page, percentages from the sums', () => {
   const l = lastGamesMap(sample, 3);
@@ -79,4 +79,23 @@ test('player page: the studio finds the Hunbasket player id from the name in the
   const store = new Store({ men: {}, women: { teamPages: JSON.parse(await readFile(`${ROOT}/${DATA_DIR}/team_pages_women.json`, 'utf8')) }, errors: [] }, new Date('2026-11-21T20:00:00Z'));
   assert.equal(playerIdFor(store, 'women', 'eltebeacujbuda', 'Fisher Malia'), 'B152349');
   assert.equal(playerIdFor(store, 'women', 'eltebeacujbuda', 'Nincs Ilyen'), null);
+});
+
+test('player special (owner 2026-12-10): season rows of the career table by distance from the page season; nothing is invented', () => {
+  const avg = pts => Array.from({ length: 24 }, (_, i) => (i === 2 ? String(pts) : '1'));
+  const page = { url: 'https://hunbasket.hu/jatekos/x2627/hun/A1/x', career: {
+    regular: [{ label: '2026/2027', average: avg(10) }, { label: '2025/2026', average: avg(8) }],
+    summary: [{ label: '2026/2027', average: avg(11) }, { label: '2025/2026', average: avg(9) }] } };
+  assert.equal(pageSeason(page), '2026/2027');
+  assert.equal(seasonRowMap(page, 'regular', 1).map['P.'], '8');
+  assert.equal(seasonRowMap(page, 'summary', 0).map['P.'], '11');
+  assert.equal(seasonRowMap(page, 'regular', 2), null);
+  assert.equal(seasonRowMap({ career: page.career }, 'regular', 0), null);
+});
+test('player special: config keeps one N per column and knows the new sources', async () => {
+  const { psNormalize } = await import('../graphics/js/templates.js');
+  const c = psNormalize('men', { cols: 3, colSrc: ['last', 'prev', 'last'], colN: [2, 0, 7] });
+  assert.deepEqual(c.colSrc, ['last', 'prev', 'last']);
+  assert.equal(c.colN[0], 2); assert.equal(c.colN[2], 7); assert.ok(c.colN[1] >= 1);
+  assert.equal(psNormalize('men', { cols: 2, colSrc: ['bogus', 'seasonAll'] }).colSrc[0], 'manual');
 });

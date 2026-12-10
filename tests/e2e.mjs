@@ -881,6 +881,31 @@ try {
     assert.ok(!ids.includes('h3') && ids.includes('r5.c2'));
   });
 
+  await check('player special (owner 2026-12-10): a source and an own N per column, colour + shadow per column, and one reset that clears everything', async () => {
+    const open = () => page.evaluate(() => { document.getElementById('psBox').open = true; });
+    await open();
+    await page.selectOption('#psBox .psSrc[data-i="0"]', 'last'); await page.waitForTimeout(400); await open();
+    await page.fill('#psBox .psColN[data-i="0"]', '2'); await page.dispatchEvent('#psBox .psColN[data-i="0"]', 'change'); await page.waitForTimeout(500);
+    const head = () => page.evaluate(() => (window.__studio.current().values.h1 || {}).text || '');
+    const h = await head();
+    assert.ok(/^Utolsó [12]\nmeccs$/.test(h), 'column 1 is a last-N column: ' + JSON.stringify(h)); // fewer games than N on a short log: the real count is shown
+    await open();
+    await page.selectOption('#psBox .psSrc[data-i="1"]', 'prev'); await page.waitForTimeout(400);
+    // colour + shadow of the first column in one go
+    await open();
+    await page.evaluate(() => { const el = document.querySelector('#psBox .psCol[data-u="4"]'); el.value = '#ff0000'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    await page.waitForTimeout(300);
+    const col = await page.evaluate(() => { const o = JSON.parse(localStorage.getItem('nbia.studio.state.v1') || 'null'); return o ? 'saved' : 'n/a'; });
+    assert.ok(col);
+    const painted = await page.evaluate(() => window.__studio.current().values['r0.c1'].color);
+    assert.equal(painted, '#ff0000', 'column colour reaches the numbers');
+    await open();
+    await page.click('#psReset'); await page.waitForTimeout(500);
+    const after = await page.evaluate(() => ({ c: window.__studio.current().values['r0.c1'].color, h: (window.__studio.current().values.h1 || {}).text }));
+    assert.notEqual(after.c, '#ff0000', 'reset clears the colour');
+    assert.ok(!/^Utolsó/.test(after.h || ''), 'reset clears the column source');
+  });
+
   await check('content inside the frame: moves / scales text and photo, the frame stays', async () => {
     await page.click('.league-toggle button[data-league="women"]');
     await page.waitForTimeout(400);
@@ -2114,6 +2139,23 @@ try {
     assert.deepEqual(kept, [2, true, 'image', 'spin'], 'photos, QR and title survive a reload');
     await wp.click('#reset'); // confirm dialog
     await wctx.close();
+  });
+
+  await check('key players (owner 2026-12-10): a side can compare the last N games instead of the season average; no league rank for it, the other side stays', async () => {
+    const kctx = await hermetic(await browser.newContext({ viewport: { width: 1600, height: 1100 } }));
+    const kp = await kctx.newPage(); await kp.goto(`${URL}/graphics/`);
+    await kp.waitForSelector('#templateList button', { timeout: 30000 });
+    await kp.click('.league-toggle button[data-league="men"]'); await kp.click('#templateList button[data-id="playercompare-men"]');
+    await kp.waitForSelector('#pc_home', { timeout: 30000 });
+    const rank = side => kp.evaluate(s => window.__studio.current().values[`${s}.rank.ppg`], side);
+    assert.ok((await rank('home')).text, 'season average: rank present');
+    await kp.selectOption('.pcSrc[data-side="home"]', 'last');
+    await kp.waitForSelector('.pcN[data-side="home"]', { state: 'visible', timeout: 15000 });
+    await kp.fill('.pcN[data-side="home"]', '2'); await kp.dispatchEvent('.pcN[data-side="home"]', 'change');
+    await kp.waitForFunction(() => /utolsó|nincs adat/.test(window.__studio.current().values.subtitle.text), null, { timeout: 15000 });
+    assert.equal((await rank('home')).visible, false, 'last N: no rank');
+    assert.ok((await rank('away')).text, 'the other side keeps its rank');
+    await kctx.close();
   });
 
   await check('key players: a team per side (also the same team twice), the rank columns switch off, columns move as one, the subtitle line is free, both photo boxes are reachable', async () => {

@@ -4,6 +4,8 @@ Detail file of the project record. The short front page is `MANIFEST.md`; the te
 
 ## 6. Open items / ideas
 
+**Open items of 2026-12-10 (second session – Játékos-különleges / Kulcsjátékosok):** (a) **Teams comparison** (last 2–4 games, or a new graphic with kosárstat defensive stats) is PARKED by the owner until the statbuilt access is clear – not built. (b) Per-competition season stats (play-off / cup separately) are not built: the player page offers only *regular* and *all series together*; the owner takes those two.
+
 **Open items of 2026-12-10 (owner session; nothing here is built, none asked for yet):**
 (a) **Eredmények / Eredmények (színes sorok)** were not changed in this session (only the source of the international results was explained) and stay REVIEW – the owner decides when they are locked.
 (b) **Freshness chip for the cups file:** the men's file looks old when no game changes; a `checked` stamp written by `scripts/update_cups.mjs` (a commit each run) or a smarter chip would remove the false alarm – the owner has not decided.
