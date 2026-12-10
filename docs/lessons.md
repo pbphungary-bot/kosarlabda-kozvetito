@@ -87,3 +87,5 @@ Moved unchanged from `CLAUDE.md`; the short checklist there lists the most impor
 - **Template and binder must agree:** anything that changes the layout (here the KISPADOK column) is decided by ONE pure function (`startPoints`) that both call; the overlay rebuilds the template every draw, so it can depend on the game.
 - **A test on a finished fixture game now shows points:** old plain-card tests pass `startPoints: false`.
 - A PR the owner has not merged keeps collecting later commits on the same branch: say so in its title/body (PR #131 now holds polling + points).
+
+- **Middle line everywhere (owner 2026-12-10).** I added a font size per kind of text to the Minitabella and forgot that a size change moves the middle line (the baseline stays) – the owner found it at once. Any new size control must keep the middle line (0.3715 × the size difference); assert it in a test (e2e *Minitabella*), and apply it to every graphic, not only the one in hand.
