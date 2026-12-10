@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun",
  "season": "x2627",
- "updated_at": "2026-12-09T21:23:16.546386+00:00",
+ "updated_at": "2026-12-10T09:49:37.416643+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135471": {
    "home": "KSC Szekszárd",
@@ -694,8 +694,12 @@
    "home": "BKG-PRIMA Szigetszentmiklós",
    "away": "ELTE BEAC Újbuda",
    "venue": "Szigetszentmiklósi Városi Sport- és Rendezvénycsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Horváth Csongor Béla",
+    "Szőts Dávid István",
+    "Fülöp András"
+   ],
+   "controller": "Nagy János"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135625": {
    "home": "ETO Basket",
