@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eredményjelző</title>
+<link rel="stylesheet" href="css/studio.css">
+<style>
+  body { max-width: 1400px; margin: 0 auto; padding: 18px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .hint { font-size: 12px; line-height: 1.4; color: var(--muted, #8a93a0); }
+  .box { background: var(--panel, #1b2129); border-radius: 8px; padding: 12px 14px; margin: 0 0 12px; }
+  .box h2 { font-size: 15px; margin: 0 0 8px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .team h3 { margin: 0 0 6px; font-size: 14px; }
+  .big { font-size: 28px; min-width: 70px; text-align: center; font-variant-numeric: tabular-nums; }
+  button { font-size: 15px; padding: 7px 12px; cursor: pointer; }
+  button.plus { background: #1f6b34; color: #fff; } button.minus { background: #7a2a2a; color: #fff; }
+  button.run { background: #1d5fa8; color: #fff; min-width: 120px; } button.run.on { background: #b3261e; }
+  input[type=number] { width: 80px; font-size: 18px; }
+  input[type=text] { font-size: 14px; }
+  #stage { width: 100%; max-width: 1000px; aspect-ratio: 25 / 6; border-radius: 6px; overflow: hidden; background: repeating-conic-gradient(#8a8f96 0% 25%, #6c7178 0% 50%) 0 0 / 24px 24px; }
+  #pv { width: 100%; height: 100%; display: block; }
+  #cv { display: none; }
+  #status { font-size: 12px; }
+  .seg button { padding: 6px 10px; } .seg button.on { outline: 2px solid #f2c200; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1>Eredményjelző</h1>
+<p class="hint">A Hunbasket kis eredményjelzőjének mása. Az adatok jöhetnek automatikusan (netcasting) vagy kézzel – tételenként választható. Az állapot a központi gépen van, ezért bárhonnan vezérelhető; az OBS-ben egy fix link jeleníti meg.</p>
+
+<div class="box">
+  <div class="row">
+    <label>Meccs (kód vagy link) <input id="game" type="text" size="38" placeholder="whun_135563"></label>
+    <label>Kulcs <input id="token" type="password" size="16"></label>
+    <button id="load">Betöltés</button>
+    <span id="status" class="hint"></span>
+  </div>
+  <div class="row"><b>Kép (előnézet, a sáv körül):</b></div>
+  <div id="stage"><canvas id="pv" width="500" height="120"></canvas></div>
+  <canvas id="cv" width="1920" height="1080"></canvas>
+  <div class="row"><label>OBS link <input id="obs" type="text" size="70" readonly></label><button id="copy">Link másolása</button></div>
+</div>
+
+<div class="box" id="src">
+  <h2>Mi legyen automatikus?</h2>
+  <div class="row" id="srcRows"></div>
+  <div class="row"><button id="allAuto">Minden automatikus</button><button id="allManual">Minden kézi</button></div>
+  <p class="hint">Automatikus = a netcasting adatfolyamból (kb. 5 s késéssel). Kézi = a gombokkal, azonnal. Tételenként keverhető (pl. pont kézzel, hiba és időkérés automatikusan).</p>
+</div>
+
+<div class="cols">
+  <div class="box team" data-side="home"><h3>Hazai <span class="code"></span></h3>
+    <div class="row"><b>Pont</b> <button class="minus" data-d="-3">−3</button><button class="minus" data-d="-2">−2</button><button class="minus" data-d="-1">−1</button>
+      <input type="number" class="score" min="0" max="999"><button class="plus" data-d="1">+1</button><button class="plus" data-d="2">+2</button><button class="plus" data-d="3">+3</button></div>
+    <div class="row"><b>Csapathiba</b> <button class="minus fMinus">−</button><span class="big fVal">0</span><button class="plus fPlus">+</button></div>
+    <div class="row"><b>Időkérés</b> <button class="tMinus">Visszavon</button><span class="big tVal">0</span><button class="tPlus">Időkérés</button><span class="hint">(a félidőben maradt)</span></div>
+    <div class="row"><label>Rövid név (max. 4) <input type="text" class="nm" maxlength="4" size="5"></label></div>
+  </div>
+  <div class="box team" data-side="away"><h3>Vendég <span class="code"></span></h3>
+    <div class="row"><b>Pont</b> <button class="minus" data-d="-3">−3</button><button class="minus" data-d="-2">−2</button><button class="minus" data-d="-1">−1</button>
+      <input type="number" class="score" min="0" max="999"><button class="plus" data-d="1">+1</button><button class="plus" data-d="2">+2</button><button class="plus" data-d="3">+3</button></div>
+    <div class="row"><b>Csapathiba</b> <button class="minus fMinus">−</button><span class="big fVal">0</span><button class="plus fPlus">+</button></div>
+    <div class="row"><b>Időkérés</b> <button class="tMinus">Visszavon</button><span class="big tVal">0</span><button class="tPlus">Időkérés</button><span class="hint">(a félidőben maradt)</span></div>
+    <div class="row"><label>Rövid név (max. 4) <input type="text" class="nm" maxlength="4" size="5"></label></div>
+  </div>
+</div>
+
+<div class="cols">
+  <div class="box"><h2>Negyed</h2>
+    <div class="row seg" id="periods"></div>
+    <div class="row"><button id="nextP">Következő negyed / hosszabbítás</button><span class="hint">Új negyed: a csapathibák nullázódnak, az óra újraindul a negyed hosszával (10 perc, hosszabbítás 5).</span></div>
+  </div>
+  <div class="box"><h2>Óra</h2>
+    <div class="row"><label><input type="checkbox" id="showClock"> Óra és támadóidő látszik</label></div>
+    <div class="row"><span class="big" id="clockBig">10:00</span><button class="run" id="toggle">Indítás</button>
+      <button id="m1">−1 mp</button><button id="p1">+1 mp</button></div>
+    <div class="row"><label>Beállítás: <input type="number" id="cm" min="0" max="99" value="10"> perc <input type="number" id="cs" min="0" max="59" value="0"> mp</label><button id="setClock">Beállít</button></div>
+    <div class="row"><b>Támadóidő</b> <button id="s24">24</button><button id="s14">14</button><button id="sOff">Ki</button><span class="hint">az órával együtt fut és áll</span></div>
+  </div>
+</div>
+
+<div class="box"><h2>Egyéb</h2>
+  <div class="row"><label>Csapat a sávon <select id="mode"><option value="both">Logó + rövid név</option><option value="name">Csak a rövid név</option><option value="logo">Csak a logó</option></select></label></div>
+  <div class="row"><label><input type="checkbox" id="showTo"> Időkérés-pöttyök a sáv alatt</label>
+    <label>Felirat a sáv alatt <input type="text" id="credit" size="30"></label></div>
+</div>
+
+<script type="module">
+  import { startBoard } from './js/scoreboard-run.js';
+  import { gameCode } from './js/live.js';
+  import { SRC_ITEMS, fullState, clockPatch, periodPatch, secsLeft, clockText, periodLabel } from './js/scoreboard-state.js';
+    const $ = id => document.getElementById(id), ls = { get: k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
+  const qs = new URLSearchParams(location.search);
+  if (qs.get('token')) ls.set('nbia.live.token', qs.get('token'));
+  $('game').value = qs.get('game') || ls.get('nbia.scoreboard.game') || ls.get('nbia.live.game'); $('token').value = ls.get('nbia.live.token');
+  let B = null;
+  const send = p => B && B.patch(p).catch(e => { $('status').textContent = 'Nem sikerült elmenteni: ' + e.message; });
+  const st = () => B ? fullState(B.S.state) : fullState();
+  const cur = () => { const s = st(); return s.src.period === 'auto' && B.S.feed ? B.S.feed.clock.period : s.period; };
+
+  function start() {
+    const code = gameCode($('game').value);
+    if (!code) { $('status').textContent = 'Írj be egy meccskódot (pl. whun_135563) vagy a netcasting / Hunbasket linkjét.'; return; }
+    ls.set('nbia.scoreboard.game', code); ls.set('nbia.live.token', $('token').value.trim());
+    $('game').value = code;
+    const tk = $('token').value.trim();
+    $('obs').value = new URL(`scoreboard-overlay.html?game=${code}${tk ? '&token=' + encodeURIComponent(tk) : ''}`, location.href).href;
+    if (B) { location.search = `?game=${code}`; return; } // a fresh start for another game
+    const cv = $('cv'), pv = $('pv');
+    B = startBoard({ canvas: cv, game: code, token: tk, onChange: (S, v) => {
+      $('status').textContent = S.status + (S.feed ? ` · ${S.feed.teams.home.short} – ${S.feed.teams.away.short}` : ' · nincs adat a netcastingről');
+      if (v) { const c = pv.getContext('2d'); c.clearRect(0, 0, pv.width, pv.height); c.drawImage(cv, 1405, 935, 500, 120, 0, 0, 500, 120); }
+      sync();
+    } });
+    window.__scoreboard = B;
+    setInterval(sync, 250);
+  }
+  function sync() {
+    if (!B) return;
+    const s = st(), v = B.view(), act = document.activeElement;
+    for (const side of ['home', 'away']) {
+      const box = document.querySelector(`.team[data-side=${side}]`);
+      box.querySelector('.code').textContent = `(${v[side].code})`;
+      box.querySelector('.fVal').textContent = v[side].fouls; box.querySelector('.tVal').textContent = v[side].toLeft;
+      const sc = box.querySelector('.score'); if (sc !== act) sc.value = s.src.score === 'auto' ? (v[side].score === '–' ? '' : v[side].score) : s.score[side];
+      const nm = box.querySelector('.nm'); if (nm !== act) nm.value = s.names[side];
+      box.querySelector('.score').disabled = s.src.score === 'auto';
+    }
+    $('clockBig').textContent = v.clockText ?? '—'; $('toggle').textContent = s.clock.running ? 'Megállítás' : 'Indítás'; $('toggle').classList.toggle('on', s.clock.running);
+    $('showClock').checked = s.opts.clock; $('showTo').checked = s.opts.timeouts; if ($('mode') !== act) $('mode').value = s.opts.mode; if ($('credit') !== act) $('credit').value = s.opts.credit;
+    document.querySelectorAll('#periods button').forEach(b => b.classList.toggle('on', Number(b.dataset.p) === cur()));
+    document.querySelectorAll('#srcRows select').forEach(sel => { if (sel !== act) sel.value = s.src[sel.dataset.k]; });
+  }
+  // source selects
+  for (const [k, label] of Object.entries(SRC_ITEMS)) {
+    const l = document.createElement('label'), sel = document.createElement('select'); sel.dataset.k = k;
+    sel.innerHTML = '<option value="auto">Automatikus</option><option value="manual">Kézi</option>';
+    sel.onchange = () => { const p = { src: { ...st().src, [k]: sel.value } }; if (k === 'period' && sel.value === 'manual' && B.S.feed) Object.assign(p, { period: B.S.feed.clock.period }); send(p); };
+    l.append(`${label}: `, sel); $('srcRows').append(l);
+  }
+  const setAll = m => send({ src: { score: m, period: m, fouls: m, timeouts: m } });
+  $('allAuto').onclick = () => setAll('auto'); $('allManual').onclick = () => setAll('manual');
+  // team buttons: a click on a button of an automatic item switches THAT item to manual, starting from what the feed shows right now
+  const take = (k, vals) => { const s = st(); return s.src[k] === 'auto' ? { src: { ...s.src, [k]: 'manual' }, ...vals } : null; };
+  for (const box of document.querySelectorAll('.team')) {
+    const side = box.dataset.side, other = side === 'home' ? 'away' : 'home';
+    const setNum = (k, fn) => { const s = st(), v = B.view(), base = s.src[k] === 'auto' ? { home: Number(v.home[k]) || 0, away: Number(v.away[k]) || 0 } : s[k]; // score | fouls
+      const p = { [k]: { ...base, [side]: Math.max(0, fn(base[side])) } }; if (s.src[k] === 'auto') p.src = { ...s.src, [k]: 'manual' }; send(p); };
+    const setTo = delta => { const s = st(), v = B.view(), allow = v.toAllow, used = s.src.timeouts === 'auto' ? { home: allow - v.home.toLeft, away: allow - v.away.toLeft } : { ...s.timeouts }; // timeouts used in this half
+      used[side] = Math.max(0, Math.min(allow, used[side] + delta)); const p = { timeouts: used }, src = { ...s.src, timeouts: 'manual' };
+      if (s.src.period === 'auto' && B.S.feed) { src.period = 'manual'; p.period = cur(); } p.src = src; send(p); };
+    box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => setNum('score', x => x + Number(b.dataset.d)));
+    box.querySelector('.score').onchange = e => setNum('score', () => Math.round(Number(e.target.value) || 0));
+    box.querySelector('.fPlus').onclick = () => setNum('fouls', x => x + 1); box.querySelector('.fMinus').onclick = () => setNum('fouls', x => x - 1);
+    box.querySelector('.tPlus').onclick = () => setTo(1); box.querySelector('.tMinus').onclick = () => setTo(-1);
+    box.querySelector('.nm').onchange = e => send({ names: { ...st().names, [side]: e.target.value.toUpperCase().replace(/[^A-Z0-9ÁÉÍÓÖŐÚÜŰ]/g, '').slice(0, 4) } });
+  }
+  // period buttons
+  for (let p = 1; p <= 9; p++) { const b = document.createElement('button'); b.textContent = periodLabel(p); b.dataset.p = p; b.onclick = () => { const s = st(); send({ ...periodPatch(s, p), src: { ...s.src, period: 'manual' } }); }; $('periods').append(b); }
+  $('nextP').onclick = () => { const s = st(); send({ ...periodPatch({ ...s, period: cur() }, cur() + 1), src: { ...s.src, period: 'manual' } }); };
+  // clock
+  const nowS = () => B.now();
+  $('toggle').onclick = () => send(clockPatch(st(), nowS(), 'toggle'));
+  $('m1').onclick = () => send(clockPatch(st(), nowS(), 'nudge', -1)); $('p1').onclick = () => send(clockPatch(st(), nowS(), 'nudge', 1));
+  $('setClock').onclick = () => send(clockPatch(st(), nowS(), 'set', (Number($('cm').value) || 0) * 60 + (Number($('cs').value) || 0)));
+  $('s24').onclick = () => send(clockPatch(st(), nowS(), 'shot', 24)); $('s14').onclick = () => send(clockPatch(st(), nowS(), 'shot', 14)); $('sOff').onclick = () => send(clockPatch(st(), nowS(), 'shotOff'));
+  $('showClock').onchange = e => send({ opts: { ...st().opts, clock: e.target.checked } });
+  $('showTo').onchange = e => send({ opts: { ...st().opts, timeouts: e.target.checked } });
+  $('mode').onchange = e => send({ opts: { ...st().opts, mode: e.target.value } });
+  $('credit').onchange = e => send({ opts: { ...st().opts, credit: e.target.value } });
+  $('load').onclick = start;
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('obs').value); $('copy').textContent = 'Kimásolva ✓'; setTimeout(() => ($('copy').textContent = 'Link másolása'), 1500); } catch { $('obs').select(); } };
+  if ($('game').value) start();
+</script>
+</body>
+</html>

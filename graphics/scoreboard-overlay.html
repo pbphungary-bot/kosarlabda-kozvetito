@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Eredményjelző (OBS)</title>
+<!-- OBS browser source, 1920x1080, transparent. Link: graphics/scoreboard-overlay.html?game=whun_135563[&token=…] (made by graphics/scoreboard.html). The state comes from the central computer. -->
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; width: 1920px; height: 1080px; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+  #dbg { position: fixed; left: 8px; bottom: 8px; font: 14px/1.3 monospace; color: #fff; background: rgba(0,0,0,.7); padding: 4px 8px; display: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="dbg"></div>
+<script type="module">
+  import { startBoard } from './js/scoreboard-run.js';
+  const q = new URLSearchParams(location.search), dbg = document.getElementById('dbg');
+  const b = startBoard({ canvas: document.getElementById('c'), game: q.get('game') || '', token: q.get('token') || '',
+    onChange: S => { if (q.get('debug') === '1') { dbg.style.display = 'block'; dbg.textContent = `${S.status} · rev ${S.rev} · ${S.draws} rajz`; } } });
+  window.__scoreboard = b;
+</script>
+</body>
+</html>
