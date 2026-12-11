@@ -2901,6 +2901,20 @@ try {
     await cctx.close();
   });
 
+  await check('Control page: the preview can be made bigger (S / M / L, kept after a reload), the picture fills its box and the links stay the same', async () => {
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
+    const zctx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } }));
+    await zctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const zp = await zctx.newPage(); await zp.goto(`${URL}/graphics/live.html`); await zp.fill('#game', 'whun_135563'); await zp.dispatchEvent('#game', 'change');
+    await zp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent) && document.querySelector('.onairBtn[data-g="liveteam"]:not([disabled])'), null, { timeout: 30000 });
+    const box = () => zp.evaluate(() => ({ w: Math.round(document.getElementById('prevWrap').getBoundingClientRect().width), pic: Math.round(document.getElementById('prev').getBoundingClientRect().width), page: document.documentElement.scrollHeight, link: window.__builder.link() }));
+    const sizes = {}; for (const k of ['s', 'm', 'l']) { await zp.click(`[data-psize="${k}"]`); await zp.waitForFunction(w => Math.abs(document.getElementById('prev').getBoundingClientRect().width - document.getElementById('prevWrap').getBoundingClientRect().width) < 3, null, { timeout: 5000 }); sizes[k] = await box(); }
+    assert.ok(sizes.s.w < sizes.m.w && sizes.m.w < sizes.l.w, 'each size is bigger than the one before'); assert.ok(sizes.l.page <= 1080, 'the page itself never scrolls');
+    assert.equal(sizes.s.link, sizes.l.link, 'the size changes no link');
+    await zp.reload(); await zp.waitForSelector('#prevFull'); assert.ok(await zp.evaluate(() => document.body.classList.contains('prev-l')), 'the size is remembered in this browser');
+    await zctx.close();
+  });
+
   await check('Webshop insert: the phone swing angle, side and tempo can be set (and kept after a reload)', async () => {
     const wctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
     const wp = await wctx.newPage(); await wp.goto(`${URL}/graphics/webshop.html`);
