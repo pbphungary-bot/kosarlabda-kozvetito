@@ -143,6 +143,7 @@
 
   function start() {
     const code = gameCode($('game').value);
+    if (code && !$('token').value.trim()) $('status').textContent = 'A kulcs hiányzik – nyisd meg az oldalt a központi gép linkjével (…?token=…), vagy az Élő grafikák oldal „Eredményjelző ↗” gombjával; utána megjegyzi.';
     if (!code) { $('status').textContent = 'Írj be egy meccskódot (pl. whun_135563) vagy a netcasting / Hunbasket linkjét.'; return; }
     ls.set('nbia.scoreboard.game', code); ls.set('nbia.live.token', $('token').value.trim());
     $('game').value = code;

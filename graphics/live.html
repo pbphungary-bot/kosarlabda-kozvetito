@@ -13,6 +13,7 @@
   <span class="lc-stat"><span class="lc-dot" id="dotServer"></span><span id="txtServer">Szerver: kapcsolódás…</span></span>
   <span class="lc-stat"><span class="lc-dot" id="dotData"></span><span id="txtData">Meccsadat: –</span></span>
   <label class="lc-switch" title="Zárolva a beállítások nem módosíthatók (véletlen kattintás ellen)"><input type="checkbox" id="lock"><span class="sw"></span>Beállítások zárolása</label>
+  <a class="lc-btn ghost" id="sbOpen" href="scoreboard.html" title="Saját eredményjelző (kézi / automatikus) – a kulcsot és a meccset magától viszi">Eredményjelző ↗</a>
   <button type="button" class="lc-btn ghost" id="compactBtn" aria-pressed="false">Kompakt mód</button>
 </header>
 
@@ -69,5 +70,7 @@
     <span id="updateRow" hidden><button type="button" id="updateNow" class="lc-btn ghost" style="padding:4px 10px">Frissítés most</button> <small class="hint" id="updateMsg">Ne nyomd meg élő adás közben: a szerver pár másodpercre újraindul.</small></span></span>
 </footer>
 <script type="module" src="js/livelinks.js"></script>
+<script>/* the scoreboard page gets the access key and the game from here, so nobody types the key again (owner 2026-12-11) */
+(() => { const a = document.getElementById('sbOpen'), f = () => { const t = document.getElementById('token').value.trim(), g = document.getElementById('game').value.trim(), q = new URLSearchParams(); if (g) q.set('game', g); if (t) q.set('token', t); a.href = 'scoreboard.html' + (q.toString() ? '?' + q : ''); }; f(); document.addEventListener('input', f); document.addEventListener('change', f); setInterval(f, 1000); })();</script>
 </body>
 </html>

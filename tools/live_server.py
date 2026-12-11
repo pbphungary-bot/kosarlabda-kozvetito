@@ -92,6 +92,8 @@ def show(base, token):
     print('\n' + '=' * 70)
     print(' KÉSZ. Közvetítők, ezen az oldalon vezérlitek az élő grafikákat (egy meccs = egy állandó link az OBS-hez):')
     print(f'\n   {base}/graphics/live.html?token={token}\n')
+    print(' Saját eredményjelző (kézi / automatikus vezérlés, telefonon is):')
+    print(f'\n   {base}/graphics/scoreboard.html?token={token}\n')
     print(' A meccs linkjét egyszer kell az OBS-ben Böngésző forrásként felvenni (1920×1080); utána csak az oldalon kattintjátok ki, melyik grafika legyen adásban.')
     print(' Leállítás: Ctrl+C. Ne add ki a linket kívülállónak (a kulcs azt védi, hogy mások ne használják a gépet).')
     print('=' * 70 + '\n', flush=True)
