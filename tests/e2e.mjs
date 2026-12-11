@@ -1676,14 +1676,14 @@ try {
     const ov = await sctx.newPage(); await ov.goto(`${URL}/graphics/overlay.html?game=whun_135577&show=livescore`);
     await ov.waitForFunction(() => window.__overlay.drawn().startsWith('livescore|') && /90–48/.test(window.__overlay.status()), null, { timeout: 30000 });
   });
-  await check('Kezdő 5: only the admin link sees the graphic, the order can be shuffled and the overlay follows it', async () => {
+  await check('Kezdő 5: every commentator sees the graphics (owner 2026-12-11), the order can be shuffled and the overlay follows it', async () => {
     const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
     const kctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1500 } }));
     await kctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
     const cp = await kctx.newPage(); await cp.goto(`${URL}/graphics/live.html`); // a commentator: no admin key
     await cp.fill('#game', 'whun_135588'); await cp.dispatchEvent('#game', 'change');
     await cp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent));
-    assert.equal(await cp.locator('.onairBtn[data-g="livestart"]').count(), 0, 'no Kezdő 5 button for a commentator'); assert.equal(await cp.locator('.catLink[data-g="livestart"]').count(), 0, 'and no link');
+    assert.equal(await cp.locator('.onairBtn[data-g="livestart"]').count(), 1, 'a commentator has the Kezdő 5 button'); assert.equal(await cp.locator('.catLink[data-g="livestart"]').count(), 1, 'and its link');
     const ap = await kctx.newPage(); await ap.goto(`${URL}/graphics/live.html?admin=e2e-admin-key`); await ap.waitForSelector('#defaultLook');
     await ap.fill('#game', 'whun_135588'); await ap.dispatchEvent('#game', 'change');
     await ap.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent) && document.querySelector('.onairBtn[data-g="livestart"]:not([disabled])'));
@@ -1697,7 +1697,7 @@ try {
     const ov = await kctx.newPage(); await ov.goto(`${URL}/graphics/overlay.html?game=whun_135588&show=livestart`);
     await ov.waitForFunction(() => window.__overlay.drawn().startsWith('livestart|'), null, { timeout: 30000 });
     await ap.click('#opts .stReset[data-side="home"]'); assert.deepEqual(await rows(), before, 'the reset button restores the default order');
-    await ap.click('.onairBtn[data-g="livecourt"]'); await ap.waitForSelector('#cMode'); assert.equal(await cp.locator('.onairBtn[data-g="livecourt"]').count(), 0, 'the court version is admin only too');
+    await ap.click('.onairBtn[data-g="livecourt"]'); await ap.waitForSelector('#cMode'); assert.equal(await cp.locator('.onairBtn[data-g="livecourt"]').count(), 1, 'the court version is open to commentators too');
     assert.equal(await ap.isChecked('#kOutlineOn'), false, 'the court version starts with its own outline settings');
     await ap.fill('#kOutlineHex', 'ffc929'); await ap.waitForFunction(() => document.getElementById('kOutlineColor').value === '#ffc929', null, { timeout: 5000 }); // the hexa field drives the colour picker
     await ap.check('#kOutlineOn');
@@ -1712,6 +1712,10 @@ try {
     await ap.click('#opts .stBigger'); await ap.click('#opts .stBigger'); assert.equal(await ap.textContent('#stSizeOut'), '120%', 'two clicks of "Nagyobb" = +20 % for all photos');
     await ap.check('#kOutlineOn'); await ap.waitForFunction(() => /Mentve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
     await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135588', { cache: 'no-store' })).json(); return j.state.startPhotoScale === 120 && j.state.startOutlineOn === true; }, null, { timeout: 15000 });
+    // the club logo OR its name (default the logo), and a size for the starters' points (owner 2026-12-11)
+    assert.equal(await ap.inputValue('#kTeam'), 'logo', 'default: the club logo');
+    await ap.selectOption('#kTeam', 'name'); await ap.click('#opts .ptBigger'); await ap.click('#opts .ptBigger'); await ap.click('#opts .ptSmaller');
+    await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135588', { cache: 'no-store' })).json(); return j.state.startTeam === 'name' && j.state.startPtsScale === 110; }, null, { timeout: 15000 });
   });
   await check('Builder: a link per live graphic always shows its own graphic, whatever the builder has on air', async () => {
     const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
@@ -1723,7 +1727,7 @@ try {
     assert.equal(await lp.locator('#defaultLook').count(), 0, 'no look setting on the commentator link'); assert.equal(await lp.isVisible('#defaultsBox'), false);
     await lp.fill('#game', 'https://netcasting4.webpont.com/?whun_135570'); await lp.dispatchEvent('#game', 'change');
     await lp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent));
-    assert.equal(await lp.locator('.catLink').count(), 5, 'five category links under the main link for a commentator (team comparison, three leaders, player insert, advanced stats, scoreboard)');
+    assert.equal(await lp.locator('.catLink').count(), 7, 'seven category links under the main link (team comparison, three leaders, player insert, advanced stats, scoreboard, Kezdő 5, court; the Kezdő 5 graphics are open to commentators since 2026-12-11)');
     const link = g => lp.locator(`.catLink[data-g="${g}"]`).inputValue();
     assert.match(await link('liveleaders'), /\/graphics\/overlay\.html\?game=whun_135570&show=liveleaders$/);
     await lp.click('.onairBtn[data-g="liveteam"]'); // the builder puts the team comparison on air
@@ -2879,7 +2883,7 @@ try {
     await cp.fill('#token', 'sekret123'); await cp.fill('#game', 'whun_135563'); await cp.dispatchEvent('#game', 'change');
     await cp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent) && document.querySelector('.onairBtn[data-g="livestat"]:not([disabled])'), null, { timeout: 30000 });
     assert.ok(await cp.evaluate(() => document.documentElement.scrollHeight <= 1080 && document.documentElement.scrollWidth <= 1920), 'no scrolling at 1920x1080');
-    assert.equal(await cp.locator('.lc-col').count(), 5, 'five columns for a commentator');
+    assert.equal(await cp.locator('.lc-col').count(), 7, 'seven columns for a commentator (the Kezdő 5 graphics are open to everybody since 2026-12-11)');
     const shown = await cp.inputValue('.catLink[data-g="liveteam"]'); assert.ok(!shown.includes('sekret123') && shown.includes('token=••••••••'), 'the key is masked in the link field');
     await cp.click('.catCopy[data-g="liveteam"]'); assert.equal(await cp.evaluate(() => navigator.clipboard.readText()), await cp.evaluate(() => window.__builder.catLink('liveteam')), 'copy gives the full link');
     assert.match(await cp.evaluate(() => navigator.clipboard.readText()), /game=whun_135563&show=liveteam&token=sekret123$/);
@@ -3116,6 +3120,26 @@ try {
     const lit = await op.evaluate(() => { const d = document.getElementById('c').getContext('2d').getImageData(1600, 982, 1, 1).data; return d[3]; });
     assert.ok(lit > 200, 'the bar is drawn at its place');
     await bctx.close();
+  });
+
+  await check('Own scoreboard on a phone: the phone layout comes by itself, minus needs a second tap, the desktop switch works and is remembered (owner 2026-12-11)', async () => {
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
+    const mctx = await hermetic(await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }));
+    await mctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const mp = await mctx.newPage(); await mp.goto(`${URL}/graphics/scoreboard.html?game=whun_135563`);
+    await mp.waitForFunction(() => document.body.dataset.ready === '1' && window.__scoreboard.S.feed, null, { timeout: 30000 });
+    assert.equal(await mp.evaluate(() => document.body.classList.contains('m')), true, 'a narrow screen gets the phone layout by itself');
+    assert.equal(await mp.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, 'no sideways scroll');
+    assert.ok(await mp.evaluate(() => document.getElementById('toggle').getBoundingClientRect().height) >= 48, 'big start / stop button');
+    assert.equal(await mp.isVisible('#obsRow'), false, 'the setup part is folded away'); await mp.tap('#gear'); assert.equal(await mp.isVisible('#obsRow'), true, 'the gear opens it'); await mp.tap('#gear');
+    const score = () => mp.evaluate(() => window.__scoreboard.view().home.score);
+    const s0 = Number(await score()); await mp.tap('.team[data-side=home] [data-d="2"]'); assert.equal(Number(await score()), s0 + 2, 'plus works at once');
+    await mp.tap('.team[data-side=home] [data-d="-1"]'); assert.equal(Number(await score()), s0 + 2, 'the first tap on a minus button only arms it');
+    await mp.tap('.team[data-side=home] [data-d="-1"]'); assert.equal(Number(await score()), s0 + 1, 'the second tap subtracts');
+    await mp.tap('#viewSw'); assert.equal(await mp.evaluate(() => document.body.classList.contains('m')), false, 'the desktop switch works');
+    await mp.reload(); await mp.waitForFunction(() => document.body.dataset.ready === '1');
+    assert.equal(await mp.evaluate(() => document.body.classList.contains('m')), false, 'and is remembered');
+    await mctx.close();
   });
 
 } finally {

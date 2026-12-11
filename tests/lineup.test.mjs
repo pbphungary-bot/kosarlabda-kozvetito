@@ -43,7 +43,7 @@ test('Kezdő 5: values — surnames only (one size), fixed positions, photos, no
   for (let i = home.length; i < 5; i++) assert.equal(v[`h${i}.card`].visible, false, 'an empty slot is hidden');
   assert.equal(v.noteH.visible, false);
   const tt = liveStartTemplate('women', 'large'); START_POS.forEach((pp, i) => assert.equal(tt.elements.find(e => e.id === `hdr${i}`).defaultText, pp, 'the position headers are fixed: PG SG SF PF C, in this order'));
-  assert.ok(v.teamH.text && v.teamA.text, 'the team names stand at the left of the rows');
+  assert.ok(v.logoH.src && v.logoA.src && v.teamH.visible === false, "owner 2026-12-11: the club logo at the left of the rows, no team name beside it (default)");
   assert.deepEqual(START_POS, ['PG', 'SG', 'SF', 'PF', 'C']);
   const sizes = new Set(Object.entries(v).filter(([k]) => /\.name$/.test(k) && v[k].geom).map(([, x]) => x.geom.size)); assert.equal(sizes.size, 1, 'ALL surnames have exactly the same size');
   assert.equal(Object.keys(v).filter(k => k.endsWith('.dot')).length, 0, 'no dot on the cards');
@@ -144,4 +144,15 @@ test('Kezdő 5 points: starters\' points, KISPADOK = everyone else; nothing befo
   assert.ok(!t0.elements.some(e => e.id === 'hdrB' || /\.pts$/.test(e.id)), 'without points the template is the old one');
   assert.ok(startCardGeom('large', 0, 100, true).cw < startCardGeom('large', 0).cw, 'the cards give room to the KISPADOK column');
   assert.equal(normOnAir({ graphic: 'livestart', startPoints: false }).live.startPoints, false); assert.equal(normOnAir({ graphic: 'livestart' }).live.startPoints, undefined);
+});
+
+test('Kezdő 5: the club logo OR its name (default the logo), size of the KEZDŐK total line (owner 2026-12-11)', async () => {
+  const { startPtsScale, START_PTS_MIN, START_PTS_MAX } = await import('../graphics/js/templates.js');
+  assert.equal(startPtsScale(undefined), 100); assert.equal(startPtsScale(500), START_PTS_MAX); assert.equal(startPtsScale(1), START_PTS_MIN); assert.equal(startPtsScale('110'), 110);
+  const logo = bindLiveStart(store, 'women', game, {}, new Set()), name = bindLiveStart(store, 'women', game, { startTeam: 'name' }, new Set());
+  assert.equal(logo.teamH.visible, false, 'default: no team name next to the logo'); assert.ok(logo.logoH.src, 'the logo is there');
+  assert.equal(name.logoH.visible, false, 'name mode: no logo'); assert.ok(name.teamH.text.length > 0 && name.teamH.visible !== false);
+  assert.equal(bindLiveStart(store, 'women', game, { startPtsScale: 120 }, new Set()).totH.geom.size, 24); assert.equal(logo.totH.geom.size, 20);
+  assert.equal(bindLiveCourt(store, 'women', game, {}, new Set()).teamH.visible, false); assert.equal(bindLiveCourt(store, 'women', game, { startTeam: 'name' }, new Set()).logoH.visible, false);
+  assert.equal(normOnAir({ graphic: 'livestart', startTeam: 'name', startPtsScale: 110 }).live.startTeam, 'name'); assert.equal(normOnAir({ graphic: 'livestart', startTeam: 'x' }).live.startTeam, undefined);
 });

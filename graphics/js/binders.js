@@ -8,7 +8,7 @@ import { startersOf, gameBegun, sidePoints } from './lineup.js';
 import { timeoutsLeft, teamFouls, periodText, teamCode, scoreMode } from './scoreboard.js';
 import { SB_COLORS } from './templates.js';
 import { miniTable } from './tiebreak.js';
-import { SOFT_FILL, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, LS, courtMode, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
+import { SOFT_FILL, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey } from './data.js';
 import { projectionCtx, resultsFromStore } from './projection.js';
 import { xVisibleKeys, xStat, xRow, xHeaderGame, xPeriodLabel, xTimeLabel } from './statbuilt.js';
@@ -836,6 +836,7 @@ export function bindLiveStart(store, lg, game, sel = {}, photoIds = new Set(), s
   const v = {}, src = LIVE_SRC + (sel.fetchedAt ? ` – frissítve: ${sel.fetchedAt}` : '');
   if (!game) return v;
   const kPct = startPhotoScale(sel.startPhotoScale), outlineOn = sel.startOutlineOn === true && photoOutlineSize(sel.startOutlineSize) > 0, outlineSize = photoOutlineSize(sel.startOutlineSize), outlineColor = normHex(sel.startOutlineColor) || '#ffffff';
+  const pk = startPtsScale(sel.startPtsScale) / 100; // the KEZDŐK … PT total line: size in percent (owner's buttons, admin link only; the points on the cards have a fixed bigger size)
   const { points, bench } = startPoints(game, sel), SP = { home: sidePoints(game, 'home'), away: sidePoints(game, 'away') };
   const names = {}, sides = [['home', 'h'], ['away', 'a']];
   for (const [side] of sides) names[side] = liveStarters(store, lg, game, side, sel.startOrder?.[side]);
@@ -853,11 +854,11 @@ export function bindLiveStart(store, lg, game, sel = {}, photoIds = new Set(), s
       v[`${tag}B.card`] = on ? { source: '' } : { text: '', visible: false };
       v[`${tag}B.pts`] = on ? pt(SP[side].bench, 26, '#ffc929') : { text: '', visible: false };
     }
-    const T = tag.toUpperCase(), lx = START_LOGO_X(size);
-    if (points) { // make room under the club name for the starters' total: smaller logo, name a little higher
-      const top = startCardOrigin(size, tag === 'h' ? 0 : 1, 0, bench).top;
-      v[`logo${T}`].geom = { box: [lx, top + 34, 60, 56] }; v[`team${T}`].geom = { y: top + 82, size: 24 };
-      v[`tot${T}`] = { text: `KEZDŐK ${SP[side].starters} PT`, source: `${src} – a kezdők pontjainak összege` };
+    const T = tag.toUpperCase(), lx = START_LOGO_X(size), top0 = startCardOrigin(size, tag === 'h' ? 0 : 1, 0, bench).top, byName = sel.startTeam === 'name'; // owner 2026-12-11: the club logo OR its name, never both (default: the logo)
+    if (byName) { v[`logo${T}`] = { src: '', visible: false }; v[`team${T}`].geom = { y: top0 + (points ? 61 : 75), size: 34 }; }
+    else { v[`team${T}`] = { text: '', visible: false }; v[`logo${T}`].geom = points ? { box: [lx, top0 + 48, 84, 84] } : { box: [lx, top0 + LS.row / 2, 96, 96] }; }
+    if (points) { // the starters' total sits at the bottom of the club column
+      v[`tot${T}`] = { geom: { size: Math.round(20 * pk), maxWidth: LS.logo + 6 }, text: `KEZDŐK ${SP[side].starters} PT`, source: `${src} – a kezdők pontjainak összege` };
     }
     for (let i = 0; i < 5; i++) {
       const p = list[i], k = `${tag}${i}`;
@@ -872,8 +873,8 @@ export function bindLiveStart(store, lg, game, sel = {}, photoIds = new Set(), s
       v[`${k}.num`] = { ...(p.number !== '' ? { text: p.number, source: src } : { text: '', source: 'Nincs mezszám a hírcsatornában', missing: true }), ...(numGeom ? { geom: numGeom } : {}) };
       if (points) { // during the game: the points are the big number, the jersey number becomes a small white "#7" (owner 2026-12-09)
         const { cx, top } = startCardOrigin(size, tag === 'h' ? 0 : 1, i, bench), G = startCardGeom(size, i, kPct, bench), gx = cx + G.ax + G.aw / 2;
-        v[`${k}.num`] = { ...(p.number !== '' ? { text: `#${p.number}`, source: src } : { text: '', source: 'Nincs mezszám a hírcsatornában', missing: true }), geom: { x: gx, maxWidth: G.aw, size: 26, y: top + 62, color: '#ffffff' } };
-        v[`${k}.pts`] = { ...pt(SP[side].of(p), 22, '#ffc929'), geom: { x: gx, maxWidth: G.aw } };
+        v[`${k}.num`] = { ...(p.number !== '' ? { text: `#${p.number}`, source: src } : { text: '', source: 'Nincs mezszám a hírcsatornában', missing: true }), geom: { x: gx, maxWidth: G.aw, size: 24, y: top + 52, color: '#ffffff' } };
+        v[`${k}.pts`] = { ...pt(SP[side].of(p), 28, '#ffc929'), geom: { x: gx, maxWidth: G.aw } };
       }
     }
   }
@@ -896,6 +897,8 @@ export function bindLiveCourt(store, lg, game, sel = {}, photoIds = new Set()) {
     const { teamId, list } = liveStarters(store, lg, game, side, sel.startOrder?.[side]), T = tag.toUpperCase();
     v[`logo${T}`] = teamId ? logo(lg, teamId) : { src: '', source: 'A klub logója nem található' };
     v[`team${T}`] = { text: (teamId ? (club(lg, teamId).short || game.teams[side].short) : game.teams[side].short).toLocaleUpperCase('hu'), source: 'Csapatnév (a klub rövid neve; ha nincs, a hírcsatornáé)' };
+    if (sel.startTeam === 'name') { const ns = Math.round(60 * courtScale(sel.courtScale?.logo) / 100); v[`logo${T}`] = { src: '', visible: false }; v[`team${T}`].geom = { y: courtLogoPos(sel.courtLogos, side).y + 0.3715 * ns, size: ns }; } // the logo OR the name (owner 2026-12-11): the name stands where the logo would be
+    else v[`team${T}`] = { text: '', visible: false };
     v[`note${T}`] = list.length ? { text: '', visible: false } : { text: 'A KEZDŐ ÖTÖS MÉG NEM ISMERT', source: 'A hírcsatorna még nem jelöl kezdőket – nem találgatunk', missing: true };
     for (let i = 0; i < 5; i++) {
       const p = list[i], k = `${tag}${i}`;

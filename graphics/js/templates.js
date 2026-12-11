@@ -840,6 +840,8 @@ export const LS = { pad: 10, head: 34, row: 124, gap: 8, logo: 112, cardGap: 8, 
 const startCardW = (w, bench) => (w - LS.pad * 2 - LS.logo - LS.cardGap * (bench ? 6 : 5) - (bench ? LS.bench : 0)) / 5;
 export const liveStartSize = size => { const w = size === 'large' ? 1120 : 1300, h = LS.pad * 2 + LS.head + LS.gap + LS.row * 2 + LS.gap; return { w, h }; };
 export const START_PHOTO_MIN = 100, START_PHOTO_MAX = 160; // photo size in percent (the commentator's "larger / smaller" buttons move it by 10 for ALL ten photos at once)
+export const START_PTS_MIN = 60, START_PTS_MAX = 120; // size of the KEZDŐK … PT total line in percent (owner 2026-12-11, admin link only; the points on the cards are fixed)
+export const startPtsScale = v => { const n = Number(v); return v === '' || v == null || !Number.isFinite(n) ? 100 : Math.min(START_PTS_MAX, Math.max(START_PTS_MIN, Math.round(n))); };
 export const startPhotoScale = v => { const n = Number(v); return v === '' || v == null || !Number.isFinite(n) ? 100 : Math.min(START_PHOTO_MAX, Math.max(START_PHOTO_MIN, Math.round(n))); };
 /** Where a card's photo and number stand for a photo size k (percent): the photo grows up and to the right inside its card (never out of it), the number keeps the room that is left. */
 export function startCardGeom(size, i, kPct = 100, bench = false) {
@@ -876,7 +878,7 @@ function liveStartTpl(id, league, sizeIn, opts = {}) {
         txt(30, { id: `${p}.name`, label: `${g} – vezetéknév`, group: g, x: cx + cw / 2, y: top + 31, align: 'center', color: C.name, tracking: 30 }),
         txt(64, { id: `${p}.num`, label: `${g} – mezszám`, group: g, x: ax + aw / 2, y: top + 106, align: 'center', color: C.value, maxWidth: aw, minScale: 0.5 }),
       );
-      if (points) els.push(txt(52, { id: `${p}.pts`, label: `${g} – pont`, group: g, x: ax + aw / 2, y: top + 108, align: 'center', color: C.value, maxWidth: aw, minScale: 0.5, runs: true }));
+      if (points) els.push(txt(68, { id: `${p}.pts`, label: `${g} – pont`, group: g, x: ax + aw / 2, y: top + 114, align: 'center', color: C.value, maxWidth: aw, minScale: 0.5, runs: true }));
     }
     if (bench) { // KISPADOK: the sixth card of the row (the header above says the word; owner 2026-12-09)
       const cx = x0 + 5 * (cw + LS.cardGap), g = `${g0} – kispad`, p = `${tag}B`;

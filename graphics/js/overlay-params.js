@@ -103,6 +103,7 @@ export function normOnAir(raw) {
   { const s = Number(r.courtFit?.s); const f = {}; if (r.courtFit?.s !== '' && r.courtFit?.s != null && Number.isFinite(s)) f.s = Math.min(100, Math.max(50, Math.round(s))); if (['tl', 'tr', 'bl', 'br', 'c'].includes(r.courtFit?.a)) f.a = r.courtFit.a; if (Object.keys(f).length) live.courtFit = f; } // the whole court graphic: size in percent and the corner it sticks to
   if (r.scoreMode === 'name' || r.scoreMode === 'logo') live.scoreMode = r.scoreMode; // Eredményjelző: logo + short name (default) / short name only / logo only
   { const sn = {}; for (const sd of ['home', 'away']) { const t = String(r.scoreNames?.[sd] ?? '').trim().toUpperCase().replace(/[^A-Z0-9ÁÉÍÓÖŐÚÜŰ]/g, '').slice(0, 4); if (t) sn[sd] = t; } if (Object.keys(sn).length) live.scoreNames = sn; } // the commentator's own short name of a team for this game
+  if (r.startTeam === 'name') live.startTeam = 'name'; // Kezdő 5 (both versions): the club NAME instead of its logo (default: the logo; owner 2026-12-11)
   if (r.courtMode === 'circle') live.courtMode = 'circle'; // Kezdő 5 – pálya: photos in circles (default: as they are); a size in percent per kind of element (50–180)
   { const sc = {}; for (const k of ['photo', 'name', 'num', 'logo', 'vs']) { const n = Number(r.courtScale?.[k]); if (Number.isFinite(n) && n >= 50 && n <= 180 && n !== 100) sc[k] = Math.round(n); } if (Object.keys(sc).length) live.courtScale = sc; }
   if (r.courtOutlineOn === true) live.courtOutlineOn = true; // Kezdő 5 – pálya has its OWN outline settings (owner 2026-12-09: the two Kezdő 5 graphics never share a setting)
@@ -112,6 +113,7 @@ export function normOnAir(raw) {
   if (px(r.startOutlineSize, 12) !== undefined) live.startOutlineSize = px(r.startOutlineSize, 12);
   { const c = hex(r.startOutlineColor); if (c) live.startOutlineColor = c; }
   if (r.startPoints === false) live.startPoints = false; // points + KISPADOK during the game are on unless switched off
+  if (Number.isFinite(Number(r.startPtsScale)) && r.startPtsScale !== '' && Number(r.startPtsScale) >= 60 && Number(r.startPtsScale) <= 120 && Number(r.startPtsScale) !== 100) live.startPtsScale = Math.round(Number(r.startPtsScale)); // Kezdő 5: size of the starters' points in percent
   if (px(r.startPhotoScale, 160) !== undefined && Number(r.startPhotoScale) >= 100) live.startPhotoScale = Math.round(px(r.startPhotoScale, 160));
   if (r.statOutlineOn === true) live.statOutlineOn = true; // single-player graphic: outline around the picture (off by default)
   if (px(r.statOutlineSize, 12) !== undefined) live.statOutlineSize = px(r.statOutlineSize, 12);
