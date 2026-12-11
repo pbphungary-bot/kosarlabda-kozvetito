@@ -389,3 +389,18 @@ test('last scorer: parseGame knows the newest made shot, nextAutoPlayer follows 
   r = nextAutoPlayer(r.state, b, 1000 + AUTO_HOLD_MS); assert.deepEqual([r.state.code, r.state.side, r.waiting], ['B', 'away', false], 'switches when the hold is over');
   r = nextAutoPlayer(r.state, b, 99999); assert.equal(r.state.since, 1000 + AUTO_HOLD_MS, 'the same scorer again changes nothing');
 });
+
+test('on court and +/-: starters, substitutions (1011 in / out) and the score while on the floor; blank feed entries are not roster players', async () => {
+  const { readFile } = await import('node:fs/promises'); const path = await import('node:path'); const { ROOT } = await import('./helpers.mjs');
+  const g = parseGame(decodeFeed(await readFile(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8')), 'whun_135563');
+  for (const side of ['home', 'away']) {
+    const real = g.players.filter(p => p.side === side && p.inRoster);
+    assert.ok(real.length >= 10 && real.length <= 16, 'roster players only: ' + real.length);
+    assert.equal(real.filter(p => p.onCourt).length, 5, 'five players on the floor at the end');
+    assert.ok(real.every(p => Number.isFinite(p.pm)));
+  }
+  const best = Math.max(...g.players.filter(p => p.side === 'home' && p.inRoster).map(p => p.pm)), worst = Math.min(...g.players.filter(p => p.side === 'away' && p.inRoster).map(p => p.pm));
+  assert.ok(best > 20 && worst < -20, `a 90–48 game: the best home player is clearly plus (${best}), the worst away player clearly minus (${worst})`);
+  // every point lands on exactly the five players of each side on the floor: sum of +/- over the team = 5 × (own points − opponent points) summed over time, so it has the sign of the final margin
+  assert.ok(g.players.filter(p => p.side === 'home' && p.inRoster).reduce((a, p) => a + p.pm, 0) > 0);
+});

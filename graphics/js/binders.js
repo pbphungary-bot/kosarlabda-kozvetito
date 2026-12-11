@@ -6,7 +6,7 @@ import { club, clubIdStrict, logoKeyFor, FORMER_LOGOS } from './clubs.js';
 import { playedPlayers, topByEff, mmss } from './live.js';
 import { startersOf, gameBegun, sidePoints } from './lineup.js';
 import { timeoutsLeft, teamFouls, periodText, teamCode, scoreMode } from './scoreboard.js';
-import { SB_COLORS } from './templates.js';
+import { SB_COLORS, LB_COLORS, LB_MAX_ROWS } from './templates.js';
 import { miniTable } from './tiebreak.js';
 import { SOFT_FILL, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey } from './data.js';
@@ -926,6 +926,41 @@ export function bindLiveScore(store, lg, game, sel = {}) {
     v[`score${tg}`] = { text: String(game.score[side]), source: `${src} – állás` };
     for (let i = 0; i < 5; i++) v[`f${tg}${i}`] = { fill: fouls >= 5 ? C.segBonus : i < fouls ? C.segOn : C.seg, source: `${src} – a negyed csapathibái: ${fouls}${fouls >= 5 ? ' (büntetődobás)' : ''}` };
     for (let i = 0; i < 3; i++) v[`to${tg}${i}`] = i >= allowance ? { visible: false } : { fill: i < left ? C.to : C.toUsed, source: `${src} – hátralévő időkérés a félidőben: ${left}/${allowance}` };
+  }
+  return v;
+}
+
+// ───────────────────────── Élő statisztika (live box score) ─────────────────────────
+/** The players of one team in the box score: every roster player of the game; the players on the floor first (white), then the others by jersey number (blue); at most LB_MAX_ROWS. */
+export function boxPlayers(game, side) {
+  const all = game.players.filter(p => p.side === side && p.inRoster);
+  const num = p => parseInt(p.number, 10) || 0;
+  return [...all.filter(p => p.onCourt), ...all.filter(p => !p.onCourt).sort((a, b) => num(a) - num(b))].slice(0, LB_MAX_ROWS);
+}
+/** "Dul P." for a Hungarian, "P. Dul" for a foreign player (the package's name-order rule, shortened to an initial so it fits the column). */
+export function boxName(store, lg, teamId, p) {
+  const r = rosterEntry(store, lg, teamId, p), n = parseName(r ? r.name : p.name), init = (n.given[0] || '').charAt(0).toLocaleUpperCase('hu'), sur = n.surname.toLocaleLowerCase('hu').replace(/(^|[\s-])(\p{L})/gu, (m, a, b) => a + b.toLocaleUpperCase('hu')); // Zsebe-Weninger, Szerelem-Kobolák
+  if (!init) return sur;
+  return r && isForeign(r) ? `${init}. ${sur}` : `${sur} ${init}.`;
+}
+export function bindLiveBox(store, lg, game, sel = {}) {
+  const v = { mark: { src: 'partner/hunbasket-mark', source: 'Hunbasket jel (a saját fájl)' } }, src = LIVE_SRC + (sel.fetchedAt ? ` – frissítve: ${sel.fetchedAt}` : '');
+  if (!game) return v;
+  const ma = (m, a) => `${m}/${a}`;
+  for (const [side, tag] of [['home', 'h'], ['away', 'a']]) {
+    const teamId = clubIdStrict(lg, game.teams[side].short) || clubIdStrict(lg, game.teams[side].name) || null, t = game.teams[side], col = t.color || '#444444';
+    v[`${tag}.bar`] = { fill: col, source: 'A csapat színe a hírcsatornából' };
+    v[`${tag}.team`] = { text: (teamId ? (club(lg, teamId).name || t.name) : t.name).toLocaleUpperCase('hu'), color: luminance(col) > 0.5 ? '#000000' : '#ffffff', source: 'Csapatnév' };
+    const list = boxPlayers(game, side);
+    list.forEach((p, r) => {
+      const s = p.stat, c = p.onCourt ? LB_COLORS.on : LB_COLORS.off, F = (k, text) => { v[`${tag}${r}.${k}`] = { text: String(text), color: c, source: `${src}${p.onCourt ? ' – a pályán van' : ''}` }; };
+      F('num', p.number); F('name', boxName(store, lg, teamId, p)); F('pt', s.pts); F('fg', ma(s.fg2m + s.fg3m, s.fg2a + s.fg3a)); F('p2', ma(s.fg2m, s.fg2a)); F('p3', ma(s.fg3m, s.fg3a)); F('p1', ma(s.ftm, s.fta));
+      F('dreb', s.dreb); F('oreb', s.oreb); F('reb', s.oreb + s.dreb); F('stl', s.stl); F('tov', s.tov); F('ast', s.ast); F('pf', s.pf); F('fouled', s.fouled); F('blk', s.blk);
+      F('min', p.seconds === null || p.seconds === undefined ? '–' : mmss(p.seconds)); F('val', p.eff); F('pm', p.pm);
+    });
+    const T = t.team, W = (k, text) => { v[`${tag}T.${k}`] = { text: String(text), color: LB_COLORS.on, source: `${src} – csapat összesen` }; };
+    W('pt', T.pts); W('fg', ma(T.fg2m + T.fg3m, T.fg2a + T.fg3a)); W('p2', ma(T.fg2m, T.fg2a)); W('p3', ma(T.fg3m, T.fg3a)); W('p1', ma(T.ftm, T.fta));
+    W('dreb', T.dreb); W('oreb', T.oreb); W('reb', T.oreb + T.dreb); W('stl', T.stl); W('tov', T.tov); W('ast', T.ast); W('pf', T.pf); W('fouled', T.fouled); W('blk', T.blk); W('val', T.eff);
   }
   return v;
 }

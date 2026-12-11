@@ -156,3 +156,19 @@ test('Kezdő 5: the club logo OR its name (default the logo), size of the KEZDŐ
   assert.equal(bindLiveCourt(store, 'women', game, {}, new Set()).teamH.visible, false); assert.equal(bindLiveCourt(store, 'women', game, { startTeam: 'name' }, new Set()).logoH.visible, false);
   assert.equal(normOnAir({ graphic: 'livestart', startTeam: 'name', startPtsScale: 110 }).live.startTeam, 'name'); assert.equal(normOnAir({ graphic: 'livestart', startTeam: 'x' }).live.startTeam, undefined);
 });
+
+test('Élő statisztika (box score): on-court players first and white, the rest blue by number; name order rule; template height follows the rows (owner 2026-12-11)', async () => {
+  const { bindLiveBox, boxPlayers, boxName } = await import('../graphics/js/binders.js');
+  const { liveBoxTemplate, liveBoxSize, LB_COLORS, LB_COLS } = await import('../graphics/js/templates.js');
+  const h = boxPlayers(game, 'home'); assert.ok(h.length >= 10 && h.every(p => p.inRoster));
+  const on = h.filter(p => p.onCourt).length; assert.equal(on, 5); assert.ok(h.slice(0, 5).every(p => p.onCourt), 'the five on the floor come first');
+  const v = bindLiveBox(store, 'women', game, {});
+  assert.equal(v['h0.pt'].color, LB_COLORS.on); assert.equal(v[`h${h.length - 1}.pt`].color, LB_COLORS.off, 'the others are blue');
+  assert.equal(v['hT.pt'].text, String(game.score.home), 'the totals row carries the team points');
+  assert.match(v['h0.fg'].text, /^\d+\/\d+$/); assert.match(v['h0.pm'].text, /^-?\d+$/);
+  assert.equal(boxName(store, 'women', null, { name: 'ZSEBE-WENINGER Viktória', code: 'x' }), 'Zsebe-Weninger V.');
+  const small = liveBoxSize(10, 10), big = liveBoxSize(14, 14);
+  assert.ok(big.h <= 940 && small.h <= 940 && big.row < small.row + 1e-9, 'the panel never gets taller than the picture allows: rows shrink');
+  const t = liveBoxTemplate('women', 12, 12); assert.ok(t.elements.length > 400 && t.elements.some(e => e.id === 'h11.pm') && t.elements.some(e => e.id === 'aT.val') && LB_COLS.length === 19);
+  assert.ok(t.panel.box[2] < 1400, 'ends clear of the score bug zone');
+});
