@@ -16,7 +16,8 @@ Telefonon és tableten mindkettő használható. Ha valami furcsán néz ki, a f
 2. **Adatok fül**: válaszd ki a meccset.
 3. **Export fül → „Teljes csomag letöltése (ZIP)”**: a meccs minden grafikája egyben (intro, következik, összevetés, csillagjátékosok, mindkét csapat menetrendje, eredményei, statisztikája, játékvezetők ha vannak). A ZIP-ben van egy `_OLVASSEL.txt`: mi hiányzik, mennyire friss az adat, melyik képen van hiányzó érték.
 4. Egyedi igény: **Sablon fül** → válassz sablont → **Mezők fül** → szöveg/szín/méret átírása, vagy **Elrendezés fül** → elemek húzása és „Mentés alapként”.
-5. Játékos-különleges grafika: sablon *Játékos-különleges*, csapat és játékos kiválasztása, fotó feltöltése (áttetsző PNG), a sztori és a karrier-/egyéb oszlopok kézzel.
+5. Játékos-különleges grafika: sablon *Játékos-különleges*, csapat és játékos kiválasztása, fotó feltöltése (áttetsző PNG), a sztori és a karrier-/egyéb oszlopok kézzel. Minden oszlophoz külön forrás: idei átlag, előző szezon, **bármelyik szezon kézzel**, karrier vagy az utolsó N meccs (oszloponként saját N-nel). Színek és árnyékok oszloponként; az **Alaphelyzet** gomb mindent visszaállít.
+5b. Kulcsjátékosok: oldalanként választható, mit hasonlítson (idei átlag, utolsó N meccs, előző szezon). Ha egy játékos nem éri el a minimumot (meccs vagy dobás), a helyezése helyén `– (107.) *` áll: a kisebb szám az a hely, ahol az értéke a feltételeket teljesítők között állna.
 
 ## Kimeneti méret (mindkét betétnél)
 A *Kimeneti méret (képarány)* szakaszban a teljes kép mérete választható: 16:9 (alap), 9:16, 4:5, 1:1, 4:3, 3:4 vagy egyéni szélesség × magasság. Az elemek helye px-ben marad, váltás után érdemes igazítani.
