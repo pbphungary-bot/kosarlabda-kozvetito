@@ -105,7 +105,7 @@ A lábléc harmadik logója minden grafikán az **MKOSZ** logó (a Play By Play 
 
 ### Játékos-különleges („Uros STAT” / „Kányási” design)
 
-Minden oszlophoz külön forrás választható: **Kézi**, **Idei átlag**, **Karrier** vagy **Utolsó N meccs** (a Hunbasket játékososzlopairól, `data/player_pages_*.json`, naponta frissül). A nagy fájl csak e sablon megnyitásakor töltődik be.
+Minden oszlophoz külön forrás választható: **Kézi**, **Idei átlag (alapszakasz)**, **Idei átlag (minden sorozat együtt)**, **Előző szezon** (alapszakasz vagy minden sorozat), **Karrier** vagy **Utolsó N meccs** (a Hunbasket játékososzlopairól, `data/player_pages_*.json`, naponta frissül). Az „Utolsó N meccs” oszlopnak **saját N-je** van (1–20), így pl. az utolsó 2 meccs mehet az előző szezon mellé. A „Grafika felépítése” dobozban **Színek és árnyékok**: egy kattintással az egész oszlop (fejléc + számok), a név, az alcím vagy a sorfeliratok betűszíne és árnyéka (egyes mezők külön is állíthatók a Mezők listában). Az **Alaphelyzet – MINDEN visszaáll** gomb (megerősítés után) mindent töröl: oszlopokat, forrásokat, színeket, mozgatásokat, kézzel írt szöveget, fotót, a kiválasztott játékost; a mentett „alap” elrendezés megmarad. A nagy fájl csak e sablon megnyitásakor töltődik be.
 
 Sablon: *Játékos-különleges* (férfi: a Rosic-féle 3 oszlopos, női: a Kányási-féle 2 oszlopos elrendezés). Válassz csapatot és játékost; a **név**, az **idei átlagok**
 (az utolsó oszlop) és a háttérben a **klublogó** az adatokból jön. Az alcímet (1–2 sor), a többi oszlop fejlécét és értékeit (pl. karrier, utolsó meccsek) te írod be,
@@ -202,6 +202,7 @@ A grafikák kerete (pályatextúra + szegély) mostantól alakzat: Elrendezés f
 Előállítás: `python3 tools/psd_frames.py` (a PSD-kből: keret-adatok → `js/frames.js`, fix rétegek → `statics.png`, pályakép; a megjelenést a régi háttérrel hasonlítottam össze: <0,4 % eltérő képpont, a vonalak 1–2 px-es átmintázása).
 
 ### Kulcsjátékosok összehasonlítása / szemtől szemben: kategóriák, fotók, színek, sorok
+- **Mit hasonlít (2026-12-10):** minden oldalnál (hazai / vendég) választható: *Idei átlag (alapszakasz)* (alapérték), *Idei átlag (minden sorozat)*, *Utolsó N meccs* (N = 1–7, a Hunbasket meccsnaplójából számolva) vagy *Előző szezon*. A helyezés csak az idei átlagnál értelmezett (máshoz nincs ligasorrend), ezért a többi forrásnál a helyezés-oszlop ki van kapcsolva; a hiányzó adat jelölve van, nem pótoljuk.
 - **Adat:** a két csapat játékosai a *Játékosstatisztikából* jönnek (Hunbasket idei átlagok, vagy a feltöltött FullField.info Excel, ha van); alapból a legjobb pontszerző, de a legördülőkkel bármelyik játékos választható. A zárójeles helyezés a liga játékosai között értendő (min. meccsszám).
 - **Fotó a logó helyett:** a *Középen* választóval a játékosok Hunbasket-fotója jelenik meg a klublogó helyén (ha egy játékosnak nincs fotója, a klubja logója marad); a fotó átlátszatlansága állítható, mozgatása / nagyítása az Elrendezésben.
 - **Neve:** *Kulcsjátékosok összehasonlítása / szemtől szemben* (korábban Csillagjátékosok).

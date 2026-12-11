@@ -50,6 +50,36 @@ export function createPanels(ctx) {
     };
   }
 
+  // ── colour + shadow of every kind of text at once (written as the usual per-element overrides, so the per-field boxes and "save as base" see them)
+  function psStyleUnits(s) {
+    const els = tpl().elements.filter(e => e.type === 'text'), by = f => els.filter(f).map(e => e.id), c = psConfig(s);
+    const units = [{ label: 'Minden szöveg', ids: els.map(e => e.id) }, { label: 'Név', ids: by(e => e.id === 'title') }, { label: 'Alcím', ids: by(e => e.id === 'subtitle') }, { label: 'Sorfeliratok', ids: by(e => /\.label$/.test(e.id)) }];
+    for (let k = 1; k <= c.cols; k++) units.push({ label: `${k}. oszlop (fejléc + számok)`, ids: [`h${k}`, ...by(e => e.id.endsWith(`.c${k}`))] });
+    return units.filter(u => u.ids.length);
+  }
+  const hex6 = v => (/^#[0-9a-f]{6}$/i.test(v || '') ? v : '#000000');
+  function psStyleHtml(s) {
+    const rows = psStyleUnits(s).map((u, i) => {
+      const e0 = elById(u.ids[0]), ov = state.overrides[tpl().id]?.[u.ids[0]] || {}; // read only: ovFor would create an empty override
+      return `<div class="import-row psstyle"><b style="min-width:12em">${esc(u.label)}</b>
+        <label>Betűszín <input type="color" class="psCol" data-u="${i}" value="${hex6(ov.color || e0?.color)}"></label>
+        <label>Árnyék / körvonal <input type="color" class="psSh" data-u="${i}" value="${hex6(ov.outlineColor || e0?.outline?.color)}"></label>
+        <button type="button" class="ghost psStyleClear" data-u="${i}" title="Vissza a PSD színeire">Alap</button></div>`;
+    }).join('');
+    return `<label>Színek és árnyékok (egy kattintással az egész oszlopra / szövegfajtára; az egyes mezők külön is állíthatók a Mezők listában)</label>${rows}`;
+  }
+  function wirePsStyle(s) {
+    const units = psStyleUnits(s);
+    const put = (el, key) => { const u = units[+el.dataset.u]; for (const id of u.ids) ovFor(id)[key] = el.value; update(false); saveState(); renderInspector(); };
+    document.querySelectorAll('.psCol').forEach(el => { el.oninput = () => put(el, 'color'); });
+    document.querySelectorAll('.psSh').forEach(el => { el.oninput = () => put(el, 'outlineColor'); });
+    document.querySelectorAll('.psStyleClear').forEach(b => b.onclick = () => {
+      for (const id of units[+b.dataset.u].ids) { const o = ovFor(id); delete o.color; delete o.outlineColor; }
+      saveState(); renderSelection(); update(true);
+    });
+  }
+
+  const PS_SRC = [['manual', 'Kézi'], ['season', 'Idei átlag (alapszakasz)'], ['seasonAll', 'Idei átlag (minden sorozat együtt)'], ['prev', 'Előző szezon (alapszakasz)'], ['prevAll', 'Előző szezon (minden sorozat)'], ['career', 'Karrier (alapszakasz)'], ['last', 'Utolsó N meccs']];
   function psConfigHtml(s) {
     const c = psConfig(s), lg = state.league;
     const num = (id, v, min, max, step = 1) => `<input type="number" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}">`;
@@ -58,10 +88,10 @@ export function createPanels(ctx) {
     return `<details class="psbox" ${s.psOpen ? 'open' : ''} id="psBox"><summary>Grafika felépítése (oszlopok, sorok, fotó, rétegek)</summary>
       <div class="row2"><label>Oszlopok száma (1–${PS_MAX_COLS}) ${num('psCols', c.cols, 1, PS_MAX_COLS)}</label>
         <label>Sorok száma (1–${PS_MAX_ROWS}) ${num('psRows', c.rows.length, 1, PS_MAX_ROWS)}</label></div>
-      <div class="row2"><label>Oszlopok a felirat előtt (bal oldalon) ${num('psLabelAfter', c.labelAfter, 0, c.cols)}</label>
-        <label>Utolsó N meccs átlaga (ha van ilyen oszlop) ${num('psLastN', c.lastN, 1, 20)}</label></div>
-      <label>Oszlopok adatforrása (a Hunbasket játékosoldalából; a „kézi” oszlopot te írod)</label>
-      <div class="row2">${c.colSrc.map((k, i) => `<label>${i + 1}. oszlop <select class="psSrc" data-i="${i}">${[['manual', 'Kézi'], ['season', 'Idei átlag'], ['career', 'Karrier'], ['last', 'Utolsó N meccs']].map(([v, l]) => `<option value="${v}" ${v === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`).join('')}</div>
+      <div class="row2"><label>Oszlopok a felirat előtt (bal oldalon) ${num('psLabelAfter', c.labelAfter, 0, c.cols)}</label></div>
+      <label>Oszlopok adatforrása (a Hunbasket játékosoldalából; a „kézi” oszlopot te írod). Az „Utolsó N meccs” oszlopnak saját N-je van – így pl. az utolsó 2 meccs mehet az előző szezon mellé.</label>
+      <div class="row2">${c.colSrc.map((k, i) => `<label>${i + 1}. oszlop <select class="psSrc" data-i="${i}">${PS_SRC.map(([v, l]) => `<option value="${v}" ${v === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+        <span class="psNwrap" ${k === 'last' ? '' : 'hidden'}>utolsó <input type="number" class="psColN" data-i="${i}" min="1" max="20" value="${c.colN[i]}" style="width:3.5em"> meccs</span></label>`).join('')}</div>
       <div class="row2">${rowSel}</div>
       <div class="row2"><label>Fotó magassága (px; 0 = a lehető legnagyobb) ${num('psPhotoH', c.photoH, 0, 1000)}</label>
         <label>Fotó közepének X helye (px) ${num('psPhotoCx', Math.round(c.photoCx), 0, 1400)}</label></div>
@@ -73,8 +103,9 @@ export function createPanels(ctx) {
       <label>Réteg: a kipipált csoportok a <b>fotó előtt</b> jelennek meg, a többi a fotó mögött</label>
       <div class="psgroups">${groups}</div>
       ${psMoveHtml()}
-      <div class="import-row"><button id="psReset" class="ghost">Alaphelyzet (${lg === 'men' ? 'férfi' : 'női'} design)</button></div>
-    </details>`;
+      ${psStyleHtml(s)}
+    </details>
+    <div class="import-row"><button id="psReset" class="ghost" title="Minden visszaáll az eredeti állapotra: oszlopok, sorok, források, színek, árnyékok, mozgatások, kézzel írt szövegek, fotó, játékos">Alaphelyzet – MINDEN visszaáll (${lg === 'men' ? 'férfi' : 'női'} design)</button></div>`;
   }
 
   function wirePsConfig(s) {
@@ -84,14 +115,21 @@ export function createPanels(ctx) {
     $('psCols').onchange = () => { const cols = n('psCols', 1, PS_MAX_COLS), c = psConfig(s); psSet(s, { cols, labelAfter: Math.min(cols, c.labelAfter), colSrc: Array.from({ length: cols }, (_, i) => c.colSrc[i] || 'manual') }); };
     $('psRows').onchange = () => { const k = n('psRows', 1, PS_MAX_ROWS), c = psConfig(s); psSet(s, { rows: Array.from({ length: k }, (_, i) => c.rows[i] || 'pts') }); };
     $('psLabelAfter').onchange = () => psSet(s, { labelAfter: n('psLabelAfter', 0, psConfig(s).cols) });
-    $('psLastN').onchange = () => psSet(s, { lastN: n('psLastN', 1, 20) });
+    document.querySelectorAll('.psColN').forEach(el => el.onchange = () => { const colN = [...psConfig(s).colN]; colN[+el.dataset.i] = Math.min(20, Math.max(1, Math.round(+el.value) || 1)); psSet(s, { colN }); });
+    wirePsStyle(s);
     document.querySelectorAll('.psSrc').forEach(el => el.onchange = () => { const colSrc = [...psConfig(s).colSrc]; colSrc[+el.dataset.i] = el.value; psSet(s, { colSrc }); });
     for (const [id, key] of [['psFsRows', 'fsRows'], ['psFsHeaders', 'fsHeaders'], ['psFsTitle', 'fsTitle'], ['psFsSub', 'fsSub']]) $(id).onchange = () => psSet(s, { [key]: n(id, 0, 300) });
     $('psPhotoH').onchange = () => psSet(s, { photoH: n('psPhotoH', 0, 1000) });
     $('psPhotoCx').onchange = () => psSet(s, { photoCx: n('psPhotoCx', 0, 1400) });
     document.querySelectorAll('.psRow').forEach(el => el.onchange = () => { const rows = [...psConfig(s).rows]; rows[+el.dataset.i] = el.value; psSet(s, { rows }); });
     document.querySelectorAll('.psFront').forEach(el => el.onchange = () => psSet(s, { front: { ...psConfig(s).front, [el.dataset.k]: el.checked } }));
-    $('psReset').onclick = () => { s.psCfg = null; renderSelection(); update(true); };
+    $('psReset').onclick = () => {
+      if (!confirm('Alaphelyzet: a grafika MINDEN beállítása (oszlopok, források, színek, mozgatások, kézzel írt szövegek, fotó, kiválasztott játékos) törlődik. A mentett „alap” elrendezés marad. Folytatod?')) return;
+      s.psCfg = null; s.ps = null;
+      delete state.overrides[tpl().id];
+      delete images['upload/photo']; delete bgState.photo; state.psMove?.clear();
+      saveState(); renderSelection(); renderInspector(); renderLayoutState(); update(true);
+    };
   }
 
   // ───────────────────────── background removal of uploaded photos (AI, in the browser) ─────────────────────────

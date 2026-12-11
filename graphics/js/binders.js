@@ -357,12 +357,25 @@ export function bindPlayerCompare(store, lg, homeId, awayId, sel = {}) {
   const site = (store.players(lg, homeId)?.source === 'excel' || store.players(lg, awayId)?.source === 'excel') ? 'FULLFIELD.INFO' : 'HUNBASKET.HU';
   const [hp, ap] = pickPair(store, lg, homeId, awayId, sel, minM);
   const nm = x => (x ? x.name : '—');
+  // owner 2026-12-10: every side can compare the season average OR the last N games / last season / all series (from the Hunbasket player page); only the season average has league ranks
+  const srcOf = side => sel.src?.[side] || { kind: 'season' };
+  const sideMap = (side, p, tid) => {
+    const { kind, n } = srcOf(side);
+    if (kind === 'season' || !p) return { map: p?.p || null, note: '', desc: 'idei átlagok' };
+    const pid = playerIdFor(store, lg, tid, p.name), page = pid ? store.playerPage(lg, pid) : null;
+    if (kind === 'last') { const m = lastGamesMap(page, n || 3); return { map: m, note: m ? `az utolsó ${m['M.']} meccs átlaga` : 'nincs meccsnapló-adat', desc: m ? `utolsó ${m['M.']} meccs` : 'nincs adat' }; }
+    const r = seasonRowMap(page, kind === 'seasonAll' ? 'summary' : 'regular', kind === 'prev' ? 1 : 0);
+    const lab = { seasonAll: 'idei átlagok (minden sorozat)', prev: 'előző szezon' }[kind];
+    return { map: r?.map || null, note: r ? `${r.label}${kind === 'seasonAll' ? ', minden sorozat együtt' : ', alapszakasz'}` : 'nincs adat erről a szezonról', desc: r ? lab : 'nincs adat' };
+  };
+  const SM = { home: sideMap('home', hp, homeId), away: sideMap('away', ap, awayId) };
+  const descText = SM.home.desc === SM.away.desc ? SM.home.desc : `${SM.home.desc} / ${SM.away.desc}`;
   const v = {
     title: { text: 'KULCSJÁTÉKOSOK', source: 'Fix felirat (a PSD-ben „Csapatok összevetése” állt)' },
     subtitle: {
-      runs: [{ text: nm(hp), color: GREEN }, { text: ' – ' }, { text: nm(ap), color: RED }, { text: ' – idei átlagok, via ' }, { text: site, color: sel.srcColor || SRC_COLOR }],
-      text: `${nm(hp)} – ${nm(ap)} – idei átlagok, via ${site}`,
-      source: 'Kiválasztott játékosok', note: !hp || !ap ? 'Az egyik csapathoz nincs játékosstatisztika az adatokban.' : undefined,
+      runs: [{ text: nm(hp), color: GREEN }, { text: ' – ' }, { text: nm(ap), color: RED }, { text: ` – ${descText}, via ` }, { text: site, color: sel.srcColor || SRC_COLOR }],
+      text: `${nm(hp)} – ${nm(ap)} – ${descText}, via ${site}`,
+      source: 'Kiválasztott játékosok', note: !hp || !ap ? 'Az egyik csapathoz nincs játékosstatisztika az adatokban.' : (!SM.home.map || !SM.away.map ? 'Az egyik játékosnak nincs adata a választott forráshoz (a mező hiányzik, nem pótoljuk).' : undefined),
     },
     'home.logo': logo(lg, homeId),
     'away.logo': logo(lg, awayId),
@@ -391,7 +404,7 @@ export function bindPlayerCompare(store, lg, homeId, awayId, sel = {}) {
   };
   for (const s of STAT_ROWS) {
     const col = PLAYER_COLS[s.key];
-    const h = hp ? num(hp.p[col]) : null, a = ap ? num(ap.p[col]) : null;
+    const h = SM.home.map ? num(SM.home.map[col]) : null, a = SM.away.map ? num(SM.away.map[col]) : null;
     const f = x => (x === null ? null : x.toFixed(1) + (s.pct ? '%' : ''));
     let hc = WHITE_TXT, ac = WHITE_TXT;
     if (h !== null && a !== null) {
@@ -399,16 +412,18 @@ export function bindPlayerCompare(store, lg, homeId, awayId, sel = {}) {
       hc = hb ? GREEN : RED; ac = ab ? GREEN : RED;
     }
     v[`label.${s.key}`] = { text: s.label, source: 'Sor felirata (átírható)' };
-    const fromHb = p => (p?.p.filledFromHunbasket?.includes(col) ? ' (Hunbasket – az Excelben nincs ilyen oszlop)' : '');
-    v[`home.${s.key}`] = field(f(h), `${nm(hp)} – ${s.label}${fromHb(hp)}`, { color: hc });
-    v[`away.${s.key}`] = field(f(a), `${nm(ap)} – ${s.label}${fromHb(ap)}`, { color: ac });
+    const fromHb = (p, side) => (srcOf(side).kind === 'season' && p?.p.filledFromHunbasket?.includes(col) ? ' (Hunbasket – az Excelben nincs ilyen oszlop)' : '');
+    const sn = side => (SM[side].note ? ` – ${SM[side].note}` : '');
+    v[`home.${s.key}`] = field(f(h), `${nm(hp)} – ${s.label}${fromHb(hp, 'home')}${sn('home')}`, { color: hc });
+    v[`away.${s.key}`] = field(f(a), `${nm(ap)} – ${s.label}${fromHb(ap, 'away')}${sn('away')}`, { color: ac });
     const hr = rankOf(hp?.p, col, s), ar = rankOf(ap?.p, col, s);
     const src = `Helyezés a liga ${pool.length} játékosa közül (min. ${minM} meccs${ATTEMPTS[s.key] ? ', min. 1 kísérlet/meccs' : ''}${s.lowerIsBetter ? '; kevesebb = jobb' : ''})`;
     const srcFor = p => (few(p) ? `Kevés meccs (${num(p?.['M.']) ?? 0} < ${minM}): a helyezés az összes ${poolAll.length} pályára lépett játékos között értendő${ATTEMPTS[s.key] ? ' (min. 1 kísérlet/meccs)' : ''}` : src);
     // a whole rank column can be switched off (owner 2026-11-28): nothing is drawn and no missing-data warning is raised for it
     const off = { text: '', visible: false, source: 'A helyezés-oszlop ki van kapcsolva' };
-    v[`home.rank.${s.key}`] = sel.ranks?.home === false ? { ...off } : field(hr === null ? null : `(${hr}.)`, srcFor(hp?.p));
-    v[`away.rank.${s.key}`] = sel.ranks?.away === false ? { ...off } : field(ar === null ? null : `(${ar}.)`, srcFor(ap?.p));
+    const noRank = { ...off, source: 'A helyezés csak az idei átlagnál értelmezett (a másik forrásnak nincs ligasorrendje)' };
+    v[`home.rank.${s.key}`] = srcOf('home').kind !== 'season' ? { ...noRank } : sel.ranks?.home === false ? { ...off } : field(hr === null ? null : `(${hr}.)`, srcFor(hp?.p));
+    v[`away.rank.${s.key}`] = srcOf('away').kind !== 'season' ? { ...noRank } : sel.ranks?.away === false ? { ...off } : field(ar === null ? null : `(${ar}.)`, srcFor(ap?.p));
   }
   return v;
 }
@@ -452,6 +467,21 @@ export function careerMap(page) {
   return { map: Object.fromEntries(PP_SEASON.map((c, i) => [c, tot.average[i]])), seasons };
 }
 
+/** Season label of the page's URL (…/jatekos/x2627/… → "2026/2027"), the season the page's own tables belong to. */
+export function pageSeason(page) {
+  const m = String(page?.url || '').match(/\/x(\d{2})(\d{2})\//);
+  return m ? `20${m[1]}/20${m[2]}` : null;
+}
+/** Averages of ONE season row of the career table ('regular' = regular season, 'summary' = all series together: regular + play-off + cup). `back` = 0 this season, 1 the season before… */
+export function seasonRowMap(page, table, back) {
+  const cur = pageSeason(page);
+  if (!cur) return null;
+  const y = +cur.slice(0, 4) - back, want = `${y}/${y + 1}`;
+  const row = (page?.career?.[table] || []).find(r => r.label === want);
+  if (!row) return null;
+  return { map: Object.fromEntries(PP_SEASON.map((c, i) => [c, row.average[i]])), label: want };
+}
+
 /** Name, the data columns (season / career / last N games) and the club logo come from the data; story, manual columns and photo are the operator's. */
 export function bindPlayerSpecial(store, lg, teamId, playerKey, tpl) {
   const P = pickPlayer(store, lg, teamId, playerKey);
@@ -465,34 +495,33 @@ export function bindPlayerSpecial(store, lg, teamId, playerKey, tpl) {
     subtitle: { text: '', source: 'Kézzel írandó (a sztori, 1–2 sor)' },
     logo: logo(lg, teamId),
   };
-  // one value map per data source
-  const maps = {}, heads = {};
-  if (P) {
-    maps.season = Object.fromEntries(Object.keys(P.p).map(k => [k, P.p[k]]));
-    const m = Math.round(num(P.p['M.']) ?? 0);
-    heads.season = m ? `${m} idei\nmeccs` : '';
-  }
+  // one value map per column (owner 2026-12-10: every column has its own source, and a "last N games" column its own N)
   const car = careerMap(page);
-  if (car) {
-    maps.career = car.map;
-    heads.career = car.seasons.length ? `Karrier\n${car.seasons[0].slice(0, 4)}–${car.seasons.at(-1).slice(5)}` : 'Karrier';
-  }
-  const last = lastGamesMap(page, cfg.lastN);
-  if (last) { maps.last = last; heads.last = `Utolsó ${last['M.']}\nmeccs`; }
+  const seasonMaps = { season: null, seasonAll: null, prev: null, prevAll: null };
+  if (P) seasonMaps.season = { map: Object.fromEntries(Object.keys(P.p).map(k => [k, P.p[k]])), label: seasonSrc, head: (() => { const m = Math.round(num(P.p['M.']) ?? 0); return m ? `${m} idei\nmeccs` : ''; })() };
+  const sr = (table, back) => { const r = seasonRowMap(page, table, back); return r ? { map: r.map, label: `Hunbasket játékosoldal – ${r.label}${table === 'summary' ? ' (minden sorozat együtt)' : ' (alapszakasz)'}`, head: `${r.label}${table === 'summary' ? '\nösszes' : ''}\n(${Math.round(num(r.map['M.']) ?? 0)} meccs)` } : null; };
+  seasonMaps.seasonAll = sr('summary', 0); seasonMaps.prev = sr('regular', 1); seasonMaps.prevAll = sr('summary', 1);
+  const colMap = k => {
+    const kind = cfg.colSrc[k - 1];
+    if (kind === 'manual') return null;
+    if (kind === 'career') return car ? { map: car.map, label: 'Hunbasket játékosoldal – karrier (alapszakasz)', head: car.seasons.length ? `Karrier\n${car.seasons[0].slice(0, 4)}–${car.seasons.at(-1).slice(5)}` : 'Karrier' } : null;
+    if (kind === 'last') { const n = cfg.colN[k - 1], m = lastGamesMap(page, n); return m ? { map: m, label: `Hunbasket játékosoldal – az utolsó ${m['M.']} meccs átlaga`, head: `Utolsó ${m['M.']}\nmeccs` } : null; }
+    return seasonMaps[kind] || null;
+  };
   const sample = tpl.elements.find(e => e.id === 'r0.c1');
   const rowSize = sample?.size || 96;
-  const labelOf = { season: seasonSrc, career: 'Hunbasket játékosoldal – karrier (alapszakasz)', last: `Hunbasket játékosoldal – az utolsó ${cfg.lastN} meccs átlaga` };
+  const colInfo = Array.from({ length: n }, (_, i) => colMap(i + 1));
   for (let k = 1; k <= n; k++) {
-    const kind = cfg.colSrc[k - 1];
-    v[`h${k}`] = kind !== 'manual' && heads[kind] ? { text: heads[kind], source: labelOf[kind] } : { text: '', source: kind === 'manual' ? manual : `Nincs ${kind === 'career' ? 'karrier' : 'meccsnapló'}-adat ehhez a játékoshoz (kézzel írható)` };
+    const kind = cfg.colSrc[k - 1], ci = colInfo[k - 1];
+    v[`h${k}`] = ci ? { text: ci.head, source: ci.label } : { text: '', source: kind === 'manual' ? manual : 'Nincs adat ehhez a forráshoz ehhez a játékoshoz (kézzel írható)' };
   }
   cfg.rows.forEach((key, i) => {
     const r = PS_STATS[key];
     v[`r${i}.label`] = { text: r.label, source: 'Sor felirata (átírható)' };
     for (let k = 1; k <= n; k++) {
-      const id = `r${i}.c${k}`, kind = cfg.colSrc[k - 1], mp = kind === 'manual' ? null : maps[kind];
+      const id = `r${i}.c${k}`, kind = cfg.colSrc[k - 1], ci = colInfo[k - 1], mp = ci?.map;
       if (!mp) { v[id] = { text: '', source: kind === 'manual' ? manual : 'Nincs adat ehhez a forráshoz' }; continue; }
-      const x = num(mp[r.col]), src = labelOf[kind];
+      const x = num(mp[r.col]), src = ci.label;
       if (r.made) {
         const ms = num(mp[r.made]), at = num(mp[r.att]);
         if (ms !== null && at !== null) {
