@@ -313,6 +313,7 @@ export const PLAYER_COLS = { ppg: 'P.', fg2_pct: '2P %', fg3_pct: '3P %', ft_pct
 const ATTEMPTS = { fg2_pct: '2P K', fg3_pct: '3P K', ft_pct: 'BT K' }; // a percentage counts in the ranking from 1 attempt / game
 
 /** Default height (px) of an uploaded key-players photo: it stands on the panel's bottom edge; resizable in the layout editor. */
+const RANK_SIZE = 74.6667; // size of a rank text (templates.js `common`)
 export const UPLOAD_PHOTO_H = 900;
 /** Widest an uploaded key-players photo may be by default (px): about one half of the panel, so an ordinary landscape photo on one side can no longer cover the other side's photo (2026-11-28). */
 export const UPLOAD_PHOTO_W = 600;
@@ -389,17 +390,17 @@ export function bindPlayerCompare(store, lg, homeId, awayId, sel = {}) {
     const pid = p ? playerIdFor(store, lg, tid, p.name) : null;
     if (pid && sel.photoIds?.has(pid)) v[`${side}.logo`] = { src: `photo/${pid}`, source: 'Hunbasket fotó (' + p.name + ')', geom: photoGeom };
   }
-  // ranking: among the league's players with enough games; a player with fewer games is ranked among ALL players who played (flagged in the source note)
-  const poolAll = [];
-  for (const id of Object.keys(store.league(lg).players)) for (const x of playerOptions(store, lg, id)) if ((num(x.p['M.']) ?? 0) >= 1) poolAll.push(x.p);
+  // ranking: among the league's players with enough games (and, for a shooting percentage, at least 1 attempt / game of that shot)
   const few = p => (num(p?.['M.']) ?? 0) < minM;
-  const rankOf = (p, col, s) => {
+  // owner 2026-12-11: a player BELOW EITHER MINIMUM (games or shots) has no official rank; `hypo` computes the place the value would take among the qualified players
+  const rankOf = (p, col, s, hypo = false) => {
     if (!p || num(p[col]) === null) return null;
     const val = num(p[col]);
     if ((num(p['M.']) ?? 0) < 1) return null; // did not play: nothing to rank
-    if (ATTEMPTS[s.key] && (num(p[ATTEMPTS[s.key]]) ?? 0) < 1) return null;
-    const base = few(p) ? poolAll : pool;
-    const rivals = base.filter(q => num(q[col]) !== null && (!ATTEMPTS[s.key] || (num(q[ATTEMPTS[s.key]]) ?? 0) >= 1));
+    const att = ATTEMPTS[s.key] ? num(p[ATTEMPTS[s.key]]) ?? 0 : 1;
+    if (att <= 0) return null; // no attempt at all: nothing to compare
+    if (!hypo && (att < 1 || few(p))) return null;
+    const rivals = pool.filter(q => num(q[col]) !== null && (!ATTEMPTS[s.key] || (num(q[ATTEMPTS[s.key]]) ?? 0) >= 1));
     return 1 + rivals.filter(q => (s.lowerIsBetter ? num(q[col]) < val : num(q[col]) > val)).length;
   };
   for (const s of STAT_ROWS) {
@@ -418,12 +419,21 @@ export function bindPlayerCompare(store, lg, homeId, awayId, sel = {}) {
     v[`away.${s.key}`] = field(f(a), `${nm(ap)} – ${s.label}${fromHb(ap, 'away')}${sn('away')}`, { color: ac });
     const hr = rankOf(hp?.p, col, s), ar = rankOf(ap?.p, col, s);
     const src = `Helyezés a liga ${pool.length} játékosa közül (min. ${minM} meccs${ATTEMPTS[s.key] ? ', min. 1 kísérlet/meccs' : ''}${s.lowerIsBetter ? '; kevesebb = jobb' : ''})`;
-    const srcFor = p => (few(p) ? `Kevés meccs (${num(p?.['M.']) ?? 0} < ${minM}): a helyezés az összes ${poolAll.length} pályára lépett játékos között értendő${ATTEMPTS[s.key] ? ' (min. 1 kísérlet/meccs)' : ''}` : src);
+    const srcFor = () => src;
     // a whole rank column can be switched off (owner 2026-11-28): nothing is drawn and no missing-data warning is raised for it
     const off = { text: '', visible: false, source: 'A helyezés-oszlop ki van kapcsolva' };
+    // below a minimum: the dash stays where the official rank would be, the rank the value would have among the qualified players sits next to it in smaller type (like the % after made / attempted elsewhere)
+    const rankField = (r, p, s) => {
+      if (r !== null) return field(`(${r}.)`, src);
+      const hr = rankOf(p, PLAYER_COLS[s.key], s, true);
+      if (hr === null) return field(null, src);
+      const small = 40, t = `(${hr}.)`; // owner 2026-12-11: a space and a * in normal size follow it and mark the would-be rank
+      const why = [few(p) ? `kevés meccs (${num(p?.['M.']) ?? 0} < ${minM})` : '', ATTEMPTS[s.key] && (num(p?.[ATTEMPTS[s.key]]) ?? 0) < 1 ? 'kevesebb mint 1 kísérlet/meccs' : ''].filter(Boolean).join(' és ');
+      return { text: `– ${t} *`, runs: [{ text: '– ' }, { text: t, size: small, dy: -(RANK_SIZE - small) * 0.365 }, { text: ' *' }], source: `Kevés meccs / dobás alatt (${why}): nincs hivatalos helyezés; kisebb betűvel az a hely, ahol az értéke a feltételeket teljesítők között állna` };
+    };
     const noRank = { ...off, source: 'A helyezés csak az idei átlagnál értelmezett (a másik forrásnak nincs ligasorrendje)' };
-    v[`home.rank.${s.key}`] = srcOf('home').kind !== 'season' ? { ...noRank } : sel.ranks?.home === false ? { ...off } : field(hr === null ? null : `(${hr}.)`, srcFor(hp?.p));
-    v[`away.rank.${s.key}`] = srcOf('away').kind !== 'season' ? { ...noRank } : sel.ranks?.away === false ? { ...off } : field(ar === null ? null : `(${ar}.)`, srcFor(ap?.p));
+    v[`home.rank.${s.key}`] = srcOf('home').kind !== 'season' ? { ...noRank } : sel.ranks?.home === false ? { ...off } : rankField(hr, hp?.p, s);
+    v[`away.rank.${s.key}`] = srcOf('away').kind !== 'season' ? { ...noRank } : sel.ranks?.away === false ? { ...off } : rankField(ar, ap?.p, s);
   }
   return v;
 }

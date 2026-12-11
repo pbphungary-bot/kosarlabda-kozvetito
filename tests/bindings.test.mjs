@@ -603,3 +603,19 @@ test('key players (owner 2026-12-10): a side can compare the last N games; value
   } else assert.ok(v['home.ppg'].missing, 'no game log: flagged, never invented');
   assert.ok(page?.gamelog?.length, 'the fixture has a game log for the default home player (otherwise this test proves nothing)');
 });
+
+test('key players (owner 2026-12-11): a percentage under 1 attempt / game shows its would-be rank in smaller type; a qualified one shows a plain rank; nothing is invented without attempts', async () => {
+  const store = await loadStore();
+  const { playerOptions } = await import('../graphics/js/binders.js');
+  let small = 0, plain = 0, none = 0;
+  for (const id of Object.keys(store.league('men').players)) {
+    for (const o of playerOptions(store, 'men', id)) {
+      if ((Number(o.p['M.']) || 0) < 6) continue;
+      const k = Number(o.p['3P K']) || 0, v = bindPlayerCompare(store, 'men', id, id, { home: o.key }), r = v['home.rank.fg3_pct'];
+      if (k >= 1) { assert.match(r.text, /^\(\d+\.\)$/); assert.ok(!r.runs, 'qualified: plain rank'); plain++; }
+      else if (k > 0) { assert.match(r.text, /^– \(\d+\.\) \*$/); assert.equal(r.runs[1].size, 40, 'would-be rank in smaller type next to the dash'); assert.ok(!r.runs[2].size, 'the star is normal size'); small++; }
+      else { assert.ok(r.missing || !r.text, 'no attempts: no rank'); none++; }
+    }
+  }
+  assert.ok(plain > 0 && small > 0, `fixture covers both cases (plain ${plain}, small ${small}, none ${none})`);
+});
