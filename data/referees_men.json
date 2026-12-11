@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun",
  "season": "x2627",
- "updated_at": "2026-12-10T09:49:37.416643+00:00",
+ "updated_at": "2026-12-11T02:56:31.661833+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134743": {
    "home": "Falco-Vulcano Energia KC Szombathely",
@@ -933,8 +933,12 @@
    "home": "Falco-Vulcano Energia KC Szombathely",
    "away": "NHSZ-Szolnoki Olajbányász",
    "venue": "Arena Savaria",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Földházi Tamás Péter",
+    "Makrai Márton",
+    "Minár László Balázs"
+   ],
+   "controller": "Dr. Gincsai János Péter"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134913": {
    "home": "Kometa-KVGY Kaposvári KK",
@@ -951,8 +955,12 @@
    "home": "Atomerőmű SE",
    "away": "OSE Lions",
    "venue": "ASE Sportcsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Praksch Péter Árpád",
+    "Dr. Popgyákunik Balázs",
+    "Nagy Bence László"
+   ],
+   "controller": "Reisz Péter"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134917": {
    "home": "Endo Plus Service-Honvéd",

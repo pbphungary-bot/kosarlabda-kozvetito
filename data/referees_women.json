@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun",
  "season": "x2627",
- "updated_at": "2026-12-10T09:49:37.416643+00:00",
+ "updated_at": "2026-12-11T02:56:31.661833+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135471": {
    "home": "KSC Szekszárd",
@@ -627,7 +627,7 @@
    "venue": "DVTK Multifunkciós Sportcsarnok Centerpálya",
    "referees": [
     "Goda László",
-    "Gruber Nikolett Lilla",
+    "Jakab László Imre",
     "Nepp László Oszkár"
    ],
    "controller": "Szabó Anita"
@@ -661,7 +661,7 @@
    "referees": [
     "Rózsavölgyi Alexandra",
     "Rácz Zsolt Róbert",
-    "Jakab László Imre"
+    "Dr. Németh Patrik"
    ],
    "controller": "Balogh László György"
   },
@@ -676,8 +676,12 @@
    "home": "KSC Szekszárd",
    "away": "DVTK HUNTHERM",
    "venue": "Szekszárdi Szabadidőközpont",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Györfy Rúben",
+    "Söjtöry Tamás Ferenc",
+    "Téczely Roland Balázs"
+   ],
+   "controller": "Dernei Gábor"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135621": {
    "home": "VBW CEKK Cegléd",
@@ -705,8 +709,12 @@
    "home": "ETO Basket",
    "away": "Csata TKK",
    "venue": "Olimpiai Sport Park",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Gruber Nikolett Lilla",
+    "Jankovics Viktor Zsolt",
+    "Nepp László Oszkár"
+   ],
+   "controller": "Herczeg Ágoston"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135627": {
    "home": "NKA Universitas Pécs",
