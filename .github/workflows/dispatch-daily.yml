@@ -1,0 +1,30 @@
+name: Dispatch daily jobs
+# GitHub starts the once-a-day morning workflows 10-15 h late (2026-12-11, docs/data.md). This frequent job (odd minutes, on time in
+# practice) starts every daily workflow whose slot is more than an hour past without a successful run. Fully automatic; a manual
+# start with dry_run only prints what it would do.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only print what would be started'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '11,41 * * * *'
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: dispatch-daily
+  cancel-in-progress: false
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the daily jobs that are late
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 scripts/dispatch_daily.py ${{ inputs.dry_run && '--dry-run' || '' }}
