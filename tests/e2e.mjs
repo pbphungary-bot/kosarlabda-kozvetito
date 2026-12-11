@@ -1692,7 +1692,7 @@ try {
     const rows = () => ap.$$eval('#opts [data-side="home"][data-code]', r => r.map(e => e.dataset.code));
     const before = await rows(); assert.ok(before.length >= 2);
     await ap.locator('#opts [data-side="home"][data-code] .stDown').first().click();
-    await ap.waitForFunction(() => /Elküldve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
+    await ap.waitForFunction(() => /Mentve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
     const after = await rows(); assert.equal(after[0], before[1]); assert.equal(after[1], before[0], 'the first card moved down one place');
     const ov = await kctx.newPage(); await ov.goto(`${URL}/graphics/overlay.html?game=whun_135588&show=livestart`);
     await ov.waitForFunction(() => window.__overlay.drawn().startsWith('livestart|'), null, { timeout: 30000 });
@@ -1710,7 +1710,7 @@ try {
     await ap.click('.onairBtn[data-g="livestart"]'); await ap.waitForSelector('#opts .stBigger');
     assert.equal(await ap.isChecked('#kOutlineOn'), false, 'changing the court outline did not change the card version'); assert.equal(await ap.inputValue('#kOutlineHex'), '#ffffff');
     await ap.click('#opts .stBigger'); await ap.click('#opts .stBigger'); assert.equal(await ap.textContent('#stSizeOut'), '120%', 'two clicks of "Nagyobb" = +20 % for all photos');
-    await ap.check('#kOutlineOn'); await ap.waitForFunction(() => /Elküldve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
+    await ap.check('#kOutlineOn'); await ap.waitForFunction(() => /Mentve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
     await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135588', { cache: 'no-store' })).json(); return j.state.startPhotoScale === 120 && j.state.startOutlineOn === true; }, null, { timeout: 15000 });
   });
   await check('Builder: a link per live graphic always shows its own graphic, whatever the builder has on air', async () => {
@@ -1920,7 +1920,7 @@ try {
     await ap.fill('#game', 'hun_134875'); await ap.dispatchEvent('#game', 'change'); await ap.waitForSelector('.onairBtn[data-g="liveteam"]:not([disabled])');
     await ap.click('.onairBtn[data-g="liveteam"]'); await ap.waitForSelector('.tStat');
     await ap.evaluate(() => { const e = document.querySelector('.tStat[value="tov"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); });
-    await ap.waitForFunction(() => /Elküldve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
+    await ap.waitForFunction(() => /Mentve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
     await new Promise(r => setTimeout(r, 900)); assert.equal((await cfg()).defaults.teamStats.join(), 'fg2,oreb', 'a tick inside a game does not change the default');
     // a commentator opens ANOTHER game: it starts with the owner's ticks; the overlay of a never-touched game draws them too
     const ccx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1500 } })); // a commentator's own browser: no admin key
@@ -1932,7 +1932,7 @@ try {
     assert.equal(await ov.evaluate(() => window.__overlay.keys()), 'fg2,oreb', 'the overlay of a game nobody touched draws the owner\'s rows');
     // the commentator changes it: saved for that game only; a later change of the owner does not touch it
     await cp.evaluate(() => { const e = document.querySelector('.tStat[value="blk"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); });
-    await cp.waitForFunction(() => /Elküldve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
+    await cp.waitForFunction(() => /Mentve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
     assert.equal((await cfg()).defaults.teamStats.join(), 'fg2,oreb', 'a commentator never changes the default');
     await ov.waitForFunction(() => window.__overlay.keys() === 'fg2,oreb,blk', null, { timeout: 15000 }); // and that game's overlay follows the commentator
     await ap.evaluate(() => { const e = document.querySelector('.dTeam[value="stl"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); });

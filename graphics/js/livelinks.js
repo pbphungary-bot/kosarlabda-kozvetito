@@ -50,9 +50,9 @@ function onAirHtml() {
   const has = !!gameCode($('game').value), list = shown();
   $('onair').style.setProperty('--n', list.length);
   $('onair').innerHTML = list.map(([k, v], i) => { const url = has ? catUrl(k) : '';
-    return `<div class="lc-col ${S.graphic === k ? 'sel' : ''}" data-g="${k}"><button type="button" class="onairBtn pick" data-g="${k}" aria-pressed="${S.graphic === k}" ${has ? '' : 'disabled'} title="Gyorsbillentyű: ${i + 1}"><span class="num">${i + 1}</span><span>${esc(v)}</span></button>
+    return `<div class="lc-col ${S.graphic === k ? 'sel' : ''}" data-g="${k}"><button type="button" class="onairBtn pick ${S.graphic === k ? 'primary' : ''}" data-g="${k}" aria-pressed="${S.graphic === k}" ${has ? '' : 'disabled'} title="Gyorsbillentyű: ${i + 1}"><span class="num">${i + 1}</span><span>${esc(v)}</span></button>
       <input class="catLink" data-g="${k}" readonly value="${esc(url ? maskUrl(url) : 'Adj meg egy meccs-linket vagy kódot.')}" aria-label="${esc(v)} – saját link"><button type="button" class="catCopy ${copiedG === k ? 'done' : ''}" data-g="${k}" ${url ? '' : 'disabled'}>${copiedG === k ? 'Másolva ✓' : 'Link másolása'}</button></div>`; }).join('');
-  $('offBtn').disabled = !has; $('offBtn').classList.toggle('on', S.graphic === 'off');
+  $('offBtn').disabled = !has; $('offBtn').classList.toggle('on', S.graphic === 'off'); $('offBtn').classList.toggle('primary', S.graphic === 'off'); // 'primary' marks the one on air (the e2e checks and the old page used it)
 }
 /** The look of the team comparison boxes: ONE global setting on the server, shown only to the owner (admin link). */
 const lookSelect = id => `<select id="${id}">${Object.entries(TEAM_LOOK_LABELS).map(([k, l]) => `<option value="${k}" ${S.teamLook === k ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
