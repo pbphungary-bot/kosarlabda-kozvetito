@@ -313,6 +313,7 @@ export const PLAYER_COLS = { ppg: 'P.', fg2_pct: '2P %', fg3_pct: '3P %', ft_pct
 const ATTEMPTS = { fg2_pct: '2P K', fg3_pct: '3P K', ft_pct: 'BT K' }; // a percentage counts in the ranking from 1 attempt / game
 
 /** Default height (px) of an uploaded key-players photo: it stands on the panel's bottom edge; resizable in the layout editor. */
+const RANK_SIZE = 74.6667; // size of a rank text (templates.js `common`)
 export const UPLOAD_PHOTO_H = 900;
 /** Widest an uploaded key-players photo may be by default (px): about one half of the panel, so an ordinary landscape photo on one side can no longer cover the other side's photo (2026-11-28). */
 export const UPLOAD_PHOTO_W = 600;
@@ -393,11 +394,14 @@ export function bindPlayerCompare(store, lg, homeId, awayId, sel = {}) {
   const poolAll = [];
   for (const id of Object.keys(store.league(lg).players)) for (const x of playerOptions(store, lg, id)) if ((num(x.p['M.']) ?? 0) >= 1) poolAll.push(x.p);
   const few = p => (num(p?.['M.']) ?? 0) < minM;
-  const rankOf = (p, col, s) => {
+  // hypo (owner 2026-12-11): a shooting percentage under 1 attempt / game is not ranked, but its rank AMONG THE QUALIFIED players can be shown in smaller type
+  const rankOf = (p, col, s, hypo = false) => {
     if (!p || num(p[col]) === null) return null;
     const val = num(p[col]);
     if ((num(p['M.']) ?? 0) < 1) return null; // did not play: nothing to rank
-    if (ATTEMPTS[s.key] && (num(p[ATTEMPTS[s.key]]) ?? 0) < 1) return null;
+    const att = ATTEMPTS[s.key] ? num(p[ATTEMPTS[s.key]]) ?? 0 : 1;
+    if (att < 1 && !hypo) return null;
+    if (att <= 0) return null; // no attempt at all: nothing to compare
     const base = few(p) ? poolAll : pool;
     const rivals = base.filter(q => num(q[col]) !== null && (!ATTEMPTS[s.key] || (num(q[ATTEMPTS[s.key]]) ?? 0) >= 1));
     return 1 + rivals.filter(q => (s.lowerIsBetter ? num(q[col]) < val : num(q[col]) > val)).length;
@@ -418,12 +422,22 @@ export function bindPlayerCompare(store, lg, homeId, awayId, sel = {}) {
     v[`away.${s.key}`] = field(f(a), `${nm(ap)} – ${s.label}${fromHb(ap, 'away')}${sn('away')}`, { color: ac });
     const hr = rankOf(hp?.p, col, s), ar = rankOf(ap?.p, col, s);
     const src = `Helyezés a liga ${pool.length} játékosa közül (min. ${minM} meccs${ATTEMPTS[s.key] ? ', min. 1 kísérlet/meccs' : ''}${s.lowerIsBetter ? '; kevesebb = jobb' : ''})`;
+    // owner 2026-12-11: a * marks the ranks that follow a special rule – every shooting percentage (min. 1 attempt / game of that shot) and every player below the games minimum (ranked among all who played)
+    const star = p => (few(p) ? '*' : '');
     const srcFor = p => (few(p) ? `Kevés meccs (${num(p?.['M.']) ?? 0} < ${minM}): a helyezés az összes ${poolAll.length} pályára lépett játékos között értendő${ATTEMPTS[s.key] ? ' (min. 1 kísérlet/meccs)' : ''}` : src);
     // a whole rank column can be switched off (owner 2026-11-28): nothing is drawn and no missing-data warning is raised for it
     const off = { text: '', visible: false, source: 'A helyezés-oszlop ki van kapcsolva' };
+    // no rank for a percentage under 1 attempt / game: the rank it would have among the qualified players, smaller and in brackets (like the % after made / attempted elsewhere)
+    const rankField = (r, p, s, side) => {
+      if (r !== null) return field(`(${r}.)${star(p)}`, srcFor(p));
+      const hr = ATTEMPTS[s.key] ? rankOf(p, PLAYER_COLS[s.key], s, true) : null;
+      if (hr === null) return field(null, srcFor(p));
+      const small = 40, t = `(${hr}.)`;
+      return { text: t, runs: [{ text: t, size: small, dy: -(RANK_SIZE - small) * 0.365 }], source: `Kevesebb mint 1 kísérlet/meccs: nincs hivatalos helyezés; kisebb betűvel az a hely, ahol a(z) ${s.label} értéke a kellő számú dobást vállalók között állna` };
+    };
     const noRank = { ...off, source: 'A helyezés csak az idei átlagnál értelmezett (a másik forrásnak nincs ligasorrendje)' };
-    v[`home.rank.${s.key}`] = srcOf('home').kind !== 'season' ? { ...noRank } : sel.ranks?.home === false ? { ...off } : field(hr === null ? null : `(${hr}.)`, srcFor(hp?.p));
-    v[`away.rank.${s.key}`] = srcOf('away').kind !== 'season' ? { ...noRank } : sel.ranks?.away === false ? { ...off } : field(ar === null ? null : `(${ar}.)`, srcFor(ap?.p));
+    v[`home.rank.${s.key}`] = srcOf('home').kind !== 'season' ? { ...noRank } : sel.ranks?.home === false ? { ...off } : rankField(hr, hp?.p, s, 'home');
+    v[`away.rank.${s.key}`] = srcOf('away').kind !== 'season' ? { ...noRank } : sel.ranks?.away === false ? { ...off } : rankField(ar, ap?.p, s, 'away');
   }
   return v;
 }
