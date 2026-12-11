@@ -6,6 +6,7 @@ node_modules/
 .playwright-mcp/
 .live-server.json
 .live-state.json*
+.live-scoreboard.json*
 .live-server.log
 .live-config.json*
 data/.alumni_roster_*.json

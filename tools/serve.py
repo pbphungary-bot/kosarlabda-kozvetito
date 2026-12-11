@@ -184,6 +184,40 @@ def set_state(game, state):
         return dict(_state[game])
 
 
+# The self-controlled / mixed scoreboard (owner 2026-12-11, graphics/scoreboard.html): one state per game, changed by PATCHES (a control click touches only its own keys),
+# the clock and shot clock are stamped with THIS machine's time so every browser (control page, OBS) counts from the same moment.
+SB_FILE = os.environ.get('LIVE_SCOREBOARD_FILE', '.live-scoreboard.json')
+SB_KEYS = ('src', 'score', 'fouls', 'timeouts', 'period', 'names', 'clock', 'shot', 'opts')
+_sb = {}
+_sblock = threading.Lock()
+try: _sb = json.load(open(SB_FILE, encoding='utf-8'))
+except Exception: _sb = {}
+
+def get_sb(game):
+    """{'rev': n, 'now': server time, 'state': {...}} of a game's scoreboard (rev 0 = never touched)."""
+    with _sblock: e = _sb.get(game) or {'rev': 0, 'state': {}}
+    return {'rev': e['rev'], 'now': time.time(), 'state': e['state']}
+
+def patch_sb(game, patch):
+    """Merge a patch (only the known top-level keys, each replaced as a whole) and stamp the clock keys with the server time."""
+    now = time.time()
+    with _sblock:
+        e = _sb.get(game) or {'rev': 0, 'state': {}}
+        for k in SB_KEYS:
+            if k not in patch: continue
+            v = patch[k]
+            if k in ('clock', 'shot') and isinstance(v, dict): v = dict(v, at=now)
+            e['state'][k] = v
+        e['rev'] += 1
+        _sb[game] = e
+        while len(_sb) > 300: _sb.pop(next(iter(_sb)))
+        try:
+            tmp = SB_FILE + '.tmp'
+            json.dump(_sb, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False); os.replace(tmp, SB_FILE)
+        except Exception: pass
+    return get_sb(game)
+
+
 def fetch_feed(game, kind):
     """The feed text of one game (cached; one upstream request at a time per game and kind). Returns (body, gz, stale)."""
     key = (game, kind)
@@ -224,6 +258,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         u = urllib.parse.urlparse(self.path)
         if u.path == '/mkosz': return self._mkosz(u)
         if u.path == '/live-state': return self._state_get(u)
+        if u.path == '/scoreboard-state': return self._sb_get(u)
         if u.path == '/live-config': return self._config_get(u)
         if u.path == '/live-version': return self._version_get(u)
         if u.path == '/stat': return self._stat(u)
@@ -239,6 +274,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         u = urllib.parse.urlparse(self.path)
         if u.path == '/live-config': return self._config_post(u)
         if u.path == '/live-update': return self._update_post(u)
+        if u.path == '/scoreboard-state': return self._sb_post(u)
         if u.path != '/live-state': return self._reply(404, b'not found')
         q = urllib.parse.parse_qs(u.query); game = (q.get('game') or [''])[0]
         if TOKEN and (q.get('token') or [''])[0] != TOKEN: return self._reply(403, b'token missing or wrong')
@@ -257,6 +293,22 @@ class H(http.server.SimpleHTTPRequestHandler):
         if TOKEN and (q.get('token') or [''])[0] != TOKEN: return self._reply(403, b'token missing or wrong')
         if not GAME.match(game): return self._reply(400, b'bad request')
         self._reply(200, json.dumps(get_state(game), ensure_ascii=False).encode('utf-8'), ctype='application/json; charset=utf-8')
+    def _sb_get(self, u):
+        q = urllib.parse.parse_qs(u.query); game = (q.get('game') or [''])[0]
+        if TOKEN and (q.get('token') or [''])[0] != TOKEN: return self._reply(403, b'token missing or wrong')
+        if not GAME.match(game): return self._reply(400, b'bad request')
+        self._reply(200, json.dumps(get_sb(game), ensure_ascii=False).encode('utf-8'), ctype='application/json; charset=utf-8')
+    def _sb_post(self, u):
+        q = urllib.parse.parse_qs(u.query); game = (q.get('game') or [''])[0]
+        if TOKEN and (q.get('token') or [''])[0] != TOKEN: return self._reply(403, b'token missing or wrong')
+        if not GAME.match(game): return self._reply(400, b'bad request')
+        try:
+            n = int(self.headers.get('Content-Length') or 0)
+            if n <= 0 or n > 4096: return self._reply(400, b'bad size')
+            patch = json.loads(self.rfile.read(n).decode('utf-8')).get('patch')
+            if not isinstance(patch, dict): return self._reply(400, b'bad patch')
+        except Exception: return self._reply(400, b'bad json')
+        self._reply(200, json.dumps(patch_sb(game, patch), ensure_ascii=False).encode('utf-8'), ctype='application/json; charset=utf-8')
     def _version_get(self, u):
         # /live-version[?token=..] : which code runs here (short commit, date), whether a newer one exists, and whether the launcher restarts the server by itself
         q = urllib.parse.parse_qs(u.query)

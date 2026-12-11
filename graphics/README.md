@@ -365,3 +365,7 @@ A tulajdonos ezen a napon az első hat mellé lezárta (LOCKED) ezeket is: **Ker
 - **Középvonal-szabály (mindenhol):** egy sor szövegei közös középvonalon állnak akkor is, ha a betűméretük különböző; a kézzel beállított betűméret a szöveget a középvonal megtartásával mozgatja.
 - **Forma:** külföldi ellenfélnél a sorozat logója jelenik meg, rajta a csapat neve (ahogy korábban a név).
 - **Edzői nyilatkozat:** a férfi BB1-előzetesek felismerése javult (a cím két csapatnevéből is megtalálja a klubokat); a hírgyűjtő továbbra is 15 percenként fut.
+
+
+## Eredményjelző (saját, `graphics/scoreboard.html`)
+A Hunbasket kis eredményjelzőjének mása, külön oldalon. **Mit kapcsolhatsz automatikusra / kézire** (tételenként): pontszám, negyed, csapathibák, időkérések. Kézi módban: pont beírva vagy +1 +2 +3 / −1 −2 −3 gombokkal, csapathiba ±, időkérés, negyed (1ST–4TH, majd OT1, OT2, OT3…), visszaszámláló óra (percre-másodpercre beállítható, indítás / megállítás, ±1 mp) és támadóidő (24 / 14). Az óra és a támadóidő mindig kézi (a netcasting adatfolyam nem ad futó órát). A csapatok megjelenhetnek **logóval + rövid névvel**, **csak névvel** vagy **csak logóval**. A felirat a sáv alatt alapból „Az MTVA hozzájárulásával”, átírható. Az állapot a központi gépen van, így bárhonnan vezérelhető; az OBS-be a lap tetején lévő **OBS link** kerül (böngésző-forrás, 1920×1080, átlátszó). A központi gépet újra kell indítani (vagy *Frissítés most*), hogy az új szerverkódot megkapja.

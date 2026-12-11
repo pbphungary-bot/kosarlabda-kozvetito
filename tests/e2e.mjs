@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
 const out = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : path.join(ROOT, 'tests/output/e2e');
 mkdirSync(out, { recursive: true });
 const port = 8890 + Math.floor(Math.random() * 100);
-const server = spawn('python3', [path.join(ROOT, 'tools/serve.py'), String(port)], { stdio: 'ignore', env: { ...process.env, LIVE_STATE_FILE: path.join(os.tmpdir(), `nbia-live-state-${process.pid}.json`), LIVE_CONFIG_FILE: path.join(os.tmpdir(), `nbia-live-config-${process.pid}.json`), LIVE_ADMIN_KEY: 'e2e-admin-key', LIVE_NO_GIT_FETCH: '1', LIVE_UPDATE_DRYRUN: '1' } }); // the builder's on-air choices go to a temp file, never to the real one
+const server = spawn('python3', [path.join(ROOT, 'tools/serve.py'), String(port)], { stdio: 'ignore', env: { ...process.env, LIVE_STATE_FILE: path.join(os.tmpdir(), `nbia-live-state-${process.pid}.json`), LIVE_CONFIG_FILE: path.join(os.tmpdir(), `nbia-live-config-${process.pid}.json`), LIVE_SCOREBOARD_FILE: path.join(os.tmpdir(), `nbia-live-scoreboard-${process.pid}.json`), LIVE_ADMIN_KEY: 'e2e-admin-key', LIVE_NO_GIT_FETCH: '1', LIVE_UPDATE_DRYRUN: '1' } }); // the builder's on-air choices go to a temp file, never to the real one
 for (let i = 0; i < 60; i++) { try { await (await fetch(`http://127.0.0.1:${port}/`, { headers: { connection: 'close' } })).arrayBuffer(); break; } catch { await new Promise(r => setTimeout(r, 100)); } } // wait until the server answers
 const URL = `http://127.0.0.1:${port}`;
 
@@ -3087,6 +3087,35 @@ try {
     await page.fill('.tbDim[data-k="row"]', ''); await page.dispatchEvent('.tbDim[data-k="row"]', 'change');
     await page.fill('.tbDim[data-k="colW"]', ''); await page.dispatchEvent('.tbDim[data-k="colW"]', 'change');
     await page.waitForFunction(b => { const p = window.__studio.report().boxes.panel; return Math.abs(p[3] - b[3]) < 1 && Math.abs(p[2] - b[2]) < 1; }, b0);
+  });
+
+  await check('Own scoreboard (scoreboard.html): automatic from the feed, items switched to manual by the buttons, clock counts, OBS page shows the same state (owner 2026-12-11)', async () => {
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
+    const bctx = await hermetic(await browser.newContext({ viewport: { width: 1400, height: 1500 } }));
+    await bctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const bp = await bctx.newPage(); await bp.goto(`${URL}/graphics/scoreboard.html?game=whun_135563`);
+    await bp.waitForFunction(() => document.body.dataset.ready === '1' && window.__scoreboard.S.feed, null, { timeout: 30000 });
+    const auto = await bp.evaluate(() => window.__scoreboard.view());
+    assert.ok(/^\d+$/.test(auto.home.score) && /^\d+$/.test(auto.away.score), 'automatic: the score comes from the feed ' + JSON.stringify(auto.home));
+    await bp.click('.team[data-side=home] [data-d="3"]');
+    const v1 = await bp.evaluate(() => window.__scoreboard.view());
+    assert.equal(Number(v1.home.score), Number(auto.home.score) + 3, 'a +3 on an automatic score switches that item to manual, starting from the feed score');
+    assert.equal(await bp.evaluate(() => window.__scoreboard.S.state.src.fouls), 'auto', 'the other items stay automatic');
+    await bp.click('.team[data-side=away] .fPlus'); await bp.click('.team[data-side=away] .fPlus');
+    assert.equal(await bp.evaluate(() => window.__scoreboard.view().away.fouls), (auto.away.fouls || 0) + 2);
+    await bp.fill('#cm', '9'); await bp.fill('#cs', '25'); await bp.click('#setClock');
+    assert.equal(await bp.evaluate(() => window.__scoreboard.view().clockText), '9:25');
+    await bp.click('#toggle'); await bp.waitForTimeout(2200); await bp.click('#toggle');
+    const t = await bp.evaluate(() => window.__scoreboard.view().clockText); assert.ok(['9:22', '9:23', '9:24'].includes(t), 'the clock counted down: ' + t);
+    await bp.click('#s14'); assert.equal(await bp.evaluate(() => window.__scoreboard.view().shotText), '14');
+    await bp.click('#periods button[data-p="6"]');
+    assert.equal(await bp.evaluate(() => window.__scoreboard.view().periodText), 'OT2'); assert.equal(await bp.evaluate(() => window.__scoreboard.view().clockText), '5:00');
+    const op = await bctx.newPage(); await op.goto(`${URL}/graphics/scoreboard-overlay.html?game=whun_135563`);
+    await op.waitForFunction(() => document.body.dataset.ready === '1' && window.__scoreboard.view().periodText === 'OT2', null, { timeout: 15000 });
+    assert.equal(await op.evaluate(() => window.__scoreboard.view().home.score), v1.home.score, 'the OBS page shows the saved manual score');
+    const lit = await op.evaluate(() => { const d = document.getElementById('c').getContext('2d').getImageData(1600, 982, 1, 1).data; return d[3]; });
+    assert.ok(lit > 200, 'the bar is drawn at its place');
+    await bctx.close();
   });
 
 } finally {
