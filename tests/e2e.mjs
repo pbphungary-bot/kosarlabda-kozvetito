@@ -64,6 +64,8 @@ async function hermetic(c) {
   if (FIXED_NOW) await c.clock.setFixedTime(new Date(FIXED_NOW));
   // the score bug fit moves / shrinks big graphics: the frame / layout mechanics tests run with it switched off (the score bug tests choose their own setting)
   await c.addInitScript(() => { try { if (localStorage.getItem('nbia.studio.bug.v1') === null) localStorage.setItem('nbia.studio.bug.v1', '"off"'); } catch { /* storage unavailable */ } });
+  // the redesigned control page (live.html, 2026-12-11) folds the owner box and the technical settings away: these old checks drive controls inside them, so the folds are opened here (the fold itself is covered by the "control page" checks)
+  await c.addInitScript(() => { addEventListener('DOMContentLoaded', () => { if (!/\/live\.html$/.test(location.pathname)) return; const open = () => document.querySelectorAll('details.tech:not([open]), #defaultsBox:not([open])').forEach(d => { d.open = true; }); open(); new MutationObserver(open).observe(document.body, { childList: true, subtree: true }); }); });
   return c;
 }
 
@@ -2867,6 +2869,36 @@ try {
     assert.equal(await lp.isChecked('#autoScorer'), false, 'a manual pick ends the automatic mode');
     await lp.waitForFunction(async () => { const r = await fetch('../live-state?game=whun_135563'); return (await r.json()).state?.auto !== true; }, null, { timeout: 15000 });
     await bctx.close();
+  });
+
+  await check('Control page (owner 2026-12-11): one screen at 1920x1080, keys masked but copied in full, lock, keys 1-7, a colour theme that changes nothing in the links', async () => {
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
+    const cctx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 }, permissions: ['clipboard-read', 'clipboard-write'] }));
+    await cctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const cp = await cctx.newPage(); await cp.goto(`${URL}/graphics/live.html`);
+    await cp.fill('#token', 'sekret123'); await cp.fill('#game', 'whun_135563'); await cp.dispatchEvent('#game', 'change');
+    await cp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent) && document.querySelector('.onairBtn[data-g="livestat"]:not([disabled])'), null, { timeout: 30000 });
+    assert.ok(await cp.evaluate(() => document.documentElement.scrollHeight <= 1080 && document.documentElement.scrollWidth <= 1920), 'no scrolling at 1920x1080');
+    assert.equal(await cp.locator('.lc-col').count(), 5, 'five columns for a commentator');
+    const shown = await cp.inputValue('.catLink[data-g="liveteam"]'); assert.ok(!shown.includes('sekret123') && shown.includes('token=••••••••'), 'the key is masked in the link field');
+    await cp.click('.catCopy[data-g="liveteam"]'); assert.equal(await cp.evaluate(() => navigator.clipboard.readText()), await cp.evaluate(() => window.__builder.catLink('liveteam')), 'copy gives the full link');
+    assert.match(await cp.evaluate(() => navigator.clipboard.readText()), /game=whun_135563&show=liveteam&token=sekret123$/);
+    assert.equal(await cp.textContent('.catCopy[data-g="liveteam"]'), 'Másolva ✓');
+    await cp.click('#tokBtn'); assert.ok((await cp.inputValue('.catLink[data-g="liveteam"]')).includes('sekret123'), 'Token mutatása shows it'); await cp.click('#tokBtn');
+    await cp.locator('body').click({ position: { x: 3, y: 3 } }); await cp.keyboard.press('3'); await cp.waitForFunction(() => window.__builder.state().graphic === 'liveleaders');
+    await cp.click('#game'); await cp.keyboard.type('4'); assert.equal(await cp.evaluate(() => window.__builder.state().graphic), 'liveleaders', 'a key typed into a field does not switch');
+    await cp.fill('#game', 'whun_135563'); await cp.locator('body').click({ position: { x: 3, y: 3 } }); await cp.keyboard.press('1'); await cp.waitForSelector('.pchip');
+    const before = await cp.locator('input.pStat').evaluateAll(a => a.map(x => x.checked).join());
+    await cp.click('.lc-switch'); assert.equal(await cp.evaluate(() => document.getElementById('opts').inert), true, 'locked');
+    await cp.mouse.click(...await cp.locator('label:has(input.pStat)').last().boundingBox().then(r => [r.x + 20, r.y + 20]));
+    assert.equal(await cp.locator('input.pStat').evaluateAll(a => a.map(x => x.checked).join()), before, 'the lock ignores clicks'); await cp.click('.lc-switch');
+    const links = () => cp.evaluate(() => ({ m: window.__builder.link(), c: window.__builder.catLink('livex') }));
+    const l0 = await links(); await cp.click('#themeBox summary'); await cp.click('[data-preset="Világos"]');
+    assert.deepEqual(await links(), l0, 'the theme changes no link'); assert.equal(await cp.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(238, 241, 246)');
+    await cp.fill('[data-hex="text"]', '#eeeeee'); await cp.dispatchEvent('[data-hex="text"]', 'input'); assert.match(await cp.textContent('.lc-warn-box'), /kontraszt/, 'low contrast is warned about');
+    await cp.reload(); await cp.waitForSelector('#themeBox'); assert.equal(await cp.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--lc-text').trim()), '#eeeeee', 'the theme is remembered in this browser');
+    await cp.click('#themeBox summary'); await cp.click('#themeReset');
+    await cctx.close();
   });
 
   await check('Webshop insert: the phone swing angle, side and tempo can be set (and kept after a reload)', async () => {
