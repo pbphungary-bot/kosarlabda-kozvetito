@@ -3119,6 +3119,10 @@ try {
     assert.equal(await op.evaluate(() => window.__scoreboard.view().home.score), v1.home.score, 'the OBS page shows the saved manual score');
     const lit = await op.evaluate(() => { const d = document.getElementById('c').getContext('2d').getImageData(1600, 982, 1, 1).data; return d[3]; });
     assert.ok(lit > 200, 'the bar is drawn at its place');
+    // the key travels by itself: the Élő grafikák page's button opens the scoreboard with the key and the game (owner 2026-12-11)
+    const lp2 = await bctx.newPage(); await lp2.goto(`${URL}/graphics/live.html?token=sekret123`); await lp2.fill('#game', 'whun_135563'); await lp2.dispatchEvent('#game', 'change');
+    await lp2.waitForFunction(() => /token=sekret123/.test(document.getElementById('sbOpen').href) && /game=whun_135563/.test(document.getElementById('sbOpen').href), null, { timeout: 5000 });
+    const sp2 = await bctx.newPage(); await sp2.goto(`${URL}/graphics/scoreboard.html`); assert.equal(await sp2.inputValue('#token'), 'sekret123', 'the scoreboard page already knows the key of this browser');
     await bctx.close();
   });
 
