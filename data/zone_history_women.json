@@ -6,8 +6,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 13,
-      "att": 28
+      "made": 14,
+      "att": 32
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -42,7 +42,7 @@
      {
       "zone": "Távoli 2 pontos jobb",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "Távoli 2 pontos jobb sarok",
@@ -56,13 +56,13 @@
      },
      {
       "zone": "3 pontos bal",
-      "made": 0,
-      "att": 7
+      "made": 1,
+      "att": 8
      },
      {
       "zone": "3 pontos közép",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "3 pontos jobb",
@@ -976,8 +976,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 6,
-      "att": 19
+      "made": 8,
+      "att": 21
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -1016,8 +1016,8 @@
      },
      {
       "zone": "Távoli 2 pontos jobb sarok",
-      "made": 0,
-      "att": 0
+      "made": 1,
+      "att": 1
      },
      {
       "zone": "3 pontos bal sarok",
@@ -1027,7 +1027,7 @@
      {
       "zone": "3 pontos bal",
       "made": 1,
-      "att": 16
+      "att": 19
      },
      {
       "zone": "3 pontos közép",
@@ -1037,12 +1037,12 @@
      {
       "zone": "3 pontos jobb",
       "made": 5,
-      "att": 13
+      "att": 15
      },
      {
       "zone": "3 pontos jobb sarok",
       "made": 2,
-      "att": 6
+      "att": 7
      }
     ]
    },
@@ -2140,8 +2140,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 3,
-      "att": 9
+      "made": 4,
+      "att": 11
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -2176,7 +2176,7 @@
      {
       "zone": "Távoli 2 pontos jobb",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "Távoli 2 pontos jobb sarok",
@@ -2201,12 +2201,12 @@
      {
       "zone": "3 pontos jobb",
       "made": 1,
-      "att": 7
+      "att": 9
      },
      {
       "zone": "3 pontos jobb sarok",
       "made": 1,
-      "att": 3
+      "att": 4
      }
     ]
    },
@@ -2392,8 +2392,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 8,
-      "att": 17
+      "made": 9,
+      "att": 18
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -2403,7 +2403,7 @@
      {
       "zone": "Közeli 2 pontos közép",
       "made": 0,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "Közeli 2 pontos jobb",
@@ -2453,12 +2453,12 @@
      {
       "zone": "3 pontos jobb",
       "made": 1,
-      "att": 4
+      "att": 5
      },
      {
       "zone": "3 pontos jobb sarok",
       "made": 1,
-      "att": 2
+      "att": 4
      }
     ]
    },
@@ -2474,8 +2474,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 27,
-      "att": 42
+      "made": 30,
+      "att": 50
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -2485,12 +2485,12 @@
      {
       "zone": "Közeli 2 pontos közép",
       "made": 1,
-      "att": 7
+      "att": 9
      },
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 1,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -2626,8 +2626,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 14,
-      "att": 27
+      "made": 15,
+      "att": 28
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -2647,7 +2647,7 @@
      {
       "zone": "Távoli 2 pontos bal sarok",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "Távoli 2 pontos bal",
@@ -2686,8 +2686,8 @@
      },
      {
       "zone": "3 pontos jobb",
-      "made": 3,
-      "att": 11
+      "made": 4,
+      "att": 12
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -2780,7 +2780,7 @@
      {
       "zone": "Gyűrű",
       "made": 3,
-      "att": 15
+      "att": 16
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -3025,7 +3025,7 @@
      {
       "zone": "Távoli 2 pontos bal sarok",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "Távoli 2 pontos bal",
@@ -3039,8 +3039,8 @@
      },
      {
       "zone": "Távoli 2 pontos jobb",
-      "made": 0,
-      "att": 0
+      "made": 1,
+      "att": 1
      },
      {
       "zone": "Távoli 2 pontos jobb sarok",
@@ -3055,17 +3055,17 @@
      {
       "zone": "3 pontos bal",
       "made": 1,
-      "att": 3
+      "att": 4
      },
      {
       "zone": "3 pontos közép",
       "made": 1,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "3 pontos jobb",
       "made": 2,
-      "att": 5
+      "att": 6
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -3086,8 +3086,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 19,
-      "att": 34
+      "made": 22,
+      "att": 37
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -3107,7 +3107,7 @@
      {
       "zone": "Távoli 2 pontos bal sarok",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "Távoli 2 pontos bal",
@@ -3131,8 +3131,8 @@
      },
      {
       "zone": "3 pontos bal sarok",
-      "made": 1,
-      "att": 3
+      "made": 2,
+      "att": 4
      },
      {
       "zone": "3 pontos bal",
@@ -3146,8 +3146,8 @@
      },
      {
       "zone": "3 pontos jobb",
-      "made": 7,
-      "att": 17
+      "made": 8,
+      "att": 19
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -3166,8 +3166,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 35,
-      "att": 77
+      "made": 44,
+      "att": 90
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -3227,7 +3227,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 2,
-      "att": 5
+      "att": 6
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -3391,7 +3391,7 @@
      {
       "zone": "Gyűrű",
       "made": 9,
-      "att": 14
+      "att": 15
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -3441,7 +3441,7 @@
      {
       "zone": "3 pontos bal",
       "made": 1,
-      "att": 3
+      "att": 4
      },
      {
       "zone": "3 pontos közép",
@@ -4480,8 +4480,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 14,
-      "att": 29
+      "made": 15,
+      "att": 31
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -4536,12 +4536,12 @@
      {
       "zone": "3 pontos közép",
       "made": 1,
-      "att": 4
+      "att": 5
      },
      {
       "zone": "3 pontos jobb",
       "made": 12,
-      "att": 21
+      "att": 22
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -4584,8 +4584,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 6,
-      "att": 12
+      "made": 9,
+      "att": 16
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -4600,7 +4600,7 @@
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 0,
-      "att": 3
+      "att": 4
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -4610,7 +4610,7 @@
      {
       "zone": "Távoli 2 pontos bal",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "Távoli 2 pontos közép",
@@ -4645,7 +4645,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 2,
-      "att": 9
+      "att": 10
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -4781,8 +4781,8 @@
      },
      {
       "zone": "3 pontos bal sarok",
-      "made": 0,
-      "att": 0
+      "made": 1,
+      "att": 1
      },
      {
       "zone": "3 pontos bal",
@@ -5610,7 +5610,7 @@
      {
       "zone": "Gyűrű",
       "made": 6,
-      "att": 9
+      "att": 11
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -5743,7 +5743,7 @@
      {
       "zone": "Távoli 2 pontos jobb",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "Távoli 2 pontos jobb sarok",
@@ -5931,8 +5931,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 11,
-      "att": 29
+      "made": 13,
+      "att": 31
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -6589,13 +6589,13 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 17,
-      "att": 30
+      "made": 18,
+      "att": 32
      },
      {
       "zone": "Közeli 2 pontos bal",
-      "made": 2,
-      "att": 3
+      "made": 4,
+      "att": 5
      },
      {
       "zone": "Közeli 2 pontos közép",
@@ -6604,8 +6604,8 @@
      },
      {
       "zone": "Közeli 2 pontos jobb",
-      "made": 5,
-      "att": 10
+      "made": 6,
+      "att": 11
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -6640,7 +6640,7 @@
      {
       "zone": "3 pontos bal",
       "made": 0,
-      "att": 2
+      "att": 4
      },
      {
       "zone": "3 pontos közép",
@@ -6649,8 +6649,8 @@
      },
      {
       "zone": "3 pontos jobb",
-      "made": 2,
-      "att": 9
+      "made": 3,
+      "att": 12
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -6754,18 +6754,18 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 24,
-      "att": 42
+      "made": 25,
+      "att": 44
      },
      {
       "zone": "Közeli 2 pontos bal",
-      "made": 1,
-      "att": 2
+      "made": 2,
+      "att": 3
      },
      {
       "zone": "Közeli 2 pontos közép",
-      "made": 2,
-      "att": 5
+      "made": 3,
+      "att": 6
      },
      {
       "zone": "Közeli 2 pontos jobb",
@@ -6805,7 +6805,7 @@
      {
       "zone": "3 pontos bal",
       "made": 6,
-      "att": 15
+      "att": 16
      },
      {
       "zone": "3 pontos közép",
@@ -6814,8 +6814,8 @@
      },
      {
       "zone": "3 pontos jobb",
-      "made": 4,
-      "att": 17
+      "made": 6,
+      "att": 20
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -7555,8 +7555,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 2,
-      "att": 3
+      "made": 3,
+      "att": 6
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -7615,8 +7615,8 @@
      },
      {
       "zone": "3 pontos jobb",
-      "made": 1,
-      "att": 1
+      "made": 2,
+      "att": 3
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -7804,8 +7804,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 3,
-      "att": 8
+      "made": 6,
+      "att": 11
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -7819,8 +7819,8 @@
      },
      {
       "zone": "Közeli 2 pontos jobb",
-      "made": 0,
-      "att": 0
+      "made": 1,
+      "att": 1
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -7839,8 +7839,8 @@
      },
      {
       "zone": "Távoli 2 pontos jobb",
-      "made": 1,
-      "att": 2
+      "made": 2,
+      "att": 3
      },
      {
       "zone": "Távoli 2 pontos jobb sarok",
@@ -7860,7 +7860,7 @@
      {
       "zone": "3 pontos közép",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "3 pontos jobb",
@@ -8245,13 +8245,13 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 18,
-      "att": 34
+      "made": 23,
+      "att": 40
      },
      {
       "zone": "Közeli 2 pontos bal",
-      "made": 1,
-      "att": 5
+      "made": 2,
+      "att": 6
      },
      {
       "zone": "Közeli 2 pontos közép",
@@ -8301,12 +8301,12 @@
      {
       "zone": "3 pontos közép",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "3 pontos jobb",
       "made": 1,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -8478,7 +8478,7 @@
      {
       "zone": "Gyűrű",
       "made": 3,
-      "att": 7
+      "att": 8
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -8527,8 +8527,8 @@
      },
      {
       "zone": "3 pontos bal",
-      "made": 2,
-      "att": 4
+      "made": 4,
+      "att": 8
      },
      {
       "zone": "3 pontos közép",
@@ -8538,7 +8538,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 0,
-      "att": 5
+      "att": 6
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -9495,18 +9495,18 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 9,
-      "att": 14
+      "made": 11,
+      "att": 17
      },
      {
       "zone": "Közeli 2 pontos bal",
       "made": 2,
-      "att": 7
+      "att": 8
      },
      {
       "zone": "Közeli 2 pontos közép",
       "made": 4,
-      "att": 9
+      "att": 10
      },
      {
       "zone": "Közeli 2 pontos jobb",
@@ -9521,7 +9521,7 @@
      {
       "zone": "Távoli 2 pontos bal",
       "made": 3,
-      "att": 7
+      "att": 8
      },
      {
       "zone": "Távoli 2 pontos közép",
@@ -9546,7 +9546,7 @@
      {
       "zone": "3 pontos bal",
       "made": 4,
-      "att": 12
+      "att": 15
      },
      {
       "zone": "3 pontos közép",
@@ -9556,7 +9556,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 7,
-      "att": 15
+      "att": 18
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -9647,8 +9647,8 @@
      },
      {
       "zone": "3 pontos bal",
-      "made": 0,
-      "att": 0
+      "made": 1,
+      "att": 1
      },
      {
       "zone": "3 pontos közép",
@@ -10469,8 +10469,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 9,
-      "att": 22
+      "made": 10,
+      "att": 23
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -10479,8 +10479,8 @@
      },
      {
       "zone": "Közeli 2 pontos közép",
-      "made": 1,
-      "att": 5
+      "made": 2,
+      "att": 6
      },
      {
       "zone": "Közeli 2 pontos jobb",
@@ -10495,7 +10495,7 @@
      {
       "zone": "Távoli 2 pontos bal",
       "made": 1,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "Távoli 2 pontos közép",
@@ -10520,7 +10520,7 @@
      {
       "zone": "3 pontos bal",
       "made": 1,
-      "att": 5
+      "att": 6
      },
      {
       "zone": "3 pontos közép",
@@ -10529,8 +10529,8 @@
      },
      {
       "zone": "3 pontos jobb",
-      "made": 3,
-      "att": 7
+      "made": 4,
+      "att": 8
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -11410,7 +11410,7 @@
      {
       "zone": "3 pontos bal",
       "made": 1,
-      "att": 7
+      "att": 8
      },
      {
       "zone": "3 pontos közép",
@@ -11746,8 +11746,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 11,
-      "att": 18
+      "made": 12,
+      "att": 19
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -11797,7 +11797,7 @@
      {
       "zone": "3 pontos bal",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "3 pontos közép",
@@ -11833,8 +11833,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 9,
-      "att": 13
+      "made": 10,
+      "att": 14
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -11849,7 +11849,7 @@
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 1,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -11878,8 +11878,8 @@
      },
      {
       "zone": "3 pontos bal sarok",
-      "made": 1,
-      "att": 1
+      "made": 2,
+      "att": 2
      },
      {
       "zone": "3 pontos bal",
@@ -11894,7 +11894,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 1,
-      "att": 6
+      "att": 7
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -12489,13 +12489,13 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 8,
-      "att": 18
+      "made": 9,
+      "att": 20
      },
      {
       "zone": "Közeli 2 pontos bal",
       "made": 0,
-      "att": 5
+      "att": 6
      },
      {
       "zone": "Közeli 2 pontos közép",
@@ -12519,8 +12519,8 @@
      },
      {
       "zone": "Távoli 2 pontos közép",
-      "made": 1,
-      "att": 2
+      "made": 2,
+      "att": 3
      },
      {
       "zone": "Távoli 2 pontos jobb",
@@ -12544,13 +12544,13 @@
      },
      {
       "zone": "3 pontos közép",
-      "made": 0,
-      "att": 3
+      "made": 1,
+      "att": 5
      },
      {
       "zone": "3 pontos jobb",
-      "made": 3,
-      "att": 12
+      "made": 4,
+      "att": 14
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -12654,8 +12654,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 32,
-      "att": 50
+      "made": 34,
+      "att": 54
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -12735,8 +12735,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 32,
-      "att": 62
+      "made": 33,
+      "att": 63
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -12796,7 +12796,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 1,
-      "att": 3
+      "att": 4
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -12815,8 +12815,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 9,
-      "att": 14
+      "made": 10,
+      "att": 15
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -12825,8 +12825,8 @@
      },
      {
       "zone": "Közeli 2 pontos közép",
-      "made": 2,
-      "att": 4
+      "made": 3,
+      "att": 5
      },
      {
       "zone": "Közeli 2 pontos jobb",
@@ -12856,7 +12856,7 @@
      {
       "zone": "Távoli 2 pontos jobb sarok",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "3 pontos bal sarok",
@@ -12876,7 +12876,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 0,
-      "att": 4
+      "att": 5
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -13263,13 +13263,13 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 30,
-      "att": 50
+      "made": 33,
+      "att": 54
      },
      {
       "zone": "Közeli 2 pontos bal",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "Közeli 2 pontos közép",
@@ -13279,7 +13279,7 @@
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 5,
-      "att": 7
+      "att": 8
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -13313,8 +13313,8 @@
      },
      {
       "zone": "3 pontos bal",
-      "made": 4,
-      "att": 7
+      "made": 6,
+      "att": 10
      },
      {
       "zone": "3 pontos közép",
@@ -13504,12 +13504,12 @@
      {
       "zone": "Gyűrű",
       "made": 55,
-      "att": 78
+      "att": 77
      },
      {
       "zone": "Közeli 2 pontos bal",
       "made": 2,
-      "att": 7
+      "att": 8
      },
      {
       "zone": "Közeli 2 pontos közép",
@@ -13524,12 +13524,12 @@
      {
       "zone": "Távoli 2 pontos bal sarok",
       "made": 1,
-      "att": 4
+      "att": 3
      },
      {
       "zone": "Távoli 2 pontos bal",
       "made": 4,
-      "att": 8
+      "att": 9
      },
      {
       "zone": "Távoli 2 pontos közép",
@@ -13576,7 +13576,7 @@
      {
       "zone": "Gyűrű",
       "made": 54,
-      "att": 75
+      "att": 73
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -13591,7 +13591,7 @@
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 3,
-      "att": 7
+      "att": 8
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -13601,7 +13601,7 @@
      {
       "zone": "Távoli 2 pontos bal",
       "made": 4,
-      "att": 8
+      "att": 9
      },
      {
       "zone": "Távoli 2 pontos közép",
@@ -13648,12 +13648,12 @@
      {
       "zone": "Gyűrű",
       "made": 69,
-      "att": 99
+      "att": 98
      },
      {
       "zone": "Közeli 2 pontos bal",
       "made": 2,
-      "att": 9
+      "att": 10
      },
      {
       "zone": "Közeli 2 pontos közép",
@@ -13673,7 +13673,7 @@
      {
       "zone": "Távoli 2 pontos bal",
       "made": 5,
-      "att": 11
+      "att": 12
      },
      {
       "zone": "Távoli 2 pontos közép",
@@ -13688,7 +13688,7 @@
      {
       "zone": "Távoli 2 pontos jobb sarok",
       "made": 2,
-      "att": 6
+      "att": 5
      },
      {
       "zone": "3 pontos bal sarok",
@@ -13698,7 +13698,7 @@
      {
       "zone": "3 pontos bal",
       "made": 2,
-      "att": 21
+      "att": 20
      },
      {
       "zone": "3 pontos közép",
@@ -13708,7 +13708,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 4,
-      "att": 16
+      "att": 17
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -13720,7 +13720,7 @@
      {
       "zone": "Gyűrű",
       "made": 120,
-      "att": 170
+      "att": 167
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -13735,7 +13735,7 @@
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 6,
-      "att": 17
+      "att": 18
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -13745,12 +13745,12 @@
      {
       "zone": "Távoli 2 pontos bal",
       "made": 8,
-      "att": 18
+      "att": 20
      },
      {
       "zone": "Távoli 2 pontos közép",
       "made": 2,
-      "att": 8
+      "att": 9
      },
      {
       "zone": "Távoli 2 pontos jobb",
@@ -13760,7 +13760,7 @@
      {
       "zone": "Távoli 2 pontos jobb sarok",
       "made": 4,
-      "att": 10
+      "att": 9
      },
      {
       "zone": "3 pontos bal sarok",
@@ -13770,7 +13770,7 @@
      {
       "zone": "3 pontos bal",
       "made": 3,
-      "att": 29
+      "att": 28
      },
      {
       "zone": "3 pontos közép",
@@ -13780,7 +13780,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 5,
-      "att": 22
+      "att": 23
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -13936,22 +13936,22 @@
      {
       "zone": "Gyűrű",
       "made": 16,
-      "att": 29
+      "att": 32
      },
      {
       "zone": "Közeli 2 pontos bal",
       "made": 0,
-      "att": 3
+      "att": 4
      },
      {
       "zone": "Közeli 2 pontos közép",
       "made": 1,
-      "att": 8
+      "att": 9
      },
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 1,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -13961,12 +13961,12 @@
      {
       "zone": "Távoli 2 pontos bal",
       "made": 1,
-      "att": 3
+      "att": 5
      },
      {
       "zone": "Távoli 2 pontos közép",
       "made": 0,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "Távoli 2 pontos jobb",
@@ -13996,7 +13996,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 0,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -14027,8 +14027,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 27,
-      "att": 51
+      "made": 30,
+      "att": 55
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -14043,7 +14043,7 @@
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -14053,7 +14053,7 @@
      {
       "zone": "Távoli 2 pontos bal",
       "made": 0,
-      "att": 5
+      "att": 6
      },
      {
       "zone": "Távoli 2 pontos közép",
@@ -14078,22 +14078,22 @@
      {
       "zone": "3 pontos bal",
       "made": 0,
-      "att": 13
+      "att": 14
      },
      {
       "zone": "3 pontos közép",
       "made": 1,
-      "att": 5
+      "att": 6
      },
      {
       "zone": "3 pontos jobb",
-      "made": 0,
-      "att": 7
+      "made": 2,
+      "att": 11
      },
      {
       "zone": "3 pontos jobb sarok",
-      "made": 2,
-      "att": 7
+      "made": 3,
+      "att": 8
      }
     ]
    },
@@ -14113,7 +14113,7 @@
      {
       "zone": "Közeli 2 pontos bal",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "Közeli 2 pontos közép",
@@ -14168,7 +14168,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 0,
-      "att": 6
+      "att": 7
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -14420,8 +14420,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 11,
-      "att": 22
+      "made": 12,
+      "att": 24
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -14431,12 +14431,12 @@
      {
       "zone": "Közeli 2 pontos közép",
       "made": 1,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -14572,18 +14572,18 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 2,
-      "att": 7
+      "made": 4,
+      "att": 13
      },
      {
       "zone": "Közeli 2 pontos bal",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "Közeli 2 pontos közép",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "Közeli 2 pontos jobb",
@@ -14613,22 +14613,22 @@
      {
       "zone": "Távoli 2 pontos jobb sarok",
       "made": 1,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "3 pontos bal sarok",
       "made": 0,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "3 pontos bal",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "3 pontos közép",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "3 pontos jobb",
@@ -15229,13 +15229,13 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 15,
-      "att": 33
+      "made": 18,
+      "att": 42
      },
      {
       "zone": "Közeli 2 pontos bal",
-      "made": 1,
-      "att": 5
+      "made": 2,
+      "att": 6
      },
      {
       "zone": "Közeli 2 pontos közép",
@@ -15244,8 +15244,8 @@
      },
      {
       "zone": "Közeli 2 pontos jobb",
-      "made": 0,
-      "att": 2
+      "made": 1,
+      "att": 3
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -15270,7 +15270,7 @@
      {
       "zone": "Távoli 2 pontos jobb sarok",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "3 pontos bal sarok",
@@ -15284,13 +15284,13 @@
      },
      {
       "zone": "3 pontos közép",
-      "made": 0,
-      "att": 5
+      "made": 1,
+      "att": 6
      },
      {
       "zone": "3 pontos jobb",
       "made": 4,
-      "att": 7
+      "att": 10
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -15906,7 +15906,7 @@
      {
       "zone": "Gyűrű",
       "made": 8,
-      "att": 12
+      "att": 13
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -15916,12 +15916,12 @@
      {
       "zone": "Közeli 2 pontos közép",
       "made": 3,
-      "att": 8
+      "att": 9
      },
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 0,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -15931,7 +15931,7 @@
      {
       "zone": "Távoli 2 pontos bal",
       "made": 2,
-      "att": 7
+      "att": 8
      },
      {
       "zone": "Távoli 2 pontos közép",
@@ -15941,7 +15941,7 @@
      {
       "zone": "Távoli 2 pontos jobb",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "Távoli 2 pontos jobb sarok",
@@ -15956,12 +15956,12 @@
      {
       "zone": "3 pontos bal",
       "made": 2,
-      "att": 9
+      "att": 10
      },
      {
       "zone": "3 pontos közép",
-      "made": 5,
-      "att": 8
+      "made": 6,
+      "att": 9
      },
      {
       "zone": "3 pontos jobb",
@@ -16490,12 +16490,12 @@
      {
       "zone": "3 pontos jobb",
       "made": 0,
-      "att": 4
+      "att": 5
      },
      {
       "zone": "3 pontos jobb sarok",
-      "made": 0,
-      "att": 1
+      "made": 1,
+      "att": 3
      }
     ]
    },
@@ -16883,8 +16883,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 0,
-      "att": 0
+      "made": 2,
+      "att": 2
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -16949,7 +16949,7 @@
      {
       "zone": "3 pontos jobb sarok",
       "made": 0,
-      "att": 1
+      "att": 2
      }
     ]
    },
@@ -16968,7 +16968,7 @@
      {
       "zone": "Gyűrű",
       "made": 2,
-      "att": 3
+      "att": 4
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -17028,7 +17028,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 1,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -17623,8 +17623,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 11,
-      "att": 26
+      "made": 12,
+      "att": 27
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -17669,27 +17669,27 @@
      {
       "zone": "3 pontos bal sarok",
       "made": 1,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "3 pontos bal",
       "made": 3,
-      "att": 9
+      "att": 10
      },
      {
       "zone": "3 pontos közép",
       "made": 1,
-      "att": 3
+      "att": 4
      },
      {
       "zone": "3 pontos jobb",
       "made": 0,
-      "att": 3
+      "att": 4
      },
      {
       "zone": "3 pontos jobb sarok",
-      "made": 1,
-      "att": 2
+      "made": 2,
+      "att": 3
      }
     ]
    },
@@ -18508,8 +18508,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 8,
-      "att": 20
+      "made": 13,
+      "att": 25
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -18524,7 +18524,7 @@
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 1,
-      "att": 7
+      "att": 8
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -18534,7 +18534,7 @@
      {
       "zone": "Távoli 2 pontos bal",
       "made": 0,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "Távoli 2 pontos közép",
@@ -18559,7 +18559,7 @@
      {
       "zone": "3 pontos bal",
       "made": 3,
-      "att": 8
+      "att": 10
      },
      {
       "zone": "3 pontos közép",
@@ -18568,8 +18568,8 @@
      },
      {
       "zone": "3 pontos jobb",
-      "made": 8,
-      "att": 20
+      "made": 9,
+      "att": 22
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -19835,8 +19835,8 @@
      },
      {
       "zone": "3 pontos bal sarok",
-      "made": 1,
-      "att": 4
+      "made": 2,
+      "att": 6
      },
      {
       "zone": "3 pontos bal",
@@ -19856,7 +19856,7 @@
      {
       "zone": "3 pontos jobb sarok",
       "made": 4,
-      "att": 6
+      "att": 7
      }
     ]
    },
@@ -19944,12 +19944,12 @@
      {
       "zone": "Gyűrű",
       "made": 56,
-      "att": 110
+      "att": 111
      },
      {
       "zone": "Közeli 2 pontos bal",
       "made": 2,
-      "att": 10
+      "att": 9
      },
      {
       "zone": "Közeli 2 pontos közép",
@@ -20015,8 +20015,8 @@
     "2022/2023": [
      {
       "zone": "Gyűrű",
-      "made": 48,
-      "att": 75
+      "made": 49,
+      "att": 76
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -20025,8 +20025,8 @@
      },
      {
       "zone": "Közeli 2 pontos közép",
-      "made": 5,
-      "att": 6
+      "made": 4,
+      "att": 5
      },
      {
       "zone": "Közeli 2 pontos jobb",
@@ -20231,8 +20231,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 3,
-      "att": 8
+      "made": 6,
+      "att": 11
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -20281,18 +20281,18 @@
      },
      {
       "zone": "3 pontos bal",
-      "made": 0,
-      "att": 2
+      "made": 1,
+      "att": 4
      },
      {
       "zone": "3 pontos közép",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "3 pontos jobb",
       "made": 1,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -20321,8 +20321,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 35,
-      "att": 59
+      "made": 40,
+      "att": 65
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -20381,8 +20381,8 @@
      },
      {
       "zone": "3 pontos jobb",
-      "made": 0,
-      "att": 1
+      "made": 1,
+      "att": 2
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -20401,8 +20401,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 18,
-      "att": 31
+      "made": 20,
+      "att": 35
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -20446,13 +20446,13 @@
      },
      {
       "zone": "3 pontos bal sarok",
-      "made": 2,
-      "att": 3
+      "made": 3,
+      "att": 4
      },
      {
       "zone": "3 pontos bal",
-      "made": 4,
-      "att": 16
+      "made": 7,
+      "att": 21
      },
      {
       "zone": "3 pontos közép",
@@ -20461,13 +20461,13 @@
      },
      {
       "zone": "3 pontos jobb",
-      "made": 4,
-      "att": 17
+      "made": 7,
+      "att": 21
      },
      {
       "zone": "3 pontos jobb sarok",
       "made": 1,
-      "att": 5
+      "att": 8
      }
     ]
    },
@@ -21273,8 +21273,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 18,
-      "att": 39
+      "made": 19,
+      "att": 41
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -21314,7 +21314,7 @@
      {
       "zone": "Távoli 2 pontos jobb sarok",
       "made": 1,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "3 pontos bal sarok",
@@ -21324,7 +21324,7 @@
      {
       "zone": "3 pontos bal",
       "made": 2,
-      "att": 14
+      "att": 15
      },
      {
       "zone": "3 pontos közép",
@@ -21334,12 +21334,12 @@
      {
       "zone": "3 pontos jobb",
       "made": 7,
-      "att": 23
+      "att": 25
      },
      {
       "zone": "3 pontos jobb sarok",
       "made": 1,
-      "att": 2
+      "att": 3
      }
     ]
    },
@@ -22235,8 +22235,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 31,
-      "att": 56
+      "made": 34,
+      "att": 61
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -22285,18 +22285,18 @@
      },
      {
       "zone": "3 pontos bal",
-      "made": 2,
-      "att": 7
+      "made": 3,
+      "att": 8
      },
      {
       "zone": "3 pontos közép",
-      "made": 5,
-      "att": 16
+      "made": 6,
+      "att": 18
      },
      {
       "zone": "3 pontos jobb",
-      "made": 5,
-      "att": 14
+      "made": 6,
+      "att": 16
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -22623,8 +22623,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 24,
-      "att": 39
+      "made": 26,
+      "att": 44
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -22633,13 +22633,13 @@
      },
      {
       "zone": "Közeli 2 pontos közép",
-      "made": 3,
-      "att": 4
+      "made": 4,
+      "att": 6
      },
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 2,
-      "att": 3
+      "att": 4
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -22649,7 +22649,7 @@
      {
       "zone": "Távoli 2 pontos bal",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "Távoli 2 pontos közép",
@@ -22669,22 +22669,22 @@
      {
       "zone": "3 pontos bal sarok",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "3 pontos bal",
-      "made": 1,
-      "att": 5
+      "made": 4,
+      "att": 9
      },
      {
       "zone": "3 pontos közép",
       "made": 0,
-      "att": 5
+      "att": 6
      },
      {
       "zone": "3 pontos jobb",
       "made": 0,
-      "att": 9
+      "att": 10
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -23580,8 +23580,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 18,
-      "att": 39
+      "made": 19,
+      "att": 40
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -23591,7 +23591,7 @@
      {
       "zone": "Közeli 2 pontos közép",
       "made": 1,
-      "att": 6
+      "att": 7
      },
      {
       "zone": "Közeli 2 pontos jobb",
@@ -23626,12 +23626,12 @@
      {
       "zone": "3 pontos bal sarok",
       "made": 1,
-      "att": 4
+      "att": 5
      },
      {
       "zone": "3 pontos bal",
       "made": 4,
-      "att": 13
+      "att": 14
      },
      {
       "zone": "3 pontos közép",
@@ -23641,7 +23641,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 6,
-      "att": 23
+      "att": 27
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -23676,8 +23676,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 17,
-      "att": 32
+      "made": 19,
+      "att": 36
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -23687,12 +23687,12 @@
      {
       "zone": "Közeli 2 pontos közép",
       "made": 1,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 1,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -23707,7 +23707,7 @@
      {
       "zone": "Távoli 2 pontos közép",
       "made": 1,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "Távoli 2 pontos jobb",
@@ -23721,8 +23721,8 @@
      },
      {
       "zone": "3 pontos bal sarok",
-      "made": 0,
-      "att": 0
+      "made": 1,
+      "att": 2
      },
      {
       "zone": "3 pontos bal",
@@ -23802,7 +23802,7 @@
      {
       "zone": "3 pontos bal sarok",
       "made": 2,
-      "att": 6
+      "att": 7
      },
      {
       "zone": "3 pontos bal",
@@ -23817,7 +23817,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 1,
-      "att": 8
+      "att": 7
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -24018,7 +24018,7 @@
      {
       "zone": "3 pontos bal sarok",
       "made": 4,
-      "att": 10
+      "att": 11
      },
      {
       "zone": "3 pontos bal",
@@ -24028,7 +24028,7 @@
      {
       "zone": "3 pontos közép",
       "made": 1,
-      "att": 4
+      "att": 3
      },
      {
       "zone": "3 pontos jobb",
@@ -24234,7 +24234,7 @@
      {
       "zone": "3 pontos bal sarok",
       "made": 1,
-      "att": 1
+      "att": 3
      },
      {
       "zone": "3 pontos bal",
@@ -25072,8 +25072,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 18,
-      "att": 35
+      "made": 19,
+      "att": 39
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -25133,12 +25133,12 @@
      {
       "zone": "3 pontos jobb",
       "made": 7,
-      "att": 15
+      "att": 16
      },
      {
       "zone": "3 pontos jobb sarok",
-      "made": 1,
-      "att": 2
+      "made": 2,
+      "att": 5
      }
     ]
    },
@@ -26250,8 +26250,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 2,
-      "att": 4
+      "made": 5,
+      "att": 7
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -26261,12 +26261,12 @@
      {
       "zone": "Közeli 2 pontos közép",
       "made": 0,
-      "att": 1
+      "att": 3
      },
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 1,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -26280,8 +26280,8 @@
      },
      {
       "zone": "Távoli 2 pontos közép",
-      "made": 0,
-      "att": 0
+      "made": 1,
+      "att": 1
      },
      {
       "zone": "Távoli 2 pontos jobb",
@@ -26301,22 +26301,22 @@
      {
       "zone": "3 pontos bal",
       "made": 1,
-      "att": 5
+      "att": 6
      },
      {
       "zone": "3 pontos közép",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "3 pontos jobb",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "3 pontos jobb sarok",
-      "made": 0,
-      "att": 0
+      "made": 1,
+      "att": 1
      }
     ]
    },
@@ -26403,22 +26403,22 @@
      {
       "zone": "3 pontos bal sarok",
       "made": 1,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "3 pontos bal",
       "made": 8,
-      "att": 24
+      "att": 25
      },
      {
       "zone": "3 pontos közép",
       "made": 4,
-      "att": 16
+      "att": 15
      },
      {
       "zone": "3 pontos jobb",
       "made": 7,
-      "att": 21
+      "att": 20
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -26501,8 +26501,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 6,
-      "att": 13
+      "made": 8,
+      "att": 17
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -26512,7 +26512,7 @@
      {
       "zone": "Közeli 2 pontos közép",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "Közeli 2 pontos jobb",
@@ -26547,12 +26547,12 @@
      {
       "zone": "3 pontos bal sarok",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "3 pontos bal",
       "made": 1,
-      "att": 3
+      "att": 4
      },
      {
       "zone": "3 pontos közép",
@@ -26946,8 +26946,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 6,
-      "att": 11
+      "made": 7,
+      "att": 12
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -27006,13 +27006,13 @@
      },
      {
       "zone": "3 pontos jobb",
-      "made": 2,
-      "att": 4
+      "made": 3,
+      "att": 6
      },
      {
       "zone": "3 pontos jobb sarok",
       "made": 0,
-      "att": 1
+      "att": 2
      }
     ]
    },
@@ -27176,7 +27176,7 @@
      {
       "zone": "Gyűrű",
       "made": 1,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -28660,8 +28660,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 5,
-      "att": 11
+      "made": 6,
+      "att": 12
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -28716,7 +28716,7 @@
      {
       "zone": "3 pontos közép",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "3 pontos jobb",
@@ -28826,8 +28826,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 25,
-      "att": 39
+      "made": 26,
+      "att": 43
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -28862,7 +28862,7 @@
      {
       "zone": "Távoli 2 pontos jobb",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "Távoli 2 pontos jobb sarok",
@@ -28887,7 +28887,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 1,
-      "att": 3
+      "att": 4
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -29554,8 +29554,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 8,
-      "att": 19
+      "made": 9,
+      "att": 20
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -29605,12 +29605,12 @@
      {
       "zone": "3 pontos bal",
       "made": 10,
-      "att": 17
+      "att": 21
      },
      {
       "zone": "3 pontos közép",
       "made": 0,
-      "att": 5
+      "att": 6
      },
      {
       "zone": "3 pontos jobb",
@@ -30890,7 +30890,7 @@
      {
       "zone": "Gyűrű",
       "made": 16,
-      "att": 33
+      "att": 35
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -30899,8 +30899,8 @@
      },
      {
       "zone": "Közeli 2 pontos közép",
-      "made": 3,
-      "att": 6
+      "made": 4,
+      "att": 9
      },
      {
       "zone": "Közeli 2 pontos jobb",
@@ -30915,7 +30915,7 @@
      {
       "zone": "Távoli 2 pontos bal",
       "made": 2,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "Távoli 2 pontos közép",
@@ -30930,7 +30930,7 @@
      {
       "zone": "Távoli 2 pontos jobb sarok",
       "made": 0,
-      "att": 4
+      "att": 5
      },
      {
       "zone": "3 pontos bal sarok",
@@ -30945,12 +30945,12 @@
      {
       "zone": "3 pontos közép",
       "made": 3,
-      "att": 9
+      "att": 11
      },
      {
       "zone": "3 pontos jobb",
       "made": 5,
-      "att": 22
+      "att": 23
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -31066,8 +31066,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 31,
-      "att": 46
+      "made": 34,
+      "att": 50
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -31081,13 +31081,13 @@
      },
      {
       "zone": "Közeli 2 pontos jobb",
-      "made": 2,
-      "att": 6
+      "made": 3,
+      "att": 8
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
-      "made": 0,
-      "att": 0
+      "made": 1,
+      "att": 2
      },
      {
       "zone": "Távoli 2 pontos bal",
@@ -31107,7 +31107,7 @@
      {
       "zone": "Távoli 2 pontos jobb sarok",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "3 pontos bal sarok",
@@ -31423,8 +31423,8 @@
      },
      {
       "zone": "3 pontos jobb",
-      "made": 0,
-      "att": 1
+      "made": 1,
+      "att": 2
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -32382,8 +32382,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 31,
-      "att": 57
+      "made": 32,
+      "att": 60
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -32398,7 +32398,7 @@
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 0,
-      "att": 3
+      "att": 4
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -32433,7 +32433,7 @@
      {
       "zone": "3 pontos bal",
       "made": 3,
-      "att": 12
+      "att": 15
      },
      {
       "zone": "3 pontos közép",
@@ -32442,8 +32442,8 @@
      },
      {
       "zone": "3 pontos jobb",
-      "made": 3,
-      "att": 11
+      "made": 4,
+      "att": 12
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -32845,7 +32845,7 @@
      {
       "zone": "Gyűrű",
       "made": 6,
-      "att": 9
+      "att": 11
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -32855,7 +32855,7 @@
      {
       "zone": "Közeli 2 pontos közép",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "Közeli 2 pontos jobb",
@@ -32895,7 +32895,7 @@
      {
       "zone": "3 pontos bal",
       "made": 0,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "3 pontos közép",
@@ -33578,7 +33578,7 @@
      {
       "zone": "Gyűrű",
       "made": 2,
-      "att": 3
+      "att": 6
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -33638,7 +33638,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 1,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -34050,8 +34050,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 1,
-      "att": 5
+      "made": 2,
+      "att": 6
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -34091,7 +34091,7 @@
      {
       "zone": "Távoli 2 pontos jobb sarok",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "3 pontos bal sarok",
@@ -34111,7 +34111,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 2,
-      "att": 4
+      "att": 6
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -34320,8 +34320,8 @@
      },
      {
       "zone": "3 pontos bal sarok",
-      "made": 3,
-      "att": 5
+      "made": 4,
+      "att": 6
      },
      {
       "zone": "3 pontos bal",
@@ -34335,8 +34335,8 @@
      },
      {
       "zone": "3 pontos jobb",
-      "made": 0,
-      "att": 5
+      "made": 1,
+      "att": 6
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -34357,8 +34357,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 29,
-      "att": 51
+      "made": 30,
+      "att": 55
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -34383,7 +34383,7 @@
      {
       "zone": "Távoli 2 pontos bal",
       "made": 1,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "Távoli 2 pontos közép",
@@ -34398,7 +34398,7 @@
      {
       "zone": "Távoli 2 pontos jobb sarok",
       "made": 1,
-      "att": 4
+      "att": 5
      },
      {
       "zone": "3 pontos bal sarok",
@@ -34413,7 +34413,7 @@
      {
       "zone": "3 pontos közép",
       "made": 1,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "3 pontos jobb",
@@ -34869,8 +34869,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 7,
-      "att": 12
+      "made": 8,
+      "att": 14
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -34915,22 +34915,22 @@
      {
       "zone": "3 pontos bal sarok",
       "made": 0,
-      "att": 2
+      "att": 4
      },
      {
       "zone": "3 pontos bal",
-      "made": 3,
-      "att": 5
+      "made": 4,
+      "att": 6
      },
      {
       "zone": "3 pontos közép",
       "made": 2,
-      "att": 4
+      "att": 5
      },
      {
       "zone": "3 pontos jobb",
-      "made": 2,
-      "att": 5
+      "made": 3,
+      "att": 6
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -35603,8 +35603,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 10,
-      "att": 15
+      "made": 11,
+      "att": 16
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -35619,7 +35619,7 @@
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 1,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -35648,13 +35648,13 @@
      },
      {
       "zone": "3 pontos bal sarok",
-      "made": 0,
-      "att": 0
+      "made": 1,
+      "att": 1
      },
      {
       "zone": "3 pontos bal",
-      "made": 3,
-      "att": 15
+      "made": 5,
+      "att": 17
      },
      {
       "zone": "3 pontos közép",
@@ -35664,7 +35664,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 5,
-      "att": 9
+      "att": 10
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -36648,13 +36648,13 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 1,
-      "att": 3
+      "made": 3,
+      "att": 8
      },
      {
       "zone": "Közeli 2 pontos bal",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "Közeli 2 pontos közép",
@@ -36694,7 +36694,7 @@
      {
       "zone": "3 pontos bal sarok",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "3 pontos bal",
@@ -36704,12 +36704,12 @@
      {
       "zone": "3 pontos közép",
       "made": 1,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "3 pontos jobb",
       "made": 0,
-      "att": 2
+      "att": 4
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -36893,8 +36893,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 45,
-      "att": 71
+      "made": 49,
+      "att": 78
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -36909,7 +36909,7 @@
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -37333,8 +37333,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 7,
-      "att": 16
+      "made": 9,
+      "att": 20
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -37363,8 +37363,8 @@
      },
      {
       "zone": "Távoli 2 pontos közép",
-      "made": 0,
-      "att": 0
+      "made": 1,
+      "att": 2
      },
      {
       "zone": "Távoli 2 pontos jobb",
@@ -37384,12 +37384,12 @@
      {
       "zone": "3 pontos bal",
       "made": 8,
-      "att": 22
+      "att": 25
      },
      {
       "zone": "3 pontos közép",
-      "made": 5,
-      "att": 14
+      "made": 6,
+      "att": 15
      },
      {
       "zone": "3 pontos jobb",
@@ -37925,8 +37925,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 3,
-      "att": 7
+      "made": 4,
+      "att": 8
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -37971,12 +37971,12 @@
      {
       "zone": "3 pontos bal sarok",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "3 pontos bal",
       "made": 2,
-      "att": 4
+      "att": 5
      },
      {
       "zone": "3 pontos közép",
@@ -37986,7 +37986,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 2,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -38736,8 +38736,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 15,
-      "att": 32
+      "made": 16,
+      "att": 35
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -38751,13 +38751,13 @@
      },
      {
       "zone": "Közeli 2 pontos jobb",
-      "made": 3,
-      "att": 6
+      "made": 4,
+      "att": 7
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
       "made": 1,
-      "att": 3
+      "att": 4
      },
      {
       "zone": "Távoli 2 pontos bal",
@@ -38797,7 +38797,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 2,
-      "att": 10
+      "att": 11
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -38832,8 +38832,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 45,
-      "att": 71
+      "made": 54,
+      "att": 82
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -38912,8 +38912,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 4,
-      "att": 10
+      "made": 5,
+      "att": 11
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -39209,7 +39209,7 @@
      {
       "zone": "Gyűrű",
       "made": 5,
-      "att": 7
+      "att": 8
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -39259,7 +39259,7 @@
      {
       "zone": "3 pontos bal",
       "made": 1,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "3 pontos közép",
@@ -39342,7 +39342,7 @@
      {
       "zone": "3 pontos bal",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "3 pontos közép",
@@ -39371,8 +39371,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 16,
-      "att": 41
+      "made": 19,
+      "att": 47
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -39382,7 +39382,7 @@
      {
       "zone": "Közeli 2 pontos közép",
       "made": 2,
-      "att": 6
+      "att": 7
      },
      {
       "zone": "Közeli 2 pontos jobb",
@@ -39416,28 +39416,28 @@
      },
      {
       "zone": "3 pontos bal sarok",
-      "made": 1,
-      "att": 3
+      "made": 2,
+      "att": 4
      },
      {
       "zone": "3 pontos bal",
-      "made": 3,
-      "att": 15
+      "made": 4,
+      "att": 16
      },
      {
       "zone": "3 pontos közép",
       "made": 1,
-      "att": 10
+      "att": 11
      },
      {
       "zone": "3 pontos jobb",
       "made": 4,
-      "att": 12
+      "att": 14
      },
      {
       "zone": "3 pontos jobb sarok",
       "made": 0,
-      "att": 1
+      "att": 2
      }
     ]
    },
@@ -39799,8 +39799,8 @@
      },
      {
       "zone": "3 pontos jobb",
-      "made": 2,
-      "att": 9
+      "made": 3,
+      "att": 11
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -40040,7 +40040,7 @@
      {
       "zone": "Gyűrű",
       "made": 5,
-      "att": 9
+      "att": 10
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -40090,7 +40090,7 @@
      {
       "zone": "3 pontos bal",
       "made": 0,
-      "att": 7
+      "att": 8
      },
      {
       "zone": "3 pontos közép",
@@ -40099,8 +40099,8 @@
      },
      {
       "zone": "3 pontos jobb",
-      "made": 3,
-      "att": 4
+      "made": 4,
+      "att": 5
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -40123,7 +40123,7 @@
      {
       "zone": "Gyűrű",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -40182,8 +40182,8 @@
      },
      {
       "zone": "3 pontos jobb",
-      "made": 0,
-      "att": 2
+      "made": 1,
+      "att": 3
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -40202,8 +40202,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 11,
-      "att": 25
+      "made": 14,
+      "att": 30
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -40263,7 +40263,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 0,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -40930,8 +40930,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 31,
-      "att": 49
+      "made": 32,
+      "att": 54
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -40981,22 +40981,22 @@
      {
       "zone": "3 pontos bal",
       "made": 5,
-      "att": 24
+      "att": 27
      },
      {
       "zone": "3 pontos közép",
-      "made": 2,
-      "att": 9
+      "made": 3,
+      "att": 12
      },
      {
       "zone": "3 pontos jobb",
-      "made": 0,
-      "att": 9
+      "made": 1,
+      "att": 11
      },
      {
       "zone": "3 pontos jobb sarok",
-      "made": 2,
-      "att": 2
+      "made": 3,
+      "att": 3
      }
     ]
    },
@@ -41744,8 +41744,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 9,
-      "att": 25
+      "made": 10,
+      "att": 29
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -41794,8 +41794,8 @@
      },
      {
       "zone": "3 pontos bal",
-      "made": 3,
-      "att": 6
+      "made": 4,
+      "att": 7
      },
      {
       "zone": "3 pontos közép",
@@ -41804,8 +41804,8 @@
      },
      {
       "zone": "3 pontos jobb",
-      "made": 4,
-      "att": 10
+      "made": 5,
+      "att": 12
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -42210,8 +42210,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 19,
-      "att": 34
+      "made": 20,
+      "att": 36
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -42261,17 +42261,17 @@
      {
       "zone": "3 pontos bal",
       "made": 1,
-      "att": 4
+      "att": 6
      },
      {
       "zone": "3 pontos közép",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "3 pontos jobb",
-      "made": 4,
-      "att": 10
+      "made": 5,
+      "att": 11
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -42559,7 +42559,7 @@
      {
       "zone": "3 pontos bal",
       "made": 0,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "3 pontos közép",
@@ -42573,8 +42573,8 @@
      },
      {
       "zone": "3 pontos jobb sarok",
-      "made": 0,
-      "att": 0
+      "made": 2,
+      "att": 2
      }
     ]
    },
@@ -43554,7 +43554,7 @@
      {
       "zone": "Gyűrű",
       "made": 3,
-      "att": 10
+      "att": 11
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -43573,8 +43573,8 @@
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
-      "made": 0,
-      "att": 0
+      "made": 1,
+      "att": 1
      },
      {
       "zone": "Távoli 2 pontos bal",
@@ -43778,8 +43778,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 16,
-      "att": 35
+      "made": 21,
+      "att": 42
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -43844,7 +43844,7 @@
      {
       "zone": "3 pontos jobb sarok",
       "made": 0,
-      "att": 3
+      "att": 5
      }
     ]
    },
@@ -44065,7 +44065,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 1,
-      "att": 4
+      "att": 5
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -44887,8 +44887,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 10,
-      "att": 31
+      "made": 14,
+      "att": 37
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -44938,12 +44938,12 @@
      {
       "zone": "3 pontos bal",
       "made": 2,
-      "att": 9
+      "att": 10
      },
      {
       "zone": "3 pontos közép",
       "made": 3,
-      "att": 5
+      "att": 6
      },
      {
       "zone": "3 pontos jobb",
@@ -45629,8 +45629,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 6,
-      "att": 13
+      "made": 7,
+      "att": 14
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -45947,8 +45947,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 10,
-      "att": 25
+      "made": 11,
+      "att": 26
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -46029,23 +46029,23 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 14,
-      "att": 28
+      "made": 17,
+      "att": 36
      },
      {
       "zone": "Közeli 2 pontos bal",
-      "made": 0,
-      "att": 1
+      "made": 1,
+      "att": 3
      },
      {
       "zone": "Közeli 2 pontos közép",
       "made": 2,
-      "att": 6
+      "att": 7
      },
      {
       "zone": "Közeli 2 pontos jobb",
-      "made": 1,
-      "att": 5
+      "made": 3,
+      "att": 8
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -46059,13 +46059,13 @@
      },
      {
       "zone": "Távoli 2 pontos közép",
-      "made": 1,
-      "att": 3
+      "made": 2,
+      "att": 4
      },
      {
       "zone": "Távoli 2 pontos jobb",
-      "made": 0,
-      "att": 1
+      "made": 1,
+      "att": 2
      },
      {
       "zone": "Távoli 2 pontos jobb sarok",
@@ -46079,18 +46079,18 @@
      },
      {
       "zone": "3 pontos bal",
-      "made": 2,
-      "att": 6
+      "made": 5,
+      "att": 11
      },
      {
       "zone": "3 pontos közép",
       "made": 0,
-      "att": 2
+      "att": 4
      },
      {
       "zone": "3 pontos jobb",
-      "made": 1,
-      "att": 7
+      "made": 2,
+      "att": 8
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -46685,8 +46685,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 7,
-      "att": 17
+      "made": 8,
+      "att": 18
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -46696,7 +46696,7 @@
      {
       "zone": "Közeli 2 pontos közép",
       "made": 3,
-      "att": 6
+      "att": 7
      },
      {
       "zone": "Közeli 2 pontos jobb",
@@ -46731,12 +46731,12 @@
      {
       "zone": "3 pontos bal sarok",
       "made": 0,
-      "att": 4
+      "att": 5
      },
      {
       "zone": "3 pontos bal",
       "made": 0,
-      "att": 8
+      "att": 9
      },
      {
       "zone": "3 pontos közép",
@@ -46746,7 +46746,7 @@
      {
       "zone": "3 pontos jobb",
       "made": 2,
-      "att": 5
+      "att": 6
      },
      {
       "zone": "3 pontos jobb sarok",
@@ -48176,8 +48176,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 20,
-      "att": 34
+      "made": 22,
+      "att": 40
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -48206,8 +48206,8 @@
      },
      {
       "zone": "Távoli 2 pontos közép",
-      "made": 0,
-      "att": 0
+      "made": 1,
+      "att": 1
      },
      {
       "zone": "Távoli 2 pontos jobb",
@@ -90360,8 +90360,8 @@
      },
      {
       "zone": "3 pontos bal sarok",
-      "made": 0,
-      "att": 0
+      "made": 1,
+      "att": 2
      },
      {
       "zone": "3 pontos bal",
@@ -90390,6 +90390,6 @@
    }
   }
  },
- "updated_at": "2026-12-07T16:59:06Z",
+ "updated_at": "2026-12-11T11:49:35Z",
  "source": "hunbasket.hu"
 }
