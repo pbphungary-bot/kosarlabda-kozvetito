@@ -290,7 +290,11 @@ function refreshView() {
   if (!pv) { f.removeAttribute('src'); delete f.dataset.url; }
   fitPreview();
 }
-function fitPreview() { const w = $('prevWrap').clientWidth || 960, k = w / 1920; $('prev').style.transform = `scale(${k})`; }
+function fitPreview() { // the picture is always the whole 1920×1080 frame scaled to the box (in full screen: centred, whole picture visible)
+  const wrap = $('prevWrap'), w = wrap.clientWidth || 960, h = wrap.clientHeight || 540, fs = document.fullscreenElement === wrap, k = fs ? Math.min(w / 1920, h / 1080) : w / 1920;
+  $('prev').style.transform = `scale(${k})`; $('prev').style.left = fs ? `${(w - 1920 * k) / 2}px` : '0'; $('prev').style.top = fs ? `${(h - 1080 * k) / 2}px` : '0';
+}
+document.addEventListener('fullscreenchange', fitPreview);
 addEventListener('resize', fitPreview);
 
 /** What is already on air for this game (another laptop, an earlier visit): the controls start from it, unless the user has already clicked something in the meantime. */
@@ -528,6 +532,11 @@ document.addEventListener('keydown', e => {
   if (!/^[1-7]$/.test(e.key)) return;
   const b = $('onair').querySelectorAll('.onairBtn')[Number(e.key) - 1]; if (b && !b.disabled) { e.preventDefault(); b.click(); }
 });
+// preview size S / M / L (remembered in this browser) and full screen: only the size of the box on this page changes, never the picture or any link
+function applyPreviewSize() { const v = ['s', 'm', 'l'].includes(ls.get('nbia.live.prev')) ? ls.get('nbia.live.prev') : 's'; document.body.classList.remove('prev-s', 'prev-m', 'prev-l'); document.body.classList.add('prev-' + v); for (const b of document.querySelectorAll('[data-psize]')) { b.classList.toggle('on', b.dataset.psize === v); b.setAttribute('aria-pressed', b.dataset.psize === v); } fitPreview(); }
+document.querySelector('.lc-sizes').addEventListener('click', e => { const b = e.target.closest('[data-psize]'); if (b) { ls.set('nbia.live.prev', b.dataset.psize); applyPreviewSize(); } });
+$('prevFull').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else $('prevWrap').requestFullscreen?.().catch(() => {}); };
+applyPreviewSize();
 mountThemePanel($('themeBody'));
 if (window.ResizeObserver) new ResizeObserver(fitPreview).observe($('prevWrap'));
 
