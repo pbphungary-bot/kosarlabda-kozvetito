@@ -786,20 +786,20 @@
       "round": "12.",
       "home": "Duna Aszfalt-DTKH Kecskemét",
       "away": "Egis Körmend",
-      "result": "Előzetes",
+      "result": "45–51",
       "date": "2026. 12. 11.",
       "time": "18:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134909"
     },
     {
       "round": "12.",
       "home": "Délút-SZTE-Szedeák",
       "away": "Sopron KC",
-      "result": "Előzetes",
+      "result": "36–33",
       "date": "2026. 12. 11.",
       "time": "18:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134905"
     },
     {
@@ -994,16 +994,6 @@
     },
     {
       "round": "15.",
-      "home": "NHSZ-Szolnoki Olajbányász",
-      "away": "NKA Universitas Pécs",
-      "result": "Előzetes",
-      "date": "2027. 01. 02.",
-      "time": "18:00",
-      "status": "scheduled",
-      "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134943"
-    },
-    {
-      "round": "15.",
       "home": "PHOENIX Fóti Tigrisek",
       "away": "Délút-SZTE-Szedeák",
       "result": "Előzetes",
@@ -1121,6 +1111,16 @@
       "time": "18:00",
       "status": "scheduled",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134933"
+    },
+    {
+      "round": "15.",
+      "home": "NHSZ-Szolnoki Olajbányász",
+      "away": "NKA Universitas Pécs",
+      "result": "Előzetes",
+      "date": "2027. 01. 19.",
+      "time": "18:00",
+      "status": "scheduled",
+      "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134943"
     },
     {
       "round": "17.",
@@ -1823,5 +1823,5 @@
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_135095"
     }
   ],
-  "updated_at": "2026-12-11T01:59:36.662516+00:00"
+  "updated_at": "2026-12-11T18:02:18.544294+00:00"
 }

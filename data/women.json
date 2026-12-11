@@ -724,16 +724,6 @@
     },
     {
       "round": "15.",
-      "home": "VBW CEKK Cegléd",
-      "away": "DVTK HUNTHERM",
-      "result": "Előzetes",
-      "date": "2027. 01. 09.",
-      "time": "18:00",
-      "status": "scheduled",
-      "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135641"
-    },
-    {
-      "round": "15.",
       "home": "Vasas Akadémia",
       "away": "ELTE BEAC Újbuda",
       "result": "Előzetes",
@@ -741,6 +731,16 @@
       "time": "18:00",
       "status": "scheduled",
       "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135647"
+    },
+    {
+      "round": "15.",
+      "home": "VBW CEKK Cegléd",
+      "away": "DVTK HUNTHERM",
+      "result": "Előzetes",
+      "date": "2027. 01. 10.",
+      "time": "18:00",
+      "status": "scheduled",
+      "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135641"
     },
     {
       "round": "15.",
@@ -1103,5 +1103,5 @@
       "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135725"
     }
   ],
-  "updated_at": "2026-12-10T08:34:47.856288+00:00"
+  "updated_at": "2026-12-11T18:02:18.545118+00:00"
 }
