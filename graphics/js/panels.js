@@ -79,7 +79,13 @@ export function createPanels(ctx) {
     });
   }
 
-  const PS_SRC = [['manual', 'Kézi'], ['season', 'Idei átlag (alapszakasz)'], ['seasonAll', 'Idei átlag (minden sorozat együtt)'], ['prev', 'Előző szezon (alapszakasz)'], ['prevAll', 'Előző szezon (minden sorozat)'], ['career', 'Karrier (alapszakasz)'], ['last', 'Utolsó N meccs']];
+  const PS_SRC = [['manual', 'Kézi'], ['season', 'Idei átlag (alapszakasz)'], ['seasonAll', 'Idei átlag (minden sorozat együtt)'], ['prev', 'Előző szezon (alapszakasz)'], ['prevAll', 'Előző szezon (minden sorozat)'], ['pick', 'Szezon kézzel (alapszakasz)'], ['pickAll', 'Szezon kézzel (minden sorozat)'], ['career', 'Karrier (alapszakasz)'], ['last', 'Utolsó N meccs']];
+  // the seasons of the chosen player's page (newest first); the stored one is kept in the list even while the page is still loading
+  function seasonOpts(cur) {
+    const list = ctx.playerSeasons ? ctx.playerSeasons() : [];
+    if (cur && !list.includes(cur)) list.push(cur);
+    return `<option value="">legutóbbi korábbi szezon</option>` + list.map(x => `<option value="${x}" ${x === cur ? 'selected' : ''}>${x}</option>`).join('');
+  }
   function psConfigHtml(s) {
     const c = psConfig(s), lg = state.league;
     const num = (id, v, min, max, step = 1) => `<input type="number" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}">`;
@@ -91,6 +97,7 @@ export function createPanels(ctx) {
       <div class="row2"><label>Oszlopok a felirat előtt (bal oldalon) ${num('psLabelAfter', c.labelAfter, 0, c.cols)}</label></div>
       <label>Oszlopok adatforrása (a Hunbasket játékosoldalából; a „kézi” oszlopot te írod). Az „Utolsó N meccs” oszlopnak saját N-je van – így pl. az utolsó 2 meccs mehet az előző szezon mellé.</label>
       <div class="row2">${c.colSrc.map((k, i) => `<label>${i + 1}. oszlop <select class="psSrc" data-i="${i}">${PS_SRC.map(([v, l]) => `<option value="${v}" ${v === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+        <span ${k === 'pick' || k === 'pickAll' ? '' : 'hidden'}><select class="psSeason" data-i="${i}">${seasonOpts(c.colSeason[i])}</select></span>
         <span class="psNwrap" ${k === 'last' ? '' : 'hidden'}>utolsó <input type="number" class="psColN" data-i="${i}" min="1" max="20" value="${c.colN[i]}" style="width:3.5em"> meccs</span></label>`).join('')}</div>
       <div class="row2">${rowSel}</div>
       <div class="row2"><label>Fotó magassága (px; 0 = a lehető legnagyobb) ${num('psPhotoH', c.photoH, 0, 1000)}</label>
@@ -116,6 +123,7 @@ export function createPanels(ctx) {
     $('psRows').onchange = () => { const k = n('psRows', 1, PS_MAX_ROWS), c = psConfig(s); psSet(s, { rows: Array.from({ length: k }, (_, i) => c.rows[i] || 'pts') }); };
     $('psLabelAfter').onchange = () => psSet(s, { labelAfter: n('psLabelAfter', 0, psConfig(s).cols) });
     document.querySelectorAll('.psColN').forEach(el => el.onchange = () => { const colN = [...psConfig(s).colN]; colN[+el.dataset.i] = Math.min(20, Math.max(1, Math.round(+el.value) || 1)); psSet(s, { colN }); });
+    document.querySelectorAll('.psSeason').forEach(el => el.onchange = () => { const colSeason = [...psConfig(s).colSeason]; colSeason[+el.dataset.i] = el.value; psSet(s, { colSeason }); });
     wirePsStyle(s);
     document.querySelectorAll('.psSrc').forEach(el => el.onchange = () => { const colSrc = [...psConfig(s).colSrc]; colSrc[+el.dataset.i] = el.value; psSet(s, { colSrc }); });
     for (const [id, key] of [['psFsRows', 'fsRows'], ['psFsHeaders', 'fsHeaders'], ['psFsTitle', 'fsTitle'], ['psFsSub', 'fsSub']]) $(id).onchange = () => psSet(s, { [key]: n(id, 0, 300) });

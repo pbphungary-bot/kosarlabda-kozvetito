@@ -892,6 +892,19 @@ try {
     await open();
     await page.selectOption('#psBox .psSrc[data-i="1"]', 'prev'); await page.waitForTimeout(400);
     // colour + shadow of the first column in one go
+    // a season picked by hand: find a player with an earlier season on the page, pick it for column 2
+    await open();
+    await page.selectOption('#psBox .psSrc[data-i="1"]', 'pick'); await page.waitForTimeout(500); await open();
+    const nPlayers = await page.$$eval('#psPlayer option', o => o.length);
+    let picked = '';
+    for (let i = 0; i < Math.min(nPlayers, 14) && !picked; i++) {
+      await page.selectOption('#psPlayer', { index: i }); await page.waitForTimeout(700); await open();
+      picked = await page.evaluate(() => { const o = [...document.querySelectorAll('#psBox .psSeason[data-i="1"] option')].find(x => x.value); return o ? o.value : ''; });
+    }
+    assert.ok(picked, 'some player of the team has an earlier season on the player page');
+    await page.selectOption('#psBox .psSeason[data-i="1"]', picked); await page.waitForTimeout(500);
+    const h2 = await page.evaluate(() => (window.__studio.current().values.h2 || {}).text || '');
+    assert.ok(h2.startsWith(picked), 'column 2 shows the picked season: ' + JSON.stringify(h2));
     await open();
     await page.evaluate(() => { const el = document.querySelector('#psBox .psCol[data-u="4"]'); el.value = '#ff0000'; el.dispatchEvent(new Event('input', { bubbles: true })); });
     await page.waitForTimeout(300);
