@@ -427,9 +427,9 @@ export function bindPlayerCompare(store, lg, homeId, awayId, sel = {}) {
       if (r !== null) return field(`(${r}.)`, src);
       const hr = rankOf(p, PLAYER_COLS[s.key], s, true);
       if (hr === null) return field(null, src);
-      const small = 40, t = `(${hr}.)`;
+      const small = 40, t = `(${hr}.)`; // owner 2026-12-11: a space and a * in normal size follow it and mark the would-be rank
       const why = [few(p) ? `kevés meccs (${num(p?.['M.']) ?? 0} < ${minM})` : '', ATTEMPTS[s.key] && (num(p?.[ATTEMPTS[s.key]]) ?? 0) < 1 ? 'kevesebb mint 1 kísérlet/meccs' : ''].filter(Boolean).join(' és ');
-      return { text: `– ${t}`, runs: [{ text: '– ' }, { text: t, size: small, dy: -(RANK_SIZE - small) * 0.365 }], source: `Kevés meccs / dobás alatt (${why}): nincs hivatalos helyezés; kisebb betűvel az a hely, ahol az értéke a feltételeket teljesítők között állna` };
+      return { text: `– ${t} *`, runs: [{ text: '– ' }, { text: t, size: small, dy: -(RANK_SIZE - small) * 0.365 }, { text: ' *' }], source: `Kevés meccs / dobás alatt (${why}): nincs hivatalos helyezés; kisebb betűvel az a hely, ahol az értéke a feltételeket teljesítők között állna` };
     };
     const noRank = { ...off, source: 'A helyezés csak az idei átlagnál értelmezett (a másik forrásnak nincs ligasorrendje)' };
     v[`home.rank.${s.key}`] = srcOf('home').kind !== 'season' ? { ...noRank } : sel.ranks?.home === false ? { ...off } : rankField(hr, hp?.p, s);
