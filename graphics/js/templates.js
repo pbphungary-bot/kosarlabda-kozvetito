@@ -101,10 +101,10 @@ function comparison(id, league, psd, g, type = 'comparison', rowKeys = null) {
     const yr = g.level ? y : g.rankY + i * 89.6;
     const common = { size: 74.6667, tracking: 25, outline: ol(3, '#ffffff', 1), align: 'center', maxWidth: 170 };
     els.push(
-      { id: `home.rank.${s.key}`, type: 'text', label: `Hazai ${s.label} helyezés`, group: pc ? 'Hazai helyezések' : 'Hazai', x: g.hr, y: yr, ...common, tracking: g.rankTracking, color: '#383838', maxWidth: 110, runs: true },
+      { id: `home.rank.${s.key}`, type: 'text', label: `Hazai ${s.label} helyezés`, group: pc ? 'Hazai helyezések' : 'Hazai', x: g.hr, y: yr, ...common, tracking: g.rankTracking, color: '#383838', maxWidth: 160, runs: true },
       { id: `home.${s.key}`, type: 'text', label: `Hazai ${s.label}`, group: pc ? 'Hazai értékek' : 'Hazai', x: g.hv, y, ...common, color: GREEN },
       { id: `away.${s.key}`, type: 'text', label: `Vendég ${s.label}`, group: pc ? 'Vendég értékek' : 'Vendég', x: g.av, y, ...common, color: RED },
-      { id: `away.rank.${s.key}`, type: 'text', label: `Vendég ${s.label} helyezés`, group: pc ? 'Vendég helyezések' : 'Vendég', x: g.ar, y: yr, ...common, tracking: g.rankTracking, color: '#373737', maxWidth: 110, runs: true },
+      { id: `away.rank.${s.key}`, type: 'text', label: `Vendég ${s.label} helyezés`, group: pc ? 'Vendég helyezések' : 'Vendég', x: g.ar, y: yr, ...common, tracking: g.rankTracking, color: '#373737', maxWidth: 160, runs: true },
     );
     if (pc) els.push({ id: `label.${s.key}`, type: 'text', label: `${s.label} – sor felirata`, group: 'Sorok', x: g.cx, y, ...common, color: '#000000', outline: ol(3, '#ffffff'), maxWidth: 190 });
   });

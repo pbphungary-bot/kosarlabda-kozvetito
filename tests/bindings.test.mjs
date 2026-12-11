@@ -613,7 +613,7 @@ test('key players (owner 2026-12-11): a percentage under 1 attempt / game shows 
       if ((Number(o.p['M.']) || 0) < 6) continue;
       const k = Number(o.p['3P K']) || 0, v = bindPlayerCompare(store, 'men', id, id, { home: o.key }), r = v['home.rank.fg3_pct'];
       if (k >= 1) { assert.match(r.text, /^\(\d+\.\)$/); assert.ok(!r.runs, 'qualified: plain rank'); plain++; }
-      else if (k > 0) { assert.match(r.text, /^\(\d+\.\)$/); assert.equal(r.runs[0].size, 40, 'would-be rank in smaller type'); small++; }
+      else if (k > 0) { assert.match(r.text, /^– \(\d+\.\)$/); assert.equal(r.runs[1].size, 40, 'would-be rank in smaller type next to the dash'); small++; }
       else { assert.ok(r.missing || !r.text, 'no attempts: no rank'); none++; }
     }
   }
