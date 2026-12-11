@@ -37,17 +37,20 @@ export function drawBoard(canvas, view, mark = null, logos = {}) {
     else if (mode === 'logo') logo((nx0 + nx1) / 2, 32);
     else text(c, v.code, (nx0 + nx1) / 2, mid, 34, '#ffffff');
     text(c, v.score, (g.score[0] + g.score[1]) / 2, (ty0 + ty1) / 2, 34, '#0b0b0b');
-    if (view.timeouts) for (let i = 0; i < view.toAllow; i++) { // timeouts left: dots under the bar, left edge of the team block (our own addition, the broadcast's bar has none)
-      c.beginPath(); c.arc((side === 'away' ? g.name[0] - 38 : g.name[0] + 6) + i * 14, BAR.y + BAR.h + 9, 4.5, 0, Math.PI * 2); c.fillStyle = i < v.toLeft ? COL.to : COL.toUsed; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#000'; c.stroke();
-    }
   }
   const [ly0, ly1] = G.low, lm = (ly0 + ly1) / 2;
   const cell = (x0, x1, fill) => { rr(c, x0, ly0, x1 - x0, ly1 - ly0, 3); c.fillStyle = fill; c.fill(); };
   const base = vgrad(c, ly0, ly1, '#262626', '#101010');
-  cell(...G.period, base); text(c, view.periodText, (G.period[0] + G.period[1]) / 2, lm, 24, '#ffffff');
-  if (view.clockText !== null) { cell(...G.clock, base); text(c, view.clockText, (G.clock[0] + G.clock[1]) / 2, lm, 24, '#ffffff'); }
+  // with the timeout dots the lower row is: dots (home) | period | clock | shot clock | dots (away), all inside the bar; without them the broadcast's own layout
+  const L = view.timeouts ? { dh: [1478, 1522], period: [1525, 1595], clock: [1598, view.shotText !== null ? 1676 : 1753], shot: [1679, 1753], da: [1756, 1799] } : { period: G.period, clock: G.clock, shot: G.shot };
+  if (view.timeouts) for (const [side, d] of [['home', L.dh], ['away', L.da]]) {
+    cell(...d, base);
+    for (let i = 0; i < view.toAllow; i++) { c.beginPath(); c.arc((d[0] + d[1]) / 2 + (i - (view.toAllow - 1) / 2) * 12, lm, 4.3, 0, Math.PI * 2); c.fillStyle = i < view[side].toLeft ? COL.to : COL.toUsed; c.fill(); }
+  }
+  cell(...L.period, base); text(c, view.periodText, (L.period[0] + L.period[1]) / 2, lm, 24, '#ffffff');
+  if (view.clockText !== null) { cell(...L.clock, base); text(c, view.clockText, (L.clock[0] + L.clock[1]) / 2, lm, 24, '#ffffff'); }
   if (view.shotText !== null) {
-    const [x0, x1] = G.shot, rg = c.createRadialGradient((x0 + x1) / 2, lm, 2, (x0 + x1) / 2, lm, (x1 - x0) / 1.7);
+    const [x0, x1] = L.shot, rg = c.createRadialGradient((x0 + x1) / 2, lm, 2, (x0 + x1) / 2, lm, (x1 - x0) / 1.7);
     rg.addColorStop(0, view.shotWarn ? '#ff3a2c' : '#c8281e'); rg.addColorStop(1, '#4a0b08'); cell(x0, x1, rg); text(c, view.shotText, (x0 + x1) / 2, lm, 24, '#ffffff');
   }
   if (mark) c.drawImage(mark, G.mark[0] - G.mark[2] / 2, G.mark[1] - G.mark[2] / 2, G.mark[2], G.mark[2]);
