@@ -64,6 +64,8 @@ async function hermetic(c) {
   if (FIXED_NOW) await c.clock.setFixedTime(new Date(FIXED_NOW));
   // the score bug fit moves / shrinks big graphics: the frame / layout mechanics tests run with it switched off (the score bug tests choose their own setting)
   await c.addInitScript(() => { try { if (localStorage.getItem('nbia.studio.bug.v1') === null) localStorage.setItem('nbia.studio.bug.v1', '"off"'); } catch { /* storage unavailable */ } });
+  // the redesigned control page (live.html, 2026-12-11) folds the owner box and the technical settings away: these old checks drive controls inside them, so the folds are opened here (the fold itself is covered by the "control page" checks)
+  await c.addInitScript(() => { addEventListener('DOMContentLoaded', () => { if (!/\/live\.html$/.test(location.pathname)) return; const open = () => document.querySelectorAll('details.tech:not([open]), #defaultsBox:not([open])').forEach(d => { d.open = true; }); open(); new MutationObserver(open).observe(document.body, { childList: true, subtree: true }); }); });
   return c;
 }
 
@@ -1690,7 +1692,7 @@ try {
     const rows = () => ap.$$eval('#opts [data-side="home"][data-code]', r => r.map(e => e.dataset.code));
     const before = await rows(); assert.ok(before.length >= 2);
     await ap.locator('#opts [data-side="home"][data-code] .stDown').first().click();
-    await ap.waitForFunction(() => /Elküldve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
+    await ap.waitForFunction(() => /Mentve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
     const after = await rows(); assert.equal(after[0], before[1]); assert.equal(after[1], before[0], 'the first card moved down one place');
     const ov = await kctx.newPage(); await ov.goto(`${URL}/graphics/overlay.html?game=whun_135588&show=livestart`);
     await ov.waitForFunction(() => window.__overlay.drawn().startsWith('livestart|'), null, { timeout: 30000 });
@@ -1708,7 +1710,7 @@ try {
     await ap.click('.onairBtn[data-g="livestart"]'); await ap.waitForSelector('#opts .stBigger');
     assert.equal(await ap.isChecked('#kOutlineOn'), false, 'changing the court outline did not change the card version'); assert.equal(await ap.inputValue('#kOutlineHex'), '#ffffff');
     await ap.click('#opts .stBigger'); await ap.click('#opts .stBigger'); assert.equal(await ap.textContent('#stSizeOut'), '120%', 'two clicks of "Nagyobb" = +20 % for all photos');
-    await ap.check('#kOutlineOn'); await ap.waitForFunction(() => /Elküldve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
+    await ap.check('#kOutlineOn'); await ap.waitForFunction(() => /Mentve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
     await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135588', { cache: 'no-store' })).json(); return j.state.startPhotoScale === 120 && j.state.startOutlineOn === true; }, null, { timeout: 15000 });
   });
   await check('Builder: a link per live graphic always shows its own graphic, whatever the builder has on air', async () => {
@@ -1918,7 +1920,7 @@ try {
     await ap.fill('#game', 'hun_134875'); await ap.dispatchEvent('#game', 'change'); await ap.waitForSelector('.onairBtn[data-g="liveteam"]:not([disabled])');
     await ap.click('.onairBtn[data-g="liveteam"]'); await ap.waitForSelector('.tStat');
     await ap.evaluate(() => { const e = document.querySelector('.tStat[value="tov"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); });
-    await ap.waitForFunction(() => /Elküldve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
+    await ap.waitForFunction(() => /Mentve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
     await new Promise(r => setTimeout(r, 900)); assert.equal((await cfg()).defaults.teamStats.join(), 'fg2,oreb', 'a tick inside a game does not change the default');
     // a commentator opens ANOTHER game: it starts with the owner's ticks; the overlay of a never-touched game draws them too
     const ccx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1500 } })); // a commentator's own browser: no admin key
@@ -1930,7 +1932,7 @@ try {
     assert.equal(await ov.evaluate(() => window.__overlay.keys()), 'fg2,oreb', 'the overlay of a game nobody touched draws the owner\'s rows');
     // the commentator changes it: saved for that game only; a later change of the owner does not touch it
     await cp.evaluate(() => { const e = document.querySelector('.tStat[value="blk"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); });
-    await cp.waitForFunction(() => /Elküldve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
+    await cp.waitForFunction(() => /Mentve/.test(document.getElementById('pushInfo').textContent), null, { timeout: 15000 });
     assert.equal((await cfg()).defaults.teamStats.join(), 'fg2,oreb', 'a commentator never changes the default');
     await ov.waitForFunction(() => window.__overlay.keys() === 'fg2,oreb,blk', null, { timeout: 15000 }); // and that game's overlay follows the commentator
     await ap.evaluate(() => { const e = document.querySelector('.dTeam[value="stl"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); });
@@ -2867,6 +2869,36 @@ try {
     assert.equal(await lp.isChecked('#autoScorer'), false, 'a manual pick ends the automatic mode');
     await lp.waitForFunction(async () => { const r = await fetch('../live-state?game=whun_135563'); return (await r.json()).state?.auto !== true; }, null, { timeout: 15000 });
     await bctx.close();
+  });
+
+  await check('Control page (owner 2026-12-11): one screen at 1920x1080, keys masked but copied in full, lock, keys 1-7, a colour theme that changes nothing in the links', async () => {
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
+    const cctx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 }, permissions: ['clipboard-read', 'clipboard-write'] }));
+    await cctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const cp = await cctx.newPage(); await cp.goto(`${URL}/graphics/live.html`);
+    await cp.fill('#token', 'sekret123'); await cp.fill('#game', 'whun_135563'); await cp.dispatchEvent('#game', 'change');
+    await cp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent) && document.querySelector('.onairBtn[data-g="livestat"]:not([disabled])'), null, { timeout: 30000 });
+    assert.ok(await cp.evaluate(() => document.documentElement.scrollHeight <= 1080 && document.documentElement.scrollWidth <= 1920), 'no scrolling at 1920x1080');
+    assert.equal(await cp.locator('.lc-col').count(), 5, 'five columns for a commentator');
+    const shown = await cp.inputValue('.catLink[data-g="liveteam"]'); assert.ok(!shown.includes('sekret123') && shown.includes('token=••••••••'), 'the key is masked in the link field');
+    await cp.click('.catCopy[data-g="liveteam"]'); assert.equal(await cp.evaluate(() => navigator.clipboard.readText()), await cp.evaluate(() => window.__builder.catLink('liveteam')), 'copy gives the full link');
+    assert.match(await cp.evaluate(() => navigator.clipboard.readText()), /game=whun_135563&show=liveteam&token=sekret123$/);
+    assert.equal(await cp.textContent('.catCopy[data-g="liveteam"]'), 'Másolva ✓');
+    await cp.click('#tokBtn'); assert.ok((await cp.inputValue('.catLink[data-g="liveteam"]')).includes('sekret123'), 'Token mutatása shows it'); await cp.click('#tokBtn');
+    await cp.locator('body').click({ position: { x: 3, y: 3 } }); await cp.keyboard.press('3'); await cp.waitForFunction(() => window.__builder.state().graphic === 'liveleaders');
+    await cp.click('#game'); await cp.keyboard.type('4'); assert.equal(await cp.evaluate(() => window.__builder.state().graphic), 'liveleaders', 'a key typed into a field does not switch');
+    await cp.fill('#game', 'whun_135563'); await cp.locator('body').click({ position: { x: 3, y: 3 } }); await cp.keyboard.press('1'); await cp.waitForSelector('.pchip');
+    const before = await cp.locator('input.pStat').evaluateAll(a => a.map(x => x.checked).join());
+    await cp.click('.lc-switch'); assert.equal(await cp.evaluate(() => document.getElementById('opts').inert), true, 'locked');
+    await cp.mouse.click(...await cp.locator('label:has(input.pStat)').last().boundingBox().then(r => [r.x + 20, r.y + 20]));
+    assert.equal(await cp.locator('input.pStat').evaluateAll(a => a.map(x => x.checked).join()), before, 'the lock ignores clicks'); await cp.click('.lc-switch');
+    const links = () => cp.evaluate(() => ({ m: window.__builder.link(), c: window.__builder.catLink('livex') }));
+    const l0 = await links(); await cp.click('#themeBox summary'); await cp.click('[data-preset="Világos"]');
+    assert.deepEqual(await links(), l0, 'the theme changes no link'); assert.equal(await cp.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(238, 241, 246)');
+    await cp.fill('[data-hex="text"]', '#eeeeee'); await cp.dispatchEvent('[data-hex="text"]', 'input'); assert.match(await cp.textContent('.lc-warn-box'), /kontraszt/, 'low contrast is warned about');
+    await cp.reload(); await cp.waitForSelector('#themeBox'); assert.equal(await cp.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--lc-text').trim()), '#eeeeee', 'the theme is remembered in this browser');
+    await cp.click('#themeBox summary'); await cp.click('#themeReset');
+    await cctx.close();
   });
 
   await check('Webshop insert: the phone swing angle, side and tempo can be set (and kept after a reload)', async () => {
