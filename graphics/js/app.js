@@ -9,7 +9,7 @@ import { render, loadFonts, measure, logoOutlines } from './engine.js';
 import { createPanels } from './panels.js';
 import { PACKAGE_ITEMS, fileNameFor, zipName, readmeText, buildZip } from './package.js';
 import {
-  bindComparison, bindPlayerCompare, bindPlayerSpecial, bindRoster, rosterPlayers, isForeign, bindForm, bindH2H, bindTiebreak, applyTiebreakDims, tbDims, TB_DIM_LIMITS, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
+  bindComparison, bindPlayerCompare, bindPlayerSpecial, pageSeasons, playerIdFor, bindRoster, rosterPlayers, isForeign, bindForm, bindH2H, bindTiebreak, applyTiebreakDims, tbDims, TB_DIM_LIMITS, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
   , PHOTO_OUTLINE_MAX, photoOutlineSize
 } from './binders.js';
 import { decodeFeed, parseGame, gameCode, feedUrl, feedProblem, applyOfficialNames, needsOfficialNames } from './live.js';
@@ -1074,6 +1074,7 @@ async function update(full) {
     const had = store.lazyLoaded?.[state.league + 'playerPages'];
     await store.loadLazy(state.league, 'playerPages', fetchData);
     if (!had && seq !== updateSeq) return;
+    if (!had && tpl().type === 'playerspecial') renderSelection(); // the season list of the picker needs the page data
   }
   const t = tpl();
   renderBaseOpacity();
@@ -1401,6 +1402,10 @@ const effOf = id => LAY.effective(bench(), overrides(), id);
 const { psConfigHtml, wirePsConfig, bgState, bgHtml, wireBg, extraPanelHtml, wireExtraPanel, refreshExtraSizes } = createPanels({
   state, images, esc, tpl, update, renderSelection, renderInspector, renderLayoutState, renderOverlay, saveState, ovFor, effOf, elById, toast,
   lastReport: () => lastReport,
+  playerSeasons: () => { // seasons on the chosen player's page (the Játékos-különleges season picker)
+    const P = pickPlayer(store, state.league, sel().teamId, sel().ps?.player), pid = P ? playerIdFor(store, state.league, sel().teamId, P.name) : null;
+    return pageSeasons(pid ? store.playerPage(state.league, pid) : null);
+  },
 });
 
 function renderLayoutPanel() {

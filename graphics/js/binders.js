@@ -482,6 +482,18 @@ export function seasonRowMap(page, table, back) {
   return { map: Object.fromEntries(PP_SEASON.map((c, i) => [c, row.average[i]])), label: want };
 }
 
+/** The seasons of the player page's career tables that can be picked by hand, newest first (a season of 'summary' or 'regular'). */
+export function pageSeasons(page) {
+  const set = new Set();
+  for (const t of ['summary', 'regular']) for (const r of page?.career?.[t] || []) if (/^\d{4}\/\d{4}$/.test(r.label)) set.add(r.label);
+  return [...set].sort().reverse();
+}
+/** Averages of the season row with exactly this label ('regular' = regular season, 'summary' = all series together). */
+export function seasonByLabel(page, table, label) {
+  const row = (page?.career?.[table] || []).find(r => r.label === label);
+  return row ? { map: Object.fromEntries(PP_SEASON.map((c, i) => [c, row.average[i]])), label } : null;
+}
+
 /** Name, the data columns (season / career / last N games) and the club logo come from the data; story, manual columns and photo are the operator's. */
 export function bindPlayerSpecial(store, lg, teamId, playerKey, tpl) {
   const P = pickPlayer(store, lg, teamId, playerKey);
@@ -500,12 +512,15 @@ export function bindPlayerSpecial(store, lg, teamId, playerKey, tpl) {
   const seasonMaps = { season: null, seasonAll: null, prev: null, prevAll: null };
   if (P) seasonMaps.season = { map: Object.fromEntries(Object.keys(P.p).map(k => [k, P.p[k]])), label: seasonSrc, head: (() => { const m = Math.round(num(P.p['M.']) ?? 0); return m ? `${m} idei\nmeccs` : ''; })() };
   const sr = (table, back) => { const r = seasonRowMap(page, table, back); return r ? { map: r.map, label: `Hunbasket játékosoldal – ${r.label}${table === 'summary' ? ' (minden sorozat együtt)' : ' (alapszakasz)'}`, head: `${r.label}${table === 'summary' ? '\nösszes' : ''}\n(${Math.round(num(r.map['M.']) ?? 0)} meccs)` } : null; };
+  // a season picked by hand (owner 2026-12-11): any season of the player page, regular season or all series together
+  const pickSeason = (table, k) => { const lab = cfg.colSeason[k - 1] || pageSeasons(page).find(x => x !== pageSeason(page)); const r = lab ? seasonByLabel(page, table, lab) : null; return r ? { map: r.map, label: `Hunbasket játékosoldal – ${r.label}${table === 'summary' ? ' (minden sorozat együtt)' : ' (alapszakasz)'}`, head: `${r.label}${table === 'summary' ? '\nösszes' : ''}\n(${Math.round(num(r.map['M.']) ?? 0)} meccs)` } : null; };
   seasonMaps.seasonAll = sr('summary', 0); seasonMaps.prev = sr('regular', 1); seasonMaps.prevAll = sr('summary', 1);
   const colMap = k => {
     const kind = cfg.colSrc[k - 1];
     if (kind === 'manual') return null;
     if (kind === 'career') return car ? { map: car.map, label: 'Hunbasket játékosoldal – karrier (alapszakasz)', head: car.seasons.length ? `Karrier\n${car.seasons[0].slice(0, 4)}–${car.seasons.at(-1).slice(5)}` : 'Karrier' } : null;
     if (kind === 'last') { const n = cfg.colN[k - 1], m = lastGamesMap(page, n); return m ? { map: m, label: `Hunbasket játékosoldal – az utolsó ${m['M.']} meccs átlaga`, head: `Utolsó ${m['M.']}\nmeccs` } : null; }
+    if (kind === 'pick' || kind === 'pickAll') return pickSeason(kind === 'pick' ? 'regular' : 'summary', k);
     return seasonMaps[kind] || null;
   };
   const sample = tpl.elements.find(e => e.id === 'r0.c1');
