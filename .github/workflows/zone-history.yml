@@ -2,12 +2,17 @@ name: Hunbasket Shot Zones
 # Shot-flow animation data: shooting per zone of every player and club. Monday and Friday morning (06:00 Hungarian winter time,
 # after the daily player-page run), because a team can play twice a week. Only the ONGOING season is read again; finished
 # seasons are kept. Then the estimated (*) seasons are re-derived from the fresh totals.
+# Scheduler note (2026-12-11): GitHub started the 05:00 run 11 h late on Monday and not at all on Friday morning (every once-a-day
+# morning workflow of this repo ran 10-15 h late that week; only the frequent ones are on time). The minute 0 is the busiest slot, so
+# the job is triggered several times a day at odd minutes; the first successful run of the day does the work, the later triggers stop
+# in seconds (gate step). A manual start (workflow_dispatch) always runs.
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 5 * * 1,5'
+    - cron: '41 4,7,10,13,16,19 * * 1,5'
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: basketball-zone-history
   cancel-in-progress: false
@@ -16,19 +21,35 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      - name: Gate - skip when this workflow already succeeded today
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            n=$(gh api "repos/${{ github.repository }}/actions/workflows/zone-history.yml/runs?status=success&created=>=$(date -u +%F)" --jq '.total_count')
+            echo "successful runs today: $n"
+            if [ "$n" -gt 0 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+          fi
       - uses: actions/checkout@v4
+        if: steps.gate.outputs.skip != 'true'
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != 'true'
         with:
           python-version: '3.11'
-      - run: python -m pip install beautifulsoup4 lxml
+      - if: steps.gate.outputs.skip != 'true'
+        run: python -m pip install beautifulsoup4 lxml
       - name: 'Players - zone shooting of the ongoing season (new players, all their seasons)'
+        if: steps.gate.outputs.skip != 'true'
         run: python scripts/update_zone_history.py --current
       - name: Clubs - zone shooting of the ongoing season
+        if: steps.gate.outputs.skip != 'true'
         run: python scripts/update_zone_history_teams.py
       - name: Estimated seasons from the real season totals
+        if: steps.gate.outputs.skip != 'true'
         run: python scripts/update_zone_estimates.py
       - name: Commit changed zone data
-        if: success()
+        if: success() && steps.gate.outputs.skip != 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
