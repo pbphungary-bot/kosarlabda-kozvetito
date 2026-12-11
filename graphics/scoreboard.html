@@ -49,7 +49,7 @@
   body.m .team .fMinus, body.m .team .fPlus, body.m .team .tMinus, body.m .team .tPlus { flex: 1 1 30%; font-size: 0; min-height: 48px; }
   body.m .team .fMinus::after, body.m .team .tMinus::after { content: '−'; font-size: 26px; } body.m .team .fPlus::after, body.m .team .tPlus::after { content: '+'; font-size: 26px; }
   body.m .team .tVal, body.m .team .fVal { flex: 1 1 20%; font-size: 26px; min-width: 0; }
-  body.m .team .row:has(.fVal)::before { content: 'Csapathiba'; font-size: 12px; flex: 1 1 100%; } body.m .team .row:has(.tVal)::before { content: 'Időkérés maradt'; font-size: 12px; flex: 1 1 100%; }
+  body.m .team .row:has(.fVal)::before { content: 'Csapathiba'; font-size: 12px; flex: 1 1 100%; } body.m .team .row:has(.tVal)::before { content: 'Időkérés (felhasznált)'; font-size: 12px; flex: 1 1 100%; }
   body.m .team .row .hint { display: none; }
   body.m .team .nm { width: 100%; }
   body.m .team .row:has(.nm) { display: none; } body.m.setup .team .row:has(.nm) { display: flex; }
@@ -96,14 +96,14 @@
     <div class="row"><b>Pont</b> <button class="minus" data-d="-3">−3</button><button class="minus" data-d="-2">−2</button><button class="minus" data-d="-1">−1</button>
       <input type="number" class="score" min="0" max="999"><button class="plus" data-d="1">+1</button><button class="plus" data-d="2">+2</button><button class="plus" data-d="3">+3</button></div>
     <div class="row"><b>Csapathiba</b> <button class="minus fMinus">−</button><span class="big fVal">0</span><button class="plus fPlus">+</button></div>
-    <div class="row"><b>Időkérés</b> <button class="tMinus">Visszavon</button><span class="big tVal">0</span><button class="tPlus">Időkérés</button><span class="hint">(a félidőben maradt)</span></div>
+    <div class="row"><b>Időkérés</b> <button class="tMinus">Visszavon</button><span class="big tVal">0</span><button class="tPlus">Időkérés</button><span class="hint">(a félidőben felhasznált)</span></div>
     <div class="row"><label>Rövid név (max. 4) <input type="text" class="nm" maxlength="4" size="5"></label></div>
   </div>
   <div class="box team" data-side="away"><h3>Vendég <span class="code"></span></h3>
     <div class="row"><b>Pont</b> <button class="minus" data-d="-3">−3</button><button class="minus" data-d="-2">−2</button><button class="minus" data-d="-1">−1</button>
       <input type="number" class="score" min="0" max="999"><button class="plus" data-d="1">+1</button><button class="plus" data-d="2">+2</button><button class="plus" data-d="3">+3</button></div>
     <div class="row"><b>Csapathiba</b> <button class="minus fMinus">−</button><span class="big fVal">0</span><button class="plus fPlus">+</button></div>
-    <div class="row"><b>Időkérés</b> <button class="tMinus">Visszavon</button><span class="big tVal">0</span><button class="tPlus">Időkérés</button><span class="hint">(a félidőben maradt)</span></div>
+    <div class="row"><b>Időkérés</b> <button class="tMinus">Visszavon</button><span class="big tVal">0</span><button class="tPlus">Időkérés</button><span class="hint">(a félidőben felhasznált)</span></div>
     <div class="row"><label>Rövid név (max. 4) <input type="text" class="nm" maxlength="4" size="5"></label></div>
   </div>
 </div>
@@ -165,7 +165,7 @@
     for (const side of ['home', 'away']) {
       const box = document.querySelector(`.team[data-side=${side}]`);
       box.querySelector('.code').textContent = `(${v[side].code})`;
-      box.querySelector('.fVal').textContent = v[side].fouls; box.querySelector('.tVal').textContent = v[side].toLeft;
+      box.querySelector('.fVal').textContent = v[side].fouls; box.querySelector('.tVal').textContent = Math.max(0, v.toAllow - v[side].toLeft); // timeouts TAKEN (lit dots)
       const sc = box.querySelector('.score'); if (sc !== act) sc.value = s.src.score === 'auto' ? (v[side].score === '–' ? '' : v[side].score) : s.score[side];
       const nm = box.querySelector('.nm'); if (nm !== act) nm.value = s.names[side];
       box.querySelector('.score').disabled = s.src.score === 'auto';

@@ -6,7 +6,7 @@ const G = { // measured pieces (absolute px in the 1920 × 1080 picture)
   top: [965.5, 998], dashY: 960, dashW: 28, dashStep: 30.5, low: [1003, 1029], period: [1478, 1573], clock: [1576, 1700], shot: [1706, 1799],
   grooves: [1477, 1800], league: [1451, 995], mark: [1836, 995, 46],
 };
-const COL = { dash: '#3c3c3c', dashOn: '#f2c200', dashBonus: '#e0282e', to: '#ffffff', toUsed: '#4b4b4b', credit: '#ffffff' };
+const COL = { dash: '#3c3c3c', dashOn: '#f2c200', dashBonus: '#e0282e', to: '#ffffff', toUsed: '#4b4b4b' /* toUsed = the dark, not yet lit dot */, credit: '#ffffff' };
 const FONT = '"League Gothic Studio", sans-serif'; // = FONT_FAMILIES.regular of engine.js (this module stays free of the engine)
 const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
 function vgrad(c, y0, y1, a, b) { const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, a); g.addColorStop(1, b); return g; }
@@ -45,7 +45,13 @@ export function drawBoard(canvas, view, mark = null, logos = {}) {
   const L = view.timeouts ? { dh: [1478, 1522], period: [1525, 1595], clock: [1598, view.shotText !== null ? 1676 : 1753], shot: [1679, 1753], da: [1756, 1799] } : { period: G.period, clock: G.clock, shot: G.shot };
   if (view.timeouts) for (const [side, d] of [['home', L.dh], ['away', L.da]]) {
     cell(...d, base);
-    for (let i = 0; i < view.toAllow; i++) { c.beginPath(); c.arc((d[0] + d[1]) / 2 + (i - (view.toAllow - 1) / 2) * 12, lm, 4.3, 0, Math.PI * 2); c.fillStyle = i < view[side].toLeft ? COL.to : COL.toUsed; c.fill(); }
+    // European way (owner 2026-12-11): always three dots, a dot LIGHTS UP for every timeout taken; a dot the half does not allow (first half: only 2) is drawn faint
+    const used = Math.max(0, view.toAllow - view[side].toLeft);
+    for (let i = 0; i < 3; i++) {
+      const x = (d[0] + d[1]) / 2 + (i - 1) * 12; c.beginPath(); c.arc(x, lm, 4.3, 0, Math.PI * 2);
+      if (i < used) { c.save(); c.shadowColor = 'rgba(255,255,255,.9)'; c.shadowBlur = 5; c.fillStyle = COL.to; c.fill(); c.restore(); }
+      else { c.globalAlpha = i >= view.toAllow ? 0.35 : 1; c.fillStyle = COL.toUsed; c.fill(); c.globalAlpha = 1; }
+    }
   }
   cell(...L.period, base); text(c, view.periodText, (L.period[0] + L.period[1]) / 2, lm, 24, '#ffffff');
   if (view.clockText !== null) { cell(...L.clock, base); text(c, view.clockText, (L.clock[0] + L.clock[1]) / 2, lm, 24, '#ffffff'); }
