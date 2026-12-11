@@ -26,23 +26,62 @@
   #status { font-size: 12px; }
   .seg button { padding: 6px 10px; } .seg button.on { outline: 2px solid #f2c200; }
   [hidden] { display: none !important; }
+  /* ===== phone layout (owner 2026-12-11): chosen automatically on a narrow screen, switchable by hand ===== */
+  #gear { display: none; }
+  body.m { padding: 6px; max-width: none; }
+  body.m h1 { font-size: 16px; margin: 2px 0 6px; } body.m .intro, body.m .hint { display: none; }
+  body.m #gear { display: inline-block; }
+  body.m #matchBox { position: sticky; top: 0; z-index: 5; padding: 6px; margin-bottom: 8px; }
+  body.m #stage { max-width: none; }
+  body.m #setup, body.m #kepRow, body.m #obsRow, body.m #src, body.m #other { display: none; }
+  body.m.setup #setup, body.m.setup #obsRow, body.m.setup #src, body.m.setup #other { display: flex; }
+  body.m.setup #src, body.m.setup #other { display: block; } body.m.setup #src .hint, body.m.setup #other .hint { display: block; }
+  body.m #setup input[type=text], body.m #setup input[type=password] { width: 100%; } body.m #obsRow input { width: 100%; }
+  body.m .cols { grid-template-columns: 1fr 1fr; gap: 8px; }
+  body.m .box { padding: 8px; margin-bottom: 8px; } body.m .box h2 { font-size: 13px; margin: 0 0 4px; }
+  body.m .team h3 { font-size: 13px; }
+  body.m button { min-height: 50px; font-size: 18px; padding: 6px 4px; touch-action: manipulation; }
+  body.m .team .row { gap: 6px; }
+  body.m .team .score { order: -1; flex: 1 1 100%; width: 100%; font-size: 40px; text-align: center; height: 62px; }
+  body.m .team .row b { display: none; }
+  body.m .team .row [data-d] { flex: 1 1 28%; }
+  body.m .team .plus[data-d] { order: 1; } body.m .team .minus[data-d] { order: 2; }
+  body.m .team .fMinus, body.m .team .fPlus, body.m .team .tMinus, body.m .team .tPlus { flex: 1 1 30%; font-size: 0; min-height: 48px; }
+  body.m .team .fMinus::after, body.m .team .tMinus::after { content: '−'; font-size: 26px; } body.m .team .fPlus::after, body.m .team .tPlus::after { content: '+'; font-size: 26px; }
+  body.m .team .tVal, body.m .team .fVal { flex: 1 1 20%; font-size: 26px; min-width: 0; }
+  body.m .team .row:has(.fVal)::before { content: 'Csapathiba'; font-size: 12px; flex: 1 1 100%; } body.m .team .row:has(.tVal)::before { content: 'Időkérés maradt'; font-size: 12px; flex: 1 1 100%; }
+  body.m .team .row .hint { display: none; }
+  body.m .team .nm { width: 100%; }
+  body.m .team .row:has(.nm) { display: none; } body.m.setup .team .row:has(.nm) { display: flex; }
+  body.m button.armed { outline: 3px solid #f2c200; background: #b3261e; }
+  body.m #clockBig { flex: 1 1 100%; text-align: center; }
+  body.m button.run { flex: 1 1 100%; min-height: 60px; font-size: 22px; }
+  body.m #m1, body.m #p1, body.m #s24, body.m #s14, body.m #sOff { flex: 1 1 20%; }
+  body.m #cm, body.m #cs { width: 64px; font-size: 22px; }
+  body.m #periods button { flex: 1 1 18%; min-height: 46px; }
+  body.m #nextP { flex: 1 1 100%; }
+  body.m { display: flex; flex-direction: column; } body.m .cols:has(#periods) { display: contents; } body.m #matchBox { order: 0; } body.m #clockBox { order: 1; } body.m .cols:has(.team) { order: 2; } body.m .cols:has(#periods) > .box:not(#clockBox) { order: 3; } body.m #src, body.m #other { order: 4; }
+  body.m #gear { min-height: 36px; font-size: 14px; } body.m #clockBox .row { margin: 4px 0; } body.m #clockBig { font-size: 52px; }
+  body.m #clockBox .row:first-of-type label { font-size: 13px; }
+
 </style>
 </head>
 <body>
-<h1>Eredményjelző</h1>
-<p class="hint">A Hunbasket kis eredményjelzőjének mása. Az adatok jöhetnek automatikusan (netcasting) vagy kézzel – tételenként választható. Az állapot a központi gépen van, ezért bárhonnan vezérelhető; az OBS-ben egy fix link jeleníti meg.</p>
+<h1>Eredményjelző <button id="viewSw" type="button" style="font-size:12px;padding:3px 9px;margin-left:10px"></button></h1>
+<p class="hint intro">A Hunbasket kis eredményjelzőjének mása. Az adatok jöhetnek automatikusan (netcasting) vagy kézzel – tételenként választható. Az állapot a központi gépen van, ezért bárhonnan vezérelhető; az OBS-ben egy fix link jeleníti meg.</p>
 
-<div class="box">
-  <div class="row">
+<div class="box" id="matchBox">
+  <div id="setup" class="row">
     <label>Meccs (kód vagy link) <input id="game" type="text" size="38" placeholder="whun_135563"></label>
     <label>Kulcs <input id="token" type="password" size="16"></label>
     <button id="load">Betöltés</button>
     <span id="status" class="hint"></span>
   </div>
-  <div class="row"><b>Kép (előnézet, a sáv körül):</b></div>
+  <button id="gear" type="button" style="width:100%">⚙ Beállítások (meccs, link, automatika)</button>
+  <div class="row" id="kepRow"><b>Kép (előnézet, a sáv körül):</b></div>
   <div id="stage"><canvas id="pv" width="500" height="120"></canvas></div>
   <canvas id="cv" width="1920" height="1080"></canvas>
-  <div class="row"><label>OBS link <input id="obs" type="text" size="70" readonly></label><button id="copy">Link másolása</button></div>
+  <div class="row" id="obsRow"><label>OBS link <input id="obs" type="text" size="70" readonly></label><button id="copy">Link másolása</button></div>
 </div>
 
 <div class="box" id="src">
@@ -74,7 +113,7 @@
     <div class="row seg" id="periods"></div>
     <div class="row"><button id="nextP">Következő negyed / hosszabbítás</button><span class="hint">Új negyed: a csapathibák nullázódnak, az óra újraindul a negyed hosszával (10 perc, hosszabbítás 5).</span></div>
   </div>
-  <div class="box"><h2>Óra</h2>
+  <div class="box" id="clockBox"><h2>Óra</h2>
     <div class="row"><label><input type="checkbox" id="showClock"> Óra és támadóidő látszik</label></div>
     <div class="row"><span class="big" id="clockBig">10:00</span><button class="run" id="toggle">Indítás</button>
       <button id="m1">−1 mp</button><button id="p1">+1 mp</button></div>
@@ -83,7 +122,7 @@
   </div>
 </div>
 
-<div class="box"><h2>Egyéb</h2>
+<div class="box" id="other"><h2>Egyéb</h2>
   <div class="row"><label>Csapat a sávon <select id="mode"><option value="both">Logó + rövid név</option><option value="name">Csak a rövid név</option><option value="logo">Csak a logó</option></select></label></div>
   <div class="row"><label><input type="checkbox" id="showTo"> Időkérés-pöttyök a sáv alatt</label>
     <label>Felirat a sáv alatt <input type="text" id="credit" size="30"></label></div>
@@ -175,6 +214,28 @@
   $('load').onclick = start;
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('obs').value); $('copy').textContent = 'Kimásolva ✓'; setTimeout(() => ($('copy').textContent = 'Link másolása'), 1500); } catch { $('obs').select(); } };
   if ($('game').value) start();
+  // ----- view: phone layout automatically on a narrow screen, switchable by hand (owner 2026-12-11) -----
+  const phone = () => matchMedia('(max-width: 800px)').matches;
+  const viewPref = () => ls.get('nbia.scoreboard.view'); // '' (automatic) | 'desktop' | 'mobile'
+  const mobileNow = () => (viewPref() === 'mobile' ? true : viewPref() === 'desktop' ? false : phone());
+  function applyView() { const m = mobileNow(); document.body.classList.toggle('m', m); $('viewSw').textContent = m ? 'Asztali nézet' : 'Mobil nézet'; if (!m) document.body.classList.remove('setup'); }
+  $('viewSw').onclick = () => { ls.set('nbia.scoreboard.view', mobileNow() ? 'desktop' : 'mobile'); applyView(); };
+  $('gear').onclick = () => document.body.classList.toggle('setup');
+  matchMedia('(max-width: 800px)').addEventListener?.('change', applyView);
+  applyView();
+  // a minus button on the phone needs a second tap (no accidental −1 with a thumb); the first tap only arms it for 1.5 s
+  document.addEventListener('click', e => {
+    if (!document.body.classList.contains('m')) return;
+    const b = e.target.closest?.('button'); if (!b) return;
+    try { navigator.vibrate?.(12); } catch { /* not supported */ }
+    if (!b.matches('.minus, .tMinus')) return;
+    if (b.classList.contains('armed')) { b.classList.remove('armed'); return; }
+    e.stopPropagation(); b.classList.add('armed'); setTimeout(() => b.classList.remove('armed'), 1500);
+  }, true);
+  // the screen stays awake while the clock runs (phone on the table)
+  let wake = null;
+  setInterval(async () => { try { const run = B && B.S.state.clock?.running; if (run && !wake && navigator.wakeLock) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } else if (!run && wake) { await wake.release(); wake = null; } } catch { wake = null; } }, 2000);
+
 </script>
 </body>
 </html>

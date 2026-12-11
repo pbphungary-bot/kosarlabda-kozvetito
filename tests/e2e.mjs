@@ -3122,6 +3122,26 @@ try {
     await bctx.close();
   });
 
+  await check('Own scoreboard on a phone: the phone layout comes by itself, minus needs a second tap, the desktop switch works and is remembered (owner 2026-12-11)', async () => {
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
+    const mctx = await hermetic(await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }));
+    await mctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const mp = await mctx.newPage(); await mp.goto(`${URL}/graphics/scoreboard.html?game=whun_135563`);
+    await mp.waitForFunction(() => document.body.dataset.ready === '1' && window.__scoreboard.S.feed, null, { timeout: 30000 });
+    assert.equal(await mp.evaluate(() => document.body.classList.contains('m')), true, 'a narrow screen gets the phone layout by itself');
+    assert.equal(await mp.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, 'no sideways scroll');
+    assert.ok(await mp.evaluate(() => document.getElementById('toggle').getBoundingClientRect().height) >= 48, 'big start / stop button');
+    assert.equal(await mp.isVisible('#obsRow'), false, 'the setup part is folded away'); await mp.tap('#gear'); assert.equal(await mp.isVisible('#obsRow'), true, 'the gear opens it'); await mp.tap('#gear');
+    const score = () => mp.evaluate(() => window.__scoreboard.view().home.score);
+    const s0 = Number(await score()); await mp.tap('.team[data-side=home] [data-d="2"]'); assert.equal(Number(await score()), s0 + 2, 'plus works at once');
+    await mp.tap('.team[data-side=home] [data-d="-1"]'); assert.equal(Number(await score()), s0 + 2, 'the first tap on a minus button only arms it');
+    await mp.tap('.team[data-side=home] [data-d="-1"]'); assert.equal(Number(await score()), s0 + 1, 'the second tap subtracts');
+    await mp.tap('#viewSw'); assert.equal(await mp.evaluate(() => document.body.classList.contains('m')), false, 'the desktop switch works');
+    await mp.reload(); await mp.waitForFunction(() => document.body.dataset.ready === '1');
+    assert.equal(await mp.evaluate(() => document.body.classList.contains('m')), false, 'and is remembered');
+    await mctx.close();
+  });
+
 } finally {
   await browser.close();
   server.kill();
