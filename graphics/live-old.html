@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Élő grafikák – OBS linkek</title>
+<link rel="stylesheet" href="css/studio.css">
+<style>
+  body { max-width: 1100px; margin: 0 auto; padding: 18px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .box { background: var(--panel, #1b2129); border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ticks label { display: inline-flex; flex-direction: row; gap: 4px; align-items: center; margin: 0 10px 4px 0; }
+  #link { width: 100%; font: 13px monospace; }
+  #prev { width: 960px; height: 540px; border: 0; transform-origin: 0 0; background: repeating-conic-gradient(#8a8f96 0% 25%, #6c7178 0% 50%) 0 0 / 24px 24px; }
+  #prevWrap { width: 960px; height: 540px; overflow: hidden; max-width: 100%; }
+  .xGroup { border: 1px solid #3a424d; border-radius: 6px; margin: 8px 0; padding: 4px 10px; } .xGroup summary { cursor: pointer; padding: 2px 0; } .xGroup .xCount { color: var(--muted, #8a93a0); font-size: 12px; margin-left: 6px; } .xGroup[open] > summary { margin-bottom: 4px; } .noData { opacity: .45; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>Élő grafikák – adásvezérlő</h1>
+<p class="hint">Minden meccsnek <b>egy állandó OBS-linkje</b> van: egyszer vedd fel az OBS-ben <b>Böngésző</b> forrásként (1920×1080), és utána soha nem kell cserélni. Itt kattintod ki, melyik grafika legyen adásban – az OBS-ben csak láthatóvá / láthatatlanná kell tenni a forrást. Az alsó előnézet ugyanaz a link, mint az OBS-ben: pontosan azt látod, amit a szerver ad.</p>
+<div class="box">
+  <div class="grid">
+    <label>Meccs (a Hunbasket / mkosz.hu / netcasting link vagy a kód – ugyanaz a kód mindenhol; a statbuilt meccsazonosító is jó, azt átváltja)<input type="text" id="game" placeholder="https://netcasting4.webpont.com/?whun_135563"></label>
+    <label>…vagy válassz a mai és közelgő NB I/A meccsekből<select id="gamePick"><option value="">Betöltés…</option></select></label>
+  </div>
+  <small class="hint">Utánpótlás (U14–U21) meccsnél másold be az mkosz.hu meccs-linkjét (pl. …/hunu18/hunu18_142733) – a kódból a link maga áll össze.</small>
+  <div id="gameInfo" class="hint"></div>
+  <div id="idInfo" class="hint"></div>
+  <label>Hozzáférési kulcs (ha a szerver kéri; a link tartalmazza)<input type="text" id="token" autocomplete="off"></label>
+</div>
+<div id="adminInfo" class="hint" style="color:var(--warn)"></div>
+<div class="box" id="defaultsBox" hidden>
+  <b>Megjelenés (csak a tulajdonosnak)</b> <small class="hint">(a csapat-összevetés dobozai: egyetlen, a szerveren tárolt beállítás, minden meccsen és minden OBS-forrásban ez látszik; a közvetítők nem látják és nem módosíthatják.)</small>
+  <div id="defaults"></div>
+</div>
+<div class="box">
+  <label>A meccs állandó linkje az OBS Böngésző forrásához<input id="link" readonly></label>
+  <div class="import-row"><button id="copy" class="primary">Link másolása</button> <span id="copied" class="hint"></span></div>
+</div>
+<div class="box">
+  <b>Külön link grafikánként</b> <small class="hint">(ugyanahhoz a meccshez; a link <b>mindig a saját grafikáját</b> mutatja, akkor is, ha az Adásban gomb mást választ – a beállításait (statisztikák, színek, játékos) viszont az oldal követi. Így több OBS-forrás is lehet egyszerre, az OBS saját láthatóság-kapcsolójával váltva.)</small>
+  <div id="catLinks"></div>
+</div>
+<div class="box">
+  <b>Adásban</b> <small class="hint">(a kattintás azonnal érvényes: az OBS-ben egy-két másodpercen belül vált)</small>
+  <div id="onair" class="import-row" style="flex-wrap:wrap;margin:8px 0"></div>
+  <div id="opts"></div>
+  <div id="pushInfo" class="hint"></div>
+</div>
+<div class="box"><b>Előnézet</b> <small class="hint">(a checker minta az átlátszóságot jelzi; ez az OBS-ben látható kép)</small><div id="prevWrap"><iframe id="prev" title="előnézet"></iframe></div></div>
+<div class="box" id="versionBox"><small class="hint" id="versionInfo"></small>
+  <div id="updateRow" hidden><button type="button" id="updateNow" class="ghost">Frissítés most</button> <small class="hint" id="updateMsg">Ne nyomd meg élő adás közben: a szerver pár másodpercre újraindul (az OBS-ben az utolsó kép marad).</small></div>
+</div>
+<script type="module" src="js/livelinks-old.js"></script>
+</body>
+</html>

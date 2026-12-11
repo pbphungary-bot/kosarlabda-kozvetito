@@ -10,13 +10,16 @@ import { moveCode } from './lineup.js';
 import { SCORE_MODES, scoreMode, teamCode } from './scoreboard.js';
 import { startPhotoScale, START_PHOTO_MIN, START_PHOTO_MAX, courtScale, COURT_SIZE_MIN, COURT_SIZE_MAX, courtLogoPos, courtFit, COURT_ANCHORS, COURT_FIT_MIN, COURT_FIT_MAX } from './templates.js';
 import { loadDashboard } from './data.js';
+import { mountThemePanel } from './livetheme.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get: k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } } };
 const GRAPHICS = { ...OVERLAY_GRAPHICS, off: 'Nincs adásban' };
 const ADMIN_ONLY = ['livestart', 'livecourt']; // graphics only the owner (admin link) sees and can put on air for now (Kezdő 5, owner 2026-12-09)
-const shown = () => Object.entries(GRAPHICS).filter(([k]) => S.isAdmin || !ADMIN_ONLY.includes(k));
+const COL_ORDER = ['livestat', 'liveteam', 'liveleaders', 'livex', 'livescore', 'livestart', 'livecourt']; // the order of the 7 columns (keys = OVERLAY_GRAPHICS)
+const COL_LABEL = { ...OVERLAY_GRAPHICS, livecourt: 'Pálya' };
+const shown = () => COL_ORDER.filter(k => OVERLAY_GRAPHICS[k] && (S.isAdmin || !ADMIN_ONLY.includes(k))).map(k => [k, COL_LABEL[k]]);
 // the choice of this game; every graphic keeps its own ticks while the commentator switches between them
 const S = { logo: { on: false, kind: 'tippmix', x: 1740, y: 70, w: 260 }, game: null, graphic: 'off', players: [], teams: null, side: 'home', player: '', auto: false, corner: '', variant: '', stats: [], teamStats: [], leaderStats: [], xStats: [], defaults: {}, xData: null, xCtx: {}, hiddenX: [], xInfo: '', leaderColors: {}, leaderOutlineOn: true, leaderOutlineSize: photoOutlineSize(), leaderShadowOn: true, leaderShadowSize: LEADER_SHADOW_DEFAULT, statOutlineOn: false, statOutlineSize: photoOutlineSize(), statOutlineColor: '#ffffff', teamLook: 'outline', isAdmin: false, startOrder: {}, startOutlineOn: false, startOutlineSize: photoOutlineSize(), startOutlineColor: '#ffffff', courtOutlineOn: false, courtOutlineSize: photoOutlineSize(), courtOutlineColor: '#ffffff', startPhotoScale: 100, startPoints: true, courtMode: 'photo', courtScale: {}, courtLogos: {}, courtFit: {}, scoreMode: 'both', scoreNames: {}, parsed: null, store: null }; // teamLook = the ONE global look of the server (/live-config); only the owner (admin link) can change it
 let pushTimer = null, loadSeq = 0, touchSeq = 0, lastGame = null, firstPick = false; // touchSeq rises with every click of the user: a slower reload of the saved state must never overwrite it
@@ -38,8 +41,18 @@ const ADMIN_NOTE = () => ''; // (the owner's default ticks have their own panel 
 const tick = (cls, list, on) => list.map(x => `<label><input type="checkbox" class="${cls}" value="${x.key}" ${on.includes(x.key) ? 'checked' : ''}> ${x.label}</label>`).join('');
 const ticked = cls => [...document.querySelectorAll('.' + cls + ':checked')].map(e => e.value);
 
+/** Token masking: shown links hide the key ("token=••••••••") unless "Token mutatása" is on; copying and the preview always use the full link. */
+let showToken = false, copiedG = null; // copiedG: the column whose button shows "Másolva ✓" (kept across redraws)
+const maskUrl = u => (showToken ? u : String(u).replace(/([?&]token=)[^&]*/, '$1••••••••'));
+function catUrl(g) { const game = gameCode($('game').value); return game ? new URL(`overlay.html?${categoryLinkQuery({ game, graphic: g, token: $('token').value.trim() })}`, location.href).href : ''; }
+/** The 7 columns (numbered picker + the graphic's own link + copy button). Clicking the picker puts that graphic on air (the main link follows), as the old buttons did. */
 function onAirHtml() {
-  $('onair').innerHTML = shown().map(([k, v]) => `<button type="button" class="onairBtn ${S.graphic === k ? 'primary' : ''}" data-g="${k}" ${gameCode($('game').value) ? '' : 'disabled'}>${esc(v)}</button>`).join('');
+  const has = !!gameCode($('game').value), list = shown();
+  $('onair').style.setProperty('--n', list.length);
+  $('onair').innerHTML = list.map(([k, v], i) => { const url = has ? catUrl(k) : '';
+    return `<div class="lc-col ${S.graphic === k ? 'sel' : ''}" data-g="${k}"><button type="button" class="onairBtn pick" data-g="${k}" aria-pressed="${S.graphic === k}" ${has ? '' : 'disabled'} title="Gyorsbillentyű: ${i + 1}"><span class="num">${i + 1}</span><span>${esc(v)}</span></button>
+      <input class="catLink" data-g="${k}" readonly value="${esc(url ? maskUrl(url) : 'Adj meg egy meccs-linket vagy kódot.')}" aria-label="${esc(v)} – saját link"><button type="button" class="catCopy ${copiedG === k ? 'done' : ''}" data-g="${k}" ${url ? '' : 'disabled'}>${copiedG === k ? 'Másolva ✓' : 'Link másolása'}</button></div>`; }).join('');
+  $('offBtn').disabled = !has; $('offBtn').classList.toggle('on', S.graphic === 'off');
 }
 /** The look of the team comparison boxes: ONE global setting on the server, shown only to the owner (admin link). */
 const lookSelect = id => `<select id="${id}">${Object.entries(TEAM_LOOK_LABELS).map(([k, l]) => `<option value="${k}" ${S.teamLook === k ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
@@ -95,9 +108,16 @@ const X_OPEN = 'nbia.live.xopen', X_EMPTY = 'nbia.live.xempty'; // X_EMPTY: show
 function xOpenMap() { try { return JSON.parse(ls.get(X_OPEN) || '{}') || {}; } catch { return {}; } }
 function xRemember() { const o = {}; for (const d of document.querySelectorAll('#opts details.xGroup')) o[d.dataset.key] = d.open; ls.set(X_OPEN, JSON.stringify(o)); }
 function xCounts() { for (const c of document.querySelectorAll('#opts .xCount')) { const d = c.closest('details'); c.textContent = `${d.querySelectorAll('.xStat:checked').length}/${d.querySelectorAll('.xStat').length}`; } }
+let techOpen = false; // the "Megjelenés és technikai beállítások" fold stays open / closed across redraws
+/** Settings of the selected graphic: the main part (big ticks, picker) and, folded away, the look / technical part (after the <!--ADV--> marker). */
 function optionsHtml() {
+  const html = optionsParts(), k = html.indexOf('<!--ADV-->');
+  if (k < 0) return html;
+  return `${html.slice(0, k)}<details class="tech" ${techOpen ? 'open' : ''}><summary>Megjelenés és technikai beállítások</summary><div>${html.slice(k + 10)}</div></details>`;
+}
+function optionsParts() {
   const g = S.graphic;
-  if (g === 'liveteam') return `<small class="hint">Pipáld be, mely statisztikák látsszanak (a kipipáltak jelennek meg; alapból egy kész csomag van kipipálva):</small><div class="ticks">${tick('tStat', LIVE_TEAM_STATS, liveTeamKeys(eff('teamStats')))}</div>${ADMIN_NOTE()}
+  if (g === 'liveteam') return `<small class="hint">Pipáld be, mely statisztikák látsszanak (a kipipáltak jelennek meg; alapból egy kész csomag van kipipálva):</small><div class="ticks big">${tick('tStat', LIVE_TEAM_STATS, liveTeamKeys(eff('teamStats')))}</div>${ADMIN_NOTE()}<!--ADV-->
     ${S.isAdmin ? `<label>A jobb / rosszabb érték jelölése (mindenhol egyformán)${lookSelect('teamLook')}</label>` : ''}`;
   if (g === 'livex') {
     const on = xKeys(eff('xStats')), open = xOpenMap(), hid = new Set(S.hiddenX), showEmpty = ls.get(X_EMPTY) === '1';
@@ -106,10 +126,10 @@ function optionsHtml() {
     return `<small class="hint">A statbuilt haladó statisztikái: pipáld be, mely sorok látsszanak (legfeljebb ${X_MAX}; a kipipáltak a lista sorrendjében jelennek meg). Az ehhez a meccshez most adat nélküli sorok el vannak rejtve (az adat a meccs közben megjelenhet); a grafikán az adat nélküli sor helyén – jel áll. A kategóriák becsukhatók (a gép megjegyzi).</small>
       <div id="xInfo" class="hint">${esc(S.xInfo)}</div>
       <div class="import-row"><button type="button" id="xOpenAll" class="ghost">Mind kinyit</button> <button type="button" id="xCloseAll" class="ghost">Mind becsuk</button> <label style="display:inline-flex;flex-direction:row;gap:4px;align-items:center;margin-left:10px"><input type="checkbox" id="xShowEmpty" ${showEmpty ? 'checked' : ''}> Üres sorok is látszódjanak</label> <small class="hint">${S.xData ? (showEmpty ? '' : `(${nEmpty} üres sor elrejtve)`) : '(az adat betöltése után rejti el az üres sorokat)'}</small></div>
-      ${X_GROUPS.map(([gk, gl]) => { const list = X_STATS.filter(x => x.group === gk && visible(x)); return list.length ? `<details class="xGroup" data-key="${gk}" ${open[gk] === false ? '' : 'open'}><summary><b>${esc(gl)}</b> <span class="xCount" data-key="${gk}">${list.filter(x => on.includes(x.key)).length}/${list.length}</span></summary><div class="ticks">${list.map(x => `<label title="${esc(x.title)}" class="${empty(x) ? 'noData' : ''}"><input type="checkbox" class="xStat" value="${x.key}" ${on.includes(x.key) ? 'checked' : ''}> ${esc(x.label)}</label>`).join('')}</div></details>` : ''; }).join('')}
+      ${X_GROUPS.map(([gk, gl]) => { const list = X_STATS.filter(x => x.group === gk && visible(x)); return list.length ? `<details class="xGroup" data-key="${gk}" ${open[gk] === false ? '' : 'open'}><summary><b>${esc(gl)}</b> <span class="xCount" data-key="${gk}">${list.filter(x => on.includes(x.key)).length}/${list.length}</span></summary><div class="ticks big">${list.map(x => `<label title="${esc(x.title)}" class="${empty(x) ? 'noData' : ''}"><input type="checkbox" class="xStat" value="${x.key}" ${on.includes(x.key) ? 'checked' : ''}> ${esc(x.label)}</label>`).join('')}</div></details>` : ''; }).join('')}<!--ADV-->
       ${S.isAdmin ? `<label>A jobb / rosszabb érték jelölése (mindenhol egyformán)${lookSelect('teamLook')}</label>` : ''}`;
   }
-  if (g === 'liveleaders') return `<small class="hint">Mindkét csapat három legjobb VAL-értékű játékosa (alap: PTS, REB, AST). Pipáld be, mely statisztikák látsszanak:</small><div class="ticks">${tick('lStat', LIVE_STATS, liveKeys(eff('leaderStats')))}</div>${ADMIN_NOTE()}
+  if (g === 'liveleaders') return `<small class="hint">Mindkét csapat három legjobb VAL-értékű játékosa (alap: PTS, REB, AST). Pipáld be, mely statisztikák látsszanak:</small><div class="ticks big">${tick('lStat', LIVE_STATS, liveKeys(eff('leaderStats')))}</div>${ADMIN_NOTE()}<!--ADV-->
     <small class="hint">Megjelenés (mindenhol egyformán, nem játékosonként):</small>
     <div class="grid">${[['name', 'Nevek'], ['label', 'Statisztika-nevek (PTS, REB…)'], ['value', 'Számok'], ['outline', 'Fotók körvonala']].map(([k, lab]) => `<label>${lab}<input type="color" class="lColor" data-k="${k}" value="${S.leaderColors[k] || LEADER_COLOR_DEFAULTS[k]}" style="width:60px;padding:0"></label>`).join('')}</div>
     <div class="ticks"><label><input type="checkbox" id="lOutlineOn" ${S.leaderOutlineOn !== false ? 'checked' : ''}> Körvonal a fotók körül</label> <label>Körvonal vastagsága <input type="range" id="lOutlineSize" min="0" max="${PHOTO_OUTLINE_MAX}" step="1" value="${S.leaderOutlineSize}" style="width:140px"> <output id="lOutlineOut">${S.leaderOutlineSize}</output> px</label> <label><input type="checkbox" id="lShadowOn" ${S.leaderShadowOn !== false ? 'checked' : ''}> Árnyék</label>
@@ -117,17 +137,20 @@ function optionsHtml() {
       <button type="button" id="lReset" class="ghost">Színek visszaállítása (fehér)</button></div>`;
   if (g === 'livestat') {
     const pl = S.players.filter(p => p.side === S.side);
-    return `<div class="grid"><label>Csapat<select id="side"><option value="home" ${S.side === 'home' ? 'selected' : ''}>Hazai${S.teams ? ' – ' + esc(S.teams.home) : ''}</option><option value="away" ${S.side === 'away' ? 'selected' : ''}>Vendég${S.teams ? ' – ' + esc(S.teams.away) : ''}</option></select></label>
+    const short = p => { const n = parseName(p.name), gi = (n.given[0] || '')[0]; return (p.number ? p.number + ' ' : '') + n.surname + (gi ? ' ' + gi.toUpperCase() + '.' : ''); };
+    const chips = side => { const l = S.players.filter(p => p.side === side); return l.length ? l.map(p => `<button type="button" class="pchip ${p.side === S.side && p.code === S.player ? 'on' : ''}" data-side="${side}" data-code="${esc(p.code)}" title="${esc(p.name)}">${esc(short(p))}</button>`).join('') : '<small class="hint">(a meccs betöltése után)</small>'; };
+    return `<div class="lc-pl ${S.auto ? 'auto' : ''}">${['home', 'away'].map(sd => `<div><div class="hd">${sd === 'home' ? 'Hazai' : 'Vendég'}${S.teams ? ' – ' + esc(S.teams[sd]) : ''}</div><div class="chips">${chips(sd)}</div></div>`).join('')}</div>
+      <div class="ticks"><label class="lc-auto" title="Az adásban mindig az utoljára pontot szerző játékos látszik (a szabaddobás is pont). A választott játékos csak a legelső kosárig látszik. Kézi választásnál a pipa kikapcsol."><input type="checkbox" id="autoScorer" ${S.auto ? 'checked' : ''}> Utolsó dobó automatikusan</label></div>
+      <div class="ticks big">${tick('pStat', LIVE_STATS, liveKeys(S.stats.length ? S.stats : (S.variant ? undefined : S.defaults?.stats)))}</div>${ADMIN_NOTE()}<!--ADV-->
+      <div class="grid"><label>Csapat<select id="side"><option value="home" ${S.side === 'home' ? 'selected' : ''}>Hazai${S.teams ? ' – ' + esc(S.teams.home) : ''}</option><option value="away" ${S.side === 'away' ? 'selected' : ''}>Vendég${S.teams ? ' – ' + esc(S.teams.away) : ''}</option></select></label>
       <label>Játékos<select id="player">${pl.length ? pl.map(p => `<option value="${esc(p.code)}" ${p.code === S.player ? 'selected' : ''}>${esc((p.number ? '#' + p.number + ' ' : '') + p.name)}</option>`).join('') : '<option value="">(a meccs betöltése után)</option>'}</select></label>
-      <label class="chk" title="Az adásban mindig az utoljára pontot szerző játékos látszik (a szabaddobás is pont). A választott játékos csak a legelső kosárig látszik. Kézi választásnál a pipa kikapcsol."><input type="checkbox" id="autoScorer" ${S.auto ? 'checked' : ''}> Utolsó dobó automatikusan</label>
       <label>Hely a képen<select id="corner">${Object.entries(LIVE_CORNERS).map(([k, v]) => `<option value="${k}" ${(S.corner || 'gap') === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
       <label>Kész csomag<select id="variant"><option value="">Saját (pipák)</option>${Object.entries(LIVE_VARIANTS).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}</select></label></div>
-      <div class="ticks">${tick('pStat', LIVE_STATS, liveKeys(S.stats.length ? S.stats : (S.variant ? undefined : S.defaults?.stats)))}</div>${ADMIN_NOTE()}
       <div class="ticks"><label><input type="checkbox" id="sOutlineOn" ${S.statOutlineOn ? 'checked' : ''}> Körvonal a fotó körül</label> <label>Vastagság <input type="range" id="sOutlineSize" min="0" max="${PHOTO_OUTLINE_MAX}" step="1" value="${S.statOutlineSize}" style="width:140px"> <output id="sOutlineOut">${S.statOutlineSize}</output> px</label> <label>Szín <input type="color" id="sOutlineColor" value="${S.statOutlineColor}" style="width:60px;padding:0"></label></div>`;
   }
   if (g === 'livescore') return scoreHtml();
   if (g === 'livestart' || g === 'livecourt') return startHtml();
-  return '<small class="hint">Most semmi nincs adásban: az OBS-forrás átlátszó marad. Kattints a fenti gombok egyikére.</small>';
+  return '<small class="hint">Most semmi nincs adásban: az OBS-forrás átlátszó marad. Kattints a fenti oszlopok egyikére (vagy nyomd meg az 1–7 billentyűt).</small>';
 }
 /** Kezdő 5 (admin): the starters of both teams in the card order, with ↑ / ↓ to shuffle; the default is position, then the shorter player first. */
 function startHtml() {
@@ -186,47 +209,88 @@ async function pushDefaults() {
     if (info) info.textContent = 'Elmentve: ez az új alapértelmezés (az új meccsek ezzel indulnak).';
   } catch (e) { if (info) info.innerHTML = `<span style="color:var(--warn)">Az alapértelmezést nem sikerült elmenteni: ${esc(e.message)}.</span>`; }
 }
+/** Footer status of the autosave: Mentés… / Mentve / Nem sikerült. */
+function saveStatus(kind, text) { const d = $('saveDot'); d.className = 'lc-dot ' + (kind === 'ok' ? 'ok' : kind === 'bad' ? 'bad' : 'warn'); $('pushInfo').textContent = text; $('pushInfo').style.color = kind === 'bad' ? 'var(--lc-warn)' : ''; }
+const GRP_ALL = () => [...LIVE_STATS, ...LIVE_TEAM_STATS, ...X_STATS];
+/** Short description of what is ticked for the selected graphic (footer: "Játékos-betét: Pont, Lepattanó kijelölve"). */
+function tickedNames() {
+  const g = S.graphic, grp = GROUP_OF[g]; if (!grp) return '';
+  const keys = g === 'livestat' ? (S.stats.length ? S.stats : liveKeys(S.defaults?.stats)) : g === 'liveteam' ? liveTeamKeys(eff('teamStats')) : g === 'livex' ? xKeys(eff('xStats')) : liveKeys(eff('leaderStats'));
+  const names = keys.map(k => GRP_ALL().find(x => x.key === k)?.label || k).join(', ');
+  return names ? `: ${names.length > 90 ? names.slice(0, 87) + '…' : names} kijelölve` : '';
+}
+const clock = () => new Date().toLocaleTimeString('hu-HU', { hour12: false });
 /** The choice goes to the server (a moment after the last click); the OBS overlay and the preview below pick it up by themselves. */
-function pushSoon() { clearTimeout(pushTimer); pushTimer = setTimeout(push, 250); }
+function pushSoon() { saveStatus('warn', 'Mentés…'); clearTimeout(pushTimer); pushTimer = setTimeout(push, 250); }
 async function push() {
   const game = gameCode($('game').value);
   if (!game) return;
   try {
     const r = await fetch(`../live-state?game=${game}${tokenQ()}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ state: payload() }) });
     if (!r.ok) throw new Error(r.status === 403 ? 'hibás vagy hiányzó kulcs' : `a kiszolgáló ${r.status}`);
-    $('pushInfo').textContent = `Elküldve (${GRAPHICS[S.graphic]}) – az OBS-ben egy-két másodpercen belül megjelenik.`;
-  } catch (e) { $('pushInfo').innerHTML = `<span style="color:var(--warn)">Nem sikerült elküldeni: ${esc(e.message)}. Az OBS-ben a régi grafika marad.</span>`; }
+    saveStatus('ok', `Mentve (${GRAPHICS[S.graphic]}) – az OBS-ben egy-két másodpercen belül megjelenik.`);
+    $('lastChange').textContent = `Utolsó módosítás: ${clock()} · ${COL_LABEL[S.graphic] || GRAPHICS[S.graphic]}${tickedNames()}`; setServer(true);
+  } catch (e) { saveStatus('bad', `Nem sikerült elmenteni: ${e.message}. Az OBS-ben a régi grafika marad.`); setServer(false); }
 }
 
 function fixedLink() {
   const game = gameCode($('game').value);
   return game ? new URL(`overlay.html?${fixedLinkQuery({ game, token: $('token').value.trim() })}`, location.href).href : '';
 }
-/** The three links of the categories under the main link (each with its own copy button). */
-function categoryLinksHtml() {
-  const game = gameCode($('game').value), token = $('token').value.trim();
-  $('catLinks').innerHTML = Object.entries(OVERLAY_GRAPHICS).filter(([g]) => S.isAdmin || !ADMIN_ONLY.includes(g)).map(([g, label]) => {
-    const url = game ? new URL(`overlay.html?${categoryLinkQuery({ game, graphic: g, token })}`, location.href).href : '';
-    return `<label>${esc(label)}<input class="catLink" data-g="${g}" readonly value="${esc(url || 'Adj meg egy meccs-linket vagy kódot.')}"></label>
-      <div class="import-row"><button type="button" class="catCopy" data-g="${g}" ${url ? '' : 'disabled'}>Link másolása</button></div>`;
-  }).join('');
+/** Copy button feedback: green "Másolva ✓" for a moment. The full link (with the real key) is always what is copied. */
+async function copyText(btn, text, label) {
+  try { await navigator.clipboard.writeText(text); btn.textContent = 'Másolva ✓'; btn.classList.add('done'); }
+  catch { btn.textContent = 'Nem sikerült másolni'; }
+  setTimeout(() => { btn.textContent = label; btn.classList.remove('done'); }, 2500);
 }
-$('catLinks').addEventListener('click', async e => {
-  const b = e.target.closest('.catCopy'); if (!b) return;
-  const inp = $('catLinks').querySelector(`.catLink[data-g="${b.dataset.g}"]`);
-  try { await navigator.clipboard.writeText(inp.value); b.textContent = 'Kimásolva.'; } catch { inp.select(); b.textContent = 'Jelöld ki és másold (Ctrl+C).'; }
-  setTimeout(() => { b.textContent = 'Link másolása'; }, 2500);
-});
+$('onair').addEventListener('click', async e => { const b = e.target.closest('.catCopy'); if (!b) return; const g = b.dataset.g; await copyText(b, catUrl(g), 'Link másolása'); if (b.classList.contains('done')) { copiedG = g; setTimeout(() => { if (copiedG === g) copiedG = null; }, 2500); } });
 
+/** Match card (teams, league, date) and the freshness dot of the match data. */
+function readableOn(hex) { const n = parseInt(hex.slice(1), 16), l = ((n >> 16 & 255) * .299 + (n >> 8 & 255) * .587 + (n & 255) * .114); return l > 150 ? '#000' : '#fff'; }
+const badge = (t, c) => `<span class="lc-badge" style="background:${c || '#394457'};color:${c ? readableOn(c) : '#fff'}">${esc(t || '?')}</span>`;
+function matchCardHtml() {
+  const g = S.parsed, game = gameCode($('game').value);
+  if (!game) return ['empty', 'Nincs meccs betöltve'];
+  if (!g) return ['empty', `Meccs: ${esc(game)} – az adatok betöltése…`];
+  const code = sd => { try { return teamCode(gameLeague(game), g, sd, '') || g.teams[sd].short.slice(0, 3).toUpperCase(); } catch { return String(g.teams[sd].short).slice(0, 3).toUpperCase(); } };
+  const lg = gameLeague(game) === 'women' ? 'Női' : 'Férfi', started = g.score.home + g.score.away > 0;
+  return ['', `${badge(code('home'), g.teams.home.color)}<div class="tm"><b>${esc(g.teams.home.name || g.teams.home.short)} – ${esc(g.teams.away.name || g.teams.away.short)}${started ? ` (${g.score.home}–${g.score.away})` : ''}</b><small>${esc(g.league || lg)}${g.date ? ' · ' + esc(g.date) : ''} · betöltve</small></div>${badge(code('away'), g.teams.away.color)}`];
+}
+function paintMatchCard() { const [cls, html] = matchCardHtml(); const c = $('matchCard'); c.className = 'lc-card-m ' + cls; c.innerHTML = html; }
+let dataAt = 0, serverOk = null;
+function setServer(ok) { serverOk = ok; paintStatus(); }
+function paintStatus() {
+  $('dotServer').className = 'lc-dot ' + (serverOk === null ? '' : serverOk ? 'ok' : 'bad'); $('txtServer').textContent = serverOk === null ? 'Szerver: kapcsolódás…' : serverOk ? 'Szerver: kapcsolódva' : 'Szerver: nem elérhető';
+  const age = dataAt ? Math.round((Date.now() - dataAt) / 1000) : null;
+  $('dotData').className = 'lc-dot ' + (age === null ? '' : age < 45 ? 'ok' : age < 180 ? 'warn' : 'bad');
+  $('txtData').textContent = age === null ? 'Meccsadat: –' : `Meccsadat: ${age < 90 ? age + ' mp-e' : Math.round(age / 60) + ' perce'} frissült`;
+}
+setInterval(paintStatus, 1000);
+/** The feed is looked at again every 15 s (the relay caches it): keeps the freshness dot honest and the card's score current. It never redraws the settings. */
+async function pollFeed() {
+  const game = gameCode($('game').value); if (!game || document.hidden || !S.parsed) return;
+  try {
+    const r = await fetch(`../live?game=${game}&kind=full${tokenQ()}`, { cache: 'no-store' }); if (!r.ok) throw new Error(r.status);
+    const g = parseGame(decodeFeed(await r.text()), game); if (!g || gameCode($('game').value) !== game) return;
+    dataAt = Date.now(); S.parsed.score = g.score; S.parsed.date = g.date || S.parsed.date; paintMatchCard(); setServer(true);
+  } catch { /* the dot ages by itself */ }
+}
+setInterval(pollFeed, 15000);
+
+/** Preview = the link of the selected graphic (what its OBS source shows); with nothing selected the main link. The permanent link below is the main link. */
 function refreshView() {
-  onAirHtml(); categoryLinksHtml(); $('opts').innerHTML = optionsHtml();
-  const url = fixedLink(); $('link').value = url || 'Adj meg egy meccs-linket vagy kódot.'; $('copy').disabled = !url;
+  onAirHtml(); $('opts').innerHTML = optionsHtml(); paintMatchCard();
+  const sel = S.graphic !== 'off' ? COL_LABEL[S.graphic] : '';
+  $('sTitle').textContent = sel || 'Nincs adásban'; $('sHint').textContent = sel ? 'A kijelölt mutatók jelennek meg a grafikán. Mentés automatikus.' : 'Válassz egy grafikát az oszlopok közül.';
+  const url = fixedLink(); $('link').value = url ? maskUrl(url) : 'Adj meg egy meccs-linket vagy kódot.'; $('copy').disabled = !url;
+  const pv = url && S.graphic !== 'off' && OVERLAY_GRAPHICS[S.graphic] ? catUrl(S.graphic) : url;
+  $('prevCap').textContent = pv === url ? 'a fő link képe' : 'ugyanaz a kép, amit az OBS-link ad';
   const f = $('prev');
-  if (url && f.dataset.url !== url) { f.dataset.url = url; f.style.width = '1920px'; f.style.height = '1080px'; f.src = url; } // the link never changes: the preview follows the server
-  if (!url) { f.removeAttribute('src'); delete f.dataset.url; }
+  if (pv && f.dataset.url !== pv) { f.dataset.url = pv; f.style.width = '1920px'; f.style.height = '1080px'; f.src = pv; }
+  if (!pv) { f.removeAttribute('src'); delete f.dataset.url; }
   fitPreview();
 }
-function fitPreview() { const w = $('prevWrap').clientWidth || 960, k = Math.min(1, w / 1920); $('prev').style.transform = `scale(${k})`; $('prevWrap').style.height = `${1080 * k}px`; }
+function fitPreview() { const w = $('prevWrap').clientWidth || 960, k = w / 1920; $('prev').style.transform = `scale(${k})`; }
 addEventListener('resize', fitPreview);
 
 /** What is already on air for this game (another laptop, an earlier visit): the controls start from it, unless the user has already clicked something in the meantime. */
@@ -254,9 +318,9 @@ async function loadConfig() {
     S.background = j.background === 'bw' ? 'bw' : 'color';
     S.hiddenX = Array.isArray(j.hiddenX) ? j.hiddenX : [];
     if (j.logo && typeof j.logo === 'object') S.logo = { ...S.logo, ...j.logo };
-    S.isAdmin = j.admin === true;
+    S.isAdmin = j.admin === true; setServer(true);
     if (key && !S.isAdmin) { ls.set('nbia.live.admin', ''); $('adminInfo').textContent = 'Az admin kulcs hibás, ezért a megjelenés nem állítható.'; } else $('adminInfo').textContent = '';
-  } catch { S.isAdmin = false; } // old server / offline: no look controls (the overlay keeps its look)
+  } catch { S.isAdmin = false; setServer(false); } // old server / offline: no look controls (the overlay keeps its look)
   $('defaultsBox').hidden = !S.isAdmin; renderDefaults();
   loadVersion();
 }
@@ -351,7 +415,7 @@ async function loadGame() {
     if (!g) throw new Error('a hírcsatorna nem értelmezhető');
     if (needsOfficialNames(g)) { try { const n = await fetch(`../mkosz?game=${game}${tokenQ()}`, { cache: 'no-store' }); if (n.ok) applyOfficialNames(g, (await n.json()).names); } catch { /* the feed's spelling stays */ } }
     if (seq !== loadSeq) return;
-    S.teams = { home: g.teams.home.short, away: g.teams.away.short }; S.parsed = g;
+    S.teams = { home: g.teams.home.short, away: g.teams.away.short }; S.parsed = g; dataAt = Date.now();
     if (!S.store && S.isAdmin) { try { S.store = await loadDashboard(async f => { const r = await fetch(`../data/${f}`, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); } catch { /* the list stays empty */ } }
     S.players = ['home', 'away'].flatMap(side => playedPlayers(g, side).map(p => ({ ...p, side })));
     if (!S.players.some(p => p.code === S.player)) S.player = S.players.find(p => p.side === S.side)?.code || '';
@@ -360,8 +424,8 @@ async function loadGame() {
   refreshView();
 }
 
-$('onair').addEventListener('click', e => {
-  const b = e.target.closest('.onairBtn'); if (!b) return;
+document.addEventListener('click', e => { // a column's picker (or "Nincs adásban"): that graphic is on air, the main link follows
+  const b = e.target.closest('.onairBtn'); if (!b || b.disabled) return;
   touchSeq++; S.graphic = b.dataset.g; refreshView(); pushSoon();
 });
 $('opts').addEventListener('change', e => {
@@ -379,7 +443,7 @@ $('opts').addEventListener('change', e => {
   readOptions(); pushSoon();
   if (e.target.classList?.contains('xStat')) xCounts();
 });
-$('opts').addEventListener('toggle', e => { if (e.target.classList?.contains('xGroup')) xRemember(); }, true); // 'toggle' does not bubble
+$('opts').addEventListener('toggle', e => { if (e.target.classList?.contains('xGroup')) xRemember(); if (e.target.classList?.contains('tech')) techOpen = e.target.open; }, true); // 'toggle' does not bubble
 $('opts').addEventListener('input', e => { // the slider and the colour pickers act while they are moved (pushes are debounced)
   if (e.target.id === 'lShadowSize') $('lShadowOut').textContent = e.target.value;
   if (e.target.id === 'lOutlineSize') $('lOutlineOut').textContent = e.target.value;
@@ -390,6 +454,8 @@ $('opts').addEventListener('input', e => { // the slider and the colour pickers 
   if (['lShadowSize', 'lOutlineSize', 'sOutlineSize', 'sOutlineColor', 'kOutlineSize', 'kOutlineColor'].includes(e.target.id) || e.target.classList.contains('lColor')) { touchSeq++; readOptions(); pushSoon(); }
 });
 $('opts').addEventListener('click', e => {
+  const chip = e.target.closest('.pchip'); // quick player picker (Játékos-betét): both teams at a glance; a manual pick ends the automatic mode
+  if (chip) { touchSeq++; S.auto = false; S.side = chip.dataset.side; S.player = chip.dataset.code; $('opts').innerHTML = optionsHtml(); readOptions(); pushSoon(); return; }
   if (e.target.classList.contains('stBigger') || e.target.classList.contains('stSmaller') || e.target.classList.contains('stSizeReset')) { touchSeq++; S.startPhotoScale = e.target.classList.contains('stSizeReset') ? 100 : startPhotoScale(S.startPhotoScale + (e.target.classList.contains('stBigger') ? 10 : -10)); $('opts').innerHTML = optionsHtml(); pushSoon(); return; }
   if (e.target.classList.contains('cFitBigger') || e.target.classList.contains('cFitSmaller')) { touchSeq++; S.courtFit = { ...S.courtFit, s: courtFit({ s: courtFit(S.courtFit).s + (e.target.classList.contains('cFitBigger') ? 10 : -10) }).s }; $('opts').innerHTML = optionsHtml(); pushSoon(); return; }
   if (e.target.classList.contains('cLogoReset')) { touchSeq++; delete S.courtLogos[e.target.dataset.side]; $('opts').innerHTML = optionsHtml(); pushSoon(); return; }
@@ -415,7 +481,7 @@ $('defaults').addEventListener('change', e => {
 $('updateNow').onclick = updateNow;
 $('game').onchange = loadGame;
 $('token').onchange = loadGame;
-$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('link').value); $('copied').textContent = 'Kimásolva.'; } catch { $('link').select(); $('copied').textContent = 'Jelöld ki és másold (Ctrl+C).'; } };
+$('copy').onclick = () => copyText($('copy'), fixedLink(), 'Másolás');
 
 // Today's and the coming games of the two NB I/A leagues: the Hunbasket match address ends in the very code the netcasting feed uses (…/whun/whun_135579 → ?whun_135579)
 async function loadSchedule() {
@@ -441,6 +507,29 @@ setInterval(async () => { // advanced stats: look at the feed again now and then
   await loadX(S.game, loadSeq, true);
   if (JSON.stringify(X_STATS.map(x => xHasData(x, S.xData || {}, S.xCtx))) !== before && !document.querySelector('#opts :focus')) $('opts').innerHTML = optionsHtml();
 }, 20000);
-window.__builder = { state: () => ({ ...S }), link: () => $('link').value };
+window.__builder = { state: () => ({ ...S }), link: () => fixedLink(), catLink: g => catUrl(g) };
+
+// ---- control-page conveniences (nothing here changes what is sent to the server) ----
+$('loadBtn').onclick = loadGame;
+$('tokBtn').onclick = () => { showToken = !showToken; $('token').type = showToken ? 'text' : 'password'; $('tokBtn').textContent = showToken ? 'Token elrejtése' : 'Token mutatása'; refreshView(); };
+// lock: the tick area greys out and ignores clicks and keys (inert)
+function setLock(on) { $('opts').inert = on; $('defaultsBox').inert = on; document.body.classList.toggle('locked', on); ls.set('nbia.live.lock', on ? '1' : ''); $('lock').checked = on; }
+$('lock').onchange = () => setLock($('lock').checked);
+setLock(ls.get('nbia.live.lock') === '1');
+// compact mode: single column; automatic in a small window until the user presses the button
+const compactPref = () => ls.get('nbia.live.compact');
+function applyCompact() { const p = compactPref(), on = p === '1' || (p === '' && innerWidth < 1280); document.body.classList.toggle('compact', on); $('compactBtn').setAttribute('aria-pressed', on); $('compactBtn').classList.toggle('on', on); fitPreview(); }
+$('compactBtn').onclick = () => { ls.set('nbia.live.compact', document.body.classList.contains('compact') ? '0' : '1'); applyCompact(); };
+addEventListener('resize', () => { if (compactPref() === '') applyCompact(); });
+applyCompact();
+// keys 1–7 pick a graphic, only when nothing is being typed
+document.addEventListener('keydown', e => {
+  const t = e.target; if (e.ctrlKey || e.metaKey || e.altKey || t?.closest?.('input, textarea, select, [contenteditable]')) return;
+  if (!/^[1-7]$/.test(e.key)) return;
+  const b = $('onair').querySelectorAll('.onairBtn')[Number(e.key) - 1]; if (b && !b.disabled) { e.preventDefault(); b.click(); }
+});
+mountThemePanel($('themeBody'));
+if (window.ResizeObserver) new ResizeObserver(fitPreview).observe($('prevWrap'));
+
 loadSchedule();
 loadGame();
