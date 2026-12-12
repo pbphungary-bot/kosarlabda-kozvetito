@@ -234,6 +234,17 @@ function roundRectPath(g, [x0, y0, x1, y1], r) {
 }
 
 /** A rounded frame (fill + border) that holds an optional picture, e.g. the MKOSZ photo frame / QR frame. box = [cx, cy, w, h]. */
+/** The centre circle of assets/court/court.png (1672 x 941): its middle and outer radius in picture pixels. */
+const COURT_MID = { x: 836, y: 470, r: 117 };
+/** The logo inside the court's centre circle (owner 2026-12-12): optionally the whole circle white, then the logo at the chosen opacity (cm = { img, opacity 0–100, white }). */
+function drawCourtMid(ctx, cm, mx, my, r) {
+  ctx.save(); ctx.filter = 'none';
+  if (cm.white) { ctx.globalAlpha = 0.96; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(mx, my, r, 0, Math.PI * 2); ctx.fill(); }
+  const w = 2 * r * 0.84, h = w * cm.img.naturalHeight / cm.img.naturalWidth;
+  ctx.globalAlpha = Math.min(1, Math.max(0.1, (cm.opacity ?? 60) / 100)); ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(cm.img, mx - w / 2, my - h / 2, w, h);
+  ctx.restore();
+}
 function drawFramed(ctx, el, v, assets, report) {
   const [cx, cy, w, h] = el.box, x0 = cx - w / 2, y0 = cy - h / 2, x1 = x0 + w, y1 = y0 + h;
   report.boxes[el.id] = [x0, y0, w, h];
@@ -247,6 +258,7 @@ function drawFramed(ctx, el, v, assets, report) {
     const k = Math.max(h / tex.height, w / tex.width);
     if (assets.courtBW) ctx.filter = 'grayscale(1)'; // the live graphics' global black-and-white background (owner 2026-12-02); the frame's outline keeps its colour
     ctx.drawImage(tex, cx - tex.width * k / 2, cy - tex.height * k / 2, tex.width * k, tex.height * k);
+    if (el.id === 'panel' && assets.courtMid?.img) drawCourtMid(ctx, assets.courtMid, cx - tex.width * k / 2 + COURT_MID.x * k, cy - tex.height * k / 2 + COURT_MID.y * k, COURT_MID.r * k * (tex.width / 1672)); // the owner's logo in the centre circle (live graphics only)
     ctx.restore();
   } else if (fill) { ctx.beginPath(); roundRectPath(ctx, [x0, y0, x1, y1], r); ctx.fillStyle = fill; ctx.fill(); }
   const img = v.src ? assets.images[v.src] : null;

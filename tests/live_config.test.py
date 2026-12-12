@@ -7,6 +7,7 @@ KEY, ADMIN = 'access-key', 'owner-admin-key'
 LOGO1 = {'on': False, 'kind': 'tippmix', 'x': 1740, 'y': 70, 'w': 260}
 GR = ('livestat', 'liveteam', 'liveleaders', 'livex', 'livestart', 'livecourt', 'livescore', 'livebox')
 LOGO0 = {g: dict(LOGO1) for g in GR}
+COURT0 = {'on': False, 'opacity': 60, 'white': False}
 BOX0 = {'on': '', 'off': '', 'shadow': '', 'head': '', 'line': ''}
 
 
@@ -41,7 +42,7 @@ class LiveConfig(unittest.TestCase):
     def tearDown(self): self.s.stop()
 
     def test_default_is_outline_and_needs_the_access_key(self):
-        self.assertEqual(call(self.s.port, f'?token={KEY}'), (200, {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': LOGO0, 'boxStyle': BOX0}))
+        self.assertEqual(call(self.s.port, f'?token={KEY}'), (200, {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': LOGO0, 'boxStyle': BOX0, 'courtLogo': COURT0}))
         self.assertEqual(call(self.s.port)[0], 403)
 
     def test_only_the_right_admin_key_changes_the_look(self):
@@ -49,7 +50,7 @@ class LiveConfig(unittest.TestCase):
         self.assertEqual(call(self.s.port, f'?token={KEY}&admin=wrong', {'look': 'soft'})[0], 403, 'wrong admin key')
         self.assertEqual(call(self.s.port, f'?admin={ADMIN}', {'look': 'soft'})[0], 403, 'the access key is still needed')
         self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['look'], 'outline', 'nothing changed so far')
-        self.assertEqual(call(self.s.port, f'?token={KEY}&admin={ADMIN}', {'look': 'soft'}), (200, {'look': 'soft', 'rev': 1, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': LOGO0, 'boxStyle': BOX0}))
+        self.assertEqual(call(self.s.port, f'?token={KEY}&admin={ADMIN}', {'look': 'soft'}), (200, {'look': 'soft', 'rev': 1, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': LOGO0, 'boxStyle': BOX0, 'courtLogo': COURT0}))
         self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['look'], 'soft')
 
     def test_only_known_looks(self):
@@ -100,7 +101,7 @@ class LiveConfig(unittest.TestCase):
         call(self.s.port, f'?token={KEY}&admin={ADMIN}', {'look': 'clear'}); self.s.stop()
         self.assertEqual(json.load(open(self.cfg, encoding='utf-8'))['look'], 'clear')
         self.s = Server(self.cfg)
-        self.assertEqual(call(self.s.port, f'?token={KEY}')[1], {'look': 'clear', 'rev': 1, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': LOGO0, 'boxStyle': BOX0})
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1], {'look': 'clear', 'rev': 1, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': LOGO0, 'boxStyle': BOX0, 'courtLogo': COURT0})
 
     def test_without_an_admin_key_nobody_can_change_it(self):
         self.s.stop(); self.s = Server(self.cfg, admin='')
@@ -171,6 +172,16 @@ class LogoSetting(LiveConfig):
         self.s.stop(); self.s = Server(self.cfg)
         self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['boxStyle'], st)
 
+
+    def test_court_logo_is_admin_only_validated_merged_and_persistent(self):
+        adm = f'?token={KEY}&admin={ADMIN}'
+        self.assertEqual(call(self.s.port, f'?token={KEY}', {'courtLogo': {'on': True}})[0], 403)
+        self.assertEqual(call(self.s.port, adm, {'courtLogo': 'x'})[0], 400)
+        c = call(self.s.port, adm, {'courtLogo': {'on': True, 'opacity': 5, 'white': True}})[1]['courtLogo']
+        self.assertEqual(c, {'on': True, 'opacity': 60, 'white': True}, 'an out-of-range opacity falls back to 60')
+        self.assertEqual(call(self.s.port, adm, {'courtLogo': {'opacity': 80}})[1]['courtLogo'], {'on': True, 'opacity': 80, 'white': True})
+        self.s.stop(); self.s = Server(self.cfg)
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['courtLogo'], {'on': True, 'opacity': 80, 'white': True})
 
 if __name__ == '__main__':
     unittest.main()
