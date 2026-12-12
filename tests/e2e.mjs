@@ -3181,6 +3181,25 @@ try {
     await lctx.close();
   });
 
+  await check('Court centre logo: the owner switches the Tippmix logo in the centre circle on (opacity, white circle) for every live graphic; commentators have no control (owner 2026-12-12)', async () => {
+    const cctx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } }));
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8'); await cctx.route(u => u.pathname === '/live', route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const cfg = () => cctx.request.get(`${URL}/live-config`).then(r => r.json());
+    assert.equal((await cctx.request.post(`${URL}/live-config`, { data: { courtLogo: { on: true } } })).status(), 403, 'a commentator cannot set it');
+    const cp = await cctx.newPage(); await cp.goto(`${URL}/graphics/live.html`); await cp.waitForSelector('#defaultsBox', { state: 'attached' });
+    assert.equal(await cp.locator('#courtOn').count(), 0, 'no control on the commentators\' page');
+    const ap = await cctx.newPage(); await ap.goto(`${URL}/graphics/live.html?admin=e2e-admin-key`); await ap.waitForSelector('#courtOn');
+    await ap.check('#courtWhite'); await ap.check('#courtOn');
+    for (let i = 0; i < 40 && !((await cfg()).courtLogo.on && (await cfg()).courtLogo.white); i++) await new Promise(r => setTimeout(r, 250));
+    assert.deepEqual((await cfg()).courtLogo, { on: true, opacity: 60, white: true });
+    await cctx.request.post(`${URL}/live-state?game=whun_135563`, { data: { state: { graphic: 'liveteam' } } });
+    const ov = await cctx.newPage(); await ov.goto(`${URL}/graphics/overlay.html?game=whun_135563`);
+    await ov.waitForFunction(() => window.__overlay.drawn().startsWith('liveteam'), null, { timeout: 30000 });
+    await ov.waitForFunction(() => { const d = document.getElementById('c').getContext('2d').getImageData(480, 240, 270, 620).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 235 && d[i + 1] > 235 && d[i + 2] > 235 && d[i + 3] > 200) n++; return n > 5000; }, null, { timeout: 20000 }); // the white disc of the centre circle
+    await ap.uncheck('#courtOn'); for (let i = 0; i < 40 && (await cfg()).courtLogo.on; i++) await new Promise(r => setTimeout(r, 250));
+    await cctx.close();
+  });
+
 } finally {
   await browser.close();
   server.kill();

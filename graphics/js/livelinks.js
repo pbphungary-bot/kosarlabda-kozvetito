@@ -22,7 +22,7 @@ const COL_LABEL = { ...OVERLAY_GRAPHICS, livecourt: 'Pálya' };
 const shown = () => COL_ORDER.filter(k => OVERLAY_GRAPHICS[k] && (S.isAdmin || !ADMIN_ONLY.includes(k))).map(k => [k, COL_LABEL[k]]);
 // the choice of this game; every graphic keeps its own ticks while the commentator switches between them
 const LOGO0 = { on: false, kind: 'tippmix', x: 1740, y: 70, w: 260 };
-const S = { logos: {}, logoG: 'livestat', game: null, graphic: 'off', players: [], teams: null, side: 'home', player: '', auto: false, corner: '', variant: '', stats: [], teamStats: [], leaderStats: [], xStats: [], defaults: {}, xData: null, xCtx: {}, hiddenX: [], xInfo: '', leaderColors: {}, leaderOutlineOn: true, leaderOutlineSize: photoOutlineSize(), leaderShadowOn: true, leaderShadowSize: LEADER_SHADOW_DEFAULT, statOutlineOn: false, statOutlineSize: photoOutlineSize(), statOutlineColor: '#ffffff', teamLook: 'outline', isAdmin: false, startOrder: {}, startOutlineOn: false, startOutlineSize: photoOutlineSize(), startOutlineColor: '#ffffff', courtOutlineOn: false, courtOutlineSize: photoOutlineSize(), courtOutlineColor: '#ffffff', startPhotoScale: 100, startPoints: true, courtMode: 'photo', courtScale: {}, courtLogos: {}, courtFit: {}, scoreMode: 'both', scoreNames: {}, parsed: null, store: null }; // teamLook = the ONE global look of the server (/live-config); only the owner (admin link) can change it
+const S = { court: { on: false, opacity: 60, white: false }, logos: {}, logoG: 'livestat', game: null, graphic: 'off', players: [], teams: null, side: 'home', player: '', auto: false, corner: '', variant: '', stats: [], teamStats: [], leaderStats: [], xStats: [], defaults: {}, xData: null, xCtx: {}, hiddenX: [], xInfo: '', leaderColors: {}, leaderOutlineOn: true, leaderOutlineSize: photoOutlineSize(), leaderShadowOn: true, leaderShadowSize: LEADER_SHADOW_DEFAULT, statOutlineOn: false, statOutlineSize: photoOutlineSize(), statOutlineColor: '#ffffff', teamLook: 'outline', isAdmin: false, startOrder: {}, startOutlineOn: false, startOutlineSize: photoOutlineSize(), startOutlineColor: '#ffffff', courtOutlineOn: false, courtOutlineSize: photoOutlineSize(), courtOutlineColor: '#ffffff', startPhotoScale: 100, startPoints: true, courtMode: 'photo', courtScale: {}, courtLogos: {}, courtFit: {}, scoreMode: 'both', scoreNames: {}, parsed: null, store: null }; // teamLook = the ONE global look of the server (/live-config); only the owner (admin link) can change it
 let pushTimer = null, loadSeq = 0, touchSeq = 0, lastGame = null, firstPick = false; // touchSeq rises with every click of the user: a slower reload of the saved state must never overwrite it
 
 { const qt = new URLSearchParams(location.search).get('token'); if (qt) ls.set('nbia.live.token', qt); } // the launcher prints a link that already carries the key
@@ -76,6 +76,15 @@ async function setLogo(patch) {
     refreshLogoOptions();
   } catch (e) { if (info) info.innerHTML = `<span style="color:var(--warn)">Nem sikerült elmenteni: ${esc(e.message)}.</span>`; await loadConfig(); }
 }
+/** The Tippmix logo in the centre circle of the court (admin only, ONE setting for every live graphic). */
+async function setCourtLogo(patch) {
+  const info = $('courtInfo'), key = adminKey();
+  try {
+    const r = await fetch(`../live-config?${tokenQ().slice(1)}&admin=${encodeURIComponent(key)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ courtLogo: patch }) });
+    if (!r.ok) throw new Error(`a kiszolgáló ${r.status}`);
+    S.court = (await r.json()).courtLogo; if (info) info.textContent = 'Elmentve – az OBS-ben egy-két másodpercen belül érvényes.';
+  } catch (e) { if (info) info.innerHTML = `<span style="color:var(--warn)">Nem sikerült elmenteni: ${esc(e.message)}.</span>`; await loadConfig(); }
+}
 const logoOf = g => ({ ...LOGO0, ...(S.logos[g] || {}) });
 /** The graphic list of the logo panel marks the graphics that have a logo on (✓). */
 function refreshLogoOptions() { const sel = $('logoG'); if (sel) for (const o of sel.options) o.textContent = (logoOf(o.value).on ? '✓ ' : '') + GRAPHICS[o.value]; }
@@ -103,6 +112,11 @@ const logoFieldsHtml = () => { const L = logoOf(S.logoG); return `<label class="
     <label>X <input type="number" id="logoX" min="0" max="1920" step="10" value="${L.x}"></label> <label>Y <input type="number" id="logoY" min="0" max="1080" step="10" value="${L.y}"></label> <label>Szélesség <input type="number" id="logoW" min="40" max="1200" step="10" value="${L.w}"></label>`; };
 const defaultsHtml = () => S.isAdmin ? `<label>Dobozok megjelenése (minden meccsen és minden OBS-forrásban ez látszik)${lookSelect('defaultLook')}</label> <small id="lookInfo" class="hint"></small>
   <label>Háttér (a pálya képe; minden élő grafikán és minden OBS-forrásban ez látszik)<select id="defaultBg"><option value="color" ${S.background !== 'bw' ? 'selected' : ''}>Színes (a mostani)</option><option value="bw" ${S.background === 'bw' ? 'selected' : ''}>Fekete-fehér</option></select></label> <small id="bgInfo" class="hint"></small>
+  <div class="logoBox" style="margin-top:8px"><b>Tippmix logó a pálya középkörében</b> <small class="hint">(a háttérben, minden élő grafikán egyformán; a kör fehérre is festhető, ahogy Európában szokás)</small>
+    <label class="chk"><input type="checkbox" id="courtOn" ${S.court.on ? 'checked' : ''}> Látszik</label>
+    <label>Átlátszóság <input type="range" id="courtOpacity" min="10" max="100" step="5" value="${S.court.opacity}" style="width:140px"> <output id="courtOpacityOut">${S.court.opacity}</output> %</label>
+    <label class="chk"><input type="checkbox" id="courtWhite" ${S.court.white ? 'checked' : ''}> Fehér kör</label>
+    <small id="courtInfo" class="hint"></small></div>
   <div class="logoBox" style="margin-top:8px"><b>Partner logó az élő grafikákon</b> <small class="hint">(minden grafikának saját logó-beállítása van: amit az egyiknél bekapcsolsz, a többin nem jelenik meg. Csak a tulajdonos állíthatja, a közvetítők nem látják. X / Y = a logó közepe a 1920×1080-as képen, Szélesség = képpont.)</small>
     <label>Grafika <select id="logoG">${COL_ORDER.map(g => `<option value="${g}" ${g === S.logoG ? 'selected' : ''}>${logoOf(g).on ? '✓ ' : ''}${esc(GRAPHICS[g])}</option>`).join('')}</select></label>
     <span id="logoFields">${logoFieldsHtml()}</span>
@@ -352,6 +366,7 @@ async function loadConfig() {
     S.background = j.background === 'bw' ? 'bw' : 'color';
     S.hiddenX = Array.isArray(j.hiddenX) ? j.hiddenX : [];
     if (j.logo && typeof j.logo === 'object') S.logos = j.logo;
+    if (j.courtLogo && typeof j.courtLogo === 'object') S.court = { ...S.court, ...j.courtLogo };
     S.boxStyle = j.boxStyle && typeof j.boxStyle === 'object' ? j.boxStyle : {};
     S.isAdmin = j.admin === true; setServer(true);
     if (key && !S.isAdmin) { ls.set('nbia.live.admin', ''); $('adminInfo').textContent = 'Az admin kulcs hibás, ezért a megjelenés nem állítható.'; } else $('adminInfo').textContent = '';
@@ -520,9 +535,13 @@ $('opts').addEventListener('click', e => {
   }
   if (e.target.id === 'xOpenAll' || e.target.id === 'xCloseAll') { for (const d of document.querySelectorAll('#opts details.xGroup')) d.open = e.target.id === 'xOpenAll'; xRemember(); }
   if (e.target.id === 'lReset') { touchSeq++; S.leaderColors = {}; $('opts').innerHTML = optionsHtml(); pushSoon(); } });
+$('defaults').addEventListener('input', e => { if (e.target.id === 'courtOpacity') $('courtOpacityOut').textContent = e.target.value; });
 $('defaults').addEventListener('change', e => {
   if (e.target.id === 'defaultLook') return setLook(e.target.value);
   if (e.target.id === 'defaultBg') return setBackground(e.target.value);
+  if (e.target.id === 'courtOn') return setCourtLogo({ on: e.target.checked });
+  if (e.target.id === 'courtWhite') return setCourtLogo({ white: e.target.checked });
+  if (e.target.id === 'courtOpacity') return setCourtLogo({ opacity: Number(e.target.value) });
   if (e.target.id === 'logoG') { S.logoG = e.target.value; $('logoFields').innerHTML = logoFieldsHtml(); $('logoInfo').textContent = ''; return; }
   if (e.target.id === 'logoOn') return setLogo({ on: e.target.checked });
   if (e.target.id === 'logoKind') return setLogo({ kind: e.target.value });

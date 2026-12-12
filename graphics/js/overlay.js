@@ -20,6 +20,10 @@ let lastKeys = ''; // test hook: the ticked team-comparison rows of the last pic
 let xGame = undefined, xGames = null, xMatches = null; // advanced stats: the FullField game of this link (undefined = not looked up yet, null = not listed)
 let globalHidden = []; // advanced-stat rows the owner switched off for everybody (server /live-config hiddenX)
 let globalLogos = {}; // the owner's partner logo of EACH graphic (server /live-config logo[graphic]: on, kind 'tippmix' | 'trio', x / y = middle, w = width in px); a graphic without its own setting has no logo
+let globalCourt = { on: false }; // the Tippmix logo in the centre circle of the court (server /live-config courtLogo: on, opacity 10–100, white = the whole circle white)
+let courtMidImg = null; // loaded once
+const courtMidNow = () => (globalCourt.on && courtMidImg ? { img: courtMidImg, opacity: globalCourt.opacity, white: globalCourt.white === true } : null);
+async function loadCourtMid() { if (!globalCourt.on || courtMidImg) return; courtMidImg = await new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = LOGO_SRC.tippmix; }); }
 const logoNow = () => globalLogos[onAir.graphic] || { on: false };
 let globalBox = {}; // Statisztika colours (server /live-config boxStyle: on, off, shadow, head, line)
 let globalBg = 'color'; // the owner's global court background ('color' | 'bw', server /live-config)
@@ -103,12 +107,12 @@ async function draw(text) {
     if (el.runs && !x.runs && x.text !== undefined) x.runs = [{ text: x.text }];
     values[el.id] = x;
   }
-  await ensureImages(t, values);
+  await ensureImages(t, values); await loadCourtMid();
   if (onAir.graphic === 'livecourt') { // the whole court graphic is drawn smaller in a corner (default 80 %, top left) so the broadcast's score bug stays visible
     const off = document.createElement('canvas'), pl = courtFitPlace(onAir.live.courtFit);
-    render(off, t, values, { background: null, images, outlines, baseOpacity: null, safeZone: null, courtBW: globalBg === 'bw' });
+    render(off, t, values, { background: null, images, outlines, baseOpacity: null, safeZone: null, courtBW: globalBg === 'bw', courtMid: courtMidNow() });
     canvas.width = off.width; canvas.height = off.height; const cx = canvas.getContext('2d'); cx.clearRect(0, 0, canvas.width, canvas.height); cx.imageSmoothingQuality = 'high'; cx.drawImage(off, pl.x, pl.y, off.width * pl.k, off.height * pl.k);
-  } else render(canvas, t, values, { background: null, images, outlines, baseOpacity: null, safeZone: null, courtBW: globalBg === 'bw' });
+  } else render(canvas, t, values, { background: null, images, outlines, baseOpacity: null, safeZone: null, courtBW: globalBg === 'bw', courtMid: courtMidNow() });
   await paintLogo();
   drawnKey = `${onAir.graphic}|${lookNow() || ''}${globalBg === 'bw' ? '|bw' : ''}${logoNow().on ? '|logo' : ''}`; drawCount++; // what is on the canvas now (test hook)
   say(`${game.teams.home.short} ${game.score.home}–${game.score.away} ${game.teams.away.short}`);
@@ -141,6 +145,8 @@ async function pollConfig() {
   const d = j.defaults && typeof j.defaults === 'object' ? j.defaults : {}, dKey = JSON.stringify(d);
   const bg = j.background === 'bw' ? 'bw' : 'color', hid = Array.isArray(j.hiddenX) ? j.hiddenX : [];
   const logo = j.logo && typeof j.logo === 'object' ? j.logo : {};
+  const cl = j.courtLogo && typeof j.courtLogo === 'object' ? j.courtLogo : { on: false };
+  if (JSON.stringify(cl) !== JSON.stringify(globalCourt)) { globalCourt = cl; dirty = true; }
   const bx = j.boxStyle && typeof j.boxStyle === 'object' ? j.boxStyle : {};
   if ((typeof j.look === 'string' && j.look !== globalLook) || dKey !== JSON.stringify(globalDefaults) || bg !== globalBg || JSON.stringify(hid) !== JSON.stringify(globalHidden) || JSON.stringify(logo) !== JSON.stringify(globalLogos) || JSON.stringify(bx) !== JSON.stringify(globalBox)) { globalBox = bx; if (typeof j.look === 'string') globalLook = j.look; globalDefaults = d; globalBg = bg; globalHidden = hid; globalLogos = logo; dirty = true; if (onAir.graphic !== 'off') await pollFeed(); }
 }
@@ -168,8 +174,8 @@ async function drawX(text) {
     if (el.runs && !v.runs && v.text !== undefined) v.runs = [{ text: v.text }];
     values[el.id] = v;
   }
-  await ensureImages(t, values);
-  render(canvas, t, values, { background: null, images, outlines, baseOpacity: null, safeZone: null, courtBW: globalBg === 'bw' });
+  await ensureImages(t, values); await loadCourtMid();
+  render(canvas, t, values, { background: null, images, outlines, baseOpacity: null, safeZone: null, courtBW: globalBg === 'bw', courtMid: courtMidNow() });
   await paintLogo();
   drawnKey = `livex|${lookNow() || ''}${globalBg === 'bw' ? '|bw' : ''}${logoNow().on ? '|logo' : ''}`; drawCount++;
   say(`${x.info?.teams?.h?.abbreviation || ''} ${x.state?.h}–${x.state?.a} ${x.info?.teams?.a?.abbreviation || ''}${x !== real ? ` (visszajátszás: ${P.at}. perc)` : ''}`);
