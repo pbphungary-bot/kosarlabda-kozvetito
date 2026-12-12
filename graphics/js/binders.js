@@ -949,8 +949,9 @@ export function bindLiveBox(store, lg, game, sel = {}) {
   const ma = (m, a) => `${m}/${a}`, cOn = normHex(sel.boxOn) || LB_COLORS.on, cOff = normHex(sel.boxOff) || LB_COLORS.off; // the owner's two colours (default white / light blue)
   for (const [side, tag] of [['home', 'h'], ['away', 'a']]) {
     const teamId = clubIdStrict(lg, game.teams[side].short) || clubIdStrict(lg, game.teams[side].name) || null, t = game.teams[side], col = t.color || '#444444';
-    v[`${tag}.bar`] = { fill: col, source: 'A csapat színe a hírcsatornából' };
-    v[`${tag}.team`] = { text: (teamId ? (club(lg, teamId).name || t.name) : t.name).toLocaleUpperCase('hu'), color: luminance(col) > 0.5 ? '#000000' : '#ffffff', source: 'Csapatnév' };
+    v[`${tag}.bar`] = { stroke: luminance(col) < 0.12 ? '#9a9a9a' : col, source: 'A csapat színe a hírcsatornából (vékony vonal)' };
+    v[`${tag}.logo`] = teamId ? logo(lg, teamId) : { src: '', visible: false, source: 'A klub logója nem található' };
+    v[`${tag}.team`] = { text: (teamId ? (club(lg, teamId).name || t.name) : t.name).toLocaleUpperCase('hu'), source: 'Csapatnév' };
     const list = boxPlayers(game, side);
     list.forEach((p, r) => {
       const s = p.stat, c = p.onCourt ? cOn : cOff, F = (k, text) => { v[`${tag}${r}.${k}`] = { text: String(text), color: c, source: `${src}${p.onCourt ? ' – a pályán van' : ''}` }; };
