@@ -1,8 +1,8 @@
 {
   "competition": "Férfi NB I/A",
   "source": "https://hunbasket.hu/tabella/ferfi",
-  "updated_at": "2026-12-10T20:04:27.062007+00:00",
-  "checked_at": "2026-12-11T10:08:40.993585+00:00",
+  "updated_at": "2026-12-12T03:40:21.311487+00:00",
+  "checked_at": "2026-12-12T03:40:21.311487+00:00",
   "standings": [
     {
       "rank": 1,
@@ -56,16 +56,6 @@
     },
     {
       "rank": 6,
-      "name": "Sopron KC",
-      "played": 11,
-      "points": 17,
-      "wins": 6,
-      "losses": 5,
-      "scored": 931,
-      "conceded": 915
-    },
-    {
-      "rank": 7,
       "name": "Kometa-KVGY Kaposvári KK",
       "played": 11,
       "points": 17,
@@ -75,27 +65,27 @@
       "conceded": 1063
     },
     {
-      "rank": 8,
-      "name": "Egis Körmend",
-      "played": 11,
-      "points": 16,
-      "wins": 5,
+      "rank": 7,
+      "name": "Délút-SZTE-Szedeák",
+      "played": 12,
+      "points": 18,
+      "wins": 6,
       "losses": 6,
-      "scored": 955,
-      "conceded": 1011
+      "scored": 950,
+      "conceded": 990
+    },
+    {
+      "rank": 8,
+      "name": "Sopron KC",
+      "played": 12,
+      "points": 18,
+      "wins": 6,
+      "losses": 6,
+      "scored": 996,
+      "conceded": 984
     },
     {
       "rank": 9,
-      "name": "Délút-SZTE-Szedeák",
-      "played": 11,
-      "points": 16,
-      "wins": 5,
-      "losses": 6,
-      "scored": 881,
-      "conceded": 925
-    },
-    {
-      "rank": 10,
       "name": "PHOENIX Fóti Tigrisek",
       "played": 11,
       "points": 16,
@@ -103,6 +93,16 @@
       "losses": 6,
       "scored": 893,
       "conceded": 913
+    },
+    {
+      "rank": 10,
+      "name": "Egis Körmend",
+      "played": 12,
+      "points": 17,
+      "wins": 5,
+      "losses": 7,
+      "scored": 1069,
+      "conceded": 1130
     },
     {
       "rank": 11,
@@ -116,6 +116,16 @@
     },
     {
       "rank": 12,
+      "name": "Duna Aszfalt-DTKH Kecskemét",
+      "played": 12,
+      "points": 15,
+      "wins": 3,
+      "losses": 9,
+      "scored": 929,
+      "conceded": 1081
+    },
+    {
+      "rank": 13,
       "name": "DEAC",
       "played": 11,
       "points": 13,
@@ -123,16 +133,6 @@
       "losses": 9,
       "scored": 919,
       "conceded": 978
-    },
-    {
-      "rank": 13,
-      "name": "Duna Aszfalt-DTKH Kecskemét",
-      "played": 11,
-      "points": 13,
-      "wins": 2,
-      "losses": 9,
-      "scored": 810,
-      "conceded": 967
     },
     {
       "rank": 14,
