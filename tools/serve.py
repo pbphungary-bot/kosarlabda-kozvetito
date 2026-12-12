@@ -56,9 +56,9 @@ def clean_logo(v):
         x = v.get(k, LOGO0[k]); return int(x) if isinstance(x, (int, float)) and not isinstance(x, bool) and lo <= x <= hi else LOGO0[k]
     return {'on': v.get('on') is True, 'kind': v['kind'] if v.get('kind') in LOGO_KINDS else LOGO0['kind'], 'x': num('x', 0, 1920), 'y': num('y', 0, 1080), 'w': num('w', 40, 1200)}
 LOGO_GRAPHICS = ('livestat', 'liveteam', 'liveleaders', 'livex', 'livestart', 'livecourt', 'livescore', 'livebox')  # the live graphics; each has its OWN logo setting (owner 2026-12-12: "if I switch it on for one, it must not be on the others")
-HIDDEN_G0 = ['livebox']  # graphics hidden from the commentators' page (owner 2026-12-12: "Pálya can be hidden"; the box score stays the owner's until he opens it); the admin link always sees all
+HIDDEN_G0 = ['livecourt']  # graphics hidden from the commentators' page (owner 2026-12-12: Statisztika visible, Pálya hidden); the admin link always sees all. A stored ['livebox'] is the OLD default (box score admin-only) and becomes the new one
 def clean_hidden_g(v):
-    return [g for g in LOGO_GRAPHICS if isinstance(v, list) and g in v] if isinstance(v, list) else list(HIDDEN_G0)
+    return [g for g in LOGO_GRAPHICS if g in v] if isinstance(v, list) else list(HIDDEN_G0)
 def clean_logos(v):
     """The logo settings per graphic. An old flat setting (one logo for all) is copied to every graphic once, so the picture on air does not change."""
     if isinstance(v, dict) and any(k in v for k in ('on', 'kind', 'x', 'y', 'w')): v = {g: v for g in LOGO_GRAPHICS}
@@ -79,11 +79,13 @@ BOX_KEYS = ('on', 'off', 'shadow', 'head', 'line')  # the owner's colours of the
 def clean_box_style(v):
     v = v if isinstance(v, dict) else {}
     return {k: (v[k].lower() if isinstance(v.get(k), str) and re.fullmatch(r'#[0-9a-fA-F]{6}', v[k]) else '') for k in BOX_KEYS}
+_hidden_g_set = False  # True once the owner has chosen the visible graphics himself (kept in the config file only, not in the answer)
 _config = {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': clean_logos(None), 'boxStyle': clean_box_style(None), 'courtLogo': dict(COURT_LOGO0), 'optDefaults': {}, 'hiddenG': list(HIDDEN_G0)}  # hiddenX: advanced-stat rows the owner switched off for everybody (owner 2026-12-02)
 _clock = threading.Lock()
 try:
     _c = json.load(open(CONFIG_FILE, encoding='utf-8'))
-    _config = {'look': _c['look'] if _c.get('look') in LOOKS else 'outline', 'rev': int(_c.get('rev', 0)), 'defaults': clean_defaults(_c.get('defaults')), 'background': _c['background'] if _c.get('background') in BACKGROUNDS else 'color', 'hiddenX': clean_keys(_c.get('hiddenX')), 'logo': clean_logos(_c.get('logo')), 'boxStyle': clean_box_style(_c.get('boxStyle')), 'courtLogo': clean_court_logo(_c.get('courtLogo')), 'optDefaults': clean_opt_defaults(_c.get('optDefaults')), 'hiddenG': clean_hidden_g(_c.get('hiddenG'))}
+    _config = {'look': _c['look'] if _c.get('look') in LOOKS else 'outline', 'rev': int(_c.get('rev', 0)), 'defaults': clean_defaults(_c.get('defaults')), 'background': _c['background'] if _c.get('background') in BACKGROUNDS else 'color', 'hiddenX': clean_keys(_c.get('hiddenX')), 'logo': clean_logos(_c.get('logo')), 'boxStyle': clean_box_style(_c.get('boxStyle')), 'courtLogo': clean_court_logo(_c.get('courtLogo')), 'optDefaults': clean_opt_defaults(_c.get('optDefaults')), 'hiddenG': clean_hidden_g(list(HIDDEN_G0) if (not _c.get('hiddenGSet') and _c.get('hiddenG') == ['livebox']) else _c.get('hiddenG'))}
+    _hidden_g_set = bool(_c.get('hiddenGSet'))  # False + a stored ['livebox'] = the OLD default (never chosen by the owner): the new default applies
 except Exception: pass
 
 def is_admin(key):
@@ -96,7 +98,7 @@ def get_config():
 def _save_config():
     try:
         tmp = CONFIG_FILE + '.tmp'
-        json.dump(_config, open(tmp, 'w', encoding='utf-8')); os.replace(tmp, CONFIG_FILE)
+        json.dump({**_config, 'hiddenGSet': _hidden_g_set}, open(tmp, 'w', encoding='utf-8')); os.replace(tmp, CONFIG_FILE)
     except Exception: pass  # the setting still works from memory
 
 def set_look(look):
@@ -143,8 +145,10 @@ def set_hidden_g(v):
     """Replaces the list of graphics hidden from the commentators. Returns the new config, or None when the value is not a list."""
     if not isinstance(v, list): return None
     with _clock:
-        new = clean_hidden_g(v)
-        if new != _config['hiddenG']: _config['hiddenG'] = new; _config['rev'] += 1; _save_config()
+        global _hidden_g_set
+        new = clean_hidden_g(v); _hidden_g_set = True
+        if new != _config['hiddenG']: _config['hiddenG'] = new; _config['rev'] += 1
+        _save_config()
         return dict(_config)
 
 def set_opt_defaults(v):

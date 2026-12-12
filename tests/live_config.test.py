@@ -42,7 +42,7 @@ class LiveConfig(unittest.TestCase):
     def tearDown(self): self.s.stop()
 
     def test_default_is_outline_and_needs_the_access_key(self):
-        self.assertEqual(call(self.s.port, f'?token={KEY}'), (200, {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': LOGO0, 'boxStyle': BOX0, 'courtLogo': COURT0, 'optDefaults': {}, 'hiddenG': ['livebox']}))
+        self.assertEqual(call(self.s.port, f'?token={KEY}'), (200, {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': LOGO0, 'boxStyle': BOX0, 'courtLogo': COURT0, 'optDefaults': {}, 'hiddenG': ['livecourt']}))
         self.assertEqual(call(self.s.port)[0], 403)
 
     def test_only_the_right_admin_key_changes_the_look(self):
@@ -50,7 +50,7 @@ class LiveConfig(unittest.TestCase):
         self.assertEqual(call(self.s.port, f'?token={KEY}&admin=wrong', {'look': 'soft'})[0], 403, 'wrong admin key')
         self.assertEqual(call(self.s.port, f'?admin={ADMIN}', {'look': 'soft'})[0], 403, 'the access key is still needed')
         self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['look'], 'outline', 'nothing changed so far')
-        self.assertEqual(call(self.s.port, f'?token={KEY}&admin={ADMIN}', {'look': 'soft'}), (200, {'look': 'soft', 'rev': 1, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': LOGO0, 'boxStyle': BOX0, 'courtLogo': COURT0, 'optDefaults': {}, 'hiddenG': ['livebox']}))
+        self.assertEqual(call(self.s.port, f'?token={KEY}&admin={ADMIN}', {'look': 'soft'}), (200, {'look': 'soft', 'rev': 1, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': LOGO0, 'boxStyle': BOX0, 'courtLogo': COURT0, 'optDefaults': {}, 'hiddenG': ['livecourt']}))
         self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['look'], 'soft')
 
     def test_only_known_looks(self):
@@ -101,7 +101,7 @@ class LiveConfig(unittest.TestCase):
         call(self.s.port, f'?token={KEY}&admin={ADMIN}', {'look': 'clear'}); self.s.stop()
         self.assertEqual(json.load(open(self.cfg, encoding='utf-8'))['look'], 'clear')
         self.s = Server(self.cfg)
-        self.assertEqual(call(self.s.port, f'?token={KEY}')[1], {'look': 'clear', 'rev': 1, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': LOGO0, 'boxStyle': BOX0, 'courtLogo': COURT0, 'optDefaults': {}, 'hiddenG': ['livebox']})
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1], {'look': 'clear', 'rev': 1, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': LOGO0, 'boxStyle': BOX0, 'courtLogo': COURT0, 'optDefaults': {}, 'hiddenG': ['livecourt']})
 
     def test_without_an_admin_key_nobody_can_change_it(self):
         self.s.stop(); self.s = Server(self.cfg, admin='')
@@ -196,13 +196,23 @@ class LogoSetting(LiveConfig):
 
     def test_hidden_graphics_are_admin_only_validated_replaced_and_persistent(self):
         adm = f'?token={KEY}&admin={ADMIN}'
-        self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['hiddenG'], ['livebox'], 'the box score is hidden from the commentators by default')
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['hiddenG'], ['livecourt'], 'Pálya is hidden from the commentators by default, the box score is visible')
         self.assertEqual(call(self.s.port, f'?token={KEY}', {'hiddenG': []})[0], 403)
         self.assertEqual(call(self.s.port, adm, {'hiddenG': 'x'})[0], 400)
         self.assertEqual(call(self.s.port, adm, {'hiddenG': ['livecourt', 'nope', 'livebox']})[1]['hiddenG'], ['livecourt', 'livebox'], 'unknown graphics are dropped')
         self.assertEqual(call(self.s.port, adm, {'hiddenG': []})[1]['hiddenG'], [], 'an empty list shows everything')
         self.s.stop(); self.s = Server(self.cfg)
         self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['hiddenG'], [])
+
+    def test_an_old_stored_default_is_replaced_but_the_owners_own_choice_is_kept(self):
+        self.s.stop()
+        json.dump({'look': 'outline', 'rev': 2, 'hiddenG': ['livebox']}, open(self.cfg, 'w'))  # saved by the old code: never chosen by the owner
+        self.s = Server(self.cfg)
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['hiddenG'], ['livecourt'], 'the old default becomes the new one')
+        adm = f'?token={KEY}&admin={ADMIN}'
+        self.assertEqual(call(self.s.port, adm, {'hiddenG': ['livebox']})[1]['hiddenG'], ['livebox'], 'the owner may hide just the box score')
+        self.s.stop(); self.s = Server(self.cfg)
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['hiddenG'], ['livebox'], 'his own choice survives a restart')
 
 if __name__ == '__main__':
     unittest.main()

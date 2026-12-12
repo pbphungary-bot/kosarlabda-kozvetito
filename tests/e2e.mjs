@@ -1697,7 +1697,7 @@ try {
     const ov = await kctx.newPage(); await ov.goto(`${URL}/graphics/overlay.html?game=whun_135588&show=livestart`);
     await ov.waitForFunction(() => window.__overlay.drawn().startsWith('livestart|'), null, { timeout: 30000 });
     await ap.click('#opts .stReset[data-side="home"]'); assert.deepEqual(await rows(), before, 'the reset button restores the default order');
-    await ap.click('.onairBtn[data-g="livecourt"]'); await ap.waitForSelector('#cMode'); assert.equal(await cp.locator('.onairBtn[data-g="livecourt"]').count(), 1, 'the court version is open to commentators too');
+    await ap.click('.onairBtn[data-g="livecourt"]'); await ap.waitForSelector('#cMode'); assert.equal(await cp.locator('.onairBtn[data-g="livecourt"]').count(), 0, 'the court version (Pálya) is hidden from the commentators by default (owner 2026-12-12), the admin link has it');
     assert.equal(await ap.isChecked('#kOutlineOn'), false, 'the court version starts with its own outline settings');
     await ap.fill('#kOutlineHex', 'ffc929'); await ap.waitForFunction(() => document.getElementById('kOutlineColor').value === '#ffc929', null, { timeout: 5000 }); // the hexa field drives the colour picker
     await ap.check('#kOutlineOn');
@@ -3147,13 +3147,14 @@ try {
     await mctx.close();
   });
 
-  await check('Statisztika (box score): only the admin link has it; the colours of the players on the floor / the others are the owner\'s; the overlay draws it (owner 2026-12-11)', async () => {
+  await check('Statisztika (box score): commentators see it but have no options, the admin has the colours; the colours of the players on the floor / the others are the owner\'s; the overlay draws it (owner 2026-12-11)', async () => {
     const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
     const xctx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } }));
     await xctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
     const cp = await xctx.newPage(); await cp.goto(`${URL}/graphics/live.html`); await cp.fill('#game', 'whun_135563'); await cp.dispatchEvent('#game', 'change');
     await cp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent));
-    assert.equal(await cp.locator('.onairBtn[data-g="livebox"]').count(), 0, 'no Statisztika for a commentator yet');
+    assert.equal(await cp.locator('.onairBtn[data-g="livebox"]').count(), 1, 'Statisztika is visible for a commentator (owner 2026-12-12)');
+    await cp.click('.onairBtn[data-g="livebox"]'); await cp.waitForSelector('#opts .hint', { state: 'attached' }); assert.equal(await cp.locator('#bxOn, #bxShadow, .bxReset').count(), 0, 'a commentator only picks the game and copies the link: no colour options');
     const ap = await xctx.newPage(); await ap.goto(`${URL}/graphics/live.html?admin=e2e-admin-key`); await ap.waitForSelector('#defaultLook');
     await ap.fill('#game', 'whun_135563'); await ap.dispatchEvent('#game', 'change');
     await ap.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent) && document.querySelector('.onairBtn[data-g="livebox"]:not([disabled])'));
@@ -3221,21 +3222,21 @@ try {
     await dctx.close();
   });
 
-  await check('The owner hides a graphic (Pálya) from the commentators\' page; the admin link still sees all; the box score stays hidden by default (owner 2026-12-12)', async () => {
+  await check('The owner hides a graphic from the commentators\' page (default: Pálya hidden, Statisztika visible); the admin link still sees all (owner 2026-12-12)', async () => {
     const hctx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } }));
     const cfg = () => hctx.request.get(`${URL}/live-config`).then(r => r.json());
-    assert.deepEqual((await cfg()).hiddenG, ['livebox']);
+    assert.deepEqual((await cfg()).hiddenG, ['livecourt']);
     assert.equal((await hctx.request.post(`${URL}/live-config`, { data: { hiddenG: [] } })).status(), 403, 'a commentator cannot change it');
-    const cctx2 = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } })), cp = await cctx2.newPage(); await cp.goto(`${URL}/graphics/live.html`); await cp.waitForSelector('.onairBtn[data-g="livecourt"]', { state: 'attached' });
-    await cp.waitForFunction(() => !document.querySelector('.onairBtn[data-g="livebox"]'), null, { timeout: 15000 });
+    const cctx2 = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } })), cp = await cctx2.newPage(); await cp.goto(`${URL}/graphics/live.html`); await cp.waitForSelector('.onairBtn[data-g="livebox"]', { state: 'attached' });
+    await cp.waitForFunction(() => !document.querySelector('.onairBtn[data-g="livecourt"]'), null, { timeout: 15000 });
     const ap = await hctx.newPage(); await ap.goto(`${URL}/graphics/live.html?admin=e2e-admin-key`); await ap.waitForSelector('.gVis[value="livecourt"]', { state: 'attached' });
-    assert.equal(await ap.isChecked('.gVis[value="livecourt"]'), true); assert.equal(await ap.isChecked('.gVis[value="livebox"]'), false);
-    await ap.uncheck('.gVis[value="livecourt"]');
-    for (let i = 0; i < 40 && !(await cfg()).hiddenG.includes('livecourt'); i++) await new Promise(r => setTimeout(r, 250));
-    assert.ok(await ap.locator('.onairBtn[data-g="livecourt"]').count() === 1, 'the admin still sees it');
+    assert.equal(await ap.isChecked('.gVis[value="livecourt"]'), false); assert.equal(await ap.isChecked('.gVis[value="livebox"]'), true);
+    assert.ok(await ap.locator('.onairBtn[data-g="livecourt"]').count() === 1, 'the admin still sees Pálya');
+    await ap.check('.gVis[value="livecourt"]'); await ap.uncheck('.gVis[value="livebox"]');
+    for (let i = 0; i < 40 && !((await cfg()).hiddenG.includes('livebox') && !(await cfg()).hiddenG.includes('livecourt')); i++) await new Promise(r => setTimeout(r, 250));
     const cp2 = await cctx2.newPage(); await cp2.goto(`${URL}/graphics/live.html`); await cp2.waitForSelector('.onairBtn[data-g="liveteam"]', { state: 'attached' });
-    await cp2.waitForFunction(() => !document.querySelector('.onairBtn[data-g="livecourt"]'), null, { timeout: 15000 }); // hidden from the commentators once the page has read the owner's list
-    await ap.check('.gVis[value="livecourt"]'); for (let i = 0; i < 40 && (await cfg()).hiddenG.includes('livecourt'); i++) await new Promise(r => setTimeout(r, 250));
+    await cp2.waitForFunction(() => !document.querySelector('.onairBtn[data-g="livebox"]') && document.querySelector('.onairBtn[data-g="livecourt"]'), null, { timeout: 15000 });
+    await ap.uncheck('.gVis[value="livecourt"]'); await ap.check('.gVis[value="livebox"]'); for (let i = 0; i < 40 && (await cfg()).hiddenG.includes('livebox'); i++) await new Promise(r => setTimeout(r, 250));
     await hctx.close(); await cctx2.close();
   });
 
