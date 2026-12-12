@@ -404,3 +404,14 @@ test('on court and +/-: starters, substitutions (1011 in / out) and the score wh
   // every point lands on exactly the five players of each side on the floor: sum of +/- over the team = 5 × (own points − opponent points) summed over time, so it has the sign of the final margin
   assert.ok(g.players.filter(p => p.side === 'home' && p.inRoster).reduce((a, p) => a + p.pm, 0) > 0);
 });
+
+test('team comparison "bars" look (owner 2026-12-12): the larger value is the full bar, the other one in proportion (never below the minimum); better green, worse red', async () => {
+  const { liveBarsLayout, liveBarBox } = await import('../graphics/js/templates.js');
+  const L = liveBarsLayout(3), full = liveBarBox(L, 0, 'home', 10, 5), half = liveBarBox(L, 0, 'away', 5, 10), none = liveBarBox(L, 0, 'away', 0, 10);
+  assert.equal(Math.round(full.len), Math.round(L.side)); assert.equal(Math.round(half.len), Math.round(Math.max(L.min, L.side / 2))); assert.equal(none.len, L.min, 'no value: the minimum bar');
+  assert.ok(full.box[0] < L.homeEdge && half.box[0] > L.awayEdge, 'home grows left of the label, away right of it');
+  const store = await loadStore(), game = parseGame(decodeFeed(raw), 'whun_135563');
+  const v = bindLiveTeam(store, 'women', game, { teamStats: ['fg3', 'reb', 'tov'], teamLook: 'bars' });
+  assert.ok(v['r1.h.box'].geom.box[2] > v['r1.a.box'].geom.box[2], 'the larger rebound count has the longer bar');
+  assert.notEqual(v['r1.h.box'].fill, v['r1.a.box'].fill, 'better and worse have different colours');
+});

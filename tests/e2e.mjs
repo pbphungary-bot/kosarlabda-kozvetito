@@ -1884,7 +1884,7 @@ try {
     await ov.waitForFunction(() => window.__overlay.drawn() === 'liveteam|outline', null, { timeout: 15000 });
     const outlined = await greens();
     // the soft look is an extra option (owner 2026-11-29): the old looks stay selectable; "make default" is remembered in this browser
-    assert.deepEqual(await lp.locator('#teamLook option').evaluateAll(o => o.map(x => x.value)), ['outline', 'fill', 'numbers', 'soft', 'clear'], 'all five looks are offered');
+    assert.deepEqual(await lp.locator('#teamLook option').evaluateAll(o => o.map(x => x.value)), ['outline', 'fill', 'numbers', 'soft', 'clear', 'bars'], 'all six looks are offered');
     await lp.selectOption('#teamLook', 'soft'); await ov.waitForFunction(() => window.__overlay.drawn() === 'liveteam|soft', null, { timeout: 15000 });
     assert.equal(await lp.inputValue('#defaultLook'), 'soft', 'the box at the top shows the same global look');
     await lp.selectOption('#teamLook', 'outline'); await ov.waitForFunction(() => window.__overlay.drawn() === 'liveteam|outline', null, { timeout: 15000 });
