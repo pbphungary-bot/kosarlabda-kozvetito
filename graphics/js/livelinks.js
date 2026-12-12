@@ -22,7 +22,7 @@ const COL_LABEL = { ...OVERLAY_GRAPHICS, livecourt: 'Pálya' };
 const shown = () => COL_ORDER.filter(k => OVERLAY_GRAPHICS[k] && (S.isAdmin || !ADMIN_ONLY.includes(k))).map(k => [k, COL_LABEL[k]]);
 // the choice of this game; every graphic keeps its own ticks while the commentator switches between them
 const LOGO0 = { on: false, kind: 'tippmix', x: 1740, y: 70, w: 260 };
-const S = { court: { on: false, opacity: 60, white: false }, logos: {}, logoG: 'livestat', game: null, graphic: 'off', players: [], teams: null, side: 'home', player: '', auto: false, corner: '', variant: '', stats: [], teamStats: [], leaderStats: [], xStats: [], defaults: {}, xData: null, xCtx: {}, hiddenX: [], xInfo: '', leaderColors: {}, leaderOutlineOn: true, leaderOutlineSize: photoOutlineSize(), leaderShadowOn: true, leaderShadowSize: LEADER_SHADOW_DEFAULT, statOutlineOn: false, statOutlineSize: photoOutlineSize(), statOutlineColor: '#ffffff', teamLook: 'outline', isAdmin: false, startOrder: {}, startOutlineOn: false, startOutlineSize: photoOutlineSize(), startOutlineColor: '#ffffff', courtOutlineOn: false, courtOutlineSize: photoOutlineSize(), courtOutlineColor: '#ffffff', startPhotoScale: 100, startPoints: true, courtMode: 'photo', courtScale: {}, courtLogos: {}, courtFit: {}, scoreMode: 'both', scoreNames: {}, parsed: null, store: null }; // teamLook = the ONE global look of the server (/live-config); only the owner (admin link) can change it
+const S = { optDefaults: {}, editDef: false, defView: 'liveleaders', keep: null, court: { on: false, opacity: 60, white: false }, logos: {}, logoG: 'livestat', game: null, graphic: 'off', players: [], teams: null, side: 'home', player: '', auto: false, corner: '', variant: '', stats: [], teamStats: [], leaderStats: [], xStats: [], defaults: {}, xData: null, xCtx: {}, hiddenX: [], xInfo: '', leaderColors: {}, leaderOutlineOn: true, leaderOutlineSize: photoOutlineSize(), leaderShadowOn: true, leaderShadowSize: LEADER_SHADOW_DEFAULT, statOutlineOn: false, statOutlineSize: photoOutlineSize(), statOutlineColor: '#ffffff', teamLook: 'outline', isAdmin: false, startOrder: {}, startOutlineOn: false, startOutlineSize: photoOutlineSize(), startOutlineColor: '#ffffff', courtOutlineOn: false, courtOutlineSize: photoOutlineSize(), courtOutlineColor: '#ffffff', startPhotoScale: 100, startPoints: true, courtMode: 'photo', courtScale: {}, courtLogos: {}, courtFit: {}, scoreMode: 'both', scoreNames: {}, parsed: null, store: null }; // teamLook = the ONE global look of the server (/live-config); only the owner (admin link) can change it
 let pushTimer = null, loadSeq = 0, touchSeq = 0, lastGame = null, firstPick = false; // touchSeq rises with every click of the user: a slower reload of the saved state must never overwrite it
 
 { const qt = new URLSearchParams(location.search).get('token'); if (qt) ls.set('nbia.live.token', qt); } // the launcher prints a link that already carries the key
@@ -121,6 +121,8 @@ const defaultsHtml = () => S.isAdmin ? `<label>Dobozok megjelenése (minden mecc
     <label>Grafika <select id="logoG">${COL_ORDER.map(g => `<option value="${g}" ${g === S.logoG ? 'selected' : ''}>${logoOf(g).on ? '✓ ' : ''}${esc(GRAPHICS[g])}</option>`).join('')}</select></label>
     <span id="logoFields">${logoFieldsHtml()}</span>
     <small id="logoInfo" class="hint"></small></div>
+  <div class="logoBox" style="margin-top:8px"><b>Grafikák alapbeállításai (megjelenés)</b> <small class="hint">(minden grafika beállítása – színek, körvonal, árnyék, kerek fotók, méretek… –, amellyel minden ÚJ meccs indul; a közvetítő egy meccsre átállíthatja, a következő meccsnél újra ez az alap érvényes.)</small>
+    <button type="button" class="ghost" id="defEdit">${S.editDef ? 'Kész – vissza a meccshez' : 'Alapbeállítások szerkesztése'}</button></div>
   <div style="margin-top:10px"><b>Alapértelmezett pipák</b> <small class="hint">(nem kell hozzá meccs: amit itt kipipálsz, azzal indul minden meccs, ahol a közvetítő még nem állított be semmit – az OBS-ben is. A közvetítők saját pipái meccsenként megmaradnak és ezt nem írják át.)</small>
   <details class="xGroup" data-def="hiddenX" style="margin-top:8px"><summary><b>Haladó statisztika – mit lássanak a közvetítők</b></summary><div><small class="hint">A kikapcsolt (nem pipált) sor mindenkinek eltűnik: a közvetítők listájából és a grafikáról is, minden meccsen. A kategória négyzete az egész kategóriát ki-/bekapcsolja.</small>${X_GROUPS.map(([gk, gl]) => { const list = X_STATS.filter(x => x.group === gk), off = new Set(S.hiddenX); return `<div class="hint"><label style="display:inline-flex;flex-direction:row;gap:4px;align-items:center"><input type="checkbox" class="hxCat" data-g="${gk}" ${list.every(x => !off.has(x.key)) ? 'checked' : ''}> <b>${esc(gl)}</b></label></div><div class="ticks">${list.map(x => `<label title="${esc(x.title)}"><input type="checkbox" class="hxRow" data-g="${gk}" value="${x.key}" ${off.has(x.key) ? '' : 'checked'}> ${esc(x.label)}</label>`).join('')}</div>`; }).join('')}<div id="hxInfo" class="hint"></div></div></details>
   ${DEF_PANELS.map(([g, label, cls, html]) => `<details class="xGroup" data-def="${g}"><summary><b>${esc(label)}</b></summary><div>${html()}</div></details>`).join('')}<div id="defInfo" class="hint"></div></div>` : '';
@@ -132,7 +134,7 @@ function xCounts() { for (const c of document.querySelectorAll('#opts .xCount'))
 let techOpen = false; // the "Megjelenés és technikai beállítások" fold stays open / closed across redraws
 /** Settings of the selected graphic: the main part (big ticks, picker) and, folded away, the look / technical part (after the <!--ADV--> marker). */
 function optionsHtml() {
-  const html = optionsParts(), k = html.indexOf('<!--ADV-->');
+  const html = defBanner() + optionsParts(), k = html.indexOf('<!--ADV-->');
   if (k < 0) return html;
   return `${html.slice(0, k)}<details class="tech" ${techOpen ? 'open' : ''}><summary>Megjelenés és technikai beállítások</summary><div>${html.slice(k + 10)}</div></details>`;
 }
@@ -267,6 +269,7 @@ const clock = () => new Date().toLocaleTimeString('hu-HU', { hour12: false });
 /** The choice goes to the server (a moment after the last click); the OBS overlay and the preview below pick it up by themselves. */
 function pushSoon() { saveStatus('warn', 'Mentés…'); clearTimeout(pushTimer); pushTimer = setTimeout(push, 250); }
 async function push() {
+  if (S.editDef) return pushOptDefaults();
   const game = gameCode($('game').value);
   if (!game) return;
   try {
@@ -276,6 +279,30 @@ async function push() {
     $('lastChange').textContent = `Utolsó módosítás: ${clock()} · ${COL_LABEL[S.graphic] || GRAPHICS[S.graphic]}${tickedNames()}`; setServer(true);
   } catch (e) { saveStatus('bad', `Nem sikerült elmenteni: ${e.message}. Az OBS-ben a régi grafika marad.`); setServer(false); }
 }
+
+/** The owner's defaults of the per-game look options (admin only; server /live-config optDefaults). In this mode the same option panels edit the DEFAULTS: nothing is saved for any game, every game nobody touched yet starts from them, a commentator's change stays with its own game. */
+const OPT_KEYS = ['scoreMode', 'startTeam', 'courtMode', 'courtScale', 'courtLogos', 'courtFit', 'startOutlineOn', 'startOutlineSize', 'startOutlineColor', 'courtOutlineOn', 'courtOutlineSize', 'courtOutlineColor', 'startPhotoScale', 'startPtsScale', 'startPoints', 'leaderColors', 'leaderOutlineOn', 'leaderOutlineSize', 'statOutlineOn', 'statOutlineSize', 'statOutlineColor', 'leaderShadowOn', 'leaderShadowSize', 'leaderTextShadow', 'leaderRound'];
+const DEF_VIEWS = ['livestat', 'liveleaders', 'livestart', 'livecourt', 'livescore'];
+const optSnapshot = () => JSON.parse(JSON.stringify(Object.fromEntries(OPT_KEYS.map(k => [k, S[k]]))));
+async function pushOptDefaults() {
+  const o = optSnapshot();
+  try {
+    const r = await fetch(`../live-config?${tokenQ().slice(1)}&admin=${encodeURIComponent(adminKey())}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ optDefaults: o }) });
+    if (!r.ok) throw new Error(`a kiszolgáló ${r.status}`);
+    S.optDefaults = (await r.json()).optDefaults || {}; saveStatus('ok', 'Az alapbeállítás elmentve – minden ÚJ meccs ezzel indul.');
+  } catch (e) { saveStatus('bad', `Nem sikerült elmenteni az alapbeállítást: ${e.message}.`); }
+}
+function enterDefEdit() {
+  S.keep = { graphic: S.graphic, opts: optSnapshot() }; applyOpts(defLive()); S.editDef = true; S.graphic = S.defView;
+  saveStatus('ok', 'Alapbeállítás szerkesztése – semmi nem kerül adásba.'); renderDefaults(); refreshView();
+}
+function exitDefEdit(render = true) {
+  clearTimeout(pushTimer); if (!S.editDef) return;
+  S.editDef = false; if (S.keep) { Object.assign(S, S.keep.opts, { graphic: S.keep.graphic }); S.keep = null; }
+  if (render) { renderDefaults(); refreshView(); }
+}
+const defBanner = () => S.editDef ? `<div class="logoBox" style="margin-bottom:10px"><b>ALAPBEÁLLÍTÁS szerkesztése – minden ÚJ meccsre</b> <small class="hint">(amit itt átállítasz, azzal indul minden meccs, amelyhez még senki nem nyúlt; a már megnyitott meccsek és a közvetítők saját módosításai nem változnak. Semmi nem kerül adásba.)</small>
+  <label>Melyik grafika <select id="defView">${DEF_VIEWS.map(g => `<option value="${g}" ${S.graphic === g ? 'selected' : ''}>${esc(COL_LABEL[g] || GRAPHICS[g])}</option>`).join('')}</select></label> <button type="button" class="ghost" id="defDone">Kész – vissza a meccshez</button></div>` : '';
 
 function fixedLink() {
   const game = gameCode($('game').value);
@@ -342,6 +369,11 @@ document.addEventListener('fullscreenchange', fitPreview);
 addEventListener('resize', fitPreview);
 
 /** What is already on air for this game (another laptop, an earlier visit): the controls start from it, unless the user has already clicked something in the meantime. */
+/** Sets every per-game LOOK option of the builder state from a normalised live object (a game's saved state, or the owner's defaults); what is missing gets the built-in value. */
+function applyOpts(l) {
+  S.leaderColors = l.leaderColors || {}; S.leaderOutlineOn = l.leaderOutlineOn !== false; S.leaderOutlineSize = l.leaderOutlineSize ?? photoOutlineSize(); S.statOutlineOn = l.statOutlineOn === true; S.statOutlineSize = l.statOutlineSize ?? photoOutlineSize(); S.statOutlineColor = l.statOutlineColor || '#ffffff'; S.leaderShadowOn = l.leaderShadowOn !== false; S.leaderShadowSize = l.leaderShadowSize ?? LEADER_SHADOW_DEFAULT; S.leaderTextShadow = l.leaderTextShadow ?? 3; S.leaderRound = l.leaderRound === true; S.startOutlineOn = l.startOutlineOn === true; S.startOutlineSize = l.startOutlineSize ?? photoOutlineSize(); S.startOutlineColor = l.startOutlineColor || '#ffffff'; S.courtOutlineOn = l.courtOutlineOn === true; S.courtOutlineSize = l.courtOutlineSize ?? photoOutlineSize(); S.courtOutlineColor = l.courtOutlineColor || '#ffffff'; S.startPhotoScale = startPhotoScale(l.startPhotoScale); S.startPtsScale = startPtsScale(l.startPtsScale); S.startPoints = l.startPoints !== false; S.startTeam = l.startTeam === 'name' ? 'name' : 'logo'; S.courtMode = l.courtMode === 'circle' ? 'circle' : 'photo'; S.courtScale = l.courtScale || {}; S.courtLogos = l.courtLogos || {}; S.scoreMode = scoreMode(l.scoreMode); S.courtFit = l.courtFit || {};
+}
+const defLive = () => normOnAir({ graphic: 'off', ...S.optDefaults }).live; // the owner's defaults, normalised like a state
 async function loadState(game, t0) { // t0: the click counter when loadGame STARTED (a click during any later await must win)
   try {
     const r = await fetch(`../live-state?game=${game}${tokenQ()}`, { cache: 'no-store' });
@@ -351,7 +383,7 @@ async function loadState(game, t0) { // t0: the click counter when loadGame STAR
     if (!(j.rev > 0)) { S.graphic = 'liveteam'; firstPick = true; return; } // nothing was ever put on air for this game: the team comparison is the default (owner 2026-11-27)
     S.graphic = n.graphic; S.side = n.live.side; S.player = n.live.player || ''; S.auto = n.live.auto === true; S.corner = n.live.corner || '';
     S.stats = n.live.stats || []; S.teamStats = n.live.teamStats || []; S.leaderStats = n.live.leaderStats || []; S.xStats = n.live.xStats || [];
-    S.leaderColors = n.live.leaderColors || {}; S.leaderOutlineOn = n.live.leaderOutlineOn !== false; S.leaderOutlineSize = n.live.leaderOutlineSize ?? photoOutlineSize(); S.statOutlineOn = n.live.statOutlineOn === true; S.statOutlineSize = n.live.statOutlineSize ?? photoOutlineSize(); S.statOutlineColor = n.live.statOutlineColor || '#ffffff'; S.leaderShadowOn = n.live.leaderShadowOn !== false; S.leaderShadowSize = n.live.leaderShadowSize ?? LEADER_SHADOW_DEFAULT; S.leaderTextShadow = n.live.leaderTextShadow ?? 3; S.leaderRound = n.live.leaderRound === true; S.startOrder = n.live.startOrder || {}; S.startOutlineOn = n.live.startOutlineOn === true; S.startOutlineSize = n.live.startOutlineSize ?? photoOutlineSize(); S.startOutlineColor = n.live.startOutlineColor || '#ffffff'; S.courtOutlineOn = n.live.courtOutlineOn === true; S.courtOutlineSize = n.live.courtOutlineSize ?? photoOutlineSize(); S.courtOutlineColor = n.live.courtOutlineColor || '#ffffff'; S.startPhotoScale = startPhotoScale(n.live.startPhotoScale); S.startPtsScale = startPtsScale(n.live.startPtsScale);  S.startPoints = n.live.startPoints !== false; S.startTeam = n.live.startTeam === 'name' ? 'name' : 'logo'; S.courtMode = n.live.courtMode === 'circle' ? 'circle' : 'photo'; S.courtScale = n.live.courtScale || {}; S.courtLogos = n.live.courtLogos || {}; S.scoreMode = scoreMode(n.live.scoreMode); S.scoreNames = n.live.scoreNames || {}; S.courtFit = n.live.courtFit || {};
+    applyOpts(n.live); S.startOrder = n.live.startOrder || {}; S.scoreNames = n.live.scoreNames || {};
   } catch { /* offline: start from nothing */ }
 }
 /** The global look from the server, and whether this browser holds the right admin key (then, and only then, the look controls appear). */
@@ -367,6 +399,7 @@ async function loadConfig() {
     S.hiddenX = Array.isArray(j.hiddenX) ? j.hiddenX : [];
     if (j.logo && typeof j.logo === 'object') S.logos = j.logo;
     if (j.courtLogo && typeof j.courtLogo === 'object') S.court = { ...S.court, ...j.courtLogo };
+    S.optDefaults = j.optDefaults && typeof j.optDefaults === 'object' ? j.optDefaults : {};
     S.boxStyle = j.boxStyle && typeof j.boxStyle === 'object' ? j.boxStyle : {};
     S.isAdmin = j.admin === true; setServer(true);
     if (key && !S.isAdmin) { ls.set('nbia.live.admin', ''); $('adminInfo').textContent = 'Az admin kulcs hibás, ezért a megjelenés nem állítható.'; } else $('adminInfo').textContent = '';
@@ -446,8 +479,11 @@ async function resolveTypedGid() {
 async function loadGame() {
   await resolveTypedGid();
   const game = gameCode($('game').value), seq = ++loadSeq, t0 = touchSeq;
-  S.players = []; S.teams = null; S.game = game; if (S.game !== lastGame) { S.graphic = 'off'; S.side = 'home'; S.player = ''; S.auto = true; S.corner = '';  /* owner 2026-12-05: a new game starts with the last scorer on automatically */ S.stats = []; S.teamStats = []; S.leaderStats = []; S.xStats = []; S.xData = null; S.xInfo = ''; S.leaderColors = {}; S.leaderOutlineOn = true; S.leaderOutlineSize = photoOutlineSize(); S.statOutlineOn = false; S.statOutlineSize = photoOutlineSize(); S.statOutlineColor = '#ffffff'; S.leaderShadowOn = true; S.leaderShadowSize = LEADER_SHADOW_DEFAULT; S.leaderTextShadow = 3; S.leaderRound = false; S.startOrder = {}; S.startOutlineOn = false; S.startOutlineSize = photoOutlineSize(); S.startOutlineColor = '#ffffff'; S.courtOutlineOn = false; S.courtOutlineSize = photoOutlineSize(); S.courtOutlineColor = '#ffffff'; S.startPhotoScale = 100; S.startPtsScale = 100;  S.startPoints = true; S.startTeam = 'logo'; S.courtMode = 'photo'; S.courtScale = {}; S.courtLogos = {}; S.courtFit = {}; S.scoreMode = 'both'; S.scoreNames = {}; S.parsed = null; lastGame = game; }
+  if (S.editDef) exitDefEdit(false);
+  const isNew = game !== lastGame;
+  S.players = []; S.teams = null; S.game = game; if (S.game !== lastGame) { S.graphic = 'off'; S.side = 'home'; S.player = ''; S.auto = true; S.corner = '';  /* owner 2026-12-05: a new game starts with the last scorer on automatically */ S.stats = []; S.teamStats = []; S.leaderStats = []; S.xStats = []; S.xData = null; S.xInfo = ''; applyOpts(defLive()); S.startOrder = {}; S.scoreNames = {}; S.parsed = null; lastGame = game; }
   await loadConfig();
+  if (isNew) applyOpts(defLive()); // a game nobody has touched starts from the owner's defaults (a saved game's own state is loaded below and wins)
   if (seq !== loadSeq) return;
   ls.set('nbia.live.game', $('game').value); ls.set('nbia.live.token', $('token').value.trim());
   if (!game) { $('gameInfo').textContent = ''; S.graphic = 'off'; return refreshView(); }
@@ -487,7 +523,12 @@ function boxColorEvent(e) {
   return true;
 }
 let boxT = 0, boxPending = {}; // several colours changed within the pause go out in one save
+document.addEventListener('click', e => { // the owner's defaults mode (see enterDefEdit)
+  if (e.target.id === 'defEdit') { if (S.editDef) exitDefEdit(); else enterDefEdit(); }
+  if (e.target.id === 'defDone') exitDefEdit();
+});
 $('opts').addEventListener('change', e => {
+  if (e.target.id === 'defView') { S.defView = S.graphic = e.target.value; refreshView(); return; }
   if (e.target.id === 'kOutlineHex') { e.target.value = normHex(e.target.value) || $('kOutlineColor').value; e.target.style.outline = ''; return; } // leaving the field with a broken code: back to the colour in use
   if (e.target.id === 'xShowEmpty') { ls.set(X_EMPTY, e.target.checked ? '1' : ''); $('opts').innerHTML = optionsHtml(); return; }
   if (e.target.id === 'teamLook') return setLook(e.target.value); // the global look, not part of a game's choice

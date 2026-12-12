@@ -3200,6 +3200,27 @@ try {
     await cctx.close();
   });
 
+  await check('Owner defaults for every graphic\'s look options: a new game starts from them, a change for one game stays with that game (owner 2026-12-12)', async () => {
+    const dctx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } }));
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8'); await dctx.route(u => u.pathname === '/live', route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const cfg = () => dctx.request.get(`${URL}/live-config`).then(r => r.json()), st = () => dctx.request.get(`${URL}/live-state?game=whun_990001`).then(r => r.json());
+    const ap = await dctx.newPage(); await ap.goto(`${URL}/graphics/live.html?admin=e2e-admin-key`); await ap.waitForSelector('#defEdit');
+    await ap.click('#defEdit'); await ap.waitForSelector('#defView'); await ap.selectOption('#defView', 'liveleaders'); await ap.waitForSelector('#lRound', { state: 'attached' });
+    await ap.check('#lRound');
+    for (let i = 0; i < 40 && !(await cfg()).optDefaults.leaderRound; i++) await new Promise(r => setTimeout(r, 250));
+    assert.equal((await cfg()).optDefaults.leaderRound, true, 'saved as the owner default'); assert.equal((await st()).rev ?? 0, 0, 'nothing was put on air for the game while editing the defaults');
+    await ap.click('#defDone');
+    await ap.fill('#game', 'whun_990001'); await ap.dispatchEvent('#game', 'change');
+    await ap.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent) && document.querySelector('.onairBtn[data-g="liveleaders"]:not([disabled])'));
+    await ap.click('.onairBtn[data-g="liveleaders"]'); await ap.waitForSelector('#lRound', { state: 'attached' });
+    assert.equal(await ap.isChecked('#lRound'), true, 'a game nobody touched starts from the default');
+    await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_990001', { cache: 'no-store' })).json(); return j.state.graphic === 'liveleaders' && j.state.leaderRound === true; }, null, { timeout: 15000 });
+    await ap.uncheck('#lRound'); // only for this game
+    await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_990001', { cache: 'no-store' })).json(); return j.state.leaderRound !== true; }, null, { timeout: 15000 });
+    assert.equal((await cfg()).optDefaults.leaderRound, true, 'the owner default is untouched by a game\'s change');
+    await dctx.close();
+  });
+
 } finally {
   await browser.close();
   server.kill();
