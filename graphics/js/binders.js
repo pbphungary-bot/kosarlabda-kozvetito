@@ -946,21 +946,22 @@ export function boxName(store, lg, teamId, p) {
 export function bindLiveBox(store, lg, game, sel = {}) {
   const v = { mark: { src: 'partner/hunbasket-mark', source: 'Hunbasket jel (a saját fájl)' } }, src = LIVE_SRC + (sel.fetchedAt ? ` – frissítve: ${sel.fetchedAt}` : '');
   if (!game) return v;
-  const ma = (m, a) => `${m}/${a}`;
+  const ma = (m, a) => `${m}/${a}`, cOn = normHex(sel.boxOn) || LB_COLORS.on, cOff = normHex(sel.boxOff) || LB_COLORS.off; // the owner's two colours (default white / light blue)
   for (const [side, tag] of [['home', 'h'], ['away', 'a']]) {
     const teamId = clubIdStrict(lg, game.teams[side].short) || clubIdStrict(lg, game.teams[side].name) || null, t = game.teams[side], col = t.color || '#444444';
     v[`${tag}.bar`] = { fill: col, source: 'A csapat színe a hírcsatornából' };
     v[`${tag}.team`] = { text: (teamId ? (club(lg, teamId).name || t.name) : t.name).toLocaleUpperCase('hu'), color: luminance(col) > 0.5 ? '#000000' : '#ffffff', source: 'Csapatnév' };
     const list = boxPlayers(game, side);
     list.forEach((p, r) => {
-      const s = p.stat, c = p.onCourt ? LB_COLORS.on : LB_COLORS.off, F = (k, text) => { v[`${tag}${r}.${k}`] = { text: String(text), color: c, source: `${src}${p.onCourt ? ' – a pályán van' : ''}` }; };
+      const s = p.stat, c = p.onCourt ? cOn : cOff, F = (k, text) => { v[`${tag}${r}.${k}`] = { text: String(text), color: c, source: `${src}${p.onCourt ? ' – a pályán van' : ''}` }; };
       F('num', p.number); F('name', boxName(store, lg, teamId, p)); F('pt', s.pts); F('fg', ma(s.fg2m + s.fg3m, s.fg2a + s.fg3a)); F('p2', ma(s.fg2m, s.fg2a)); F('p3', ma(s.fg3m, s.fg3a)); F('p1', ma(s.ftm, s.fta));
       F('dreb', s.dreb); F('oreb', s.oreb); F('reb', s.oreb + s.dreb); F('stl', s.stl); F('tov', s.tov); F('ast', s.ast); F('pf', s.pf); F('fouled', s.fouled); F('blk', s.blk);
       F('min', p.seconds === null || p.seconds === undefined ? '–' : mmss(p.seconds)); F('val', p.eff); F('pm', p.pm);
     });
-    const T = t.team, W = (k, text) => { v[`${tag}T.${k}`] = { text: String(text), color: LB_COLORS.on, source: `${src} – csapat összesen` }; };
+    const T = t.team, W = (k, text) => { v[`${tag}T.${k}`] = { text: String(text), color: cOn, source: `${src} – csapat összesen` }; };
     W('pt', T.pts); W('fg', ma(T.fg2m + T.fg3m, T.fg2a + T.fg3a)); W('p2', ma(T.fg2m, T.fg2a)); W('p3', ma(T.fg3m, T.fg3a)); W('p1', ma(T.ftm, T.fta));
     W('dreb', T.dreb); W('oreb', T.oreb); W('reb', T.oreb + T.dreb); W('stl', T.stl); W('tov', T.tov); W('ast', T.ast); W('pf', T.pf); W('fouled', T.fouled); W('blk', T.blk); W('val', T.eff);
+    if (Number.isFinite(game.ticks)) W('min', Math.floor(game.ticks * 5 / 4)); // the page's own rule: the team total of the minutes column = 5 × the minutes played (one clock unit = 15 s), whole minutes
   }
   return v;
 }

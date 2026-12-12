@@ -73,6 +73,7 @@ export function parseGame(feed, code = null) {
   const timeoutsByPeriod = { home: [], away: [] }; // timeouts taken per period (index 0 = 1st quarter): the scoreboard counts what is left in the half
   const onCourt = { home: new Set(), away: new Set() }; // who is on the floor right now: the feed's starters, then the substitution events (code 1011: e[3] comes in, e[4] goes out)
   for (const [c, v] of Object.entries(meta)) { const pl = players.get(c); if (pl && v.starter) onCourt[pl.side].add(c); }
+  let ticks = 0; // the feed's 15-second clock units (code 1100): the netcasting page counts the players' minutes and the team total (5 × the minutes played) from them
   let periodEnds = 0, lastGt = 0, timeouts = { home: 0, away: 0 }, lastScore = null; // lastScore: the newest made shot (free throws too) of a known player
   for (const e of feed.f) {
     const ha = e[1] === '1' ? 'h' : 'a', s = side(ha), kod = Number(e[2]), type = Number(e[6]);
@@ -99,6 +100,7 @@ export function parseGame(feed, code = null) {
       case 2003: team[s].oreb += 1; break;
       case 2005: team[s].tov += 1; break;
       case 2011: timeouts[s] += 1; addTo(timeoutsByPeriod[s], gameClock(gt).period, 1); break;
+      case 1100: ticks += 1; break;
       case 1101: periodEnds += 1; break;
       default: break;
     }
@@ -125,7 +127,7 @@ export function parseGame(feed, code = null) {
     },
     quarters, foulsByPeriod, timeoutsByPeriod, lastScore,
     players: list,
-    eventCount: feed.f.length,
+    ticks, eventCount: feed.f.length,
   };
 }
 

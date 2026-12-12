@@ -172,3 +172,13 @@ test('Élő statisztika (box score): on-court players first and white, the rest 
   const t = liveBoxTemplate('women', 12, 12); assert.ok(t.elements.length > 400 && t.elements.some(e => e.id === 'h11.pm') && t.elements.some(e => e.id === 'aT.val') && LB_COLS.length === 19);
   assert.ok(t.panel.box[2] < 1400, 'ends clear of the score bug zone');
 });
+
+test('Statisztika: PE total = 5 × the minutes played (the netcasting page counts 15-second units), the two colours are the owner\'s', async () => {
+  const { bindLiveBox } = await import('../graphics/js/binders.js');
+  assert.equal(game.ticks, 160, 'a finished game: 160 units of 15 s = 40 minutes'); // the fixture is a complete 40-minute game
+  const v = bindLiveBox(store, 'women', game, {});
+  assert.equal(v['hT.min'].text, '200'); assert.equal(v['aT.min'].text, '200');
+  const c = bindLiveBox(store, 'women', game, { boxOn: '#ffc929', boxOff: '#ff00ff' });
+  assert.equal(c['h0.pt'].color, '#ffc929'); assert.equal(c['h11.pt'].color, '#ff00ff'); assert.equal(c['hT.pt'].color, '#ffc929');
+  assert.equal(normOnAir({ graphic: 'livebox', boxOn: 'ffc929', boxOff: '#ff00ff' }).live.boxOff, '#ff00ff');
+});

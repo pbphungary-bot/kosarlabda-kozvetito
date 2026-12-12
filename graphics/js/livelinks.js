@@ -16,8 +16,8 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get: k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } } };
 const GRAPHICS = { ...OVERLAY_GRAPHICS, off: 'Nincs adásban' };
-const ADMIN_ONLY = []; // graphics only the owner (admin link) sees and can put on air (the Kezdő 5 graphics were admin only until the owner opened them to every commentator, 2026-12-11)
-const COL_ORDER = ['livestat', 'liveteam', 'liveleaders', 'livex', 'livescore', 'livestart', 'livecourt']; // the order of the 7 columns (keys = OVERLAY_GRAPHICS)
+const ADMIN_ONLY = ['livebox']; // the box score "Statisztika" is the owner's until he approves it (2026-12-11); // graphics only the owner (admin link) sees and can put on air (the Kezdő 5 graphics were admin only until the owner opened them to every commentator, 2026-12-11)
+const COL_ORDER = ['livestat', 'liveteam', 'liveleaders', 'livex', 'livescore', 'livestart', 'livecourt', 'livebox']; // the order of the 7 columns (keys = OVERLAY_GRAPHICS)
 const COL_LABEL = { ...OVERLAY_GRAPHICS, livecourt: 'Pálya' };
 const shown = () => COL_ORDER.filter(k => OVERLAY_GRAPHICS[k] && (S.isAdmin || !ADMIN_ONLY.includes(k))).map(k => [k, COL_LABEL[k]]);
 // the choice of this game; every graphic keeps its own ticks while the commentator switches between them
@@ -150,7 +150,15 @@ function optionsParts() {
   }
   if (g === 'livescore') return scoreHtml();
   if (g === 'livestart' || g === 'livecourt') return startHtml();
+  if (g === 'livebox') return boxHtml();
   return '<small class="hint">Most semmi nincs adásban: az OBS-forrás átlátszó marad. Kattints a fenti oszlopok egyikére (vagy nyomd meg az 1–7 billentyűt).</small>';
+}
+/** Statisztika (admin for now): the two text colours of the box score – players on the floor / the others (owner 2026-12-11: "I do not know if I would go with these two colours"). */
+function boxHtml() {
+  const on = S.boxOn || '#ffffff', off = S.boxOff || '#37b3fd';
+  const pick = (id, label, v) => `<label>${label} <input type="color" id="${id}" value="${v}" style="width:60px;padding:0"></label> <input type="text" id="${id}Hex" value="${v}" size="8" style="width:90px" title="hexa kód: #37b3fd, 37b3fd vagy #3bf">`;
+  return `<small class="hint">Mindkét csapat a hírcsatorna adataiból; a pályán lévők elöl állnak. Az oszlopok: PT, FG, 2P, 3P, 1P, VL, TL, ÖL, SZ, EL, AS, F, KF, BL, PE, VAL, +/-.</small>
+    <div class="ticks">${pick('bxOn', 'A pályán lévők színe', on)} ${pick('bxOff', 'A többiek színe', off)} <button type="button" class="ghost bxReset">Alap színek</button></div>`;
 }
 /** Kezdő 5 (admin): the starters of both teams in the card order, with ↑ / ↓ to shuffle; the default is position, then the shorter player first. */
 function startHtml() {
@@ -195,7 +203,7 @@ function readOptions() {
     S.statOutlineOn = !!$('sOutlineOn')?.checked; S.statOutlineSize = Number($('sOutlineSize')?.value ?? S.statOutlineSize); S.statOutlineColor = normHex($('sOutlineColor')?.value) || '#ffffff';
   }
 }
-const payload = () => ({ graphic: S.graphic, startOrder: S.startOrder, scoreMode: S.scoreMode, scoreNames: S.scoreNames, startTeam: S.startTeam, courtMode: S.courtMode, courtScale: S.courtScale, courtLogos: S.courtLogos, courtFit: S.courtFit, startOutlineOn: S.startOutlineOn, startOutlineSize: S.startOutlineSize, startOutlineColor: S.startOutlineColor, courtOutlineOn: S.courtOutlineOn, courtOutlineSize: S.courtOutlineSize, courtOutlineColor: S.courtOutlineColor, startPhotoScale: S.startPhotoScale, startPtsScale: S.startPtsScale, startPoints: S.startPoints, side: S.side, player: S.player || undefined, auto: S.auto || undefined, corner: S.corner || undefined, stats: S.stats, teamStats: S.teamStats, leaderStats: S.leaderStats, xStats: S.xStats, leaderColors: S.leaderColors, leaderOutlineOn: S.leaderOutlineOn, leaderOutlineSize: S.leaderOutlineSize, statOutlineOn: S.statOutlineOn, statOutlineSize: S.statOutlineSize, statOutlineColor: S.statOutlineColor, leaderShadowOn: S.leaderShadowOn, leaderShadowSize: S.leaderShadowSize }); // no look here: it is the owner's global setting
+const payload = () => ({ graphic: S.graphic, startOrder: S.startOrder, scoreMode: S.scoreMode, scoreNames: S.scoreNames, startTeam: S.startTeam, boxOn: S.boxOn, boxOff: S.boxOff, courtMode: S.courtMode, courtScale: S.courtScale, courtLogos: S.courtLogos, courtFit: S.courtFit, startOutlineOn: S.startOutlineOn, startOutlineSize: S.startOutlineSize, startOutlineColor: S.startOutlineColor, courtOutlineOn: S.courtOutlineOn, courtOutlineSize: S.courtOutlineSize, courtOutlineColor: S.courtOutlineColor, startPhotoScale: S.startPhotoScale, startPtsScale: S.startPtsScale, startPoints: S.startPoints, side: S.side, player: S.player || undefined, auto: S.auto || undefined, corner: S.corner || undefined, stats: S.stats, teamStats: S.teamStats, leaderStats: S.leaderStats, xStats: S.xStats, leaderColors: S.leaderColors, leaderOutlineOn: S.leaderOutlineOn, leaderOutlineSize: S.leaderOutlineSize, statOutlineOn: S.statOutlineOn, statOutlineSize: S.statOutlineSize, statOutlineColor: S.statOutlineColor, leaderShadowOn: S.leaderShadowOn, leaderShadowSize: S.leaderShadowSize }); // no look here: it is the owner's global setting
 
 /** The owner's default ticks (admin link only): what the admin ticks for a graphic becomes the starting point of every game without ticks of its own, everywhere (server /live-config). */
 let defTimer = null; const defPending = new Map(); // group -> ticked keys not sent yet
@@ -308,7 +316,7 @@ async function loadState(game, t0) { // t0: the click counter when loadGame STAR
     if (!(j.rev > 0)) { S.graphic = 'liveteam'; firstPick = true; return; } // nothing was ever put on air for this game: the team comparison is the default (owner 2026-11-27)
     S.graphic = n.graphic; S.side = n.live.side; S.player = n.live.player || ''; S.auto = n.live.auto === true; S.corner = n.live.corner || '';
     S.stats = n.live.stats || []; S.teamStats = n.live.teamStats || []; S.leaderStats = n.live.leaderStats || []; S.xStats = n.live.xStats || [];
-    S.leaderColors = n.live.leaderColors || {}; S.leaderOutlineOn = n.live.leaderOutlineOn !== false; S.leaderOutlineSize = n.live.leaderOutlineSize ?? photoOutlineSize(); S.statOutlineOn = n.live.statOutlineOn === true; S.statOutlineSize = n.live.statOutlineSize ?? photoOutlineSize(); S.statOutlineColor = n.live.statOutlineColor || '#ffffff'; S.leaderShadowOn = n.live.leaderShadowOn !== false; S.leaderShadowSize = n.live.leaderShadowSize ?? LEADER_SHADOW_DEFAULT; S.startOrder = n.live.startOrder || {}; S.startOutlineOn = n.live.startOutlineOn === true; S.startOutlineSize = n.live.startOutlineSize ?? photoOutlineSize(); S.startOutlineColor = n.live.startOutlineColor || '#ffffff'; S.courtOutlineOn = n.live.courtOutlineOn === true; S.courtOutlineSize = n.live.courtOutlineSize ?? photoOutlineSize(); S.courtOutlineColor = n.live.courtOutlineColor || '#ffffff'; S.startPhotoScale = startPhotoScale(n.live.startPhotoScale); S.startPtsScale = startPtsScale(n.live.startPtsScale); S.startPoints = n.live.startPoints !== false; S.startTeam = n.live.startTeam === 'name' ? 'name' : 'logo'; S.courtMode = n.live.courtMode === 'circle' ? 'circle' : 'photo'; S.courtScale = n.live.courtScale || {}; S.courtLogos = n.live.courtLogos || {}; S.scoreMode = scoreMode(n.live.scoreMode); S.scoreNames = n.live.scoreNames || {}; S.courtFit = n.live.courtFit || {};
+    S.leaderColors = n.live.leaderColors || {}; S.leaderOutlineOn = n.live.leaderOutlineOn !== false; S.leaderOutlineSize = n.live.leaderOutlineSize ?? photoOutlineSize(); S.statOutlineOn = n.live.statOutlineOn === true; S.statOutlineSize = n.live.statOutlineSize ?? photoOutlineSize(); S.statOutlineColor = n.live.statOutlineColor || '#ffffff'; S.leaderShadowOn = n.live.leaderShadowOn !== false; S.leaderShadowSize = n.live.leaderShadowSize ?? LEADER_SHADOW_DEFAULT; S.startOrder = n.live.startOrder || {}; S.startOutlineOn = n.live.startOutlineOn === true; S.startOutlineSize = n.live.startOutlineSize ?? photoOutlineSize(); S.startOutlineColor = n.live.startOutlineColor || '#ffffff'; S.courtOutlineOn = n.live.courtOutlineOn === true; S.courtOutlineSize = n.live.courtOutlineSize ?? photoOutlineSize(); S.courtOutlineColor = n.live.courtOutlineColor || '#ffffff'; S.startPhotoScale = startPhotoScale(n.live.startPhotoScale); S.startPtsScale = startPtsScale(n.live.startPtsScale); S.boxOn = normHex(n.live.boxOn) || ''; S.boxOff = normHex(n.live.boxOff) || ''; S.startPoints = n.live.startPoints !== false; S.startTeam = n.live.startTeam === 'name' ? 'name' : 'logo'; S.courtMode = n.live.courtMode === 'circle' ? 'circle' : 'photo'; S.courtScale = n.live.courtScale || {}; S.courtLogos = n.live.courtLogos || {}; S.scoreMode = scoreMode(n.live.scoreMode); S.scoreNames = n.live.scoreNames || {}; S.courtFit = n.live.courtFit || {};
   } catch { /* offline: start from nothing */ }
 }
 /** The global look from the server, and whether this browser holds the right admin key (then, and only then, the look controls appear). */
@@ -401,7 +409,7 @@ async function resolveTypedGid() {
 async function loadGame() {
   await resolveTypedGid();
   const game = gameCode($('game').value), seq = ++loadSeq, t0 = touchSeq;
-  S.players = []; S.teams = null; S.game = game; if (S.game !== lastGame) { S.graphic = 'off'; S.side = 'home'; S.player = ''; S.auto = true; S.corner = '';  /* owner 2026-12-05: a new game starts with the last scorer on automatically */ S.stats = []; S.teamStats = []; S.leaderStats = []; S.xStats = []; S.xData = null; S.xInfo = ''; S.leaderColors = {}; S.leaderOutlineOn = true; S.leaderOutlineSize = photoOutlineSize(); S.statOutlineOn = false; S.statOutlineSize = photoOutlineSize(); S.statOutlineColor = '#ffffff'; S.leaderShadowOn = true; S.leaderShadowSize = LEADER_SHADOW_DEFAULT; S.startOrder = {}; S.startOutlineOn = false; S.startOutlineSize = photoOutlineSize(); S.startOutlineColor = '#ffffff'; S.courtOutlineOn = false; S.courtOutlineSize = photoOutlineSize(); S.courtOutlineColor = '#ffffff'; S.startPhotoScale = 100; S.startPtsScale = 100; S.startPoints = true; S.startTeam = 'logo'; S.courtMode = 'photo'; S.courtScale = {}; S.courtLogos = {}; S.courtFit = {}; S.scoreMode = 'both'; S.scoreNames = {}; S.parsed = null; lastGame = game; }
+  S.players = []; S.teams = null; S.game = game; if (S.game !== lastGame) { S.graphic = 'off'; S.side = 'home'; S.player = ''; S.auto = true; S.corner = '';  /* owner 2026-12-05: a new game starts with the last scorer on automatically */ S.stats = []; S.teamStats = []; S.leaderStats = []; S.xStats = []; S.xData = null; S.xInfo = ''; S.leaderColors = {}; S.leaderOutlineOn = true; S.leaderOutlineSize = photoOutlineSize(); S.statOutlineOn = false; S.statOutlineSize = photoOutlineSize(); S.statOutlineColor = '#ffffff'; S.leaderShadowOn = true; S.leaderShadowSize = LEADER_SHADOW_DEFAULT; S.startOrder = {}; S.startOutlineOn = false; S.startOutlineSize = photoOutlineSize(); S.startOutlineColor = '#ffffff'; S.courtOutlineOn = false; S.courtOutlineSize = photoOutlineSize(); S.courtOutlineColor = '#ffffff'; S.startPhotoScale = 100; S.startPtsScale = 100; S.boxOn = ''; S.boxOff = ''; S.startPoints = true; S.startTeam = 'logo'; S.courtMode = 'photo'; S.courtScale = {}; S.courtLogos = {}; S.courtFit = {}; S.scoreMode = 'both'; S.scoreNames = {}; S.parsed = null; lastGame = game; }
   await loadConfig();
   if (seq !== loadSeq) return;
   ls.set('nbia.live.game', $('game').value); ls.set('nbia.live.token', $('token').value.trim());
@@ -433,6 +441,14 @@ document.addEventListener('click', e => { // a column's picker (or "Nincs adásb
   const b = e.target.closest('.onairBtn'); if (!b || b.disabled) return;
   touchSeq++; S.graphic = b.dataset.g; refreshView(); pushSoon();
 });
+/** The two colour fields of the box score (picker + hex code each): true when the event was theirs. */
+function boxColorEvent(e) {
+  const id = e.target.id; if (!['bxOn', 'bxOff', 'bxOnHex', 'bxOffHex'].includes(id)) return false;
+  const k = id.startsWith('bxOn') ? 'On' : 'Off', isHex = id.endsWith('Hex'), hex = normHex(e.target.value);
+  if (isHex) { e.target.style.outline = hex || !e.target.value ? '' : '2px solid var(--warn, #e0a030)'; if (hex) $('bx' + k).value = hex; } else $('bx' + k + 'Hex').value = e.target.value; // the picker and the hex field show the same colour
+  if (hex) { touchSeq++; S['box' + k] = hex; pushSoon(); }
+  return true;
+}
 $('opts').addEventListener('change', e => {
   if (e.target.id === 'kOutlineHex') { e.target.value = normHex(e.target.value) || $('kOutlineColor').value; e.target.style.outline = ''; return; } // leaving the field with a broken code: back to the colour in use
   if (e.target.id === 'xShowEmpty') { ls.set(X_EMPTY, e.target.checked ? '1' : ''); $('opts').innerHTML = optionsHtml(); return; }
@@ -442,6 +458,7 @@ $('opts').addEventListener('change', e => {
   if (e.target.classList?.contains('scName')) { const t = e.target.value.trim().toUpperCase().replace(/[^A-Z0-9ÁÉÍÓÖŐÚÜŰ]/g, '').slice(0, 4); e.target.value = t; if (t) S.scoreNames[e.target.dataset.side] = t; else delete S.scoreNames[e.target.dataset.side]; pushSoon(); return; }
   if (e.target.id === 'cFitAnchor') { S.courtFit = { ...S.courtFit, a: e.target.value }; pushSoon(); return; }
   if (e.target.classList?.contains('cLogo')) { const sd = e.target.dataset.side, cur = courtLogoPos(S.courtLogos, sd), v = Number(e.target.value); S.courtLogos[sd] = { ...cur, [e.target.dataset.axis]: Number.isFinite(v) ? v : cur[e.target.dataset.axis] }; $('opts').innerHTML = optionsHtml(); pushSoon(); return; }
+  if (boxColorEvent(e)) return;
   if (e.target.id === 'kTeam') { touchSeq++; S.startTeam = e.target.value === 'name' ? 'name' : 'logo'; push(); return; }
   if (e.target.id === 'cMode') { S.courtMode = e.target.value === 'circle' ? 'circle' : 'photo'; pushSoon(); return; }
   if (e.target.id === 'side' || e.target.id === 'player') { S.auto = false; if ($('autoScorer')) $('autoScorer').checked = false; } // a manual pick of the team / player ends the automatic mode (the click must never be overwritten)
@@ -450,7 +467,8 @@ $('opts').addEventListener('change', e => {
   if (e.target.classList?.contains('xStat')) xCounts();
 });
 $('opts').addEventListener('toggle', e => { if (e.target.classList?.contains('xGroup')) xRemember(); if (e.target.classList?.contains('tech')) techOpen = e.target.open; }, true); // 'toggle' does not bubble
-$('opts').addEventListener('input', e => { // the slider and the colour pickers act while they are moved (pushes are debounced)
+$('opts').addEventListener('input', e => {
+  if (boxColorEvent(e)) return; // the slider and the colour pickers act while they are moved (pushes are debounced)
   if (e.target.id === 'lShadowSize') $('lShadowOut').textContent = e.target.value;
   if (e.target.id === 'lOutlineSize') $('lOutlineOut').textContent = e.target.value;
   if (e.target.id === 'sOutlineSize') $('sOutlineOut').textContent = e.target.value;
@@ -460,6 +478,7 @@ $('opts').addEventListener('input', e => { // the slider and the colour pickers 
   if (['lShadowSize', 'lOutlineSize', 'sOutlineSize', 'sOutlineColor', 'kOutlineSize', 'kOutlineColor'].includes(e.target.id) || e.target.classList.contains('lColor')) { touchSeq++; readOptions(); pushSoon(); }
 });
 $('opts').addEventListener('click', e => {
+  if (e.target.classList?.contains('bxReset')) { touchSeq++; S.boxOn = ''; S.boxOff = ''; $('opts').innerHTML = optionsHtml(); pushSoon(); return; }
   const chip = e.target.closest('.pchip'); // quick player picker (Játékos-betét): both teams at a glance; a manual pick ends the automatic mode
   if (chip) { touchSeq++; S.auto = false; S.side = chip.dataset.side; S.player = chip.dataset.code; $('opts').innerHTML = optionsHtml(); readOptions(); pushSoon(); return; }
   if (e.target.classList.contains('ptBigger') || e.target.classList.contains('ptSmaller') || e.target.classList.contains('ptReset')) { touchSeq++; S.startPtsScale = e.target.classList.contains('ptReset') ? 100 : startPtsScale(S.startPtsScale + (e.target.classList.contains('ptBigger') ? 10 : -10)); $('opts').innerHTML = optionsHtml(); pushSoon(); return; }
@@ -532,7 +551,7 @@ applyCompact();
 // keys 1–7 pick a graphic, only when nothing is being typed
 document.addEventListener('keydown', e => {
   const t = e.target; if (e.ctrlKey || e.metaKey || e.altKey || t?.closest?.('input, textarea, select, [contenteditable]')) return;
-  if (!/^[1-7]$/.test(e.key)) return;
+  if (!/^[1-8]$/.test(e.key)) return;
   const b = $('onair').querySelectorAll('.onairBtn')[Number(e.key) - 1]; if (b && !b.disabled) { e.preventDefault(); b.click(); }
 });
 // preview size S / M / L (remembered in this browser) and full screen: only the size of the box on this page changes, never the picture or any link

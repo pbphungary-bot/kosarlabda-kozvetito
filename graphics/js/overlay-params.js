@@ -112,6 +112,7 @@ export function normOnAir(raw) {
   if (r.startOutlineOn === true) live.startOutlineOn = true; // Kezdő 5: outline around the photos (off by default) and the size of all photos (percent)
   if (px(r.startOutlineSize, 12) !== undefined) live.startOutlineSize = px(r.startOutlineSize, 12);
   { const c = hex(r.startOutlineColor); if (c) live.startOutlineColor = c; }
+  { const c = hex(r.boxOn); if (c) live.boxOn = c; const d = hex(r.boxOff); if (d) live.boxOff = d; } // Statisztika: the colour of the players on the floor / of the others
   if (r.startPoints === false) live.startPoints = false; // points + KISPADOK during the game are on unless switched off
   if (Number.isFinite(Number(r.startPtsScale)) && r.startPtsScale !== '' && Number(r.startPtsScale) >= 60 && Number(r.startPtsScale) <= 120 && Number(r.startPtsScale) !== 100) live.startPtsScale = Math.round(Number(r.startPtsScale)); // Kezdő 5: size of the starters' points in percent
   if (px(r.startPhotoScale, 160) !== undefined && Number(r.startPhotoScale) >= 100) live.startPhotoScale = Math.round(px(r.startPhotoScale, 160));

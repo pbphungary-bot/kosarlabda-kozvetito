@@ -1840,7 +1840,7 @@ try {
     await lp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent));
     const link = await lp.inputValue('#link');
     assert.match(link, /\/graphics\/overlay\.html\?game=whun_135563$/, 'the link holds the game only');
-    assert.equal(await lp.locator('.onairBtn').count(), 8, 'four graphics + Eredményjelző + Kezdő 5 and Kezdő 5 – pálya (admin only) + off');
+    assert.equal(await lp.locator('.onairBtn').count(), 9, 'four graphics + Eredményjelző + Kezdő 5 and Kezdő 5 – pálya + Statisztika (admin only) + off');
     // the fixed link of the game in OBS (a second page)
     const ov = await bctx.newPage(); await ov.goto(link);
     await ov.waitForFunction(() => document.body.dataset.ready === '1');
@@ -3144,6 +3144,28 @@ try {
     await mp.reload(); await mp.waitForFunction(() => document.body.dataset.ready === '1');
     assert.equal(await mp.evaluate(() => document.body.classList.contains('m')), false, 'and is remembered');
     await mctx.close();
+  });
+
+  await check('Statisztika (box score): only the admin link has it; the colours of the players on the floor / the others are the owner\'s; the overlay draws it (owner 2026-12-11)', async () => {
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
+    const xctx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } }));
+    await xctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const cp = await xctx.newPage(); await cp.goto(`${URL}/graphics/live.html`); await cp.fill('#game', 'whun_135563'); await cp.dispatchEvent('#game', 'change');
+    await cp.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent));
+    assert.equal(await cp.locator('.onairBtn[data-g="livebox"]').count(), 0, 'no Statisztika for a commentator yet');
+    const ap = await xctx.newPage(); await ap.goto(`${URL}/graphics/live.html?admin=e2e-admin-key`); await ap.waitForSelector('#defaultLook');
+    await ap.fill('#game', 'whun_135563'); await ap.dispatchEvent('#game', 'change');
+    await ap.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent) && document.querySelector('.onairBtn[data-g="livebox"]:not([disabled])'));
+    await ap.click('.onairBtn[data-g="livebox"]'); await ap.waitForSelector('#bxOn');
+    assert.equal(await ap.inputValue('#bxOnHex'), '#ffffff'); assert.equal(await ap.inputValue('#bxOffHex'), '#37b3fd');
+    await ap.fill('#bxOffHex', 'ff00ff'); await ap.fill('#bxOnHex', '#ffc929');
+    await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135563', { cache: 'no-store' })).json(); return j.state.graphic === 'livebox' && j.state.boxOn === '#ffc929' && j.state.boxOff === '#ff00ff'; }, null, { timeout: 15000 });
+    const ov = await xctx.newPage(); await ov.goto(`${URL}/graphics/overlay.html?game=whun_135563`);
+    await ov.waitForFunction(() => window.__overlay.drawn().startsWith('livebox'), null, { timeout: 30000 });
+    const drawn = await ov.evaluate(() => { const c = document.getElementById('c').getContext('2d').getImageData(0, 0, 1300, 960).data; let gold = 0, pink = 0; for (let i = 0; i < c.length; i += 4) { if (c[i + 3] > 200 && c[i] > 240 && c[i + 1] > 180 && c[i + 1] < 215 && c[i + 2] < 70) gold++; if (c[i + 3] > 200 && c[i] > 240 && c[i + 1] < 40 && c[i + 2] > 240) pink++; } return { gold, pink }; });
+    assert.ok(drawn.gold > 100 && drawn.pink > 100, 'both chosen colours are on the picture ' + JSON.stringify(drawn));
+    await ap.click('#opts .bxReset'); await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135563', { cache: 'no-store' })).json(); return !j.state.boxOn && !j.state.boxOff; }, null, { timeout: 15000 });
+    await xctx.close();
   });
 
 } finally {
