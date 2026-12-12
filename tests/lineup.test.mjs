@@ -193,13 +193,20 @@ test('Statisztika: the shadow (text outline) colour is the owner\'s; the Play by
   assert.equal(red.elements.find(e => e.id === 'h.hd.pt').color, '#00ff00'); assert.equal(def.elements.find(e => e.id === 'h.hd.pt').color, '#37b3fd');
 });
 
-test('Statisztika: the quarter-by-quarter scores take the place of the STATISZTIKA line (owner 2026-12-12)', async () => {
+test('Statisztika: the quarter-by-quarter scores are a conventional line score in the place of the STATISZTIKA line (owner 2026-12-12)', async () => {
   const { bindLiveBox } = await import('../graphics/js/binders.js');
+  const { liveBoxTemplate, liveBoxLineLayout, LNS: LS } = await import('../graphics/js/templates.js');
   const store = await loadStore(), game = parseGame(decodeFeed(raw), 'whun_135563');
   const v = bindLiveBox(store, 'women', game, {});
-  assert.equal(v.qh.text, game.quarters.home.join(' · ')); assert.equal(v.qa.text, game.quarters.away.join(' · '));
-  assert.equal(v.qs.text, `${game.score.home} – ${game.score.away}`); assert.equal(v.title.visible, false, 'the word is replaced');
-  assert.equal(game.quarters.home.reduce((a, b) => a + b, 0), game.score.home, 'the quarters add up to the score');
+  assert.deepEqual([0, 1, 2, 3].map(i => v[`lsp${i}`].text), ['1', '2', '3', '4'], 'the header row 1 2 3 4');
+  assert.deepEqual([0, 1, 2, 3].map(i => v[`lsh${i}`].text), game.quarters.home.map(String)); assert.deepEqual([0, 1, 2, 3].map(i => v[`lsa${i}`].text), game.quarters.away.map(String));
+  assert.equal(v.lshT.text, String(game.score.home)); assert.equal(v.lsaT.text, String(game.score.away)); assert.equal(v.lspT.visible, false, 'no ÖSSZ label over the total'); { const Lt = liveBoxLineLayout(4); assert.ok(Lt.tot < Lt.cols[0], 'the total stands before the periods'); }
+  assert.equal(game.quarters.home.reduce((a, b) => a + b, 0), game.score.home, 'the quarters add up to the score'); assert.equal(v.title.visible, false, 'the word is replaced');
+  assert.equal(v.lsp4.visible, false, 'no column for a 5th period without overtime');
+  const t = liveBoxTemplate('women', 12, 12); for (const id of ['lsh0', 'lsa3', 'lshT', 'lsp5', 'lsh.name']) assert.ok(t.elements.some(e => e.id === id), id);
+  const ot = bindLiveBox(store, 'women', { ...game, quarters: { home: [...game.quarters.home, 7], away: [...game.quarters.away, 5] } }, {});
+  assert.equal(ot.lsp4.text, 'H'); assert.equal(ot.lsh4.text, '7'); assert.equal(ot.lsp5.visible, false);
+  const L4 = liveBoxLineLayout(4), L5 = liveBoxLineLayout(5); assert.ok(L5.x0 < L4.x0 && Math.abs((L4.x0 + (LS.nameW + 4 * LS.colW + LS.totW) / 2) - (L5.x0 + (LS.nameW + 5 * LS.colW + LS.totW) / 2)) < 1e-6, 'the table stays centred');
   const noQ = bindLiveBox(store, 'women', { ...game, quarters: { home: [], away: [] } }, {});
-  assert.equal(noQ.title, undefined, 'no quarters in the feed: STATISZTIKA stays'); assert.equal(noQ.qs.visible, false);
+  assert.equal(noQ.title, undefined, 'no quarters in the feed: STATISZTIKA stays'); assert.equal(noQ.lshT.visible, false);
 });

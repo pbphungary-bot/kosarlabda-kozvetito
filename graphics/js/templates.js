@@ -1022,6 +1022,22 @@ export function liveBoxSize(nHome, nAway) {
   const row = Math.floor(((LB.H - fixed) / n) * 10) / 10, w = LB.pad * 2 + LB_COLS.reduce((a, c) => a + c.w, 0);
   return { w, h: LB.H, row, fs: Math.round(Math.min(LB.maxFs, row * 0.78) * 10) / 10 };
 }
+/** The line score in the title band (owner 2026-12-12): three rows (header, home, away) in the band's 84 px; columns = team name, up to LNS.maxP periods, the total. */
+export const LNS = { nameW: 230, colW: 62, totW: 84, maxP: 6, rows: [13, 42, 70], sizes: [21, 27, 27], totSize: 31 };
+export function liveBoxLineLayout(n, cx = LB.x + liveBoxSize(0, 0).w / 2) {
+  const W = LNS.nameW + n * LNS.colW + LNS.totW, x0 = cx - W / 2;
+  return { x0, name: x0, tot: x0 + LNS.nameW + LNS.totW / 2, cols: Array.from({ length: n }, (_, i) => x0 + LNS.nameW + LNS.totW + LNS.colW * (i + 0.5)) }; // name | total | the periods (owner 2026-12-12: the score right behind the team name)
+}
+function lineScoreEls(cx, top, txt, C, SH) {
+  const L = liveBoxLineLayout(4, cx), els = [], rowY = (r, size) => top + LNS.rows[r] + 0.3715 * size, base = { group: 'Fejléc', defaultText: '', fixed: true };
+  const row = (r, key, label, color) => {
+    els.push(txt(LNS.sizes[r], { id: `ls${key}.name`, label: `${label} – csapat`, ...base, x: L.name, y: rowY(r, LNS.sizes[r]), align: 'left', maxWidth: LNS.nameW - 14, minScale: 0.5, ...(color ? { color } : {}) }));
+    for (let i = 0; i < LNS.maxP; i++) els.push(txt(LNS.sizes[r], { id: `ls${key}${i}`, label: `${label} – ${i + 1}. periódus`, ...base, x: L.cols[i] ?? L.cols[3] + (i - 3) * LNS.colW, y: rowY(r, LNS.sizes[r]), ...(color ? { color } : {}) }));
+    els.push(txt(r ? LNS.totSize : LNS.sizes[r], { id: `ls${key}T`, label: `${label} – összesen`, ...base, x: L.tot, y: rowY(r, r ? LNS.totSize : LNS.sizes[r]), outline: ol(r ? 3 : 2.5, SH, 1), ...(color ? { color } : {}) }));
+  };
+  row(0, 'p', 'Fejléc', C.head); row(1, 'h', 'Hazai', null); row(2, 'a', 'Vendég', null);
+  return els;
+}
 function liveBoxTpl(id, league, nHome = 12, nAway = 12, opts = {}) {
   nHome = Math.min(LB_MAX_ROWS, Math.max(0, nHome)); nAway = Math.min(LB_MAX_ROWS, Math.max(0, nAway));
   const { w, h, row, fs } = liveBoxSize(nHome, nAway), { x, y } = LB, op = 0.9882, C = LB_COLORS, SH = opts?.shadow || '#000000';
@@ -1030,10 +1046,8 @@ function liveBoxTpl(id, league, nHome = 12, nAway = 12, opts = {}) {
     { id: 'mark', type: 'image', label: 'Hunbasket jel', group: 'Fejléc', box: [x + w / 2 - 205, y + LB.pad + LB.title / 2, 64, 64], fit: 'contain', opacity: op, fixedSrc: true },
     txt(86, { id: 'title', label: 'Cím', group: 'Fejléc', x: x + w / 2, y: y + LB.pad + LB.title / 2 + 0.3715 * 86, defaultText: 'STATISZTIKA', fixed: true, outline: ol(3.5, SH, 1) }),
     { id: 'pbp', type: 'image', label: 'Play by Play logó', group: 'Fejléc', box: [x + w / 2 + 173 + 62, y + LB.pad + LB.title / 2, 125, 58], fit: 'contain', opacity: op, fixedSrc: true },
-    // the quarter-by-quarter scores in the place of the STATISZTIKA line (owner 2026-12-12): home quarters | score | away quarters; the binder fills them when the feed has the quarters
-    txt(56, { id: 'qh', label: 'Negyedek – hazai', group: 'Fejléc', x: x + w / 2 - 150, y: y + LB.pad + LB.title / 2 + 0.3715 * 56, align: 'right', maxWidth: 400, minScale: 0.5, defaultText: '', fixed: true }),
-    txt(86, { id: 'qs', label: 'Állás', group: 'Fejléc', x: x + w / 2, y: y + LB.pad + LB.title / 2 + 0.3715 * 86, defaultText: '', fixed: true, outline: ol(3.5, SH, 1) }),
-    txt(56, { id: 'qa', label: 'Negyedek – vendég', group: 'Fejléc', x: x + w / 2 + 150, y: y + LB.pad + LB.title / 2 + 0.3715 * 56, align: 'left', maxWidth: 400, minScale: 0.5, defaultText: '', fixed: true })];
+    // the quarter-by-quarter scores in the place of the STATISZTIKA line, as a conventional line score (owner 2026-12-12): a header row 1 2 3 4 (H = overtime), then one row per team: name, the total, the points of each period; the binder fills it and sets the x positions for the real number of periods
+    ...lineScoreEls(x + w / 2, y + LB.pad, txt, C, SH)];
   const colX = []; { let cx = x + LB.pad; for (const c of LB_COLS) { colX.push(cx); cx += c.w; } }
   let cy = y + LB.pad + LB.title;
   for (const [side, tag, n, g0] of [['home', 'h', nHome, 'Hazai'], ['away', 'a', nAway, 'Vendég']]) {
