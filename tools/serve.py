@@ -55,11 +55,15 @@ def clean_logo(v):
     def num(k, lo, hi):
         x = v.get(k, LOGO0[k]); return int(x) if isinstance(x, (int, float)) and not isinstance(x, bool) and lo <= x <= hi else LOGO0[k]
     return {'on': v.get('on') is True, 'kind': v['kind'] if v.get('kind') in LOGO_KINDS else LOGO0['kind'], 'x': num('x', 0, 1920), 'y': num('y', 0, 1080), 'w': num('w', 40, 1200)}
-_config = {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': dict(LOGO0)}  # hiddenX: advanced-stat rows the owner switched off for everybody (owner 2026-12-02)
+BOX_KEYS = ('on', 'off', 'shadow', 'head', 'line')  # the owner's colours of the live box score "Statisztika" (2026-12-12): players on the floor / the others / text outline / column heads / the line under the team ('' = the built-in colour)
+def clean_box_style(v):
+    v = v if isinstance(v, dict) else {}
+    return {k: (v[k].lower() if isinstance(v.get(k), str) and re.fullmatch(r'#[0-9a-fA-F]{6}', v[k]) else '') for k in BOX_KEYS}
+_config = {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': dict(LOGO0), 'boxStyle': clean_box_style(None)}  # hiddenX: advanced-stat rows the owner switched off for everybody (owner 2026-12-02)
 _clock = threading.Lock()
 try:
     _c = json.load(open(CONFIG_FILE, encoding='utf-8'))
-    _config = {'look': _c['look'] if _c.get('look') in LOOKS else 'outline', 'rev': int(_c.get('rev', 0)), 'defaults': clean_defaults(_c.get('defaults')), 'background': _c['background'] if _c.get('background') in BACKGROUNDS else 'color', 'hiddenX': clean_keys(_c.get('hiddenX')), 'logo': clean_logo(_c.get('logo'))}
+    _config = {'look': _c['look'] if _c.get('look') in LOOKS else 'outline', 'rev': int(_c.get('rev', 0)), 'defaults': clean_defaults(_c.get('defaults')), 'background': _c['background'] if _c.get('background') in BACKGROUNDS else 'color', 'hiddenX': clean_keys(_c.get('hiddenX')), 'logo': clean_logo(_c.get('logo')), 'boxStyle': clean_box_style(_c.get('boxStyle'))}
 except Exception: pass
 
 def is_admin(key):
@@ -104,6 +108,14 @@ def set_logo(logo):
     with _clock:
         new = clean_logo({**_config['logo'], **logo})
         if new != _config['logo']: _config['logo'] = new; _config['rev'] += 1; _save_config()
+        return dict(_config)
+
+def set_box_style(patch):
+    """Stores the box score colours (the fields given replace the stored ones; '' or an invalid colour clears one). Returns the new config, or None when the value is not an object."""
+    if not isinstance(patch, dict): return None
+    with _clock:
+        new = clean_box_style({**_config['boxStyle'], **{k: patch[k] for k in BOX_KEYS if k in patch}})
+        if new != _config['boxStyle']: _config['boxStyle'] = new; _config['rev'] += 1; _save_config()
         return dict(_config)
 
 def set_defaults(defaults):
@@ -338,7 +350,7 @@ class H(http.server.SimpleHTTPRequestHandler):
             body = json.loads(self.rfile.read(n).decode('utf-8'))
             if not isinstance(body, dict): return self._reply(400, b'bad json')
         except Exception: return self._reply(400, b'bad json')
-        if not any(k in body for k in ('look', 'defaults', 'background', 'hiddenX', 'logo')): return self._reply(400, b'nothing to set')
+        if not any(k in body for k in ('look', 'defaults', 'background', 'hiddenX', 'logo', 'boxStyle')): return self._reply(400, b'nothing to set')
         cfg = None
         if 'look' in body:
             cfg = set_look(body['look'])
@@ -352,6 +364,9 @@ class H(http.server.SimpleHTTPRequestHandler):
         if 'logo' in body:
             cfg = set_logo(body['logo'])
             if cfg is None: return self._reply(400, b'bad logo')
+        if 'boxStyle' in body:
+            cfg = set_box_style(body['boxStyle'])
+            if cfg is None: return self._reply(400, b'bad boxStyle')
         if 'defaults' in body:
             cfg = set_defaults(body['defaults'])
             if cfg is None: return self._reply(400, b'bad defaults')

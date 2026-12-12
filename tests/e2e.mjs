@@ -3158,13 +3158,13 @@ try {
     await ap.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent) && document.querySelector('.onairBtn[data-g="livebox"]:not([disabled])'));
     await ap.click('.onairBtn[data-g="livebox"]'); await ap.waitForSelector('#bxOn');
     assert.equal(await ap.inputValue('#bxOnHex'), '#ffffff'); assert.equal(await ap.inputValue('#bxOffHex'), '#37b3fd');
-    await ap.fill('#bxOffHex', 'ff00ff'); await ap.fill('#bxOnHex', '#ffc929');
-    await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135563', { cache: 'no-store' })).json(); return j.state.graphic === 'livebox' && j.state.boxOn === '#ffc929' && j.state.boxOff === '#ff00ff'; }, null, { timeout: 15000 });
+    const cfg = f => ap.waitForFunction(async f => { const j = await (await fetch('../live-config?admin=e2e-admin-key', { cache: 'no-store' })).json(); return new Function('b', 'return ' + f)(j.boxStyle); }, f, { timeout: 15000 });
+    await ap.fill('#bxOffHex', 'ff00ff'); await ap.fill('#bxOnHex', '#ffc929'); await cfg("b.on === '#ffc929' && b.off === '#ff00ff'");
     const ov = await xctx.newPage(); await ov.goto(`${URL}/graphics/overlay.html?game=whun_135563`);
     await ov.waitForFunction(() => window.__overlay.drawn().startsWith('livebox'), null, { timeout: 30000 });
-    const drawn = await ov.evaluate(() => { const c = document.getElementById('c').getContext('2d').getImageData(0, 0, 1300, 960).data; let gold = 0, pink = 0; for (let i = 0; i < c.length; i += 4) { if (c[i + 3] > 200 && c[i] > 240 && c[i + 1] > 180 && c[i + 1] < 215 && c[i + 2] < 70) gold++; if (c[i + 3] > 200 && c[i] > 240 && c[i + 1] < 40 && c[i + 2] > 240) pink++; } return { gold, pink }; });
-    assert.ok(drawn.gold > 100 && drawn.pink > 100, 'both chosen colours are on the picture ' + JSON.stringify(drawn));
-    await ap.click('#opts .bxReset'); await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135563', { cache: 'no-store' })).json(); return !j.state.boxOn && !j.state.boxOff; }, null, { timeout: 15000 });
+    await ov.waitForFunction(() => { const c = document.getElementById('c').getContext('2d').getImageData(0, 0, 1300, 960).data; let gold = 0, pink = 0; for (let i = 0; i < c.length; i += 4) { if (c[i + 3] > 200 && c[i] > 240 && c[i + 1] > 180 && c[i + 1] < 215 && c[i + 2] < 70) gold++; if (c[i + 3] > 200 && c[i] > 240 && c[i + 1] < 40 && c[i + 2] > 240) pink++; } return gold > 100 && pink > 100; }, null, { timeout: 20000 });
+    await ap.fill('#bxShadowHex', 'ff0000'); await ap.fill('#bxHeadHex', '00ff00'); await ap.fill('#bxLineHex', '123456'); await cfg("b.shadow === '#ff0000' && b.head === '#00ff00' && b.line === '#123456'");
+    await ap.click('#opts .bxReset'); await cfg("!b.on && !b.off && !b.shadow && !b.head && !b.line");
     await xctx.close();
   });
 

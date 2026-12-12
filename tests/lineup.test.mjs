@@ -180,5 +180,15 @@ test('Statisztika: PE total = 5 × the minutes played (the netcasting page count
   assert.equal(v['hT.min'].text, '200'); assert.equal(v['aT.min'].text, '200');
   const c = bindLiveBox(store, 'women', game, { boxOn: '#ffc929', boxOff: '#ff00ff' });
   assert.equal(c['h0.pt'].color, '#ffc929'); assert.equal(c['h11.pt'].color, '#ff00ff'); assert.equal(c['hT.pt'].color, '#ffc929');
-  assert.equal(normOnAir({ graphic: 'livebox', boxOn: 'ffc929', boxOff: '#ff00ff' }).live.boxOff, '#ff00ff');
+  assert.equal(bindLiveBox(store, 'women', game, { boxLine: '#123456' })['h.bar'].fill, '#123456', 'the admin line colour wins over the club colour');
+});
+
+test('Statisztika: the shadow (text outline) colour is the owner\'s; the Play by Play logo is on the title; no tab', async () => {
+  const { liveBoxTemplate } = await import('../graphics/js/templates.js');
+  const def = liveBoxTemplate('women', 12, 12), red = liveBoxTemplate('women', 12, 12, { shadow: '#ff0000', head: '#00ff00' });
+  const oc = t => new Set(t.elements.filter(e => e.type === 'text').map(e => e.outline?.color));
+  assert.deepEqual([...oc(def)], ['#000000']); assert.deepEqual([...oc(red)], ['#ff0000']);
+  assert.ok(red.elements.some(e => e.id === 'pbp') && red.elements.some(e => e.id === 'mark'), 'both logos on the title');
+  assert.ok(red.elements.find(e => e.id === 'h.bar').box[3] <= 4, 'the team has a thin line, not a strip or a tab');
+  assert.equal(red.elements.find(e => e.id === 'h.hd.pt').color, '#00ff00'); assert.equal(def.elements.find(e => e.id === 'h.hd.pt').color, '#37b3fd');
 });
