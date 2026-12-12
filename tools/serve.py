@@ -46,7 +46,7 @@ BACKGROUNDS = ('color', 'bw')
 def clean_keys(v):
     """A list of at most 120 short statistic keys (the advanced-stats rows the owner switched off); anything else is dropped."""
     return sorted({k for k in v if isinstance(k, str) and KEY.match(k)})[:120] if isinstance(v, list) else []
-# The partner logo on every live graphic (owner 2026-12-08): ONE global setting, only the admin key changes it (the commentators cannot touch it). x / y = the middle of the logo in the 1920x1080 picture, w = its width in px.
+# The partner logo of each live graphic (owner 2026-12-08, per graphic since 2026-12-12): only the admin key changes it (the commentators cannot touch it). x / y = the middle of the logo in the 1920x1080 picture, w = its width in px.
 LOGO_KINDS = ('tippmix', 'trio')
 LOGO0 = {'on': False, 'kind': 'tippmix', 'x': 1740, 'y': 70, 'w': 260}
 def clean_logo(v):
@@ -55,15 +55,21 @@ def clean_logo(v):
     def num(k, lo, hi):
         x = v.get(k, LOGO0[k]); return int(x) if isinstance(x, (int, float)) and not isinstance(x, bool) and lo <= x <= hi else LOGO0[k]
     return {'on': v.get('on') is True, 'kind': v['kind'] if v.get('kind') in LOGO_KINDS else LOGO0['kind'], 'x': num('x', 0, 1920), 'y': num('y', 0, 1080), 'w': num('w', 40, 1200)}
+LOGO_GRAPHICS = ('livestat', 'liveteam', 'liveleaders', 'livex', 'livestart', 'livecourt', 'livescore', 'livebox')  # the live graphics; each has its OWN logo setting (owner 2026-12-12: "if I switch it on for one, it must not be on the others")
+def clean_logos(v):
+    """The logo settings per graphic. An old flat setting (one logo for all) is copied to every graphic once, so the picture on air does not change."""
+    if isinstance(v, dict) and any(k in v for k in ('on', 'kind', 'x', 'y', 'w')): v = {g: v for g in LOGO_GRAPHICS}
+    v = v if isinstance(v, dict) else {}
+    return {g: clean_logo(v.get(g)) for g in LOGO_GRAPHICS}
 BOX_KEYS = ('on', 'off', 'shadow', 'head', 'line')  # the owner's colours of the live box score "Statisztika" (2026-12-12): players on the floor / the others / text outline / column heads / the line under the team ('' = the built-in colour)
 def clean_box_style(v):
     v = v if isinstance(v, dict) else {}
     return {k: (v[k].lower() if isinstance(v.get(k), str) and re.fullmatch(r'#[0-9a-fA-F]{6}', v[k]) else '') for k in BOX_KEYS}
-_config = {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': dict(LOGO0), 'boxStyle': clean_box_style(None)}  # hiddenX: advanced-stat rows the owner switched off for everybody (owner 2026-12-02)
+_config = {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': clean_logos(None), 'boxStyle': clean_box_style(None)}  # hiddenX: advanced-stat rows the owner switched off for everybody (owner 2026-12-02)
 _clock = threading.Lock()
 try:
     _c = json.load(open(CONFIG_FILE, encoding='utf-8'))
-    _config = {'look': _c['look'] if _c.get('look') in LOOKS else 'outline', 'rev': int(_c.get('rev', 0)), 'defaults': clean_defaults(_c.get('defaults')), 'background': _c['background'] if _c.get('background') in BACKGROUNDS else 'color', 'hiddenX': clean_keys(_c.get('hiddenX')), 'logo': clean_logo(_c.get('logo')), 'boxStyle': clean_box_style(_c.get('boxStyle'))}
+    _config = {'look': _c['look'] if _c.get('look') in LOOKS else 'outline', 'rev': int(_c.get('rev', 0)), 'defaults': clean_defaults(_c.get('defaults')), 'background': _c['background'] if _c.get('background') in BACKGROUNDS else 'color', 'hiddenX': clean_keys(_c.get('hiddenX')), 'logo': clean_logos(_c.get('logo')), 'boxStyle': clean_box_style(_c.get('boxStyle'))}
 except Exception: pass
 
 def is_admin(key):
@@ -103,11 +109,12 @@ def set_hidden_x(keys):
         return dict(_config)
 
 def set_logo(logo):
-    """Stores the global partner logo (the fields given replace the stored ones). Returns the new config, or None when the value is not an object."""
-    if not isinstance(logo, dict): return None
+    """Stores the partner logo of ONE graphic: {graphic, ...fields}; the fields given replace the stored ones. Returns the new config, or None when the value is bad."""
+    if not isinstance(logo, dict) or logo.get('graphic') not in LOGO_GRAPHICS: return None
+    g = logo['graphic']
     with _clock:
-        new = clean_logo({**_config['logo'], **logo})
-        if new != _config['logo']: _config['logo'] = new; _config['rev'] += 1; _save_config()
+        new = clean_logo({**_config['logo'][g], **{k: v for k, v in logo.items() if k != 'graphic'}})
+        if new != _config['logo'][g]: _config['logo'] = {**_config['logo'], g: new}; _config['rev'] += 1; _save_config()
         return dict(_config)
 
 def set_box_style(patch):

@@ -19,7 +19,8 @@ let lastXKeys = ''; // test hook: the rows of the last advanced-stats picture
 let lastKeys = ''; // test hook: the ticked team-comparison rows of the last picture
 let xGame = undefined, xGames = null, xMatches = null; // advanced stats: the FullField game of this link (undefined = not looked up yet, null = not listed)
 let globalHidden = []; // advanced-stat rows the owner switched off for everybody (server /live-config hiddenX)
-let globalLogo = { on: false }; // the owner's partner logo on every live graphic (server /live-config logo: on, kind 'tippmix' | 'trio', x / y = middle, w = width in px; only the admin key sets it)
+let globalLogos = {}; // the owner's partner logo of EACH graphic (server /live-config logo[graphic]: on, kind 'tippmix' | 'trio', x / y = middle, w = width in px); a graphic without its own setting has no logo
+const logoNow = () => globalLogos[onAir.graphic] || { on: false };
 let globalBox = {}; // Statisztika colours (server /live-config boxStyle: on, off, shadow, head, line)
 let globalBg = 'color'; // the owner's global court background ('color' | 'bw', server /live-config)
 let globalLook = null, globalDefaults = {}, // the owner's default ticks (server /live-config): used for every tick list a game has none of
@@ -80,7 +81,7 @@ function bind(game) {
 /** The owner's partner logo, drawn on top of whatever live graphic is on air (never when nothing is on air); the picture is loaded once per kind. */
 const LOGO_SRC = { tippmix: 'assets/partners/board/tippmix.png', trio: 'templates/playercompare-men/strip.png' }, logoImgs = {};
 async function paintLogo() {
-  const L = globalLogo; if (!L || !L.on || onAir.graphic === 'off') return;
+  const L = logoNow(); if (!L || !L.on || onAir.graphic === 'off') return;
   const src = LOGO_SRC[L.kind] || LOGO_SRC.tippmix;
   if (!logoImgs[src]) logoImgs[src] = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
   const im = await logoImgs[src]; if (!im) return;
@@ -109,7 +110,7 @@ async function draw(text) {
     canvas.width = off.width; canvas.height = off.height; const cx = canvas.getContext('2d'); cx.clearRect(0, 0, canvas.width, canvas.height); cx.imageSmoothingQuality = 'high'; cx.drawImage(off, pl.x, pl.y, off.width * pl.k, off.height * pl.k);
   } else render(canvas, t, values, { background: null, images, outlines, baseOpacity: null, safeZone: null, courtBW: globalBg === 'bw' });
   await paintLogo();
-  drawnKey = `${onAir.graphic}|${lookNow() || ''}${globalBg === 'bw' ? '|bw' : ''}${globalLogo.on ? '|logo' : ''}`; drawCount++; // what is on the canvas now (test hook)
+  drawnKey = `${onAir.graphic}|${lookNow() || ''}${globalBg === 'bw' ? '|bw' : ''}${logoNow().on ? '|logo' : ''}`; drawCount++; // what is on the canvas now (test hook)
   say(`${game.teams.home.short} ${game.score.home}–${game.score.away} ${game.teams.away.short}`);
 }
 
@@ -139,9 +140,9 @@ async function pollConfig() {
   const j = await r.json();
   const d = j.defaults && typeof j.defaults === 'object' ? j.defaults : {}, dKey = JSON.stringify(d);
   const bg = j.background === 'bw' ? 'bw' : 'color', hid = Array.isArray(j.hiddenX) ? j.hiddenX : [];
-  const logo = j.logo && typeof j.logo === 'object' ? j.logo : { on: false };
+  const logo = j.logo && typeof j.logo === 'object' ? j.logo : {};
   const bx = j.boxStyle && typeof j.boxStyle === 'object' ? j.boxStyle : {};
-  if ((typeof j.look === 'string' && j.look !== globalLook) || dKey !== JSON.stringify(globalDefaults) || bg !== globalBg || JSON.stringify(hid) !== JSON.stringify(globalHidden) || JSON.stringify(logo) !== JSON.stringify(globalLogo) || JSON.stringify(bx) !== JSON.stringify(globalBox)) { globalBox = bx; if (typeof j.look === 'string') globalLook = j.look; globalDefaults = d; globalBg = bg; globalHidden = hid; globalLogo = logo; dirty = true; if (onAir.graphic !== 'off') await pollFeed(); }
+  if ((typeof j.look === 'string' && j.look !== globalLook) || dKey !== JSON.stringify(globalDefaults) || bg !== globalBg || JSON.stringify(hid) !== JSON.stringify(globalHidden) || JSON.stringify(logo) !== JSON.stringify(globalLogos) || JSON.stringify(bx) !== JSON.stringify(globalBox)) { globalBox = bx; if (typeof j.look === 'string') globalLook = j.look; globalDefaults = d; globalBg = bg; globalHidden = hid; globalLogos = logo; dirty = true; if (onAir.graphic !== 'off') await pollFeed(); }
 }
 /** Advanced stats (statbuilt): the server relays and caches the game's JSON (/stat, at most one upstream request per 10 s); the same redraw rules as the feed. */
 async function pollStat() {
@@ -170,7 +171,7 @@ async function drawX(text) {
   await ensureImages(t, values);
   render(canvas, t, values, { background: null, images, outlines, baseOpacity: null, safeZone: null, courtBW: globalBg === 'bw' });
   await paintLogo();
-  drawnKey = `livex|${lookNow() || ''}${globalBg === 'bw' ? '|bw' : ''}${globalLogo.on ? '|logo' : ''}`; drawCount++;
+  drawnKey = `livex|${lookNow() || ''}${globalBg === 'bw' ? '|bw' : ''}${logoNow().on ? '|logo' : ''}`; drawCount++;
   say(`${x.info?.teams?.h?.abbreviation || ''} ${x.state?.h}–${x.state?.a} ${x.info?.teams?.a?.abbreviation || ''}${x !== real ? ` (visszajátszás: ${P.at}. perc)` : ''}`);
 }
 async function pollFeed() {
