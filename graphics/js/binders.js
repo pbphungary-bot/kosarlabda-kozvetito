@@ -1080,7 +1080,7 @@ export const photoOutlineSize = (v, def = PHOTO_OUTLINE_DEFAULT) => { const n = 
 export const LEADER_SHADOW_DEFAULT = 12; // blur in px; the offset follows it (a quarter right, a third down)
 /** Soft shadow behind the player photos with an adjustable size (owner 2026-11-25); 0 = no shadow. */
 export const leaderShadow = size => (size > 0 ? { color: 'rgba(0,0,0,0.65)', blur: size, dx: Math.round(size * 0.25), dy: Math.round(size * 0.33) } : null);
-export const LEADER_COLOR_DEFAULTS = { name: '#ffffff', label: '#ffffff', value: '#ffffff', outline: '#ffffff' }; // outline = the 3 px line around the player photos
+export const LEADER_COLOR_DEFAULTS = { name: '#ffffff', label: '#ffffff', value: '#ffffff', outline: '#ffffff', shadow: '#000000' }; // shadow = the colour of the black outline round the texts (owner 2026-12-12, admin option) // outline = the 3 px line around the player photos
 /** The colours of the three leaders graphic (names, stat categories, numbers, photo outline): the same for every player; a missing or wrong hex falls back to white. */
 export const leaderColors = sel => ({ ...Object.fromEntries(Object.entries(LEADER_COLOR_DEFAULTS).map(([k, d]) => [k, normHex(sel?.[k]) || d])) });
 export function bindLiveLeaders(store, lg, game, sel = {}, photoIds = new Set()) {
@@ -1106,6 +1106,13 @@ export function bindLiveLeaders(store, lg, game, sel = {}, photoIds = new Set())
     if (!p) { v[`${id}.name`] = { text: '', source: 'Nincs ennyi pályára lépett játékos' }; v[`${id}.photo`] = { src: '', source: '' }; continue; }
     v[`${id}.name`] = { ...liveNameField(store, lg, tids[side], p), color: CL.name };
     v[`${id}.photo`] = { src: photoIds.has(p.code) ? `photo/${p.code}` : 'photo/none', outline: sel.leaderOutlineOn === false || photoOutlineSize(sel.leaderOutlineSize) <= 0 ? null : { size: photoOutlineSize(sel.leaderOutlineSize), color: CL.outline }, shadow: sel.leaderShadowOn === false ? null : leaderShadow(Number.isFinite(Number(sel.leaderShadowSize)) && sel.leaderShadowSize !== '' && sel.leaderShadowSize != null ? Math.min(40, Math.max(0, Number(sel.leaderShadowSize))) : LEADER_SHADOW_DEFAULT), source: photoIds.has(p.code) ? 'Hunbasket fotó (a keretgrafikáéval azonos)' : 'Ehhez a játékoshoz nincs letöltött hivatalos fotó: a Hunbasket szürke helyőrzője' };
+    if (sel.leaderRound) { const ph = v[`${id}.photo`]; if (ph.outline) { ph.stroke = ph.outline.color; ph.sw = ph.outline.size; } delete ph.outline; delete ph.shadow; } // round photos: the outline is the circle's own line (as on Kezdő 5 – pálya)
+  }
+  // the outline ("shadow") round the texts: its colour and thickness are the owner's (admin options, default 3 px black = the template's own)
+  const ts = Number.isFinite(Number(sel.leaderTextShadow)) && sel.leaderTextShadow !== '' && sel.leaderTextShadow != null ? Math.min(8, Math.max(0, Number(sel.leaderTextShadow))) : 3;
+  if (ts !== 3 || CL.shadow !== LEADER_COLOR_DEFAULTS.shadow) for (const [key, e] of Object.entries(v)) {
+    const base = /^[ha]\d\.name$/.test(key) || /\.value$/.test(key) ? 3 : /\.label$/.test(key) && /^[ha]\d\./.test(key) ? 2 : 0;
+    if (base && e.text) e.outline = ts <= 0 ? null : { size: Math.round(base * ts / 3 * 100) / 100, color: CL.shadow, dx: -1, dy: 0 };
   }
   return v;
 }

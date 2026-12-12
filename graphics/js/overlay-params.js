@@ -93,11 +93,13 @@ export function normOnAir(raw) {
   if (typeof r.variant === 'string' && /^[a-z0-9]{1,20}$/.test(r.variant)) live.variant = r.variant;
   for (const k of ['stats', 'teamStats', 'leaderStats', 'xStats']) if (keys(r[k]).length) live[k] = keys(r[k]);
   // the look of the three leaders (names, stat names, numbers, photo outline: hex colours; outline / shadow on-off; shadow size 0–40 px) and of the team comparison
-  const colors = {}; for (const k of ['name', 'label', 'value', 'outline']) { const c = hex(r.leaderColors?.[k]); if (c) colors[k] = c; }
+  const colors = {}; for (const k of ['name', 'label', 'value', 'outline', 'shadow']) { const c = hex(r.leaderColors?.[k]); if (c) colors[k] = c; }
   if (Object.keys(colors).length) live.leaderColors = colors;
   if (r.leaderOutlineOn === false) live.leaderOutlineOn = false;
+  if (r.leaderRound === true) live.leaderRound = true; // round photos (owner 2026-12-12, like Kezdő 5 – pálya)
   if (r.leaderShadowOn === false) live.leaderShadowOn = false;
   const px = (v, max) => (v !== undefined && v !== null && v !== '' && Number.isFinite(Number(v)) ? Math.min(max, Math.max(0, Number(v))) : undefined);
+  if (px(r.leaderTextShadow, 8) !== undefined) live.leaderTextShadow = px(r.leaderTextShadow, 8); // thickness of the outline round the texts, 0–8 px (default 3)
   if (px(r.leaderOutlineSize, 12) !== undefined) live.leaderOutlineSize = px(r.leaderOutlineSize, 12); // outline thickness of the photos, 0–12 px
   { const lg = {}; for (const sd of ['home', 'away']) { const x = Number(r.courtLogos?.[sd]?.x), y = Number(r.courtLogos?.[sd]?.y); if (r.courtLogos?.[sd]?.x !== '' && r.courtLogos?.[sd]?.x != null && Number.isFinite(x) && r.courtLogos?.[sd]?.y !== '' && r.courtLogos?.[sd]?.y != null && Number.isFinite(y)) lg[sd] = { x: Math.min(1920, Math.max(0, Math.round(x))), y: Math.min(1080, Math.max(0, Math.round(y))) }; } if (Object.keys(lg).length) live.courtLogos = lg; } // Kezdő 5 – pálya: the club logos' own places (middle point, px of the 1920×1080 picture)
   { const s = Number(r.courtFit?.s); const f = {}; if (r.courtFit?.s !== '' && r.courtFit?.s != null && Number.isFinite(s)) f.s = Math.min(100, Math.max(50, Math.round(s))); if (['tl', 'tr', 'bl', 'br', 'c'].includes(r.courtFit?.a)) f.a = r.courtFit.a; if (Object.keys(f).length) live.courtFit = f; } // the whole court graphic: size in percent and the corner it sticks to
