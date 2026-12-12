@@ -16,13 +16,13 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get: k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } } };
 const GRAPHICS = { ...OVERLAY_GRAPHICS, off: 'Nincs adásban' };
-const ADMIN_ONLY = ['livebox']; // the box score "Statisztika" is the owner's until he approves it (2026-12-11); // graphics only the owner (admin link) sees and can put on air (the Kezdő 5 graphics were admin only until the owner opened them to every commentator, 2026-12-11)
+// (the list of graphics hidden from the commentators is the owner's setting now: S.hiddenG, server /live-config hiddenG, default the box score only)
 const COL_ORDER = ['livestat', 'liveteam', 'liveleaders', 'livex', 'livescore', 'livestart', 'livecourt', 'livebox']; // the order of the 7 columns (keys = OVERLAY_GRAPHICS)
 const COL_LABEL = { ...OVERLAY_GRAPHICS, livecourt: 'Pálya' };
-const shown = () => COL_ORDER.filter(k => OVERLAY_GRAPHICS[k] && (S.isAdmin || !ADMIN_ONLY.includes(k))).map(k => [k, COL_LABEL[k]]);
+const shown = () => COL_ORDER.filter(k => OVERLAY_GRAPHICS[k] && (S.isAdmin || !S.hiddenG.includes(k))).map(k => [k, COL_LABEL[k]]);
 // the choice of this game; every graphic keeps its own ticks while the commentator switches between them
 const LOGO0 = { on: false, kind: 'tippmix', x: 1740, y: 70, w: 260 };
-const S = { optDefaults: {}, editDef: false, defView: 'liveleaders', keep: null, court: { on: false, opacity: 60, white: false }, logos: {}, logoG: 'livestat', game: null, graphic: 'off', players: [], teams: null, side: 'home', player: '', auto: false, corner: '', variant: '', stats: [], teamStats: [], leaderStats: [], xStats: [], defaults: {}, xData: null, xCtx: {}, hiddenX: [], xInfo: '', leaderColors: {}, leaderOutlineOn: true, leaderOutlineSize: photoOutlineSize(), leaderShadowOn: true, leaderShadowSize: LEADER_SHADOW_DEFAULT, statOutlineOn: false, statOutlineSize: photoOutlineSize(), statOutlineColor: '#ffffff', teamLook: 'outline', isAdmin: false, startOrder: {}, startOutlineOn: false, startOutlineSize: photoOutlineSize(), startOutlineColor: '#ffffff', courtOutlineOn: false, courtOutlineSize: photoOutlineSize(), courtOutlineColor: '#ffffff', startPhotoScale: 100, startPoints: true, courtMode: 'photo', courtScale: {}, courtLogos: {}, courtFit: {}, scoreMode: 'both', scoreNames: {}, parsed: null, store: null }; // teamLook = the ONE global look of the server (/live-config); only the owner (admin link) can change it
+const S = { hiddenG: ['livebox'], optDefaults: {}, editDef: false, defView: 'liveleaders', keep: null, court: { on: false, opacity: 60, white: false }, logos: {}, logoG: 'livestat', game: null, graphic: 'off', players: [], teams: null, side: 'home', player: '', auto: false, corner: '', variant: '', stats: [], teamStats: [], leaderStats: [], xStats: [], defaults: {}, xData: null, xCtx: {}, hiddenX: [], xInfo: '', leaderColors: {}, leaderOutlineOn: true, leaderOutlineSize: photoOutlineSize(), leaderShadowOn: true, leaderShadowSize: LEADER_SHADOW_DEFAULT, statOutlineOn: false, statOutlineSize: photoOutlineSize(), statOutlineColor: '#ffffff', teamLook: 'outline', isAdmin: false, startOrder: {}, startOutlineOn: false, startOutlineSize: photoOutlineSize(), startOutlineColor: '#ffffff', courtOutlineOn: false, courtOutlineSize: photoOutlineSize(), courtOutlineColor: '#ffffff', startPhotoScale: 100, startPoints: true, courtMode: 'photo', courtScale: {}, courtLogos: {}, courtFit: {}, scoreMode: 'both', scoreNames: {}, parsed: null, store: null }; // teamLook = the ONE global look of the server (/live-config); only the owner (admin link) can change it
 let pushTimer = null, loadSeq = 0, touchSeq = 0, lastGame = null, firstPick = false; // touchSeq rises with every click of the user: a slower reload of the saved state must never overwrite it
 
 { const qt = new URLSearchParams(location.search).get('token'); if (qt) ls.set('nbia.live.token', qt); } // the launcher prints a link that already carries the key
@@ -76,6 +76,15 @@ async function setLogo(patch) {
     refreshLogoOptions();
   } catch (e) { if (info) info.innerHTML = `<span style="color:var(--warn)">Nem sikerült elmenteni: ${esc(e.message)}.</span>`; await loadConfig(); }
 }
+/** Which graphics the commentators' page shows (admin only, one setting for everybody). */
+async function setHiddenG(hidden) {
+  const info = $('gVisInfo');
+  try {
+    const r = await fetch(`../live-config?${tokenQ().slice(1)}&admin=${encodeURIComponent(adminKey())}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hiddenG: hidden }) });
+    if (!r.ok) throw new Error(`a kiszolgáló ${r.status}`);
+    S.hiddenG = (await r.json()).hiddenG || []; if (info) info.textContent = 'Elmentve – a közvetítők a következő frissítéskor látják.';
+  } catch (e) { if (info) info.innerHTML = `<span style="color:var(--warn)">Nem sikerült elmenteni: ${esc(e.message)}.</span>`; await loadConfig(); }
+}
 /** The Tippmix logo in the centre circle of the court (admin only, ONE setting for every live graphic). */
 async function setCourtLogo(patch) {
   const info = $('courtInfo'), key = adminKey();
@@ -121,6 +130,8 @@ const defaultsHtml = () => S.isAdmin ? `<label>Dobozok megjelenése (minden mecc
     <label>Grafika <select id="logoG">${COL_ORDER.map(g => `<option value="${g}" ${g === S.logoG ? 'selected' : ''}>${logoOf(g).on ? '✓ ' : ''}${esc(GRAPHICS[g])}</option>`).join('')}</select></label>
     <span id="logoFields">${logoFieldsHtml()}</span>
     <small id="logoInfo" class="hint"></small></div>
+  <div class="logoBox" style="margin-top:8px"><b>Mely grafikák látszanak a közvetítőknek</b> <small class="hint">(az admin link mindet látja; a kivett grafika oszlopa eltűnik a közvetítők oldaláról, a már kiadott linkek viszont működnek)</small>
+    <div class="ticks">${COL_ORDER.filter(g => OVERLAY_GRAPHICS[g]).map(g => `<label><input type="checkbox" class="gVis" value="${g}" ${S.hiddenG.includes(g) ? '' : 'checked'}> ${esc(COL_LABEL[g])}</label>`).join(' ')}</div> <small id="gVisInfo" class="hint"></small></div>
   <div class="logoBox" style="margin-top:8px"><b>Grafikák alapbeállításai (megjelenés)</b> <small class="hint">(minden grafika beállítása – színek, körvonal, árnyék, kerek fotók, méretek… –, amellyel minden ÚJ meccs indul; a közvetítő egy meccsre átállíthatja, a következő meccsnél újra ez az alap érvényes.)</small>
     <button type="button" class="ghost" id="defEdit">${S.editDef ? 'Kész – vissza a meccshez' : 'Alapbeállítások szerkesztése'}</button></div>
   <div style="margin-top:10px"><b>Alapértelmezett pipák</b> <small class="hint">(nem kell hozzá meccs: amit itt kipipálsz, azzal indul minden meccs, ahol a közvetítő még nem állított be semmit – az OBS-ben is. A közvetítők saját pipái meccsenként megmaradnak és ezt nem írják át.)</small>
@@ -282,7 +293,7 @@ async function push() {
 
 /** The owner's defaults of the per-game look options (admin only; server /live-config optDefaults). In this mode the same option panels edit the DEFAULTS: nothing is saved for any game, every game nobody touched yet starts from them, a commentator's change stays with its own game. */
 const OPT_KEYS = ['scoreMode', 'startTeam', 'courtMode', 'courtScale', 'courtLogos', 'courtFit', 'startOutlineOn', 'startOutlineSize', 'startOutlineColor', 'courtOutlineOn', 'courtOutlineSize', 'courtOutlineColor', 'startPhotoScale', 'startPtsScale', 'startPoints', 'leaderColors', 'leaderOutlineOn', 'leaderOutlineSize', 'statOutlineOn', 'statOutlineSize', 'statOutlineColor', 'leaderShadowOn', 'leaderShadowSize', 'leaderTextShadow', 'leaderRound'];
-const DEF_VIEWS = ['livestat', 'liveleaders', 'livestart', 'livecourt', 'livescore'];
+const DEF_VIEWS = ['livestat', 'liveteam', 'liveleaders', 'livex', 'livestart', 'livecourt', 'livescore', 'livebox'];
 const optSnapshot = () => JSON.parse(JSON.stringify(Object.fromEntries(OPT_KEYS.map(k => [k, S[k]]))));
 async function pushOptDefaults() {
   const o = optSnapshot();
@@ -399,12 +410,13 @@ async function loadConfig() {
     S.hiddenX = Array.isArray(j.hiddenX) ? j.hiddenX : [];
     if (j.logo && typeof j.logo === 'object') S.logos = j.logo;
     if (j.courtLogo && typeof j.courtLogo === 'object') S.court = { ...S.court, ...j.courtLogo };
+    S.hiddenG = Array.isArray(j.hiddenG) ? j.hiddenG : ['livebox'];
     S.optDefaults = j.optDefaults && typeof j.optDefaults === 'object' ? j.optDefaults : {};
     S.boxStyle = j.boxStyle && typeof j.boxStyle === 'object' ? j.boxStyle : {};
     S.isAdmin = j.admin === true; setServer(true);
     if (key && !S.isAdmin) { ls.set('nbia.live.admin', ''); $('adminInfo').textContent = 'Az admin kulcs hibás, ezért a megjelenés nem állítható.'; } else $('adminInfo').textContent = '';
   } catch { S.isAdmin = false; setServer(false); } // old server / offline: no look controls (the overlay keeps its look)
-  $('defaultsBox').hidden = !S.isAdmin; renderDefaults();
+  $('defaultsBox').hidden = !S.isAdmin; renderDefaults(); onAirHtml(); // the columns follow the owner's list of visible graphics
   loadVersion();
 }
 /** Which code the central computer runs (everybody sees it); the owner (admin link) also sees whether a newer one exists and gets the "Frissítés most" button. */
@@ -580,6 +592,7 @@ $('defaults').addEventListener('input', e => { if (e.target.id === 'courtOpacity
 $('defaults').addEventListener('change', e => {
   if (e.target.id === 'defaultLook') return setLook(e.target.value);
   if (e.target.id === 'defaultBg') return setBackground(e.target.value);
+  if (e.target.classList?.contains('gVis')) { const hidden = [...document.querySelectorAll('#defaults .gVis')].filter(c => !c.checked).map(c => c.value); return setHiddenG(hidden); }
   if (e.target.id === 'courtOn') return setCourtLogo({ on: e.target.checked });
   if (e.target.id === 'courtWhite') return setCourtLogo({ white: e.target.checked });
   if (e.target.id === 'courtOpacity') return setCourtLogo({ opacity: Number(e.target.value) });

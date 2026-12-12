@@ -3221,6 +3221,24 @@ try {
     await dctx.close();
   });
 
+  await check('The owner hides a graphic (Pálya) from the commentators\' page; the admin link still sees all; the box score stays hidden by default (owner 2026-12-12)', async () => {
+    const hctx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } }));
+    const cfg = () => hctx.request.get(`${URL}/live-config`).then(r => r.json());
+    assert.deepEqual((await cfg()).hiddenG, ['livebox']);
+    assert.equal((await hctx.request.post(`${URL}/live-config`, { data: { hiddenG: [] } })).status(), 403, 'a commentator cannot change it');
+    const cctx2 = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } })), cp = await cctx2.newPage(); await cp.goto(`${URL}/graphics/live.html`); await cp.waitForSelector('.onairBtn[data-g="livecourt"]', { state: 'attached' });
+    await cp.waitForFunction(() => !document.querySelector('.onairBtn[data-g="livebox"]'), null, { timeout: 15000 });
+    const ap = await hctx.newPage(); await ap.goto(`${URL}/graphics/live.html?admin=e2e-admin-key`); await ap.waitForSelector('.gVis[value="livecourt"]', { state: 'attached' });
+    assert.equal(await ap.isChecked('.gVis[value="livecourt"]'), true); assert.equal(await ap.isChecked('.gVis[value="livebox"]'), false);
+    await ap.uncheck('.gVis[value="livecourt"]');
+    for (let i = 0; i < 40 && !(await cfg()).hiddenG.includes('livecourt'); i++) await new Promise(r => setTimeout(r, 250));
+    assert.ok(await ap.locator('.onairBtn[data-g="livecourt"]').count() === 1, 'the admin still sees it');
+    const cp2 = await cctx2.newPage(); await cp2.goto(`${URL}/graphics/live.html`); await cp2.waitForSelector('.onairBtn[data-g="liveteam"]', { state: 'attached' });
+    await cp2.waitForFunction(() => !document.querySelector('.onairBtn[data-g="livecourt"]'), null, { timeout: 15000 }); // hidden from the commentators once the page has read the owner's list
+    await ap.check('.gVis[value="livecourt"]'); for (let i = 0; i < 40 && (await cfg()).hiddenG.includes('livecourt'); i++) await new Promise(r => setTimeout(r, 250));
+    await hctx.close(); await cctx2.close();
+  });
+
 } finally {
   await browser.close();
   server.kill();
