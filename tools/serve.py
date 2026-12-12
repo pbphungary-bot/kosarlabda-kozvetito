@@ -61,6 +61,12 @@ def clean_logos(v):
     if isinstance(v, dict) and any(k in v for k in ('on', 'kind', 'x', 'y', 'w')): v = {g: v for g in LOGO_GRAPHICS}
     v = v if isinstance(v, dict) else {}
     return {g: clean_logo(v.get(g)) for g in LOGO_GRAPHICS}
+# The owner's defaults for the per-game look options of every graphic (owner 2026-12-12): a game that never had a choice starts from these, a commentator may change them for that game only. Same flat keys as the builder's state; only whitelisted keys, JSON values, small.
+OPT_KEYS = ('scoreMode', 'startTeam', 'courtMode', 'courtScale', 'courtLogos', 'courtFit', 'startOutlineOn', 'startOutlineSize', 'startOutlineColor', 'courtOutlineOn', 'courtOutlineSize', 'courtOutlineColor', 'startPhotoScale', 'startPtsScale', 'startPoints', 'leaderColors', 'leaderOutlineOn', 'leaderOutlineSize', 'statOutlineOn', 'statOutlineSize', 'statOutlineColor', 'leaderShadowOn', 'leaderShadowSize', 'leaderTextShadow', 'leaderRound')
+def clean_opt_defaults(v):
+    if not isinstance(v, dict): return {}
+    out = {k: v[k] for k in OPT_KEYS if k in v and isinstance(v[k], (bool, int, float, str, dict, list)) and len(json.dumps(v[k])) <= 1500}
+    return out if len(json.dumps(out)) <= 8000 else {}
 COURT_LOGO0 = {'on': False, 'opacity': 60, 'white': False}  # the Tippmix logo inside the centre circle of the court on every live graphic (owner 2026-12-12): ONE global option, opacity in percent, optionally the whole circle white
 def clean_court_logo(v):
     v = v if isinstance(v, dict) else {}
@@ -70,11 +76,11 @@ BOX_KEYS = ('on', 'off', 'shadow', 'head', 'line')  # the owner's colours of the
 def clean_box_style(v):
     v = v if isinstance(v, dict) else {}
     return {k: (v[k].lower() if isinstance(v.get(k), str) and re.fullmatch(r'#[0-9a-fA-F]{6}', v[k]) else '') for k in BOX_KEYS}
-_config = {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': clean_logos(None), 'boxStyle': clean_box_style(None), 'courtLogo': dict(COURT_LOGO0)}  # hiddenX: advanced-stat rows the owner switched off for everybody (owner 2026-12-02)
+_config = {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': clean_logos(None), 'boxStyle': clean_box_style(None), 'courtLogo': dict(COURT_LOGO0), 'optDefaults': {}}  # hiddenX: advanced-stat rows the owner switched off for everybody (owner 2026-12-02)
 _clock = threading.Lock()
 try:
     _c = json.load(open(CONFIG_FILE, encoding='utf-8'))
-    _config = {'look': _c['look'] if _c.get('look') in LOOKS else 'outline', 'rev': int(_c.get('rev', 0)), 'defaults': clean_defaults(_c.get('defaults')), 'background': _c['background'] if _c.get('background') in BACKGROUNDS else 'color', 'hiddenX': clean_keys(_c.get('hiddenX')), 'logo': clean_logos(_c.get('logo')), 'boxStyle': clean_box_style(_c.get('boxStyle')), 'courtLogo': clean_court_logo(_c.get('courtLogo'))}
+    _config = {'look': _c['look'] if _c.get('look') in LOOKS else 'outline', 'rev': int(_c.get('rev', 0)), 'defaults': clean_defaults(_c.get('defaults')), 'background': _c['background'] if _c.get('background') in BACKGROUNDS else 'color', 'hiddenX': clean_keys(_c.get('hiddenX')), 'logo': clean_logos(_c.get('logo')), 'boxStyle': clean_box_style(_c.get('boxStyle')), 'courtLogo': clean_court_logo(_c.get('courtLogo')), 'optDefaults': clean_opt_defaults(_c.get('optDefaults'))}
 except Exception: pass
 
 def is_admin(key):
@@ -128,6 +134,14 @@ def set_court_logo(patch):
     with _clock:
         new = clean_court_logo({**_config['courtLogo'], **patch})
         if new != _config['courtLogo']: _config['courtLogo'] = new; _config['rev'] += 1; _save_config()
+        return dict(_config)
+
+def set_opt_defaults(v):
+    """Replaces the owner's option defaults (the builder sends the complete set). Returns the new config, or None when the value is not an object."""
+    if not isinstance(v, dict): return None
+    with _clock:
+        new = clean_opt_defaults(v)
+        if new != _config['optDefaults']: _config['optDefaults'] = new; _config['rev'] += 1; _save_config()
         return dict(_config)
 
 def set_box_style(patch):
@@ -370,7 +384,7 @@ class H(http.server.SimpleHTTPRequestHandler):
             body = json.loads(self.rfile.read(n).decode('utf-8'))
             if not isinstance(body, dict): return self._reply(400, b'bad json')
         except Exception: return self._reply(400, b'bad json')
-        if not any(k in body for k in ('look', 'defaults', 'background', 'hiddenX', 'logo', 'boxStyle', 'courtLogo')): return self._reply(400, b'nothing to set')
+        if not any(k in body for k in ('look', 'defaults', 'background', 'hiddenX', 'logo', 'boxStyle', 'courtLogo', 'optDefaults')): return self._reply(400, b'nothing to set')
         cfg = None
         if 'look' in body:
             cfg = set_look(body['look'])
@@ -384,6 +398,9 @@ class H(http.server.SimpleHTTPRequestHandler):
         if 'logo' in body:
             cfg = set_logo(body['logo'])
             if cfg is None: return self._reply(400, b'bad logo')
+        if 'optDefaults' in body:
+            cfg = set_opt_defaults(body['optDefaults'])
+            if cfg is None: return self._reply(400, b'bad optDefaults')
         if 'courtLogo' in body:
             cfg = set_court_logo(body['courtLogo'])
             if cfg is None: return self._reply(400, b'bad courtLogo')
