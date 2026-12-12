@@ -958,7 +958,7 @@ export function bindLiveBox(store, lg, game, sel = {}) {
     const W = liveBoxSize(0, 0).w, X = LB.x, cyT = LB.y + LB.pad + LB.title / 2, L = liveBoxLineLayout(n), ot = Math.max(0, n - 4);
     v.title = { text: '', visible: false, source: 'A negyedek eredménye lép a helyére' };
     const head = i => (i < 4 ? String(i + 1) : ot === 1 ? 'H' : `H${i - 3}`);
-    v['lsp.name'] = { text: '', visible: false }; v.lspT = { text: 'ÖSSZ', source: qsrc, geom: { x: L.tot } };
+    v['lsp.name'] = { text: '', visible: false }; v.lspT = { text: '', visible: false }; // no header over the total column (owner 2026-12-12)
     for (const [key, side, q, score] of [['h', 'home', qh, game.score.home], ['a', 'away', qa, game.score.away]]) {
       v[`ls${key}.name`] = { text: boxTeamName(lg, game, side), source: 'Csapatnév', geom: { x: L.name } };
       v[`ls${key}T`] = { text: String(score), source: `${src} – állás`, geom: { x: L.tot } };

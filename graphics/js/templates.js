@@ -1026,7 +1026,7 @@ export function liveBoxSize(nHome, nAway) {
 export const LNS = { nameW: 230, colW: 62, totW: 84, maxP: 6, rows: [13, 42, 70], sizes: [21, 27, 27], totSize: 31 };
 export function liveBoxLineLayout(n, cx = LB.x + liveBoxSize(0, 0).w / 2) {
   const W = LNS.nameW + n * LNS.colW + LNS.totW, x0 = cx - W / 2;
-  return { x0, name: x0, cols: Array.from({ length: n }, (_, i) => x0 + LNS.nameW + LNS.colW * (i + 0.5)), tot: x0 + LNS.nameW + n * LNS.colW + LNS.totW / 2 };
+  return { x0, name: x0, tot: x0 + LNS.nameW + LNS.totW / 2, cols: Array.from({ length: n }, (_, i) => x0 + LNS.nameW + LNS.totW + LNS.colW * (i + 0.5)) }; // name | total | the periods (owner 2026-12-12: the score right behind the team name)
 }
 function lineScoreEls(cx, top, txt, C, SH) {
   const L = liveBoxLineLayout(4, cx), els = [], rowY = (r, size) => top + LNS.rows[r] + 0.3715 * size, base = { group: 'Fejléc', defaultText: '', fixed: true };
@@ -1046,7 +1046,7 @@ function liveBoxTpl(id, league, nHome = 12, nAway = 12, opts = {}) {
     { id: 'mark', type: 'image', label: 'Hunbasket jel', group: 'Fejléc', box: [x + w / 2 - 205, y + LB.pad + LB.title / 2, 64, 64], fit: 'contain', opacity: op, fixedSrc: true },
     txt(86, { id: 'title', label: 'Cím', group: 'Fejléc', x: x + w / 2, y: y + LB.pad + LB.title / 2 + 0.3715 * 86, defaultText: 'STATISZTIKA', fixed: true, outline: ol(3.5, SH, 1) }),
     { id: 'pbp', type: 'image', label: 'Play by Play logó', group: 'Fejléc', box: [x + w / 2 + 173 + 62, y + LB.pad + LB.title / 2, 125, 58], fit: 'contain', opacity: op, fixedSrc: true },
-    // the quarter-by-quarter scores in the place of the STATISZTIKA line, as a conventional line score (owner 2026-12-12): a header row 1 2 3 4 (H = overtime) | total, then one row per team; the binder fills it and sets the x positions for the real number of periods
+    // the quarter-by-quarter scores in the place of the STATISZTIKA line, as a conventional line score (owner 2026-12-12): a header row 1 2 3 4 (H = overtime), then one row per team: name, the total, the points of each period; the binder fills it and sets the x positions for the real number of periods
     ...lineScoreEls(x + w / 2, y + LB.pad, txt, C, SH)];
   const colX = []; { let cx = x + LB.pad; for (const c of LB_COLS) { colX.push(cx); cx += c.w; } }
   let cy = y + LB.pad + LB.title;
