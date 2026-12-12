@@ -999,7 +999,7 @@ export function liveBoxSize(nHome, nAway) {
   const row = Math.floor(((LB.H - fixed) / n) * 10) / 10, w = LB.pad * 2 + LB_COLS.reduce((a, c) => a + c.w, 0);
   return { w, h: LB.H, row, fs: Math.round(Math.min(LB.maxFs, row * 0.78) * 10) / 10 };
 }
-function liveBoxTpl(id, league, nHome = 12, nAway = 12) {
+function liveBoxTpl(id, league, nHome = 12, nAway = 12, tabNames = null) {
   nHome = Math.min(LB_MAX_ROWS, Math.max(0, nHome)); nAway = Math.min(LB_MAX_ROWS, Math.max(0, nAway));
   const { w, h, row, fs } = liveBoxSize(nHome, nAway), { x, y } = LB, op = 0.9882, C = LB_COLORS;
   const txt = (size, extra) => ({ type: 'text', size, tracking: 15, color: C.on, opacity: op, adjust: true, outline: ol(2.5, '#000000', 1), align: 'center', ...extra });
@@ -1010,9 +1010,11 @@ function liveBoxTpl(id, league, nHome = 12, nAway = 12) {
   let cy = y + LB.pad + LB.title;
   for (const [side, tag, n, g0] of [['home', 'h', nHome, 'Hazai'], ['away', 'a', nAway, 'Vendég']]) {
     const bw = w - LB.pad * 2;
-    els.push({ id: `${tag}.bar`, type: 'framed', label: `${g0} – csapatsáv`, group: g0, box: [x + LB.pad + bw / 2, cy + LB.teamHead / 2, bw, LB.teamHead - 4], fill: 'rgba(0,0,0,0.42)', stroke: '#888888', sw: 2.5, r: 8, opacity: op }, // dark strip, thin line in the club's colour (owner 2026-12-12: not fully coloured)
-      { id: `${tag}.logo`, type: 'image', label: `${g0} – logó`, group: g0, box: [x + LB.pad + 8 + (LB.teamHead - 6) / 2, cy + LB.teamHead / 2, LB.teamHead - 6, LB.teamHead - 6], fit: 'contain', opacity: op, logoOutline: true, maxOutline: 2 },
-      txt(32, { id: `${tag}.team`, label: `${g0} – csapatnév`, group: g0, x: x + LB.pad + 16 + LB.teamHead, y: cy + LB.teamHead / 2 + 0.3715 * 32 - 2, align: 'left', maxWidth: bw - 40 - LB.teamHead, minScale: 0.5 }));
+    // the team is a small TAB like a browser tab (owner 2026-12-12: not a full strip): logo + name on a dark tab with a line in the club colour, sitting on the table's top-left; its width follows the name
+    const tabW = Math.min(bw - 20, Math.round(10 + (LB.teamHead - 6) + 10 + (tabNames?.[side] ?? 16) * 0.43 * 32 + 22)), tabH = LB.teamHead - 4;
+    els.push({ id: `${tag}.bar`, type: 'framed', label: `${g0} – csapat-fül`, group: g0, box: [x + LB.pad + tabW / 2, cy + LB.teamHead / 2 + 2, tabW, tabH], fill: 'rgba(0,0,0,0.5)', stroke: '#888888', sw: 2.5, r: 11, opacity: op },
+      { id: `${tag}.logo`, type: 'image', label: `${g0} – logó`, group: g0, box: [x + LB.pad + 10 + (LB.teamHead - 8) / 2, cy + LB.teamHead / 2 + 2, LB.teamHead - 8, LB.teamHead - 8], fit: 'contain', opacity: op, logoOutline: true, maxOutline: 2 },
+      txt(32, { id: `${tag}.team`, label: `${g0} – csapatnév`, group: g0, x: x + LB.pad + 18 + LB.teamHead - 8, y: cy + LB.teamHead / 2 + 2 + 0.3715 * 32 - 1, align: 'left', maxWidth: tabW - 30 - LB.teamHead, minScale: 0.5 }));
     cy += LB.teamHead;
     LB_COLS.forEach((c, i) => els.push(txt(fs, { id: `${tag}.hd.${c.k}`, label: `${g0} – ${c.label}`, group: `${g0} – fejléc`, x: c.left ? colX[i] + 4 : colX[i] + c.w / 2, y: cy + LB.colHead / 2 + 0.3715 * fs, align: c.left ? 'left' : 'center', color: C.head, defaultText: c.label, fixed: true, outline: ol(2, '#000000', 1) })));
     cy += LB.colHead;
@@ -1028,7 +1030,7 @@ function liveBoxTpl(id, league, nHome = 12, nAway = 12) {
   t.inner = { box: [x + 7, y + 7, x + w - 7, y + h - 7], r: 21 };
   return t;
 }
-export const liveBoxTemplate = (league, nHome, nAway) => liveBoxTpl(`livebox-${league}`, league, nHome, nAway);
+export const liveBoxTemplate = (league, nHome, nAway, tabNames) => liveBoxTpl(`livebox-${league}`, league, nHome, nAway, tabNames); // tabNames: {home, away} = the number of letters of the team names (the tab's width)
 
 // ───────────────────────── Vezetőedző nyilatkozata (coach interview) ─────────────────────────
 // Geometry and type of the owner's prototype "Hegedűs ITW BEAC előtt - 0924.psd" (women); the men's graphic has the same layout with the men's outline colour.

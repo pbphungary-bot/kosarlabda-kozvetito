@@ -943,6 +943,12 @@ export function boxName(store, lg, teamId, p) {
   if (!init) return sur;
   return r && isForeign(r) ? `${init}. ${sur}` : `${sur} ${init}.`;
 }
+/** The team name shown on a team's tab (official club name in capitals) – shared by the binder and by the template, which sizes the tab to it. */
+export function boxTeamName(lg, game, side) {
+  const t = game.teams[side], teamId = clubIdStrict(lg, t.short) || clubIdStrict(lg, t.name) || null;
+  return (teamId ? (club(lg, teamId).name || t.name) : t.name).toLocaleUpperCase('hu');
+}
+export const boxTabNames = (store, lg, game) => ({ home: boxTeamName(lg, game, 'home').length, away: boxTeamName(lg, game, 'away').length });
 export function bindLiveBox(store, lg, game, sel = {}) {
   const v = { mark: { src: 'partner/hunbasket-mark', source: 'Hunbasket jel (a saját fájl)' } }, src = LIVE_SRC + (sel.fetchedAt ? ` – frissítve: ${sel.fetchedAt}` : '');
   if (!game) return v;
@@ -951,7 +957,7 @@ export function bindLiveBox(store, lg, game, sel = {}) {
     const teamId = clubIdStrict(lg, game.teams[side].short) || clubIdStrict(lg, game.teams[side].name) || null, t = game.teams[side], col = t.color || '#444444';
     v[`${tag}.bar`] = { stroke: luminance(col) < 0.12 ? '#9a9a9a' : col, source: 'A csapat színe a hírcsatornából (vékony vonal)' };
     v[`${tag}.logo`] = teamId ? logo(lg, teamId) : { src: '', visible: false, source: 'A klub logója nem található' };
-    v[`${tag}.team`] = { text: (teamId ? (club(lg, teamId).name || t.name) : t.name).toLocaleUpperCase('hu'), source: 'Csapatnév' };
+    v[`${tag}.team`] = { text: boxTeamName(lg, game, side), source: 'Csapatnév' };
     const list = boxPlayers(game, side);
     list.forEach((p, r) => {
       const s = p.stat, c = p.onCourt ? cOn : cOff, F = (k, text) => { v[`${tag}${r}.${k}`] = { text: String(text), color: c, source: `${src}${p.onCourt ? ' – a pályán van' : ''}` }; };
