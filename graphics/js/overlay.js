@@ -6,7 +6,7 @@ import { loadFonts, render, logoOutlines } from './engine.js';
 import { CLUBS, clubIdStrict } from './clubs.js';
 import { parseGame, decodeFeed, feedProblem, applyOfficialNames, needsOfficialNames, nextAutoPlayer } from './live.js';
 import { templateById, LIVE_BUILDERS, LIVE_TEAM_BUILDERS, LIVE_LEADER_BUILDERS, liveKeys, liveTeamKeys, liveCorner, bugSizeOf, liveXTpl, liveStartTemplate, liveCourtTemplate, courtNameSize, courtFitPlace, liveScoreTemplate, liveBoxTemplate } from './templates.js';
-import { bindLiveStat, bindLiveTeam, bindLiveLeaders, bindLiveX, bindLiveStart, bindLiveCourt, courtLongestName, bindLiveScore, startPoints, bindLiveBox, boxPlayers, boxTabNames } from './binders.js';
+import { bindLiveStat, bindLiveTeam, bindLiveLeaders, bindLiveX, bindLiveStart, bindLiveCourt, courtLongestName, bindLiveScore, startPoints, bindLiveBox, boxPlayers, normHex } from './binders.js';
 import { X_STATS, xVisibleKeys, xGameFor } from './statbuilt.js';
 import { parseOverlay, normOnAir, withDefaults } from './overlay-params.js';
 import { imageUrl } from './image-urls.js';
@@ -20,6 +20,7 @@ let lastKeys = ''; // test hook: the ticked team-comparison rows of the last pic
 let xGame = undefined, xGames = null, xMatches = null; // advanced stats: the FullField game of this link (undefined = not looked up yet, null = not listed)
 let globalHidden = []; // advanced-stat rows the owner switched off for everybody (server /live-config hiddenX)
 let globalLogo = { on: false }; // the owner's partner logo on every live graphic (server /live-config logo: on, kind 'tippmix' | 'trio', x / y = middle, w = width in px; only the admin key sets it)
+let globalBox = {}; // Statisztika colours (server /live-config boxStyle: on, off, shadow, head, line)
 let globalBg = 'color'; // the owner's global court background ('color' | 'bw', server /live-config)
 let globalLook = null, globalDefaults = {}, // the owner's default ticks (server /live-config): used for every tick list a game has none of
    drawnKey = '', drawCount = 0, store = null, outlines = {}, photoIds = new Set(), lastText = null, dirty = false, status = 'indul…', officialNames = null, namesTried = 0;
@@ -52,7 +53,7 @@ async function ensureImages(t, values) {
 /** The template for this link: the ticked statistics decide its geometry, as in the studio. */
 function buildTemplate(game) {
   if (onAir.graphic === 'livestart') { const h0 = game.teams.home, id0 = clubIdStrict(P.league, h0.short) || clubIdStrict(P.league, h0.name); startSize = id0 ? bugSizeOf(P.league, id0) : 'large'; return liveStartTemplate(P.league, startSize, startPoints(game, withDefaults(onAir.live, globalDefaults))); } // Kezdő 5: placed like the player insert (the host club decides the score bug)
-  if (onAir.graphic === 'livebox') return liveBoxTemplate(P.league, boxPlayers(game, 'home').length, boxPlayers(game, 'away').length, boxTabNames(store, P.league, game)); // the full box score: the row counts decide the height
+  if (onAir.graphic === 'livebox') return liveBoxTemplate(P.league, boxPlayers(game, 'home').length, boxPlayers(game, 'away').length, { shadow: normHex(globalBox.shadow) || undefined, head: normHex(globalBox.head) || undefined }); // the full box score: the row counts decide the height
   if (onAir.graphic === 'livescore') return liveScoreTemplate(P.league, { mode: onAir.live.scoreMode }); // the small score bug's place (no clock)
   if (onAir.graphic === 'livecourt') { const o = onAir.live; return liveCourtTemplate(P.league, { mode: o.courtMode, scale: o.courtScale, logos: o.courtLogos, nameSize: courtNameSize(courtLongestName(store, P.league, game, o), o.courtScale?.name) }); }
   const t = templateById(`${onAir.graphic}-${P.league}`), L = withDefaults(onAir.live, globalDefaults);
@@ -69,7 +70,7 @@ function bind(game) {
     ({ state: autoState, waiting: autoWaiting } = nextAutoPlayer(autoState, game.lastScore, Date.now()));
     if (autoState) { sel.player = autoState.code; sel.side = autoState.side; }
   } else { autoState = null; autoWaiting = false; }
-  if (onAir.graphic === 'livebox') return bindLiveBox(store, lg, game, sel);
+  if (onAir.graphic === 'livebox') return bindLiveBox(store, lg, game, { ...sel, boxOn: globalBox.on, boxOff: globalBox.off, boxLine: globalBox.line });
   if (onAir.graphic === 'livescore') return bindLiveScore(store, lg, game, sel);
   if (onAir.graphic === 'livecourt') return bindLiveCourt(store, lg, game, sel, photoIds);
   if (onAir.graphic === 'livestart') return bindLiveStart(store, lg, game, sel, photoIds, startSize);
@@ -139,7 +140,8 @@ async function pollConfig() {
   const d = j.defaults && typeof j.defaults === 'object' ? j.defaults : {}, dKey = JSON.stringify(d);
   const bg = j.background === 'bw' ? 'bw' : 'color', hid = Array.isArray(j.hiddenX) ? j.hiddenX : [];
   const logo = j.logo && typeof j.logo === 'object' ? j.logo : { on: false };
-  if ((typeof j.look === 'string' && j.look !== globalLook) || dKey !== JSON.stringify(globalDefaults) || bg !== globalBg || JSON.stringify(hid) !== JSON.stringify(globalHidden) || JSON.stringify(logo) !== JSON.stringify(globalLogo)) { if (typeof j.look === 'string') globalLook = j.look; globalDefaults = d; globalBg = bg; globalHidden = hid; globalLogo = logo; dirty = true; if (onAir.graphic !== 'off') await pollFeed(); }
+  const bx = j.boxStyle && typeof j.boxStyle === 'object' ? j.boxStyle : {};
+  if ((typeof j.look === 'string' && j.look !== globalLook) || dKey !== JSON.stringify(globalDefaults) || bg !== globalBg || JSON.stringify(hid) !== JSON.stringify(globalHidden) || JSON.stringify(logo) !== JSON.stringify(globalLogo) || JSON.stringify(bx) !== JSON.stringify(globalBox)) { globalBox = bx; if (typeof j.look === 'string') globalLook = j.look; globalDefaults = d; globalBg = bg; globalHidden = hid; globalLogo = logo; dirty = true; if (onAir.graphic !== 'off') await pollFeed(); }
 }
 /** Advanced stats (statbuilt): the server relays and caches the game's JSON (/stat, at most one upstream request per 10 s); the same redraw rules as the feed. */
 async function pollStat() {
