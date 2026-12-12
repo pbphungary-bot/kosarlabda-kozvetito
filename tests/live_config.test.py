@@ -4,7 +4,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 KEY, ADMIN = 'access-key', 'owner-admin-key'
-LOGO0 = {'on': False, 'kind': 'tippmix', 'x': 1740, 'y': 70, 'w': 260}
+LOGO1 = {'on': False, 'kind': 'tippmix', 'x': 1740, 'y': 70, 'w': 260}
+GR = ('livestat', 'liveteam', 'liveleaders', 'livex', 'livestart', 'livecourt', 'livescore', 'livebox')
+LOGO0 = {g: dict(LOGO1) for g in GR}
 BOX0 = {'on': '', 'off': '', 'shadow': '', 'head': '', 'line': ''}
 
 
@@ -129,21 +131,33 @@ class LauncherKey(unittest.TestCase):
 class LogoSetting(LiveConfig):
     def test_logo_is_off_by_default_and_only_the_admin_key_sets_it(self):
         self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['logo'], LOGO0)
-        body = {'logo': {'on': True, 'kind': 'trio', 'x': 960, 'y': 1000, 'w': 480}}
+        body = {'logo': {'graphic': 'livestat', 'on': True, 'kind': 'trio', 'x': 960, 'y': 1000, 'w': 480}}
         self.assertEqual(call(self.s.port, f'?token={KEY}', body)[0], 403, 'no admin key: a commentator cannot set it')
         self.assertEqual(call(self.s.port, f'?token={KEY}&admin=wrong', body)[0], 403)
         self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['logo'], LOGO0, 'nothing changed')
         st, cfg = call(self.s.port, f'?token={KEY}&admin={ADMIN}', body)
-        self.assertEqual((st, cfg['logo'], cfg['rev']), (200, body['logo'], 1))
-        self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['logo'], body['logo'], 'everybody reads it')
+        self.assertEqual((st, cfg['rev']), (200, 1))
+        want = {**LOGO0, 'livestat': {'on': True, 'kind': 'trio', 'x': 960, 'y': 1000, 'w': 480}}
+        self.assertEqual(cfg['logo'], want, 'only that graphic has the logo, every other one stays as it was')
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['logo'], want, 'everybody reads it')
     def test_logo_fields_are_validated_merged_and_survive_a_restart(self):
         adm = f'?token={KEY}&admin={ADMIN}'
         self.assertEqual(call(self.s.port, adm, {'logo': 'x'})[0], 400)
-        cfg = call(self.s.port, adm, {'logo': {'on': True, 'kind': 'nope', 'x': 99999, 'w': 5}})[1]['logo']
-        self.assertEqual(cfg, {**LOGO0, 'on': True}, 'unknown kind / out-of-range numbers fall back to the defaults')
-        self.assertEqual(call(self.s.port, adm, {'logo': {'x': 300}})[1]['logo'], {**LOGO0, 'on': True, 'x': 300}, 'only the given fields change')
+        self.assertEqual(call(self.s.port, adm, {'logo': {'on': True}})[0], 400, 'a graphic is needed')
+        self.assertEqual(call(self.s.port, adm, {'logo': {'graphic': 'nope', 'on': True}})[0], 400)
+        cfg = call(self.s.port, adm, {'logo': {'graphic': 'liveteam', 'on': True, 'kind': 'nope', 'x': 99999, 'w': 5}})[1]['logo']
+        self.assertEqual(cfg['liveteam'], {**LOGO1, 'on': True}, 'unknown kind / out-of-range numbers fall back to the defaults')
+        self.assertEqual(call(self.s.port, adm, {'logo': {'graphic': 'liveteam', 'x': 300}})[1]['logo']['liveteam'], {**LOGO1, 'on': True, 'x': 300}, 'only the given fields change')
+        self.assertEqual(call(self.s.port, adm, {'logo': {'graphic': 'livebox', 'on': True}})[1]['logo']['liveteam']['x'], 300, 'another graphic does not touch it')
         self.s.stop(); self.s = Server(self.cfg)
-        self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['logo'], {**LOGO0, 'on': True, 'x': 300})
+        got = call(self.s.port, f'?token={KEY}')[1]['logo']
+        self.assertEqual((got['liveteam'], got['livebox']['on'], got['livestat']['on']), ({**LOGO1, 'on': True, 'x': 300}, True, False))
+    def test_an_old_single_logo_setting_is_copied_to_every_graphic(self):
+        self.s.stop()
+        json.dump({'look': 'outline', 'rev': 3, 'logo': {'on': True, 'kind': 'trio', 'x': 100, 'y': 200, 'w': 300}}, open(self.cfg, 'w'))
+        self.s = Server(self.cfg)
+        got = call(self.s.port, f'?token={KEY}')[1]['logo']
+        self.assertEqual(got, {g: {'on': True, 'kind': 'trio', 'x': 100, 'y': 200, 'w': 300} for g in GR})
 
     def test_box_style_is_admin_only_validated_merged_and_persistent(self):
         adm = f'?token={KEY}&admin={ADMIN}'
