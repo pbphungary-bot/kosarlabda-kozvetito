@@ -56,6 +56,9 @@ def clean_logo(v):
         x = v.get(k, LOGO0[k]); return int(x) if isinstance(x, (int, float)) and not isinstance(x, bool) and lo <= x <= hi else LOGO0[k]
     return {'on': v.get('on') is True, 'kind': v['kind'] if v.get('kind') in LOGO_KINDS else LOGO0['kind'], 'x': num('x', 0, 1920), 'y': num('y', 0, 1080), 'w': num('w', 40, 1200)}
 LOGO_GRAPHICS = ('livestat', 'liveteam', 'liveleaders', 'livex', 'livestart', 'livecourt', 'livescore', 'livebox')  # the live graphics; each has its OWN logo setting (owner 2026-12-12: "if I switch it on for one, it must not be on the others")
+HIDDEN_G0 = ['livebox']  # graphics hidden from the commentators' page (owner 2026-12-12: "Pálya can be hidden"; the box score stays the owner's until he opens it); the admin link always sees all
+def clean_hidden_g(v):
+    return [g for g in LOGO_GRAPHICS if isinstance(v, list) and g in v] if isinstance(v, list) else list(HIDDEN_G0)
 def clean_logos(v):
     """The logo settings per graphic. An old flat setting (one logo for all) is copied to every graphic once, so the picture on air does not change."""
     if isinstance(v, dict) and any(k in v for k in ('on', 'kind', 'x', 'y', 'w')): v = {g: v for g in LOGO_GRAPHICS}
@@ -76,11 +79,11 @@ BOX_KEYS = ('on', 'off', 'shadow', 'head', 'line')  # the owner's colours of the
 def clean_box_style(v):
     v = v if isinstance(v, dict) else {}
     return {k: (v[k].lower() if isinstance(v.get(k), str) and re.fullmatch(r'#[0-9a-fA-F]{6}', v[k]) else '') for k in BOX_KEYS}
-_config = {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': clean_logos(None), 'boxStyle': clean_box_style(None), 'courtLogo': dict(COURT_LOGO0), 'optDefaults': {}}  # hiddenX: advanced-stat rows the owner switched off for everybody (owner 2026-12-02)
+_config = {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': clean_logos(None), 'boxStyle': clean_box_style(None), 'courtLogo': dict(COURT_LOGO0), 'optDefaults': {}, 'hiddenG': list(HIDDEN_G0)}  # hiddenX: advanced-stat rows the owner switched off for everybody (owner 2026-12-02)
 _clock = threading.Lock()
 try:
     _c = json.load(open(CONFIG_FILE, encoding='utf-8'))
-    _config = {'look': _c['look'] if _c.get('look') in LOOKS else 'outline', 'rev': int(_c.get('rev', 0)), 'defaults': clean_defaults(_c.get('defaults')), 'background': _c['background'] if _c.get('background') in BACKGROUNDS else 'color', 'hiddenX': clean_keys(_c.get('hiddenX')), 'logo': clean_logos(_c.get('logo')), 'boxStyle': clean_box_style(_c.get('boxStyle')), 'courtLogo': clean_court_logo(_c.get('courtLogo')), 'optDefaults': clean_opt_defaults(_c.get('optDefaults'))}
+    _config = {'look': _c['look'] if _c.get('look') in LOOKS else 'outline', 'rev': int(_c.get('rev', 0)), 'defaults': clean_defaults(_c.get('defaults')), 'background': _c['background'] if _c.get('background') in BACKGROUNDS else 'color', 'hiddenX': clean_keys(_c.get('hiddenX')), 'logo': clean_logos(_c.get('logo')), 'boxStyle': clean_box_style(_c.get('boxStyle')), 'courtLogo': clean_court_logo(_c.get('courtLogo')), 'optDefaults': clean_opt_defaults(_c.get('optDefaults')), 'hiddenG': clean_hidden_g(_c.get('hiddenG'))}
 except Exception: pass
 
 def is_admin(key):
@@ -134,6 +137,14 @@ def set_court_logo(patch):
     with _clock:
         new = clean_court_logo({**_config['courtLogo'], **patch})
         if new != _config['courtLogo']: _config['courtLogo'] = new; _config['rev'] += 1; _save_config()
+        return dict(_config)
+
+def set_hidden_g(v):
+    """Replaces the list of graphics hidden from the commentators. Returns the new config, or None when the value is not a list."""
+    if not isinstance(v, list): return None
+    with _clock:
+        new = clean_hidden_g(v)
+        if new != _config['hiddenG']: _config['hiddenG'] = new; _config['rev'] += 1; _save_config()
         return dict(_config)
 
 def set_opt_defaults(v):
@@ -384,7 +395,7 @@ class H(http.server.SimpleHTTPRequestHandler):
             body = json.loads(self.rfile.read(n).decode('utf-8'))
             if not isinstance(body, dict): return self._reply(400, b'bad json')
         except Exception: return self._reply(400, b'bad json')
-        if not any(k in body for k in ('look', 'defaults', 'background', 'hiddenX', 'logo', 'boxStyle', 'courtLogo', 'optDefaults')): return self._reply(400, b'nothing to set')
+        if not any(k in body for k in ('look', 'defaults', 'background', 'hiddenX', 'logo', 'boxStyle', 'courtLogo', 'optDefaults', 'hiddenG')): return self._reply(400, b'nothing to set')
         cfg = None
         if 'look' in body:
             cfg = set_look(body['look'])
@@ -398,6 +409,9 @@ class H(http.server.SimpleHTTPRequestHandler):
         if 'logo' in body:
             cfg = set_logo(body['logo'])
             if cfg is None: return self._reply(400, b'bad logo')
+        if 'hiddenG' in body:
+            cfg = set_hidden_g(body['hiddenG'])
+            if cfg is None: return self._reply(400, b'bad hiddenG')
         if 'optDefaults' in body:
             cfg = set_opt_defaults(body['optDefaults'])
             if cfg is None: return self._reply(400, b'bad optDefaults')
