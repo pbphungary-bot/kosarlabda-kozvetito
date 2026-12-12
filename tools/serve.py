@@ -25,7 +25,7 @@ try: _state = json.load(open(STATE_FILE, encoding='utf-8'))
 except Exception: _state = {}
 
 # The ONE global look of the team comparison (owner 2026-11-30): commentators cannot change it, only the owner through the admin key.
-LOOKS = ('outline', 'fill', 'numbers', 'soft', 'clear')  # exactly TEAM_LOOKS of graphics/js/templates.js (a test keeps them equal)
+LOOKS = ('outline', 'fill', 'numbers', 'soft', 'clear', 'bars')  # exactly TEAM_LOOKS of graphics/js/templates.js (a test keeps them equal)
 CONFIG_FILE = os.environ.get('LIVE_CONFIG_FILE', '.live-config.json')
 ADMIN_KEY = os.environ.get('LIVE_ADMIN_KEY', '')  # from the private .live-server.json via the launcher; empty = nobody can change the look
 # The owner's default ticks (2026-12-02): what the owner last ticked in the admin builder is the starting point of EVERY game that has no ticks of its own yet (all graphics, all games);

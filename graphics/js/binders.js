@@ -8,7 +8,7 @@ import { startersOf, gameBegun, sidePoints } from './lineup.js';
 import { timeoutsLeft, teamFouls, periodText, teamCode, scoreMode } from './scoreboard.js';
 import { SB_COLORS, LB_COLORS, LB_MAX_ROWS } from './templates.js';
 import { miniTable } from './tiebreak.js';
-import { SOFT_FILL, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
+import { SOFT_FILL, liveBarsLayout, liveBarBox, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey } from './data.js';
 import { projectionCtx, resultsFromStore } from './projection.js';
 import { xVisibleKeys, xStat, xRow, xHeaderGame, xPeriodLabel, xTimeLabel } from './statbuilt.js';
@@ -1004,6 +1004,14 @@ export function liveCellStyle(look, better, side, TS) {
   const box = look === 'clear' ? { stroke: better === null ? 'rgba(255,255,255,0.55)' : better === side ? C.better : C.worse, source: 'Jelölés: a jobb érték zöld, a rosszabb piros körvonal; a doboz belseje üres (a háttér látszik)' } : look === 'soft' ? { stroke: better === null ? SOFT_FILL.tieStroke : better === side ? C.better : C.worse, fill: better === null ? SOFT_FILL.tie : better === side ? SOFT_FILL.better : SOFT_FILL.worse, source: 'Jelölés: a jobb érték halvány zöld, a rosszabb halvány piros, az egyenlő szürke doboz (számok: fekete, fehér körvonallal)' } : look === 'outline' ? { stroke: better === null ? 'rgba(255,255,255,0.55)' : better === side ? C.better : C.worse, source: 'Jelölés: a jobb érték zöld, a rosszabb piros körvonal' } : look === 'numbers' ? { source: 'Jelölés: a jobb érték zöld, a rosszabb piros szám (egyenlőnél fehér)' } : { fill, source: 'Jelölés: a jobb érték zöld, a rosszabb piros' };
   return { o, box };
 }
+/** The bars look (owner 2026-12-12): the real bar lengths and colours of one row (better = green, worse = red, equal = grey), through `geom`; ka / kb = the two compared numbers (the percentage for shot lines). */
+export function liveBarValues(v, L, i, better, ka, kb, o) {
+  for (const [side, id, mine, other] of [['home', `r${i}.h`, ka, kb], ['away', `r${i}.a`, kb, ka]]) {
+    const b = liveBarBox(L, i, side, mine, other), C = LIVE_TEAM_COLORS;
+    v[`${id}.box`] = { fill: better === null ? SOFT_FILL.tieStroke : better === side ? C.better : C.worse, geom: { box: b.box }, source: 'Sáv: a nagyobb érték a teljes hossz, a másik arányosan rövidebb; zöld = jobb, piros = rosszabb, szürke = egyenlő' };
+    v[id] = { ...v[id], ...o, color: '#ffffff', outline: { size: Math.round(1.2 * L.S * 100) / 100, color: '#000000', dx: 0, dy: 0 }, geom: { x: b.cx, maxWidth: Math.max(20, b.len - 14) } };
+  }
+}
 export function bindLiveTeam(store, lg, game, sel = {}) {
   const v = liveHeaderValues(store, lg, game, sel), when = sel.fetchedAt ? ` – frissítve: ${sel.fetchedAt}` : '', src = LIVE_SRC + when;
   if (!game) return v;
@@ -1029,6 +1037,7 @@ export function bindLiveTeam(store, lg, game, sel = {}) {
         v[id] = { ...o, text: main + (pc || ''), runs: [{ text: main }, ...(pc ? [{ text: pc, size: small, dy: -(big - small) * 0.3715 }] : [])], source: `${src} – ${d.label}${pc ? '' : ': nincs kísérlet, nincs százalék'}` };
       } else v[id] = { ...o, text: String(x), source: `${src} – ${d.label}` };
     }
+    if (teamLook(sel.teamLook) === 'bars') liveBarValues(v, liveBarsLayout(liveTeamKeys(sel.teamStats).length), i, better, ka ?? null, kb ?? null, {});
   });
   return v;
 }
@@ -1052,6 +1061,7 @@ export function bindLiveX(store, lg, x, sel = {}, names = {}) {
       if (c.pct) v[id] = { ...o, text: c.text + c.pct, runs: [{ text: c.text }, { text: c.pct, size: small, dy: -(big - small) * 0.3715 }], source: `${src} – ${d.title}` };
       else v[id] = { ...o, text: c.text, ...(c.missing ? { missing: true } : {}), source: c.missing ? `${src} – ${d.title}: a forrás nem ad értéket` : `${src} – ${d.title}` };
     }
+    if (look === 'bars') { const num = c => { const mm = /^(\d+):(\d{2})$/.exec(String(c.text)); if (mm && !c.missing) return +mm[1] * 60 + +mm[2]; const n = parseFloat(String(c.text).replace(',', '.').replace(/[^0-9.\-]/g, '')); return c.missing || !Number.isFinite(n) ? null : Math.abs(n); }; liveBarValues(v, liveBarsLayout(keys.length), i, better, num(r.h), num(r.a), {}); }
   });
   return v;
 }

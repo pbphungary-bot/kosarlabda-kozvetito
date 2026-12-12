@@ -731,15 +731,25 @@ function liveHeader(S, x, y, w, op, { scores = true, dark = false } = {}) { // d
   return els;
 }
 /** The look of the live team comparison: 'outline' is the default (owner 2026-11-27: "way much better"); 'fill' = the old white boxes with green / red fill, 'numbers' = an unapproved experiment. */
-export const TEAM_LOOKS = ['outline', 'fill', 'numbers', 'soft', 'clear']; // 'clear' (owner 2026-11-30, to try): no fill at all - the court / background shows through the boxes, only the coloured outline stays; white numbers with a black outline // 'soft' (owner 2026-11-29, an extra option, the old looks stay): soft light-tinted green / red / grey boxes with the outline, black numbers with a white outline
-export const TEAM_LOOK_LABELS = { outline: 'Sötét háttér, vastag zöld / piros körvonal', fill: 'Zöld / piros kitöltött doboz (régi)', numbers: 'Sötét háttér, zöld / piros számok (kipróbálás)', soft: 'Halvány zöld / piros / szürke doboz, fekete számok fehér körvonallal (új)', clear: 'Üres doboz: a háttér látszik, csak a körvonal színes, fehér számok fekete körvonallal (kipróbálás)' };
+export const TEAM_LOOKS = ['outline', 'fill', 'numbers', 'soft', 'clear', 'bars']; // 'clear' (owner 2026-11-30, to try): no fill at all - the court / background shows through the boxes, only the coloured outline stays; white numbers with a black outline // 'soft' (owner 2026-11-29, an extra option, the old looks stay): soft light-tinted green / red / grey boxes with the outline, black numbers with a white outline
+export const TEAM_LOOK_LABELS = { outline: 'Sötét háttér, vastag zöld / piros körvonal', fill: 'Zöld / piros kitöltött doboz (régi)', numbers: 'Sötét háttér, zöld / piros számok (kipróbálás)', soft: 'Halvány zöld / piros / szürke doboz, fekete számok fehér körvonallal (új)', clear: 'Üres doboz: a háttér látszik, csak a körvonal színes, fehér számok fekete körvonallal (kipróbálás)', bars: 'Oszlopok: a felirat két oldalán érték szerint hosszú sávok (kipróbálás)' };
 export const TEAM_LOOK_DEFAULT_KEY = 'nbia.live.defaultTeamLook'; // the look the operator marked as the default (this browser; the OBS overlay always gets the explicit look from the server)
 export const storedTeamLook = () => { try { const v = globalThis.localStorage?.getItem(TEAM_LOOK_DEFAULT_KEY); return TEAM_LOOKS.includes(v) ? v : null; } catch { return null; } };
 export const teamLook = look => (TEAM_LOOKS.includes(look) ? look : (storedTeamLook() || 'outline'));
 export const SOFT_FILL = { better: 'rgba(120,222,150,0.62)', worse: 'rgba(255,128,118,0.62)', tie: 'rgba(218,220,226,0.62)', tieStroke: '#9fa2aa' }; // the soft look: a light, see-through tint of the box's own colour (the category boxes keep the old dark box with grey text, owner 2026-11-29)
+/** The bars look (owner 2026-12-12, from a Statista chart): per row the label sits in the middle, the home bar grows to the left and the away bar to the right; the longer value gets the full bar, the other one is shorter in proportion (never below `min`). Shared by the template (default full bars) and the binder (the real lengths through `geom`). */
+export function liveBarsLayout(n) {
+  const S = ltScale(n), w = Math.round(LT.w * S), x = 60, y = 2, mid = x + w / 2, PAD = LT.pad * S, labW = 0.27 * w, side = (w - 2 * PAD - labW) / 2, ROW = ltRow(n) * S, HEAD = LT.head * S;
+  return { S, F: ltFont(n), x, y, w, mid, labW, side, min: 0.62 * side, homeEdge: mid - labW / 2, awayEdge: mid + labW / 2, row: i => { const by = y + HEAD + i * ROW + 7 * S, bh = ROW - 14 * S; return { by, bh, cy: by + bh / 2 }; } };
+}
+/** One bar: its length from the two compared numbers (the larger = full side), side 'home' grows left from the label, 'away' right; the box in the engine's [cx, cy, w, h] form. */
+export function liveBarBox(L, i, side, value, other) {
+  const { bh, cy } = L.row(i), big = Math.max(value ?? 0, other ?? 0), len = big > 0 && value != null ? Math.max(L.min, L.side * value / big) : L.min;
+  return { box: [side === 'home' ? L.homeEdge - len / 2 : L.awayEdge + len / 2, cy, len, bh], len, cx: side === 'home' ? L.homeEdge - len / 2 : L.awayEdge + len / 2 };
+}
 /** cat (the advanced-stats graphic, owner 2026-12-01): { keys, stats: [{ key, label }] } replaces the fixed live statistics; everything else (look, geometry, header) is the same code. */
 function liveTeamTpl(id, league, keysIn, lookIn, cat) {
-  const look = teamLook(lookIn), outline = look === 'outline', numbers = look === 'numbers', soft = look === 'soft', clear = look === 'clear', backed = outline || numbers, keys = cat ? cat.keys : liveTeamKeys(keysIn), { w, h, scale: S, font: F } = cat ? liveTeamSizeN(keys.length) : liveTeamSize(keys), ROW = ltRow(keys.length) * S, x = 60, y = 2, C = LIVE_TEAM_COLORS, op = 0.9882; // x / y: the same place as Csapatok összevetése (top-left, owner 2026-11-24)
+  const look = teamLook(lookIn), outline = look === 'outline', numbers = look === 'numbers', soft = look === 'soft', clear = look === 'clear', bars = look === 'bars', backed = outline || numbers, keys = cat ? cat.keys : liveTeamKeys(keysIn), { w, h, scale: S, font: F } = cat ? liveTeamSizeN(keys.length) : liveTeamSize(keys), ROW = ltRow(keys.length) * S, x = 60, y = 2, C = LIVE_TEAM_COLORS, op = 0.9882; // x / y: the same place as Csapatok összevetése (top-left, owner 2026-11-24)
   const u = v => v * S, W = u(LT.w), HEAD = u(LT.head), PAD = u(LT.pad), BOX = u(LT.box);
   const txt = (size, extra) => ({ type: 'text', size: u(size), tracking: 20, color: C.text, opacity: op, adjust: true, align: 'center', ...extra });
   // optional looks (experiments, owner 2026-11-26), both with a soft dark backing behind the numbers so they read on the court: 'outline' = the better / worse value gets a thick green / red OUTLINE (white numbers); 'numbers' = no outline, the numbers themselves are green / red (white when equal); the colours come from the binder
@@ -749,8 +759,19 @@ function liveTeamTpl(id, league, keysIn, lookIn, cat) {
   ];
   const mid = x + w / 2, midW = w - 2 * (PAD + BOX) - u(16);
   const lbW = label => Math.min(midW, u(30 * F * 0.4 * label.length + 24)), lbH = bh => Math.min(bh * 0.66, u(40)); // the label box hugs the text (about 0.4 x the type size per letter)
-  els.push(...liveHeader(S, x, y, w, op, { dark: backed || soft || clear }));
+  els.push(...liveHeader(S, x, y, w, op, { dark: backed || soft || clear || bars }));
   keys.forEach((k, i) => {
+    if (bars) { // two-sided bars around the label (the binder sets the real lengths); the default here is the full bar
+      const d = (cat ? cat.stats : LIVE_TEAM_STATS).find(q => q.key === k), BL = liveBarsLayout(keys.length), g = `${i + 1}. statisztika`, { by, bh, cy } = BL.row(i), vt = (idv, label, cx) => txt(40 * F, { id: idv, label, group: g, x: cx, y: cy + 0.3715 * u(40 * F), runs: true, color: C.text, outline: ol(u(1.25), '#000000', 1), maxWidth: BL.side - u(12), minScale: 0.5 });
+      els.push(
+        { id: `r${i}.h.box`, type: 'framed', label: `${d.label} – hazai sáv`, group: g, box: [BL.homeEdge - BL.side / 2, cy, BL.side, bh], fill: SOFT_FILL.tieStroke, sw: 0, r: u(5), opacity: op },
+        vt(`r${i}.h`, `${d.label} – hazai`, BL.homeEdge - BL.side / 2),
+        txt(30 * F, { id: `r${i}.label`, label: `${d.label} – felirat`, group: g, x: mid, y: cy + 0.3715 * u(30 * F), outline: ol(3, '#000000', 1), maxWidth: BL.labW - u(10), minScale: 0.5 }),
+        { id: `r${i}.a.box`, type: 'framed', label: `${d.label} – vendég sáv`, group: g, box: [BL.awayEdge + BL.side / 2, cy, BL.side, bh], fill: SOFT_FILL.tieStroke, sw: 0, r: u(5), opacity: op },
+        vt(`r${i}.a`, `${d.label} – vendég`, BL.awayEdge + BL.side / 2),
+      );
+      return;
+    }
     const d = (cat ? cat.stats : LIVE_TEAM_STATS).find(q => q.key === k), ry = y + HEAD + i * ROW, g = `${i + 1}. statisztika`, bh = ROW - u(14), by = ry + u(7), cy = by + bh / 2;
     const lx = x + PAD, rx = x + w - PAD - BOX;
     els.push(
@@ -765,7 +786,7 @@ function liveTeamTpl(id, league, keysIn, lookIn, cat) {
   const t = base(id, league, cat ? 'livex' : 'liveteam', cat ? 'Haladó statisztika (saját)' : 'Élő csapat-összevetés (saját)', cat ? 'Haladó statisztika' : 'Élő csapat-összevetés', { elements: els, background: null, reference: null, thumb: `templates/${id}/thumb.jpg` });
   t.panel = { box: [x, y, x + w, y + h], alpha: 0.965 };
   t.inner = { box: [x + 8, y + 8, x + w - 8, y + h - 8], r: 22 };
-  t.liveTeam = { keys, scale: S, look: outline ? 'outline' : numbers ? 'numbers' : soft ? 'soft' : clear ? 'clear' : 'fill' };
+  t.liveTeam = { keys, scale: S, look: outline ? 'outline' : numbers ? 'numbers' : soft ? 'soft' : clear ? 'clear' : bars ? 'bars' : 'fill' };
   return t;
 }
 // ───────────────────────── Élő három vezető (live three leaders) ─────────────────────────
