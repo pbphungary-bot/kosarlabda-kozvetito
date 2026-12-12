@@ -3169,6 +3169,18 @@ try {
     await xctx.close();
   });
 
+  await check('Three leaders: hex fields, text shadow colour / thickness and round photos are admin options (owner 2026-12-12)', async () => {
+    const lctx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } }));
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8'); await lctx.route(u => u.pathname === '/live', route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const open = async (url) => { const pg = await lctx.newPage(); await pg.goto(url); await pg.fill('#game', 'whun_135563'); await pg.dispatchEvent('#game', 'change'); await pg.waitForFunction(() => /90–48/.test(document.getElementById('gameInfo').textContent) && document.querySelector('.onairBtn[data-g="liveleaders"]:not([disabled])')); await pg.click('.onairBtn[data-g="liveleaders"]'); await pg.waitForSelector('.lColor'); return pg; };
+    const cp = await open(`${URL}/graphics/live.html`);
+    assert.equal(await cp.locator('.lColorHex, #lRound, #lTextShadow').count(), 0, 'a commentator has none of the new options');
+    const ap = await open(`${URL}/graphics/live.html?admin=e2e-admin-key`);
+    await ap.fill('.lColorHex[data-k="shadow"]', 'ff0000'); await ap.check('#lRound');
+    await ap.waitForFunction(async () => { const j = await (await fetch('../live-state?game=whun_135563', { cache: 'no-store' })).json(); return j.state.leaderRound === true && j.state.leaderColors?.shadow === '#ff0000'; }, null, { timeout: 15000 });
+    await lctx.close();
+  });
+
 } finally {
   await browser.close();
   server.kill();

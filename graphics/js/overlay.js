@@ -58,7 +58,7 @@ function buildTemplate(game) {
   if (onAir.graphic === 'livescore') return liveScoreTemplate(P.league, { mode: onAir.live.scoreMode }); // the small score bug's place (no clock)
   if (onAir.graphic === 'livecourt') { const o = onAir.live; return liveCourtTemplate(P.league, { mode: o.courtMode, scale: o.courtScale, logos: o.courtLogos, nameSize: courtNameSize(courtLongestName(store, P.league, game, o), o.courtScale?.name) }); }
   const t = templateById(`${onAir.graphic}-${P.league}`), L = withDefaults(onAir.live, globalDefaults);
-  if (onAir.graphic === 'liveleaders') return LIVE_LEADER_BUILDERS[t.id](liveKeys(L.leaderStats));
+  if (onAir.graphic === 'liveleaders') return LIVE_LEADER_BUILDERS[t.id](liveKeys(L.leaderStats), { round: L.leaderRound === true });
   if (onAir.graphic === 'liveteam') { lastKeys = liveTeamKeys(L.teamStats).join(); return LIVE_TEAM_BUILDERS[t.id](liveTeamKeys(L.teamStats), lookNow()); }
   const h = game.teams.home, homeId = clubIdStrict(P.league, h.short) || clubIdStrict(P.league, h.name); // which score bug the broadcast carries (the host club decides)
   return LIVE_BUILDERS[t.id](liveKeys(Array.isArray(L.stats) && L.stats.length ? L.stats : L.variant), liveCorner(L.corner), homeId ? bugSizeOf(P.league, homeId) : 'large');

@@ -799,8 +799,8 @@ export const liveLeaderSize = () => { const S = llScale(); return { w: Math.roun
 export const LIVE_LEADER_BUILDERS = {}; // template id → (keys) => template
 /** Weights of the stat boxes in a row: the made/attempted ones (with the percentage) need more room. */
 export const liveLeaderCells = keys => { const k = liveKeys(keys), wts = k.map(key => (LIVE_STATS.find(x => x.key === key)?.shoot ? 1.7 : 1)), sum = wts.reduce((a, b) => a + b, 0); return k.map((key, i) => ({ key, ...LIVE_STATS.find(x => x.key === key), w: wts[i] / sum })); };
-function liveLeaderTpl(id, league, keysIn) {
-  const cells = liveLeaderCells(keysIn), { w, h, scale: S } = liveLeaderSize(), x = 60, y = 2, C = LIVE_TEAM_COLORS, op = 0.9882, u = v => v * S;
+function liveLeaderTpl(id, league, keysIn, opts) {
+  const round = opts?.round === true, cells = liveLeaderCells(keysIn), { w, h, scale: S } = liveLeaderSize(), x = 60, y = 2, C = LIVE_TEAM_COLORS, op = 0.9882, u = v => v * S;
   const txt = (size, extra) => ({ type: 'text', size: u(size), tracking: 20, color: C.text, opacity: op, adjust: true, align: 'center', ...extra });
   const box = (idv, label, group, bx, by, bw, bh) => ({ id: idv, type: 'framed', label, group, box: [bx + bw / 2, by + bh / 2, bw, bh], texture: 'assets/court/court.png', stroke: BORDER[league], sw: u(2), r: u(6), opacity: op }); // PREVIEW: the court in every little stat box
   const midX = x + w / 2, yc = y + u(LL.head) / 2, tPx = u(LL.titleSize), pitch = 0.95 * tPx;
@@ -820,7 +820,9 @@ function liveLeaderTpl(id, league, keysIn) {
       const ry = y + u(LL.head) + i * u(LL.row), g = `${side === 'home' ? 'Hazai' : 'Vendég'} ${i + 1}. játékos`, p = `${tag}${i}`;
       const cl = x0 + u(LL.photo + 10);
       els.push(
-        { id: `${p}.photo`, type: 'image', label: `${g} – fotó`, group: g, box: [x0 + u(LL.photo) / 2, ry + u(LL.row) / 2, u(LL.photo), u(LL.row - 10)], fit: 'contain', anchor: 'bottom', clipInner: true, opacity: 1, outlineAlphaMin: 90 },
+        round // round photos (owner 2026-12-12, as on Kezdő 5 – pálya): the photo fills a circle
+          ? { id: `${p}.photo`, type: 'framed', label: `${g} – fotó (kör)`, group: g, box: [x0 + u(LL.photo) / 2, ry + u(LL.row) / 2, u(LL.photo), u(LL.photo)], fill: 'rgba(0,0,0,0.35)', fit: 'cover', sw: 0, r: u(LL.photo) / 2, opacity: 1 }
+          : { id: `${p}.photo`, type: 'image', label: `${g} – fotó`, group: g, box: [x0 + u(LL.photo) / 2, ry + u(LL.row) / 2, u(LL.photo), u(LL.row - 10)], fit: 'contain', anchor: 'bottom', clipInner: true, opacity: 1, outlineAlphaMin: 90 },
         txt(34, { id: `${p}.name`, label: `${g} – név`, group: g, x: cl + u(LL.content) / 2, y: ry + u(32), align: 'center', runs: true, outline: ol(3, '#000000', 1), maxWidth: u(LL.content), minScale: 0.5 }),
       );
       let cx0 = cl;
@@ -842,7 +844,7 @@ function liveLeaderTpl(id, league, keysIn) {
   return t;
 }
 function liveLeaderEntry(id, league) {
-  LIVE_LEADER_BUILDERS[id] = keys => liveLeaderTpl(id, league, keys);
+  LIVE_LEADER_BUILDERS[id] = (keys, opts) => liveLeaderTpl(id, league, keys, opts);
   return LIVE_LEADER_BUILDERS[id](null);
 }
 

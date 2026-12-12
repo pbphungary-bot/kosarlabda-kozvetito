@@ -269,7 +269,7 @@ test('live three leaders: the three best VAL of each team are chosen, VAL is onl
   assert.equal(bindLiveLeaders(store, 'women', g, { leaderShadowSize: 0 }, ids)['h0.photo'].shadow, null, 'size 0 = no shadow'); assert.equal(bindLiveLeaders(store, 'women', g, { leaderShadowSize: 999 }, ids)['h0.photo'].shadow.blur, 40, 'capped at 40'); assert.equal(leaderShadow(12).dy, 4); assert.equal(bindLiveLeaders(store, 'women', g, { leaderShadowOn: false }, ids)['h0.photo'].shadow, null, 'shadow can be switched off');
   assert.equal(v.logoH.outline, undefined, 'the logos keep their own outline logic');
   assert.equal(normHex('FF8800'), '#ff8800'); assert.equal(normHex('#f80'), '#ff8800'); assert.equal(normHex('red'), null); assert.equal(normHex(''), null);
-  assert.deepEqual(leaderColors({ name: '#123456' }), { name: '#123456', label: '#ffffff', value: '#ffffff', outline: '#ffffff' });
+  assert.deepEqual(leaderColors({ name: '#123456' }), { name: '#123456', label: '#ffffff', value: '#ffffff', outline: '#ffffff', shadow: '#000000' });
   for (const id of ['h0', 'h1', 'h2', 'a0', 'a1', 'a2']) for (const j of [0, 1, 2]) assert.equal(v[`${id}.c${j}.box`], undefined, 'plain boxes: no per-value colouring (the white box is the template default)');
   assert.equal(v.scoreH, undefined); assert.equal(v.scoreA, undefined, 'no big scores: the broadcast score bug shows them');
   const sh = bindLiveLeaders(store, 'women', g, { leaderStats: ['fg3', 'eff'] }, ids);
@@ -414,4 +414,19 @@ test('team comparison "bars" look (owner 2026-12-12): the larger value is the fu
   const v = bindLiveTeam(store, 'women', game, { teamStats: ['fg3', 'reb', 'tov'], teamLook: 'bars' });
   assert.ok(v['r1.h.box'].geom.box[2] > v['r1.a.box'].geom.box[2], 'the larger rebound count has the longer bar');
   assert.notEqual(v['r1.h.box'].fill, v['r1.a.box'].fill, 'better and worse have different colours');
+});
+
+test('three leaders, owner options (2026-12-12): text shadow colour + thickness, round photos; the defaults change nothing', async () => {
+  const { liveLeaderTemplate } = await import('../graphics/js/templates.js').then(m => ({ liveLeaderTemplate: m.LIVE_LEADER_BUILDERS['liveleaders-women'] || Object.values(m.LIVE_LEADER_BUILDERS)[0] }));
+  const store = await loadStore(), g = parseGame(decodeFeed(raw), 'whun_135563');
+  const plain = bindLiveLeaders(store, 'women', g, {}, new Set()), same = bindLiveLeaders(store, 'women', g, { leaderTextShadow: 3, leaderColors: { shadow: '#000000' } }, new Set());
+  assert.deepEqual(same, plain, 'the default shadow (3 px black) changes nothing');
+  const red = bindLiveLeaders(store, 'women', g, { leaderTextShadow: 6, leaderColors: { shadow: '#ff0000' } }, new Set());
+  assert.deepEqual(red['h0.name'].outline, { size: 6, color: '#ff0000', dx: -1, dy: 0 }); assert.equal(red['h0.c0.label'].outline.size, 4);
+  assert.equal(bindLiveLeaders(store, 'women', g, { leaderTextShadow: 0 }, new Set())['h0.name'].outline, null, '0 px: no outline');
+  const round = bindLiveLeaders(store, 'women', g, { leaderRound: true }, new Set());
+  assert.ok(round['h0.photo'].sw > 0 && round['h0.photo'].stroke && !round['h0.photo'].outline && !round['h0.photo'].shadow, 'the outline is the circle\'s own line');
+  const t = liveLeaderTemplate(null, { round: true }), ph = t.elements.find(e => e.id === 'h0.photo');
+  assert.equal(ph.type, 'framed'); assert.equal(ph.box[2], ph.box[3]); assert.equal(ph.r, ph.box[2] / 2, 'a circle');
+  assert.equal(liveLeaderTemplate(null).elements.find(e => e.id === 'h0.photo').type, 'image', 'the default stays the cut-out photo');
 });
