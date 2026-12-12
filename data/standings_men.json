@@ -1,48 +1,48 @@
 {
   "competition": "Férfi NB I/A",
   "source": "https://hunbasket.hu/tabella/ferfi",
-  "updated_at": "2026-12-12T03:40:21.311487+00:00",
-  "checked_at": "2026-12-12T03:40:21.311487+00:00",
+  "updated_at": "2026-12-12T19:28:12.704505+00:00",
+  "checked_at": "2026-12-12T19:28:12.704505+00:00",
   "standings": [
     {
       "rank": 1,
-      "name": "Falco-Vulcano Energia KC Szombathely",
-      "played": 11,
-      "points": 21,
-      "wins": 10,
+      "name": "Atomerőmű SE",
+      "played": 12,
+      "points": 23,
+      "wins": 11,
       "losses": 1,
-      "scored": 1034,
-      "conceded": 836
+      "scored": 1183,
+      "conceded": 958
     },
     {
       "rank": 2,
-      "name": "Atomerőmű SE",
-      "played": 11,
-      "points": 21,
+      "name": "Falco-Vulcano Energia KC Szombathely",
+      "played": 12,
+      "points": 22,
       "wins": 10,
-      "losses": 1,
-      "scored": 1103,
-      "conceded": 885
+      "losses": 2,
+      "scored": 1131,
+      "conceded": 935
     },
     {
       "rank": 3,
       "name": "NHSZ-Szolnoki Olajbányász",
-      "played": 11,
-      "points": 19,
+      "played": 12,
+      "points": 20,
       "wins": 8,
-      "losses": 3,
-      "scored": 971,
-      "conceded": 910
+      "losses": 4,
+      "scored": 1044,
+      "conceded": 990
     },
     {
       "rank": 4,
       "name": "Endo Plus Service-Honvéd",
-      "played": 11,
-      "points": 18,
+      "played": 12,
+      "points": 19,
       "wins": 7,
-      "losses": 4,
-      "scored": 1015,
-      "conceded": 990
+      "losses": 5,
+      "scored": 1102,
+      "conceded": 1079
     },
     {
       "rank": 5,
@@ -57,12 +57,12 @@
     {
       "rank": 6,
       "name": "Kometa-KVGY Kaposvári KK",
-      "played": 11,
-      "points": 17,
-      "wins": 6,
+      "played": 12,
+      "points": 19,
+      "wins": 7,
       "losses": 5,
-      "scored": 1028,
-      "conceded": 1063
+      "scored": 1127,
+      "conceded": 1160
     },
     {
       "rank": 7,
@@ -87,12 +87,12 @@
     {
       "rank": 9,
       "name": "PHOENIX Fóti Tigrisek",
-      "played": 11,
-      "points": 16,
-      "wins": 5,
+      "played": 12,
+      "points": 18,
+      "wins": 6,
       "losses": 6,
-      "scored": 893,
-      "conceded": 913
+      "scored": 982,
+      "conceded": 1000
     },
     {
       "rank": 10,
@@ -116,6 +116,16 @@
     },
     {
       "rank": 12,
+      "name": "DEAC",
+      "played": 12,
+      "points": 15,
+      "wins": 3,
+      "losses": 9,
+      "scored": 1029,
+      "conceded": 1079
+    },
+    {
+      "rank": 13,
       "name": "Duna Aszfalt-DTKH Kecskemét",
       "played": 12,
       "points": 15,
@@ -125,24 +135,14 @@
       "conceded": 1081
     },
     {
-      "rank": 13,
-      "name": "DEAC",
-      "played": 11,
-      "points": 13,
-      "wins": 2,
-      "losses": 9,
-      "scored": 919,
-      "conceded": 978
-    },
-    {
       "rank": 14,
       "name": "NKA Universitas Pécs",
-      "played": 11,
-      "points": 12,
+      "played": 12,
+      "points": 13,
       "wins": 1,
-      "losses": 10,
-      "scored": 873,
-      "conceded": 1003
+      "losses": 11,
+      "scored": 974,
+      "conceded": 1113
     }
   ]
 }
