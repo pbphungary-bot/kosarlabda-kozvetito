@@ -2,7 +2,7 @@
 // (a cache-refresh hotkey in OBS just reloads the same page) and nothing is shared between sources (any number of games / graphics at once).
 import { gameCode } from './live.js';
 
-export const OVERLAY_GRAPHICS = { livestat: 'Játékos-betét', liveteam: 'Csapatok összevetése', liveleaders: 'Három vezető', livex: 'Haladó statisztika', livestart: 'Kezdő 5', livecourt: 'Kezdő 5 – pálya', livescore: 'Eredményjelző' };
+export const OVERLAY_GRAPHICS = { livestat: 'Játékos-betét', liveteam: 'Csapatok összevetése', liveleaders: 'Három vezető', livex: 'Haladó statisztika', livestart: 'Kezdő 5', livecourt: 'Kezdő 5 – pálya', livescore: 'Eredményjelző', livebox: 'Statisztika' };
 const list = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean);
 
 /** League of a game from its netcasting code: whun_… = women, hun_… / hunu18_… = men's competitions (the youth codes keep their old names). */
@@ -112,6 +112,7 @@ export function normOnAir(raw) {
   if (r.startOutlineOn === true) live.startOutlineOn = true; // Kezdő 5: outline around the photos (off by default) and the size of all photos (percent)
   if (px(r.startOutlineSize, 12) !== undefined) live.startOutlineSize = px(r.startOutlineSize, 12);
   { const c = hex(r.startOutlineColor); if (c) live.startOutlineColor = c; }
+  { const c = hex(r.boxOn); if (c) live.boxOn = c; const d = hex(r.boxOff); if (d) live.boxOff = d; } // Statisztika: the colour of the players on the floor / of the others
   if (r.startPoints === false) live.startPoints = false; // points + KISPADOK during the game are on unless switched off
   if (Number.isFinite(Number(r.startPtsScale)) && r.startPtsScale !== '' && Number(r.startPtsScale) >= 60 && Number(r.startPtsScale) <= 120 && Number(r.startPtsScale) !== 100) live.startPtsScale = Math.round(Number(r.startPtsScale)); // Kezdő 5: size of the starters' points in percent
   if (px(r.startPhotoScale, 160) !== undefined && Number(r.startPhotoScale) >= 100) live.startPhotoScale = Math.round(px(r.startPhotoScale, 160));

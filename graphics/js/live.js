@@ -60,17 +60,20 @@ export function parseGame(feed, code = null) {
     if (!players.has(code)) {
       const r = roster[side(ha)].find(x => trimCode(x.Jatekos) === code);
       const m = meta[code] || {};
-      players.set(code, { code, side: side(ha), name: clean(r?.nev || m.short || code), number: String(r?.mez ?? m.number ?? ''), short: m.short || '', starter: !!m.starter, seconds: m.seconds ?? null, stat: blank() });
+      players.set(code, { code, side: side(ha), name: clean(r?.nev || m.short || code), number: String(r?.mez ?? m.number ?? ''), short: m.short || '', starter: !!m.starter, seconds: m.seconds ?? null, pm: 0, onCourt: false, stat: blank() });
       order.push(code);
     }
     return players.get(code);
   };
   // everybody of the two rosters is a player of the game (the feed lists a "played" event, code 2, for those who got on the floor)
-  for (const ha of ['h', 'a']) for (const r of roster[side(ha)]) get(r.Jatekos, ha);
+  for (const ha of ['h', 'a']) for (const r of roster[side(ha)]) { const q = get(r.Jatekos, ha); if (q) q.inRoster = true; } // inRoster: a real player of the game (the feed's non-player events also create blank entries, which no graphic must list)
   const team = { home: blank(), away: blank() };
   const quarters = { home: [], away: [] }, foulsByPeriod = { home: [], away: [] }; // points and team fouls per period (index 0 = 1st quarter)
   const addTo = (arr, period, n) => { while (arr.length < period) arr.push(0); arr[period - 1] += n; };
   const timeoutsByPeriod = { home: [], away: [] }; // timeouts taken per period (index 0 = 1st quarter): the scoreboard counts what is left in the half
+  const onCourt = { home: new Set(), away: new Set() }; // who is on the floor right now: the feed's starters, then the substitution events (code 1011: e[3] comes in, e[4] goes out)
+  for (const [c, v] of Object.entries(meta)) { const pl = players.get(c); if (pl && v.starter) onCourt[pl.side].add(c); }
+  let ticks = 0; // the feed's 15-second clock units (code 1100): the netcasting page counts the players' minutes and the team total (5 × the minutes played) from them
   let periodEnds = 0, lastGt = 0, timeouts = { home: 0, away: 0 }, lastScore = null; // lastScore: the newest made shot (free throws too) of a known player
   for (const e of feed.f) {
     const ha = e[1] === '1' ? 'h' : 'a', s = side(ha), kod = Number(e[2]), type = Number(e[6]);
@@ -78,7 +81,9 @@ export function parseGame(feed, code = null) {
     const p = e[3] ? get(e[3], ha) : null;
     const bump = (k, n = 1) => { if (p) p.stat[k] += n; team[s][k] += n; };
     switch (kod) {
-      case 1000: { const pts = SHOT_POINTS[type] ?? 2; if (p) lastScore = { code: p.code, side: s, gt, pts }; addTo(quarters[s], gameClock(gt).period, pts); const k = pts === 3 ? 'fg3' : pts === 1 ? 'ft' : 'fg2'; bump(k + 'm'); bump(k + 'a'); bump('pts', pts); break; }
+      // +/-: the game's score while the player is on the floor (made shots add to the scoring team's players on court and subtract from the other team's)
+      case 1011: { const inC = trimCode(e[3]), outC = trimCode(e[4]); if (outC) onCourt[s].delete(outC); if (inC) { get(inC, ha); onCourt[s].add(inC); } break; }
+      case 1000: { const pts = SHOT_POINTS[type] ?? 2; for (const c of onCourt[s]) { const q = players.get(c); if (q) q.pm += pts; } for (const c of onCourt[s === 'home' ? 'away' : 'home']) { const q = players.get(c); if (q) q.pm -= pts; } if (p) lastScore = { code: p.code, side: s, gt, pts }; addTo(quarters[s], gameClock(gt).period, pts); const k = pts === 3 ? 'fg3' : pts === 1 ? 'ft' : 'fg2'; bump(k + 'm'); bump(k + 'a'); bump('pts', pts); break; }
       case 1001: { const pts = SHOT_POINTS[type] ?? 2; bump((pts === 3 ? 'fg3' : pts === 1 ? 'ft' : 'fg2') + 'a'); break; }
       case 1002: bump('dreb'); break;
       case 1003: bump('oreb'); break;
@@ -95,10 +100,12 @@ export function parseGame(feed, code = null) {
       case 2003: team[s].oreb += 1; break;
       case 2005: team[s].tov += 1; break;
       case 2011: timeouts[s] += 1; addTo(timeoutsByPeriod[s], gameClock(gt).period, 1); break;
+      case 1100: ticks += 1; break;
       case 1101: periodEnds += 1; break;
       default: break;
     }
   }
+  for (const side of ['home', 'away']) for (const c of onCourt[side]) { const q = players.get(c); if (q) q.onCourt = true; }
   const list = order.map(c => players.get(c));
   for (const p of list) { p.reb = p.stat.oreb + p.stat.dreb; p.eff = efficiency(p.stat); }
   for (const t of [team.home, team.away]) { t.reb = t.oreb + t.dreb; t.eff = efficiency(t); } // team totals include the team-only rebounds / turnovers the feed counts for no player
@@ -120,7 +127,7 @@ export function parseGame(feed, code = null) {
     },
     quarters, foulsByPeriod, timeoutsByPeriod, lastScore,
     players: list,
-    eventCount: feed.f.length,
+    ticks, eventCount: feed.f.length,
   };
 }
 

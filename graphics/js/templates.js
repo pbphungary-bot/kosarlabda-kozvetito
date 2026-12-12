@@ -981,6 +981,55 @@ function liveScoreTpl(id, league, o = {}) {
 }
 export const liveScoreTemplate = (league, opts) => liveScoreTpl(`livescore-${league}`, league, opts);
 
+// ───────────────────────── Élő statisztika (live box score, "STATISZTIKA") ─────────────────────────
+// Owner 2026-12-11: our own version of the broadcast's full box score (both teams on one screen), from the netcasting data, in the court-frame style of the package.
+// Columns as in the broadcast's table (+ FG, owner): # · Játékos · PT · FG · 2P · 3P · 1P · VL (def. reb) · TL (off. reb) · ÖL (reb) · SZ (steals) · EL (turnovers) · AS · F · KF (fouls drawn) · BL (blocks) · PE (time) · VAL · +/-.
+// White = on the floor now, blue = everybody else (owner). One text element per cell (about 19 × (rows + total) per team), so the template depends on the number of rows.
+export const LB = { x: 40, y: 18, pad: 22, title: 84, teamHead: 36, colHead: 26, gap: 10, maxH: 930, maxRow: 27, minRow: 18 };
+export const LB_COLS = [
+  { k: 'num', label: '#', w: 44 }, { k: 'name', label: 'Játékos', w: 200, left: true }, { k: 'pt', label: 'PT', w: 52 }, { k: 'fg', label: 'FG', w: 80 }, { k: 'p2', label: '2P', w: 70 }, { k: 'p3', label: '3P', w: 70 }, { k: 'p1', label: '1P', w: 70 },
+  { k: 'dreb', label: 'VL', w: 44 }, { k: 'oreb', label: 'TL', w: 44 }, { k: 'reb', label: 'ÖL', w: 44 }, { k: 'stl', label: 'SZ', w: 44 }, { k: 'tov', label: 'EL', w: 44 }, { k: 'ast', label: 'AS', w: 44 },
+  { k: 'pf', label: 'F', w: 40 }, { k: 'fouled', label: 'KF', w: 44 }, { k: 'blk', label: 'BL', w: 44 }, { k: 'min', label: 'PE', w: 80 }, { k: 'val', label: 'VAL', w: 52 }, { k: 'pm', label: '+/-', w: 58 },
+];
+export const LB_COLORS = { on: '#ffffff', off: '#37b3fd', head: '#37b3fd' };
+export const LB_MAX_ROWS = 14;
+/** Size of the box score for the two rows counts: the row height shrinks from 27 px so that two teams of up to 14 rows still fit. */
+export function liveBoxSize(nHome, nAway) {
+  const n = Math.max(1, Math.min(LB_MAX_ROWS, nHome) + Math.min(LB_MAX_ROWS, nAway)), fixed = LB.pad * 2 + LB.title + 2 * (LB.teamHead + LB.colHead) + 2 * 0 + LB.gap + 2 * 27; // 27: the totals rows keep their height
+  const row = Math.max(LB.minRow, Math.min(LB.maxRow, Math.floor(((LB.maxH - fixed) / n) * 10) / 10));
+  const w = LB.pad * 2 + LB_COLS.reduce((a, c) => a + c.w, 0), h = Math.round(fixed + n * row);
+  return { w, h, row };
+}
+function liveBoxTpl(id, league, nHome = 12, nAway = 12) {
+  nHome = Math.min(LB_MAX_ROWS, Math.max(0, nHome)); nAway = Math.min(LB_MAX_ROWS, Math.max(0, nAway));
+  const { w, h, row } = liveBoxSize(nHome, nAway), { x, y } = LB, op = 0.9882, fs = Math.round(row * 0.84 * 10) / 10, C = LB_COLORS;
+  const txt = (size, extra) => ({ type: 'text', size, tracking: 15, color: C.on, opacity: op, adjust: true, outline: ol(2.5, '#000000', 1), align: 'center', ...extra });
+  const els = [panelFrame(league, x, y, w, h),
+    { id: 'mark', type: 'image', label: 'Hunbasket jel', group: 'Fejléc', box: [x + w / 2 - 205, y + LB.pad + LB.title / 2, 64, 64], fit: 'contain', opacity: op, fixedSrc: true },
+    txt(86, { id: 'title', label: 'Cím', group: 'Fejléc', x: x + w / 2, y: y + LB.pad + LB.title / 2 + 0.3715 * 86, defaultText: 'STATISZTIKA', fixed: true, outline: ol(3.5, '#000000', 1) })];
+  const colX = []; { let cx = x + LB.pad; for (const c of LB_COLS) { colX.push(cx); cx += c.w; } }
+  let cy = y + LB.pad + LB.title;
+  for (const [side, tag, n, g0] of [['home', 'h', nHome, 'Hazai'], ['away', 'a', nAway, 'Vendég']]) {
+    const bw = w - LB.pad * 2;
+    els.push({ id: `${tag}.bar`, type: 'framed', label: `${g0} – csapatsáv`, group: g0, box: [x + LB.pad + bw / 2, cy + LB.teamHead / 2, bw, LB.teamHead - 4], fill: '#444444', sw: 0, r: 6, opacity: op },
+      txt(30, { id: `${tag}.team`, label: `${g0} – csapatnév`, group: g0, x: x + LB.pad + 14, y: cy + LB.teamHead / 2 + 0.3715 * 30 - 2, align: 'left', maxWidth: bw - 28, minScale: 0.5 }));
+    cy += LB.teamHead;
+    LB_COLS.forEach((c, i) => els.push(txt(fs, { id: `${tag}.hd.${c.k}`, label: `${g0} – ${c.label}`, group: `${g0} – fejléc`, x: c.left ? colX[i] + 4 : colX[i] + c.w / 2, y: cy + LB.colHead / 2 + 0.3715 * fs, align: c.left ? 'left' : 'center', color: C.head, defaultText: c.label, fixed: true, outline: ol(2, '#000000', 1) })));
+    cy += LB.colHead;
+    for (let r = 0; r <= n; r++) { // r = n: the totals row
+      const tot = r === n, k0 = tot ? `${tag}T` : `${tag}${r}`, midY = cy + (tot ? 27 : row) / 2, gr = tot ? `${g0} – összesen` : `${g0} ${r + 1}. játékos`;
+      LB_COLS.forEach((c, i) => els.push(txt(fs, { id: `${k0}.${c.k}`, label: `${gr} – ${c.label}`, group: gr, x: c.left ? colX[i] + 4 : colX[i] + c.w / 2, y: midY + 0.3715 * fs, align: c.left ? 'left' : 'center', maxWidth: c.w - 6, minScale: 0.5, ...(tot && c.k === 'name' ? { defaultText: 'Összesen', fixed: true } : {}) })));
+      cy += tot ? 27 : row;
+    }
+    cy += side === 'home' ? LB.gap : 0;
+  }
+  const t = base(id, league, 'livebox', 'Élő statisztika (saját)', 'Élő statisztika', { elements: els, background: null, reference: null, thumb: `templates/${id}/thumb.jpg` });
+  t.panel = { box: [x, y, x + w, y + h], alpha: 0.965 };
+  t.inner = { box: [x + 7, y + 7, x + w - 7, y + h - 7], r: 21 };
+  return t;
+}
+export const liveBoxTemplate = (league, nHome, nAway) => liveBoxTpl(`livebox-${league}`, league, nHome, nAway);
+
 // ───────────────────────── Vezetőedző nyilatkozata (coach interview) ─────────────────────────
 // Geometry and type of the owner's prototype "Hegedűs ITW BEAC előtt - 0924.psd" (women); the men's graphic has the same layout with the men's outline colour.
 // Left: the coach's cut-out photo (always an upload); right: the quote (small caps like the PSD or plain capitals, shrinks to fit), name, subtitle; club logo
