@@ -985,7 +985,7 @@ export const liveScoreTemplate = (league, opts) => liveScoreTpl(`livescore-${lea
 // Owner 2026-12-11: our own version of the broadcast's full box score (both teams on one screen), from the netcasting data, in the court-frame style of the package.
 // Columns as in the broadcast's table (+ FG, owner): # · Játékos · PT · FG · 2P · 3P · 1P · VL (def. reb) · TL (off. reb) · ÖL (reb) · SZ (steals) · EL (turnovers) · AS · F · KF (fouls drawn) · BL (blocks) · PE (time) · VAL · +/-.
 // White = on the floor now, blue = everybody else (owner). One text element per cell (about 19 × (rows + total) per team), so the template depends on the number of rows.
-export const LB = { x: 40, y: 18, pad: 22, title: 84, teamHead: 36, colHead: 26, gap: 10, maxH: 930, maxRow: 27, minRow: 18 };
+export const LB = { x: 40, y: 20, pad: 22, title: 84, teamHead: 42, colHead: 30, tot: 32, gap: 12, H: 1040, maxFs: 30 }; // H: the panel is ALWAYS this tall (owner 2026-12-12: about 1040 px whatever the number of players); the rows share what is left
 export const LB_COLS = [
   { k: 'num', label: '#', w: 44 }, { k: 'name', label: 'Játékos', w: 200, left: true }, { k: 'pt', label: 'PT', w: 52 }, { k: 'fg', label: 'FG', w: 80 }, { k: 'p2', label: '2P', w: 70 }, { k: 'p3', label: '3P', w: 70 }, { k: 'p1', label: '1P', w: 70 },
   { k: 'dreb', label: 'VL', w: 44 }, { k: 'oreb', label: 'TL', w: 44 }, { k: 'reb', label: 'ÖL', w: 44 }, { k: 'stl', label: 'SZ', w: 44 }, { k: 'tov', label: 'EL', w: 44 }, { k: 'ast', label: 'AS', w: 44 },
@@ -993,16 +993,15 @@ export const LB_COLS = [
 ];
 export const LB_COLORS = { on: '#ffffff', off: '#37b3fd', head: '#37b3fd' };
 export const LB_MAX_ROWS = 14;
-/** Size of the box score for the two rows counts: the row height shrinks from 27 px so that two teams of up to 14 rows still fit. */
+/** Size of the box score: ALWAYS the same height (`LB.H`); the player rows share what the headers and totals leave, so a game with fewer players gets taller rows and bigger text (text size = 78 % of the row, at most 30), one with more players smaller ones. */
 export function liveBoxSize(nHome, nAway) {
-  const n = Math.max(1, Math.min(LB_MAX_ROWS, nHome) + Math.min(LB_MAX_ROWS, nAway)), fixed = LB.pad * 2 + LB.title + 2 * (LB.teamHead + LB.colHead) + 2 * 0 + LB.gap + 2 * 27; // 27: the totals rows keep their height
-  const row = Math.max(LB.minRow, Math.min(LB.maxRow, Math.floor(((LB.maxH - fixed) / n) * 10) / 10));
-  const w = LB.pad * 2 + LB_COLS.reduce((a, c) => a + c.w, 0), h = Math.round(fixed + n * row);
-  return { w, h, row };
+  const n = Math.max(2, Math.min(LB_MAX_ROWS, nHome) + Math.min(LB_MAX_ROWS, nAway)), fixed = LB.pad * 2 + LB.title + 2 * (LB.teamHead + LB.colHead + LB.tot) + LB.gap;
+  const row = Math.floor(((LB.H - fixed) / n) * 10) / 10, w = LB.pad * 2 + LB_COLS.reduce((a, c) => a + c.w, 0);
+  return { w, h: LB.H, row, fs: Math.round(Math.min(LB.maxFs, row * 0.78) * 10) / 10 };
 }
-function liveBoxTpl(id, league, nHome = 12, nAway = 12) {
+function liveBoxTpl(id, league, nHome = 12, nAway = 12, tabNames = null) {
   nHome = Math.min(LB_MAX_ROWS, Math.max(0, nHome)); nAway = Math.min(LB_MAX_ROWS, Math.max(0, nAway));
-  const { w, h, row } = liveBoxSize(nHome, nAway), { x, y } = LB, op = 0.9882, fs = Math.round(row * 0.84 * 10) / 10, C = LB_COLORS;
+  const { w, h, row, fs } = liveBoxSize(nHome, nAway), { x, y } = LB, op = 0.9882, C = LB_COLORS;
   const txt = (size, extra) => ({ type: 'text', size, tracking: 15, color: C.on, opacity: op, adjust: true, outline: ol(2.5, '#000000', 1), align: 'center', ...extra });
   const els = [panelFrame(league, x, y, w, h),
     { id: 'mark', type: 'image', label: 'Hunbasket jel', group: 'Fejléc', box: [x + w / 2 - 205, y + LB.pad + LB.title / 2, 64, 64], fit: 'contain', opacity: op, fixedSrc: true },
@@ -1011,15 +1010,18 @@ function liveBoxTpl(id, league, nHome = 12, nAway = 12) {
   let cy = y + LB.pad + LB.title;
   for (const [side, tag, n, g0] of [['home', 'h', nHome, 'Hazai'], ['away', 'a', nAway, 'Vendég']]) {
     const bw = w - LB.pad * 2;
-    els.push({ id: `${tag}.bar`, type: 'framed', label: `${g0} – csapatsáv`, group: g0, box: [x + LB.pad + bw / 2, cy + LB.teamHead / 2, bw, LB.teamHead - 4], fill: '#444444', sw: 0, r: 6, opacity: op },
-      txt(30, { id: `${tag}.team`, label: `${g0} – csapatnév`, group: g0, x: x + LB.pad + 14, y: cy + LB.teamHead / 2 + 0.3715 * 30 - 2, align: 'left', maxWidth: bw - 28, minScale: 0.5 }));
+    // the team is a small TAB like a browser tab (owner 2026-12-12: not a full strip): logo + name on a dark tab with a line in the club colour, sitting on the table's top-left; its width follows the name
+    const tabW = Math.min(bw - 20, Math.round(10 + (LB.teamHead - 6) + 10 + (tabNames?.[side] ?? 16) * 0.43 * 32 + 22)), tabH = LB.teamHead - 4;
+    els.push({ id: `${tag}.bar`, type: 'framed', label: `${g0} – csapat-fül`, group: g0, box: [x + LB.pad + tabW / 2, cy + LB.teamHead / 2 + 2, tabW, tabH], fill: 'rgba(0,0,0,0.5)', stroke: '#888888', sw: 2.5, r: 11, opacity: op },
+      { id: `${tag}.logo`, type: 'image', label: `${g0} – logó`, group: g0, box: [x + LB.pad + 10 + (LB.teamHead - 8) / 2, cy + LB.teamHead / 2 + 2, LB.teamHead - 8, LB.teamHead - 8], fit: 'contain', opacity: op, logoOutline: true, maxOutline: 2 },
+      txt(32, { id: `${tag}.team`, label: `${g0} – csapatnév`, group: g0, x: x + LB.pad + 18 + LB.teamHead - 8, y: cy + LB.teamHead / 2 + 2 + 0.3715 * 32 - 1, align: 'left', maxWidth: tabW - 30 - LB.teamHead, minScale: 0.5 }));
     cy += LB.teamHead;
     LB_COLS.forEach((c, i) => els.push(txt(fs, { id: `${tag}.hd.${c.k}`, label: `${g0} – ${c.label}`, group: `${g0} – fejléc`, x: c.left ? colX[i] + 4 : colX[i] + c.w / 2, y: cy + LB.colHead / 2 + 0.3715 * fs, align: c.left ? 'left' : 'center', color: C.head, defaultText: c.label, fixed: true, outline: ol(2, '#000000', 1) })));
     cy += LB.colHead;
     for (let r = 0; r <= n; r++) { // r = n: the totals row
-      const tot = r === n, k0 = tot ? `${tag}T` : `${tag}${r}`, midY = cy + (tot ? 27 : row) / 2, gr = tot ? `${g0} – összesen` : `${g0} ${r + 1}. játékos`;
+      const tot = r === n, k0 = tot ? `${tag}T` : `${tag}${r}`, midY = cy + (tot ? LB.tot : row) / 2, gr = tot ? `${g0} – összesen` : `${g0} ${r + 1}. játékos`;
       LB_COLS.forEach((c, i) => els.push(txt(fs, { id: `${k0}.${c.k}`, label: `${gr} – ${c.label}`, group: gr, x: c.left ? colX[i] + 4 : colX[i] + c.w / 2, y: midY + 0.3715 * fs, align: c.left ? 'left' : 'center', maxWidth: c.w - 6, minScale: 0.5, ...(tot && c.k === 'name' ? { defaultText: 'Összesen', fixed: true } : {}) })));
-      cy += tot ? 27 : row;
+      cy += tot ? LB.tot : row;
     }
     cy += side === 'home' ? LB.gap : 0;
   }
@@ -1028,7 +1030,7 @@ function liveBoxTpl(id, league, nHome = 12, nAway = 12) {
   t.inner = { box: [x + 7, y + 7, x + w - 7, y + h - 7], r: 21 };
   return t;
 }
-export const liveBoxTemplate = (league, nHome, nAway) => liveBoxTpl(`livebox-${league}`, league, nHome, nAway);
+export const liveBoxTemplate = (league, nHome, nAway, tabNames) => liveBoxTpl(`livebox-${league}`, league, nHome, nAway, tabNames); // tabNames: {home, away} = the number of letters of the team names (the tab's width)
 
 // ───────────────────────── Vezetőedző nyilatkozata (coach interview) ─────────────────────────
 // Geometry and type of the owner's prototype "Hegedűs ITW BEAC előtt - 0924.psd" (women); the men's graphic has the same layout with the men's outline colour.

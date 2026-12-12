@@ -168,7 +168,7 @@ test('Élő statisztika (box score): on-court players first and white, the rest 
   assert.match(v['h0.fg'].text, /^\d+\/\d+$/); assert.match(v['h0.pm'].text, /^-?\d+$/);
   assert.equal(boxName(store, 'women', null, { name: 'ZSEBE-WENINGER Viktória', code: 'x' }), 'Zsebe-Weninger V.');
   const small = liveBoxSize(10, 10), big = liveBoxSize(14, 14);
-  assert.ok(big.h <= 940 && small.h <= 940 && big.row < small.row + 1e-9, 'the panel never gets taller than the picture allows: rows shrink');
+  assert.equal(big.h, 1040); assert.equal(small.h, 1040); assert.equal(liveBoxSize(8, 12).h, 1040, 'the panel is always the same height, whatever the number of players (owner 2026-12-12)'); assert.ok(big.row < small.row && big.fs <= small.fs && small.fs <= 30, 'fewer players: taller rows and bigger text, never above 30');
   const t = liveBoxTemplate('women', 12, 12); assert.ok(t.elements.length > 400 && t.elements.some(e => e.id === 'h11.pm') && t.elements.some(e => e.id === 'aT.val') && LB_COLS.length === 19);
   assert.ok(t.panel.box[2] < 1400, 'ends clear of the score bug zone');
 });
