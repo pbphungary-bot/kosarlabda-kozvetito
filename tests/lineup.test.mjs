@@ -192,3 +192,14 @@ test('Statisztika: the shadow (text outline) colour is the owner\'s; the Play by
   assert.ok(red.elements.find(e => e.id === 'h.bar').box[3] <= 4, 'the team has a thin line, not a strip or a tab');
   assert.equal(red.elements.find(e => e.id === 'h.hd.pt').color, '#00ff00'); assert.equal(def.elements.find(e => e.id === 'h.hd.pt').color, '#37b3fd');
 });
+
+test('Statisztika: the quarter-by-quarter scores take the place of the STATISZTIKA line (owner 2026-12-12)', async () => {
+  const { bindLiveBox } = await import('../graphics/js/binders.js');
+  const store = await loadStore(), game = parseGame(decodeFeed(raw), 'whun_135563');
+  const v = bindLiveBox(store, 'women', game, {});
+  assert.equal(v.qh.text, game.quarters.home.join(' · ')); assert.equal(v.qa.text, game.quarters.away.join(' · '));
+  assert.equal(v.qs.text, `${game.score.home} – ${game.score.away}`); assert.equal(v.title.visible, false, 'the word is replaced');
+  assert.equal(game.quarters.home.reduce((a, b) => a + b, 0), game.score.home, 'the quarters add up to the score');
+  const noQ = bindLiveBox(store, 'women', { ...game, quarters: { home: [], away: [] } }, {});
+  assert.equal(noQ.title, undefined, 'no quarters in the feed: STATISZTIKA stays'); assert.equal(noQ.qs.visible, false);
+});

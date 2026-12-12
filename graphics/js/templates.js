@@ -1029,7 +1029,11 @@ function liveBoxTpl(id, league, nHome = 12, nAway = 12, opts = {}) {
   const els = [panelFrame(league, x, y, w, h),
     { id: 'mark', type: 'image', label: 'Hunbasket jel', group: 'Fejléc', box: [x + w / 2 - 205, y + LB.pad + LB.title / 2, 64, 64], fit: 'contain', opacity: op, fixedSrc: true },
     txt(86, { id: 'title', label: 'Cím', group: 'Fejléc', x: x + w / 2, y: y + LB.pad + LB.title / 2 + 0.3715 * 86, defaultText: 'STATISZTIKA', fixed: true, outline: ol(3.5, SH, 1) }),
-    { id: 'pbp', type: 'image', label: 'Play by Play logó', group: 'Fejléc', box: [x + w / 2 + 173 + 62, y + LB.pad + LB.title / 2, 125, 58], fit: 'contain', opacity: op, fixedSrc: true }];
+    { id: 'pbp', type: 'image', label: 'Play by Play logó', group: 'Fejléc', box: [x + w / 2 + 173 + 62, y + LB.pad + LB.title / 2, 125, 58], fit: 'contain', opacity: op, fixedSrc: true },
+    // the quarter-by-quarter scores in the place of the STATISZTIKA line (owner 2026-12-12): home quarters | score | away quarters; the binder fills them when the feed has the quarters
+    txt(56, { id: 'qh', label: 'Negyedek – hazai', group: 'Fejléc', x: x + w / 2 - 150, y: y + LB.pad + LB.title / 2 + 0.3715 * 56, align: 'right', maxWidth: 400, minScale: 0.5, defaultText: '', fixed: true }),
+    txt(86, { id: 'qs', label: 'Állás', group: 'Fejléc', x: x + w / 2, y: y + LB.pad + LB.title / 2 + 0.3715 * 86, defaultText: '', fixed: true, outline: ol(3.5, SH, 1) }),
+    txt(56, { id: 'qa', label: 'Negyedek – vendég', group: 'Fejléc', x: x + w / 2 + 150, y: y + LB.pad + LB.title / 2 + 0.3715 * 56, align: 'left', maxWidth: 400, minScale: 0.5, defaultText: '', fixed: true })];
   const colX = []; { let cx = x + LB.pad; for (const c of LB_COLS) { colX.push(cx); cx += c.w; } }
   let cy = y + LB.pad + LB.title;
   for (const [side, tag, n, g0] of [['home', 'h', nHome, 'Hazai'], ['away', 'a', nAway, 'Vendég']]) {
