@@ -108,8 +108,49 @@ def merge_keep_known(old, new):
     return new
 
 
+CHANGES = DATA / 'referee_changes.json'
+KEEP_CHANGES = timedelta(days=7)
+
+
+def detect_changes(league, old, new, now):
+    """Changes of ALREADY KNOWN officials (owner 2026-12-13): a game whose referee trio / controller was published earlier and now shows other people.
+    The first publication (nothing known before) is no change, nor is a missing value; the order of the referees does not matter."""
+    out = []
+    for url, g in new.items():
+        o = old.get(url)
+        if not o:
+            continue
+        gid = url.rstrip('/').rsplit('/', 1)[-1]
+        base = {'game': gid, 'league': league, 'url': url, 'home': g.get('home', ''), 'away': g.get('away', ''), 'at': now}
+        before, after = o.get('referees') or [], g.get('referees') or []
+        if before and after and sorted(before) != sorted(after):
+            out.append({**base, 'id': f'{gid}|referees|{now}', 'kind': 'referees', 'old': before, 'new': after,
+                        'removed': [x for x in before if x not in after], 'added': [x for x in after if x not in before]})
+        b, a = o.get('controller') or '', g.get('controller') or ''
+        if b and a and b != a:
+            out.append({**base, 'id': f'{gid}|controller|{now}', 'kind': 'controller', 'old': [b], 'new': [a], 'removed': [b], 'added': [a]})
+    return out
+
+
+def write_changes(new_changes, now):
+    """data/referee_changes.json: the recent changes (7 days, newest last); rewritten only when something was added (or the file is missing)."""
+    prev = []
+    if CHANGES.exists():
+        try:
+            prev = json.loads(CHANGES.read_text(encoding='utf-8')).get('changes', [])
+        except Exception:
+            prev = []
+    if CHANGES.exists() and not new_changes:
+        return
+    cut = (datetime.now(timezone.utc) - KEEP_CHANGES).isoformat()
+    keep = [c for c in prev if c.get('at', '') >= cut] + new_changes
+    CHANGES.write_text(json.dumps({'updated_at': now, 'changes': keep[-100:]}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    print(f'referee changes: {len(new_changes)} new')
+
+
 def main():
     now = datetime.now(timezone.utc).isoformat()
+    new_changes = []
     failed = False
     for league, path in LEAGUES.items():
         out = DATA / f'referees_{league}.json'
@@ -129,6 +170,7 @@ def main():
             except Exception:
                 old = {}
         games = merge_keep_known(old, games)
+        new_changes += detect_changes(league, old, games, now)
         with_refs = sum(1 for g in games.values() if g['referees'])
         try:
             fresh = old_at and datetime.now(timezone.utc) - datetime.fromisoformat(old_at) < HEARTBEAT
@@ -147,6 +189,7 @@ def main():
         }
         out.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
         print(f'{league}: {len(games)} games, {with_refs} with referees')
+    write_changes(new_changes, now)
     return 1 if failed else 0
 
 

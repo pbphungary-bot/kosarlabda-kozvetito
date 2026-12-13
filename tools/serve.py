@@ -79,6 +79,8 @@ BOX_KEYS = ('on', 'off', 'shadow', 'head', 'line')  # the owner's colours of the
 def clean_box_style(v):
     v = v if isinstance(v, dict) else {}
     return {k: (v[k].lower() if isinstance(v.get(k), str) and re.fullmatch(r'#[0-9a-fA-F]{6}', v[k]) else '') for k in BOX_KEYS}
+REFEREE_CHANGES_URL = os.environ.get('REFEREE_CHANGES_URL', 'https://raw.githubusercontent.com/pbphungary-bot/kosarlabda-kozvetito/main/data/referee_changes.json')  # '' = only the local file
+_ref_cache = {'body': None, 'at': 0}
 _hidden_g_set = False  # True once the owner has chosen the visible graphics himself (kept in the config file only, not in the answer)
 _config = {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': clean_logos(None), 'boxStyle': clean_box_style(None), 'courtLogo': dict(COURT_LOGO0), 'optDefaults': {}, 'hiddenG': list(HIDDEN_G0)}  # hiddenX: advanced-stat rows the owner switched off for everybody (owner 2026-12-02)
 _clock = threading.Lock()
@@ -318,6 +320,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         # so a browser cannot read it directly, and it refuses cloud networks; this machine's own connection is accepted). Only that one URL shape is fetched.
         u = urllib.parse.urlparse(self.path)
         if u.path == '/mkosz': return self._mkosz(u)
+        if u.path == '/referee-changes': return self._referee_changes(u)
         if u.path == '/live-state': return self._state_get(u)
         if u.path == '/scoreboard-state': return self._sb_get(u)
         if u.path == '/live-config': return self._config_get(u)
@@ -439,6 +442,24 @@ class H(http.server.SimpleHTTPRequestHandler):
             self._reply(200, body, gz if 'gzip' in (self.headers.get('Accept-Encoding') or '') else None, stale, ctype='application/json; charset=utf-8')
         except statbuilt.Unavailable as e: self._reply(424, f'statbuilt: {e}'.encode('utf-8', 'replace')[:200])  # 424, not 502: Cloudflare replaces an origin 502 with its own page and the reason would be lost
         except Exception as e: self._reply(424, f'statbuilt: unexpected error ({type(e).__name__})'.encode('utf-8', 'replace')[:200])
+    def _referee_changes(self, u):
+        # /referee-changes[?token=..]: the recent changes of already known referees / controllers (data/referee_changes.json, written by scripts/update_referees.py every 30 minutes on GitHub).
+        # The central computer's own clone is only as fresh as its last git pull, so the newest file is read from GitHub (cached 60 s); the local file is the fallback.
+        q = urllib.parse.parse_qs(u.query)
+        if TOKEN and (q.get('token') or [''])[0] != TOKEN: return self._reply(403, b'token missing or wrong')
+        body, now = None, time.time()
+        if REFEREE_CHANGES_URL:
+            if _ref_cache['body'] is not None and now - _ref_cache['at'] < 60: body = _ref_cache['body']
+            else:
+                try:
+                    req = urllib.request.Request(REFEREE_CHANGES_URL, headers={'User-Agent': 'BasketballDashboard/1.0'})
+                    with urllib.request.urlopen(req, timeout=8) as r: body = r.read()
+                    json.loads(body); _ref_cache.update(body=body, at=now)
+                except Exception: body = _ref_cache['body']
+        if body is None:
+            try: body = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'referee_changes.json'), 'rb').read()
+            except Exception: body = b'{"updated_at": null, "changes": []}'
+        self._reply(200, body, ctype='application/json; charset=utf-8')
     def _mkosz(self, u):
         # /mkosz?game=whunu18_142813[&token=..] : the official spelling of the players' names (JSON), see tools/mkosz_names.py
         q = urllib.parse.parse_qs(u.query); game = (q.get('game') or [''])[0]

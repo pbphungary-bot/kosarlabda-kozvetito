@@ -171,3 +171,11 @@ body.lc.compact .lc-sizes [data-psize] { display: none; }
 .lc-match #gamePick option { font-size: 20px; }
 .lc-match #loadBtn, .lc-match #tokBtn, .lc-match #token { height: 54px; }
 .lc-match #loadBtn { padding: 0 20px; font-size: 16px; }
+
+/* Referee change alerts (admin link only, owner 2026-12-13): an already known referee / controller of a game was replaced */
+.lc-alert { margin: 8px 16px 0; display: grid; gap: 6px; }
+.lc-alert[hidden] { display: none; }
+.lc-alert .ra { display: flex; align-items: center; gap: 12px; border: 1px solid var(--lc-warn); border-left-width: 6px; border-radius: 8px; padding: 8px 12px; background: color-mix(in srgb, var(--lc-warn) 12%, var(--lc-card)); font-size: 14px; }
+.lc-alert .ra.cur { border-color: var(--lc-bad); background: color-mix(in srgb, var(--lc-bad) 16%, var(--lc-card)); }
+.lc-alert .ra .tx { flex: 1; } .lc-alert .ra b { color: var(--lc-warn); } .lc-alert .ra.cur b { color: var(--lc-bad); }
+.lc-alert .ra button { border: 1px solid var(--lc-line); background: transparent; color: var(--lc-text); border-radius: 6px; padding: 4px 10px; cursor: pointer; }

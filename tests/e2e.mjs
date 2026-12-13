@@ -3222,6 +3222,26 @@ try {
     await dctx.close();
   });
 
+  await check('Referee change alert: the admin link shows a change of an already known referee (the loaded game in red), the commentators see nothing, "Rendben" removes it for good (owner 2026-12-13)', async () => {
+    const rctx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } }));
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8'); await rctx.route(u => u.pathname === '/live', route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const at = new Date(FIXED_NOW).toISOString();
+    await rctx.route(u => u.pathname === '/referee-changes', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ updated_at: at, changes: [
+      { id: `whun_135563|referees|${at}`, game: 'whun_135563', league: 'women', url: 'x', home: 'ETO', away: 'Cegléd', kind: 'referees', at, old: ['Egy E.', 'Kiss P.', 'Három H.'], new: ['Egy E.', 'Nagy B.', 'Három H.'], removed: ['Kiss P.'], added: ['Nagy B.'] },
+      { id: `hun_1|referees|${at}`, game: 'hun_1', league: 'men', url: 'y', home: 'DVTK', away: 'Vasas', kind: 'referees', at, old: ['A'], new: ['B'], removed: ['A'], added: ['B'] }] }) }));
+    const ap = await rctx.newPage(); await ap.goto(`${URL}/graphics/live.html?admin=e2e-admin-key`);
+    await ap.waitForFunction(() => document.querySelectorAll('#refAlert .ra').length === 2, null, { timeout: 15000 });
+    assert.match(await ap.locator('#refAlert').innerText(), /Kiss P\. helyett Nagy B\./); assert.match(await ap.locator('#refAlert').innerText(), /A helyett B/);
+    await ap.fill('#game', 'whun_135563'); await ap.dispatchEvent('#game', 'change');
+    await ap.waitForFunction(() => document.querySelector('#refAlert .ra.cur') && /ez a betöltött meccs/.test(document.querySelector('#refAlert .ra.cur').innerText), null, { timeout: 15000 });
+    await ap.click('#refAlert .ra.cur .refOk'); await ap.waitForFunction(() => document.querySelectorAll('#refAlert .ra').length === 1);
+    await ap.reload(); await ap.waitForFunction(() => document.querySelectorAll('#refAlert .ra').length === 1 && /DVTK/.test(document.getElementById('refAlert').innerText), null, { timeout: 15000 });
+    const cctx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } })); await cctx.route(u => u.pathname === '/referee-changes', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ changes: [{ id: 'z', game: 'hun_1', home: 'A', away: 'B', kind: 'referees', at, removed: ['A'], added: ['B'] }] }) }));
+    const cp = await cctx.newPage(); await cp.goto(`${URL}/graphics/live.html`); await cp.waitForSelector('#onair .onairBtn', { state: 'attached' }); await cp.waitForTimeout(1500);
+    assert.equal(await cp.locator('#refAlert .ra').count(), 0, 'the commentators see no alert');
+    await rctx.close(); await cctx.close();
+  });
+
   await check('The owner hides a graphic from the commentators\' page (default: Pálya hidden, Statisztika visible); the admin link still sees all (owner 2026-12-12)', async () => {
     const hctx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } }));
     const cfg = () => hctx.request.get(`${URL}/live-config`).then(r => r.json());
