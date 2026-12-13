@@ -315,6 +315,29 @@ function exitDefEdit(render = true) {
 const defBanner = () => S.editDef ? `<div class="logoBox" style="margin-bottom:10px"><b>ALAPBEÁLLÍTÁS szerkesztése – minden ÚJ meccsre</b> <small class="hint">(amit itt átállítasz, azzal indul minden meccs, amelyhez még senki nem nyúlt; a már megnyitott meccsek és a közvetítők saját módosításai nem változnak. Semmi nem kerül adásba.)</small>
   <label>Melyik grafika <select id="defView">${DEF_VIEWS.map(g => `<option value="${g}" ${S.graphic === g ? 'selected' : ''}>${esc(COL_LABEL[g] || GRAPHICS[g])}</option>`).join('')}</select></label> <button type="button" class="ghost" id="defDone">Kész – vissza a meccshez</button></div>` : '';
 
+/** Referee change alerts (admin link only, owner 2026-12-13): the collector writes every change of an ALREADY KNOWN referee / controller to data/referee_changes.json; the page asks the server (it reads GitHub's newest copy) every minute and shows what is new, the loaded game's change in red, until the admin clicks "Rendben". */
+const REF_SEEN = 'nbia.live.refseen', REF_WINDOW = 36 * 3600 * 1000;
+let refChanges = [];
+const refSeen = () => { try { return JSON.parse(ls.get(REF_SEEN) || '{}') || {}; } catch { return {}; } };
+const refText = c => { const who = a => a.join(', '); return c.kind === 'controller' ? `ellenőr: ${who(c.removed)} helyett ${who(c.added)}` : (c.removed.length === 1 && c.added.length === 1 ? `${who(c.removed)} helyett ${who(c.added)}` : `kikerült: ${who(c.removed) || '–'}; bekerült: ${who(c.added) || '–'}`); };
+function renderRefAlert() {
+  const box = $('refAlert'); if (!box) return;
+  const seen = refSeen(), now = Date.now(), cur = gameCode($('game').value);
+  const list = S.isAdmin ? refChanges.filter(c => !seen[c.id] && now - Date.parse(c.at) < REF_WINDOW).sort((a, b) => (b.game === cur) - (a.game === cur) || Date.parse(b.at) - Date.parse(a.at)) : [];
+  box.hidden = !list.length;
+  box.innerHTML = list.map(c => `<div class="ra ${c.game === cur ? 'cur' : ''}"><span class="tx"><b>${c.kind === 'controller' ? 'Ellenőr-változás' : 'Játékvezető-változás'}</b> · ${esc(c.home)} – ${esc(c.away)} (${new Date(c.at).toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' })}): ${esc(refText(c))}${c.game === cur ? ' <b>– ez a betöltött meccs!</b>' : ''}</span><button type="button" class="refOk" data-id="${esc(c.id)}">Rendben</button></div>`).join('');
+}
+async function pollRefChanges() {
+  if (!S.isAdmin) return renderRefAlert();
+  try {
+    const r = await fetch(`../referee-changes?${tokenQ().slice(1)}`, { cache: 'no-store' });
+    if (r.ok) refChanges = (await r.json()).changes || [];
+  } catch { /* offline / old server: the last list stays */ }
+  renderRefAlert();
+}
+document.addEventListener('click', e => { const b = e.target.closest?.('.refOk'); if (!b) return; const seen = refSeen(); seen[b.dataset.id] = 1; ls.set(REF_SEEN, JSON.stringify(Object.fromEntries(Object.entries(seen).filter(([id]) => refChanges.some(c => c.id === id))))); renderRefAlert(); });
+setInterval(pollRefChanges, 60000);
+
 function fixedLink() {
   const game = gameCode($('game').value);
   return game ? new URL(`overlay.html?${fixedLinkQuery({ game, token: $('token').value.trim() })}`, location.href).href : '';
@@ -361,7 +384,7 @@ setInterval(pollFeed, 15000);
 
 /** Preview = the link of the selected graphic (what its OBS source shows); with nothing selected the main link. The permanent link below is the main link. */
 function refreshView() {
-  onAirHtml(); $('opts').innerHTML = optionsHtml(); paintMatchCard();
+  onAirHtml(); $('opts').innerHTML = optionsHtml(); paintMatchCard(); renderRefAlert();
   const sel = S.graphic !== 'off' ? COL_LABEL[S.graphic] : '';
   $('sTitle').textContent = sel || 'Nincs adásban'; $('sHint').textContent = sel ? 'A kijelölt mutatók jelennek meg a grafikán. Mentés automatikus.' : 'Válassz egy grafikát az oszlopok közül.';
   const url = fixedLink(); $('link').value = url ? maskUrl(url) : 'Adj meg egy meccs-linket vagy kódot.'; $('copy').disabled = !url;
@@ -416,7 +439,7 @@ async function loadConfig() {
     S.isAdmin = j.admin === true; setServer(true);
     if (key && !S.isAdmin) { ls.set('nbia.live.admin', ''); $('adminInfo').textContent = 'Az admin kulcs hibás, ezért a megjelenés nem állítható.'; } else $('adminInfo').textContent = '';
   } catch { S.isAdmin = false; setServer(false); } // old server / offline: no look controls (the overlay keeps its look)
-  $('defaultsBox').hidden = !S.isAdmin; renderDefaults(); onAirHtml(); // the columns follow the owner's list of visible graphics
+  $('defaultsBox').hidden = !S.isAdmin; renderDefaults(); onAirHtml(); pollRefChanges(); // the columns follow the owner's list of visible graphics
   loadVersion();
 }
 /** Which code the central computer runs (everybody sees it); the owner (admin link) also sees whether a newer one exists and gets the "Frissítés most" button. */

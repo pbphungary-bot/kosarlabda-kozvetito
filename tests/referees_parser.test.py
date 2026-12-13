@@ -64,6 +64,32 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(merged['controller'], 'K')
         self.assertEqual(merged['venue'], 'Teszt Aréna')
 
+    def test_only_changes_of_known_officials_are_reported(self):
+        k = 'https://hunbasket.hu/merkozes/x2627/hun/hun_1'
+        g = lambda refs, c='K': {k: {'home': 'Alfa', 'away': 'Béta', 'venue': 'V', 'referees': refs, 'controller': c}}
+        det = lambda old, new: mod.detect_changes('men', old, new, '2026-12-13T10:00:00+00:00')
+        self.assertEqual(det(g([]), g(['A', 'B', 'C'])), [], 'the first publication of the trio is no change')
+        self.assertEqual(det({}, g(['A', 'B', 'C'])), [], 'a game we did not know before is no change')
+        self.assertEqual(det(g(['A', 'B', 'C']), g(['C', 'A', 'B'])), [], 'a different order is no change')
+        self.assertEqual(det(g(['A', 'B', 'C']), g([])), [], 'a missing value is no change (it is never blanked)')
+        c = det(g(['A', 'B', 'C']), g(['A', 'B', 'D']))
+        self.assertEqual(len(c), 1); self.assertEqual((c[0]['kind'], c[0]['removed'], c[0]['added'], c[0]['game'], c[0]['home']), ('referees', ['C'], ['D'], 'hun_1', 'Alfa'))
+        self.assertEqual(det(g(['A', 'B', 'C'], 'K'), g(['A', 'B', 'C'], 'L'))[0]['kind'], 'controller')
+        self.assertEqual(det(g(['A', 'B', 'C'], ''), g(['A', 'B', 'C'], 'L')), [], 'a first controller is no change')
+
+    def test_changes_file_is_written_only_when_something_new_happens(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            mod.CHANGES = Path(d) / 'referee_changes.json'
+            mod.write_changes([], '2026-12-13T10:00:00+00:00')
+            self.assertEqual(json.loads(mod.CHANGES.read_text(encoding='utf-8'))['changes'], [], 'created empty so the page can read it')
+            before = mod.CHANGES.read_text(encoding='utf-8')
+            mod.write_changes([], '2026-12-13T11:00:00+00:00')
+            self.assertEqual(mod.CHANGES.read_text(encoding='utf-8'), before, 'untouched without news (the stamp only moves with content)')
+            ch = {'id': 'x', 'at': '2099-01-01T00:00:00+00:00'}
+            mod.write_changes([ch], '2026-12-13T12:00:00+00:00')
+            self.assertEqual(json.loads(mod.CHANGES.read_text(encoding='utf-8'))['changes'], [ch])
+
     def test_real_data_files_are_consistent(self):
         for lg in ('men', 'women'):
             data = json.loads((ROOT / 'data' / f'referees_{lg}.json').read_text(encoding='utf-8'))

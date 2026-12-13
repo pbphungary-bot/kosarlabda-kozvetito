@@ -15,8 +15,8 @@ def free_port():
     with socket.socket() as s: s.bind(('127.0.0.1', 0)); return s.getsockname()[1]
 
 
-def call(port, query='', body=None):
-    req = urllib.request.Request(f'http://127.0.0.1:{port}/live-config{query}', data=None if body is None else json.dumps(body).encode(), method='GET' if body is None else 'POST')
+def call(port, query='', body=None, path='/live-config'):
+    req = urllib.request.Request(f'http://127.0.0.1:{port}{path}{query}', data=None if body is None else json.dumps(body).encode(), method='GET' if body is None else 'POST')
     try:
         with urllib.request.urlopen(req, timeout=5) as r: return r.status, json.loads(r.read())
     except urllib.error.HTTPError as e: return e.code, e.read().decode()
@@ -26,6 +26,7 @@ class Server:
     def __init__(self, cfg, admin=ADMIN):
         self.port = free_port()
         env = {**os.environ, 'LIVE_CONFIG_FILE': cfg, 'LIVE_STATE_FILE': cfg + '.state'}
+        env['REFEREE_CHANGES_URL'] = ''  # tests never reach GitHub: the local data file answers
         env.pop('LIVE_ADMIN_KEY', None)
         if admin: env['LIVE_ADMIN_KEY'] = admin
         self.p = subprocess.Popen([sys.executable, str(ROOT / 'tools' / 'serve.py'), str(self.port), '--token', KEY], env=env, stdout=subprocess.DEVNULL)
@@ -213,6 +214,11 @@ class LogoSetting(LiveConfig):
         self.assertEqual(call(self.s.port, adm, {'hiddenG': ['livebox']})[1]['hiddenG'], ['livebox'], 'the owner may hide just the box score')
         self.s.stop(); self.s = Server(self.cfg)
         self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['hiddenG'], ['livebox'], 'his own choice survives a restart')
+
+    def test_referee_changes_come_from_the_data_file_behind_the_access_key(self):
+        self.assertEqual(call(self.s.port, '', path='/referee-changes')[0], 403, 'no key, no answer')
+        st, body = call(self.s.port, f'?token={KEY}', path='/referee-changes')
+        self.assertEqual(st, 200); self.assertIsInstance(body['changes'], list)
 
 if __name__ == '__main__':
     unittest.main()
