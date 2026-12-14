@@ -4,7 +4,7 @@ Detail file of the project record. The short front page is `MANIFEST.md`; the te
 
 ## 6. Open items / ideas
 
-**Open items of 2026-12-14 (live OBS round):** (a) referee alert extras NOT built (not asked): kick-off time / venue / postponement alerts, phone push. (b) The golf-app messages in the chat belong to another repository (no code here); waiting for the owner to name it. (c) All features of this round are REVIEW until the owner approves them in a live game.
+**Open items of 2026-12-14 (live OBS round):** (a) referee alert: the e-mail is built as a GitHub issue (the owner must Watch the repo); extras NOT built (not asked): kick-off time / venue / postponement alerts, phone push. (b) The golf-app messages in the chat belong to another repository (no code here); waiting for the owner to name it. (c) All features of this round are REVIEW until the owner approves them in a live game.
 
 **Open items of 2026-12-11 (control page redesign, `docs/live-system.md` 5h; none asked for yet unless said):** (a) delete `graphics/live-old.html` + `graphics/js/livelinks-old.js` when the owner approves the page; (b) the colour panel is visible to everyone – admin only?; (c) real club crests on the match card (coloured code badges now); (d) at preview size L the permanent link needs a scroll in the right column; (e) a very long mkosz link in the 28 px code field shows only its beginning; (f) the first real OBS test of the new page on a live game (restart the central computer first); (g) mark the page LOCKED once the owner says it is finished.
 
