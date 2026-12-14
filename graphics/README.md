@@ -382,3 +382,7 @@ Az alábbiak **csak az admin linken** (`live.html?token=…&admin=…`) állíth
 * **Alapbeállítások:** az „Alapbeállítások szerkesztése” módban minden grafika kinézete alapértelmezettként menthető; egy új meccs ezekkel indul, a közvetítő módosítása csak arra a meccsre érvényes.
 * **Grafikák elrejtése a közvetítők elől:** „Mely grafikák látszanak a közvetítőknek” (alapból a Pálya rejtett).
 * **Játékvezető-csere riasztás:** az admin linken sáv jelzi, ha egy **már ismert** játékvezető / ellenőr kicserélődött (az első kiosztásról nincs riasztás); a betöltött meccsnél piros „ez a betöltött meccs!”; a *Rendben* gomb megjegyzi az elolvasást. Ezen felül a GitHub is küld e-mailt: a változás egy „🚨 GRAPHICS CHANGE” nevű GitHub-hibajegyet (issue) nyit – ehhez a tárolót figyelni kell (Watch).
+
+
+### Felirat a QR-kód alatt (Webshop és Sarok betét)
+Opcionális (alapból kikapcsolt): a *Felirat a QR-kód alatt* jelölőnégyzettel egy rövid szöveg (pl. `hunbasket.hu/shop`) kerül a QR-kód alá, a fehér keretén belül; a szín állítható (hex kóddal is), és külön bekapcsolható az *árnyék* is, saját színnel (hex kóddal is). A QR-kód ilyenkor kicsit kisebb lesz, hogy elférjen a felirat. A videóban a QR-kód nem kattintható, ezért a felirat a begépelhető változat; a kattintható linket a közvetítés leírásába / chatbe kell tenni.

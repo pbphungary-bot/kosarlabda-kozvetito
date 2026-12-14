@@ -82,6 +82,8 @@
       <summary><h2>QR-kód</h2></summary>
       <div class="qrmake"><input type="text" id="qrUrl" placeholder="Link (pl. https://hunbasket.hu/webshop) – ebből készül a QR-kód" autocomplete="off" spellcheck="false"><button type="button" id="qrMake" class="primary">QR-kód készítése</button></div>
       <div class="row"><label>vagy kész QR-kód képe <input type="file" id="qrFile" accept="image/*"></label><button id="clearQr">Törlés</button></div>
+      <div class="row"><label class="chk" title="Egy rövid szöveg (pl. a link) a QR-kód alatt, a fehér keretén belül. Alapból ki van kapcsolva."><input type="checkbox" id="qrCap"> Felirat a QR-kód alatt</label></div>
+      <div class="row" id="qrCapRow" hidden><label>felirat <input type="text" id="qrCapText" maxlength="60" placeholder="pl. hunbasket.hu/shop" autocomplete="off" spellcheck="false"></label><label>szín <span class="hex"><input type="color" id="qrCapColor"><input type="text" id="qrCapColorT" class="hexT" maxlength="7" placeholder="#rrggbb"></span></label><label class="chk"><input type="checkbox" id="qrCapShadow"> árnyék</label><label>árnyék színe <span class="hex"><input type="color" id="qrCapShadowColor"><input type="text" id="qrCapShadowColorT" class="hexT" maxlength="7" placeholder="#rrggbb"></span></label></div>
       <small class="hint">A link beírása után Enter vagy a gomb: a QR-kód a böngészőben készül, nem megy el sehova. Mindig próbáld ki telefonnal a kész képet: a QR-kód élesen, a fehér keretében kell látszódjon.</small>
     </details>
     <details class="box" data-key="photos" open>

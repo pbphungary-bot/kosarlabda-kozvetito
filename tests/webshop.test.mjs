@@ -218,3 +218,13 @@ test('output size: on a taller picture the sliding phone really leaves the pictu
   assert.ok(top + slideDist(tall) >= 1920, 'below the bottom edge of the 1080 × 1920 picture');
   assert.ok(top + stateAt(tl.phoneStart + 0.001, tall).phone.dy >= 1920 - 1, 'at the moment it appears it is still outside');
 });
+
+import { captionSplit, WEBSHOP_DEFAULTS as WD_CAP } from '../graphics/js/webshop-anim.js';
+import { CORNER_DEFAULTS as CD_CAP } from '../graphics/js/corner-anim.js';
+test('QR caption (owner 2026-12-14): off by default on both inserts, takes a band only when ticked AND filled', () => {
+  assert.equal(WD_CAP.qrCap, false); assert.equal(CD_CAP.qrCap, false); assert.equal(WD_CAP.qrCapShadow, false); assert.equal(CD_CAP.qrCapShadow, false);
+  assert.deepEqual(captionSplit(false, 'hunbasket.hu', 175), { text: '', capH: 0 });
+  assert.deepEqual(captionSplit(true, '   ', 175), { text: '', capH: 0 });
+  const c = captionSplit(true, ' hunbasket.hu/shop ', 175); assert.equal(c.text, 'hunbasket.hu/shop'); assert.equal(c.capH, 35);
+  assert.equal(captionSplit(true, 'x', 10).capH, 16); assert.equal(captionSplit(true, 'x', 1000).capH, 90);
+});

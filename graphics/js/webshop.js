@@ -1,6 +1,6 @@
 // Webshop insert: editor + preview + export (page graphics/webshop.html). Everything on the picture can be swapped: the title plate (text or image),
 // the QR code (image) and the slides on the phone (photos AND short videos). The animation itself is graphics/js/webshop-anim.js (a pure function of time).
-import { WEBSHOP_DEFAULTS, stateAt, timeline, columnLayout, baseSeconds, slideFit, migrateSizes, rgba, normHex, outSize, OUT_PRESETS, objSize, BASE } from './webshop-anim.js';
+import { WEBSHOP_DEFAULTS, stateAt, timeline, columnLayout, baseSeconds, slideFit, migrateSizes, rgba, normHex, outSize, OUT_PRESETS, objSize, BASE, captionSplit, applyCaptionShadow } from './webshop-anim.js';
 import { loadFonts, FONT_FAMILIES } from './engine.js';
 import qrcode from '../vendor/qrcode-generator.mjs';
 import { SOUND_DEFAULTS, SOUND_HTML, INTRO_ID, normSound, webshopCues, loadBuffers, renderMix, pickAudioCodec, encodeAudio, scheduleCues, makePreview, bindSoundUi } from './soundmix.js';
@@ -142,9 +142,14 @@ function plate(c, w, h) {
 /** The QR tile (w × h), top-centre at the origin. */
 function qr(c, w, h) {
   const x = -w / 2; tile(x, 0, w, h, c.qrBg, c.qrBgA, c.qrBorder !== false);
-  const im = pic(c.qr.image);
-  if (im) fit(im, x + 12, 12, w - 24, h - 24, false);
-  else { ctx.fillStyle = '#b8b8b8'; ctx.font = `${64 * Math.min(w / 177, h / 175)}px "${FONT_FAMILIES.regular}"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('QR', 0, h / 2); }
+  const im = pic(c.qr.image), cap = captionSplit(c.qrCap, c.qrCapText, h);
+  if (im) fit(im, x + 12, 12, w - 24, h - 24 - cap.capH, false);
+  else { ctx.fillStyle = '#b8b8b8'; ctx.font = `${64 * Math.min(w / 177, h / 175)}px "${FONT_FAMILIES.regular}"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('QR', 0, (h - cap.capH) / 2); }
+  if (cap.capH) { // caption line in the band at the bottom of the tile, squeezed to the width
+    const fam = `"${FONT_FAMILIES.regular}"`; let px = cap.capH * 0.85; ctx.font = `${px}px ${fam}`;
+    const m = ctx.measureText(cap.text).width, room = w - 24; if (m > room) { px = px * room / m; ctx.font = `${px}px ${fam}`; }
+    ctx.fillStyle = normHex(c.qrCapColor) || '#000000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.save(); applyCaptionShadow(ctx, c, px, normHex); ctx.fillText(cap.text, 0, h - 12 - cap.capH / 2 + 4); ctx.restore();
+  }
 }
 
 // ── the colour of a picture's own edges, for the strips beside / above a picture that does not fill the screen ──
@@ -442,6 +447,14 @@ function bind() {
   num('videoMax', 'videoMax', 1, 120); num('total', 'total', 3, 600);
   for (const k of ['plate', 'qr']) { num(k + 'On', k + 'On', 0, 600); num(k + 'Off', k + 'Off', 0.1, 600); }
   for (const k of ['plate', 'qr', 'phone']) { const el = $(k + 'Show'); el.checked = cfg[k + 'Show'] !== false; el.onchange = () => { cfg[k + 'Show'] = el.checked; changed(); }; }
+  { // optional caption line under the QR code
+    const on = $('qrCap'), tx = $('qrCapText'); on.checked = !!cfg.qrCap; tx.value = cfg.qrCapText || ''; $('qrCapRow').hidden = !cfg.qrCap;
+    on.onchange = () => { cfg.qrCap = on.checked; $('qrCapRow').hidden = !on.checked; changed(); };
+    tx.oninput = () => { cfg.qrCapText = tx.value; changed(); };
+    const sh = $('qrCapShadow'); sh.checked = !!cfg.qrCapShadow; sh.onchange = () => { cfg.qrCapShadow = sh.checked; changed(); };
+    hexPair('qrCapShadowColor', () => cfg.qrCapShadowColor, v => { cfg.qrCapShadowColor = v; });
+    hexPair('qrCapColor', () => cfg.qrCapColor, v => { cfg.qrCapColor = v; });
+  }
   for (const o of OBJ) {
     const put = (key, v) => { cfg[key] = Math.round(lim(v) * 10) / 10; };
     // 'arányos' tick: the other side follows with the ratio the box had when the field was entered (so typing 4, 48, 480 does not distort it)

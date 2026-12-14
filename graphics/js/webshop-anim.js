@@ -27,6 +27,7 @@ export const WEBSHOP_DEFAULTS = {
   plateLock: false, qrLock: false, phoneLock: false, // 'proportional' tick per object: changing its width or height scales the other one with it (the editor only; not used by the drawing)
   plateShow: true, qrShow: true, phoneShow: true, // hide an object altogether (owner 2026-12-01); a hidden object keeps its slot, nothing else moves
   plateOn: 0, plateOff: 0, qrOn: 0, qrOff: 0, // seconds from the start of the loop when the plate / the QR tile appears and when it goes again (0 = as before: from the start / until the end of the loop); the phone has no timer
+  qrCap: false, qrCapText: '', qrCapColor: '#000000', qrCapShadow: false, qrCapShadowColor: '#000000', // optional caption line under the QR code (off by default)
   plateBorder: true, qrBorder: true, // the thin gold edge of the plate / QR tile
   bg: 'transparent', // background of the video export: transparent (VP9 WebM with alpha, for OBS) | magenta | green (key colours)
 };
@@ -159,6 +160,18 @@ export function migrateSizes(s) {
     if (s[key] !== undefined) { const k = Math.max(0.2, Math.min(3, (+s[key] || 100) / 100)); if (s[name + 'W'] === undefined) { s[name + 'W'] = Math.round(BASE[name][0] * k); s[name + 'H'] = Math.round(BASE[name][1] * k); } delete s[key]; }
   }
   return s;
+}
+/** Optional caption line under a QR code (owner 2026-12-14, both insert pages; off by default). `on` = the tick, `text` = the line (a short link, e.g. hunbasket.hu/shop).
+ *  Returns { text, capH }: capH = height in px of the band at the bottom of the QR tile / panel (0 = no caption: nothing changes); the QR picture then fits above that band. */
+export function captionSplit(on, text, h) {
+  const t = String(text || '').trim();
+  if (!on || !t) return { text: '', capH: 0 };
+  return { text: t, capH: Math.round(Math.max(16, Math.min(90, h * 0.2))) };
+}
+/** Sets / clears the caption's drop shadow on a 2D context (call before fillText, then restoreCaptionShadow). Shadow = its own hex colour, offset and blur scale with the text size `px`. */
+export function applyCaptionShadow(ctx, cfg, px, hexOf) {
+  if (!cfg.qrCapShadow) return;
+  ctx.shadowColor = hexOf(cfg.qrCapShadowColor) || '#000000'; ctx.shadowBlur = px * 0.12; ctx.shadowOffsetX = ctx.shadowOffsetY = px * 0.06;
 }
 /** '#abc' / 'abc' / '#aabbcc' → '#aabbcc' (lower case); anything else → null (used by the typed hex fields of both insert pages). */
 export function normHex(s) {

@@ -1,7 +1,7 @@
 // Corner insert: editor + preview + export (page graphics/corner.html). The animation itself is graphics/js/corner-anim.js (a pure function of time).
 // The video handling and the export follow the (finished) Webshop insert, graphics/js/webshop.js, which is NOT touched.
 import { CORNER_DEFAULTS, sidesFor, outSize, OUT_PRESETS, stateAt, timeline, layout, fixPlacement, unrollRect, hasExtraQr, wipeRect, slideOffset, gradientLine, normHex, fitRect, holdSeconds, rgba } from './corner-anim.js';
-import { slideFit } from './webshop-anim.js';
+import { slideFit, captionSplit, applyCaptionShadow } from './webshop-anim.js';
 import { loadFonts, FONT_FAMILIES } from './engine.js';
 import qrcode from '../vendor/qrcode-generator.mjs';
 import { SOUND_HTML, INTRO_ID, normSound, cornerCues, loadBuffers, renderMix, pickAudioCodec, encodeAudio, scheduleCues, makePreview, bindSoundUi } from './soundmix.js';
@@ -110,11 +110,20 @@ function headline(c, r) {
   };
   line(ti.line1, r.y + r.h * (has2 ? 0.4 : 0.52), r.h * (has2 ? 0.58 : 0.74), ti.c1); line(ti.line2, r.y + r.h * 0.82, r.h * 0.2, ti.c2);
 }
+/** The optional caption line in the band at the bottom of a QR panel P (owner 2026-12-14); returns the band's height (0 = none) so the QR picture fits above it. */
+function qrCaption(c, P) {
+  const cap = captionSplit(c.qrCap, c.qrCapText, P.h); if (!cap.capH) return 0;
+  const fam = `"${FONT_FAMILIES.regular}"`; let px = cap.capH * 0.85; ctx.font = `${px}px ${fam}`;
+  const m = ctx.measureText(cap.text).width, room = P.w - 16; if (m > room) { px = px * room / m; ctx.font = `${px}px ${fam}`; }
+  ctx.fillStyle = normHex(c.qrCapColor) || '#000000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.save(); applyCaptionShadow(ctx, c, px, normHex); ctx.fillText(cap.text, P.x + P.w / 2, P.y + P.h - 8 - cap.capH / 2 + 3); ctx.restore();
+  return cap.capH;
+}
 /** The panel with the picture / video (or, when the panel itself is a QR code, the QR code): its background and the content. */
 function mediaPanel(c, P) {
   ctx.fillStyle = rgba(c.panelBg, c.panelBgA); ctx.fillRect(P.x, P.y, P.w, P.h);
   const k = c.content.kind, inset = k === 'qr' || c.content.fit !== 'cover' ? 8 : 0, a = [P.x + inset, P.y + inset, P.w - 2 * inset, P.h - 2 * inset];
   ctx.save(); ctx.beginPath(); ctx.rect(P.x, P.y, P.w, P.h); ctx.clip();
+  if (k === 'qr') { const ch = qrCaption(c, P); a[3] -= ch; }
   const im = k === 'video' ? videoImage(stateAt(t0, c).li) : pic(k === 'qr' ? c.content.qrImage : c.content.image);
   if (im) { const [nw, nh] = dim(im); ctx.drawImage(im, ...(k === 'qr' ? fitRect(nw, nh, ...a, 'contain') : slideFit(nw, nh, ...a, c.content))); } // a picture / video: fit, zoom and shift as set (like the Webshop's phone screen)
   else if (k === 'qr') placeholderQr(P);
@@ -123,8 +132,8 @@ function mediaPanel(c, P) {
 /** The optional extra QR panel between the headline and the picture / video. */
 function extraQrPanel(c, P) {
   ctx.fillStyle = rgba(c.panelBg, c.panelBgA); ctx.fillRect(P.x, P.y, P.w, P.h);
-  const im = pic(c.content.xqrImage);
-  if (im) { const [nw, nh] = dim(im); ctx.drawImage(im, ...fitRect(nw, nh, P.x + 8, P.y + 8, P.w - 16, P.h - 16, 'contain')); } else placeholderQr(P);
+  const im = pic(c.content.xqrImage), ch = qrCaption(c, P);
+  if (im) { const [nw, nh] = dim(im); ctx.drawImage(im, ...fitRect(nw, nh, P.x + 8, P.y + 8, P.w - 16, P.h - 16 - ch, 'contain')); } else placeholderQr(P);
 }
 function placeholderQr(P) { ctx.fillStyle = '#b8b8b8'; ctx.font = `${Math.min(P.w, P.h) * 0.3}px "${FONT_FAMILIES.regular}"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('QR', P.x + P.w / 2, P.y + P.h / 2); }
 function panels(c, L) { mediaPanel(c, L.panel); if (L.qrPanel) extraQrPanel(c, L.qrPanel); }
@@ -294,6 +303,11 @@ function bind() {
   pick('qrFile', 800, true, src => { cfg.content.qrImage = src; cfg.content.url = ''; $('qrUrl').value = ''; });
   pick('imgFile', 1400, false, src => { cfg.content.image = src; });
   $('vidFile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { await addVideo(f); } catch (err) { $('warn').textContent = `Nem olvasható videó: ${f.name}`; } showKind(); changed(); };
+  { const on = $('qrCap'); on.checked = !!cfg.qrCap; $('qrCapText').value = cfg.qrCapText || ''; $('qrCapRow').hidden = !cfg.qrCap;
+    on.onchange = () => { cfg.qrCap = on.checked; $('qrCapRow').hidden = !on.checked; changed(); }; $('qrCapText').oninput = () => { cfg.qrCapText = $('qrCapText').value; changed(); };
+    const sh = $('qrCapShadow'); sh.checked = !!cfg.qrCapShadow; sh.onchange = () => { cfg.qrCapShadow = sh.checked; changed(); };
+    shows.push(hexField('qrCapShadowColor', 'qrCapShadowColorT', () => cfg.qrCapShadowColor, v => { cfg.qrCapShadowColor = v; }));
+    shows.push(hexField('qrCapColor', 'qrCapColorT', () => cfg.qrCapColor, v => { cfg.qrCapColor = v; })); }
   $('xqr').checked = !!cfg.xqr; $('xqr').onchange = () => { cfg.xqr = $('xqr').checked; showKind(); changed(); };
   num('qh', () => cfg.qh, v => { cfg.qh = v; }, 40, 800);
   $('xqrUrl').value = cfg.content.xurl || ''; $('xqrMake').onclick = makeXqr; $('xqrUrl').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); makeXqr(); } };
