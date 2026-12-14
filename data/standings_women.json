@@ -1,8 +1,8 @@
 {
   "competition": "Női NB I/A",
   "source": "https://hunbasket.hu/tabella/noi",
-  "updated_at": "2026-12-12T19:28:14.253094+00:00",
-  "checked_at": "2026-12-13T08:08:07.205939+00:00",
+  "updated_at": "2026-12-14T00:03:04.428581+00:00",
+  "checked_at": "2026-12-14T00:03:04.428581+00:00",
   "standings": [
     {
       "rank": 1,
@@ -37,12 +37,12 @@
     {
       "rank": 4,
       "name": "KSC Szekszárd",
-      "played": 10,
-      "points": 17,
+      "played": 11,
+      "points": 18,
       "wins": 7,
-      "losses": 3,
-      "scored": 812,
-      "conceded": 644
+      "losses": 4,
+      "scored": 878,
+      "conceded": 723
     },
     {
       "rank": 5,
@@ -57,12 +57,12 @@
     {
       "rank": 6,
       "name": "NKA Universitas Pécs",
-      "played": 10,
-      "points": 15,
-      "wins": 5,
+      "played": 11,
+      "points": 17,
+      "wins": 6,
       "losses": 5,
-      "scored": 712,
-      "conceded": 665
+      "scored": 791,
+      "conceded": 731
     },
     {
       "rank": 7,
