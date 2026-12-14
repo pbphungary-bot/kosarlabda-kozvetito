@@ -381,4 +381,4 @@ Az alábbiak **csak az admin linken** (`live.html?token=…&admin=…`) állíth
 * **Tippmix logó a pálya középkörében:** globális kapcsoló, átlátszóság csúszka, fehér kör jelölő.
 * **Alapbeállítások:** az „Alapbeállítások szerkesztése” módban minden grafika kinézete alapértelmezettként menthető; egy új meccs ezekkel indul, a közvetítő módosítása csak arra a meccsre érvényes.
 * **Grafikák elrejtése a közvetítők elől:** „Mely grafikák látszanak a közvetítőknek” (alapból a Pálya rejtett).
-* **Játékvezető-csere riasztás:** az admin linken sáv jelzi, ha egy **már ismert** játékvezető / ellenőr kicserélődött (az első kiosztásról nincs riasztás); a betöltött meccsnél piros „ez a betöltött meccs!”; a *Rendben* gomb megjegyzi az elolvasást.
+* **Játékvezető-csere riasztás:** az admin linken sáv jelzi, ha egy **már ismert** játékvezető / ellenőr kicserélődött (az első kiosztásról nincs riasztás); a betöltött meccsnél piros „ez a betöltött meccs!”; a *Rendben* gomb megjegyzi az elolvasást. Ezen felül a GitHub is küld e-mailt: a változás egy „🚨 GRAPHICS CHANGE” nevű GitHub-hibajegyet (issue) nyit – ehhez a tárolót figyelni kell (Watch).
