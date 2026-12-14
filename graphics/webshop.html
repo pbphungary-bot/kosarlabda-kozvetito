@@ -6,6 +6,7 @@
 <title>Webshop betét</title>
 <link rel="stylesheet" href="css/studio.css">
 <style>
+  details.sub { margin: 6px 0; border-left: 2px solid #3a4152; padding-left: 8px; } details.sub > summary { cursor: pointer; font-size: 13px; opacity: .85; }
   body { max-width: 1500px; margin: 0 auto; padding: 18px; }
   h1 { font-size: 22px; margin: 0 0 4px; }
   .box > summary { cursor: pointer; list-style: none; }
@@ -72,6 +73,9 @@
       <div id="titleText">
         <div class="grid2"><label>1. sor<input type="text" id="line1"></label><label>2. sor<input type="text" id="line2"></label></div>
         <div class="row"><label>1. sor színe <span class="hex"><input type="color" id="c1"><input type="text" id="c1T" class="hexT" maxlength="7" placeholder="#rrggbb"></span></label><label>2. sor színe <span class="hex"><input type="color" id="c2"><input type="text" id="c2T" class="hexT" maxlength="7" placeholder="#rrggbb"></span></label></div>
+        <details class="sub"><summary>1. sor megjelenése</summary><div id="titleStyle1"></div></details>
+        <details class="sub"><summary>2. sor megjelenése</summary><div id="titleStyle2"></div></details>
+        <div class="row"><label>Jel (logó) mérete % <input type="number" id="iconK" min="20" max="300" step="5" placeholder="100"></label></div>
         <div class="row"><label>Jel (logó) a szöveg előtt <input type="file" id="titleIcon" accept="image/*"></label><button id="clearIcon">Jel törlése</button></div>
       </div>
       <div id="titleImg" hidden>
@@ -82,6 +86,9 @@
       <summary><h2>QR-kód</h2></summary>
       <div class="qrmake"><input type="text" id="qrUrl" placeholder="Link (pl. https://hunbasket.hu/webshop) – ebből készül a QR-kód" autocomplete="off" spellcheck="false"><button type="button" id="qrMake" class="primary">QR-kód készítése</button></div>
       <div class="row"><label>vagy kész QR-kód képe <input type="file" id="qrFile" accept="image/*"></label><button id="clearQr">Törlés</button></div>
+      <div class="row"><label class="chk" title="Egy rövid szöveg (pl. a link) a QR-kód alatt, a fehér keretén belül. Alapból ki van kapcsolva."><input type="checkbox" id="qrCap"> Felirat a QR-kód alatt</label></div>
+      <div class="row" id="qrCapRow" hidden><label>felirat <input type="text" id="qrCapText" maxlength="60" placeholder="pl. hunbasket.hu/shop" autocomplete="off" spellcheck="false"></label><label>szín <span class="hex"><input type="color" id="qrCapColor"><input type="text" id="qrCapColorT" class="hexT" maxlength="7" placeholder="#rrggbb"></span></label></div>
+      <details class="sub" id="qrCapStyleBox"><summary>Felirat megjelenése (méret, betű, körvonal, árnyék)</summary><div id="qrCapStyle"></div></details>
       <small class="hint">A link beírása után Enter vagy a gomb: a QR-kód a böngészőben készül, nem megy el sehova. Mindig próbáld ki telefonnal a kész képet: a QR-kód élesen, a fehér keretében kell látszódjon.</small>
     </details>
     <details class="box" data-key="photos" open>

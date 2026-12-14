@@ -31,6 +31,7 @@ Basketball commentator tool for the Hungarian NB I/A (men + women, always separa
 2. **Graphics Studio** (`graphics/`) – browser-based broadcast graphics from the owner's PSD designs, exported as transparent 1920×1080 PNG (the two insert pages, Webshop and Corner, have a selectable output size since 2026-12-01) (and a ZIP package per match).
 
 ## 2. Where we stopped (2026-12-14)
+- **QR caption (owner 2026-12-14, REVIEW, PR open):** optional text line under the QR code on the Webshop and Corner inserts (off by default, own colour, optional shadow with own colour; **round 2: full text looks (size %, Regular/Italic, spacing, outline, shadow) for the caption and both header lines, Webshop logo size**; `docs/graphics.md`). A QR cannot be clickable in a video; the caption is the typed fallback.
 - **State:** everything the owner asked for is merged on `main` (PRs #139, #140, #141); no open pull request. The branch `claude/focused-dirac-vkihwr` restarts from `main` at the start of every session.
 - **Owner session of 2026-12-10 / 11 (all both leagues; Kulcsjátékosok and Játékos-különleges LOCKED by the owner on 2026-12-11):**
   - **Játékos-különleges:** every column has its own source (manual / season / season all series / previous season / **a season picked by hand from the player page** / career / last N games, N 1–20 per column), colour + shadow picker per column and per kind of text, one **Alaphelyzet – MINDEN visszaáll** reset (asks first, keeps the saved "alap").
