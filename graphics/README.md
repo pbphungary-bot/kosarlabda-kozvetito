@@ -371,3 +371,14 @@ A tulajdonos ezen a napon az első hat mellé lezárta (LOCKED) ezeket is: **Ker
 A Hunbasket kis eredményjelzőjének mása, külön oldalon. **Mit kapcsolhatsz automatikusra / kézire** (tételenként): pontszám, negyed, csapathibák, időkérések. Kézi módban: pont beírva vagy +1 +2 +3 / −1 −2 −3 gombokkal, csapathiba ±, időkérés, negyed (1ST–4TH, majd OT1, OT2, OT3…), visszaszámláló óra (percre-másodpercre beállítható, indítás / megállítás, ±1 mp) és támadóidő (24 / 14). Az óra és a támadóidő mindig kézi (a netcasting adatfolyam nem ad futó órát). A csapatok megjelenhetnek **logóval + rövid névvel**, **csak névvel** vagy **csak logóval**. A felirat a sáv alatt alapból „Az MTVA hozzájárulásával”, átírható. Az állapot a központi gépen van, így bárhonnan vezérelhető; az OBS-be a lap tetején lévő **OBS link** kerül (böngésző-forrás, 1920×1080, átlátszó). A központi gépet újra kell indítani (vagy *Frissítés most*), hogy az új szerverkódot megkapja.
 
 **Telefonos nézet:** az Eredményjelző vezérlő oldala telefonon magától a telefonos elrendezésre vált (nagy gombok, az előnézet felül marad, a beállítások a ⚙ gomb mögött). A cím melletti gombbal (*Asztali nézet* / *Mobil nézet*) kézzel is átváltható, a böngésző megjegyzi. A mínusz gombokhoz két koppintás kell (véletlen levonás ellen); az óra futása alatt a kijelző ébren marad.
+
+## Élő OBS grafikák – admin beállítások (2026-12-14)
+Az alábbiak **csak az admin linken** (`live.html?token=…&admin=…`) állíthatók; a közvetítők csak a meccset választják és a linkeket másolják.
+* **Statisztika:** a címsorban a negyedenkénti állás táblázata (1 2 3 4, hosszabbításnál H), a csapatnév mögött a végeredmény; öt globális szín (be, ki, árnyék, fejléc, vonal).
+* **Logó grafikánként:** a partnerlogó helye és mérete minden grafikához külön állítható; csak az adásban lévő grafika logója látszik.
+* **Oszlopok (bars) kinézet:** a *Csapatok összevetése* és a *Haladó statisztika* új, oszlopos kinézete (a jobb érték zöld, a gyengébb piros, egyenlő szürke).
+* **Három vezető:** hex színkód, szövegárnyék színe és vastagsága, kerek fotók.
+* **Tippmix logó a pálya középkörében:** globális kapcsoló, átlátszóság csúszka, fehér kör jelölő.
+* **Alapbeállítások:** az „Alapbeállítások szerkesztése” módban minden grafika kinézete alapértelmezettként menthető; egy új meccs ezekkel indul, a közvetítő módosítása csak arra a meccsre érvényes.
+* **Grafikák elrejtése a közvetítők elől:** „Mely grafikák látszanak a közvetítőknek” (alapból a Pálya rejtett).
+* **Játékvezető-csere riasztás:** az admin linken sáv jelzi, ha egy **már ismert** játékvezető / ellenőr kicserélődött (az első kiosztásról nincs riasztás); a betöltött meccsnél piros „ez a betöltött meccs!”; a *Rendben* gomb megjegyzi az elolvasást. Ezen felül a GitHub is küld e-mailt: a változás egy „🚨 GRAPHICS CHANGE” nevű GitHub-hibajegyet (issue) nyit – ehhez a tárolót figyelni kell (Watch).
