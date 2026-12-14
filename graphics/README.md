@@ -386,3 +386,6 @@ Az alábbiak **csak az admin linken** (`live.html?token=…&admin=…`) állíth
 
 ### Felirat a QR-kód alatt (Webshop és Sarok betét)
 Opcionális (alapból kikapcsolt): a *Felirat a QR-kód alatt* jelölőnégyzettel egy rövid szöveg (pl. `hunbasket.hu/shop`) kerül a QR-kód alá, a fehér keretén belül; a szín állítható (hex kóddal is), és külön bekapcsolható az *árnyék* is, saját színnel (hex kóddal is). A QR-kód ilyenkor kicsit kisebb lesz, hogy elférjen a felirat. A videóban a QR-kód nem kattintható, ezért a felirat a begépelhető változat; a kattintható linket a közvetítés leírásába / chatbe kell tenni.
+
+### Szövegek megjelenése (Webshop és Sarok betét)
+A QR-felirat és a **cím / címsor mindkét sora** külön állítható (*megjelenése* lenyitható rész): **méret %** (100 = az automatikus méret; nagyobb értéknél a szöveg kilóghat), **betű** (League Gothic vagy dőlt – más betűtípus nincs), **betűköz**, **körvonal** (szín + vastagság) és **árnyék** (szín, elmosás, távolság); minden színhez hex kód is megadható. *Alaphelyzet* gomb szövegenként. A Webshopnál a cím előtti **Jel (logó) mérete %** is állítható.

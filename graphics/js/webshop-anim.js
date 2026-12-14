@@ -5,7 +5,7 @@
 // The whole loop can be given a fixed length (cfg.total): the slides' times are then scaled to fill exactly that.
 
 export const WEBSHOP_DEFAULTS = {
-  title: { mode: 'text', line1: 'HUNBASKET', line2: 'WEBSHOP', c1: '#a3191f', c2: '#0b6b3a', image: null, icon: null },
+  title: { mode: 'text', line1: 'HUNBASKET', line2: 'WEBSHOP', c1: '#a3191f', c2: '#0b6b3a', s1: {}, s2: {}, iconK: 100, image: null, icon: null }, // s1 / s2: the look of each line (textstyle.js); iconK: size of the logo before the text in %
   qr: { image: null },
   photos: [], // the slides, in order: [{ src, name, dur? }] photos, [{ kind: 'video', vid, name, vdur, dur? }] videos
   hold: 2, // seconds per photo (unless the slide has its own)
@@ -27,7 +27,8 @@ export const WEBSHOP_DEFAULTS = {
   plateLock: false, qrLock: false, phoneLock: false, // 'proportional' tick per object: changing its width or height scales the other one with it (the editor only; not used by the drawing)
   plateShow: true, qrShow: true, phoneShow: true, // hide an object altogether (owner 2026-12-01); a hidden object keeps its slot, nothing else moves
   plateOn: 0, plateOff: 0, qrOn: 0, qrOff: 0, // seconds from the start of the loop when the plate / the QR tile appears and when it goes again (0 = as before: from the start / until the end of the loop); the phone has no timer
-  qrCap: false, qrCapText: '', qrCapColor: '#000000', qrCapShadow: false, qrCapShadowColor: '#000000', // optional caption line under the QR code (off by default)
+  qrCap: false, qrCapText: '', qrCapColor: '#000000', qrCapSt: {}, // caption look: size %, font, spacing, outline, shadow (textstyle.js)
+  // optional caption line under the QR code (off by default)
   plateBorder: true, qrBorder: true, // the thin gold edge of the plate / QR tile
   bg: 'transparent', // background of the video export: transparent (VP9 WebM with alpha, for OBS) | magenta | green (key colours)
 };
@@ -163,15 +164,10 @@ export function migrateSizes(s) {
 }
 /** Optional caption line under a QR code (owner 2026-12-14, both insert pages; off by default). `on` = the tick, `text` = the line (a short link, e.g. hunbasket.hu/shop).
  *  Returns { text, capH }: capH = height in px of the band at the bottom of the QR tile / panel (0 = no caption: nothing changes); the QR picture then fits above that band. */
-export function captionSplit(on, text, h) {
+export function captionSplit(on, text, h, k = 1) {
   const t = String(text || '').trim();
   if (!on || !t) return { text: '', capH: 0 };
-  return { text: t, capH: Math.round(Math.max(16, Math.min(90, h * 0.2))) };
-}
-/** Sets / clears the caption's drop shadow on a 2D context (call before fillText, then restoreCaptionShadow). Shadow = its own hex colour, offset and blur scale with the text size `px`. */
-export function applyCaptionShadow(ctx, cfg, px, hexOf) {
-  if (!cfg.qrCapShadow) return;
-  ctx.shadowColor = hexOf(cfg.qrCapShadowColor) || '#000000'; ctx.shadowBlur = px * 0.12; ctx.shadowOffsetX = ctx.shadowOffsetY = px * 0.06;
+  return { text: t, capH: Math.round(Math.min(h * 0.5, Math.max(16, Math.min(90, h * 0.2)) * Math.max(0.1, k))) }; // k = the caption's size factor (size % / 100): a bigger caption gets a taller band
 }
 /** '#abc' / 'abc' / '#aabbcc' → '#aabbcc' (lower case); anything else → null (used by the typed hex fields of both insert pages). */
 export function normHex(s) {

@@ -222,9 +222,23 @@ test('output size: on a taller picture the sliding phone really leaves the pictu
 import { captionSplit, WEBSHOP_DEFAULTS as WD_CAP } from '../graphics/js/webshop-anim.js';
 import { CORNER_DEFAULTS as CD_CAP } from '../graphics/js/corner-anim.js';
 test('QR caption (owner 2026-12-14): off by default on both inserts, takes a band only when ticked AND filled', () => {
-  assert.equal(WD_CAP.qrCap, false); assert.equal(CD_CAP.qrCap, false); assert.equal(WD_CAP.qrCapShadow, false); assert.equal(CD_CAP.qrCapShadow, false);
+  assert.equal(WD_CAP.qrCap, false); assert.equal(CD_CAP.qrCap, false); assert.deepEqual(WD_CAP.qrCapSt, {}); assert.deepEqual(CD_CAP.qrCapSt, {});
   assert.deepEqual(captionSplit(false, 'hunbasket.hu', 175), { text: '', capH: 0 });
   assert.deepEqual(captionSplit(true, '   ', 175), { text: '', capH: 0 });
   const c = captionSplit(true, ' hunbasket.hu/shop ', 175); assert.equal(c.text, 'hunbasket.hu/shop'); assert.equal(c.capH, 35);
-  assert.equal(captionSplit(true, 'x', 10).capH, 16); assert.equal(captionSplit(true, 'x', 1000).capH, 90);
+  assert.equal(captionSplit(true, 'x', 10).capH, 5); assert.equal(captionSplit(true, 'x', 1000).capH, 90);
+});
+
+import { normStyle, isPlain, sizeK, familyOf, fixStyles, STYLE_DEFAULTS } from '../graphics/js/textstyle.js';
+test('text style (owner 2026-12-14): defaults are plain, silly numbers are limited, size % is a factor, font is Regular / Italic only', () => {
+  assert.ok(isPlain({})); assert.ok(isPlain(null)); assert.deepEqual(normStyle({}), STYLE_DEFAULTS);
+  assert.equal(sizeK({ size: 150 }), 1.5); assert.equal(sizeK({ size: 'x' }), 1); assert.equal(sizeK({ size: 5000 }), 5);
+  assert.equal(normStyle({ shadowColor: 'nonsense' }).shadowColor, '#000000'); assert.equal(normStyle({ shadowColor: '#abc' }).shadowColor, '#aabbcc');
+  assert.equal(familyOf({}, { regular: 'R', italic: 'I' }), '"R"'); assert.equal(familyOf({ italic: true }, { regular: 'R', italic: 'I' }), '"I"');
+  assert.ok(!isPlain({ shadow: true }));
+  assert.equal(captionSplit(true, 'x', 175, 2).capH, 70); assert.equal(captionSplit(true, 'x', 175, 10).capH, 88);
+});
+test('text style: saved settings of the first caption version (flat shadow keys) become a style; every style slot is an object', () => {
+  const c = fixStyles({ title: { s1: 'junk' }, qrCapShadow: true, qrCapShadowColor: '#ff0000' });
+  assert.equal(c.qrCapSt.shadow, true); assert.equal(c.qrCapSt.shadowColor, '#ff0000'); assert.deepEqual(c.title.s1, {}); assert.ok(!('qrCapShadow' in c));
 });

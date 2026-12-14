@@ -1,6 +1,7 @@
 // Webshop insert: editor + preview + export (page graphics/webshop.html). Everything on the picture can be swapped: the title plate (text or image),
 // the QR code (image) and the slides on the phone (photos AND short videos). The animation itself is graphics/js/webshop-anim.js (a pure function of time).
-import { WEBSHOP_DEFAULTS, stateAt, timeline, columnLayout, baseSeconds, slideFit, migrateSizes, rgba, normHex, outSize, OUT_PRESETS, objSize, BASE, captionSplit, applyCaptionShadow } from './webshop-anim.js';
+import { WEBSHOP_DEFAULTS, stateAt, timeline, columnLayout, baseSeconds, slideFit, migrateSizes, rgba, normHex, outSize, OUT_PRESETS, objSize, BASE, captionSplit } from './webshop-anim.js';
+import { fixStyles, normStyle, sizeK, familyOf, drawStyled, measureStyled, fitPx, styleHtml, bindStyle } from './textstyle.js';
 import { loadFonts, FONT_FAMILIES } from './engine.js';
 import qrcode from '../vendor/qrcode-generator.mjs';
 import { SOUND_DEFAULTS, SOUND_HTML, INTRO_ID, normSound, webshopCues, loadBuffers, renderMix, pickAudioCodec, encodeAudio, scheduleCues, makePreview, bindSoundUi } from './soundmix.js';
@@ -21,7 +22,7 @@ function load() {
   try {
     const s = migrateSizes(JSON.parse(localStorage.getItem(STORE) || 'null'));
     if (s && s.videoMax === 6) s.videoMax = 0; // 6 s was the old default cap; the default is now the video's whole length
-    if (s && typeof s === 'object') return { ...d, ...s, title: { ...d.title, ...(s.title || {}) }, qr: { ...d.qr, ...(s.qr || {}) }, sound: normSound(s.sound), photos: Array.isArray(s.photos) ? s.photos.filter(p => p && (p.src || (p.kind === 'video' && p.vid))) : [] };
+    if (s && typeof s === 'object') return fixStyles({ ...d, ...s, title: { ...d.title, ...(s.title || {}) }, qr: { ...d.qr, ...(s.qr || {}) }, sound: normSound(s.sound), photos: Array.isArray(s.photos) ? s.photos.filter(p => p && (p.src || (p.kind === 'video' && p.vid))) : [] });
   } catch (e) { /* private mode / bad data: defaults */ }
   return d;
 }
@@ -120,35 +121,38 @@ function plate(c, w, h) {
   const x = -w / 2, k = h / 115; tile(x, 0, w, h, c.plateBg, c.plateBgA, c.plateBorder !== false);
   const ti = c.title;
   if (ti.mode === 'image') { const im = pic(ti.image); if (im) fit(im, x + 8, 8, w - 16, h - 16, false); return; }
-  const ic = pic(ti.icon), iw = Math.min(98 * k, w * 0.3), tx = ic ? x + 12 + iw + 8 : x + 20, tw = Math.max(10, w - (tx - x) - 14);
-  if (ic) fit(ic, x + 12, 10 * k, iw, h - 20 * k, false);
+  const ik = Math.max(0.2, Math.min(3, (+ti.iconK || 100) / 100)), ic = pic(ti.icon), iw = Math.min(98 * k * ik, w * 0.6), tx = ic ? x + 12 + iw + 8 : x + 20, tw = Math.max(10, w - (tx - x) - 14);
+  if (ic) { const ih = Math.min(h - 20 * k, (h - 20 * k) * ik); fit(ic, x + 12, (h - ih) / 2, iw, ih, false); } // the logo before the text: its size follows 'iconK' %, centred vertically
   ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'center';
   // Owner 2026-12-03: a single line stands in the MIDDLE of the box, and with two lines the real ink height of each (long vowels Ő / Ű rise above the capitals) decides
   // the layout, so the second line's accents never touch the first line. Lines are centred together; if they do not fit the plate's height both get smaller.
-  const fam = `"${FONT_FAMILIES.regular}"`, up = v => String(v || '').toLocaleUpperCase('hu-HU');
-  const L = [[up(ti.line1), ti.c1], [up(ti.line2), ti.c2]].filter(l => l[0]);
+  // Owner 2026-12-14: each line has its own look (size %, font, spacing, outline, shadow: textstyle.js); the size % comes AFTER the automatic fitting.
+  const up = v => String(v || '').toLocaleUpperCase('hu-HU');
+  const L = [[up(ti.line1), ti.c1, ti.s1], [up(ti.line2), ti.c2, ti.s2]].filter(l => l[0]);
   if (!L.length) return;
-  const fitPx = txt => { let px = 58 * k; ctx.font = `${px}px ${fam}`; const m = ctx.measureText(txt).width; if (m > tw) px = px * tw / m; return px; };
-  const ink = (txt, px) => { ctx.font = `${px}px ${fam}`; ctx.textAlign = 'center'; const m = ctx.measureText(txt); return Math.max(m.actualBoundingBoxAscent || 0, 0.72 * px); }; // at least the capital height
-  let px = L.map(l => fitPx(l[0]));
+  const fitOne = l => fitPx(ctx, l[0], 58 * k, tw, l[2], FONT_FAMILIES);
+  const ink = (txt, px, st) => { ctx.font = `${px}px ${familyOf(st, FONT_FAMILIES)}`; ctx.textAlign = 'center'; const m = ctx.measureText(txt); return Math.max(m.actualBoundingBoxAscent || 0, 0.72 * px); }; // at least the capital height
+  let px = L.map(fitOne);
   if (L.length === 2) {
-    const room = h - 2 * 11 * k, need = () => px.reduce((a, v, i) => a + ink(L[i][0], v), 0) + 0.14 * Math.min(...px);
+    const room = h - 2 * 11 * k, need = () => px.reduce((a, v, i) => a + ink(L[i][0], v, L[i][2]), 0) + 0.14 * Math.min(...px);
     const n = need(); if (n > room) px = px.map(v => v * room / n);
   }
-  const asc = L.map((l, i) => ink(l[0], px[i])), gap = L.length === 2 ? 0.14 * Math.min(...px) : 0, total = asc.reduce((a, v) => a + v, 0) + gap;
+  px = px.map((v, i) => v * sizeK(L[i][2]));
+  const asc = L.map((l, i) => ink(l[0], px[i], l[2])), gap = L.length === 2 ? 0.14 * Math.min(...px) : 0, total = asc.reduce((a, v) => a + v, 0) + gap;
   let y = (h - total) / 2;
-  L.forEach((l, i) => { y += asc[i]; ctx.font = `${px[i]}px ${fam}`; ctx.fillStyle = l[1]; ctx.fillText(l[0], tx + tw / 2, y); y += gap; });
+  ctx.textAlign = 'center';
+  L.forEach((l, i) => { y += asc[i]; drawStyled(ctx, l[0], tx + tw / 2, y, px[i], l[2], l[1], FONT_FAMILIES); y += gap; });
 }
 /** The QR tile (w × h), top-centre at the origin. */
 function qr(c, w, h) {
   const x = -w / 2; tile(x, 0, w, h, c.qrBg, c.qrBgA, c.qrBorder !== false);
-  const im = pic(c.qr.image), cap = captionSplit(c.qrCap, c.qrCapText, h);
+  const st = c.qrCapSt, cap = captionSplit(c.qrCap, c.qrCapText, h, sizeK(st)), im = pic(c.qr.image);
   if (im) fit(im, x + 12, 12, w - 24, h - 24 - cap.capH, false);
   else { ctx.fillStyle = '#b8b8b8'; ctx.font = `${64 * Math.min(w / 177, h / 175)}px "${FONT_FAMILIES.regular}"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('QR', 0, (h - cap.capH) / 2); }
-  if (cap.capH) { // caption line in the band at the bottom of the tile, squeezed to the width
-    const fam = `"${FONT_FAMILIES.regular}"`; let px = cap.capH * 0.85; ctx.font = `${px}px ${fam}`;
-    const m = ctx.measureText(cap.text).width, room = w - 24; if (m > room) { px = px * room / m; ctx.font = `${px}px ${fam}`; }
-    ctx.fillStyle = normHex(c.qrCapColor) || '#000000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.save(); applyCaptionShadow(ctx, c, px, normHex); ctx.fillText(cap.text, 0, h - 12 - cap.capH / 2 + 4); ctx.restore();
+  if (cap.capH) { // caption line in the band at the bottom of the tile: automatic size squeezed to the width, then the size % of its style
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const px = fitPx(ctx, cap.text, cap.capH / sizeK(st) * 0.85, w - 24, st, FONT_FAMILIES) * sizeK(st);
+    drawStyled(ctx, cap.text, 0, h - 12 - cap.capH / 2 + 4, px, st, c.qrCapColor, FONT_FAMILIES);
   }
 }
 
@@ -447,13 +451,17 @@ function bind() {
   num('videoMax', 'videoMax', 1, 120); num('total', 'total', 3, 600);
   for (const k of ['plate', 'qr']) { num(k + 'On', k + 'On', 0, 600); num(k + 'Off', k + 'Off', 0.1, 600); }
   for (const k of ['plate', 'qr', 'phone']) { const el = $(k + 'Show'); el.checked = cfg[k + 'Show'] !== false; el.onchange = () => { cfg[k + 'Show'] = el.checked; changed(); }; }
-  { // optional caption line under the QR code
-    const on = $('qrCap'), tx = $('qrCapText'); on.checked = !!cfg.qrCap; tx.value = cfg.qrCapText || ''; $('qrCapRow').hidden = !cfg.qrCap;
-    on.onchange = () => { cfg.qrCap = on.checked; $('qrCapRow').hidden = !on.checked; changed(); };
+  { // optional caption line under the QR code: text, colour and its look (size, font, spacing, outline, shadow)
+    const on = $('qrCap'), tx = $('qrCapText'); on.checked = !!cfg.qrCap; tx.value = cfg.qrCapText || ''; $('qrCapRow').hidden = $('qrCapStyleBox').hidden = !cfg.qrCap;
+    on.onchange = () => { cfg.qrCap = on.checked; $('qrCapRow').hidden = $('qrCapStyleBox').hidden = !on.checked; changed(); };
     tx.oninput = () => { cfg.qrCapText = tx.value; changed(); };
-    const sh = $('qrCapShadow'); sh.checked = !!cfg.qrCapShadow; sh.onchange = () => { cfg.qrCapShadow = sh.checked; changed(); };
-    hexPair('qrCapShadowColor', () => cfg.qrCapShadowColor, v => { cfg.qrCapShadowColor = v; });
     hexPair('qrCapColor', () => cfg.qrCapColor, v => { cfg.qrCapColor = v; });
+    $('qrCapStyle').innerHTML = styleHtml('qcs'); bindStyle(document, 'qcs', cfg.qrCapSt, changed);
+  }
+  { // the title plate: a look for each line, and the size of the logo
+    $('titleStyle1').innerHTML = styleHtml('ts1'); bindStyle(document, 'ts1', cfg.title.s1, changed);
+    $('titleStyle2').innerHTML = styleHtml('ts2'); bindStyle(document, 'ts2', cfg.title.s2, changed);
+    const ik = $('iconK'); ik.value = cfg.title.iconK ?? 100; ik.oninput = () => { const v = parseFloat(ik.value); if (v > 0) { cfg.title.iconK = Math.max(20, Math.min(300, v)); changed(); } };
   }
   for (const o of OBJ) {
     const put = (key, v) => { cfg[key] = Math.round(lim(v) * 10) / 10; };
