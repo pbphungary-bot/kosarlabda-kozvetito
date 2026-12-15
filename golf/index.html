@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sim course picker</title>
+<meta name="claude:search" content="A random golf course picker for a Full Swing simulator. Press one big button to draw a course, and it shows the menu page and slot where to find it in the sim's New Round screen. Re-roll if someone hates it, avoid repeats until you reset, switch courses on or off, and add your own. Dark green, large type, made for a sim room screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: one centered column, big result card on top, course list below. */
+:root{
+  --bg:#0d1f17; --panel:#143023; --line:#25503b; --text:#eef3ea; --muted:#9db5a4; --accent:#e6c35c; --accent-ink:#1b1a08; --bad:#e58a7b;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.4}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px;display:flex;flex-direction:column;gap:20px}
+h1{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.14em;text-transform:uppercase;margin:0;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+  <h1>Sim course picker</h1>
+  <div id="left" style="color:var(--muted);font-variant-numeric:tabular-nums"></div>
+</header>
+
+<section id="stageCard">
+<style>
+#stageCard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:flex;flex-direction:column;gap:16px}
+#name{font-family:var(--display);font-weight:700;font-size:clamp(40px,11vw,76px);line-height:1;text-wrap:balance;min-height:1.1em;margin:0}
+#name.rolling{color:var(--muted)}
+#find{display:flex;align-items:center;gap:14px;background:var(--bg);border:1px solid var(--accent);border-radius:12px;padding:12px 16px}
+#find .big{font-family:var(--display);font-weight:700;font-size:clamp(34px,9vw,56px);line-height:1;color:var(--accent);white-space:nowrap}
+#find .small{color:var(--muted);font-size:15px}
+#meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:15px;white-space:nowrap}
+.pill b{color:var(--text);font-weight:600}
+#where label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+#where input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:transparent;border-radius:10px;padding:12px 18px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-family:var(--display);font-size:30px;letter-spacing:.06em;text-transform:uppercase;padding:14px 24px;flex:1 1 220px}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+#msg{color:var(--bad);min-height:1.2em;font-size:15px}
+</style>
+  <h2 id="name" class="rolling" style="font-size:inherit"></h2>
+  <div id="find" hidden></div>
+  <div id="meta"></div>
+  <div id="where" hidden>
+    <label for="whereIn">Your note for this course (saved on this device)</label>
+    <input id="whereIn" type="text" placeholder="e.g. great for wedges, nobody likes the 17th" autocomplete="off">
+  </div>
+  <div class="row">
+    <button class="btn primary" id="pickBtn" type="button">Pick a course</button>
+    <button class="btn" id="rerollBtn" type="button" disabled>Re-roll</button>
+  </div>
+  <div id="msg" role="status"></div>
+</section>
+
+<section id="listCard">
+<style>
+#listCard{display:flex;flex-direction:column;gap:14px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar input[type=search]{flex:1 1 180px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer;color:var(--muted)}
+.chip[aria-pressed=true]{background:var(--line);color:var(--text)}
+ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+li{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);background:var(--panel)}
+li:first-child{border-top:0}
+li.played .cn{text-decoration:line-through;color:var(--muted)}
+li.off .cn{color:var(--muted);font-style:italic}
+li input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+.cn{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.cs{grid-column:2;color:var(--muted);font-size:14px}
+.acts{grid-column:3;grid-row:1/3;display:flex;gap:6px;align-items:center}
+.mini{border:1px solid var(--line);background:transparent;border-radius:6px;padding:4px 10px;font-size:13px;cursor:pointer;color:var(--muted)}
+.mini:hover{color:var(--text);border-color:var(--muted)}
+.edit{grid-column:2/4;display:flex;gap:8px}
+.edit input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px}
+summary{cursor:pointer;font-weight:600}
+.add{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.add input{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.add .full{grid-column:1/3}
+@media (max-width:480px){.add{grid-template-columns:1fr}.add .full{grid-column:1}}
+.foot{color:var(--muted);font-size:14px}
+</style>
+  <details>
+    <summary>Add a course</summary>
+    <form class="add" id="addForm">
+      <input id="addName" class="full" type="text" placeholder="Course name" required autocomplete="off" aria-label="Course name">
+      <input id="addRegion" type="text" placeholder="State or country (optional)" autocomplete="off" aria-label="State or country">
+      <input id="addWhere" type="text" placeholder="Note, e.g. where it is in the sim (optional)" autocomplete="off" aria-label="Note">
+      <button class="btn full" type="submit">Add to the list</button>
+    </form>
+  </details>
+
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search courses" aria-label="Search courses">
+    <button class="btn" id="resetBtn" type="button">Reset played</button>
+  </div>
+  <div class="chips" id="chips" aria-label="Switch whole regions on or off"></div>
+  <ul id="list"></ul>
+  <p class="foot">Tick a course to keep it in the draw. Untick one nobody wants. In each row, p7·3 means page 7, slot 3 from the left in the sim's New Round strip, which shows four courses per page. If Full Swing adds courses, the pages will shift.</p>
+</section>
+</div>
+
+<script>
+/* name as shown in the sim, location, par. Order is the sim's New Round order: 4 courses per page. */
+var ROWS=[
+["American Dunes","Grand Haven, Michigan",72],["Ballyhack Golf Club","Roanoke, Virginia",72],["Bluejack National","Montgomery, Texas",72],["Buffalo Ridge","Hollister, Missouri",71],
+["Colonial Country Club","Fort Worth, Texas",70],["Creighton Farms","Aldie, Virginia",72],["Dismal River - Red","Mullen, Nebraska",71],["Dismal River - White","Mullen, Nebraska",72],
+["El Cardonal","Cabo San Lucas, Mexico",72],["Fields Ranch East","Frisco, Texas",72],["Fields Ranch West","Frisco, Texas",72],["Great Northern","Kerteminde, Denmark",72],
+["Great Waters","Greensboro, Georgia",72],["Kingswood","Melbourne, Australia",72],["La Jolla","La Jolla, California",72],["Los Altos","Los Altos, California",71],
+["Montecito Club","Santa Barbara, California",71],["Mountain Top Course","Hollister, Missouri",39],["Muirfield Village (New)","Dublin, Ohio",72],["Muirfield Village (Old)","Dublin, Ohio",72],
+["Oasis Short Course","Cabo San Lucas, Mexico",48],["Olympic Club","San Francisco, California",71],["Payne's Valley","Hollister, Missouri",72],["Payne's Valley - Hole 19","Hollister, Missouri",3],
+["Pebble Beach","Pebble Beach, California",72],["Pebble Beach - The Hay","Pebble Beach, California",27],["PGA National","West Palm Beach, Florida",72],["Prairie Dunes","Hutchinson, Kansas",70],
+["Quivira Golf Club","Los Cabos, Mexico",72],["Sebonack Golf Club","Southampton, New York",72],["Spanish Bay","Pebble Beach, California",72],["Spyglass Hill","Pebble Beach, California",72],
+["St. Andrews - Castle","St. Andrews, Scotland",71],["St. Andrews - Jubilee","St. Andrews, Scotland",70],["St. Andrews - New","St. Andrews, Scotland",72],["St. Andrews - Old","St. Andrews, Scotland",72],
+["Streamsong Blue","Bowling Green, Florida",72],["Streamsong Red","Bowling Green, Florida",72],["The Bear's Club","Jupiter, Florida",72],["The Bridges","Rancho Santa Fe, California",71],
+["The Club at Lac La Belle","Oconomowoc, Wisconsin",71],["The Club at Pasadera","Monterey, California",71],["The Dunes","Cabo San Lucas, Mexico",72],["The Farms","Rancho Santa Fe, California",72],
+["Top of the Rock","Ridgedale, Missouri",27],["Torrey Pines North","La Jolla, California",72],["Torrey Pines South","La Jolla, California",72],["TPC Boston","Boston, Massachusetts",73],
+["TPC Craig Ranch","McKinney, Texas",71],["TPC Deere Run","Silvis, Illinois",71],["TPC Louisiana","Avondale, Louisiana",72],["TPC Potomac","Potomac, Maryland",70],
+["TPC River Highlands","Cromwell, Connecticut",70],["TPC San Antonio","San Antonio, Texas",72],["TPC Sawgrass","Ponte Vedra Beach, Florida",72],["TPC Scottsdale","Phoenix, Arizona",71],
+["TPC Southwind","Memphis, Tennessee",71],["TPC Summerlin","Las Vegas, Nevada",72],["TPC Twin Cities","Blaine, Minnesota",72],["Twin Dolphin","Los Cabos, Mexico",72],
+["Twin Eagles - Talon","Naples, Florida",72],["Valley of the Eagles","Elyria, Ohio",72],["Victoria National GC","Newburgh, Indiana",72],["Wade Hampton","Cashiers, North Carolina",72]
+];
+/* On your first list but not seen in the menu photos. Off by default. */
+var EXTRA=["Streamsong Black","The Chain at Streamsong","Detroit Golf Club","Victory Ranch"];
+var PAGES=Math.ceil(ROWS.length/4);
+var EXREGION="Not in menu photos";
+
+var KEY="fsCoursePicker2";
+var S={played:[],off:null,notes:{},custom:[],cur:null,editing:null,filter:""};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);for(var k in o){S[k]=o[k]}}}catch(e){}
+if(!Array.isArray(S.off)){S.off=EXTRA.map(function(n,i){return"x"+i})}
+S.editing=null;S.filter="";
+function save(){try{localStorage.setItem(KEY,JSON.stringify({played:S.played,off:S.off,notes:S.notes,custom:S.custom,cur:S.cur}))}catch(e){}}
+function all(){
+  var a=ROWS.map(function(r,i){return{id:"s"+i,name:r[0],loc:r[1],par:r[2],region:r[1].split(", ").pop(),page:Math.floor(i/4)+1,slot:i%4+1}});
+  EXTRA.forEach(function(n,i){a.push({id:"x"+i,name:n,loc:"",par:"",region:EXREGION,page:0,slot:0})});
+  S.custom.forEach(function(c){a.push({id:c.id,name:c.name,loc:c.region||"",par:"",region:c.region||"Added by you",page:0,slot:0,custom:true})});
+  return a;
+}
+function byId(id){return all().filter(function(c){return c.id===id})[0]}
+function rnd(n){
+  var m=Math.floor(4294967296/n)*n,a=new Uint32Array(1);
+  do{crypto.getRandomValues(a)}while(a[0]>=m);
+  return a[0]%n;
+}
+function pool(excl){return all().filter(function(c){return S.off.indexOf(c.id)<0&&S.played.indexOf(c.id)<0&&c.id!==excl})}
+var $=function(id){return document.getElementById(id)};
+var busy=false;
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function showCurrent(){
+  var c=S.cur?byId(S.cur):null;
+  var nm=$("name"),meta=$("meta"),wh=$("where"),fd=$("find");
+  nm.classList.remove("rolling");
+  if(!c){nm.textContent="Ready when you are";nm.classList.add("rolling");meta.innerHTML="";fd.hidden=true;wh.hidden=true;$("rerollBtn").disabled=true;return}
+  nm.textContent=c.name;
+  if(c.page){
+    fd.hidden=false;
+    fd.innerHTML='<span class="big">Page '+c.page+' · Slot '+c.slot+'</span><span class="small">Find it on page '+c.page+' of '+PAGES+' of the New Round screen. Slot '+c.slot+' of 4, counting from the left.</span>';
+  }else{
+    fd.hidden=false;
+    fd.innerHTML='<span class="big" style="font-size:24px">'+(c.custom?"Added by you":"Not in the menu photos")+'</span><span class="small">'+(c.custom?"No menu position saved.":"Try the magnifier in the sim and search by name.")+'</span>';
+  }
+  var pills='';
+  if(c.loc)pills+='<span class="pill">'+esc(c.loc)+'</span>';
+  if(c.par)pills+='<span class="pill">Par <b>'+c.par+'</b></span>';
+  meta.innerHTML=pills;
+  wh.hidden=false;$("whereIn").value=S.notes[c.id]||"";
+  $("rerollBtn").disabled=false;
+}
+function renderCount(){
+  var p=pool(null).length,tot=all().filter(function(c){return S.off.indexOf(c.id)<0}).length;
+  $("left").textContent=p+" of "+tot+" left in the draw";
+}
+function renderChips(){
+  var regs={};all().forEach(function(c){(regs[c.region]=regs[c.region]||[]).push(c)});
+  var names=Object.keys(regs).sort(function(a,b){
+    var last=function(x){return x===EXREGION||x==="Added by you"};
+    if(last(a)!==last(b))return last(a)?1:-1;
+    return a.localeCompare(b);
+  });
+  $("chips").innerHTML=names.map(function(n){
+    var on=regs[n].every(function(c){return S.off.indexOf(c.id)<0});
+    return '<button type="button" class="chip" data-r="'+esc(n)+'" aria-pressed="'+on+'">'+esc(n)+" "+regs[n].length+"</button>";
+  }).join("");
+}
+function renderList(){
+  var q=S.filter.toLowerCase(),list=all(),html="";
+  list.forEach(function(c){
+    var hay=(c.name+" "+c.loc+" "+c.region+" "+(c.page?"page "+c.page:"")+" "+(S.notes[c.id]||"")).toLowerCase();
+    if(q&&hay.indexOf(q)<0)return;
+    var played=S.played.indexOf(c.id)>=0,off=S.off.indexOf(c.id)>=0;
+    var note=S.notes[c.id]?" · "+esc(S.notes[c.id]):"";
+    var where=c.page?"p"+c.page+"·"+c.slot:"–";
+    html+='<li class="'+(played?"played ":"")+(off?"off":"")+'" data-id="'+c.id+'">'
+      +'<input type="checkbox" aria-label="Include '+esc(c.name)+'" '+(off?"":"checked")+'>'
+      +'<span class="cn">'+esc(c.name)+'</span>'
+      +'<span class="acts"><button type="button" class="mini" data-a="edit">Note</button>'
+      +(c.custom?'<button type="button" class="mini" data-a="del">Remove</button>':"")+'</span>'
+      +'<span class="cs">'+where+" · "+esc(c.loc||c.region)+(c.par?" · par "+c.par:"")+(played?" · played":"")+note+'</span>';
+    if(S.editing===c.id){
+      html+='<div class="edit"><input type="text" id="edIn" value="'+esc(S.notes[c.id]||"")+'" placeholder="Your note" aria-label="Note for '+esc(c.name)+'"><button type="button" class="mini" data-a="save">Save</button></div>';
+    }
+    html+="</li>";
+  });
+  $("list").innerHTML=html||'<li><span class="cn">No courses match.</span></li>';
+  var ed=$("edIn");if(ed){ed.focus()}
+}
+function renderAll(){renderCount();renderChips();renderList();save()}
+
+function finish(c){
+  S.played.push(c.id);S.cur=c.id;busy=false;
+  $("pickBtn").disabled=false;showCurrent();renderAll();
+}
+function pick(isReroll){
+  if(busy)return;
+  $("msg").textContent="";
+  var excl=isReroll?S.cur:null,p=pool(excl);
+  if(!p.length){
+    $("msg").textContent=isReroll?"No other course left. Reset played to start over.":"Every course has been played. Press Reset played to start over.";
+    return;
+  }
+  if(isReroll&&S.cur){S.played=S.played.filter(function(x){return x!==S.cur})}
+  var win=p[rnd(p.length)];
+  if(reduce||p.length===1){finish(win);return}
+  busy=true;$("pickBtn").disabled=true;$("rerollBtn").disabled=true;
+  $("where").hidden=true;$("meta").innerHTML="";$("find").hidden=true;
+  var nm=$("name");nm.classList.add("rolling");
+  var i=0,steps=24;
+  (function tick(){
+    if(i<steps){nm.textContent=p[rnd(p.length)].name;i++;setTimeout(tick,45+i*i*0.8)}
+    else{finish(win)}
+  })();
+}
+
+$("pickBtn").addEventListener("click",function(){pick(false)});
+$("rerollBtn").addEventListener("click",function(){pick(true)});
+$("whereIn").addEventListener("input",function(e){
+  if(!S.cur)return;
+  var v=e.target.value.trim();
+  if(v)S.notes[S.cur]=v;else delete S.notes[S.cur];
+  save();renderList();
+});
+$("resetBtn").addEventListener("click",function(){
+  S.played=[];S.cur=null;$("msg").textContent="Played list cleared. Every enabled course is back in the draw.";
+  showCurrent();renderAll();
+});
+$("q").addEventListener("input",function(e){S.filter=e.target.value;renderList()});
+$("chips").addEventListener("click",function(e){
+  var b=e.target.closest(".chip");if(!b)return;
+  var r=b.getAttribute("data-r"),ids=all().filter(function(c){return c.region===r}).map(function(c){return c.id});
+  var allOn=ids.every(function(id){return S.off.indexOf(id)<0});
+  if(allOn){ids.forEach(function(id){if(S.off.indexOf(id)<0)S.off.push(id)})}
+  else{S.off=S.off.filter(function(id){return ids.indexOf(id)<0})}
+  renderAll();
+});
+$("list").addEventListener("change",function(e){
+  if(e.target.type!=="checkbox")return;
+  var id=e.target.closest("li").getAttribute("data-id");
+  if(e.target.checked){S.off=S.off.filter(function(x){return x!==id})}
+  else if(S.off.indexOf(id)<0){S.off.push(id)}
+  renderAll();
+});
+function commitEdit(id){
+  var v=$("edIn")?$("edIn").value.trim():"";
+  if(v)S.notes[id]=v;else delete S.notes[id];
+  S.editing=null;
+  if(S.cur===id)$("whereIn").value=S.notes[id]||"";
+  renderAll();
+}
+$("list").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  var li=b.closest("li"),id=li.getAttribute("data-id"),a=b.getAttribute("data-a");
+  if(a==="edit"){S.editing=S.editing===id?null:id;renderList()}
+  else if(a==="save"){commitEdit(id)}
+  else if(a==="del"){
+    S.custom=S.custom.filter(function(c){return c.id!==id});
+    S.played=S.played.filter(function(x){return x!==id});S.off=S.off.filter(function(x){return x!==id});delete S.notes[id];
+    if(S.cur===id){S.cur=null;showCurrent()}
+    renderAll();
+  }
+});
+$("list").addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&e.target.id==="edIn"){e.preventDefault();commitEdit(e.target.closest("li").getAttribute("data-id"))}
+});
+$("addForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var n=$("addName").value.trim();if(!n)return;
+  var id="c"+Date.now();
+  S.custom.push({id:id,name:n,region:$("addRegion").value.trim()});
+  var w=$("addWhere").value.trim();if(w)S.notes[id]=w;
+  $("addForm").reset();
+  $("msg").textContent=n+" added to the draw.";
+  renderAll();
+});
+
+showCurrent();renderAll();
+</script>
+</body>
+</html>

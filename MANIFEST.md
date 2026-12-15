@@ -31,6 +31,7 @@ Basketball commentator tool for the Hungarian NB I/A (men + women, always separa
 2. **Graphics Studio** (`graphics/`) – browser-based broadcast graphics from the owner's PSD designs, exported as transparent 1920×1080 PNG (the two insert pages, Webshop and Corner, have a selectable output size since 2026-12-01) (and a ZIP package per match).
 
 ## 2. Where we stopped (2026-12-14)
+- **Golf course picker (owner 2026-12-15, not part of the basketball tools):** the owner's own single-file page `golf/index.html` (random Full Swing simulator course picker) is served by the same central computer at `https://live.livegolf.eu/golf/` (after the central computer restarts and pulls). Nothing else touches it; `docs/live-system.md` section on the fixed address.
 - **QR caption (owner 2026-12-14, REVIEW, PR open):** optional text line under the QR code on the Webshop and Corner inserts (off by default, own colour, optional shadow with own colour; **round 2: full text looks (size %, Regular/Italic, spacing, outline, shadow) for the caption and both header lines, Webshop logo size**; `docs/graphics.md`). A QR cannot be clickable in a video; the caption is the typed fallback.
 - **State:** everything the owner asked for is merged on `main` (PRs #139, #140, #141); no open pull request. The branch `claude/focused-dirac-vkihwr` restarts from `main` at the start of every session.
 - **Owner session of 2026-12-10 / 11 (all both leagues; Kulcsjátékosok and Játékos-különleges LOCKED by the owner on 2026-12-11):**
