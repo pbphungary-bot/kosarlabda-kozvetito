@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun",
  "season": "x2627",
- "updated_at": "2026-12-14T06:33:23.528229+00:00",
+ "updated_at": "2026-12-15T02:52:47.499709+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134743": {
    "home": "Falco-Vulcano Energia KC Szombathely",
@@ -946,8 +946,8 @@
    "venue": "Kaposvár Aréna",
    "referees": [
     "Kapitány Gellért",
-    "Kovács Nimród János",
-    "Kapusi Gábor"
+    "Goda László",
+    "Kovács Nimród János"
    ],
    "controller": "Farkas Gábor"
   },

@@ -1,4 +1,31 @@
 {
- "updated_at": null,
- "changes": []
+ "updated_at": "2026-12-15T02:52:47.499709+00:00",
+ "changes": [
+  {
+   "game": "hun_134913",
+   "league": "men",
+   "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134913",
+   "home": "Kometa-KVGY Kaposvári KK",
+   "away": "PHOENIX Fóti Tigrisek",
+   "at": "2026-12-15T02:52:47.499709+00:00",
+   "id": "hun_134913|referees|2026-12-15T02:52:47.499709+00:00",
+   "kind": "referees",
+   "old": [
+    "Kapitány Gellért",
+    "Kovács Nimród János",
+    "Kapusi Gábor"
+   ],
+   "new": [
+    "Kapitány Gellért",
+    "Goda László",
+    "Kovács Nimród János"
+   ],
+   "removed": [
+    "Kapusi Gábor"
+   ],
+   "added": [
+    "Goda László"
+   ]
+  }
+ ]
 }
