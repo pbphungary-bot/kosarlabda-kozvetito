@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T19:21:19.374Z",
+ "updated_at": "2026-12-16T23:31:38.864Z",
  "source": "FIBA / Basketball Champions League (hivatalos játéklista)",
  "games": [
   {
@@ -228,8 +228,11 @@
    "away": "Windrose Giants Antwerp",
    "homeId": "falcokc",
    "awayId": null,
-   "status": "scheduled",
-   "score": null,
+   "status": "finished",
+   "score": {
+    "home": 80,
+    "away": 81
+   },
    "venue": "Schaeffler Arena Savaria",
    "round": "Regular Season 1"
   },
@@ -243,8 +246,11 @@
    "away": "NHSZ-Szolnoki Olajbanyasz",
    "homeId": null,
    "awayId": "szolnok",
-   "status": "scheduled",
-   "score": null,
+   "status": "finished",
+   "score": {
+    "home": 116,
+    "away": 82
+   },
    "venue": "Pavello Fontajau",
    "round": "Regular Season 2"
   },
