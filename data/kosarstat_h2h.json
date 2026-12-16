@@ -1,6 +1,6 @@
 {
   "source": "kosarstat",
-  "updated_at": "2026-12-01T08:56:14.565006+00:00",
+  "updated_at": "2026-12-16T03:32:55.012209+00:00",
   "team_ids": {
     "sopron": 163,
     "falco": 127,
@@ -133,11 +133,11 @@
         "atomeromu",
         "falco"
       ],
-      "games": 94,
+      "games": 95,
       "first": "1992-10-23",
-      "last": "2026-02-07",
+      "last": "2026-12-05",
       "wins": {
-        "falco": 42,
+        "falco": 43,
         "atomeromu": 52
       },
       "source_url": "https://kosarstat.hu/teams/team/opponent/?team=127"
@@ -161,12 +161,12 @@
         "falco",
         "kaposvar"
       ],
-      "games": 80,
+      "games": 81,
       "first": "1993-09-11",
-      "last": "2026-05-08",
+      "last": "2026-12-12",
       "wins": {
         "falco": 50,
-        "kaposvar": 30
+        "kaposvar": 31
       },
       "source_url": "https://kosarstat.hu/teams/team/opponent/?team=127"
     },
@@ -315,12 +315,12 @@
         "alba",
         "oroszlany"
       ],
-      "games": 23,
+      "games": 24,
       "first": "1980-02-02",
-      "last": "2026-03-28",
+      "last": "2026-12-10",
       "wins": {
         "alba": 13,
-        "oroszlany": 10
+        "oroszlany": 11
       },
       "source_url": "https://kosarstat.hu/teams/team/opponent/?team=101"
     },
@@ -427,11 +427,11 @@
         "atomeromu",
         "szolnok"
       ],
-      "games": 124,
+      "games": 125,
       "first": "1989-10-28",
-      "last": "2026-05-08",
+      "last": "2026-12-12",
       "wins": {
-        "atomeromu": 52,
+        "atomeromu": 53,
         "szolnok": 72
       },
       "source_url": "https://kosarstat.hu/teams/team/opponent/?team=102"
@@ -441,11 +441,11 @@
         "honved",
         "kaposvar"
       ],
-      "games": 29,
+      "games": 30,
       "first": "1990-11-18",
-      "last": "2026-01-10",
+      "last": "2026-12-08",
       "wins": {
-        "honved": 18,
+        "honved": 19,
         "kaposvar": 11
       },
       "source_url": "https://kosarstat.hu/teams/team/opponent/?team=114"
@@ -539,11 +539,11 @@
         "kecskemet",
         "kormend"
       ],
-      "games": 88,
+      "games": 89,
       "first": "1976-03-29",
-      "last": "2026-05-16",
+      "last": "2026-12-11",
       "wins": {
-        "kecskemet": 38,
+        "kecskemet": 39,
         "kormend": 50
       },
       "source_url": "https://kosarstat.hu/teams/team/opponent/?team=138"
@@ -553,11 +553,11 @@
         "kecskemet",
         "nka"
       ],
-      "games": 10,
+      "games": 11,
       "first": "2023-12-08",
-      "last": "2026-05-20",
+      "last": "2026-12-04",
       "wins": {
-        "kecskemet": 3,
+        "kecskemet": 4,
         "nka": 7
       },
       "source_url": "https://kosarstat.hu/teams/team/opponent/?team=138"
@@ -595,11 +595,11 @@
         "kormend",
         "szedeak"
       ],
-      "games": 44,
+      "games": 45,
       "first": "2001-10-13",
-      "last": "2026-05-09",
+      "last": "2026-12-05",
       "wins": {
-        "kormend": 32,
+        "kormend": 33,
         "szedeak": 12
       },
       "source_url": "https://kosarstat.hu/teams/team/opponent/?team=140"
