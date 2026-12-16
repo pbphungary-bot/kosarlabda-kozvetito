@@ -150,7 +150,7 @@ const overrides = () => (state.overrides[ovKey()] ||= {});
 function renderFreshness() {
   const lg = state.league;
   const f = store.freshness(lg);
-  const names = { fixtures: 'Menetrend', referees: 'Játékvezetők', standings: 'Tabella', teamStats: 'Csapatstat', players: 'Játékosstat', cups: 'Európai meccsek' };
+  const names = { fixtures: 'Menetrend', referees: 'Játékvezetők', standings: 'Tabella', teamStats: 'Csapatstat', players: 'Játékosstat', cups: 'Európai meccsek', teamPages: 'Keretek' };
   const fmt = iso => { const d = new Date(iso); return d.toLocaleString('hu-HU', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }); };
   const parts = Object.keys(SOURCES).map(k => {
     const x = f[k];
@@ -502,7 +502,16 @@ function renderPickBar() {
   if (isRef && !s.showOpen) games = games.filter(hasRefs); // by default only games whose referees are already published
   if (isRef && (!s.matchKey || !games.some(m => matchKey(m) === s.matchKey)) && games[0]) s.matchKey = matchKey(games[0]); // never wipe the choice: other templates share it
   const custom = !isRef && s.custom;
-  const opts = games.map(m => `<option value="${esc(matchKey(m))}" ${matchKey(m) === s.matchKey && !custom ? 'selected' : ''}>${esc(matchLabel(m))}${isRef ? (hasRefs(m) ? '' : ' – nincs kiírva') : (m.resultMissing ? ' – eredmény hiányzik az adatokból' : '')}</option>`).join('');
+  // Owner 2026-12-16: the dropdown only listed the UPCOMING games, so a chosen game that has been played since (or one picked with "Lejátszott is" and then unticked) was not an option:
+  // the browser then showed the FIRST upcoming game as if it were chosen while the graphic kept the real, old one – and picking the shown game fired no change at all.
+  // The match in use is always an option and always the selected one (marked as already played); a key that matches no game at all adopts the first listed game, which the box claimed anyway.
+  let inUse = '';
+  if (!isRef && !custom) {
+    const cm = currentMatch();
+    if (cm && !games.some(m => matchKey(m) === s.matchKey)) inUse = `<option value="${esc(matchKey(cm))}" selected>${esc(matchLabel(cm))} – ${cm.status === 'finished' || cm.score ? 'lejátszott' : 'nincs a listában'}</option>`;
+    else if (!cm && games[0]) s.matchKey = matchKey(games[0]);
+  }
+  const opts = inUse + games.map(m => `<option value="${esc(matchKey(m))}" ${matchKey(m) === s.matchKey && !custom ? 'selected' : ''}>${esc(matchLabel(m))}${isRef ? (hasRefs(m) ? '' : ' – nincs kiírva') : (m.resultMissing ? ' – eredmény hiányzik az adatokból' : '')}</option>`).join('');
   bar.innerHTML = `
     <div class="pick-row ${usesMatch || isLiveType(t.type) || t.type === 'extra' ? '' : 'idle'}" title="${usesMatch ? '' : 'Ennél a grafikánál nem számít a mérkőzés, de átállítható.'}">
       <b>Mérkőzés</b>
