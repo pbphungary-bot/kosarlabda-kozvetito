@@ -9,7 +9,7 @@ import { render, loadFonts, measure, logoOutlines } from './engine.js';
 import { createPanels } from './panels.js';
 import { PACKAGE_ITEMS, fileNameFor, zipName, readmeText, buildZip } from './package.js';
 import {
-  bindComparison, bindPlayerCompare, bindPlayerSpecial, pageSeasons, playerIdFor, bindRoster, rosterPlayers, isForeign, bindForm, bindH2H, bindTiebreak, applyTiebreakDims, tbDims, TB_DIM_LIMITS, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
+  bindComparison, bindPlayerCompare, bindPlayerSpecial, pageSeasons, playerIdFor, gameCount, bindRoster, rosterPlayers, isForeign, bindForm, bindH2H, bindTiebreak, applyTiebreakDims, tbDims, TB_DIM_LIMITS, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
   , PHOTO_OUTLINE_MAX, photoOutlineSize
 } from './binders.js';
 import { decodeFeed, parseGame, gameCode, feedUrl, feedProblem, applyOfficialNames, needsOfficialNames } from './live.js';
@@ -271,12 +271,15 @@ function playerSelects() {
   if (!m) return '';
   const T = pcTeams(m), pair = pickPair(store, lg, T.homeId, T.awayId, s.pc || {});
   const team = (side, id, label) => `<label>${label} csapata<select id="pcTeam_${side}">${teamOptions(id)}</select></label>`;
+  // how many games the player has played, so the range is easy to choose (the log is in playing order: game 1 is the first one played)
+  const rangeHint = (tid, p) => { if (!p) return ''; const pid = playerIdFor(store, lg, tid, p.name), n = gameCount(pid ? store.playerPage(lg, pid) : null); return n ? `(a játékosnak ${n} meccse van a naplóban)` : '(nincs meccsnapló-adat)'; };
   const one = (side, id, label) => {
     const opts = playerOptions(store, lg, id);
     const cur = pair[side === 'home' ? 0 : 1];
     const sc = s.pc?.src?.[side] || { kind: 'season' };
-    const srcSel = `<span class="import-row"><select class="pcSrc" data-side="${side}" title="Mit hasonlítson: idei átlag, utolsó N meccs, előző szezon…">${[['season', 'Idei átlag (alapszakasz)'], ['seasonAll', 'Idei átlag (minden sorozat)'], ['last', 'Utolsó N meccs'], ['prev', 'Előző szezon']].map(([v, l]) => `<option value="${v}" ${v === sc.kind ? 'selected' : ''}>${l}</option>`).join('')}</select>
-      <span ${sc.kind === 'last' ? '' : 'hidden'}>N = <input type="number" class="pcN" data-side="${side}" min="1" max="7" value="${sc.n || 3}" style="width:3.5em"></span></span>`;
+    const srcSel = `<span class="import-row"><select class="pcSrc" data-side="${side}" title="Mit hasonlítson: idei átlag, utolsó N meccs, előző szezon…">${[['season', 'Idei átlag (alapszakasz)'], ['seasonAll', 'Idei átlag (minden sorozat)'], ['last', 'Utolsó N meccs'], ['range', 'Meccsek X–Y (lejátszás sorrendjében)'], ['prev', 'Előző szezon']].map(([v, l]) => `<option value="${v}" ${v === sc.kind ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      <span ${sc.kind === 'last' ? '' : 'hidden'}>N = <input type="number" class="pcN" data-side="${side}" min="1" max="7" value="${sc.n || 3}" style="width:3.5em"></span>
+      <span ${sc.kind === 'range' ? '' : 'hidden'}>meccs <input type="number" class="pcFrom" data-side="${side}" min="1" max="60" value="${sc.from ?? 1}" style="width:3.5em">–<input type="number" class="pcTo" data-side="${side}" min="1" max="60" value="${sc.to ?? 6}" style="width:3.5em"> <small class="hint">${rangeHint(id, cur)}</small></span></span>`;
     return `<label>${label}<select id="pc_${side}">${opts.map(o => `<option value="${esc(o.key)}" ${o.key === cur?.key ? 'selected' : ''}>${esc(o.name)} (${esc(o.p['P.'] ?? '?')} pont/meccs · ${esc(o.p['M.'] ?? '?')} meccs)</option>`).join('') || '<option>nincs játékosstatisztika</option>'}</select></label>${srcSel}`;
   };
   const up = (side, label) => `<fieldset class="xbox"><legend>${label} – saját fotó</legend><span class="import-row"><input type="file" class="pcUp" data-side="${side}" accept="image/png,image/webp,image/jpeg"> <button type="button" class="pcUpClear ghost" data-side="${side}" ${images['upload/pc' + (side === 'home' ? 'Home' : 'Away')] ? '' : 'disabled'}>Fotó törlése</button></span>${bgHtml('pc' + (side === 'home' ? 'Home' : 'Away'))}</fieldset>`;
@@ -589,6 +592,8 @@ function renderSelection(extra = {}) {
       // owner 2026-12-10: season average / last N games (1–7) / previous season per side; ranks exist only for the season average
       const setSrc = (side, patch) => { const pc = (s.pc ||= {}); pc.src = { ...(pc.src || {}), [side]: { ...(pc.src?.[side] || { kind: 'season' }), ...patch } }; };
       document.querySelectorAll('.pcSrc').forEach(el => el.onchange = () => { setSrc(el.dataset.side, { kind: el.value }); renderSelection(); update(true); });
+      document.querySelectorAll('.pcFrom').forEach(el => el.onchange = () => { setSrc(el.dataset.side, { from: Math.min(60, Math.max(1, Math.round(+el.value) || 1)) }); update(true); });
+      document.querySelectorAll('.pcTo').forEach(el => el.onchange = () => { setSrc(el.dataset.side, { to: Math.min(60, Math.max(1, Math.round(+el.value) || 6)) }); update(true); });
       document.querySelectorAll('.pcN').forEach(el => el.onchange = () => { setSrc(el.dataset.side, { n: Math.min(7, Math.max(1, Math.round(+el.value) || 3)) }); update(true); });
       for (const side of ['home', 'away']) $('pcTeam_' + side).onchange = e => { // any team on either side, also the same one twice; the players start from that team's best scorers again
         const p = (s.pc ||= {}), T = pcTeams(currentMatch());
@@ -1083,7 +1088,7 @@ async function update(full) {
     const had = store.lazyLoaded?.[state.league + 'playerPages'];
     await store.loadLazy(state.league, 'playerPages', fetchData);
     if (!had && seq !== updateSeq) return;
-    if (!had && tpl().type === 'playerspecial') renderSelection(); // the season list of the picker needs the page data
+    if (!had && (tpl().type === 'playerspecial' || tpl().type === 'playercompare')) renderSelection(); // the season list of the picker (and the games count beside a games range) needs the page data
   }
   const t = tpl();
   renderBaseOpacity();
