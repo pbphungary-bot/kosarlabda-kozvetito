@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-16T03:34:13.763773+00:00",
+  "checked_at": "2026-12-16T14:53:10.576016+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 7,
+      "added": 1,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -14,7 +14,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 35,
-      "added": 2,
+      "added": 1,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -23,8 +23,8 @@
       "source": "Hunbasket",
       "status": "ok",
       "candidates": 12,
-      "added": 2,
-      "repaired": 8,
+      "added": 1,
+      "repaired": 9,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -47,8 +47,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 49,
-      "added": 2,
-      "repaired": 47,
+      "added": 1,
+      "repaired": 48,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 2,
-      "repaired": 28,
+      "added": 1,
+      "repaired": 29,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -81,14 +81,14 @@
       "reason": "articles_available",
       "listing_pages_ok": 3,
       "listing_pages_failed": 0,
-      "candidates": 6,
-      "attempted": 6,
+      "candidates": 5,
+      "attempted": 5,
       "already_saved": 0,
-      "added": 6,
+      "added": 5,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
-      "usable_articles": 6,
+      "usable_articles": 5,
       "source_coverage": true
     },
     {
@@ -100,8 +100,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 9,
+      "added": 0,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -205,37 +205,27 @@
     },
     {
       "source": "Klub: PHOENIX Fóti Tigrisek",
-      "status": "empty",
-      "reason": "no_article_links",
-      "listing_pages_ok": 1,
-      "listing_pages_failed": 0,
+      "status": "error",
+      "reason": "listing_unreachable",
+      "listing_pages_ok": 0,
+      "listing_pages_failed": 1,
       "candidates": 0,
       "attempted": 0,
       "already_saved": 0,
       "added": 0,
       "repaired": 0,
       "article_errors": 0,
-      "listing_errors": [],
+      "listing_errors": [
+        "https://www.megyeritigrisek.hu/: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1018)>"
+      ],
       "usable_articles": 0,
       "source_coverage": false,
       "fallback": [
-        "wp-json:0",
-        "sitemap:HTTPError",
+        "wp-json:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
         "sitemap:0"
-      ],
-      "sample_links": [
-        "MEGYERI TIGRISEK SPORT EGYESÜLET -> https://megyeritigrisek.hu/",
-        "Kezdőlap -> https://megyeritigrisek.hu/",
-        "Hírek -> https://megyeritigrisek.hu/news/",
-        "Eseménynaptár -> https://megyeritigrisek.hu/esemenynaptar/",
-        "Koronavírus információk -> https://megyeritigrisek.hu/koronavirus-informaciok/",
-        "Hírlevél -> https://megyeritigrisek.hu/hirlevel/",
-        "Média -> #",
-        "MT Plus – TV -> https://megyeritigrisek.hu/mt-plus/",
-        "Magazin -> https://megyeritigrisek.hu/magazin/",
-        "Kosárlabda tanoda -> https://megyeritigrisek.hu/kosarlabda-tanoda/",
-        "Egyéni edzéshez -> https://megyeritigrisek.hu/egyeni-edzeshez/",
-        "Táborozás -> https://megyeritigrisek.hu/taborozas/"
       ]
     },
     {
@@ -263,8 +253,8 @@
       "candidates": 16,
       "attempted": 16,
       "already_saved": 0,
-      "added": 2,
-      "repaired": 13,
+      "added": 1,
+      "repaired": 14,
       "article_errors": 1,
       "listing_errors": [
         "article https://www.nkapecswomen.hu/tartalmak/kapcsolat/: ValueError: redirected to a non-article URL"
@@ -306,19 +296,29 @@
     },
     {
       "source": "Klub: VBW CEKK Cegléd",
-      "status": "ok",
-      "reason": "articles_available",
-      "listing_pages_ok": 2,
-      "listing_pages_failed": 0,
-      "candidates": 10,
-      "attempted": 10,
+      "status": "error",
+      "reason": "listing_unreachable",
+      "listing_pages_ok": 0,
+      "listing_pages_failed": 2,
+      "candidates": 0,
+      "attempted": 0,
       "already_saved": 0,
       "added": 0,
-      "repaired": 10,
+      "repaired": 0,
       "article_errors": 0,
-      "listing_errors": [],
-      "usable_articles": 10,
-      "source_coverage": true
+      "listing_errors": [
+        "https://www.cekk.hu/new/index.php: URLError: <urlopen error [Errno 101] Network is unreachable>",
+        "https://www.cekk.hu/new/index.php/hirek/nb1-a-hirek: URLError: <urlopen error [Errno 101] Network is unreachable>"
+      ],
+      "usable_articles": 0,
+      "source_coverage": false,
+      "fallback": [
+        "wp-json:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
+        "sitemap:0"
+      ]
     },
     {
       "source": "Klub: Atomerőmű SE",
@@ -467,6 +467,8 @@
         "wp-json:HTTPError",
         "sitemap:HTTPError",
         "sitemap:HTTPError",
+        "sitemap:TimeoutError",
+        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -486,19 +488,29 @@
     },
     {
       "source": "Klub: ETO Basket",
-      "status": "ok",
-      "reason": "articles_available",
-      "listing_pages_ok": 2,
-      "listing_pages_failed": 0,
-      "candidates": 24,
-      "attempted": 24,
-      "already_saved": 23,
-      "added": 1,
+      "status": "error",
+      "reason": "listing_unreachable",
+      "listing_pages_ok": 0,
+      "listing_pages_failed": 2,
+      "candidates": 0,
+      "attempted": 0,
+      "already_saved": 0,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
-      "listing_errors": [],
-      "usable_articles": 24,
-      "source_coverage": true
+      "listing_errors": [
+        "https://etobasket.hu/hu/hirek/1: URLError: <urlopen error [Errno 101] Network is unreachable>",
+        "https://etobasket.hu/hu/hirek/2: URLError: <urlopen error [Errno 101] Network is unreachable>"
+      ],
+      "usable_articles": 0,
+      "source_coverage": false,
+      "fallback": [
+        "wp-json:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
+        "sitemap:0"
+      ]
     },
     {
       "source": "Klub: KSC Szekszárd",
@@ -547,22 +559,89 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "ok",
-      "reason": "articles_available",
-      "listing_pages_ok": 2,
-      "listing_pages_failed": 0,
-      "candidates": 31,
-      "attempted": 30,
+      "status": "error",
+      "reason": "listing_unreachable",
+      "listing_pages_ok": 0,
+      "listing_pages_failed": 2,
+      "candidates": 0,
+      "attempted": 0,
       "already_saved": 0,
       "added": 0,
-      "repaired": 30,
+      "repaired": 0,
       "article_errors": 0,
-      "listing_errors": [],
-      "usable_articles": 30,
-      "source_coverage": true
+      "listing_errors": [
+        "https://tfse.hu/szakosztaly/kosarlabda/: URLError: <urlopen error [Errno 101] Network is unreachable>",
+        "https://tfse.hu/szakosztaly/kosarlabda-nb1-noi/: URLError: <urlopen error [Errno 101] Network is unreachable>"
+      ],
+      "usable_articles": 0,
+      "source_coverage": false,
+      "fallback": [
+        "wp-json:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
+        "sitemap:0"
+      ]
     }
   ],
   "articles": [
+    {
+      "source": "Klub: DVTK HUNTHERM",
+      "title": "Diákolimpiai döntő Miskolcon",
+      "summary": "A 2007 és 2011 között született tanulók számára kiírt versenysorozatban a 2012-es születésű kosárlabdázók is pályára léphetnek.",
+      "url": "http://dvtk.eu/37826-Diakolimpiai_donto_Miskolcon-cikk-kosarlabda/",
+      "published_at": "2026-12-16T15:03:00+01:00",
+      "summary_method": "article_body",
+      "publisher_club": "DVTK HUNTHERM",
+      "league": "women",
+      "teams": [
+        "women|DVTK HUNTHERM"
+      ]
+    },
+    {
+      "source": "Klub: DVTK HUNTHERM",
+      "title": "EK - Január 7. - Már kaphatóak a jegyek",
+      "summary": "Válts jegyet a DVTK HUNTHERM – ÇİMSA ÇBK Mersin mérkőzésre!",
+      "url": "http://dvtk.eu/37822-EK_Januar_7_Mar_kaphatoak_a_jegyek-cikk-kosarlabda/",
+      "published_at": "2026-12-16T11:16:00+01:00",
+      "summary_method": "article_body",
+      "publisher_club": "DVTK HUNTHERM",
+      "league": "women",
+      "teams": [
+        "women|DVTK HUNTHERM"
+      ]
+    },
+    {
+      "source": "Nemzeti Sport",
+      "title": "Csak a győzelem éltetheti a szombathelyi reményt a kosár BL-ben",
+      "summary": "Csak a győzelem éltetheti a szombathelyi reményt a kosár BL-ben",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/csak-a-gyozelem-eltetheti-a-szombathelyi-remenyt-a-kosar-bl-ben/",
+      "published_at": "2026-12-16T09:34:08+01:00",
+      "summary_method": "headline_fallback",
+      "teams": []
+    },
+    {
+      "source": "Klub: DVTK HUNTHERM",
+      "title": "Megtörjük a Szekszárd hazai veretlenségét?",
+      "summary": "A novemberi válogatott szünetet követő két bajnoki vereség után ismét lendületbe jött csapatunk.",
+      "url": "http://dvtk.eu/37814-Megtorjuk_a_Szekszard_hazai_veretlenseget-cikk-kosarlabda/",
+      "published_at": "2026-12-16T09:30:00+01:00",
+      "summary_method": "article_body",
+      "publisher_club": "DVTK HUNTHERM",
+      "league": "women",
+      "teams": [
+        "women|DVTK HUNTHERM"
+      ]
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Báder Márton: Szeretnénk felduzzasztani az utánpótlás-válogatott programunkat",
+      "summary": "Az akadémiai rendszer átalakulásáról és a magyarszabályról is beszélt az MKOSZ elnöke.",
+      "url": "https://bball1.hu/bader-marton-szeretnenk-felduzzasztani-az-utanpotlas-valogatott-programunkat/",
+      "published_at": "2026-12-16T09:00:29+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
     {
       "source": "Klub: NKA Universitas Pécs (női)",
       "title": "Megvan a kupaellenfelünk: a Csatán át vezet az út a négyes döntőbe",
@@ -600,6 +679,19 @@
       "title": "Sorsolás után megvan az ellenfelünk",
       "summary": "A két együttes a 2026/2027-es idényben október 4-én találkozott először egymással, amikor Magyar Gergely alakulata 74 - 57-es győzelmet aratott a DVTK Arénában .",
       "url": "http://dvtk.eu/37819-Sorsolas_utan_megvan_az_ellenfelunk-cikk-kosarlabda/",
+      "published_at": "2026-12-15T17:54:00+01:00",
+      "summary_method": "article_body",
+      "publisher_club": "DVTK HUNTHERM",
+      "league": "women",
+      "teams": [
+        "women|DVTK HUNTHERM"
+      ]
+    },
+    {
+      "source": "Klub: DVTK HUNTHERM",
+      "title": "Magyar Kupa : A Szekszárd lesz az ellenfelünk",
+      "summary": "A két együttes a 2026/2027-es idényben október 4-én találkozott először egymással, amikor Magyar Gergely alakulata 74 - 57-es győzelmet aratott a DVTK Arénában .",
+      "url": "http://dvtk.eu/37819-Magyar_Kupa_A_Szekszard_lesz_az_ellenfelunk-cikk-kosarlabda/",
       "published_at": "2026-12-15T17:54:00+01:00",
       "summary_method": "article_body",
       "publisher_club": "DVTK HUNTHERM",
@@ -660,6 +752,16 @@
       "published_at": "2026-12-15T14:38:13+01:00",
       "summary_method": "article_body",
       "teams": []
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Fantasy: amerikai fölény a hölgyeknél és a férfiaknál is",
+      "summary": "A hölgyeknél dupla forduló volt, ami teljesen szétszórta a mezőnyt – a nagy különbségek miatt ezúttal a Top5 került be az álomcsapat kezdőjébe – írja a Hunbasket összefoglalója.",
+      "url": "https://wbasket.hu/fantasy-amerikai-foleny-a-holgyeknel-es-a-ferfiaknal-is/",
+      "published_at": "2026.12.15. 13:43",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
     },
     {
       "source": "BB1.hu",
@@ -17152,6 +17254,19 @@
     },
     {
       "source": "Klub: Falco KC Szombathely",
+      "title": "TUDJUK, MI A TÉT! – MINDENT MEGTESZÜNK A GYŐZELEMÉRT!",
+      "summary": "TUDJUK, MI A TÉT! – MINDENT MEGTESZÜNK A GYŐZELEMÉRT!",
+      "url": "https://falcokc.com/tudjuk-mi-a-tet-mindent-megteszunk-a-gyozelemert/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
       "title": "TUDJ MEG TÖBBET A HOLNAPI ELLENFELÜNKRŐL!",
       "summary": "TUDJ MEG TÖBBET A HOLNAPI ELLENFELÜNKRŐL!",
       "url": "https://falcokc.com/tudj-meg-tobbet-a-holnapi-ellenfelunkrol/",
@@ -17443,6 +17558,16 @@
       "teams": [
         "men|Falco KC"
       ]
+    },
+    {
+      "source": "Hunbasket",
+      "title": "Sorsoltak a Tippmix Killik László Női Magyar Kupában",
+      "summary": "Sorsoltak a Tippmix Killik László Női Magyar Kupában",
+      "url": "https://hunbasket.hu/hir/77856/sorsoltak-a-tippmix-killik-laszlo-noi-magyar-kupaban/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "teams": [],
+      "league": "women"
     },
     {
       "source": "Klub: BKG-PRIMA Szigetszentmiklós",
