@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun",
  "season": "x2627",
- "updated_at": "2026-12-15T22:16:09.712422+00:00",
+ "updated_at": "2026-12-16T19:41:27.700444+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134743": {
    "home": "Falco-Vulcano Energia KC Szombathely",
@@ -1045,8 +1045,12 @@
    "home": "Egis Körmend",
    "away": "Alba Fehérvár",
    "venue": "Dr. Kristóf László Sportcsarnok (Körmend)",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Kapitány Gellért",
+    "Györfy Rúben",
+    "Jankovics Viktor Zsolt"
+   ],
+   "controller": "Forrai Sámuel"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134937": {
    "home": "DEAC",
