@@ -389,3 +389,6 @@ Opcionális (alapból kikapcsolt): a *Felirat a QR-kód alatt* jelölőnégyzett
 
 ### Szövegek megjelenése (Webshop és Sarok betét)
 A QR-felirat és a **cím / címsor mindkét sora** külön állítható (*megjelenése* lenyitható rész): **méret %** (100 = az automatikus méret; nagyobb értéknél a szöveg kilóghat), **betű** (League Gothic vagy dőlt – más betűtípus nincs), **betűköz**, **körvonal** (szín + vastagság) és **árnyék** (szín, elmosás, távolság); minden színhez hex kód is megadható. *Alaphelyzet* gomb szövegenként. A Webshopnál a cím előtti **Jel (logó) mérete %** is állítható.
+
+### A mérkőzés-választó mindig a valóban használt meccset mutatja
+Ha egy korábban kiválasztott meccs közben lejátszódott, a lista tetején marad, kiválasztva, `– lejátszott` jelzéssel (régen az első következő meccset mutatta, miközben a grafika a régi meccset rajzolta). Utána bármelyik másik meccset választva a grafika azonnal frissül. A fejléc frissesség-sorában a keretek forrása most „Keretek” néven látszik (régen „undefined”).

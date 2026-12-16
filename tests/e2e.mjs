@@ -541,6 +541,22 @@ try {
     await page.waitForTimeout(400);
     assert.equal(await page.inputValue('#teamSel'), pick.home);
   });
+  await check('match dropdown always shows the match really in use: a played game picked earlier stays the selected option (marked), picking an upcoming one then changes the graphic (owner 2026-12-16)', async () => {
+    await page.click('.league-toggle button[data-league="men"]');
+    await page.click('#templateList button[data-id="intro-men"]');
+    await page.waitForTimeout(300);
+    await page.check('#showPast'); await page.waitForTimeout(300);
+    const old = await page.evaluate(() => { const s = window.__studio.store, f = s.league('men').fixtures; const up = new Set(s.upcoming('men').map(m => m.url)); const m = f.find(x => x.url && !up.has(x.url) && x.score); return m.url; });
+    await page.selectOption('#matchSel', old); await page.waitForTimeout(400);
+    await page.uncheck('#showPast'); await page.waitForTimeout(400); // the played game is no longer in the upcoming list
+    assert.equal(await page.inputValue('#matchSel'), old, 'the dropdown still shows the game that is really in use');
+    assert.match(await page.locator('#matchSel option:checked').innerText(), /lejátszott/, 'and says that it has been played');
+    const first = await page.evaluate(() => window.__studio.store.upcoming('men')[0].url);
+    await page.selectOption('#matchSel', first); await page.waitForTimeout(500);
+    assert.equal(await page.inputValue('#matchSel'), first);
+    assert.equal(await page.locator('#matchSel option:checked').count(), 1);
+    assert.doesNotMatch(await page.locator('#matchSel option:checked').innerText(), /lejátszott/);
+  });
   await check('referees graphic and intro venue fill in from the Hunbasket full schedule (women PSD sample game)', async () => {
     await page.click('.league-toggle button[data-league="women"]');
     await page.click('#templateList button[data-id="referees-women"]');
