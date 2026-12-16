@@ -61,6 +61,8 @@ async function hermetic(c) {
     return r.fulfill({ contentType: 'application/json', body: readFileSync(file) });
   });
   await c.route(/\/data\/cups_[a-z]+\.json/, r => r.fulfill({ contentType: 'application/json', body: '{"updated_at":null,"games":[]}' }));
+  // the referee-change alert of the admin link reads the LIVE collector file (data/referee_changes.json): a real change on the day pushes the control page's layout down and broke six builder checks (2026-12-15), so every context starts with none; the alert test brings its own
+  await c.route(u => u.pathname === '/referee-changes', r => r.fulfill({ contentType: 'application/json', body: '{"updated_at":null,"changes":[]}' }));
   if (FIXED_NOW) await c.clock.setFixedTime(new Date(FIXED_NOW));
   // the score bug fit moves / shrinks big graphics: the frame / layout mechanics tests run with it switched off (the score bug tests choose their own setting)
   await c.addInitScript(() => { try { if (localStorage.getItem('nbia.studio.bug.v1') === null) localStorage.setItem('nbia.studio.bug.v1', '"off"'); } catch { /* storage unavailable */ } });
