@@ -365,6 +365,10 @@ export function bindPlayerCompare(store, lg, homeId, awayId, sel = {}) {
     if (kind === 'season' || !p) return { map: p?.p || null, note: '', desc: 'idei átlagok' };
     const pid = playerIdFor(store, lg, tid, p.name), page = pid ? store.playerPage(lg, pid) : null;
     if (kind === 'last') { const m = lastGamesMap(page, n || 3); return { map: m, note: m ? `az utolsó ${m['M.']} meccs átlaga` : 'nincs meccsnapló-adat', desc: m ? `utolsó ${m['M.']} meccs` : 'nincs adat' }; }
+    if (kind === 'range') { // owner 2026-12-16: games X–Y in the order they were played (e.g. the first six against the last two on the other side)
+      const rg = gamesRange(page, srcOf(side).from ?? 1, srcOf(side).to), m = rg.total ? rangeGamesMap(page, rg.from, rg.to) : null;
+      return { map: m, note: m ? `a(z) ${rg.from}.–${rg.to}. meccs átlaga (a játékos ${rg.total} meccse közül, lejátszás sorrendben)` : 'nincs meccsnapló-adat', desc: m ? (rg.from === rg.to ? `${rg.from}. meccs` : `${rg.from}.–${rg.to}. meccs`) : 'nincs adat' };
+    }
     const r = seasonRowMap(page, kind === 'seasonAll' ? 'summary' : 'regular', kind === 'prev' ? 1 : 0);
     const lab = { seasonAll: 'idei átlagok (minden sorozat)', prev: 'előző szezon' }[kind];
     return { map: r?.map || null, note: r ? `${r.label}${kind === 'seasonAll' ? ', minden sorozat együtt' : ', alapszakasz'}` : 'nincs adat erről a szezonról', desc: r ? lab : 'nincs adat' };
@@ -455,9 +459,13 @@ export function playerIdFor(store, lg, teamId, name) {
   return null;
 }
 
-/** Average of the last n games of the game log, as a map of the season column names (percentages from the sums). */
-export function lastGamesMap(page, n) {
-  const g = (page?.gamelog || []).slice(-n);
+/** The player's games in the order they were PLAYED (owner 2026-12-16: "if round 8 was played earlier than round 10 it counts as the earlier game"): by date, the log's own order breaks ties. */
+export function chronoLog(page) {
+  const key = x => { const d = String(x.date || '').match(/\d+/g) || []; return d.length >= 3 ? +d[0] * 10000 + +d[1] * 100 + +d[2] : 0; };
+  return (page?.gamelog || []).map((x, i) => [x, i]).sort((a, b) => key(a[0]) - key(b[0]) || a[1] - b[1]).map(e => e[0]);
+}
+/** Average of a list of game-log rows, as a map of the season column names (percentages from the sums); null for an empty list. */
+function gamesMap(g) {
   if (!g.length) return null;
   const col = c => g.map(x => num(x.stats[PP_GAME.indexOf(c)]));
   const sum = c => col(c).reduce((a, b) => a + (b ?? 0), 0);
@@ -467,6 +475,19 @@ export function lastGamesMap(page, n) {
   for (const [pc, sc, kc] of [['2P %', '2P S', '2P K'], ['3P %', '3P S', '3P K'], ['BT %', 'BT S', 'BT K']]) m[pc] = sum(kc) ? String(100 * sum(sc) / sum(kc)) : null;
   return m;
 }
+/** Average of the last n games of the game log. */
+export function lastGamesMap(page, n) { return gamesMap(chronoLog(page).slice(-n)); }
+/** The games a range selects: from … to, counted from 1 in playing order, both included; a silly / swapped / too big number is put right (to empty = up to the last game).
+ *  Returns { from, to, total } with the values actually used (0 / 0 when the player has no game log). */
+export function gamesRange(page, from, to) {
+  const total = chronoLog(page).length; if (!total) return { from: 0, to: 0, total: 0 };
+  const f = Math.max(1, Math.min(total, Math.round(+from) || 1)), t = Math.max(1, Math.min(total, Math.round(+to) || total));
+  return { from: Math.min(f, t), to: Math.max(f, t), total };
+}
+/** Average of the games from … to (see gamesRange) in playing order. */
+export function rangeGamesMap(page, from, to) { const r = gamesRange(page, from, to); return r.total ? gamesMap(chronoLog(page).slice(r.from - 1, r.to)) : null; }
+/** How many games the player's log holds (the hint beside the range fields). */
+export const gameCount = page => (page?.gamelog || []).length;
 
 /** Career averages (all seasons, regular season) of the player page + the span of the seasons. */
 export function careerMap(page) {

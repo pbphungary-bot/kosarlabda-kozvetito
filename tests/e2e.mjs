@@ -2179,6 +2179,28 @@ try {
     await wctx.close();
   });
 
+  await check('key players (owner 2026-12-16): a side can compare games X–Y in playing order (first six against the last two), with a games-count hint; no rank for it, the other side stays', async () => {
+    const kctx = await hermetic(await browser.newContext({ viewport: { width: 1600, height: 1100 } }));
+    const kp = await kctx.newPage(); await kp.goto(`${URL}/graphics/`);
+    await kp.waitForSelector('#templateList button', { timeout: 30000 });
+    await kp.click('.league-toggle button[data-league="men"]'); await kp.click('#templateList button[data-id="playercompare-men"]');
+    await kp.waitForSelector('#pc_home', { timeout: 30000 });
+    const rank = side => kp.evaluate(s => window.__studio.current().values[`${s}.rank.ppg`], side);
+    const season = await kp.evaluate(() => window.__studio.current().values['home.ppg'].text);
+    await kp.selectOption('.pcSrc[data-side="home"]', 'range');
+    await kp.waitForSelector('.pcFrom[data-side="home"]', { state: 'visible', timeout: 15000 });
+    await kp.fill('.pcFrom[data-side="home"]', '1'); await kp.dispatchEvent('.pcFrom[data-side="home"]', 'change');
+    await kp.fill('.pcTo[data-side="home"]', '6'); await kp.dispatchEvent('.pcTo[data-side="home"]', 'change');
+    await kp.selectOption('.pcSrc[data-side="away"]', 'last');
+    await kp.waitForSelector('.pcN[data-side="away"]', { state: 'visible', timeout: 15000 });
+    await kp.fill('.pcN[data-side="away"]', '2'); await kp.dispatchEvent('.pcN[data-side="away"]', 'change');
+    await kp.waitForFunction(() => /1\.–6\. meccs \/ utolsó 2 meccs/.test(window.__studio.current().values.subtitle.text), null, { timeout: 15000 });
+    assert.equal((await rank('home')).visible, false, 'range: no rank'); assert.equal((await rank('away')).visible, false, 'last N: no rank');
+    assert.match(await kp.locator('.pcFrom[data-side="home"]').evaluate(e => e.parentElement.textContent), /meccse van a naplóban/, 'the games count is shown beside the range');
+    await kp.fill('.pcTo[data-side="home"]', '99'); await kp.dispatchEvent('.pcTo[data-side="home"]', 'change'); // too big: limited to the games played
+    await kp.waitForFunction(() => /1\.–\d+\. meccs/.test(window.__studio.current().values.subtitle.text) && !/1\.–99/.test(window.__studio.current().values.subtitle.text), null, { timeout: 15000 });
+    await kctx.close();
+  });
   await check('key players (owner 2026-12-10): a side can compare the last N games instead of the season average; no league rank for it, the other side stays', async () => {
     const kctx = await hermetic(await browser.newContext({ viewport: { width: 1600, height: 1100 } }));
     const kp = await kctx.newPage(); await kp.goto(`${URL}/graphics/`);

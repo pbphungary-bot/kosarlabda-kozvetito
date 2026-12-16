@@ -619,3 +619,34 @@ test('key players (owner 2026-12-11): a percentage under 1 attempt / game shows 
   }
   assert.ok(plain > 0 && small > 0, `fixture covers both cases (plain ${plain}, small ${small}, none ${none})`);
 });
+
+test('key players (owner 2026-12-16): a side can compare games X–Y counted in the order they were PLAYED (a postponed earlier round counts as a later game); ranks off, the other side untouched', async () => {
+  const { chronoLog, gamesRange, rangeGamesMap, lastGamesMap, gameCount } = await import('../graphics/js/binders.js');
+  // a log whose rows are NOT in playing order: the game listed last was played first (postponed round played early); P. = column 1 of the stats
+  const row = (no, date, pts) => ({ no, date, opponent: 'X', stats: ['*', String(pts), '5', '2', '4', '50', '0', '0', '', '0', '0', '', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '20'] });
+  const page = { gamelog: [row('1', '2026. 10. 01.', 10), row('2', '2026. 10. 08.', 20), row('3', '2026. 10. 15.', 30), row('4', '2026. 09. 20.', 40)] };
+  assert.deepEqual(chronoLog(page).map(g => g.no), ['4', '1', '2', '3'], 'by date, not by the log order / round number');
+  assert.equal(gameCount(page), 4);
+  assert.deepEqual(gamesRange(page, 1, 2), { from: 1, to: 2, total: 4 });
+  assert.deepEqual(gamesRange(page, 3, 1), { from: 1, to: 3, total: 4 }, 'swapped numbers are put right');
+  assert.deepEqual(gamesRange(page, 0, 99), { from: 1, to: 4, total: 4 }, 'too small / too big are limited');
+  assert.deepEqual(gamesRange(page, 2, ''), { from: 2, to: 4, total: 4 }, 'empty "to" = up to the last game');
+  assert.deepEqual(gamesRange({}, 1, 2), { from: 0, to: 0, total: 0 });
+  assert.equal(rangeGamesMap(page, 1, 2)['P.'], '25', 'first two PLAYED games: 40 and 10 points');
+  assert.equal(rangeGamesMap(page, 1, 2)['M.'], '2');
+  assert.equal(rangeGamesMap(page, 4, 4)['P.'], '30', 'the last played game is the round-3 row');
+  assert.equal(lastGamesMap(page, 2)['P.'], '25', 'last two played: 20 and 30');
+  assert.equal(rangeGamesMap({}, 1, 2), null);
+  // through the binder: the home side on games 1–2, the away side on the season average, no rank for the range side
+  const store = await loadStore();
+  await store.loadLazy('men', 'playerPages', async f => readJson(`${DATA_DIR}/${f}`));
+  const hid = 'kecskemet', aid = 'nkapecs';
+  const plain = bindPlayerCompare(store, 'men', hid, aid, {});
+  const v = bindPlayerCompare(store, 'men', hid, aid, { src: { home: { kind: 'range', from: 1, to: 2 } } });
+  assert.equal(v['away.ppg'].text, plain['away.ppg'].text, 'the other side is untouched');
+  assert.equal(v['home.rank.ppg'].visible, false, 'no league rank for a range side');
+  assert.match(v.subtitle.text, /1\.–2\. meccs/);
+  const { pickPlayer, playerIdFor } = await import('../graphics/js/binders.js');
+  const hp = pickPlayer(store, 'men', hid), pg = store.playerPage('men', playerIdFor(store, 'men', hid, hp.name));
+  assert.equal(v['home.ppg'].text, Number(rangeGamesMap(pg, 1, 2)['P.']).toFixed(1));
+});

@@ -392,3 +392,6 @@ A QR-felirat és a **cím / címsor mindkét sora** külön állítható (*megje
 
 ### A mérkőzés-választó mindig a valóban használt meccset mutatja
 Ha egy korábban kiválasztott meccs közben lejátszódott, a lista tetején marad, kiválasztva, `– lejátszott` jelzéssel (régen az első következő meccset mutatta, miközben a grafika a régi meccset rajzolta). Utána bármelyik másik meccset választva a grafika azonnal frissül. A fejléc frissesség-sorában a keretek forrása most „Keretek” néven látszik (régen „undefined”).
+
+### Kulcsjátékosok: meccsek X–Y
+Minden oldalnál új forrás: **Meccsek X–Y (lejátszás sorrendjében)**. Az X. és Y. meccs között átlagol (mindkettő benne van), a meccseket **a lejátszás sorrendjében** számolja (nem a forduló száma szerint: ha a 8. forduló korábban volt, mint a 10., az a korábbi meccs). Pl. az egyik oldalon *1–6*, a másikon *Utolsó N meccs: 2*. A mezők mellett látszik, hány meccse van a játékosnak a naplóban; a túl nagy szám a lejátszott meccsekre korlátozódik. Ennél a forrásnál nincs liga-helyezés (mint az „Utolsó N meccs”-nél).

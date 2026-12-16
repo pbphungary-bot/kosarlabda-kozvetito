@@ -42,3 +42,4 @@ Detail file of the project record. The short front page is `MANIFEST.md`; the te
 
 - QR caption line (2026-12-14): built as an option on both inserts. NOT built: a separate caption size / font control, a caption on the Studio's Extra (MKOSZ) QR frame, any clickable QR (impossible in a video).
 - Text looks round 2 (2026-12-14): built for the caption + header lines of Webshop and Corner (`docs/graphics.md`). NOT built: other fonts (project rule), per-letter styling, Corner logo.
+- Kulcsjátékosok games X–Y (2026-12-16): built. NOT built: ticking arbitrary single games from a list; the same range source for Játékos-különleges (it has its own *last N* per column, 1–20).
