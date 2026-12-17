@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-16T22:33:37.268125+00:00",
+  "checked_at": "2026-12-17T02:49:06.032345+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 2,
+      "added": 0,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -14,7 +14,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 34,
-      "added": 1,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -23,8 +23,8 @@
       "source": "Hunbasket",
       "status": "ok",
       "candidates": 12,
-      "added": 1,
-      "repaired": 9,
+      "added": 0,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -47,8 +47,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 49,
-      "added": 3,
-      "repaired": 46,
+      "added": 1,
+      "repaired": 48,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 29,
+      "added": 0,
+      "repaired": 30,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -131,8 +131,8 @@
       "listing_pages_failed": 0,
       "candidates": 11,
       "attempted": 11,
-      "already_saved": 10,
-      "added": 0,
+      "already_saved": 9,
+      "added": 1,
       "repaired": 1,
       "article_errors": 0,
       "listing_errors": [],
@@ -458,6 +458,7 @@
         "sitemap:HTTPError",
         "sitemap:HTTPError",
         "sitemap:TimeoutError",
+        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -545,8 +546,8 @@
       "candidates": 31,
       "attempted": 30,
       "already_saved": 0,
-      "added": 2,
-      "repaired": 28,
+      "added": 0,
+      "repaired": 30,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -554,6 +555,42 @@
     }
   ],
   "articles": [
+    {
+      "source": "Klub: NHSZ-Szolnoki Olajbányász",
+      "title": "Tibor Mirtič piros-feketében!",
+      "summary": "Szlovén válogatott erőcsatárral erősítünk!",
+      "url": "https://olajofficial.hu/2026/12/02/tibor-mirtic-piros-feketeben/",
+      "published_at": "2026.12.17.",
+      "summary_method": "source_description",
+      "publisher_club": "NHSZ-Szolnoki Olajbányász",
+      "league": "men",
+      "teams": [
+        "men|Szolnok"
+      ]
+    },
+    {
+      "source": "Klub: NHSZ-Szolnoki Olajbányász",
+      "title": "Egy félidőt bírtunk Gironában",
+      "summary": "Az 5-3-as mérleggel csoportharmadik FIATC Girona vendége volt a 3-5-tel álló, több játékosát sérülés miatt nélkülözni kényszerülő NHSZ-Szolnoki Olajbányász a FIBA Europe Cup 9. fordulójában.",
+      "url": "https://olajofficial.hu/2026/12/17/egy-felidot-birtunk-gironaban/",
+      "published_at": "2026.12.17.",
+      "summary_method": "article_body",
+      "publisher_club": "NHSZ-Szolnoki Olajbányász",
+      "league": "men",
+      "teams": [
+        "men|Szolnok"
+      ]
+    },
+    {
+      "source": "Nemzeti Sport",
+      "title": "Női kosár El: Takács-Kiss csapata legyőzte Lelikét",
+      "summary": "Női kosár El: Takács-Kiss csapata legyőzte Lelikét",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/noi-kosar-el-takacs-kiss-csapata-legyozte-leliket/",
+      "published_at": "2026-12-16T23:15:15+01:00",
+      "summary_method": "headline_fallback",
+      "teams": [],
+      "league": "women"
+    },
     {
       "source": "Nemzeti Sport",
       "title": "Női kosár El: Takács-Kiss csapata legyőzte Lelik együttesét",
@@ -1070,19 +1107,6 @@
       "summary_method": "article_body",
       "teams": [],
       "league": "women"
-    },
-    {
-      "source": "Klub: NHSZ-Szolnoki Olajbányász",
-      "title": "Tibor Mirtič piros-feketében!",
-      "summary": "Szlovén válogatott erőcsatárral erősítünk!",
-      "url": "https://olajofficial.hu/2026/12/02/tibor-mirtic-piros-feketeben/",
-      "published_at": "2026.12.14.",
-      "summary_method": "source_description",
-      "publisher_club": "NHSZ-Szolnoki Olajbányász",
-      "league": "men",
-      "teams": [
-        "men|Szolnok"
-      ]
     },
     {
       "source": "Klub: NHSZ-Szolnoki Olajbányász",
