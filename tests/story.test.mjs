@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ROOT } from './helpers.mjs';
 import { decodeFeed, parseGame } from '../graphics/js/live.js';
-import { niceName, parseResult, preGame, scoringEvents, runs, leadStats, gameSheet, chancePoints } from '../graphics/js/story.js';
+import { niceName, parseResult, preGame, scoringEvents, runs, leadStats, gameSheet, chancePoints, sheetFileName } from '../graphics/js/story.js';
 
 const raw = await readFile(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
 const feed = decodeFeed(raw);
@@ -83,4 +83,13 @@ test('story: the runs of the sheet are listed in the order they happened', () =>
   const rank = l => { const m = l.match(/: (\d+)\. negyed (\d+):(\d+)/); return m ? (+m[1]) * 10000 - (+m[2] * 60 + +m[3]) : null; };
   const r = sec.map(rank); assert.ok(r.length > 1);
   assert.deepEqual(r, [...r].sort((a, b) => a - b));
+});
+
+test('story: file name = full names for one game, short names for more (owner 2026-12-17)', () => {
+  const g = (home, away, a, b, date) => ({ home, away, short: [a, b], date });
+  assert.equal(sheetFileName([g('Kometa-KVGY Kaposvári KK', 'Falco-Vulcano Energia KC Szombathely', 'Kaposvár', 'Szombathely', '2026. 12. 12.')]), 'Kometa-KVGY-Kaposvari-KK_Falco-Vulcano-Energia-KC-Szombathely_2026-12-12.txt');
+  assert.equal(sheetFileName([g('A Egyesület', 'B', 'Aé', 'Bé', '2026. 12. 12.'), g('C', 'D', 'C', 'D', '2026. 12. 13.')]), 'Ae-Be_C-D.txt');
+  const many = Array.from({ length: 8 }, (_, i) => g('x', 'y', 'H' + i, 'V' + i, '2026. 12. 1.'));
+  assert.ok(sheetFileName(many).endsWith('_+2.txt'));
+  assert.equal(sheetFileName([], 'men'), 'meccs-osszefoglalok-men.txt');
 });

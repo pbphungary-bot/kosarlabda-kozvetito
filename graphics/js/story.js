@@ -290,3 +290,16 @@ export function gameSheet(feed, code, pre = null) {
   out.push('', 'Forrás: MKOSZ netcasting játékról játékra adat; a meccs előtti állás a Hunbasket eredményeiből számolva. Semmi nincs kitalálva.');
   return { text: out.join('\n'), facts: { score: sc, quarters: q, runs: rn, lead, lines: L, warn, home: H, away: A } };
 }
+
+/**
+ * The file name of the saved sheets (owner 2026-12-17): ONE game → the full team names and the date, MORE games → the short team names (first six, then "+N"), so the name stays short.
+ * games: [{ home, away, short: [home, away], date }]; the result has no accents, spaces or characters a file system dislikes.
+ */
+export function sheetFileName(games, league = '') {
+  const clean = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const day = d => (String(d || '').match(/\d+/g) || []).slice(0, 3).map(n => n.padStart(2, '0')).join('-');
+  if (!games.length) return `meccs-osszefoglalok${league ? '-' + league : ''}.txt`;
+  if (games.length === 1) { const g = games[0]; return [`${clean(g.home)}_${clean(g.away)}`, day(g.date)].filter(Boolean).join('_') + '.txt'; }
+  const parts = games.slice(0, 6).map(g => `${clean(g.short?.[0] || g.home)}-${clean(g.short?.[1] || g.away)}`);
+  return parts.join('_') + (games.length > 6 ? `_+${games.length - 6}` : '') + '.txt';
+}

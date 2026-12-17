@@ -3004,7 +3004,7 @@ try {
   });
 
   await check('Shot-flow page: an own player photo can be uploaded (kept in the browser), switched back to the original and removed', async () => {
-    const sctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
+    const sctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 }, acceptDownloads: true }));
     const sp = await sctx.newPage(); await sp.goto(`${URL}/graphics/shotflow.html`);
     await sp.waitForFunction(() => window.__shotflow && window.__shotflow.ready, null, { timeout: 30000 }); await sp.evaluate(() => window.__shotflow.ready);
     assert.equal(await sp.locator('#photoSrc').isDisabled(), true, 'no upload yet: the switch is off');
@@ -3317,6 +3317,8 @@ try {
     if (!(await sp.locator('#out .sheet pre.plain').first().isVisible()) || await sp.locator('#out .sheet .view').first().isVisible()) throw new Error('plain view switch broken');
     await sp.check('input[name=view][value=cards]');
     if (!(await sp.locator('#out .sheet .view').first().isVisible())) throw new Error('card view switch broken');
+    const [dl] = await Promise.all([sp.waitForEvent('download'), sp.click('#dlAll')]);
+    if (!/^[A-Za-z0-9+_-]+_[A-Za-z0-9+_-]+\.txt$/.test(dl.suggestedFilename()) || /^meccs-/.test(dl.suggestedFilename())) throw new Error('file name has no matchups: ' + dl.suggestedFilename());
     await sctx.close();
   });
 
