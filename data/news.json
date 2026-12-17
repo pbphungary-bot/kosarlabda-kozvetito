@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-17T02:49:06.032345+00:00",
+  "checked_at": "2026-12-17T09:02:18.921845+00:00",
   "sources": [
     {
       "source": "BB1.hu",
@@ -13,8 +13,8 @@
     {
       "source": "WBasket.hu",
       "status": "ok",
-      "candidates": 34,
-      "added": 0,
+      "candidates": 33,
+      "added": 4,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -47,8 +47,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 49,
-      "added": 1,
-      "repaired": 48,
+      "added": 0,
+      "repaired": 49,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 30,
+      "added": 2,
+      "repaired": 28,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -131,8 +131,8 @@
       "listing_pages_failed": 0,
       "candidates": 11,
       "attempted": 11,
-      "already_saved": 9,
-      "added": 1,
+      "already_saved": 10,
+      "added": 0,
       "repaired": 1,
       "article_errors": 0,
       "listing_errors": [],
@@ -457,8 +457,6 @@
         "wp-json:HTTPError",
         "sitemap:HTTPError",
         "sitemap:HTTPError",
-        "sitemap:TimeoutError",
-        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -539,22 +537,34 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "ok",
-      "reason": "articles_available",
-      "listing_pages_ok": 2,
-      "listing_pages_failed": 0,
-      "candidates": 31,
-      "attempted": 30,
+      "status": "partial",
+      "reason": "partial_extraction_or_listing_failure",
+      "listing_pages_ok": 1,
+      "listing_pages_failed": 1,
+      "candidates": 22,
+      "attempted": 22,
       "already_saved": 0,
       "added": 0,
-      "repaired": 30,
+      "repaired": 22,
       "article_errors": 0,
-      "listing_errors": [],
-      "usable_articles": 30,
+      "listing_errors": [
+        "https://tfse.hu/szakosztaly/kosarlabda-nb1-noi/: TimeoutError: The read operation timed out"
+      ],
+      "usable_articles": 22,
       "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "WBasket.hu",
+      "title": "Három magyar játékossal a fedélzeten elrajtolt az Euroliga középdöntő csoportköre",
+      "summary": "Szerdán lejátszották az Euroliga utolsó 2026-os játéknapját.",
+      "url": "https://wbasket.hu/harom-magyar-jatekossal-a-fedelzeten-elrajtolt-az-euroliga-kozepdonto-csoportkore/",
+      "published_at": "2026.12.17. 07:54",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
     {
       "source": "Klub: NHSZ-Szolnoki Olajbányász",
       "title": "Tibor Mirtič piros-feketében!",
@@ -602,6 +612,16 @@
       "league": "women"
     },
     {
+      "source": "WBasket.hu",
+      "title": "A második félidőben darálta be a Valencia az Emlak Konut gárdáját",
+      "summary": "Az Euroliga középdöntő csoportkör első fordulójában a Valencia 88-64-re győzte le az Emlak Konut együttesét.",
+      "url": "https://wbasket.hu/a-masodik-felidoben-daralta-be-a-valencia-az-emlak-konut-gardajat/",
+      "published_at": "2026.12.16. 22:33",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
       "source": "BB1.hu",
       "title": "23 percig tartotta a lépést a Gironával a Szolnok",
       "summary": "56-54 után bedarálta a magyar csapatot ACB-s ellenfele.",
@@ -619,6 +639,16 @@
       "summary_method": "headline_fallback",
       "teams": [],
       "league": "men"
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Kiélezett meccset nyertek Litvániában Juhász Dorkáék",
+      "summary": "Az Euroliga középdöntő csoportkör 1. fordulójában a Galatasaray 72-70-es sikert aratott a Kibirkstis-TOKS otthonában.",
+      "url": "https://wbasket.hu/kielezett-meccset-nyertek-litvaniaban-juhasz-dorkaek/",
+      "published_at": "2026.12.16. 20:28",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
     },
     {
       "source": "Nemzeti Sport",
@@ -640,6 +670,16 @@
       "published_at": "2026-12-16T19:54:46+01:00",
       "summary_method": "article_body",
       "teams": []
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "A programba javasolt sportágak között a 3×3-as kosárlabda a 2032-es olimpiára is",
+      "summary": "A Nemzetközi Olimpiai Bizottság (NOB) közzétette a 2032-es brisbane-i olimpia programjába javasolt versenyszámok listáját.",
+      "url": "https://wbasket.hu/a-programba-javasolt-sportagak-kozott-a-3x3-as-kosarlabda-a-2032-es-olimpiara-is/",
+      "published_at": "2026.12.16. 19:54",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
     },
     {
       "source": "Klub: DVTK HUNTHERM",
@@ -17713,6 +17753,19 @@
       ]
     },
     {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "Perl Zoltán már a Bajnokok Ligája történetének negyedik legeredményesebb játékosa!",
+      "summary": "Perl Zoltán már a Bajnokok Ligája történetének negyedik legeredményesebb játékosa!",
+      "url": "https://falcokc.com/perl-zoltan-mar-a-bajnokok-ligaja-tortenetenek-negyedik-legeredmenyesebb-jatekosa/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
+      ]
+    },
+    {
       "source": "Klub: Egis Körmend",
       "title": "Pazar első félidő után, bosszantó vereség Budapesten",
       "summary": "Egis Körmend - A háromszoros magyar bajnok, hétszeres kupagyőztes férfi kosárlabda csapat hivatalos oldala.",
@@ -19343,6 +19396,19 @@
       "league": "women",
       "teams": [
         "women|BKG-PRIMA Szigetszentmiklós"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "IGAZI EGYLABDÁS MECCS VOLT, MINDKÉT CSAPAT MEGÉRDEMELTE VOLNA A GYŐZELMET!",
+      "summary": "IGAZI EGYLABDÁS MECCS VOLT, MINDKÉT CSAPAT MEGÉRDEMELTE VOLNA A GYŐZELMET!",
+      "url": "https://falcokc.com/igazi-egylabdas-meccs-volt-mindket-csapat-megerdemelte-volna-a-gyozelmet/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
       ]
     },
     {
