@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ROOT } from './helpers.mjs';
 import { decodeFeed, parseGame } from '../graphics/js/live.js';
-import { niceName, parseResult, preGame, scoringEvents, runs, leadStats, gameSheet } from '../graphics/js/story.js';
+import { niceName, parseResult, preGame, scoringEvents, runs, leadStats, gameSheet, chancePoints } from '../graphics/js/story.js';
 
 const raw = await readFile(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
 const feed = decodeFeed(raw);
@@ -61,4 +61,18 @@ test('story: runs allow one opponent basket, not two (owner 2026-12-17)', () => 
   for (const [s, p] of [['home', 3], ['away', 2], ['home', 3], ['away', 2], ['home', 3]]) add2(s, p);
   function add2(side, pts) { if (side === 'home') h += pts; else a += pts; ev2.push({ gt: ev2.length, side, pts, home: h, away: a }); }
   assert.equal(runs(ev2).length, 0);
+});
+
+test('story: points off turnovers and second-chance points follow the possession', () => {
+  const ev = (side, kod, type = '', gt = 1) => { const e = ['', side, String(kod), '', '', '', String(type)]; e.gt = gt; return e; };
+  // home turnover → away scores 2 (+ and-one free throw), home scores, away turnover → home scores 3, home misses, home offensive rebound, home scores 2 (second chance), away rebound is not counted
+  const f = [ev('1', 1005, '', 1), ev('2', 1000, 1, 2), ev('2', 1000, 4, 3), ev('1', 1000, 1, 4), ev('2', 1005, '', 5), ev('1', 1000, 3, 6), ev('1', 1003, '', 7), ev('1', 1000, 2, 8), ev('2', 1000, 1, 9)];
+  const r = chancePoints({ f });
+  assert.equal(r.away.offTov, 3); // the 2 and the and-one free throw
+  assert.equal(r.home.offTov, 3); // only the 3 after the away turnover
+  assert.equal(r.home.second, 2);
+  assert.equal(r.away.second, 0);
+  // a defensive rebound ends the window
+  const g = [ev('1', 1005, '', 1), ev('2', 1002, '', 2), ev('2', 1000, 1, 3)];
+  assert.equal(chancePoints({ f: g }).away.offTov, 0);
 });

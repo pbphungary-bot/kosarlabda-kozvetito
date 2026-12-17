@@ -106,6 +106,36 @@ export function leadStats(events) {
   return { big, changes, ties };
 }
 
+/**
+ * Points off turnovers and second-chance points per team, from the play-by-play (owner 2026-12-17). A window opens for team Y when the other team X turns the ball over
+ * (points off turnovers) or Y takes an offensive rebound (second chance). It counts Y's points and closes when X scores or takes a rebound, when Y turns it over, or at the end of
+ * the period; after Y's own basket only the free throws of the same play (and-one) still count. Both counters are independent, so one possession that starts with a turnover and
+ * continues with an offensive rebound feeds both. Returns { home: { offTov, second }, away: { … } }.
+ */
+export function chancePoints(feed) {
+  const res = { home: { offTov: 0, second: 0 }, away: { offTov: 0, second: 0 } };
+  const rows = (feed?.f || []).map((e, i) => [e, i]).sort((x, y) => (Number(x[0].gt) || 0) - (Number(y[0].gt) || 0) || x[1] - y[1]).map(x => x[0]);
+  const win = { home: { offTov: 0, second: 0 }, away: { offTov: 0, second: 0 } }; // 0 closed, 1 open, 2 after the team's own field goal (only its free throws still count)
+  const KINDS = ['offTov', 'second'], closeAll = side => { for (const k of KINDS) win[side][k] = 0; };
+  let period = 0;
+  for (const e of rows) {
+    const kod = Number(e[2]); if (![1000, 1002, 1003, 1005, 2002, 2003, 2005].includes(kod)) continue;
+    const side = e[1] === '1' ? 'home' : 'away', other = side === 'home' ? 'away' : 'home';
+    const pr = gameClock(Number(e.gt) || 0).period; if (pr !== period) { period = pr; closeAll('home'); closeAll('away'); }
+    if (kod === 1000) {
+      const pts = SHOT_POINTS[Number(e[6])] ?? 2, isFt = pts === 1;
+      for (const k of KINDS) {
+        const w = win[side][k];
+        if (w === 1 || (w === 2 && isFt)) { res[side][k] += pts; if (!isFt) win[side][k] = 2; } else if (w === 2) win[side][k] = 0;
+      }
+      closeAll(other); // the other team has had the ball taken away by this score
+    } else if (kod === 1002 || kod === 2002) { closeAll(side); closeAll(other); } // a defensive rebound: the possession changes
+    else if (kod === 1005 || kod === 2005) { closeAll(side); closeAll(other); win[other].offTov = 1; } // own turnover ends own window; the other team now has the ball
+    else { closeAll(other); win[side].second = 1; } // an offensive rebound: the team keeps the ball, a second chance starts
+  }
+  return res;
+}
+
 // ───────────────────────── the box score: team lines, advanced numbers, standouts ─────────────────────────
 const fgm = t => t.fg2m + t.fg3m, fga = t => t.fg2a + t.fg3a;
 /** Per team: shooting percentages, eFG%, TS%, possessions (FGA + 0.44 FTA − OREB + TOV), points per 100 possessions, bench points, assists per turnover. */
@@ -142,6 +172,8 @@ export function standouts(g, L, max = 5) {
     add((t(s).reb - t(o).reb) / 8, both('Lepattanó', x => `${t(x).reb}`));
     add((t(s).oreb - t(o).oreb) / 5, both('Támadó lepattanó', x => `${t(x).oreb}`));
     add((t(s).fta - t(o).fta) / 8, both('Büntetőt dobott', x => `${t(x).ftm}/${t(x).fta}`));
+    add((L[s].offTov - L[o].offTov) / 8, both('Pont az ellenfél eladott labdáiból', x => `${L[x].offTov}`));
+    add((L[s].second - L[o].second) / 8, both('Második esély pontjai', x => `${L[x].second}`));
     add((t(s).ast - t(o).ast) / 6, both('Gólpassz', x => `${t(x).ast}`));
     add(t(s).stl / 10, both('Labdaszerzés', x => `${t(x).stl}`));
     add(t(s).blk / 6, both('Blokk', x => `${t(x).blk}`));
@@ -181,7 +213,7 @@ const periodName = i => (i < 4 ? `${i + 1}. negyed` : `${i - 3}. hosszabbítás`
  */
 export function gameSheet(feed, code, pre = null) {
   const g = parseGame(feed, code); if (!g) return null;
-  const ev = scoringEvents(feed), L = teamLines(g), lead = leadStats(ev), rn = runs(ev), sc = g.score;
+  const ev = scoringEvents(feed), L = teamLines(g), cp = chancePoints(feed), lead = leadStats(ev), rn = runs(ev), sc = g.score;
   const H = g.teams.home.short || g.teams.home.name, A = g.teams.away.short || g.teams.away.name;
   const win = sc.home > sc.away ? 'home' : 'away', lose = win === 'home' ? 'away' : 'home', nm = s => (s === 'home' ? H : A);
   const q = g.quarters, np = Math.max(q.home.length, q.away.length), P = i => ({ h: q.home[i] || 0, a: q.away[i] || 0 });
@@ -234,10 +266,12 @@ export function gameSheet(feed, code, pre = null) {
   for (const r of rn.slice(0, 5)) out.push(`- ${nm(r.side)} ${r.pts}–${r.opp}: ${clockText(r.start.gt)} → ${clockText(r.end.gt)}; állás: ${r.before.home}–${r.before.away} → ${r.end.home}–${r.end.away}`);
 
   // 6. team stats
+  for (const x of ['home', 'away']) { L[x].offTov = cp[x].offTov; L[x].second = cp[x].second; }
   out.push('', 'CSAPATSTATISZTIKA');
   const row = (label, f) => out.push(`- ${label}: ${H} ${f(L.home)} | ${A} ${f(L.away)}`);
   row('Mezőny', l => `${l.fg[0]}/${l.fg[1]} (${pctText(l.fgPct)})`); row('Hármas', l => `${l.fg3[0]}/${l.fg3[1]} (${pctText(l.fg3Pct)})`); row('Büntető', l => `${l.ft[0]}/${l.ft[1]} (${pctText(l.ftPct)})`);
   row('Lepattanó (támadó)', l => `${l.t.reb} (${l.t.oreb})`); row('Gólpassz', l => `${l.t.ast}`); row('Labdaszerzés', l => `${l.t.stl}`); row('Blokk', l => `${l.t.blk}`);
+  row('Pont az ellenfél eladott labdáiból', l => `${l.offTov}`); row('Második esély pontjai', l => `${l.second}`);
   row('Eladott labda', l => `${l.t.tov}`); row('Személyi hiba', l => `${l.t.pf}`); row('Cserék pontjai', l => `${l.bench}`);
   out.push('', 'AMI KIÜT A MECCSBŐL');
   const st = standouts(g, L);
