@@ -69,16 +69,29 @@ export function clockText(gt) {
   const t = `${mm}:${String(ss === 60 ? 59 : ss).padStart(2, '0')}`;
   return c.period <= 4 ? `${c.period}. negyed ${t}` : `${c.period - 4}. hosszabbítás ${t}`;
 }
-/** The unanswered scoring runs (one team scores, the other does not) of at least `min` points, biggest first. */
+/**
+ * The scoring runs of at least `min` points, biggest swing first: one team scores while the other scores at most ONE basket (owner 2026-12-17: "13–2 is a run too, one field
+ * goal inside a run by the opponent is the maximum"). A run starts with a basket of the running team, ends with its last basket before the opponent's SECOND one, and overlapping runs keep only the biggest. Returns { side, pts, opp (points the other team scored inside), start, end, before }.
+ */
 export function runs(events, min = 8) {
-  const list = []; let cur = null;
-  for (const e of events) {
-    if (cur && cur.side === e.side) { cur.pts += e.pts; cur.end = e; continue; }
-    if (cur) list.push(cur);
-    cur = { side: e.side, pts: e.pts, start: e, end: e, before: { home: e.home - (e.side === 'home' ? e.pts : 0), away: e.away - (e.side === 'away' ? e.pts : 0) } };
+  const all = [];
+  for (let i = 0; i < events.length; i++) {
+    const side = events[i].side;
+    if (i > 0 && events[i - 1].side === side) continue; // a run starts at the first basket of a scoring streak
+    let pts = 0, opp = 0, oppN = 0, last = -1;
+    for (let j = i; j < events.length; j++) {
+      const e = events[j];
+      if (e.side === side) { pts += e.pts; last = j; } else { if (++oppN > 1) break; opp += e.pts; }
+    }
+    // the interrupting basket must lie INSIDE the run: trim a trailing opponent basket
+    let o = 0; for (let j = i; j <= last; j++) if (events[j].side !== side) o += events[j].pts;
+    const r = { side, pts, opp: o, start: events[i], end: events[last], i, last, before: { home: events[i].home - (side === 'home' ? events[i].pts : 0), away: events[i].away - (side === 'away' ? events[i].pts : 0) } };
+    if (pts >= min) all.push(r);
   }
-  if (cur) list.push(cur);
-  return list.filter(r => r.pts >= min).sort((x, y) => y.pts - x.pts || x.start.gt - y.start.gt);
+  // biggest swing first; a run overlapping an already chosen one is the same stretch of the game, so it is dropped
+  const ranked = all.sort((x, y) => (y.pts - y.opp) - (x.pts - x.opp) || y.pts - x.pts || x.start.gt - y.start.gt), keep = [];
+  for (const r of ranked) if (!keep.some(q => r.i <= q.last && q.i <= r.last)) keep.push(r);
+  return keep.map(({ i, last, ...r }) => r);
 }
 /** Lead statistics: the biggest lead of both teams (and when), lead changes, times tied (after the start), and the score after every period. */
 export function leadStats(events) {
@@ -203,7 +216,7 @@ export function gameSheet(feed, code, pre = null) {
   if (bigW.n) out.push(`- A győztes legnagyobb előnye: ${nm(win)} ${bigW.n} pont (${bigW.score[0]}–${bigW.score[1]}, ${clockText(bigW.gt)}).`);
   if (bigL.n >= 5) out.push(`- A vesztes legnagyobb előnye: ${nm(lose)} ${bigL.n} pont (${bigL.score[0]}–${bigL.score[1]}, ${clockText(bigL.gt)}).`);
   out.push(`- Vezetőváltás: ${lead.changes}, döntetlen (a kezdés után): ${lead.ties}.`);
-  if (rn[0]) out.push(`- A meccs legnagyobb sorozata: ${nm(rn[0].side)} ${rn[0].pts}–0 (${clockText(rn[0].start.gt)} → ${clockText(rn[0].end.gt)}; állás: ${rn[0].before.home}–${rn[0].before.away} → ${rn[0].end.home}–${rn[0].end.away}).`);
+  if (rn[0]) out.push(`- A meccs legnagyobb sorozata: ${nm(rn[0].side)} ${rn[0].pts}–${rn[0].opp} (${clockText(rn[0].start.gt)} → ${clockText(rn[0].end.gt)}; állás: ${rn[0].before.home}–${rn[0].before.away} → ${rn[0].end.home}–${rn[0].end.away}).`);
   const t1 = topScorers(g, win, 1)[0];
   if (t1) out.push(`- A győztes legjobbja: ${t1.name} (${nm(win)}), ${t1.pts} pont.`);
   const t2 = topScorers(g, lose, 1)[0];
@@ -216,9 +229,9 @@ export function gameSheet(feed, code, pre = null) {
   out.push(`  Negyedek (hazai–vendég): ${Array.from({ length: np }, (_, i) => `${P(i).h}–${P(i).a}`).join(' | ')}`);
 
   // 5. runs
-  out.push('', 'SOROZATOK (ellenfél pont nélkül, legalább 8 pont)');
-  if (!rn.length) out.push('- Nem volt 8 pontos megválaszolatlan sorozat.');
-  for (const r of rn.slice(0, 5)) out.push(`- ${nm(r.side)} ${r.pts}–0: ${clockText(r.start.gt)} → ${clockText(r.end.gt)}; állás: ${r.before.home}–${r.before.away} → ${r.end.home}–${r.end.away}`);
+  out.push('', 'SOROZATOK (legalább 8 pont; az ellenfél legfeljebb egy kosarat dobhat közben)');
+  if (!rn.length) out.push('- Nem volt 8 pontos sorozat.');
+  for (const r of rn.slice(0, 5)) out.push(`- ${nm(r.side)} ${r.pts}–${r.opp}: ${clockText(r.start.gt)} → ${clockText(r.end.gt)}; állás: ${r.before.home}–${r.before.away} → ${r.end.home}–${r.end.away}`);
 
   // 6. team stats
   out.push('', 'CSAPATSTATISZTIKA');
