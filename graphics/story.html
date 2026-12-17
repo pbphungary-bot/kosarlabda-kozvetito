@@ -55,16 +55,37 @@
   .viewsw { margin-left: 8px; font-size: 13px; }
   .sheet .row { margin-top: 12px; } details.raw { flex: 1 1 100%; } details.raw summary { cursor: pointer; font-size: 12px; opacity: .7; }
   .sheet pre { white-space: pre-wrap; font: 12.5px/1.5 ui-monospace, Consolas, monospace; background: #0d1116; border-radius: 8px; padding: 12px; margin: 8px 0; user-select: text; }
+  @media print {
+    @page { margin: 12mm; }
+    body { background: #fff; color: #111; max-width: none; padding: 0; font-size: 11pt; }
+    .noprint { display: none !important; }
+    .box { background: none; padding: 0; margin: 0; }
+    .sheet { background: none; border: 0; box-shadow: none; padding: 0; margin: 0; page-break-after: always; break-after: page; }
+    .sheet:last-child { page-break-after: auto; break-after: auto; }
+    .sheet > summary { display: none; }
+    .sheet .row { display: none; }
+    .card { background: none; border: 1px solid #bbb; break-inside: avoid; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .sb .sc b { background: none; color: #000; -webkit-text-fill-color: #000; }
+    .sb .t, .card h3 small, .meta, .src, .pl small, .run small, .q small, .cmp .lb, .pl .st { color: #333; opacity: 1; }
+    .card h3, .card h4 { color: #333; }
+    .q { background: none; border-color: #999; }
+    .q b, .q i { color: #000; }
+    .chip { background: #0b9444; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .cmp .bar { background: #ddd; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .cmp .bar i { background: #555; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #out .plain { color: #000; background: none; border: 0; }
+    .warn { background: none; color: #000; border-color: #000; }
+  }
   .sheet .err { color: #e58a7b; }
   #status { min-height: 1.3em; font-size: 13px; }
   button.primary { font-weight: 700; }
 </style>
 </head>
 <body>
-<h1>Meccs-összefoglaló lap hanganyaghoz</h1>
-<p class="hint">Jelöld ki a meccseket, amelyekhez a hanganyagot készíted: mindegyikről kapsz egy tényeket tartalmazó lapot – a meccs előtti állás és mérleg, negyedről negyedre, sorozatok, kiugró csapatszámok (haladó mutatókkal), a legjobbak és statisztikáik –, amit kimásolhatsz vagy letölthetsz. Minden szám a játékról játékra adatból és a Hunbasket eredményeiből van számolva, semmi sincs kitalálva. A központi gépen (<b>live.livegolf.eu</b>) fut, a hozzáférési kulcs ugyanaz, mint az élő grafikáknál.</p>
+<h1 class="noprint">Meccs-összefoglaló lap hanganyaghoz</h1>
+<p class="hint noprint">Jelöld ki a meccseket, amelyekhez a hanganyagot készíted: mindegyikről kapsz egy tényeket tartalmazó lapot – a meccs előtti állás és mérleg, negyedről negyedre, sorozatok, kiugró csapatszámok (haladó mutatókkal), a legjobbak és statisztikáik –, amit kimásolhatsz vagy letölthetsz. Minden szám a játékról játékra adatból és a Hunbasket eredményeiből van számolva, semmi sincs kitalálva. A központi gépen (<b>live.livegolf.eu</b>) fut, a hozzáférési kulcs ugyanaz, mint az élő grafikáknál.</p>
 
-<section class="box">
+<section class="box noprint">
   <h2>1. Mérkőzések</h2>
   <div class="row">
     <label><input type="radio" name="lg" value="men" checked> Férfi NB I/A</label>
@@ -80,9 +101,9 @@
 </section>
 
 <section class="box">
-  <h2>2. Lapok</h2>
-  <div class="row"><button type="button" id="make" class="primary">Összefoglaló lapok készítése</button>
-    <button type="button" id="copyAll" disabled>Mind másolása</button><button type="button" id="dlAll" disabled>Letöltés (.txt)</button><span class="viewsw">Nézet: <label><input type="radio" name="view" value="cards" checked> Kártyák</label> <label><input type="radio" name="view" value="plain"> Sima szöveg</label></span><span id="status" role="status"></span></div>
+  <h2 class="noprint">2. Lapok</h2>
+  <div class="row noprint"><button type="button" id="make" class="primary">Összefoglaló lapok készítése</button>
+    <button type="button" id="copyAll" disabled>Mind másolása</button><button type="button" id="dlAll" disabled>Letöltés (.txt)</button><button type="button" id="printAll" disabled>Nyomtatás</button><span class="viewsw">Nézet: <label><input type="radio" name="view" value="cards" checked> Kártyák</label> <label><input type="radio" name="view" value="plain"> Sima szöveg</label></span><span id="status" role="status"></span></div>
   <div id="out"></div>
 </section>
 <script type="module" src="js/story-page.js"></script>

@@ -1,7 +1,7 @@
 // The page of the voiceover fact sheets (story.html): tick finished games → one sheet per game (js/story.js). The feeds come through the central computer's relay
 // (/live?game=…&kind=full, the same one the live graphics use), the league's results from data/<league>.json.
 import { decodeFeed, gameCode, feedProblem } from './live.js';
-import { gameSheet, preGame, parseResult } from './story.js';
+import { gameSheet, preGame, parseResult, sheetFileName } from './story.js';
 import { renderSheet } from './story-view.js';
 
 const $ = id => document.getElementById(id);
@@ -44,7 +44,7 @@ async function make() {
   if (busy) return;
   const todo = finished().filter(m => picked.has(gameCode(m.url))).reverse(); // oldest first: the sheets follow the order of the season
   if (!todo.length) { $('status').textContent = 'Jelölj ki legalább egy meccset.'; return; }
-  setBusy(true); sheets = []; $('out').innerHTML = ''; $('copyAll').disabled = $('dlAll').disabled = true;
+  setBusy(true); sheets = []; $('out').innerHTML = ''; $('copyAll').disabled = $('dlAll').disabled = $('printAll').disabled = true;
   let n = 0;
   for (const m of todo) {
     $('status').textContent = `Készül: ${++n} / ${todo.length} – ${m.home} – ${m.away}`;
@@ -57,12 +57,12 @@ async function make() {
       if (prob) throw new Error('a feed nem használható (' + prob + ')');
       const sheet = gameSheet(decodeFeed(text), code, preGame(matches, m));
       if (!sheet) throw new Error('a feed nem értelmezhető');
-      sheets.push({ title, text: sheet.text });
+      sheets.push({ title, text: sheet.text, game: { home: m.home, away: m.away, short: [sheet.facts.home, sheet.facts.away], date: m.date } });
       addCard(title, sheet.text, false, sheet.facts);
     } catch (e) { addCard(title, 'Nem sikerült: ' + e.message, true); }
     await new Promise(res => setTimeout(res, 350)); // polite: the relay asks the source once per request
   }
-  $('copyAll').disabled = $('dlAll').disabled = !sheets.length; setBusy(false);
+  $('copyAll').disabled = $('dlAll').disabled = $('printAll').disabled = !sheets.length; setBusy(false);
   $('status').textContent = `Kész: ${sheets.length} / ${todo.length} lap.`;
 }
 function addCard(title, text, bad, facts) {
@@ -92,6 +92,7 @@ function setView(v) { $('out').classList.toggle('plain', v === 'plain'); for (co
 for (const r of document.querySelectorAll('input[name=view]')) r.onchange = () => { if (r.checked) setView(r.value); };
 setView(lsGet(VIEW_KEY) === 'plain' ? 'plain' : 'cards');
 $('make').onclick = make;
+$('printAll').onclick = () => window.print();
 $('copyAll').onclick = e => copy(allText(), e.target);
-$('dlAll').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([allText()], { type: 'text/plain;charset=utf-8' })); a.download = `meccs-osszefoglalok-${league}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+$('dlAll').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([allText()], { type: 'text/plain;charset=utf-8' })); a.download = sheetFileName(sheets.map(x => x.game), league); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
 loadLeague();
