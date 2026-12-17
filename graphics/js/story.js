@@ -261,9 +261,9 @@ export function gameSheet(feed, code, pre = null) {
   out.push(`  Negyedek (hazai–vendég): ${Array.from({ length: np }, (_, i) => `${P(i).h}–${P(i).a}`).join(' | ')}`);
 
   // 5. runs
-  out.push('', 'SOROZATOK (legalább 8 pont; az ellenfél legfeljebb egy kosarat dobhat közben)');
+  out.push('', 'SOROZATOK (legalább 8 pont; az ellenfél legfeljebb egy kosarat dobhat közben; időrendben)');
   if (!rn.length) out.push('- Nem volt 8 pontos sorozat.');
-  for (const r of rn.slice(0, 5)) out.push(`- ${nm(r.side)} ${r.pts}–${r.opp}: ${clockText(r.start.gt)} → ${clockText(r.end.gt)}; állás: ${r.before.home}–${r.before.away} → ${r.end.home}–${r.end.away}`);
+  for (const r of rn.slice(0, 5).sort((x, y) => x.start.gt - y.start.gt)) out.push(`- ${nm(r.side)} ${r.pts}–${r.opp}: ${clockText(r.start.gt)} → ${clockText(r.end.gt)}; állás: ${r.before.home}–${r.before.away} → ${r.end.home}–${r.end.away}`);
 
   // 6. team stats
   for (const x of ['home', 'away']) { L[x].offTov = cp[x].offTov; L[x].second = cp[x].second; }

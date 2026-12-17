@@ -76,3 +76,11 @@ test('story: points off turnovers and second-chance points follow the possession
   const g = [ev('1', 1005, '', 1), ev('2', 1002, '', 2), ev('2', 1000, 1, 3)];
   assert.equal(chancePoints({ f: g }).away.offTov, 0);
 });
+
+test('story: the runs of the sheet are listed in the order they happened', () => {
+  const { text } = gameSheet(feed, 'whun_135563', null);
+  const sec = text.split('SOROZATOK')[1].split('\n\n')[0].split('\n').filter(l => l.startsWith('- '));
+  const rank = l => { const m = l.match(/: (\d+)\. negyed (\d+):(\d+)/); return m ? (+m[1]) * 10000 - (+m[2] * 60 + +m[3]) : null; };
+  const r = sec.map(rank); assert.ok(r.length > 1);
+  assert.deepEqual(r, [...r].sort((a, b) => a - b));
+});
