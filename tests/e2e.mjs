@@ -3300,6 +3300,21 @@ try {
     await hctx.close(); await cctx2.close();
   });
 
+  await check('Fact-sheet page (story.html): tick finished games → one Hungarian sheet each, copy-all enabled', async () => {
+    const sctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1000 } }));
+    const feedText = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
+    await sctx.route(u => u.pathname === '/live', r => r.fulfill({ contentType: 'text/plain; charset=utf-8', body: feedText }));
+    const sp = await sctx.newPage(); await sp.goto(`${URL}/graphics/story.html`);
+    await sp.locator('#gameList input[type=checkbox]').first().waitFor();
+    await sp.locator('#gameList input[type=checkbox]').nth(0).check(); await sp.locator('#gameList input[type=checkbox]').nth(1).check();
+    await sp.click('#make');
+    await sp.waitForFunction(() => document.querySelectorAll('#out .sheet').length === 2 && /^Kész:/.test(document.getElementById('status').textContent), null, { timeout: 20000 });
+    const txt = await sp.locator('#out .sheet pre').first().innerText();
+    if (!/NEGYEDRŐL NEGYEDRE/.test(txt) || /NaN|undefined/.test(txt)) throw new Error('bad sheet: ' + txt.slice(0, 200));
+    if (await sp.locator('#copyAll').isDisabled()) throw new Error('copy-all stays disabled: ' + await sp.locator('#status').innerText() + ' / ' + (await sp.locator('#out').innerText()).slice(0, 300));
+    await sctx.close();
+  });
+
 } finally {
   await browser.close();
   server.kill();
