@@ -51,6 +51,8 @@
   .pl .nm { font-weight: 600; } .pl small { opacity: .55; font-weight: 400; } .pl .pts { font: 30px/1 'League Gothic', Impact, sans-serif; } .pl .pts small { font: 11px system-ui; margin-left: 4px; }
   .pl .st { font-size: 12px; color: #9fb0c3; }
   .src { grid-column: 1 / -1; font-size: 11px; opacity: .5; margin: 4px 0 0; }
+  #out .plain { display: none; } #out.plain .plain { display: block; } #out.plain .view { display: none; }
+  .viewsw { margin-left: 8px; font-size: 13px; }
   .sheet .row { margin-top: 12px; } details.raw { flex: 1 1 100%; } details.raw summary { cursor: pointer; font-size: 12px; opacity: .7; }
   .sheet pre { white-space: pre-wrap; font: 12.5px/1.5 ui-monospace, Consolas, monospace; background: #0d1116; border-radius: 8px; padding: 12px; margin: 8px 0; user-select: text; }
   .sheet .err { color: #e58a7b; }
@@ -80,7 +82,7 @@
 <section class="box">
   <h2>2. Lapok</h2>
   <div class="row"><button type="button" id="make" class="primary">Összefoglaló lapok készítése</button>
-    <button type="button" id="copyAll" disabled>Mind másolása</button><button type="button" id="dlAll" disabled>Letöltés (.txt)</button><span id="status" role="status"></span></div>
+    <button type="button" id="copyAll" disabled>Mind másolása</button><button type="button" id="dlAll" disabled>Letöltés (.txt)</button><span class="viewsw">Nézet: <label><input type="radio" name="view" value="cards" checked> Kártyák</label> <label><input type="radio" name="view" value="plain"> Sima szöveg</label></span><span id="status" role="status"></span></div>
   <div id="out"></div>
 </section>
 <script type="module" src="js/story-page.js"></script>

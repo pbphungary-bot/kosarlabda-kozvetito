@@ -68,7 +68,7 @@ async function make() {
 function addCard(title, text, bad, facts) {
   const d = document.createElement('details'); d.className = 'sheet'; d.open = true;
   d.innerHTML = bad ? `<summary>${esc(title)}</summary><pre class="err">${esc(text)}</pre>`
-    : `<summary>${esc(title)}</summary><div class="view">${renderSheet(text, facts.home, facts.away)}</div><div class="row"><button type="button" class="copy">Szöveg másolása</button><details class="raw"><summary>Sima szöveg</summary><pre>${esc(text)}</pre></details></div>`;
+    : `<summary>${esc(title)}</summary><div class="view">${renderSheet(text, facts.home, facts.away)}</div><pre class="plain">${esc(text)}</pre><div class="row"><button type="button" class="copy">Szöveg másolása</button></div>`;
   const b = d.querySelector('.copy'); if (b) b.onclick = () => copy(text, b);
   $('out').appendChild(d);
 }
@@ -87,6 +87,10 @@ $('round').onchange = renderList; $('teamQ').oninput = renderList;
 $('gameList').onchange = e => { if (e.target.type !== 'checkbox') return; if (e.target.checked) picked.add(e.target.value); else picked.delete(e.target.value); $('selCount').textContent = `${picked.size} meccs kijelölve`; };
 $('selVisible').onclick = () => { for (const m of visible()) picked.add(gameCode(m.url)); renderList(); };
 $('selNone').onclick = () => { picked.clear(); renderList(); };
+const VIEW_KEY = 'nbia.story.view';
+function setView(v) { $('out').classList.toggle('plain', v === 'plain'); for (const r of document.querySelectorAll('input[name=view]')) r.checked = r.value === v; lsSet(VIEW_KEY, v); }
+for (const r of document.querySelectorAll('input[name=view]')) r.onchange = () => { if (r.checked) setView(r.value); };
+setView(lsGet(VIEW_KEY) === 'plain' ? 'plain' : 'cards');
 $('make').onclick = make;
 $('copyAll').onclick = e => copy(allText(), e.target);
 $('dlAll').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([allText()], { type: 'text/plain;charset=utf-8' })); a.download = `meccs-osszefoglalok-${league}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
