@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-17T20:06:05.234425+00:00",
+  "checked_at": "2026-12-17T23:28:02.314292+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 3,
+      "added": 1,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -253,8 +253,8 @@
       "candidates": 16,
       "attempted": 16,
       "already_saved": 0,
-      "added": 2,
-      "repaired": 13,
+      "added": 1,
+      "repaired": 14,
       "article_errors": 1,
       "listing_errors": [
         "article https://www.nkapecswomen.hu/tartalmak/kapcsolat/: ValueError: redirected to a non-article URL"
@@ -546,8 +546,8 @@
       "candidates": 32,
       "attempted": 30,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 29,
+      "added": 0,
+      "repaired": 30,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -555,6 +555,18 @@
     }
   ],
   "articles": [
+    {
+      "source": "BB1.hu",
+      "title": "Nézd vissza a szerdai mérkőzések legfontosabb jeleneteit",
+      "summary": "A Falco és a Szolnok is nemzetközi meccsen volt érdekelt.",
+      "url": "https://bball1.hu/nezd-vissza-a-szerdai-merkozesek-legfontosabb-jeleneteit-4/",
+      "published_at": "2026-12-17T21:11:54+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Falco KC"
+      ],
+      "league": "men"
+    },
     {
       "source": "BB1.hu",
       "title": "Kálmán László szerint a Kaposvárral, a Sopronnal és a Körmenddel lesz teljes a Magyar Kupa mezőnye",
