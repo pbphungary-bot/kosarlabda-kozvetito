@@ -2,6 +2,7 @@
 // (/live?game=…&kind=full, the same one the live graphics use), the league's results from data/<league>.json.
 import { decodeFeed, gameCode, feedProblem } from './live.js';
 import { gameSheet, preGame, parseResult } from './story.js';
+import { renderSheet } from './story-view.js';
 
 const $ = id => document.getElementById(id);
 const TOKEN_KEY = 'nbia.live.token'; // the same key the live pages and the studio keep
@@ -57,16 +58,17 @@ async function make() {
       const sheet = gameSheet(decodeFeed(text), code, preGame(matches, m));
       if (!sheet) throw new Error('a feed nem értelmezhető');
       sheets.push({ title, text: sheet.text });
-      addCard(title, sheet.text, false);
+      addCard(title, sheet.text, false, sheet.facts);
     } catch (e) { addCard(title, 'Nem sikerült: ' + e.message, true); }
     await new Promise(res => setTimeout(res, 350)); // polite: the relay asks the source once per request
   }
   $('copyAll').disabled = $('dlAll').disabled = !sheets.length; setBusy(false);
   $('status').textContent = `Kész: ${sheets.length} / ${todo.length} lap.`;
 }
-function addCard(title, text, bad) {
+function addCard(title, text, bad, facts) {
   const d = document.createElement('details'); d.className = 'sheet'; d.open = true;
-  d.innerHTML = `<summary>${esc(title)}</summary>${bad ? '' : '<button type="button" class="copy">Másolás</button>'}<pre class="${bad ? 'err' : ''}">${esc(text)}</pre>`;
+  d.innerHTML = bad ? `<summary>${esc(title)}</summary><pre class="err">${esc(text)}</pre>`
+    : `<summary>${esc(title)}</summary><div class="view">${renderSheet(text, facts.home, facts.away)}</div><div class="row"><button type="button" class="copy">Szöveg másolása</button><details class="raw"><summary>Sima szöveg</summary><pre>${esc(text)}</pre></details></div>`;
   const b = d.querySelector('.copy'); if (b) b.onclick = () => copy(text, b);
   $('out').appendChild(d);
 }

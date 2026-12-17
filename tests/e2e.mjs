@@ -3309,7 +3309,8 @@ try {
     await sp.locator('#gameList input[type=checkbox]').nth(0).check(); await sp.locator('#gameList input[type=checkbox]').nth(1).check();
     await sp.click('#make');
     await sp.waitForFunction(() => document.querySelectorAll('#out .sheet').length === 2 && /^Kész:/.test(document.getElementById('status').textContent), null, { timeout: 20000 });
-    const txt = await sp.locator('#out .sheet pre').first().innerText();
+    const txt = await sp.locator('#out .sheet pre').first().textContent();
+    if (!(await sp.locator('#out .sheet .sb .sc b').first().innerText()).trim() || !(await sp.locator('#out .sheet .cmp').count())) throw new Error('visual cards missing');
     if (!/NEGYEDRŐL NEGYEDRE/.test(txt) || /NaN|undefined/.test(txt)) throw new Error('bad sheet: ' + txt.slice(0, 200));
     if (await sp.locator('#copyAll').isDisabled()) throw new Error('copy-all stays disabled: ' + await sp.locator('#status').innerText() + ' / ' + (await sp.locator('#out').innerText()).slice(0, 300));
     await sctx.close();
