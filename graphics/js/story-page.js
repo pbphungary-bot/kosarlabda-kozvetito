@@ -4,7 +4,7 @@ import { decodeFeed, gameCode, feedProblem } from './live.js';
 import { gameSheet, preGame, parseResult } from './story.js';
 
 const $ = id => document.getElementById(id);
-const TOKEN_KEY = 'nbia.story.token';
+const TOKEN_KEY = 'nbia.live.token'; // the same key the live pages and the studio keep
 const lsGet = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -77,7 +77,8 @@ async function copy(text, btn) {
 }
 const allText = () => sheets.map(s => `${'='.repeat(60)}\n${s.title}\n${'='.repeat(60)}\n${s.text}`).join('\n\n\n');
 
-$('token').value = new URLSearchParams(location.search).get('token') || lsGet(TOKEN_KEY);
+{ const qt = new URLSearchParams(location.search).get('token'); if (qt) lsSet(TOKEN_KEY, qt); }
+$('token').value = lsGet(TOKEN_KEY);
 $('token').onchange = () => lsSet(TOKEN_KEY, token());
 for (const r of document.querySelectorAll('input[name=lg]')) r.onchange = () => { if (r.checked) { league = r.value; loadLeague(); } };
 $('round').onchange = renderList; $('teamQ').oninput = renderList;
