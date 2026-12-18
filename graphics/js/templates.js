@@ -594,6 +594,41 @@ function tiebreakTpl(id, league) {
   return t;
 }
 
+// ───────────────────────── Magyar Kupa (the cup draw / pairings, owner 2026-12-18) ─────────────────────────
+// A compact court panel with the pairings of one cup round (up to 4): home seed, crest and name on the left, the away side mirrored on the right, the score (or a dash) between them and,
+// when the exact day is known, the day and time under it. The home team is the one with the better regular-season standing after round 11 (it hosts); the seeds are that standing.
+// The panel's height follows the real number of pairings (bindCupDraw).
+export const CD_PANEL = { x: 40, y: 40, w: 960, pad: 24, head: 108, row: 92, foot: 50, max: 4 };
+export const cdHeight = n => CD_PANEL.pad * 2 + CD_PANEL.head + CD_PANEL.row * n + CD_PANEL.foot;
+function cupDrawTpl(id, league) {
+  const { x, y, w, pad, head, row, foot, max } = CD_PANEL, op = 0.9882, h = cdHeight(max), els = [panelFrame(league, x, y, w, h), trioEl(league, x + w / 2, y + h + TRIO_GAP, 1, true)];
+  const txt = (size, extra) => ({ type: 'text', group: 'Magyar Kupa', size, tracking: 25, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
+  const hy = y + pad + 38;
+  els.push(
+    txt(64, { id: 'title', label: 'Cím', x: x + pad + 8, y: hy + 0.3715 * 64, align: 'left', defaultText: 'MAGYAR KUPA', fixed: true, maxWidth: 440, minScale: 0.6 }),
+    txt(64, { id: 'round', label: 'Kör (negyeddöntő / Final Four)', x: x + w - pad - 8, y: hy + 0.3715 * 64, align: 'right', color: '#ffc929', maxWidth: 420, minScale: 0.5 }),
+    txt(28, { id: 'window', label: 'Időpont (a kör napjai)', x: x + pad + 8, y: y + pad + 84 + 0.3715 * 28, align: 'left', maxWidth: w - pad * 2 - 16, minScale: 0.6 }),
+  );
+  for (let r = 0; r < max; r++) {
+    const cy = y + pad + head + row * r + row / 2, g = `${r + 1}. párosítás`, mid = x + w / 2;
+    els.push(
+      txt(32, { id: `r${r}.hseed`, label: `${r + 1}. párosítás – hazai helyezés`, group: g, x: x + pad + 30, y: cy + 0.3715 * 32, align: 'center', color: '#ffc929', maxWidth: 56, minScale: 0.6 }),
+      { id: `r${r}.hlogo`, type: 'image', label: `${r + 1}. párosítás – hazai logó`, group: g, box: [x + pad + 106, cy, 84, 72], fit: 'contain', opacity: op, logoOutline: true },
+      txt(40, { id: `r${r}.hname`, label: `${r + 1}. párosítás – hazai név`, group: g, x: x + pad + 166, y: cy + 0.3715 * 40, align: 'left', maxWidth: 230, minScale: 0.55 }),
+      txt(44, { id: `r${r}.mid`, label: `${r + 1}. párosítás – eredmény / kötőjel`, group: g, x: mid, y: cy + 0.3715 * 44, align: 'center', maxWidth: 130, minScale: 0.6 }),
+      txt(22, { id: `r${r}.when`, label: `${r + 1}. párosítás – nap és idő`, group: g, x: mid, y: cy + 36 + 0.3715 * 22, align: 'center', maxWidth: 150, minScale: 0.6 }),
+      txt(40, { id: `r${r}.aname`, label: `${r + 1}. párosítás – vendég név`, group: g, x: x + w - pad - 166, y: cy + 0.3715 * 40, align: 'right', maxWidth: 230, minScale: 0.55 }),
+      { id: `r${r}.alogo`, type: 'image', label: `${r + 1}. párosítás – vendég logó`, group: g, box: [x + w - pad - 106, cy, 84, 72], fit: 'contain', opacity: op, logoOutline: true },
+      txt(32, { id: `r${r}.aseed`, label: `${r + 1}. párosítás – vendég helyezés`, group: g, x: x + w - pad - 30, y: cy + 0.3715 * 32, align: 'center', color: '#ffc929', maxWidth: 56, minScale: 0.6 }),
+    );
+  }
+  els.push(txt(22, { id: 'foot', label: 'Lábjegyzet – a pályaválasztó', x: x + pad + 8, y: y + h - pad - foot / 2 + 0.3715 * 22 + 6, align: 'left', maxWidth: w - pad * 2 - 16, minScale: 0.5 }));
+  const t = base(id, league, 'cupdraw', 'Forma-panel (saját)', 'Magyar Kupa', { elements: els, background: null, reference: null, thumb: `templates/${id}/thumb.jpg` });
+  t.panel = { box: [x, y, x + w, y + h], alpha: 0.965 };
+  t.inner = { box: [x + 8, y + 8, x + w - 8, y + h - 8], r: 22 };
+  return t;
+}
+
 // ───────────────────────── Élő statisztika (live player insert) ─────────────────────────
 // A thin pop-up strip for timeouts / quarter breaks: the official roster photo of the chosen player, name and a few statistics from the live boxscore.
 // It must not hide the broadcaster's score bug: both versions of it sit in the bottom-right corner (measured on the owner's screenshots of the two feeds:
@@ -1236,6 +1271,8 @@ const TEMPLATE_LIST = [
   h2hTpl('h2h-women', 'women'),
   tiebreakTpl('tiebreak-men', 'men'),
   tiebreakTpl('tiebreak-women', 'women'),
+  cupDrawTpl('cupdraw-men', 'men'),
+  cupDrawTpl('cupdraw-women', 'women'),
   coachTpl('coach-men', 'men'),
   coachTpl('coach-women', 'women'),
   liveEntry('livestat-men', 'men'),
@@ -1258,7 +1295,7 @@ const TEMPLATE_LIST = [
 ];
 
 /** The order of the graphics in the studio's template list (owner 2026-11-27), the same for men and women; a type not listed here would come last. */
-export const TEMPLATE_ORDER = ['intro', 'nextmatch', 'referees', 'roster', 'rostergrid', 'comparison', 'teamstats', 'results', 'resultrows', 'schedule', 'form', 'formpair', 'h2h', 'tiebreak', 'playercompare', 'playerspecial', 'coach', 'extra', 'livestat', 'liveteam', 'liveleaders'];
+export const TEMPLATE_ORDER = ['intro', 'nextmatch', 'referees', 'roster', 'rostergrid', 'comparison', 'teamstats', 'results', 'resultrows', 'schedule', 'form', 'formpair', 'h2h', 'tiebreak', 'cupdraw', 'playercompare', 'playerspecial', 'coach', 'extra', 'livestat', 'liveteam', 'liveleaders'];
 const orderOf = t => { const i = TEMPLATE_ORDER.indexOf(t.type); return i < 0 ? TEMPLATE_ORDER.length : i; };
 export const TEMPLATES = TEMPLATE_LIST.map((t, i) => [t, i]).sort((a, b) => orderOf(a[0]) - orderOf(b[0]) || a[1] - b[1]).map(x => x[0]); // stable: the same type keeps its registry order
 
@@ -1279,6 +1316,7 @@ export const TEMPLATE_TYPES = {
   referees: 'Játékvezetők',
   h2h: 'Egymás ellen',
   tiebreak: 'Minitabella',
+  cupdraw: 'Magyar Kupa',
   extra: 'Extra (MKOSZ)',
   livestat: 'Élő statisztika (játékos)',
   liveteam: 'Élő statisztika (csapat-összevetés)',

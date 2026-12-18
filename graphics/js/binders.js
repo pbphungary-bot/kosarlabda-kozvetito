@@ -8,8 +8,8 @@ import { startersOf, gameBegun, sidePoints } from './lineup.js';
 import { timeoutsLeft, teamFouls, periodText, teamCode, scoreMode } from './scoreboard.js';
 import { SB_COLORS, LB_COLORS, LB_MAX_ROWS, LB, LNS, liveBoxSize, liveBoxLineLayout, liveBoxNameCol, liveBoxLogos, LB_PM } from './templates.js';
 import { miniTable } from './tiebreak.js';
-import { SOFT_FILL, liveBarsLayout, liveBarBox, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
-import { num, gameKey } from './data.js';
+import { SOFT_FILL, liveBarsLayout, liveBarBox, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, CD_PANEL, cdHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
+import { num, gameKey, windowText } from './data.js';
 import { projectionCtx, resultsFromStore } from './projection.js';
 import { xVisibleKeys, xStat, xRow, xHeaderGame, xPeriodLabel, xTimeLabel } from './statbuilt.js';
 
@@ -714,6 +714,30 @@ export function bindH2H(store, lg, homeId, awayId, rows = H2H_PANEL.rows) {
     v[e[3]] = { text: `${g.home}–${g.away}`, color: own > opp ? WIN : own < opp ? RED : WHITE_TXT, source: `${src} – ${own > opp ? 'a mérkőzés hazai csapatának győzelme' : own < opp ? 'a mérkőzés hazai csapatának veresége' : 'döntetlen'}` };
   }
   return v;
+}
+
+// ───────────────────────── Magyar Kupa (the pairings of one cup round, owner 2026-12-18) ─────────────────────────
+/** The pairings of one round of the hand-kept Magyar Kupa file (data/magyar_kupa_<league>.json): the home team (better standing after round 11) on the left, seeds, crests, score or a dash, the exact day / time only when entered (never invented). Returns { values, round, ties }. */
+export function bindCupDraw(store, lg, roundKey = '') {
+  const v = {}, kupa = store.league(lg).kupa, rounds = (kupa?.rounds || []).filter(r => (r.ties || []).length), round = rounds.find(r => r.key === roundKey) || rounds[0] || null;
+  const { x, y, w, pad, row, max } = CD_PANEL, ties = (round?.ties || []).slice(0, max), n = ties.length, h = cdHeight(n), src = 'Magyar Kupa párosítások (kézzel vezetett fájl, a tulajdonos megadta)';
+  v.panel = n ? { geom: { box: [x + w / 2, y + h / 2, w, h] } } : { visible: false };
+  v.strip = n ? trio(lg, { geom: { box: trioBox(lg, x + w / 2, y + h + TRIO_GAP, 1, true) } }) : trio(lg, { visible: false });
+  if (!round) return { values: v, round: null, ties: [] };
+  v.round = { text: round.name.toLocaleUpperCase('hu'), source: src };
+  v.window = { text: windowText(round.from, round.to) || '', source: src };
+  v.foot = { text: 'Az első helyen álló a pályaválasztó: az alapszakasz 11 forduló utáni jobb helyezettje (a név előtti szám).', source: 'A tulajdonos szabálya' };
+  const nm = (id, fallback) => (id && club(lg, id) ? club(lg, id).short : fallback).toLocaleUpperCase('hu'), day = d => (d ? d.slice(5).replace('-', '.') + '.' : '');
+  for (let r = 0; r < max; r++) {
+    const t = ties[r];
+    if (!t) { for (const k of ['hseed', 'hname', 'mid', 'when', 'aname', 'aseed']) v[`r${r}.${k}`] = { text: '' }; v[`r${r}.hlogo`] = { src: '' }; v[`r${r}.alogo`] = { src: '' }; continue; }
+    v[`r${r}.hseed`] = { text: t.homeSeed != null ? String(t.homeSeed) : '', source: src }; v[`r${r}.aseed`] = { text: t.awaySeed != null ? String(t.awaySeed) : '', source: src };
+    v[`r${r}.hname`] = { text: nm(t.homeId, t.home), source: src }; v[`r${r}.aname`] = { text: nm(t.awayId, t.away), source: src };
+    v[`r${r}.hlogo`] = t.homeId ? logo(lg, t.homeId) : { src: '', source: 'A klub logója nem található' }; v[`r${r}.alogo`] = t.awayId ? logo(lg, t.awayId) : { src: '', source: 'A klub logója nem található' };
+    v[`r${r}.mid`] = { text: t.score ? `${t.score.home}–${t.score.away}` : '–', source: t.score ? src : 'Még nincs eredmény' };
+    v[`r${r}.when`] = { text: [day(t.date), t.time].filter(Boolean).join(' '), source: t.date ? src : 'A pontos nap és idő még nincs megadva (nem találgatunk)' };
+  }
+  return { values: v, round, ties };
 }
 
 // ───────────────────────── head-to-head mini table (Egymás elleni tabella) ─────────────────────────

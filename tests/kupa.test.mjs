@@ -42,3 +42,29 @@ test('Magyar Kupa draw: an exact day / time entered in the file replaces the win
   const sch = bindRowList(store, 'women', 'sopronbasket', templateById('schedule-women'), [gameKey(g)]); assert.equal(sch.values['r0.date'].text, '2027.01.16. - 18:00');
   assert.equal(store.cupFixtures('women', 'csatattk')[0].dateText, '2027.01.15-17.', 'the other pairings keep the window');
 });
+
+test('Magyar Kupa graphic (cupdraw): the pairings, seeds, crests, dash and window; nothing invented; the panel follows the number of pairings', async () => {
+  const { bindCupDraw } = await import('../graphics/js/binders.js'), { templateById, CD_PANEL, cdHeight, TEMPLATES, TEMPLATE_TYPES } = await import('../graphics/js/templates.js');
+  for (const lg of ['men', 'women']) { const t = templateById(`cupdraw-${lg}`); assert.ok(t); assert.equal(t.type, 'cupdraw'); assert.ok(['title', 'round', 'window', 'foot', 'r3.hname', 'r3.aseed', 'r0.alogo', 'panel', 'strip'].every(id => t.elements.some(e => e.id === id)), 'elements'); }
+  assert.equal(TEMPLATE_TYPES.cupdraw, 'Magyar Kupa'); assert.equal(TEMPLATES.filter(t => t.type === 'cupdraw').length, 2);
+  const store = await loadStore(new Date('2026-12-18T10:00:00Z'), false, true), r = bindCupDraw(store, 'women'), v = r.values;
+  assert.equal(r.round.key, 'qf'); assert.equal(r.ties.length, 4);
+  assert.equal(v.round.text, 'NEGYEDDÖNTŐ'); assert.equal(v.window.text, '2027.01.15-17.');
+  assert.deepEqual([0, 1, 2, 3].map(i => v[`r${i}.hname`].text), ['SOPRON BASKET', 'CSATA TKK', 'ETO BASKET', 'DVTK HUNTHERM']);
+  assert.deepEqual([0, 1, 2, 3].map(i => v[`r${i}.aname`].text), ['BEAC ÚJBUDA', 'NKA PÉCS', 'VBW CEGLÉD', 'KSC SZEKSZÁRD']);
+  assert.deepEqual([0, 1, 2, 3].map(i => v[`r${i}.hseed`].text + '-' + v[`r${i}.aseed`].text), ['1-8', '2-6', '5-7', '3-4']);
+  assert.ok(v['r0.hlogo'].src.startsWith('women/') && v['r3.alogo'].src.startsWith('women/'));
+  assert.deepEqual([0, 1, 2, 3].map(i => v[`r${i}.mid`].text), ['–', '–', '–', '–'], 'no score yet'); assert.deepEqual([0, 1, 2, 3].map(i => v[`r${i}.when`].text), ['', '', '', ''], 'no day / time invented');
+  assert.deepEqual(v.panel.geom.box, [CD_PANEL.x + CD_PANEL.w / 2, CD_PANEL.y + cdHeight(4) / 2, CD_PANEL.w, cdHeight(4)]);
+  const f4 = bindCupDraw(store, 'women', 'f4'); assert.equal(f4.round.key, 'qf', 'a round without pairings is not offered: the first round with pairings is used');
+  const men = bindCupDraw(store, 'men'); assert.equal(men.round, null); assert.equal(men.values.panel.visible, false, 'no men\'s draw yet: no panel');
+  const none = bindCupDraw(await loadStore(), 'women'); assert.equal(none.round, null, 'no file loaded');
+});
+
+test('Magyar Kupa graphic: the score, the day and the time appear when they are entered', async () => {
+  const { loadDashboard } = await import('../graphics/js/data.js'), { readJson: rj, DATA_DIR } = await import('./helpers.mjs'), { bindCupDraw } = await import('../graphics/js/binders.js');
+  const kupa = await rj('data/magyar_kupa_women.json'); Object.assign(kupa.rounds[0].ties[1], { date: '2027-01-16', time: '18:30' }); kupa.rounds[0].ties[2].score = { home: 80, away: 71 };
+  const store = await loadDashboard(f => (f.startsWith('cups_') ? Promise.reject(new Error('x')) : f === 'magyar_kupa_women.json' ? Promise.resolve(kupa) : f.startsWith('magyar_kupa_') ? Promise.reject(new Error('x')) : rj(DATA_DIR + '/' + f)), new Date('2026-12-18T10:00:00Z'));
+  const v = bindCupDraw(store, 'women').values;
+  assert.equal(v['r1.when'].text, '01.16. 18:30'); assert.equal(v['r2.mid'].text, '80–71'); assert.equal(v['r0.when'].text, '');
+});
