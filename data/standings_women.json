@@ -1,8 +1,8 @@
 {
   "competition": "Női NB I/A",
   "source": "https://hunbasket.hu/tabella/noi",
-  "updated_at": "2026-12-14T00:03:04.428581+00:00",
-  "checked_at": "2026-12-18T18:20:15.043656+00:00",
+  "updated_at": "2026-12-18T22:22:14.854489+00:00",
+  "checked_at": "2026-12-18T22:22:14.854489+00:00",
   "standings": [
     {
       "rank": 1,
@@ -57,12 +57,12 @@
     {
       "rank": 6,
       "name": "NKA Universitas Pécs",
-      "played": 11,
-      "points": 17,
-      "wins": 6,
+      "played": 12,
+      "points": 19,
+      "wins": 7,
       "losses": 5,
-      "scored": 791,
-      "conceded": 731
+      "scored": 883,
+      "conceded": 790
     },
     {
       "rank": 7,
@@ -97,12 +97,12 @@
     {
       "rank": 10,
       "name": "Vasas Akadémia",
-      "played": 11,
-      "points": 13,
+      "played": 12,
+      "points": 14,
       "wins": 2,
-      "losses": 9,
-      "scored": 648,
-      "conceded": 841
+      "losses": 10,
+      "scored": 707,
+      "conceded": 933
     },
     {
       "rank": 11,
