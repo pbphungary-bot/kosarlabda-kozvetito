@@ -1008,7 +1008,7 @@ export const liveScoreTemplate = (league, opts) => liveScoreTpl(`livescore-${lea
 // Owner 2026-12-11: our own version of the broadcast's full box score (both teams on one screen), from the netcasting data, in the court-frame style of the package.
 // Columns as in the broadcast's table (+ FG, owner): # · Játékos · PT · FG · 2P · 3P · 1P · VL (def. reb) · TL (off. reb) · ÖL (reb) · SZ (steals) · EL (turnovers) · AS · F · KF (fouls drawn) · BL (blocks) · PE (time) · VAL · +/-.
 // White = on the floor now, blue = everybody else (owner). One text element per cell (about 19 × (rows + total) per team), so the template depends on the number of rows.
-export const LB = { x: 40, y: 20, pad: 22, title: 84, teamHead: 46, colHead: 30, tot: 32, gap: 12, H: 1040, maxFs: 30 }; // H: the panel is ALWAYS this tall (owner 2026-12-12: about 1040 px whatever the number of players); the rows share what is left
+export const LB = { x: 40, y: 20, pad: 22, title: 124, teamHead: 46, colHead: 30, tot: 32, gap: 12, H: 1040, maxFs: 30 }; // H: the panel is ALWAYS this tall (owner 2026-12-12: about 1040 px whatever the number of players); the rows share what is left
 export const LB_COLS = [
   { k: 'num', label: '#', w: 44 }, { k: 'name', label: 'Játékos', w: 200, left: true }, { k: 'pt', label: 'PT', w: 52 }, { k: 'fg', label: 'FG', w: 80 }, { k: 'p2', label: '2P', w: 70 }, { k: 'p3', label: '3P', w: 70 }, { k: 'p1', label: '1P', w: 70 },
   { k: 'dreb', label: 'VL', w: 44 }, { k: 'oreb', label: 'TL', w: 44 }, { k: 'reb', label: 'ÖL', w: 44 }, { k: 'stl', label: 'SZ', w: 44 }, { k: 'tov', label: 'EL', w: 44 }, { k: 'ast', label: 'AS', w: 44 },
@@ -1023,7 +1023,8 @@ export function liveBoxSize(nHome, nAway) {
   return { w, h: LB.H, row, fs: Math.round(Math.min(LB.maxFs, row * 0.78) * 10) / 10 };
 }
 /** The line score in the title band (owner 2026-12-12): three rows (header, home, away) in the band's 84 px; columns = team name, up to LNS.maxP periods, the total. */
-export const LNS = { nameW: 230, colW: 62, totW: 84, maxP: 6, rows: [13, 42, 70], sizes: [21, 27, 27], totSize: 31 };
+// owner 2026-12-18: each team row of the line score is the club logo + the team name at the SAME size as the team name above the stats (36 px, logo 36 px), so the band is taller (124 px) and the name column wider
+export const LNS = { nameW: 440, colW: 62, totW: 84, maxP: 6, rows: [14, 60, 104], sizes: [21, 36, 36], totSize: 36, logo: 36, nameGap: 12 };
 export function liveBoxLineLayout(n, cx = LB.x + liveBoxSize(0, 0).w / 2) {
   const W = LNS.nameW + n * LNS.colW + LNS.totW, x0 = cx - W / 2;
   return { x0, name: x0, tot: x0 + LNS.nameW + LNS.totW / 2, cols: Array.from({ length: n }, (_, i) => x0 + LNS.nameW + LNS.totW + LNS.colW * (i + 0.5)) }; // name | total | the periods (owner 2026-12-12: the score right behind the team name)
@@ -1031,7 +1032,8 @@ export function liveBoxLineLayout(n, cx = LB.x + liveBoxSize(0, 0).w / 2) {
 function lineScoreEls(cx, top, txt, C, SH) {
   const L = liveBoxLineLayout(4, cx), els = [], rowY = (r, size) => top + LNS.rows[r] + 0.3715 * size, base = { group: 'Fejléc', defaultText: '', fixed: true };
   const row = (r, key, label, color) => {
-    els.push(txt(LNS.sizes[r], { id: `ls${key}.name`, label: `${label} – csapat`, ...base, x: L.name, y: rowY(r, LNS.sizes[r]), align: 'left', maxWidth: LNS.nameW - 14, minScale: 0.5, ...(color ? { color } : {}) }));
+    if (r) els.push({ id: `ls${key}.logo`, type: 'image', label: `${label} – logó`, group: 'Fejléc', box: [L.name + LNS.logo / 2, top + LNS.rows[r], LNS.logo, LNS.logo], fit: 'contain', opacity: 0.9882, logoOutline: true, maxOutline: 2 });
+    els.push(txt(LNS.sizes[r], { id: `ls${key}.name`, label: `${label} – csapat`, ...base, x: L.name + (r ? LNS.logo + LNS.nameGap : 0), y: rowY(r, LNS.sizes[r]), align: 'left', maxWidth: LNS.nameW - (r ? LNS.logo + LNS.nameGap : 0) - 14, minScale: 0.5, ...(color ? { color } : {}) }));
     for (let i = 0; i < LNS.maxP; i++) els.push(txt(LNS.sizes[r], { id: `ls${key}${i}`, label: `${label} – ${i + 1}. periódus`, ...base, x: L.cols[i] ?? L.cols[3] + (i - 3) * LNS.colW, y: rowY(r, LNS.sizes[r]), ...(color ? { color } : {}) }));
     els.push(txt(r ? LNS.totSize : LNS.sizes[r], { id: `ls${key}T`, label: `${label} – összesen`, ...base, x: L.tot, y: rowY(r, r ? LNS.totSize : LNS.sizes[r]), outline: ol(r ? 3 : 2.5, SH, 1), ...(color ? { color } : {}) }));
   };
@@ -1045,7 +1047,7 @@ function liveBoxTpl(id, league, nHome = 12, nAway = 12, opts = {}) {
   const els = [panelFrame(league, x, y, w, h),
     { id: 'mark', type: 'image', label: 'Hunbasket jel', group: 'Fejléc', box: [x + w / 2 - 205, y + LB.pad + LB.title / 2, 64, 64], fit: 'contain', opacity: op, fixedSrc: true },
     txt(86, { id: 'title', label: 'Cím', group: 'Fejléc', x: x + w / 2, y: y + LB.pad + LB.title / 2 + 0.3715 * 86, defaultText: 'STATISZTIKA', fixed: true, outline: ol(3.5, SH, 1) }),
-    { id: 'pbp', type: 'image', label: 'Play by Play logó', group: 'Fejléc', box: [x + w / 2 + 173 + 62, y + LB.pad + LB.title / 2, 125, 58], fit: 'contain', opacity: op, fixedSrc: true },
+    { id: 'pbp', type: 'image', label: 'Tippmix logó', group: 'Fejléc', box: [x + w / 2 + 173 + 62, y + LB.pad + LB.title / 2, 160, 32], fit: 'contain', opacity: op, fixedSrc: true },
     // the quarter-by-quarter scores in the place of the STATISZTIKA line, as a conventional line score (owner 2026-12-12): a header row 1 2 3 4 (H = overtime), then one row per team: name, the total, the points of each period; the binder fills it and sets the x positions for the real number of periods
     ...lineScoreEls(x + w / 2, y + LB.pad, txt, C, SH)];
   const colX = []; { let cx = x + LB.pad; for (const c of LB_COLS) { colX.push(cx); cx += c.w; } }
@@ -1062,7 +1064,8 @@ function liveBoxTpl(id, league, nHome = 12, nAway = 12, opts = {}) {
     cy += LB.colHead;
     for (let r = 0; r <= n; r++) { // r = n: the totals row
       const tot = r === n, k0 = tot ? `${tag}T` : `${tag}${r}`, midY = cy + (tot ? LB.tot : row) / 2, gr = tot ? `${g0} – összesen` : `${g0} ${r + 1}. játékos`;
-      LB_COLS.forEach((c, i) => els.push(txt(fs, { id: `${k0}.${c.k}`, label: `${gr} – ${c.label}`, group: gr, x: c.left ? colX[i] + 4 : colX[i] + c.w / 2, y: midY + 0.3715 * fs, align: c.left ? 'left' : 'center', maxWidth: c.w - 6, minScale: 0.5, ...(tot && c.k === 'name' ? { defaultText: 'Összesen', fixed: true } : {}) })));
+      if (!tot) { const d = Math.round(fs * 0.42 * 10) / 10; els.push({ id: `${k0}.dot`, type: 'framed', label: `${gr} – kezdő pont`, group: gr, box: [colX[1] + 4 + d / 2, midY, d, d], fill: C.on, sw: 0, r: d / 2, opacity: op }); } // the dot of a starter (owner 2026-12-18), left of the name
+      LB_COLS.forEach((c, i) => els.push(txt(fs, { id: `${k0}.${c.k}`, label: `${gr} – ${c.label}`, group: gr, x: c.left ? colX[i] + (tot ? 4 : 4 + Math.round(fs * 0.42) + 6) : colX[i] + c.w / 2, y: midY + 0.3715 * fs, align: c.left ? 'left' : 'center', maxWidth: c.w - 6, minScale: 0.5, ...(tot && c.k === 'name' ? { defaultText: 'Összesen', fixed: true } : {}) })));
       cy += tot ? LB.tot : row;
     }
     cy += side === 'home' ? LB.gap : 0;

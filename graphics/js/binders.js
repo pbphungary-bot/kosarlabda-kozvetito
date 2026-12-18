@@ -970,7 +970,7 @@ export function boxTeamName(lg, game, side) {
   return (teamId ? (club(lg, teamId).name || t.name) : t.name).toLocaleUpperCase('hu');
 }
 export function bindLiveBox(store, lg, game, sel = {}) {
-  const v = { mark: { src: 'partner/hunbasket-mark', source: 'Hunbasket jel (a saját fájl)' }, pbp: { src: 'partner/playbyplay', source: 'Play by Play logó (a partnersávból)' } }, src = LIVE_SRC + (sel.fetchedAt ? ` – frissítve: ${sel.fetchedAt}` : '');
+  const v = { mark: { src: 'partner/hunbasket-mark', source: 'Hunbasket jel (a saját fájl)' }, pbp: { src: 'partner/tippmix', source: 'Tippmix logó (a partnersávból)' } }, src = LIVE_SRC + (sel.fetchedAt ? ` – frissítve: ${sel.fetchedAt}` : '');
   if (!game) return v;
   // the quarter-by-quarter scores take the place of the STATISZTIKA line as a conventional line score (owner 2026-12-12): header 1 2 3 4 (H = overtime) | ÖSSZ, one row per team; no quarters in the feed yet: the word stays. The two logos move out to the panel's edges to make room.
   const qh = game.quarters?.home || [], qa = game.quarters?.away || [], qsrc = `${src} – negyedek`, n = Math.min(LNS.maxP, Math.max(4, qh.length));
@@ -981,15 +981,16 @@ export function bindLiveBox(store, lg, game, sel = {}) {
     const head = i => (i < 4 ? String(i + 1) : ot === 1 ? 'H' : `H${i - 3}`);
     v['lsp.name'] = { text: '', visible: false }; v.lspT = { text: '', visible: false }; // no header over the total column (owner 2026-12-12)
     for (const [key, side, q, score] of [['h', 'home', qh, game.score.home], ['a', 'away', qa, game.score.away]]) {
-      v[`ls${key}.name`] = { text: boxTeamName(lg, game, side), source: 'Csapatnév', geom: { x: L.name } };
+      v[`ls${key}.name`] = { text: boxTeamName(lg, game, side), source: 'Csapatnév', geom: { x: L.name + LNS.logo + LNS.nameGap } };
       v[`ls${key}T`] = { text: String(score), source: `${src} – állás`, geom: { x: L.tot } };
     }
     for (let i = 0; i < LNS.maxP; i++) {
       if (i < n) { v[`lsp${i}`] = { text: head(i), source: qsrc, geom: { x: L.cols[i] } }; for (const [key, q] of [['h', qh], ['a', qa]]) v[`ls${key}${i}`] = i < q.length ? { text: String(q[i]), source: qsrc, geom: { x: L.cols[i] } } : { text: '', visible: false }; }
       else { hide(`lsp${i}`); hide(`lsh${i}`); hide(`lsa${i}`); }
     }
-    v.mark.geom = { box: [X + LB.pad + 40, cyT, 64, 64] }; v.pbp.geom = { box: [X + W - LB.pad - 70, cyT, 125, 58] };
-  } else { for (const id of ['lsp.name', 'lspT', 'lsh.name', 'lsa.name', 'lshT', 'lsaT', ...Array.from({ length: LNS.maxP }, (_, i) => [`lsp${i}`, `lsh${i}`, `lsa${i}`]).flat()]) hide(id); }
+    v.mark.geom = { box: [X + LB.pad + 40, cyT, 64, 64] }; v.pbp.geom = { box: [X + W - LB.pad - 90, cyT, 160, 32] };
+    for (const [key, side] of [['h', 'home'], ['a', 'away']]) { const t = game.teams[side], id = clubIdStrict(lg, t.short) || clubIdStrict(lg, t.name) || null; v[`ls${key}.logo`] = id ? { ...logo(lg, id), geom: { box: [L.name + LNS.logo / 2, LB.y + LB.pad + LNS.rows[key === 'h' ? 1 : 2], LNS.logo, LNS.logo] } } : { src: '', visible: false }; }
+  } else { for (const id of ['lsp.name', 'lspT', 'lsh.name', 'lsa.name', 'lsh.logo', 'lsa.logo', 'lshT', 'lsaT', ...Array.from({ length: LNS.maxP }, (_, i) => [`lsp${i}`, `lsh${i}`, `lsa${i}`]).flat()]) hide(id); }
   const ma = (m, a) => `${m}/${a}`, cOn = normHex(sel.boxOn) || LB_COLORS.on, cOff = normHex(sel.boxOff) || LB_COLORS.off; // the owner's two colours (default white / light blue)
   for (const [side, tag] of [['home', 'h'], ['away', 'a']]) {
     const teamId = clubIdStrict(lg, game.teams[side].short) || clubIdStrict(lg, game.teams[side].name) || null, t = game.teams[side], col = t.color || '#444444';
@@ -1001,6 +1002,7 @@ export function bindLiveBox(store, lg, game, sel = {}) {
       const s = p.stat, c = p.onCourt ? cOn : cOff, F = (k, text) => { v[`${tag}${r}.${k}`] = { text: String(text), color: c, source: `${src}${p.onCourt ? ' – a pályán van' : ''}` }; };
       F('num', p.number); F('name', boxName(store, lg, teamId, p)); F('pt', s.pts); F('fg', ma(s.fg2m + s.fg3m, s.fg2a + s.fg3a)); F('p2', ma(s.fg2m, s.fg2a)); F('p3', ma(s.fg3m, s.fg3a)); F('p1', ma(s.ftm, s.fta));
       F('dreb', s.dreb); F('oreb', s.oreb); F('reb', s.oreb + s.dreb); F('stl', s.stl); F('tov', s.tov); F('ast', s.ast); F('pf', s.pf); F('fouled', s.fouled); F('blk', s.blk);
+      v[`${tag}${r}.dot`] = p.starter ? { fill: c, source: 'Kezdő játékos (a hírcsatornából)' } : { visible: false };
       F('min', p.seconds === null || p.seconds === undefined ? '–' : mmss(p.seconds)); F('val', p.eff); F('pm', p.pm);
     });
     const T = t.team, W = (k, text) => { v[`${tag}T.${k}`] = { text: String(text), color: cOn, source: `${src} – csapat összesen` }; };
