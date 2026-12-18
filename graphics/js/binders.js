@@ -213,7 +213,7 @@ export function bindRowList(store, lg, teamId, tpl, selected = null, customs = [
       continue;
     }
     if (type === 'schedule') {
-      v[`r${r}.date`] = field(m.time ? `${fmtDate(m.date)} - ${m.time}` : fmtDate(m.date), src);
+      v[`r${r}.date`] = field(m.time ? `${m.dateText || fmtDate(m.date)} - ${m.time}` : (m.dateText || fmtDate(m.date)), src); // dateText: a window (Magyar Kupa round, exact day not known yet)
     } else {
       v[`r${r}.date`] = field(fmtDate(m.date), src);
     }

@@ -60,6 +60,7 @@ async function hermetic(c) {
     const file = path.join(ROOT, DATA_DIR, new globalThis.URL(r.request().url()).pathname.split('/').pop());
     return r.fulfill({ contentType: 'application/json', body: readFileSync(file) });
   });
+  await c.route(/\/data\/magyar_kupa_[a-z]+\.json/, r => r.fulfill({ contentType: 'application/json', body: '{"updated_at":null,"rounds":[]}' })); // the hand-kept Magyar Kupa draw would add upcoming cup rows to the Menetrend of the frozen data (it has its own unit tests)
   await c.route(/\/data\/cups_[a-z]+\.json/, r => r.fulfill({ contentType: 'application/json', body: '{"updated_at":null,"games":[]}' }));
   // the referee-change alert of the admin link reads the LIVE collector file (data/referee_changes.json): a real change on the day pushes the control page's layout down and broke six builder checks (2026-12-15), so every context starts with none; the alert test brings its own
   await c.route(u => u.pathname === '/referee-changes', r => r.fulfill({ contentType: 'application/json', body: '{"updated_at":null,"changes":[]}' }));

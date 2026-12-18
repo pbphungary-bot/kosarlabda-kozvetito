@@ -1,0 +1,72 @@
+{
+ "updated_at": "2026-12-18",
+ "source": "MKOSZ sorsolás (a tulajdonos megadta, 2026-12-18)",
+ "hand_kept": true,
+ "note": "Kézzel vezetett fájl (nem gyűjtő írja): a Magyar Kupa párosításai. A pályaválasztó az alapszakasz 11 forduló utáni jobb helyezettje (a tulajdonos szabálya), a 'seed' az akkori helyezés. Pontos nap / idő / helyszín / eredmény: a párosítás 'date' / 'time' / 'venue' / 'score' mezőibe (ha ez üres, a kör időszaka látszik).",
+ "season": "2026/27",
+ "rounds": [
+  {
+   "key": "qf",
+   "name": "Negyeddöntő",
+   "from": "2027-01-15",
+   "to": "2027-01-17",
+   "ties": [
+    {
+     "home": "Sopron Basket",
+     "homeId": "sopronbasket",
+     "homeSeed": 1,
+     "away": "ELTE BEAC Újbuda",
+     "awayId": "eltebeacujbuda",
+     "awaySeed": 8,
+     "date": null,
+     "time": null,
+     "venue": null,
+     "score": null
+    },
+    {
+     "home": "Csata TKK",
+     "homeId": "csatattk",
+     "homeSeed": 2,
+     "away": "NKA Universitas Pécs",
+     "awayId": "nkauniversitaspecs",
+     "awaySeed": 6,
+     "date": null,
+     "time": null,
+     "venue": null,
+     "score": null
+    },
+    {
+     "home": "ETO Basket",
+     "homeId": "sercounigyor",
+     "homeSeed": 5,
+     "away": "VBW CEKK Cegléd",
+     "awayId": "davidkornelka",
+     "awaySeed": 7,
+     "date": null,
+     "time": null,
+     "venue": null,
+     "score": null
+    },
+    {
+     "home": "DVTK HUNTHERM",
+     "homeId": "dvtkhuntherm",
+     "homeSeed": 3,
+     "away": "KSC Szekszárd",
+     "awayId": "tarrkscszekszard",
+     "awaySeed": 4,
+     "date": null,
+     "time": null,
+     "venue": null,
+     "score": null
+    }
+   ]
+  },
+  {
+   "key": "f4",
+   "name": "Final Four",
+   "from": "2027-03-27",
+   "to": "2027-03-28",
+   "ties": []
+  }
+ ]
+}

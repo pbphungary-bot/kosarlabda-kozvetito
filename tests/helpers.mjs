@@ -7,8 +7,8 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const DATA_DIR = process.env.DATA_DIR || 'tests/fixtures/data';
 export const FIXED_NOW = process.env.DATA_DIR ? undefined : '2026-11-21T21:30:00+01:00';
 export const readJson = async rel => JSON.parse(await readFile(path.join(ROOT, rel), 'utf8'));
-export async function loadStore(now = new Date('2026-11-20T18:00:00Z'), withCups = false) {
+export async function loadStore(now = new Date('2026-11-20T18:00:00Z'), withCups = false, withKupa = false) {
   const { loadDashboard } = await import('../graphics/js/data.js');
-  // the live European-games feed changes daily: the tests that exercise cup handling bring their own games
-  return loadDashboard(f => (f.startsWith('cups_') && !withCups ? Promise.reject(new Error('cups feed not used in tests')) : readJson(DATA_DIR + '/' + f)), now);
+  // the live European-games feed changes daily: the tests that exercise cup handling bring their own games; the hand-kept Magyar Kupa draw (magyar_kupa_*.json) only loads on request (withKupa)
+  return loadDashboard(f => ((f.startsWith('cups_') && !withCups) || (f.startsWith('magyar_kupa_') && !withKupa) ? Promise.reject(new Error('not used in this test')) : readJson(DATA_DIR + '/' + f)), now);
 }
