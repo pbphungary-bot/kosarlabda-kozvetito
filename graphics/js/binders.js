@@ -6,7 +6,7 @@ import { club, clubIdStrict, logoKeyFor, FORMER_LOGOS } from './clubs.js';
 import { playedPlayers, topByEff, mmss } from './live.js';
 import { startersOf, gameBegun, sidePoints } from './lineup.js';
 import { timeoutsLeft, teamFouls, periodText, teamCode, scoreMode } from './scoreboard.js';
-import { SB_COLORS, LB_COLORS, LB_MAX_ROWS, LB, LNS, liveBoxSize, liveBoxLineLayout, liveBoxNameCol } from './templates.js';
+import { SB_COLORS, LB_COLORS, LB_MAX_ROWS, LB, LNS, liveBoxSize, liveBoxLineLayout, liveBoxNameCol, liveBoxLogos, LB_PM } from './templates.js';
 import { miniTable } from './tiebreak.js';
 import { SOFT_FILL, liveBarsLayout, liveBarBox, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey } from './data.js';
@@ -978,6 +978,7 @@ export function bindLiveBox(store, lg, game, sel = {}) {
   if (qh.length && qh.length === qa.length) {
     const ot = Math.max(0, n - 4), names = [boxTeamName(lg, game, 'home'), boxTeamName(lg, game, 'away')], L = liveBoxLineLayout(n, liveBoxNameCol(names, n));
     v.title = { text: '', visible: false, source: 'A negyedek eredménye lép a helyére' };
+    { const g = liveBoxLogos(liveBoxSize(0, 0).w, L.W); v.mark.geom = { box: g.mark }; v.pbp.geom = { box: g.tip }; } // the sponsor logos 75 px from the ends of the score block
     const head = i => (i < 4 ? String(i + 1) : ot === 1 ? 'H' : `H${i - 3}`);
     v['lsp.name'] = { text: '', visible: false }; v.lspT = { text: '', visible: false }; // no header over the total column (owner 2026-12-12)
     for (const [key, side, q, score, ri] of [['h', 'home', qh, game.score.home, 1], ['a', 'away', qa, game.score.away, 2]]) {
@@ -1003,6 +1004,7 @@ export function bindLiveBox(store, lg, game, sel = {}) {
       F('dreb', s.dreb); F('oreb', s.oreb); F('reb', s.oreb + s.dreb); F('stl', s.stl); F('tov', s.tov); F('ast', s.ast); F('pf', s.pf); F('fouled', s.fouled); F('blk', s.blk);
       v[`${tag}${r}.dot`] = p.starter ? { fill: c, source: 'Kezdő játékos (a hírcsatornából)' } : { visible: false };
       F('min', p.seconds === null || p.seconds === undefined ? '–' : mmss(p.seconds)); F('val', p.eff); F('pm', p.pm);
+      if (p.pm > 0) v[`${tag}${r}.pm`].color = LB_PM.plus; else if (p.pm < 0) v[`${tag}${r}.pm`].color = LB_PM.minus;
     });
     const T = t.team, W = (k, text) => { v[`${tag}T.${k}`] = { text: String(text), color: cOn, source: `${src} – csapat összesen` }; };
     W('pt', T.pts); W('fg', ma(T.fg2m + T.fg3m, T.fg2a + T.fg3a)); W('p2', ma(T.fg2m, T.fg2a)); W('p3', ma(T.fg3m, T.fg3a)); W('p1', ma(T.ftm, T.fta));
