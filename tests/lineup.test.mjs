@@ -210,3 +210,19 @@ test('Statisztika: the quarter-by-quarter scores are a conventional line score i
   const noQ = bindLiveBox(store, 'women', { ...game, quarters: { home: [], away: [] } }, {});
   assert.equal(noQ.title, undefined, 'no quarters in the feed: STATISZTIKA stays'); assert.equal(noQ.lshT.visible, false);
 });
+
+test('Statisztika: starter dots, club logos in the line score, Tippmix instead of Play by Play (owner 2026-12-18)', async () => {
+  const { bindLiveBox, boxPlayers } = await import('../graphics/js/binders.js');
+  const { liveBoxTemplate } = await import('../graphics/js/templates.js');
+  const store = await loadStore(), game = parseGame(decodeFeed(raw), 'whun_135563'), v = bindLiveBox(store, 'women', game, {});
+  for (const [side, tag] of [['home', 'h'], ['away', 'a']]) {
+    const list = boxPlayers(game, side), dots = list.map((p, r) => v[`${tag}${r}.dot`]);
+    assert.equal(dots.filter(d => d.visible !== false).length, list.filter(p => p.starter).length, `${side}: a dot for every starter, none for the others`);
+    assert.equal(list.filter(p => p.starter).length, 5, 'five starters');
+  }
+  const t = liveBoxTemplate('women', 12, 12);
+  for (const id of ['h0.dot', 'a11.dot', 'lsh.logo', 'lsa.logo']) assert.ok(t.elements.some(e => e.id === id), id);
+  assert.equal(v.pbp.src, 'partner/tippmix'); assert.ok(v['lsh.logo'] && v['lsa.logo'], 'both line-score rows carry the club logo');
+  const noQ = bindLiveBox(store, 'women', { ...game, quarters: { home: [], away: [] } }, {});
+  assert.equal(noQ['lsh.logo'].visible, false);
+});
