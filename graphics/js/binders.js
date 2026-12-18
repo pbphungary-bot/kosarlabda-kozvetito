@@ -551,6 +551,7 @@ export function bindPlayerSpecial(store, lg, teamId, playerKey, tpl) {
     if (kind === 'manual') return null;
     if (kind === 'career') return car ? { map: car.map, label: 'Hunbasket játékosoldal – karrier (alapszakasz)', head: car.seasons.length ? `Karrier\n${car.seasons[0].slice(0, 4)}–${car.seasons.at(-1).slice(5)}` : 'Karrier' } : null;
     if (kind === 'last') { const n = cfg.colN[k - 1], m = lastGamesMap(page, n); return m ? { map: m, label: `Hunbasket játékosoldal – az utolsó ${m['M.']} meccs átlaga`, head: `Utolsó ${m['M.']}\nmeccs` } : null; }
+    if (kind === 'range') { const rg = gamesRange(page, cfg.colFrom[k - 1], cfg.colTo[k - 1]), m = rg.total ? rangeGamesMap(page, rg.from, rg.to) : null; return m ? { map: m, label: `Hunbasket játékosoldal – a(z) ${rg.from}.–${rg.to}. meccs átlaga (lejátszás sorrendben)`, head: `${rg.from}.–${rg.to}.\nmeccs` } : null; }
     if (kind === 'pick' || kind === 'pickAll') return pickSeason(kind === 'pick' ? 'regular' : 'summary', k);
     return seasonMaps[kind] || null;
   };
