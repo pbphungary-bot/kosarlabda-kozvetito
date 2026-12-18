@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-17T23:28:02.314292+00:00",
+  "checked_at": "2026-12-18T02:43:19.436300+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 1,
+      "added": 0,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
