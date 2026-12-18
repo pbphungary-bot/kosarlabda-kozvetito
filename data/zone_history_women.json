@@ -25170,8 +25170,8 @@
     "2010/2011": [
      {
       "zone": "Gyűrű",
-      "made": 6,
-      "att": 16
+      "made": 7,
+      "att": 22
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -25181,12 +25181,12 @@
      {
       "zone": "Közeli 2 pontos közép",
       "made": 1,
-      "att": 3
+      "att": 4
      },
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 1,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -25196,7 +25196,7 @@
      {
       "zone": "Távoli 2 pontos bal",
       "made": 1,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "Távoli 2 pontos közép",
@@ -25221,22 +25221,22 @@
      {
       "zone": "3 pontos bal",
       "made": 1,
-      "att": 3
+      "att": 4
      },
      {
       "zone": "3 pontos közép",
       "made": 1,
-      "att": 5
+      "att": 6
      },
      {
       "zone": "3 pontos jobb",
-      "made": 2,
+      "made": 1,
       "att": 3
      },
      {
       "zone": "3 pontos jobb sarok",
       "made": 0,
-      "att": 0
+      "att": 1
      }
     ],
     "2011/2012": [
@@ -28444,8 +28444,8 @@
     "2023/2024": [
      {
       "zone": "Gyűrű",
-      "made": 90,
-      "att": 166
+      "made": 93,
+      "att": 173
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -28464,7 +28464,7 @@
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
-      "made": 0,
+      "made": 1,
       "att": 1
      },
      {
@@ -28485,7 +28485,7 @@
      {
       "zone": "Távoli 2 pontos jobb sarok",
       "made": 1,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "3 pontos bal sarok",
@@ -46020,7 +46020,7 @@
    "teams": {
     "2024/2025": "Vasas Akadémia II.",
     "2025/2026": "Vasas Akadémia II.",
-    "2026/2027": "Vasas Akadémia II."
+    "2026/2027": "Vasas Akadémia"
    }
   },
   "B862408": {
@@ -52755,28 +52755,28 @@
     "2018/2019": [
      {
       "zone": "Gyűrű",
-      "made": 57,
-      "att": 110
+      "made": 74,
+      "att": 127
      },
      {
       "zone": "Közeli 2 pontos bal",
       "made": 1,
-      "att": 3
+      "att": 4
      },
      {
       "zone": "Közeli 2 pontos közép",
+      "made": 4,
+      "att": 10
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
       "made": 3,
       "att": 9
      },
      {
-      "zone": "Közeli 2 pontos jobb",
-      "made": 2,
-      "att": 8
-     },
-     {
       "zone": "Távoli 2 pontos bal sarok",
-      "made": 0,
-      "att": 0
+      "made": 1,
+      "att": 1
      },
      {
       "zone": "Távoli 2 pontos bal",
@@ -52785,8 +52785,8 @@
      },
      {
       "zone": "Távoli 2 pontos közép",
-      "made": 3,
-      "att": 6
+      "made": 4,
+      "att": 7
      },
      {
       "zone": "Távoli 2 pontos jobb",
@@ -90550,6 +90550,6 @@
    }
   }
  },
- "updated_at": "2026-12-14T16:45:26Z",
+ "updated_at": "2026-12-18T11:15:13Z",
  "source": "hunbasket.hu"
 }

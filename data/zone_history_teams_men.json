@@ -8423,8 +8423,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 158,
-      "att": 275
+      "made": 161,
+      "att": 278
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -8495,6 +8495,6 @@
    }
   }
  },
- "updated_at": "2026-12-14T16:47:48Z",
+ "updated_at": "2026-12-18T11:17:21Z",
  "source": "hunbasket.hu"
 }

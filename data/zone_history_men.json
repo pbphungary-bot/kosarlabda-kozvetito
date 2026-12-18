@@ -5438,73 +5438,73 @@
     "2010/2011": [
      {
       "zone": "Gyűrű",
-      "made": 25,
-      "att": 41
+      "made": 47,
+      "att": 70
      },
      {
       "zone": "Közeli 2 pontos bal",
-      "made": 4,
-      "att": 7
+      "made": 7,
+      "att": 12
      },
      {
       "zone": "Közeli 2 pontos közép",
+      "made": 8,
+      "att": 19
+     },
+     {
+      "zone": "Közeli 2 pontos jobb",
       "made": 5,
       "att": 11
      },
      {
-      "zone": "Közeli 2 pontos jobb",
-      "made": 2,
-      "att": 6
-     },
-     {
       "zone": "Távoli 2 pontos bal sarok",
-      "made": 1,
-      "att": 3
+      "made": 2,
+      "att": 5
      },
      {
       "zone": "Távoli 2 pontos bal",
-      "made": 1,
-      "att": 3
+      "made": 2,
+      "att": 5
      },
      {
       "zone": "Távoli 2 pontos közép",
       "made": 1,
-      "att": 4
+      "att": 7
      },
      {
       "zone": "Távoli 2 pontos jobb",
-      "made": 1,
-      "att": 2
+      "made": 2,
+      "att": 4
      },
      {
       "zone": "Távoli 2 pontos jobb sarok",
-      "made": 1,
-      "att": 4
+      "made": 3,
+      "att": 7
      },
      {
       "zone": "3 pontos bal sarok",
-      "made": 1,
-      "att": 3
+      "made": 2,
+      "att": 5
      },
      {
       "zone": "3 pontos bal",
-      "made": 14,
-      "att": 34
+      "made": 20,
+      "att": 58
      },
      {
       "zone": "3 pontos közép",
-      "made": 13,
-      "att": 29
+      "made": 19,
+      "att": 48
      },
      {
       "zone": "3 pontos jobb",
-      "made": 17,
-      "att": 37
+      "made": 25,
+      "att": 61
      },
      {
       "zone": "3 pontos jobb sarok",
-      "made": 3,
-      "att": 4
+      "made": 4,
+      "att": 7
      }
     ],
     "2011/2012": [
@@ -6602,7 +6602,7 @@
     "2007/2008": "Kaposvári KK",
     "2008/2009": "Kaposvári KK",
     "2009/2010": "Kaposvári KK",
-    "2010/2011": "Atomerőmű SE",
+    "2010/2011": "ZTE KK",
     "2011/2012": "Atomerőmű SE",
     "2012/2013": "Atomerőmű SE",
     "2013/2014": "Szolnoki Olajbányász",
@@ -8058,23 +8058,23 @@
     "2011/2012": [
      {
       "zone": "Gyűrű",
-      "made": 98,
-      "att": 150
+      "made": 70,
+      "att": 108
      },
      {
       "zone": "Közeli 2 pontos bal",
-      "made": 7,
-      "att": 15
+      "made": 5,
+      "att": 11
      },
      {
       "zone": "Közeli 2 pontos közép",
-      "made": 4,
-      "att": 9
+      "made": 2,
+      "att": 7
      },
      {
       "zone": "Közeli 2 pontos jobb",
-      "made": 5,
-      "att": 12
+      "made": 3,
+      "att": 8
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -8084,12 +8084,12 @@
      {
       "zone": "Távoli 2 pontos bal",
       "made": 1,
-      "att": 5
+      "att": 3
      },
      {
       "zone": "Távoli 2 pontos közép",
       "made": 1,
-      "att": 3
+      "att": 2
      },
      {
       "zone": "Távoli 2 pontos jobb",
@@ -8099,32 +8099,32 @@
      {
       "zone": "Távoli 2 pontos jobb sarok",
       "made": 1,
-      "att": 5
+      "att": 3
      },
      {
       "zone": "3 pontos bal sarok",
       "made": 1,
-      "att": 3
+      "att": 2
      },
      {
       "zone": "3 pontos bal",
-      "made": 5,
-      "att": 18
+      "made": 3,
+      "att": 11
      },
      {
       "zone": "3 pontos közép",
-      "made": 8,
-      "att": 30
+      "made": 6,
+      "att": 19
      },
      {
       "zone": "3 pontos jobb",
-      "made": 7,
-      "att": 23
+      "made": 5,
+      "att": 14
      },
      {
       "zone": "3 pontos jobb sarok",
       "made": 1,
-      "att": 5
+      "att": 3
      }
     ],
     "2012/2013": [
@@ -9150,7 +9150,7 @@
     "2008/2009": "Kozármisleny",
     "2009/2010": "Pécsi VSK-VEOLIA",
     "2010/2011": "Pécsi VSK-VEOLIA",
-    "2011/2012": "Körmend",
+    "2011/2012": "Pécsi VSK-VEOLIA",
     "2012/2013": "Atomerőmű SE",
     "2013/2014": "Atomerőmű SE",
     "2014/2015": "Atomerőmű SE",
@@ -35906,23 +35906,23 @@
     "2023/2024": [
      {
       "zone": "Gyűrű",
-      "made": 30,
-      "att": 45
+      "made": 54,
+      "att": 87
      },
      {
       "zone": "Közeli 2 pontos bal",
-      "made": 7,
-      "att": 7
+      "made": 13,
+      "att": 13
      },
      {
       "zone": "Közeli 2 pontos közép",
-      "made": 4,
-      "att": 5
+      "made": 7,
+      "att": 10
      },
      {
       "zone": "Közeli 2 pontos jobb",
-      "made": 1,
-      "att": 4
+      "made": 2,
+      "att": 8
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -35951,28 +35951,28 @@
      },
      {
       "zone": "3 pontos bal sarok",
-      "made": 5,
-      "att": 14
+      "made": 8,
+      "att": 22
      },
      {
       "zone": "3 pontos bal",
-      "made": 10,
-      "att": 30
+      "made": 17,
+      "att": 49
      },
      {
       "zone": "3 pontos közép",
-      "made": 2,
-      "att": 8
+      "made": 5,
+      "att": 13
      },
      {
       "zone": "3 pontos jobb",
-      "made": 15,
-      "att": 36
+      "made": 25,
+      "att": 57
      },
      {
       "zone": "3 pontos jobb sarok",
-      "made": 8,
-      "att": 19
+      "made": 13,
+      "att": 30
      }
     ],
     "2024/2025": [
@@ -41532,13 +41532,13 @@
     "2016/2017": [
      {
       "zone": "Gyűrű",
-      "made": 32,
-      "att": 56
+      "made": 36,
+      "att": 59
      },
      {
       "zone": "Közeli 2 pontos bal",
       "made": 1,
-      "att": 3
+      "att": 4
      },
      {
       "zone": "Közeli 2 pontos közép",
@@ -41573,32 +41573,32 @@
      {
       "zone": "Távoli 2 pontos jobb sarok",
       "made": 0,
-      "att": 1
+      "att": 2
      },
      {
       "zone": "3 pontos bal sarok",
       "made": 1,
-      "att": 2
+      "att": 3
      },
      {
       "zone": "3 pontos bal",
-      "made": 4,
-      "att": 8
+      "made": 6,
+      "att": 11
      },
      {
       "zone": "3 pontos közép",
       "made": 2,
-      "att": 5
+      "att": 7
      },
      {
       "zone": "3 pontos jobb",
-      "made": 6,
-      "att": 14
+      "made": 8,
+      "att": 19
      },
      {
       "zone": "3 pontos jobb sarok",
       "made": 1,
-      "att": 3
+      "att": 4
      }
     ],
     "2017/2018": [
@@ -53226,8 +53226,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 4,
-      "att": 6
+      "made": 0,
+      "att": 1
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -53242,7 +53242,7 @@
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 0,
-      "att": 1
+      "att": 0
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -58210,23 +58210,23 @@
     "2007/2008": [
      {
       "zone": "Gyűrű",
-      "made": 22,
-      "att": 41
+      "made": 19,
+      "att": 34
      },
      {
       "zone": "Közeli 2 pontos bal",
       "made": 3,
-      "att": 7
+      "att": 6
      },
      {
       "zone": "Közeli 2 pontos közép",
-      "made": 2,
-      "att": 11
+      "made": 1,
+      "att": 9
      },
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 2,
-      "att": 6
+      "att": 5
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -58241,7 +58241,7 @@
      {
       "zone": "Távoli 2 pontos közép",
       "made": 1,
-      "att": 2
+      "att": 1
      },
      {
       "zone": "Távoli 2 pontos jobb",
@@ -58255,28 +58255,28 @@
      },
      {
       "zone": "3 pontos bal sarok",
-      "made": 4,
-      "att": 8
+      "made": 2,
+      "att": 5
      },
      {
       "zone": "3 pontos bal",
-      "made": 5,
-      "att": 16
+      "made": 2,
+      "att": 10
      },
      {
       "zone": "3 pontos közép",
       "made": 1,
-      "att": 4
+      "att": 3
      },
      {
       "zone": "3 pontos jobb",
-      "made": 4,
-      "att": 11
+      "made": 2,
+      "att": 7
      },
      {
       "zone": "3 pontos jobb sarok",
-      "made": 2,
-      "att": 3
+      "made": 1,
+      "att": 2
      }
     ],
     "2008/2009": [
@@ -59661,7 +59661,7 @@
     "2026/2027": "Sopron KC",
     "2005/2006": "MAFC",
     "2006/2007": "Budafok",
-    "2007/2008": "Budafok",
+    "2007/2008": "Siókosár UK",
     "2008/2009": "ENTERNET NTE",
     "2009/2010": "Pécsi VSK-VEOLIA",
     "2010/2011": "Körmend",
@@ -143201,8 +143201,8 @@
     "2026/2027": [
      {
       "zone": "Gyűrű",
-      "made": 2,
-      "att": 4
+      "made": 6,
+      "att": 9
      },
      {
       "zone": "Közeli 2 pontos bal",
@@ -143217,7 +143217,7 @@
      {
       "zone": "Közeli 2 pontos jobb",
       "made": 0,
-      "att": 0
+      "att": 1
      },
      {
       "zone": "Távoli 2 pontos bal sarok",
@@ -143516,6 +143516,6 @@
    }
   }
  },
- "updated_at": "2026-12-14T16:34:47Z",
+ "updated_at": "2026-12-18T11:03:29Z",
  "source": "hunbasket.hu"
 }
