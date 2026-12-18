@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-18T02:43:19.436300+00:00",
+  "checked_at": "2026-12-18T08:55:52.870806+00:00",
   "sources": [
     {
       "source": "BB1.hu",
@@ -14,7 +14,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 33,
-      "added": 0,
+      "added": 2,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 30,
+      "added": 3,
+      "repaired": 27,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -81,14 +81,14 @@
       "reason": "articles_available",
       "listing_pages_ok": 3,
       "listing_pages_failed": 0,
-      "candidates": 5,
-      "attempted": 5,
+      "candidates": 6,
+      "attempted": 6,
       "already_saved": 0,
-      "added": 5,
+      "added": 6,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
-      "usable_articles": 5,
+      "usable_articles": 6,
       "source_coverage": true
     },
     {
@@ -438,10 +438,10 @@
     },
     {
       "source": "Klub: ELTE BEAC Újbuda",
-      "status": "empty",
-      "reason": "no_article_links",
-      "listing_pages_ok": 1,
-      "listing_pages_failed": 1,
+      "status": "error",
+      "reason": "listing_unreachable",
+      "listing_pages_ok": 0,
+      "listing_pages_failed": 2,
       "candidates": 0,
       "attempted": 0,
       "already_saved": 0,
@@ -449,6 +449,7 @@
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [
+        "https://www.beac.hu/en/sport/kosarlabda: TimeoutError: The read operation timed out",
         "https://www.beac.hu/hu/sport/kosarlabda: HTTPError: HTTP Error 404: Not Found"
       ],
       "usable_articles": 0,
@@ -457,23 +458,7 @@
         "wp-json:HTTPError",
         "sitemap:HTTPError",
         "sitemap:HTTPError",
-        "sitemap:TimeoutError",
-        "sitemap:TimeoutError",
         "sitemap:0"
-      ],
-      "sample_links": [
-        "Departments -> https://www.beac.hu/en/departments",
-        "Sports -> https://www.beac.hu/en/sports",
-        "Trainings -> https://www.beac.hu/en/want-to-sport",
-        "Events -> https://www.beac.hu/en/events",
-        "News -> https://www.beac.hu/en/news",
-        "Shop -> https://www.beac.hu/en/shop",
-        "Go for it, BEAC! -> https://www.beac.hu/en/go-for-it-beac",
-        "Departments -> https://www.beac.hu/en/departments",
-        "Sports -> https://www.beac.hu/en/sports",
-        "Trainings -> https://www.beac.hu/en/want-to-sport",
-        "Events -> https://www.beac.hu/en/events",
-        "News -> https://www.beac.hu/en/news"
       ]
     },
     {
@@ -555,6 +540,31 @@
     }
   ],
   "articles": [
+    {
+      "source": "Klub: DVTK HUNTHERM",
+      "title": "A hazai pálya terhe őket kell, hogy nyomja",
+      "summary": "Magyar Gergely: - Sajnos megint nem a legjobb előjelekkel várjuk a mérkőzést, többen betegséggel küzdenek, és a sérültjeink állapota sem javult jelentősen.",
+      "url": "http://dvtk.eu/37823-A_hazai_palya_terhe_oket_kell_hogy_nyomja-cikk-kosarlabda/",
+      "published_at": "2026-12-18T09:00:00+01:00",
+      "summary_method": "article_body",
+      "publisher_club": "DVTK HUNTHERM",
+      "league": "women",
+      "teams": [
+        "women|DVTK HUNTHERM"
+      ]
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Pénteken Vasas – Pécs mérkőzés a bajnokságban",
+      "summary": "Pénteken egy mérkőzést rendeznek az élvonalban, ezen a Vasas Akadémia fogadja az NKA Universitas Pécs gárdáját.",
+      "url": "https://wbasket.hu/penteken-vasas-pecs-merkozes-a-bajnoksagban/",
+      "published_at": "2026.12.17. 21:35",
+      "summary_method": "article_body",
+      "teams": [
+        "women|NKA Universitas Pécs"
+      ],
+      "league": "women"
+    },
     {
       "source": "BB1.hu",
       "title": "Nézd vissza a szerdai mérkőzések legfontosabb jeleneteit",
@@ -658,6 +668,16 @@
       "teams": [
         "women|Vasas Akadémia"
       ]
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Miklós Melinda az elmúlt hétvége legjobbja",
+      "summary": "Az elmúlt hétvégén a bajnokság 12. fordulóját rendezték.",
+      "url": "https://wbasket.hu/miklos-melinda-az-elmult-hetvege-legjobbja/",
+      "published_at": "2026.12.17. 10:52",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
     },
     {
       "source": "BB1.hu",
@@ -17382,6 +17402,19 @@
     },
     {
       "source": "Klub: Falco KC Szombathely",
+      "title": "TÖBB PROGRAMMAL IS KÉSZÜLÜNK SZOMBATRA!",
+      "summary": "TÖBB PROGRAMMAL IS KÉSZÜLÜNK SZOMBATRA!",
+      "url": "https://falcokc.com/tobb-programmal-is-keszulunk-szombatra/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
       "title": "TÖBB LEHETŐSÉGÜNK IS VOLT, SAJNOS NEM TUDTUNK ÉLNI EZEKKEL….NÉZD MEG TEGNAPI BL MECCSÜNK SAJTÓTÁJÉKOZTATÓJÁT!",
       "summary": "TÖBB LEHETŐSÉGÜNK IS VOLT, SAJNOS NEM TUDTUNK ÉLNI EZEKKEL….NÉZD MEG TEGNAPI BL MECCSÜNK SAJTÓTÁJÉKOZTATÓJÁT!",
       "url": "https://falcokc.com/tobb-lehetosegunk-is-volt-sajnos-nem-tudtunk-elni-ezekkel-nezd-meg-tegnapi-bl-meccsunk-sajtotajekoztatojat/",
@@ -17528,6 +17561,19 @@
       "title": "Sárga-feketében karácsonykor is! – Lepd meg szeretteidet egy kis Falco-életérzéssel!",
       "summary": "Sárga-feketében karácsonykor is! – Lepd meg szeretteidet egy kis Falco-életérzéssel!",
       "url": "https://falcokc.com/sarga-feketeben-karacsonykor-is-lepd-meg-szeretteidet-egy-kis-falco-eleterzessel/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "Sárga-fekete kávé, közös élmények és jótékonyság",
+      "summary": "Sárga-fekete kávé, közös élmények és jótékonyság",
+      "url": "https://falcokc.com/sadads/",
       "published_at": null,
       "summary_method": "headline_fallback",
       "publisher_club": "Falco KC Szombathely",
@@ -21465,6 +21511,19 @@
       "title": "3 ÉRDEKESSÉG A REGNÁLÓ BELGA BAJNOKRÓL! – SZERDÁN ELLENÜK LÉPÜNK PÁLYÁRA!",
       "summary": "3 ÉRDEKESSÉG A REGNÁLÓ BELGA BAJNOKRÓL! – SZERDÁN ELLENÜK LÉPÜNK PÁLYÁRA!",
       "url": "https://falcokc.com/3-erdekesseg-a-regnalo-belga-bajnokrol-szerdan-ellenuk-lepunk-palyara/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "3 ÉRDEKESSÉG A HOLNAPI RANGADÓ ELŐTT!",
+      "summary": "3 ÉRDEKESSÉG A HOLNAPI RANGADÓ ELŐTT!",
+      "url": "https://falcokc.com/3-erdekesseg-a-holnapi-rangado-elott/",
       "published_at": null,
       "summary_method": "headline_fallback",
       "publisher_club": "Falco KC Szombathely",
