@@ -1033,13 +1033,13 @@ export function lgTextWidth(text, size, tracking = 15) {
  * periods after it; the crests keep a clear gap (they never touch). Rows are MIDDLE lines measured from the panel's top edge (`LB.y`); the period header row clears the red outline (round 4).
  * The block is centred on the panel; the Hunbasket mark (left) and the Tippmix logo (right) are 40 px high and `LNS.edge` (75) px away from the ENDS OF THE SCORE BLOCK (round 4: not from the panel's edges), on the middle line of the two team rows.
  */
-export const LNS = { colW: 62, totW: 70, totGap: 14, maxP: 6, rows: [25, 58, 108], sizes: [21, 36, 36], totSize: 36, logo: 40, nameGap: 12, edge: 75, logoH: 40, tipW: 198, margin: 30 };
+export const LNS = { colW: 62, totW: 70, totGap: 14, maxP: 6, rows: [25, 58, 108], sizes: [21, 36, 36], totSize: 36, logo: 40, nameGap: 12, edge: 75, logoH: 40, tipW: 198, hunW: 175, margin: 30 }; // hunW: the LONG Hunbasket logo (mark + wordmark, 640 × 146) at 40 px high (owner 2026-12-18)
 export const LNS_GOLD = '#ffc929'; // the overall score (like the gold numbers of the other graphics)
 export const LB_PM = { plus: '#1fbf1b', minus: '#ec4036' }; // the +/- column: pluses green, minuses red (the project's win / loss colours)
 /** The two logos of the title around a centred block `span` px wide (the line score, or the STATISZTIKA word): 75 px from its ends, 40 px high, on the middle line of the team rows. */
 export function liveBoxLogos(w, span) {
   const cx = LB.x + w / 2, cy = LB.y + (LNS.rows[1] + LNS.rows[2]) / 2;
-  return { cy, mark: [cx - span / 2 - LNS.edge - LNS.logoH / 2, cy, LNS.logoH, LNS.logoH], tip: [cx + span / 2 + LNS.edge + LNS.tipW / 2, cy, LNS.tipW, LNS.logoH] };
+  return { cy, mark: [cx - span / 2 - LNS.edge - LNS.hunW / 2, cy, LNS.hunW, LNS.logoH], tip: [cx + span / 2 + LNS.edge + LNS.tipW / 2, cy, LNS.tipW, LNS.logoH] };
 }
 /** x positions of the line score for `n` periods and a name column `nameCol` px wide, centred on the panel. */
 export function liveBoxLineLayout(n, nameCol = 220, w = liveBoxSize(0, 0).w) {
@@ -1048,7 +1048,7 @@ export function liveBoxLineLayout(n, nameCol = 220, w = liveBoxSize(0, 0).w) {
 }
 /** The name column for these names: the longest one as drawn at its size, at most what leaves room for the two logos (and the margin to the outline) for `n` periods. */
 export function liveBoxNameCol(names, n, w = liveBoxSize(0, 0).w) {
-  const room = w - 2 * (LNS.margin + LNS.edge + LNS.tipW) - (LNS.logo + LNS.nameGap + LNS.totGap + LNS.totW + n * LNS.colW), want = Math.max(...names.map(t => lgTextWidth(t, LNS.sizes[1])), 40);
+  const room = w - 2 * (LNS.margin + LNS.edge + Math.max(LNS.tipW, LNS.hunW)) - (LNS.logo + LNS.nameGap + LNS.totGap + LNS.totW + n * LNS.colW), want = Math.max(...names.map(t => lgTextWidth(t, LNS.sizes[1])), 40);
   return Math.floor(Math.max(40, Math.min(want, room))) + 2;
 }
 function lineScoreEls(top, txt, C, SH) {

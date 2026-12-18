@@ -970,7 +970,7 @@ export function boxTeamName(lg, game, side) {
   return (teamId ? (club(lg, teamId).name || t.name) : t.name).toLocaleUpperCase('hu');
 }
 export function bindLiveBox(store, lg, game, sel = {}) {
-  const v = { mark: { src: 'partner/hunbasket-mark', source: 'Hunbasket jel (a saját fájl)' }, pbp: { src: 'partner/tippmix', source: 'Tippmix logó (a partnersávból)' } }, src = LIVE_SRC + (sel.fetchedAt ? ` – frissítve: ${sel.fetchedAt}` : '');
+  const v = { mark: { src: 'partner/hunbasket', source: 'Hunbasket logó (hosszú változat, a saját fájl)' }, pbp: { src: 'partner/tippmix', source: 'Tippmix logó (a partnersávból)' } }, src = LIVE_SRC + (sel.fetchedAt ? ` – frissítve: ${sel.fetchedAt}` : '');
   if (!game) return v;
   // the quarter-by-quarter scores take the place of the STATISZTIKA line as a conventional line score (owner 2026-12-12): header 1 2 3 4 (H = overtime) | ÖSSZ, one row per team; no quarters in the feed yet: the word stays. The two logos move out to the panel's edges to make room.
   const qh = game.quarters?.home || [], qa = game.quarters?.away || [], qsrc = `${src} – negyedek`, n = Math.min(LNS.maxP, Math.max(4, qh.length));
@@ -1003,7 +1003,7 @@ export function bindLiveBox(store, lg, game, sel = {}) {
       F('num', p.number); F('name', boxName(store, lg, teamId, p)); F('pt', s.pts); F('fg', ma(s.fg2m + s.fg3m, s.fg2a + s.fg3a)); F('p2', ma(s.fg2m, s.fg2a)); F('p3', ma(s.fg3m, s.fg3a)); F('p1', ma(s.ftm, s.fta));
       F('dreb', s.dreb); F('oreb', s.oreb); F('reb', s.oreb + s.dreb); F('stl', s.stl); F('tov', s.tov); F('ast', s.ast); F('pf', s.pf); F('fouled', s.fouled); F('blk', s.blk);
       v[`${tag}${r}.dot`] = p.starter ? { fill: c, source: 'Kezdő játékos (a hírcsatornából)' } : { visible: false };
-      F('min', p.seconds === null || p.seconds === undefined ? '–' : mmss(p.seconds)); F('val', p.eff); F('pm', p.pm);
+      F('min', p.seconds === null || p.seconds === undefined ? '–' : mmss(p.seconds)); F('val', p.eff); F('pm', p.pm > 0 ? `+${p.pm}` : p.pm); // +/-: a plus sign before the positive numbers (owner 2026-12-18)
       if (p.pm > 0) v[`${tag}${r}.pm`].color = LB_PM.plus; else if (p.pm < 0) v[`${tag}${r}.pm`].color = LB_PM.minus;
     });
     const T = t.team, W = (k, text) => { v[`${tag}T.${k}`] = { text: String(text), color: cOn, source: `${src} – csapat összesen` }; };
