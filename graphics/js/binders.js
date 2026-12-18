@@ -6,7 +6,7 @@ import { club, clubIdStrict, logoKeyFor, FORMER_LOGOS } from './clubs.js';
 import { playedPlayers, topByEff, mmss } from './live.js';
 import { startersOf, gameBegun, sidePoints } from './lineup.js';
 import { timeoutsLeft, teamFouls, periodText, teamCode, scoreMode } from './scoreboard.js';
-import { SB_COLORS, LB_COLORS, LB_MAX_ROWS, LB, LNS, liveBoxSize, liveBoxLineLayout } from './templates.js';
+import { SB_COLORS, LB_COLORS, LB_MAX_ROWS, LB, LNS, liveBoxSize, liveBoxLineLayout, liveBoxNameCol } from './templates.js';
 import { miniTable } from './tiebreak.js';
 import { SOFT_FILL, liveBarsLayout, liveBarBox, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey } from './data.js';
@@ -976,26 +976,25 @@ export function bindLiveBox(store, lg, game, sel = {}) {
   const qh = game.quarters?.home || [], qa = game.quarters?.away || [], qsrc = `${src} – negyedek`, n = Math.min(LNS.maxP, Math.max(4, qh.length));
   const hide = (id) => { v[id] = { text: '', visible: false }; };
   if (qh.length && qh.length === qa.length) {
-    const W = liveBoxSize(0, 0).w, X = LB.x, cyT = LB.y + LB.pad + LB.title / 2, L = liveBoxLineLayout(n), ot = Math.max(0, n - 4);
+    const ot = Math.max(0, n - 4), names = [boxTeamName(lg, game, 'home'), boxTeamName(lg, game, 'away')], L = liveBoxLineLayout(n, liveBoxNameCol(names, n));
     v.title = { text: '', visible: false, source: 'A negyedek eredménye lép a helyére' };
     const head = i => (i < 4 ? String(i + 1) : ot === 1 ? 'H' : `H${i - 3}`);
     v['lsp.name'] = { text: '', visible: false }; v.lspT = { text: '', visible: false }; // no header over the total column (owner 2026-12-12)
-    for (const [key, side, q, score] of [['h', 'home', qh, game.score.home], ['a', 'away', qa, game.score.away]]) {
-      v[`ls${key}.name`] = { text: boxTeamName(lg, game, side), source: 'Csapatnév', geom: { x: L.name + LNS.logo + LNS.nameGap } };
+    for (const [key, side, q, score, ri] of [['h', 'home', qh, game.score.home, 1], ['a', 'away', qa, game.score.away, 2]]) {
+      const t = game.teams[side], id = clubIdStrict(lg, t.short) || clubIdStrict(lg, t.name) || null;
+      v[`ls${key}.name`] = { text: names[ri - 1], source: 'Csapatnév', geom: { x: L.name, maxWidth: L.nameCol } };
+      v[`ls${key}.logo`] = id ? { ...logo(lg, id), geom: { box: [L.logo, LB.y + LNS.rows[ri], LNS.logo, LNS.logo] } } : { src: '', visible: false, source: 'A klub logója nem található' };
       v[`ls${key}T`] = { text: String(score), source: `${src} – állás`, geom: { x: L.tot } };
     }
     for (let i = 0; i < LNS.maxP; i++) {
       if (i < n) { v[`lsp${i}`] = { text: head(i), source: qsrc, geom: { x: L.cols[i] } }; for (const [key, q] of [['h', qh], ['a', qa]]) v[`ls${key}${i}`] = i < q.length ? { text: String(q[i]), source: qsrc, geom: { x: L.cols[i] } } : { text: '', visible: false }; }
       else { hide(`lsp${i}`); hide(`lsh${i}`); hide(`lsa${i}`); }
     }
-    v.mark.geom = { box: [X + LB.pad + 40, cyT, 64, 64] }; v.pbp.geom = { box: [X + W - LB.pad - 90, cyT, 160, 32] };
-    for (const [key, side] of [['h', 'home'], ['a', 'away']]) { const t = game.teams[side], id = clubIdStrict(lg, t.short) || clubIdStrict(lg, t.name) || null; v[`ls${key}.logo`] = id ? { ...logo(lg, id), geom: { box: [L.name + LNS.logo / 2, LB.y + LNS.rows[key === 'h' ? 1 : 2], LNS.logo, LNS.logo] } } : { src: '', visible: false }; }
   } else { for (const id of ['lsp.name', 'lspT', 'lsh.name', 'lsa.name', 'lsh.logo', 'lsa.logo', 'lshT', 'lsaT', ...Array.from({ length: LNS.maxP }, (_, i) => [`lsp${i}`, `lsh${i}`, `lsa${i}`]).flat()]) hide(id); }
   const ma = (m, a) => `${m}/${a}`, cOn = normHex(sel.boxOn) || LB_COLORS.on, cOff = normHex(sel.boxOff) || LB_COLORS.off; // the owner's two colours (default white / light blue)
   for (const [side, tag] of [['home', 'h'], ['away', 'a']]) {
     const teamId = clubIdStrict(lg, game.teams[side].short) || clubIdStrict(lg, game.teams[side].name) || null, t = game.teams[side], col = t.color || '#444444';
     v[`${tag}.bar`] = { fill: normHex(sel.boxLine) || (luminance(col) < 0.12 ? '#9a9a9a' : col), source: ('A vonal színe (az admin beállítása, különben a csapat színe a hírcsatornából (vékony vonal; a majdnem fekete szín szürkére vált)') };
-    v[`${tag}.logo`] = teamId ? logo(lg, teamId) : { src: '', visible: false, source: 'A klub logója nem található' };
     v[`${tag}.team`] = { text: boxTeamName(lg, game, side), source: 'Csapatnév' };
     const list = boxPlayers(game, side);
     list.forEach((p, r) => {

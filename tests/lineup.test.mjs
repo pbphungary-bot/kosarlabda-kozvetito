@@ -169,7 +169,7 @@ test('Élő statisztika (box score): on-court players first and white, the rest 
   assert.equal(boxName(store, 'women', null, { name: 'ZSEBE-WENINGER Viktória', code: 'x' }), 'Zsebe-Weninger V.');
   const small = liveBoxSize(10, 10), big = liveBoxSize(14, 14);
   assert.equal(big.h, 1040); assert.equal(small.h, 1040); assert.equal(liveBoxSize(8, 12).h, 1040, 'the panel is always the same height, whatever the number of players (owner 2026-12-12)'); assert.ok(big.row < small.row && big.fs <= small.fs && small.fs <= 30, 'fewer players: taller rows and bigger text, never above 30');
-  const t = liveBoxTemplate('women', 12, 12); assert.ok(t.elements.length > 400 && t.elements.some(e => e.id === 'h11.pm') && t.elements.some(e => e.id === 'aT.val') && LB_COLS.length === 19);
+  const t = liveBoxTemplate('women', 12, 12); assert.ok(t.elements.length > 400 && t.elements.some(e => e.id === 'h11.pm') && t.elements.some(e => e.id === 'aT.val') && LB_COLS.length === 20 && LB_COLS[0].k === 'k5');
   assert.ok(t.panel.box[2] < 1400, 'ends clear of the score bug zone');
 });
 
@@ -206,7 +206,7 @@ test('Statisztika: the quarter-by-quarter scores are a conventional line score i
   const t = liveBoxTemplate('women', 12, 12); for (const id of ['lsh0', 'lsa3', 'lshT', 'lsp5', 'lsh.name']) assert.ok(t.elements.some(e => e.id === id), id);
   const ot = bindLiveBox(store, 'women', { ...game, quarters: { home: [...game.quarters.home, 7], away: [...game.quarters.away, 5] } }, {});
   assert.equal(ot.lsp4.text, 'H'); assert.equal(ot.lsh4.text, '7'); assert.equal(ot.lsp5.visible, false);
-  const L4 = liveBoxLineLayout(4), L5 = liveBoxLineLayout(5); assert.ok(L5.x0 < L4.x0 && Math.abs((L4.x0 + (LS.nameW + 4 * LS.colW + LS.totW) / 2) - (L5.x0 + (LS.nameW + 5 * LS.colW + LS.totW) / 2)) < 1e-6, 'the table stays centred');
+  const L4 = liveBoxLineLayout(4, 200), L5 = liveBoxLineLayout(5, 200); assert.ok(L5.x0 < L4.x0 && Math.abs((L4.x0 + L4.W / 2) - (L5.x0 + L5.W / 2)) < 1e-6, 'the table stays centred between the two logos');
   const noQ = bindLiveBox(store, 'women', { ...game, quarters: { home: [], away: [] } }, {});
   assert.equal(noQ.title, undefined, 'no quarters in the feed: STATISZTIKA stays'); assert.equal(noQ.lshT.visible, false);
 });
@@ -225,4 +225,19 @@ test('Statisztika: starter dots, club logos in the line score, Tippmix instead o
   assert.equal(v.pbp.src, 'partner/tippmix'); assert.ok(v['lsh.logo'] && v['lsa.logo'], 'both line-score rows carry the club logo');
   const noQ = bindLiveBox(store, 'women', { ...game, quarters: { home: [], away: [] } }, {});
   assert.equal(noQ['lsh.logo'].visible, false);
+});
+
+test('Statisztika round 3 (owner 2026-12-18): total right behind the longest name in gold, logos 40 px 75 px from the edges, crests never touch, K5 column before #', async () => {
+  const { liveBoxTemplate, liveBoxLogos, liveBoxNameCol, liveBoxLineLayout, lgTextWidth, LNS, LB, LB_COLS, liveBoxSize, LNS_GOLD } = await import('../graphics/js/templates.js');
+  const t = liveBoxTemplate('women', 12, 12), el = id => t.elements.find(e => e.id === id), w = liveBoxSize(12, 12).w, g = liveBoxLogos(w);
+  assert.equal(g.mark[2], 40); assert.equal(g.mark[3], 40); assert.equal(g.tip[3], 40);
+  assert.equal(g.mark[0] - 20, LB.x + 75, 'the Hunbasket mark starts 75 px from the left edge'); assert.equal(g.tip[0] + g.tip[2] / 2, LB.x + w - 75, 'Tippmix ends 75 px from the right edge');
+  assert.equal(g.cy, LB.y + (LNS.rows[1] + LNS.rows[2]) / 2, 'on the middle line of the two team rows');
+  const h = el('lsh.logo').box, a = el('lsa.logo').box; assert.ok(a[1] - a[3] / 2 - (h[1] + h[3] / 2) >= 10, 'the two crests keep a gap');
+  assert.equal(el('lshT').color, LNS_GOLD); assert.equal(el('lsaT').color, LNS_GOLD); assert.notEqual(el('lsh0').color, LNS_GOLD, 'the period scores keep the normal colour');
+  assert.equal(el('h.team').size, 27, 'the team name above the stats is the old, smaller one'); assert.ok(!t.elements.some(e => e.id === 'h.logo' || e.id === 'a.logo'), 'no crest above the stats');
+  assert.equal(LB_COLS[0].k, 'k5'); assert.equal(LB_COLS[1].k, 'num'); assert.ok(el('h0.dot').box[0] < el('h0.num').x, 'the dot is before the number'); assert.equal(el('h.hd.k5').defaultText, 'K5');
+  const col = liveBoxNameCol(['DVTK HUNTHERM', 'VASAS AKADÉMIA'], 4, w), L = liveBoxLineLayout(4, col, w);
+  assert.ok(col >= lgTextWidth('DVTK HUNTHERM', 36) && col < 240, 'the name column fits the longest name, no more'); assert.ok(L.tot - LNS.totW / 2 - (L.name + col) <= LNS.totGap + 1, 'the total sits right behind the name');
+  assert.ok(L.x0 >= g.freeL && L.x0 + L.W <= g.freeR + 1, 'the line score stays between the logos');
 });
