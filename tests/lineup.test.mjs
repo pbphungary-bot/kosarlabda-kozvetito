@@ -165,7 +165,7 @@ test('Élő statisztika (box score): on-court players first and white, the rest 
   const v = bindLiveBox(store, 'women', game, {});
   assert.equal(v['h0.pt'].color, LB_COLORS.on); assert.equal(v[`h${h.length - 1}.pt`].color, LB_COLORS.off, 'the others are blue');
   assert.equal(v['hT.pt'].text, String(game.score.home), 'the totals row carries the team points');
-  assert.match(v['h0.fg'].text, /^\d+\/\d+$/); assert.match(v['h0.pm'].text, /^-?\d+$/);
+  assert.match(v['h0.fg'].text, /^\d+\/\d+$/); assert.match(v['h0.pm'].text, /^[+-]?\d+$/);
   assert.equal(boxName(store, 'women', null, { name: 'ZSEBE-WENINGER Viktória', code: 'x' }), 'Zsebe-Weninger V.');
   const small = liveBoxSize(10, 10), big = liveBoxSize(14, 14);
   assert.equal(big.h, 1040); assert.equal(small.h, 1040); assert.equal(liveBoxSize(8, 12).h, 1040, 'the panel is always the same height, whatever the number of players (owner 2026-12-12)'); assert.ok(big.row < small.row && big.fs <= small.fs && small.fs <= 30, 'fewer players: taller rows and bigger text, never above 30');
@@ -244,6 +244,6 @@ test('Statisztika rounds 3 and 4 (owner 2026-12-18): total right behind the long
   assert.equal(el('h.team').size, 27, 'the team name above the stats is the old, smaller one'); assert.ok(!t.elements.some(e => e.id === 'h.logo' || e.id === 'a.logo'), 'no crest above the stats');
   assert.equal(LB_COLS[0].k, 'k5'); assert.equal(LB_COLS[1].k, 'num'); assert.ok(el('h0.dot').box[0] < el('h0.num').x, 'the dot is before the number'); assert.equal(el('h.hd.k5').defaultText, 'K5');
   assert.ok(col >= lgTextWidth('VBW CEKK CEGLÉD', 36), 'the name column fits the longest name'); assert.ok(L.tot - LNS.totW / 2 - (L.name + col) <= LNS.totGap + 1, 'the total sits right behind the name');
-  for (const [side, tag] of [['home', 'h'], ['away', 'a']]) boxPlayers(game, side).forEach((p, r) => { const c = v[`${tag}${r}.pm`].color; if (p.pm > 0) assert.equal(c, LB_PM.plus); else if (p.pm < 0) assert.equal(c, LB_PM.minus); });
+  for (const [side, tag] of [['home', 'h'], ['away', 'a']]) boxPlayers(game, side).forEach((p, r) => { const c = v[`${tag}${r}.pm`].color; if (p.pm > 0) { assert.equal(c, LB_PM.plus); assert.equal(v[`${tag}${r}.pm`].text, `+${p.pm}`, 'a plus sign before the green numbers'); } else if (p.pm < 0) assert.equal(c, LB_PM.minus); });
   assert.ok(boxPlayers(game, 'home').some(p => p.pm > 0) && boxPlayers(game, 'away').some(p => p.pm < 0), 'the fixture has both signs');
 });

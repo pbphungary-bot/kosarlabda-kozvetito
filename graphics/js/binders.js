@@ -1003,7 +1003,7 @@ export function bindLiveBox(store, lg, game, sel = {}) {
       F('num', p.number); F('name', boxName(store, lg, teamId, p)); F('pt', s.pts); F('fg', ma(s.fg2m + s.fg3m, s.fg2a + s.fg3a)); F('p2', ma(s.fg2m, s.fg2a)); F('p3', ma(s.fg3m, s.fg3a)); F('p1', ma(s.ftm, s.fta));
       F('dreb', s.dreb); F('oreb', s.oreb); F('reb', s.oreb + s.dreb); F('stl', s.stl); F('tov', s.tov); F('ast', s.ast); F('pf', s.pf); F('fouled', s.fouled); F('blk', s.blk);
       v[`${tag}${r}.dot`] = p.starter ? { fill: c, source: 'Kezdő játékos (a hírcsatornából)' } : { visible: false };
-      F('min', p.seconds === null || p.seconds === undefined ? '–' : mmss(p.seconds)); F('val', p.eff); F('pm', p.pm);
+      F('min', p.seconds === null || p.seconds === undefined ? '–' : mmss(p.seconds)); F('val', p.eff); F('pm', p.pm > 0 ? `+${p.pm}` : p.pm); // +/-: a plus sign before the positive numbers (owner 2026-12-18)
       if (p.pm > 0) v[`${tag}${r}.pm`].color = LB_PM.plus; else if (p.pm < 0) v[`${tag}${r}.pm`].color = LB_PM.minus;
     });
     const T = t.team, W = (k, text) => { v[`${tag}T.${k}`] = { text: String(text), color: cOn, source: `${src} – csapat összesen` }; };
