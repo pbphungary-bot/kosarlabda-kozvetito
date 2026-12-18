@@ -227,17 +227,23 @@ test('Statisztika: starter dots, club logos in the line score, Tippmix instead o
   assert.equal(noQ['lsh.logo'].visible, false);
 });
 
-test('Statisztika round 3 (owner 2026-12-18): total right behind the longest name in gold, logos 40 px 75 px from the edges, crests never touch, K5 column before #', async () => {
-  const { liveBoxTemplate, liveBoxLogos, liveBoxNameCol, liveBoxLineLayout, lgTextWidth, LNS, LB, LB_COLS, liveBoxSize, LNS_GOLD } = await import('../graphics/js/templates.js');
-  const t = liveBoxTemplate('women', 12, 12), el = id => t.elements.find(e => e.id === id), w = liveBoxSize(12, 12).w, g = liveBoxLogos(w);
+test('Statisztika rounds 3 and 4 (owner 2026-12-18): total right behind the longest name in gold, logos 40 px and 75 px from the ends of the score block, crests never touch, K5 column, +/- in green and red', async () => {
+  const { bindLiveBox, boxPlayers } = await import('../graphics/js/binders.js');
+  const { liveBoxTemplate, liveBoxLogos, liveBoxNameCol, liveBoxLineLayout, lgTextWidth, LNS, LB, LB_COLS, liveBoxSize, LNS_GOLD, LB_PM } = await import('../graphics/js/templates.js');
+  const t = liveBoxTemplate('women', 12, 12), el = id => t.elements.find(e => e.id === id), w = liveBoxSize(12, 12).w;
+  const store = await loadStore(), game = parseGame(decodeFeed(raw), 'whun_135563'), v = bindLiveBox(store, 'women', game, {});
+  const names = ['ETO BASKET', 'VBW CEKK CEGLÉD'], col = liveBoxNameCol(names, 4, w), L = liveBoxLineLayout(4, col, w), g = liveBoxLogos(w, L.W);
+  assert.deepEqual(v.mark.geom.box, g.mark); assert.deepEqual(v.pbp.geom.box, g.tip);
   assert.equal(g.mark[2], 40); assert.equal(g.mark[3], 40); assert.equal(g.tip[3], 40);
-  assert.equal(g.mark[0] - 20, LB.x + 75, 'the Hunbasket mark starts 75 px from the left edge'); assert.equal(g.tip[0] + g.tip[2] / 2, LB.x + w - 75, 'Tippmix ends 75 px from the right edge');
+  assert.equal(L.x0 - (g.mark[0] + 20), 75, 'the Hunbasket mark is 75 px left of the score block'); assert.equal(g.tip[0] - g.tip[2] / 2 - (L.x0 + L.W), 75, 'Tippmix is 75 px right of the score block');
+  assert.ok(g.mark[0] - 20 > LB.x + 30 && g.tip[0] + g.tip[2] / 2 < LB.x + w - 30, 'both logos stay clear of the outline');
   assert.equal(g.cy, LB.y + (LNS.rows[1] + LNS.rows[2]) / 2, 'on the middle line of the two team rows');
+  assert.ok(LNS.rows[0] - 8 > 7 + 6, 'the period header row clears the red outline (7 px inner edge)');
   const h = el('lsh.logo').box, a = el('lsa.logo').box; assert.ok(a[1] - a[3] / 2 - (h[1] + h[3] / 2) >= 10, 'the two crests keep a gap');
   assert.equal(el('lshT').color, LNS_GOLD); assert.equal(el('lsaT').color, LNS_GOLD); assert.notEqual(el('lsh0').color, LNS_GOLD, 'the period scores keep the normal colour');
   assert.equal(el('h.team').size, 27, 'the team name above the stats is the old, smaller one'); assert.ok(!t.elements.some(e => e.id === 'h.logo' || e.id === 'a.logo'), 'no crest above the stats');
   assert.equal(LB_COLS[0].k, 'k5'); assert.equal(LB_COLS[1].k, 'num'); assert.ok(el('h0.dot').box[0] < el('h0.num').x, 'the dot is before the number'); assert.equal(el('h.hd.k5').defaultText, 'K5');
-  const col = liveBoxNameCol(['DVTK HUNTHERM', 'VASAS AKADÉMIA'], 4, w), L = liveBoxLineLayout(4, col, w);
-  assert.ok(col >= lgTextWidth('DVTK HUNTHERM', 36) && col < 240, 'the name column fits the longest name, no more'); assert.ok(L.tot - LNS.totW / 2 - (L.name + col) <= LNS.totGap + 1, 'the total sits right behind the name');
-  assert.ok(L.x0 >= g.freeL && L.x0 + L.W <= g.freeR + 1, 'the line score stays between the logos');
+  assert.ok(col >= lgTextWidth('VBW CEKK CEGLÉD', 36), 'the name column fits the longest name'); assert.ok(L.tot - LNS.totW / 2 - (L.name + col) <= LNS.totGap + 1, 'the total sits right behind the name');
+  for (const [side, tag] of [['home', 'h'], ['away', 'a']]) boxPlayers(game, side).forEach((p, r) => { const c = v[`${tag}${r}.pm`].color; if (p.pm > 0) assert.equal(c, LB_PM.plus); else if (p.pm < 0) assert.equal(c, LB_PM.minus); });
+  assert.ok(boxPlayers(game, 'home').some(p => p.pm > 0) && boxPlayers(game, 'away').some(p => p.pm < 0), 'the fixture has both signs');
 });

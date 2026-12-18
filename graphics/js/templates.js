@@ -1008,7 +1008,7 @@ export const liveScoreTemplate = (league, opts) => liveScoreTpl(`livescore-${lea
 // Owner 2026-12-11: our own version of the broadcast's full box score (both teams on one screen), from the netcasting data, in the court-frame style of the package.
 // Columns as in the broadcast's table (+ FG, owner): # · Játékos · PT · FG · 2P · 3P · 1P · VL (def. reb) · TL (off. reb) · ÖL (reb) · SZ (steals) · EL (turnovers) · AS · F · KF (fouls drawn) · BL (blocks) · PE (time) · VAL · +/-.
 // White = on the floor now, blue = everybody else (owner). One text element per cell (about 19 × (rows + total) per team), so the template depends on the number of rows.
-export const LB = { x: 40, y: 20, pad: 22, title: 104, teamHead: 36, colHead: 30, tot: 32, gap: 12, H: 1040, maxFs: 30 }; // H: the panel is ALWAYS this tall (owner 2026-12-12: about 1040 px whatever the number of players); the rows share what is left
+export const LB = { x: 40, y: 20, pad: 22, title: 108, teamHead: 34, colHead: 30, tot: 32, gap: 12, H: 1040, maxFs: 30 }; // H: the panel is ALWAYS this tall (owner 2026-12-12: about 1040 px whatever the number of players); the rows share what is left
 export const LB_COLS = [
   { k: 'k5', label: 'K5', w: 34 }, { k: 'num', label: '#', w: 44 }, { k: 'name', label: 'Játékos', w: 200, left: true }, { k: 'pt', label: 'PT', w: 52 }, { k: 'fg', label: 'FG', w: 80 }, { k: 'p2', label: '2P', w: 70 }, { k: 'p3', label: '3P', w: 70 }, { k: 'p1', label: '1P', w: 70 },
   { k: 'dreb', label: 'VL', w: 44 }, { k: 'oreb', label: 'TL', w: 44 }, { k: 'reb', label: 'ÖL', w: 44 }, { k: 'stl', label: 'SZ', w: 44 }, { k: 'tov', label: 'EL', w: 44 }, { k: 'ast', label: 'AS', w: 44 },
@@ -1030,25 +1030,26 @@ export function lgTextWidth(text, size, tracking = 15) {
 }
 /**
  * The line score at the top of the Statisztika (owner 2026-12-18): per team row a club crest + the team name (36 px) with the total RIGHT behind the longest name (gold) and the points of the
- * periods after it; the crests keep a clear gap (they never touch). Rows are MIDDLE lines measured from the panel's top edge (`LB.y`). The block is centred between the Hunbasket mark (left)
- * and the Tippmix logo (right), both 40 px high and 75 px from the panel's edges, on the middle line of the two team rows.
+ * periods after it; the crests keep a clear gap (they never touch). Rows are MIDDLE lines measured from the panel's top edge (`LB.y`); the period header row clears the red outline (round 4).
+ * The block is centred on the panel; the Hunbasket mark (left) and the Tippmix logo (right) are 40 px high and `LNS.edge` (75) px away from the ENDS OF THE SCORE BLOCK (round 4: not from the panel's edges), on the middle line of the two team rows.
  */
-export const LNS = { colW: 62, totW: 70, totGap: 14, maxP: 6, rows: [14, 50, 102], sizes: [21, 36, 36], totSize: 36, logo: 40, nameGap: 12, nameCap: 330, edge: 75, logoH: 40, tipW: 198, freeGap: 24 };
+export const LNS = { colW: 62, totW: 70, totGap: 14, maxP: 6, rows: [25, 58, 108], sizes: [21, 36, 36], totSize: 36, logo: 40, nameGap: 12, edge: 75, logoH: 40, tipW: 198, margin: 30 };
 export const LNS_GOLD = '#ffc929'; // the overall score (like the gold numbers of the other graphics)
-/** The two logos of the title: the Hunbasket mark at the left, Tippmix at the right, `LNS.edge` px from the panel's edges, 40 px high, on the middle line of the team rows. */
-export function liveBoxLogos(w) {
-  const cy = LB.y + (LNS.rows[1] + LNS.rows[2]) / 2, L = LB.x + LNS.edge, R = LB.x + w - LNS.edge;
-  return { cy, mark: [L + LNS.logoH / 2, cy, LNS.logoH, LNS.logoH], tip: [R - LNS.tipW / 2, cy, LNS.tipW, LNS.logoH], freeL: L + LNS.logoH + LNS.freeGap, freeR: R - LNS.tipW - LNS.freeGap };
+export const LB_PM = { plus: '#1fbf1b', minus: '#ec4036' }; // the +/- column: pluses green, minuses red (the project's win / loss colours)
+/** The two logos of the title around a centred block `span` px wide (the line score, or the STATISZTIKA word): 75 px from its ends, 40 px high, on the middle line of the team rows. */
+export function liveBoxLogos(w, span) {
+  const cx = LB.x + w / 2, cy = LB.y + (LNS.rows[1] + LNS.rows[2]) / 2;
+  return { cy, mark: [cx - span / 2 - LNS.edge - LNS.logoH / 2, cy, LNS.logoH, LNS.logoH], tip: [cx + span / 2 + LNS.edge + LNS.tipW / 2, cy, LNS.tipW, LNS.logoH] };
 }
-/** x positions of the line score for `n` periods and a name column `nameCol` px wide, centred in the free space between the two logos. */
+/** x positions of the line score for `n` periods and a name column `nameCol` px wide, centred on the panel. */
 export function liveBoxLineLayout(n, nameCol = 220, w = liveBoxSize(0, 0).w) {
-  const g = liveBoxLogos(w), W = LNS.logo + LNS.nameGap + nameCol + LNS.totGap + LNS.totW + n * LNS.colW, x0 = (g.freeL + g.freeR) / 2 - W / 2, nameX = x0 + LNS.logo + LNS.nameGap, tot = nameX + nameCol + LNS.totGap + LNS.totW / 2;
+  const W = LNS.logo + LNS.nameGap + nameCol + LNS.totGap + LNS.totW + n * LNS.colW, x0 = LB.x + w / 2 - W / 2, nameX = x0 + LNS.logo + LNS.nameGap, tot = nameX + nameCol + LNS.totGap + LNS.totW / 2;
   return { x0, logo: x0 + LNS.logo / 2, name: nameX, nameCol, tot, cols: Array.from({ length: n }, (_, i) => tot + LNS.totW / 2 + LNS.colW * (i + 0.5)), W };
 }
-/** The name column for these two names: the longest one as drawn at its size, at most what fits between the logos for `n` periods. */
+/** The name column for these names: the longest one as drawn at its size, at most what leaves room for the two logos (and the margin to the outline) for `n` periods. */
 export function liveBoxNameCol(names, n, w = liveBoxSize(0, 0).w) {
-  const g = liveBoxLogos(w), room = g.freeR - g.freeL - (LNS.logo + LNS.nameGap + LNS.totGap + LNS.totW + n * LNS.colW), want = Math.max(...names.map(t => lgTextWidth(t, LNS.sizes[1])), 40);
-  return Math.floor(Math.min(want, room, LNS.nameCap + 200)) + 2;
+  const room = w - 2 * (LNS.margin + LNS.edge + LNS.tipW) - (LNS.logo + LNS.nameGap + LNS.totGap + LNS.totW + n * LNS.colW), want = Math.max(...names.map(t => lgTextWidth(t, LNS.sizes[1])), 40);
+  return Math.floor(Math.max(40, Math.min(want, room))) + 2;
 }
 function lineScoreEls(top, txt, C, SH) {
   const L = liveBoxLineLayout(4), els = [], rowY = (r, size) => top + LNS.rows[r] + 0.3715 * size, base = { group: 'Fejléc', defaultText: '', fixed: true };
@@ -1066,9 +1067,9 @@ function liveBoxTpl(id, league, nHome = 12, nAway = 12, opts = {}) {
   const { w, h, row, fs } = liveBoxSize(nHome, nAway), { x, y } = LB, op = 0.9882, C = LB_COLORS, SH = opts?.shadow || '#000000';
   const txt = (size, extra) => ({ type: 'text', size, tracking: 15, color: C.on, opacity: op, adjust: true, outline: ol(2.5, SH, 1), align: 'center', ...extra });
   const els = [panelFrame(league, x, y, w, h),
-    { id: 'mark', type: 'image', label: 'Hunbasket jel', group: 'Fejléc', box: liveBoxLogos(w).mark, fit: 'contain', opacity: op, fixedSrc: true },
-    txt(86, { id: 'title', label: 'Cím', group: 'Fejléc', x: x + w / 2, y: y + LB.pad + LB.title / 2 + 0.3715 * 86, defaultText: 'STATISZTIKA', fixed: true, outline: ol(3.5, SH, 1) }),
-    { id: 'pbp', type: 'image', label: 'Tippmix logó', group: 'Fejléc', box: liveBoxLogos(w).tip, fit: 'contain', opacity: op, fixedSrc: true },
+    { id: 'mark', type: 'image', label: 'Hunbasket jel', group: 'Fejléc', box: liveBoxLogos(w, lgTextWidth('STATISZTIKA', 86)).mark, fit: 'contain', opacity: op, fixedSrc: true },
+    txt(86, { id: 'title', label: 'Cím', group: 'Fejléc', x: x + w / 2, y: y + (LNS.rows[1] + LNS.rows[2]) / 2 + 0.3715 * 86, defaultText: 'STATISZTIKA', fixed: true, outline: ol(3.5, SH, 1) }),
+    { id: 'pbp', type: 'image', label: 'Tippmix logó', group: 'Fejléc', box: liveBoxLogos(w, lgTextWidth('STATISZTIKA', 86)).tip, fit: 'contain', opacity: op, fixedSrc: true },
     // the quarter-by-quarter scores in the place of the STATISZTIKA line, as a conventional line score (owner 2026-12-12): a header row 1 2 3 4 (H = overtime), then one row per team: name, the total, the points of each period; the binder fills it and sets the x positions for the real number of periods
     ...lineScoreEls(y, txt, C, SH)];
   const colX = []; { let cx = x + LB.pad; for (const c of LB_COLS) { colX.push(cx); cx += c.w; } }
