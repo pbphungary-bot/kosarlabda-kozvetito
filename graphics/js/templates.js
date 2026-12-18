@@ -1008,7 +1008,7 @@ export const liveScoreTemplate = (league, opts) => liveScoreTpl(`livescore-${lea
 // Owner 2026-12-11: our own version of the broadcast's full box score (both teams on one screen), from the netcasting data, in the court-frame style of the package.
 // Columns as in the broadcast's table (+ FG, owner): # · Játékos · PT · FG · 2P · 3P · 1P · VL (def. reb) · TL (off. reb) · ÖL (reb) · SZ (steals) · EL (turnovers) · AS · F · KF (fouls drawn) · BL (blocks) · PE (time) · VAL · +/-.
 // White = on the floor now, blue = everybody else (owner). One text element per cell (about 19 × (rows + total) per team), so the template depends on the number of rows.
-export const LB = { x: 40, y: 20, pad: 22, title: 124, teamHead: 46, colHead: 30, tot: 32, gap: 12, H: 1040, maxFs: 30 }; // H: the panel is ALWAYS this tall (owner 2026-12-12: about 1040 px whatever the number of players); the rows share what is left
+export const LB = { x: 40, y: 20, pad: 22, title: 88, teamHead: 46, colHead: 30, tot: 32, gap: 12, H: 1040, maxFs: 30 }; // H: the panel is ALWAYS this tall (owner 2026-12-12: about 1040 px whatever the number of players); the rows share what is left
 export const LB_COLS = [
   { k: 'num', label: '#', w: 44 }, { k: 'name', label: 'Játékos', w: 200, left: true }, { k: 'pt', label: 'PT', w: 52 }, { k: 'fg', label: 'FG', w: 80 }, { k: 'p2', label: '2P', w: 70 }, { k: 'p3', label: '3P', w: 70 }, { k: 'p1', label: '1P', w: 70 },
   { k: 'dreb', label: 'VL', w: 44 }, { k: 'oreb', label: 'TL', w: 44 }, { k: 'reb', label: 'ÖL', w: 44 }, { k: 'stl', label: 'SZ', w: 44 }, { k: 'tov', label: 'EL', w: 44 }, { k: 'ast', label: 'AS', w: 44 },
@@ -1023,8 +1023,8 @@ export function liveBoxSize(nHome, nAway) {
   return { w, h: LB.H, row, fs: Math.round(Math.min(LB.maxFs, row * 0.78) * 10) / 10 };
 }
 /** The line score in the title band (owner 2026-12-12): three rows (header, home, away) in the band's 84 px; columns = team name, up to LNS.maxP periods, the total. */
-// owner 2026-12-18: each team row of the line score is the club logo + the team name at the SAME size as the team name above the stats (36 px, logo 36 px), so the band is taller (124 px) and the name column wider
-export const LNS = { nameW: 440, colW: 62, totW: 84, maxP: 6, rows: [14, 60, 104], sizes: [21, 36, 36], totSize: 36, logo: 36, nameGap: 12 };
+// owner 2026-12-18: each team row of the line score is the club logo + the team name at the SAME size as the team name above the stats (36 px, logo 36 px), so the name column is wider; round 2 (owner 2026-12-18): logos 40 px high, centred on the row's middle line, and the block starts almost at the panel's edge (rows are MIDDLE lines measured from the panel's top edge `LB.y`, not from the title band), so the title band stays 88 px and the player rows are not shrunk
+export const LNS = { nameW: 440, colW: 62, totW: 84, maxP: 6, rows: [16, 47, 90], sizes: [21, 36, 36], totSize: 36, logo: 40, nameGap: 12 };
 export function liveBoxLineLayout(n, cx = LB.x + liveBoxSize(0, 0).w / 2) {
   const W = LNS.nameW + n * LNS.colW + LNS.totW, x0 = cx - W / 2;
   return { x0, name: x0, tot: x0 + LNS.nameW + LNS.totW / 2, cols: Array.from({ length: n }, (_, i) => x0 + LNS.nameW + LNS.totW + LNS.colW * (i + 0.5)) }; // name | total | the periods (owner 2026-12-12: the score right behind the team name)
@@ -1049,7 +1049,7 @@ function liveBoxTpl(id, league, nHome = 12, nAway = 12, opts = {}) {
     txt(86, { id: 'title', label: 'Cím', group: 'Fejléc', x: x + w / 2, y: y + LB.pad + LB.title / 2 + 0.3715 * 86, defaultText: 'STATISZTIKA', fixed: true, outline: ol(3.5, SH, 1) }),
     { id: 'pbp', type: 'image', label: 'Tippmix logó', group: 'Fejléc', box: [x + w / 2 + 173 + 62, y + LB.pad + LB.title / 2, 160, 32], fit: 'contain', opacity: op, fixedSrc: true },
     // the quarter-by-quarter scores in the place of the STATISZTIKA line, as a conventional line score (owner 2026-12-12): a header row 1 2 3 4 (H = overtime), then one row per team: name, the total, the points of each period; the binder fills it and sets the x positions for the real number of periods
-    ...lineScoreEls(x + w / 2, y + LB.pad, txt, C, SH)];
+    ...lineScoreEls(x + w / 2, y, txt, C, SH)];
   const colX = []; { let cx = x + LB.pad; for (const c of LB_COLS) { colX.push(cx); cx += c.w; } }
   let cy = y + LB.pad + LB.title;
   for (const [side, tag, n, g0] of [['home', 'h', nHome, 'Hazai'], ['away', 'a', nAway, 'Vendég']]) {

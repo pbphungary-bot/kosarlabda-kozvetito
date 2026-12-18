@@ -989,7 +989,7 @@ export function bindLiveBox(store, lg, game, sel = {}) {
       else { hide(`lsp${i}`); hide(`lsh${i}`); hide(`lsa${i}`); }
     }
     v.mark.geom = { box: [X + LB.pad + 40, cyT, 64, 64] }; v.pbp.geom = { box: [X + W - LB.pad - 90, cyT, 160, 32] };
-    for (const [key, side] of [['h', 'home'], ['a', 'away']]) { const t = game.teams[side], id = clubIdStrict(lg, t.short) || clubIdStrict(lg, t.name) || null; v[`ls${key}.logo`] = id ? { ...logo(lg, id), geom: { box: [L.name + LNS.logo / 2, LB.y + LB.pad + LNS.rows[key === 'h' ? 1 : 2], LNS.logo, LNS.logo] } } : { src: '', visible: false }; }
+    for (const [key, side] of [['h', 'home'], ['a', 'away']]) { const t = game.teams[side], id = clubIdStrict(lg, t.short) || clubIdStrict(lg, t.name) || null; v[`ls${key}.logo`] = id ? { ...logo(lg, id), geom: { box: [L.name + LNS.logo / 2, LB.y + LNS.rows[key === 'h' ? 1 : 2], LNS.logo, LNS.logo] } } : { src: '', visible: false }; }
   } else { for (const id of ['lsp.name', 'lspT', 'lsh.name', 'lsa.name', 'lsh.logo', 'lsa.logo', 'lshT', 'lsaT', ...Array.from({ length: LNS.maxP }, (_, i) => [`lsp${i}`, `lsh${i}`, `lsa${i}`]).flat()]) hide(id); }
   const ma = (m, a) => `${m}/${a}`, cOn = normHex(sel.boxOn) || LB_COLORS.on, cOff = normHex(sel.boxOff) || LB_COLORS.off; // the owner's two colours (default white / light blue)
   for (const [side, tag] of [['home', 'h'], ['away', 'a']]) {
