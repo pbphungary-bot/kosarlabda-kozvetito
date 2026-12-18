@@ -9,7 +9,7 @@ import { render, loadFonts, measure, logoOutlines } from './engine.js';
 import { createPanels } from './panels.js';
 import { PACKAGE_ITEMS, fileNameFor, zipName, readmeText, buildZip } from './package.js';
 import {
-  bindComparison, bindPlayerCompare, bindPlayerSpecial, pageSeasons, playerIdFor, gameCount, bindRoster, rosterPlayers, isForeign, bindForm, bindH2H, bindTiebreak, applyTiebreakDims, tbDims, TB_DIM_LIMITS, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
+  bindComparison, bindPlayerCompare, bindPlayerSpecial, pageSeasons, playerIdFor, gameCount, bindRoster, rosterPlayers, isForeign, bindForm, bindH2H, bindTiebreak, bindCupDraw, applyTiebreakDims, tbDims, TB_DIM_LIMITS, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
   , PHOTO_OUTLINE_MAX, photoOutlineSize
 } from './binders.js';
 import { decodeFeed, parseGame, gameCode, feedUrl, feedProblem, applyOfficialNames, needsOfficialNames } from './live.js';
@@ -498,7 +498,7 @@ const MATCH_TYPES = ['intro', 'comparison', 'playercompare', 'nextmatch', 'formp
 function renderPickBar() {
   const t = tpl(), s = sel(), lg = state.league, bar = $('pickBar');
   if (!bar) return;
-  const isRef = t.type === 'referees', usesMatch = MATCH_TYPES.includes(t.type), usesTeam = !usesMatch && !isLiveType(t.type) && t.type !== 'extra' && t.type !== 'tiebreak';
+  const isRef = t.type === 'referees', usesMatch = MATCH_TYPES.includes(t.type), usesTeam = !usesMatch && !isLiveType(t.type) && t.type !== 'extra' && t.type !== 'tiebreak' && t.type !== 'cupdraw';
   const showPast = !!s.showPast;
   const hasRefs = m => !!store.matchStaff(lg, m)?.referees?.length;
   let games = showPast ? store.league(lg).fixtures : store.upcoming(lg);
@@ -629,6 +629,14 @@ function renderSelection(extra = {}) {
       $('tbLookReset').onclick = () => { s.tb.look = {}; renderSelection(); update(true); saveState(); }; }
 $('tbList').onchange = e => { const id = e.target.dataset.id; if (!id) return; set(e.target.checked ? [...ids, id] : ids.filter(x => x !== id)); };
     $('tbGroups').onclick = e => { const g = e.target.dataset.g; if (g !== undefined) set(groups[+g]); };
+  } else if (t.type === 'cupdraw') {
+    $('selectTitle').textContent = '2. Magyar Kupa – kör';
+    const rounds = (store.league(lg).kupa?.rounds || []).filter(r => (r.ties || []).length), cur = rounds.find(r => r.key === s.cd?.round)?.key || rounds[0]?.key;
+    box.innerHTML = rounds.length
+      ? `<div class="row2"><label>Kör <select id="cdRound">${rounds.map(r => `<option value="${esc(r.key)}" ${r.key === cur ? 'selected' : ''}>${esc(r.name)} (${r.ties.length} párosítás)</option>`).join('')}</select></label></div>
+        <small class="hint">A párosításokat a kézzel vezetett <code>data/magyar_kupa_${lg === 'men' ? 'men' : 'women'}.json</code> adja; a pontos nap, idő és eredmény ide kerül be, ha megvan (addig a kör időszaka látszik). Az első helyen álló csapat a pályaválasztó (az alapszakasz 11 forduló utáni jobb helyezettje).</small>`
+      : '<div class="notice">Ehhez a bajnoksághoz még nincs Magyar Kupa sorsolás.</div>';
+    if ($('cdRound')) $('cdRound').onchange = e => { (s.cd ||= {}).round = e.target.value; update(true); saveState(); };
   } else if (t.type === 'extra') {
     $('selectTitle').textContent = '2. Képek és keretek';
     box.innerHTML = extraPanelHtml(s);
@@ -869,6 +877,10 @@ function autoValues() {
       info.notices.push({ text: `Élő adat – ${g.teams.home.short} ${g.score.home}–${g.score.away} ${g.teams.away.short}, frissítve: ${live.fetchedAt}. A hírcsatorna kb. 5 másodpercenként frissül; a „Betöltés” gomb vagy az automatikus frissítés hozza az újat.` });
       if (v.photo && v.photo.src === 'photo/none') info.notices.push({ text: 'Ehhez a játékoshoz nincs letöltött hivatalos fotó: a Hunbasket szürke helyőrzője jelenik meg.' });
     }
+  } else if (t.type === 'cupdraw') {
+    const r = bindCupDraw(store, lg, s.cd?.round); v = r.values;
+    if (!r.round) info.notices.push({ bad: true, text: 'Ehhez a bajnoksághoz még nincs Magyar Kupa sorsolás (data/magyar_kupa_*.json).' });
+    else if (r.ties.some(g => !g.date)) info.notices.push({ text: 'A pontos nap és idő még nincs megadva: a kör időszaka látszik, semmit nem találgatunk. Ha megvan, a kézzel vezetett fájlba kell beírni (vagy szólj).' });
   } else if (t.type === 'tiebreak') {
     const ids = tbIds(s); v = bindTiebreak(store, lg, ids); applyTiebreakDims(v, tpl().elements, s.tb?.dims, ids.length, lg); applyTbLook(v, s.tb?.look || {});
     const mt = miniTable(store.league(lg).fixtures, ids, id => store.standing(lg, id));
@@ -1060,6 +1072,8 @@ function fileName(values) {
   if (t.type === 'intro' || t.type === 'comparison' || t.type === 'playercompare' || t.type === 'referees' || t.type === 'nextmatch' || t.type === 'formpair' || t.type === 'h2h') {
     const m = currentMatch();
     who = m ? `${club(lg, m.homeId)?.short}-${club(lg, m.awayId)?.short}` : 'meccs';
+  } else if (t.type === 'cupdraw') {
+    who = `magyar-kupa-${s.cd?.round || 'sorsolas'}`;
   } else if (t.type === 'tiebreak') {
     who = tbIds(s).map(id => club(lg, id)?.short).join('-') || 'csapatok';
   } else if (t.type === 'liveteam' || t.type === 'liveleaders') {

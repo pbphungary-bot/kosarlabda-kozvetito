@@ -60,6 +60,7 @@ async function hermetic(c) {
     const file = path.join(ROOT, DATA_DIR, new globalThis.URL(r.request().url()).pathname.split('/').pop());
     return r.fulfill({ contentType: 'application/json', body: readFileSync(file) });
   });
+  await c.route(/\/data\/magyar_kupa_[a-z]+\.json/, r => r.fulfill({ contentType: 'application/json', body: '{"updated_at":null,"rounds":[]}' })); // the hand-kept Magyar Kupa draw would add upcoming cup rows to the Menetrend of the frozen data (it has its own unit tests)
   await c.route(/\/data\/cups_[a-z]+\.json/, r => r.fulfill({ contentType: 'application/json', body: '{"updated_at":null,"games":[]}' }));
   // the referee-change alert of the admin link reads the LIVE collector file (data/referee_changes.json): a real change on the day pushes the control page's layout down and broke six builder checks (2026-12-15), so every context starts with none; the alert test brings its own
   await c.route(u => u.pathname === '/referee-changes', r => r.fulfill({ contentType: 'application/json', body: '{"updated_at":null,"changes":[]}' }));
@@ -93,7 +94,7 @@ try {
     await page.waitForTimeout(400);
     const ids = await page.$$eval('#templateList button', bs => bs.map(b => b.dataset.id));
     await check(`${lg}: 20 templates offered, all of this league`, async () => {
-      assert.equal(ids.length, 21);
+      assert.equal(ids.length, 22);
       assert.ok(ids.every(id => id.endsWith('-' + lg)));
     });
     for (const id of ids) {
@@ -3320,6 +3321,22 @@ try {
     const [dl] = await Promise.all([sp.waitForEvent('download'), sp.click('#dlAll')]);
     if (!/^[A-Za-z0-9+_-]+_[A-Za-z0-9+_-]+\.txt$/.test(dl.suggestedFilename()) || /^meccs-/.test(dl.suggestedFilename())) throw new Error('file name has no matchups: ' + dl.suggestedFilename());
     await sctx.close();
+  });
+
+  await check('Magyar Kupa graphic (cupdraw): round select, the pairings from the hand-kept draw, nothing invented (owner 2026-12-18)', async () => {
+    const kctx = await hermetic(await browser.newContext({ viewport: { width: 1600, height: 1000 } }));
+    await kctx.route(/\/data\/magyar_kupa_women\.json/, r => r.fulfill({ contentType: 'application/json', body: readFileSync(path.join(ROOT, DATA_DIR, 'magyar_kupa_women.json')) }));
+    const kp = await kctx.newPage(); await kp.goto(`${URL}/graphics/index.html`); await kp.waitForSelector('#templateList button');
+    await kp.click('.league-toggle button[data-league="women"]'); await kp.waitForSelector('#templateList button[data-id="cupdraw-women"]');
+    assert.ok((await kp.textContent('#templateList button[data-id="cupdraw-women"]')).includes('Magyar Kupa'));
+    await kp.click('#templateList button[data-id="cupdraw-women"]'); await kp.waitForSelector('#cdRound');
+    assert.match(await kp.textContent('#cdRound'), /Negyeddöntő \(4 párosítás\)/);
+    const vals = await kp.evaluate(() => { const v = window.__studio.current().values; return ['r0.hname', 'r0.aname', 'r3.hname', 'r0.hseed', 'round', 'window'].map(k => v[k]?.text); });
+    assert.deepEqual(vals, ['SOPRON BASKET', 'BEAC ÚJBUDA', 'DVTK HUNTHERM', '1', 'NEGYEDDÖNTŐ', '2027.01.15-17.']);
+    assert.match(await kp.textContent('#notices'), /nincs megadva/);
+    await kp.click('.league-toggle button[data-league="men"]'); await kp.click('#templateList button[data-id="cupdraw-men"]');
+    await kp.waitForFunction(() => /nincs Magyar Kupa sorsolás/.test(document.getElementById('selection').textContent) || /nincs Magyar Kupa sorsolás/.test(document.getElementById('notices').textContent));
+    await kctx.close();
   });
 
 } finally {

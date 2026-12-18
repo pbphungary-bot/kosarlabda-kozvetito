@@ -241,6 +241,7 @@ test('Statisztika rounds 3 and 4 (owner 2026-12-18): total right behind the long
   assert.ok(LNS.rows[0] - 8 > 7 + 6, 'the period header row clears the red outline (7 px inner edge)');
   const h = el('lsh.logo').box, a = el('lsa.logo').box; assert.ok(a[1] - a[3] / 2 - (h[1] + h[3] / 2) >= 10, 'the two crests keep a gap');
   assert.equal(el('lshT').color, LNS_GOLD); assert.equal(el('lsaT').color, LNS_GOLD); assert.notEqual(el('lsh0').color, LNS_GOLD, 'the period scores keep the normal colour');
+  { const bar = el('h.bar').box, hd = el('h.hd.num'); assert.ok(hd.y - 0.3715 * hd.size - 0.743 * hd.size / 2 - (bar[1] + bar[3] / 2) >= 8, 'the thin line is clear of the column header row (owner 2026-12-18)'); }
   assert.equal(el('h.team').size, 27, 'the team name above the stats is the old, smaller one'); assert.ok(!t.elements.some(e => e.id === 'h.logo' || e.id === 'a.logo'), 'no crest above the stats');
   assert.equal(LB_COLS[0].k, 'k5'); assert.equal(LB_COLS[1].k, 'num'); assert.ok(el('h0.dot').box[0] < el('h0.num').x, 'the dot is before the number'); assert.equal(el('h.hd.k5').defaultText, 'K5');
   assert.ok(col >= lgTextWidth('VBW CEKK CEGLÉD', 36), 'the name column fits the longest name'); assert.ok(L.tot - LNS.totW / 2 - (L.name + col) <= LNS.totGap + 1, 'the total sits right behind the name');
