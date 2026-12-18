@@ -234,9 +234,9 @@ test('Statisztika rounds 3 and 4 (owner 2026-12-18): total right behind the long
   const store = await loadStore(), game = parseGame(decodeFeed(raw), 'whun_135563'), v = bindLiveBox(store, 'women', game, {});
   const names = ['ETO BASKET', 'VBW CEKK CEGLÉD'], col = liveBoxNameCol(names, 4, w), L = liveBoxLineLayout(4, col, w), g = liveBoxLogos(w, L.W);
   assert.deepEqual(v.mark.geom.box, g.mark); assert.deepEqual(v.pbp.geom.box, g.tip);
-  assert.equal(g.mark[2], 40); assert.equal(g.mark[3], 40); assert.equal(g.tip[3], 40);
-  assert.equal(L.x0 - (g.mark[0] + 20), 75, 'the Hunbasket mark is 75 px left of the score block'); assert.equal(g.tip[0] - g.tip[2] / 2 - (L.x0 + L.W), 75, 'Tippmix is 75 px right of the score block');
-  assert.ok(g.mark[0] - 20 > LB.x + 30 && g.tip[0] + g.tip[2] / 2 < LB.x + w - 30, 'both logos stay clear of the outline');
+  assert.equal(g.mark[2], LNS.hunW); assert.equal(g.mark[3], 40); assert.equal(v.mark.src, 'partner/hunbasket', 'the long Hunbasket logo'); assert.equal(g.tip[3], 40);
+  assert.equal(L.x0 - (g.mark[0] + g.mark[2] / 2), 75, 'the Hunbasket mark is 75 px left of the score block'); assert.equal(g.tip[0] - g.tip[2] / 2 - (L.x0 + L.W), 75, 'Tippmix is 75 px right of the score block');
+  assert.ok(g.mark[0] - g.mark[2] / 2 > LB.x + 30 && g.tip[0] + g.tip[2] / 2 < LB.x + w - 30, 'both logos stay clear of the outline');
   assert.equal(g.cy, LB.y + (LNS.rows[1] + LNS.rows[2]) / 2, 'on the middle line of the two team rows');
   assert.ok(LNS.rows[0] - 8 > 7 + 6, 'the period header row clears the red outline (7 px inner edge)');
   const h = el('lsh.logo').box, a = el('lsa.logo').box; assert.ok(a[1] - a[3] / 2 - (h[1] + h[3] / 2) >= 10, 'the two crests keep a gap');

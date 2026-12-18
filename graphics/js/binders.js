@@ -970,7 +970,7 @@ export function boxTeamName(lg, game, side) {
   return (teamId ? (club(lg, teamId).name || t.name) : t.name).toLocaleUpperCase('hu');
 }
 export function bindLiveBox(store, lg, game, sel = {}) {
-  const v = { mark: { src: 'partner/hunbasket-mark', source: 'Hunbasket jel (a saját fájl)' }, pbp: { src: 'partner/tippmix', source: 'Tippmix logó (a partnersávból)' } }, src = LIVE_SRC + (sel.fetchedAt ? ` – frissítve: ${sel.fetchedAt}` : '');
+  const v = { mark: { src: 'partner/hunbasket', source: 'Hunbasket logó (hosszú változat, a saját fájl)' }, pbp: { src: 'partner/tippmix', source: 'Tippmix logó (a partnersávból)' } }, src = LIVE_SRC + (sel.fetchedAt ? ` – frissítve: ${sel.fetchedAt}` : '');
   if (!game) return v;
   // the quarter-by-quarter scores take the place of the STATISZTIKA line as a conventional line score (owner 2026-12-12): header 1 2 3 4 (H = overtime) | ÖSSZ, one row per team; no quarters in the feed yet: the word stays. The two logos move out to the panel's edges to make room.
   const qh = game.quarters?.home || [], qa = game.quarters?.away || [], qsrc = `${src} – negyedek`, n = Math.min(LNS.maxP, Math.max(4, qh.length));
