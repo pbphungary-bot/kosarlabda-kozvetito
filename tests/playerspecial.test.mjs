@@ -100,6 +100,13 @@ test('player special: config keeps one N per column and knows the new sources', 
   assert.equal(psNormalize('men', { cols: 2, colSrc: ['bogus', 'seasonAll'] }).colSrc[0], 'manual');
 });
 
+test('player special (owner 2026-12-16): a column can show games X–Y in playing order', async () => {
+  const { psNormalize } = await import('../graphics/js/templates.js');
+  const c = psNormalize('men', { cols: 2, colSrc: ['range', 'last'], colFrom: [3, 0], colTo: [8, 0] });
+  assert.equal(c.colSrc[0], 'range'); assert.equal(c.colFrom[0], 3); assert.equal(c.colTo[0], 8);
+  assert.ok(c.colFrom[1] >= 1 && c.colTo[1] >= 1);
+});
+
 test('player special (owner 2026-12-11): every season of the player page can be picked by hand, regular season or all series', async () => {
   const avg = pts => Array.from({ length: 24 }, (_, i) => (i === 2 ? String(pts) : '1'));
   const page = { url: 'https://hunbasket.hu/jatekos/x2627/hun/A1/x', career: {
