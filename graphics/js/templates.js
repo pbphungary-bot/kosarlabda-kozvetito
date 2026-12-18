@@ -1076,9 +1076,9 @@ function liveBoxTpl(id, league, nHome = 12, nAway = 12, opts = {}) {
   let cy = y + LB.pad + LB.title;
   for (const [side, tag, n, g0] of [['home', 'h', nHome, 'Hazai'], ['away', 'a', nAway, 'Vendég']]) {
     const bw = w - LB.pad * 2;
-    // the team above its table (owner 2026-12-18): the NAME ONLY at 27 px (the look the line score's names had before; the crest + big name moved into the line score), a thin line under it
+    // the team above its table (owner 2026-12-18): the NAME ONLY at 27 px (the look the line score's names had before; the crest + big name moved into the line score), a thin line under it (round 4b: it sits 4 px under the name, clear of the column header row below it, so it is not read as part of the stat lines)
     const midT = cy + (LB.teamHead - 6) / 2;
-    els.push({ id: `${tag}.bar`, type: 'framed', label: `${g0} – vonal a csapat alatt`, group: g0, box: [x + LB.pad + bw / 2, cy + LB.teamHead - 2, bw, 3], fill: '#888888', sw: 0, r: 1.5, opacity: op },
+    els.push({ id: `${tag}.bar`, type: 'framed', label: `${g0} – vonal a csapat alatt`, group: g0, box: [x + LB.pad + bw / 2, cy + LB.teamHead - 6, bw, 3], fill: '#888888', sw: 0, r: 1.5, opacity: op },
       txt(27, { id: `${tag}.team`, label: `${g0} – csapatnév`, group: g0, x: x + LB.pad + 8, y: midT + 0.3715 * 27, align: 'left', maxWidth: bw - 40, minScale: 0.5 }));
     cy += LB.teamHead;
     LB_COLS.forEach((c, i) => els.push(txt(fs, { id: `${tag}.hd.${c.k}`, label: `${g0} – ${c.label}`, group: `${g0} – fejléc`, x: c.left ? colX[i] + 4 : colX[i] + c.w / 2, y: cy + LB.colHead / 2 + 0.3715 * fs, align: c.left ? 'left' : 'center', color: opts?.head || C.head, defaultText: c.label, fixed: true, outline: ol(2, SH, 1) })));
