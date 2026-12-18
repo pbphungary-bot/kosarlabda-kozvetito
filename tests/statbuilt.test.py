@@ -1,4 +1,4 @@
-"""tools/statbuilt.py: one upstream request per game every 10 s at most, the token never leaves the server, stale copy on failure."""
+"""tools/statbuilt.py: one upstream request per game every 5 s at most, the token never leaves the server, stale copy on failure."""
 import os, sys, json, io, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
 os.environ['STATBUILT_TOKEN'] = 'TESTTOKEN-not-real'
@@ -19,16 +19,16 @@ class T(unittest.TestCase):
     def setUp(self): statbuilt._cache.clear()
     def test_cache_window(self):
         f = Fake(); t = [1000.0]; now = lambda: t[0]
-        statbuilt.fetch('723615', now, f); t[0] += 9.9; statbuilt.fetch('723615', now, f)
-        self.assertEqual(len(f.calls), 1, 'inside 10 s: no second upstream request')
+        statbuilt.fetch('723615', now, f); t[0] += 4.9; statbuilt.fetch('723615', now, f)
+        self.assertEqual(len(f.calls), 1, 'inside 5 s: no second upstream request')
         t[0] += 0.2; statbuilt.fetch('723615', now, f)
-        self.assertEqual(len(f.calls), 2, 'after 10 s: fetched again')
+        self.assertEqual(len(f.calls), 2, 'after 5 s: fetched again')
         statbuilt.fetch('723616', now, f); self.assertEqual(len(f.calls), 3, 'another game is its own cache entry')
     def test_failure_is_not_retried_inside_the_window_and_stale_is_served(self):
         f = Fake(); t = [1000.0]; now = lambda: t[0]
-        statbuilt.fetch('723615', now, f); f.fail = True; t[0] += 10.5
+        statbuilt.fetch('723615', now, f); f.fail = True; t[0] += 5.5
         body, gz, stale = statbuilt.fetch('723615', now, f); self.assertTrue(stale); self.assertEqual(len(f.calls), 2)
-        t[0] += 3; statbuilt.fetch('723615', now, f); self.assertEqual(len(f.calls), 2, 'a failed attempt also waits 10 s')
+        t[0] += 2; statbuilt.fetch('723615', now, f); self.assertEqual(len(f.calls), 2, 'a failed attempt also waits 5 s')
         t[0] += 200
         with self.assertRaises(statbuilt.Unavailable): statbuilt.fetch('723615', now, f)
     def test_no_copy_and_upstream_down(self):

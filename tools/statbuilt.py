@@ -2,13 +2,13 @@
 
 * The token is a secret and the same for every game: it lives only in the private, gitignored `.live-server.json` (key `statbuilt_token`) or in the
   environment variable STATBUILT_TOKEN; it is never written into a URL the browser sees, never logged, never part of an error text.
-* Rate rule: the upstream of ONE game is asked at most once every 10 seconds (MIN_GAP), counted from the last ATTEMPT, so a failing upstream is not hammered
-  either. Every client (any number of OBS sources and builders) reads the cached copy. A request that finds the copy older than 10 s fetches again.
+* Rate rule: the upstream of ONE game is asked at most once every 5 seconds (MIN_GAP; 10 s until 2026-12-18, then the developer allowed 5 s), counted from the last ATTEMPT, so a failing upstream is not hammered
+  either. Every client (any number of OBS sources and builders) reads the cached copy. A request that finds the copy older than 5 s fetches again.
 * If the upstream fails, the last good copy is served (marked stale) up to STALE_OK seconds; after that the error is passed on.
 """
 import json, os, re, socket, ssl, threading, time, urllib.error, urllib.request
 
-MIN_GAP = 10.0         # seconds between two upstream requests of the same game (the developer's request: not more often than every 10 s)
+MIN_GAP = 5.0          # seconds between two upstream requests of the same game (the developer allowed 5 s on 2026-12-18; before that 10 s). Do NOT go lower: the source itself refreshes every 5 s
 STALE_OK = 120.0       # a copy this old is still served when the upstream fails
 MAX_GAMES = 60         # cached games kept (the oldest go)
 GID = re.compile(r'^\d{4,9}$')
@@ -52,7 +52,7 @@ def fetch(gid, now=time.time, opener=urllib.request.urlopen):
     with _glock: lock = _locks.setdefault(gid, threading.Lock())
     with lock:
         hit = _cache.get(gid); t = now()
-        if hit and t - hit['t'] < MIN_GAP:  # inside the 10 s window: never ask upstream, even when the last attempt failed
+        if hit and t - hit['t'] < MIN_GAP:  # inside the 5 s window: never ask upstream, even when the last attempt failed
             if hit['body'] and (not hit['err'] or t - hit['ok'] < STALE_OK): return hit['body'], hit['gz'], bool(hit['err'])
             raise Unavailable(hit['err'] or 'no data yet')
         tok = token()

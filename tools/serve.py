@@ -433,7 +433,7 @@ class H(http.server.SimpleHTTPRequestHandler):
             if cfg is None: return self._reply(400, b'bad defaults')
         self._reply(200, json.dumps(cfg).encode('utf-8'), ctype='application/json; charset=utf-8')
     def _stat(self, u):
-        # /stat?gid=723615[&token=..] : the statbuilt advanced-stats JSON of one game (FullField game id); fetched with the secret statbuilt token, cached, at most one upstream request per game every 10 s (tools/statbuilt.py)
+        # /stat?gid=723615[&token=..] : the statbuilt advanced-stats JSON of one game (FullField game id); fetched with the secret statbuilt token, cached, at most one upstream request per game every 5 s (tools/statbuilt.py)
         q = urllib.parse.parse_qs(u.query); gid = (q.get('gid') or [''])[0]
         if TOKEN and (q.get('token') or [''])[0] != TOKEN: return self._reply(403, b'token missing or wrong')
         if not statbuilt.GID.match(gid): return self._reply(400, b'bad request')

@@ -150,7 +150,7 @@ async function pollConfig() {
   const bx = j.boxStyle && typeof j.boxStyle === 'object' ? j.boxStyle : {};
   if ((typeof j.look === 'string' && j.look !== globalLook) || dKey !== JSON.stringify(globalDefaults) || bg !== globalBg || JSON.stringify(hid) !== JSON.stringify(globalHidden) || JSON.stringify(logo) !== JSON.stringify(globalLogos) || JSON.stringify(bx) !== JSON.stringify(globalBox)) { globalBox = bx; if (typeof j.look === 'string') globalLook = j.look; globalDefaults = d; globalBg = bg; globalHidden = hid; globalLogos = logo; dirty = true; if (onAir.graphic !== 'off') await pollFeed(); }
 }
-/** Advanced stats (statbuilt): the server relays and caches the game's JSON (/stat, at most one upstream request per 10 s); the same redraw rules as the feed. */
+/** Advanced stats (statbuilt): the server relays and caches the game's JSON (/stat, at most one upstream request per 5 s); the same redraw rules as the feed. */
 async function pollStat() {
   if (xGame === undefined) {
     const get = async f => { const r = await fetch(`../data/${f}?v=${Math.floor(Date.now() / 600000)}`, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };

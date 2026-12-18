@@ -1,4 +1,4 @@
-"""tools/serve.py /stat against a fake statbuilt upstream: access key rule, one upstream request per 10 s, the secret token never reaches the client. Run: python3 tests/statbuilt_server.test.py"""
+"""tools/serve.py /stat against a fake statbuilt upstream: access key rule, one upstream request per 5 s, the secret token never reaches the client. Run: python3 tests/statbuilt_server.test.py"""
 import json, os, socket, subprocess, sys, threading, time, unittest, urllib.error, urllib.request, http.server
 from pathlib import Path
 
@@ -40,7 +40,7 @@ class T(unittest.TestCase):
         self.assertEqual(len(hits), 0, 'nothing was asked upstream so far')
         s, b = self.get(f'?gid=700001&token={KEY}'); self.assertEqual(s, 200); self.assertEqual(json.loads(b)['state']['h'], 3)
         for _ in range(5): self.get(f'?gid=700001&token={KEY}')
-        self.assertEqual(len(hits), 1, 'six client requests, one upstream request (10 s cache)')
+        self.assertEqual(len(hits), 1, 'six client requests, one upstream request (5 s cache)')
         self.assertIn(f'gid=700001&token={SECRET}', hits[0], 'the secret goes upstream only')
         self.get(f'?gid=700002&token={KEY}'); self.assertEqual(len(hits), 2, 'another game is another upstream request')
         self.assertNotIn(SECRET.encode(), b)
