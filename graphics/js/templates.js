@@ -581,6 +581,7 @@ function tiebreakTpl(id, league) {
       txt(44, { id: `r${r}.rank`, label: `${r + 1}. sor – helyezés`, group: g, x: xs.rank + L.rank / 2, y: base + 0.3715 * 44, align: 'center', maxWidth: L.rank - 4, minScale: 0.6 }),
       { id: `r${r}.logo`, type: 'image', label: `${r + 1}. sor – logó`, group: g, box: [xs.logo + L.logo / 2, cy, 76, 68], fit: 'contain', opacity: op, logoOutline: true },
       txt(32, { id: `r${r}.name`, label: `${r + 1}. sor – név`, group: g, x: xs.name + 6, y: base + 0.3715 * 32, align: 'left', maxWidth: L.name - 14, minScale: 0.55 }),
+      txt(120, { id: `r${r}.star`, label: `${r + 1}. sor – csillag (Magyar Kupa)`, group: g, color: WIN, x: xs.name + L.name - 6, y: base + 0.3715 * 120 + 30, align: 'right', maxWidth: 60, minScale: 0.6 }),
       txt(34, { id: `r${r}.wl`, label: `${r + 1}. sor – győzelem–vereség`, group: g, x: xs.wl + L.wl / 2, y: base + 0.3715 * 34, align: 'center', maxWidth: L.wl - 8, minScale: 0.6 }),
       txt(34, { id: `r${r}.h2h`, label: `${r + 1}. sor – egymás elleni +/-`, group: g, x: xs.h2h + L.h2h / 2, y: base + 0.3715 * 34, align: 'center', maxWidth: L.h2h - 8, minScale: 0.6 }),
       txt(34, { id: `r${r}.all`, label: `${r + 1}. sor – összesített +/-`, group: g, x: xs.all + L.all / 2, y: base + 0.3715 * 34, align: 'center', maxWidth: L.all - 8, minScale: 0.6 }),

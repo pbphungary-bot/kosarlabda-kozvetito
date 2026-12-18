@@ -8,6 +8,7 @@ import { startersOf, gameBegun, sidePoints } from './lineup.js';
 import { timeoutsLeft, teamFouls, periodText, teamCode, scoreMode } from './scoreboard.js';
 import { SB_COLORS, LB_COLORS, LB_MAX_ROWS, LB, LNS, liveBoxSize, liveBoxLineLayout, liveBoxNameCol, liveBoxLogos, LB_PM } from './templates.js';
 import { miniTable } from './tiebreak.js';
+import { kupaStatus } from './kupaqual.js';
 import { SOFT_FILL, liveBarsLayout, liveBarBox, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, CD_PANEL, cdHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey, windowText } from './data.js';
 import { projectionCtx, resultsFromStore } from './projection.js';
@@ -743,10 +744,11 @@ export function bindCupDraw(store, lg, roundKey = '') {
 // ───────────────────────── head-to-head mini table (Egymás elleni tabella) ─────────────────────────
 const sgn = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
 /** The mini table of the chosen clubs (2–6): order by wins, ties by the owner's rule (see tiebreak.js). Returns the values; `info` carries the table for the notices. */
-export function bindTiebreak(store, lg, ids) {
+export function bindTiebreak(store, lg, ids, kupa = null) {
   const v = {}, { x, y, pad, head, row, max } = TB_PANEL, chosen = [...new Set(ids || [])].filter(Boolean).slice(0, max), n = chosen.length;
   const SRC = 'Hunbasket tabella + az idei menetrend (lejátszott meccsek)';
   const { rows } = miniTable(store.league(lg).fixtures, chosen, id => store.standing(lg, id));
+  const kupaSt = kupa && store.league(lg).kupaq?.teams ? kupaStatus(store.league(lg).kupaq, store.league(lg).fixtures, kupa.manual || {}) : null, anyIn = !!kupaSt && rows.some(r => kupaSt[r.id]?.state === 'in');
   const w = tbWidth(n), h = tbHeight(n);
   v.panel = n ? { geom: { box: [x + w / 2, y + h / 2, w, h] } } : { visible: false };
   v.strip = n ? trio(lg, { geom: { box: trioBox(lg, x + w / 2, y + h + TRIO_GAP, 1, true) } }) : trio(lg, { visible: false });
@@ -756,13 +758,14 @@ export function bindTiebreak(store, lg, ids) {
   const colId = rows.map(r => r.id);
   for (let r = 0; r < max; r++) {
     const R = rows[r];
-    for (const k of ['rank', 'name', 'wl', 'h2h', 'all']) v[`r${r}.${k}`] = T('');
+    for (const k of ['rank', 'name', 'wl', 'h2h', 'all', 'star']) v[`r${r}.${k}`] = T('');
     v[`r${r}.logo`] = R ? logo(lg, R.id) : { src: '' };
     for (let j = 0; j < max; j++) for (let k = 0; k < 2; k++) v[`r${r}.c${j}.${k}`] = T('');
     if (!R) continue;
     const c = club(lg, R.id);
     v[`r${r}.rank`] = T(String(r + 1), { source: 'A mini tabella sorrendje (győzelem, majd a döntő szabály)' });
     v[`r${r}.name`] = T((c.short || c.official || R.id).toUpperCase());
+    if (kupaSt?.[R.id]?.state === 'in') { v[`r${r}.name`] = T((c.short || c.official || R.id).toUpperCase(), { color: WIN, source: 'Magyar Kupa: bejutott (a kisokos feltételei és a kör eredményei alapján)' }); v[`r${r}.star`] = T('*', { color: WIN, source: 'Magyar Kupa: bejutott' }); }
     v[`r${r}.wl`] = R.missing ? T('–', { source: 'Nincs tabella-adat ehhez a csapathoz', missing: true }) : T(`${R.wins}–${R.losses}`);
     v[`r${r}.h2h`] = T(`${R.h2hW}–${R.h2hL}  (${sgn(R.h2hDiff)})`, { source: 'A kiválasztott csapatok egymás elleni meccsei' });
     v[`r${r}.all`] = R.missing ? T('–', { missing: true, source: 'Nincs tabella-adat ehhez a csapathoz' }) : T(sgn(R.diff), { color: R.diff > 0 ? WIN : R.diff < 0 ? RED : WHITE_TXT });
@@ -773,7 +776,7 @@ export function bindTiebreak(store, lg, ids) {
     }
   }
   const crits = [...new Set(rows.map(r => r.crit).filter(Boolean))], footY = y + h - pad - TB_PANEL.foot / 2 + 0.3715 * 24 + 4;
-  v.foot = T((crits.length ? 'Azonos győzelemszámnál: ' + crits.join(' / ').toLowerCase() + ' dönt' : 'Az egymás elleni mutatók az azonos győzelemszámú csapatok mini tabelláját mutatják') + ' · @ = idegenben', { geom: { y: footY } });
+  v.foot = T((crits.length ? 'Azonos győzelemszámnál: ' + crits.join(' / ').toLowerCase() + ' dönt' : 'Az egymás elleni mutatók az azonos győzelemszámú csapatok mini tabelláját mutatják') + ' · @ = idegenben' + (anyIn ? ' · * = bejutott a Magyar Kupába' : ''), { geom: { y: footY } });
   return v;
 }
 
@@ -795,7 +798,7 @@ export function applyTiebreakDims(v, elements, dimsIn, n, lg) {
     const mr = /^r(\d+)\./.exec(id), mc = /^hc(\d+)\.logo$/.exec(id), cell = /^r\d+\.c(\d+)\.\d$/.exec(id);
     let ddx = 0, ddy = 0, dmw = 0;
     if (mr) ddy = dRow * (+mr[1] + 0.5);
-    if (/^(hdr|r\d+)\.(wl|h2h|all)$/.test(id)) ddx = dName;
+    if (/^(hdr|r\d+)\.(wl|h2h|all)$/.test(id) || /^r\d+\.star$/.test(id)) ddx = dName;
     if (/^r\d+\.name$/.test(id)) dmw = dName;
     if (mc) ddx = dName + dCol * (+mc[1] + 0.5);
     if (cell) { ddx = dName + dCol * (+cell[1] + 0.5); }
