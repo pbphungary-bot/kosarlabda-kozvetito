@@ -1275,8 +1275,9 @@ function sharePng() {
 
 // ───────────────────────── full graphic package of a match (ZIP) ─────────────────────────
 function packageItemsHtml() {
-  const on = lsGet('nbia.studio.packageItems.v2', null); // v2: Intro, Kulcsjátékosok, Játékos-különleges and the coach graphics are unticked by default (a new item missing from the saved list is unticked)
-  return PACKAGE_ITEMS.map(it => `<label class="chk"><input type="checkbox" class="pkgItem" value="${it.id}" ${on ? (on.includes(it.id) ? 'checked' : '') : (it.defaultOn === false ? '' : 'checked')}> ${esc(it.label.replace(/_/g, ' '))}${it.who === 'home' ? ' – hazai csapat' : it.who === 'away' ? ' – vendég csapat' : ''}</label>`).join('');
+  const on = lsGet('nbia.studio.packageItems.v2', null), known = lsGet('nbia.studio.packageKnown.v1', null) || PACKAGE_ITEMS.map(x => x.id).filter(x => x !== 'nextfive'); // an item added after the owner's last save (not in `known`) gets its default tick, not "unticked" (owner 2026-12-19: the new Következő 5 was missing from his list)
+  // v2: Intro, Kulcsjátékosok, Játékos-különleges and the coach graphics are unticked by default (a new item missing from the saved list is unticked)
+  return PACKAGE_ITEMS.map(it => `<label class="chk"><input type="checkbox" class="pkgItem" value="${it.id}" ${on && known.includes(it.id) ? (on.includes(it.id) ? 'checked' : '') : (it.defaultOn === false ? '' : 'checked')}> ${esc(it.label.replace(/_/g, ' '))}${it.who === 'home' ? ' – hazai csapat' : it.who === 'away' ? ' – vendég csapat' : ''}</label>`).join('');
 }
 
 /** Renders one template with the automatic data (+ saved layout) without touching what is on screen. */
@@ -1325,7 +1326,7 @@ async function exportPackage() {
   const btn = $('pkgBtn');
   if (!m) return toast('Válassz előbb mérkőzést (Adatok fül).');
   const chosen = [...document.querySelectorAll('.pkgItem:checked')].map(x => x.value);
-  lsSet('nbia.studio.packageItems.v2', chosen);
+  lsSet('nbia.studio.packageItems.v2', chosen); lsSet('nbia.studio.packageKnown.v1', PACKAGE_ITEMS.map(x => x.id));
   const items = PACKAGE_ITEMS.filter(it => chosen.includes(it.id));
   if (!items.length) return toast('Jelölj ki legalább egy grafikát.');
   btn.disabled = true;

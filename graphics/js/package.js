@@ -21,6 +21,7 @@ export const PACKAGE_ITEMS = [
   { id: 'form-home', type: 'form', who: 'home', label: 'Forma' },
   { id: 'form-away', type: 'form', who: 'away', label: 'Forma' },
   { id: 'formpair', type: 'formpair', who: 'match', label: 'Forma' },
+  { id: 'nextfive', type: 'nextfive', who: 'match', label: 'Kovetkezo_5_meccs' },
   { id: 'h2h', type: 'h2h', who: 'match', label: 'Egymas_ellen' },
   { id: 'playercompare', type: 'playercompare', who: 'match', label: 'Kulcsjatekosok', defaultOn: false },
   { id: 'playerspecial-home', type: 'playerspecial', who: 'home', label: 'Jatekos_kulonleges', defaultOn: false },

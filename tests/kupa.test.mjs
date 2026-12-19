@@ -83,3 +83,9 @@ test('Következő 5 (owner 2026-12-19): the next five games with opponent logo, 
   const away = games.findIndex(g => g.awayId === home);
   if (away >= 0) assert.ok(v[`t0.g${away}.date`].text.startsWith('@ '));
 });
+
+test('Következő 5 is part of the match package (ZIP) (owner 2026-12-19)', async () => {
+  const { PACKAGE_ITEMS } = await import('../graphics/js/package.js');
+  const it = PACKAGE_ITEMS.find(x => x.type === 'nextfive');
+  assert.ok(it && it.who === 'match' && it.defaultOn !== false);
+});
