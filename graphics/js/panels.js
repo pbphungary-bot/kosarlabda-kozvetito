@@ -79,7 +79,7 @@ export function createPanels(ctx) {
     });
   }
 
-  const PS_SRC = [['manual', 'Kézi'], ['season', 'Idei átlag (alapszakasz)'], ['seasonAll', 'Idei átlag (minden sorozat együtt)'], ['prev', 'Előző szezon (alapszakasz)'], ['prevAll', 'Előző szezon (minden sorozat)'], ['pick', 'Szezon kézzel (alapszakasz)'], ['pickAll', 'Szezon kézzel (minden sorozat)'], ['career', 'Karrier (alapszakasz)'], ['last', 'Utolsó N meccs'], ['range', 'Meccsek X–Y (lejátszás sorrendjében)']];
+  const PS_SRC = [['manual', 'Kézi'], ['season', 'Idei átlag (alapszakasz)'], ['seasonAll', 'Idei átlag (minden sorozat együtt)'], ['prev', 'Előző szezon (alapszakasz)'], ['prevAll', 'Előző szezon (minden sorozat)'], ['pick', 'Szezon kézzel (alapszakasz)'], ['pickAll', 'Szezon kézzel (minden sorozat)'], ['career', 'Karrier (alapszakasz)'], ['last', 'Utolsó N meccs'], ['range', 'Meccsek X–Y (lejátszás sorrendjében)'], ['wins', 'Csak a csapat győzelmeiben'], ['losses', 'Csak a csapat vereségeiben']];
   // the seasons of the chosen player's page (newest first); the stored one is kept in the list even while the page is still loading
   function seasonOpts(cur) {
     const list = ctx.playerSeasons ? ctx.playerSeasons() : [];

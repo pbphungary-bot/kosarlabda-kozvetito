@@ -1,0 +1,13 @@
+{
+  "updated_at": null,
+  "title": "Magyar Kupa – kisokos",
+  "note": "Hand-kept (owner 2026-12-18, the federation's table of conditions before the end of the first half of the regular season). A rule per club: win / loss -> true (qualifies), false (out) or { atLeast: n, lose: [club ids] } = qualifies when at least n of those clubs lose their game of the round.",
+  "roundNo": 13,
+  "teams": {
+    "kaposvar": { "win": true, "loss": { "atLeast": 1, "lose": ["sopron", "szedeak"] } },
+    "fot": { "win": true, "loss": false },
+    "szedeak": { "win": true, "loss": { "atLeast": 2, "lose": ["fot", "kormend", "sopron"] } },
+    "sopron": { "win": true, "loss": { "atLeast": 2, "lose": ["fot", "kormend"] } },
+    "kormend": { "win": { "atLeast": 2, "lose": ["fot", "sopron", "szedeak"] }, "loss": false }
+  }
+}

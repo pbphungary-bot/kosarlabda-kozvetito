@@ -1,4 +1,5 @@
 import { levelGroups, miniTable } from './tiebreak.js';
+import { kupaStatus } from './kupaqual.js';
 import { loadDashboard, LEAGUES, SOURCES, gameKey } from './data.js';
 import { readFile } from './xlsx.js';
 import * as LAY from './layout.js';
@@ -627,6 +628,14 @@ function renderSelection(extra = {}) {
       box.querySelectorAll('.tbSize').forEach(el => { el.onchange = () => { const d = (lk[el.dataset.k] ||= {}), n = parseFloat(el.value); if (n >= 8) d.size = Math.min(200, n); else delete d.size; el.value = d.size ?? ''; update(true); saveState(); }; });
       box.querySelectorAll('.tbHex').forEach(el => { el.onchange = () => { const h = normHex(el.value); el.style.outline = h || !el.value ? '' : '2px solid #c00'; if (!h && el.value) return; const d = (lk[el.dataset.k] ||= {}); if (h) d[el.dataset.f] = h; else delete d[el.dataset.f]; el.value = h || ''; update(true); saveState(); }; });
       $('tbLookReset').onclick = () => { s.tb.look = {}; renderSelection(); update(true); saveState(); }; }
+    { const kq = store.league(lg).kupaq, ids2 = Object.keys(kq?.teams || {});
+      if (ids2.length) { const kp = ((s.tb ||= {}).kupa ||= {}), st = kupaStatus(kq, store.league(lg).fixtures, kp.manual || {}), lab = { in: 'bejutott', out: 'kiesett', pending: 'még nem dőlt el' };
+        box.insertAdjacentHTML('beforeend', `<details class="tbKupa" ${kp.on ? 'open' : ''}><summary><b>Magyar Kupa – jelölés (kisokos)</b></summary>
+          <label class="chk"><input type="checkbox" id="tbKupaOn" ${kp.on ? 'checked' : ''}> Zöld csapatnév és nagy * annak a csapatnak, amelyik a kisokos feltételei szerint bejutott</label>
+          <small class="hint">A ${esc(kq.roundNo)}. forduló eredményeiből számol (Hunbasket, kb. félóránként frissül). Élőben kézzel is megadhatod, ki nyert / kapott ki – az mindig előnyt élvez; „auto” = a Hunbasket eredménye. A feltételek a kézzel vezetett <code>data/kupa_qualification_${lg}.json</code> fájlban vannak.</small>
+          <table class="tbLookTable">${ids2.map(id => `<tr><td>${esc(club(lg, id).short || id)}</td><td><select class="tbKupaRes" data-id="${id}"><option value="">auto</option><option value="W" ${kp.manual?.[id] === 'W' ? 'selected' : ''}>győzött</option><option value="L" ${kp.manual?.[id] === 'L' ? 'selected' : ''}>kikapott</option></select></td><td>${st[id].result ? (st[id].result === 'W' ? 'győzelem' : 'vereség') + ' – ' : ''}<b>${lab[st[id].state]}</b></td></tr>`).join('')}</table></details>`);
+        $('tbKupaOn').onchange = e => { kp.on = e.target.checked; renderSelection(); update(true); saveState(); };
+        box.querySelectorAll('.tbKupaRes').forEach(el => { el.onchange = () => { const m = (kp.manual ||= {}); if (el.value) m[el.dataset.id] = el.value; else delete m[el.dataset.id]; renderSelection(); update(true); saveState(); }; }); } }
 $('tbList').onchange = e => { const id = e.target.dataset.id; if (!id) return; set(e.target.checked ? [...ids, id] : ids.filter(x => x !== id)); };
     $('tbGroups').onclick = e => { const g = e.target.dataset.g; if (g !== undefined) set(groups[+g]); };
   } else if (t.type === 'cupdraw') {
@@ -882,7 +891,7 @@ function autoValues() {
     if (!r.round) info.notices.push({ bad: true, text: 'Ehhez a bajnoksághoz még nincs Magyar Kupa sorsolás (data/magyar_kupa_*.json).' });
     else if (r.ties.some(g => !g.date)) info.notices.push({ text: 'A pontos nap és idő még nincs megadva: a kör időszaka látszik, semmit nem találgatunk. Ha megvan, a kézzel vezetett fájlba kell beírni (vagy szólj).' });
   } else if (t.type === 'tiebreak') {
-    const ids = tbIds(s); v = bindTiebreak(store, lg, ids); applyTiebreakDims(v, tpl().elements, s.tb?.dims, ids.length, lg); applyTbLook(v, s.tb?.look || {});
+    const ids = tbIds(s); v = bindTiebreak(store, lg, ids, s.tb?.kupa?.on ? s.tb.kupa : null); applyTiebreakDims(v, tpl().elements, s.tb?.dims, ids.length, lg); applyTbLook(v, s.tb?.look || {});
     const mt = miniTable(store.league(lg).fixtures, ids, id => store.standing(lg, id));
     if (ids.length < 2) info.notices.push({ text: 'Válassz legalább két csapatot a mini tabellához.' });
     for (const r of mt.rows) if (r.missing) info.notices.push({ bad: true, text: `${club(lg, r.id).short}: nincs tabella-adat, a győzelem / összesített különbség hiányzik.` });
