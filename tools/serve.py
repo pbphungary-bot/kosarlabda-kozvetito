@@ -9,7 +9,7 @@ With --token (or the LIVE_TOKEN environment variable) /live only answers request
 import http.server, sys, os, re, time, threading, gzip, json, hmac, subprocess, urllib.request, urllib.parse
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import mkosz_names, statbuilt
+import mkosz_names, statbuilt, sb_actions
 GAME = re.compile(r'^w?hun[a-z0-9]*_\d{3,8}$')
 CACHE_TTL = {'full': 1.0, 'last': 1.5}  # seconds a fetched feed is reused: one upstream request per game and second at most (owner 2026-12-09: as often as possible, the scoreboard shows the score); the feed itself changes about every 5 s
 STALE_OK = 60.0                         # if the feed server fails, a copy younger than this is still served (marked with X-Live-Stale)
@@ -252,7 +252,7 @@ def set_state(game, state):
 SB_FILE = os.environ.get('LIVE_SCOREBOARD_FILE', '.live-scoreboard.json')
 SB_KEYS = ('src', 'score', 'fouls', 'timeouts', 'period', 'names', 'clock', 'shot', 'opts')
 _sb = {}
-_sblock = threading.Lock()
+_sblock = threading.RLock()  # re-entrant: a dock action reads the state and patches it under one lock
 try: _sb = json.load(open(SB_FILE, encoding='utf-8'))
 except Exception: _sb = {}
 
@@ -279,6 +279,43 @@ def patch_sb(game, patch):
             json.dump(_sb, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False); os.replace(tmp, SB_FILE)
         except Exception: pass
     return get_sb(game)
+
+
+# Hardware key pad (Stream Dock, owner 2026-12-19): a key calls /scoreboard-action?dock=<name>&do=<action>. The DOCK (any short name, one per person / place) points at the game
+# it controls (/dock-game), so the keys never change from match to match; the pointer and the last command are kept in .live-docks.json (gitignored).
+DOCK_FILE = os.environ.get('LIVE_DOCKS_FILE', '.live-docks.json')
+DOCK = re.compile(r'^[A-Za-z0-9_-]{1,24}$')
+_docks = {}
+try: _docks = json.load(open(DOCK_FILE, encoding='utf-8'))
+except Exception: _docks = {}
+
+def _save_docks():
+    try:
+        tmp = DOCK_FILE + '.tmp'
+        json.dump(_docks, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False); os.replace(tmp, DOCK_FILE)
+    except Exception: pass
+
+def dock_info(dock):
+    with _sblock: d = dict(_docks.get(dock) or {})
+    return {'dock': dock, 'game': d.get('game') or '', 'last': d.get('last')}
+
+def dock_set_game(dock, game):
+    with _sblock:
+        _docks.setdefault(dock, {})['game'] = game
+        while len(_docks) > 100: _docks.pop(next(iter(_docks)))
+        _save_docks()
+    return dock_info(dock)
+
+def run_action(game, do, dock=None, now=None):
+    """Apply one key press to a game's scoreboard -> (ok, message, answer-of-the-state or None). Nothing changes when an item is automatic (see sb_actions)."""
+    now = time.time() if now is None else now
+    with _sblock:
+        patch, msg = sb_actions.apply((_sb.get(game) or {}).get('state') or {}, do, now)
+        ans = patch_sb(game, patch) if patch else None
+        if dock:
+            _docks.setdefault(dock, {})['last'] = {'do': do, 'ok': bool(patch), 'msg': msg, 'at': now, 'game': game}
+            _save_docks()
+    return bool(patch), msg, ans
 
 
 def fetch_feed(game, kind):
@@ -323,6 +360,8 @@ class H(http.server.SimpleHTTPRequestHandler):
         if u.path == '/referee-changes': return self._referee_changes(u)
         if u.path == '/live-state': return self._state_get(u)
         if u.path == '/scoreboard-state': return self._sb_get(u)
+        if u.path == '/scoreboard-action': return self._sb_action(u)
+        if u.path == '/dock-game': return self._dock_game(u)
         if u.path == '/live-config': return self._config_get(u)
         if u.path == '/live-version': return self._version_get(u)
         if u.path == '/stat': return self._stat(u)
@@ -339,6 +378,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         if u.path == '/live-config': return self._config_post(u)
         if u.path == '/live-update': return self._update_post(u)
         if u.path == '/scoreboard-state': return self._sb_post(u)
+        if u.path == '/dock-game': return self._dock_game(u)
         if u.path != '/live-state': return self._reply(404, b'not found')
         q = urllib.parse.parse_qs(u.query); game = (q.get('game') or [''])[0]
         if TOKEN and (q.get('token') or [''])[0] != TOKEN: return self._reply(403, b'token missing or wrong')
@@ -373,6 +413,27 @@ class H(http.server.SimpleHTTPRequestHandler):
             if not isinstance(patch, dict): return self._reply(400, b'bad patch')
         except Exception: return self._reply(400, b'bad json')
         self._reply(200, json.dumps(patch_sb(game, patch), ensure_ascii=False).encode('utf-8'), ctype='application/json; charset=utf-8')
+    def _dock_game(self, u):
+        # GET /dock-game?dock=<name>[&token=..] : which game the dock controls and its last command ; POST … &game=<code> : point the dock at a game
+        q = urllib.parse.parse_qs(u.query); dock = (q.get('dock') or [''])[0]; game = (q.get('game') or [''])[0]
+        if TOKEN and (q.get('token') or [''])[0] != TOKEN: return self._reply(403, b'token missing or wrong')
+        if not DOCK.match(dock): return self._reply(400, b'bad dock name')
+        if self.command == 'POST':
+            if not GAME.match(game): return self._reply(400, b'bad game code')
+            info = dock_set_game(dock, game)
+        else: info = dock_info(dock)
+        self._reply(200, json.dumps(info, ensure_ascii=False).encode('utf-8'), ctype='application/json; charset=utf-8')
+    def _sb_action(self, u):
+        # GET /scoreboard-action?dock=<name>|game=<code>&do=<action>[&token=..] : one key press of the hardware pad (see tools/sb_actions.py)
+        q = urllib.parse.parse_qs(u.query); dock = (q.get('dock') or [''])[0]; game = (q.get('game') or [''])[0]; do = (q.get('do') or [''])[0]
+        if TOKEN and (q.get('token') or [''])[0] != TOKEN: return self._reply(403, b'token missing or wrong')
+        if dock:
+            if not DOCK.match(dock): return self._reply(400, b'bad dock name')
+            game = dock_info(dock)['game']
+            if not game: return self._reply(409, json.dumps({'ok': False, 'msg': 'ennek a docknak még nincs meccse – az eredményjelző oldalon állítsd be'}, ensure_ascii=False).encode('utf-8'), ctype='application/json; charset=utf-8')
+        if not GAME.match(game): return self._reply(400, b'bad request')
+        ok, msg, ans = run_action(game, do, dock or None)
+        self._reply(200 if ok else 409, json.dumps({'ok': ok, 'msg': msg, 'game': game}, ensure_ascii=False).encode('utf-8'), ctype='application/json; charset=utf-8')
     def _version_get(self, u):
         # /live-version[?token=..] : which code runs here (short commit, date), whether a newer one exists, and whether the launcher restarts the server by itself
         q = urllib.parse.parse_qs(u.query)

@@ -417,3 +417,11 @@ Ha a kiválasztott csapatok közül néhány azonos győzelemszámú, a mini tab
 **Minitabella:** a „MINI TABELLA” oszlop mostantól **mindenkinél** a kiválasztott csapatok egymás elleni meccseit számolja (így minden szám egyezik a mellette lévő eredményekkel); az azonos győzelemszámú csapatok sorrendjét továbbra is az ő egymás elleni meccsük dönti el, a lábjegyzet megmondja, melyeké.
 
 **Jelölőnégyzetek (2026-12-19):** a listákban (pl. Minitabella csapatlista) a négyzet mostantól a saját csapatneve mellett áll, nem egy sorral feljebb.
+
+### Stream Dock gombsor az eredményjelzőhöz (2026-12-19)
+Az **Eredményjelző** oldal (`scoreboard.html`) új **Stream Dock** dobozában:
+1. Írj be egy **dock nevet** (pl. `dock1`; több helyen, több embernél külön név kell) és nyomd meg az **Ez legyen a dock meccse** gombot – a gombsor ezt a meccset vezérli. **Új meccsnél csak ezt kell újra megnyomni**, a gombokat nem kell átállítani.
+2. **Gombfájlok letöltése (ZIP)** – gombonként egy kis fájl (`.vbs` csendes, `.bat` tartalék) és egy `_OLVASSEL.txt`. Csomagold ki egy tartós helyre (pl. `C:\StreamDock\`), a Stream Dock programban a gombra húzd az **Open an app** (vagy **Open**) műveletet, és válaszd ki a fájlt; a felirat az _OLVASSEL.txt-ben van (HAZAI +2, ÓRA INDÍT / ÁLL, TÁMADÓIDŐ 24, KÖVETKEZŐ NEGYED stb.). A ZIP a hozzáférési kulcsot tartalmazza – csak a saját gépeden használd.
+3. A gombok **csak a KÉZI elemeket** vezérlik (pontszám, negyed, csapathiba, időkérés; az óra és a támadóidő mindig kézi). Ha egy elem automatikus, a gomb nem változtat semmit, a doboz kiírja az okot – állítsd kézire a „Mi legyen automatikus?” részben (pl. *Minden kézi*).
+4. A dobozban látszik a dock meccse és az **utolsó megnyomott gomb** (sikerült-e).
+A központi gépet újra kell indítani, hogy a gombok működjenek.

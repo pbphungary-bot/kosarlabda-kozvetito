@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
 const out = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : path.join(ROOT, 'tests/output/e2e');
 mkdirSync(out, { recursive: true });
 const port = 8890 + Math.floor(Math.random() * 100);
-const server = spawn('python3', [path.join(ROOT, 'tools/serve.py'), String(port)], { stdio: 'ignore', env: { ...process.env, LIVE_STATE_FILE: path.join(os.tmpdir(), `nbia-live-state-${process.pid}.json`), LIVE_CONFIG_FILE: path.join(os.tmpdir(), `nbia-live-config-${process.pid}.json`), LIVE_SCOREBOARD_FILE: path.join(os.tmpdir(), `nbia-live-scoreboard-${process.pid}.json`), LIVE_ADMIN_KEY: 'e2e-admin-key', LIVE_NO_GIT_FETCH: '1', LIVE_UPDATE_DRYRUN: '1' } }); // the builder's on-air choices go to a temp file, never to the real one
+const server = spawn('python3', [path.join(ROOT, 'tools/serve.py'), String(port)], { stdio: 'ignore', env: { ...process.env, LIVE_STATE_FILE: path.join(os.tmpdir(), `nbia-live-state-${process.pid}.json`), LIVE_CONFIG_FILE: path.join(os.tmpdir(), `nbia-live-config-${process.pid}.json`), LIVE_SCOREBOARD_FILE: path.join(os.tmpdir(), `nbia-live-scoreboard-${process.pid}.json`), LIVE_DOCKS_FILE: path.join(os.tmpdir(), `nbia-live-docks-${process.pid}.json`), LIVE_ADMIN_KEY: 'e2e-admin-key', LIVE_NO_GIT_FETCH: '1', LIVE_UPDATE_DRYRUN: '1' } }); // the builder's on-air choices go to a temp file, never to the real one
 for (let i = 0; i < 60; i++) { try { await (await fetch(`http://127.0.0.1:${port}/`, { headers: { connection: 'close' } })).arrayBuffer(); break; } catch { await new Promise(r => setTimeout(r, 100)); } } // wait until the server answers
 const URL = `http://127.0.0.1:${port}`;
 
@@ -3168,6 +3168,26 @@ try {
     await bctx.close();
   });
 
+  await check('Stream Dock keys: the dock is pointed at a game on the scoreboard page, a key press changes the manual score / clock, an automatic item refuses, the page shows the last key (owner 2026-12-19)', async () => {
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
+    const dctx = await hermetic(await browser.newContext({ viewport: { width: 1400, height: 1500 } }));
+    await dctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const dp = await dctx.newPage(); await dp.goto(`${URL}/graphics/scoreboard.html?game=whun_135563`);
+    await dp.waitForFunction(() => document.body.dataset.ready === '1' && window.__scoreboard.S.feed, null, { timeout: 30000 });
+    await dp.fill('#dockName', 'e2edock'); await dp.dispatchEvent('#dockName', 'change');
+    await dp.click('#dockSet'); await dp.waitForFunction(() => /e2edock dock meccse: whun_135563/.test(document.getElementById('dockInfo').textContent), null, { timeout: 8000 });
+    const act = async d => (await dp.request.get(`${URL}/scoreboard-action?dock=e2edock&do=${d}`));
+    await dp.click('#allAuto'); await dp.waitForFunction(() => window.__scoreboard.S.state.src.score === 'auto'); // an earlier check may have left this game on manual
+    const refused = await act('home-plus2'); assert.equal(refused.status(), 409, 'an automatic score is not changed by a key'); assert.match((await refused.json()).msg, /KÉZIRE/);
+    await dp.click('#allManual'); await dp.waitForFunction(() => window.__scoreboard.S.state.src.score === 'manual');
+    const base = Number(await dp.evaluate(() => window.__scoreboard.view().home.score));
+    assert.equal((await act('home-plus2')).status(), 200);
+    await dp.waitForFunction(b => Number(window.__scoreboard.view().home.score) === b + 2, base, { timeout: 8000 });
+    assert.equal((await act('clock-toggle')).status(), 200); await dp.waitForFunction(() => window.__scoreboard.S.state.clock.running === true, null, { timeout: 8000 });
+    await dp.waitForFunction(() => /clock-toggle – rendben/.test(document.getElementById('dockInfo').textContent), null, { timeout: 8000 });
+    assert.equal((await dp.request.get(`${URL}/scoreboard-action?dock=nobody&do=home-plus1`)).status(), 409, 'a dock without a game refuses');
+    await dctx.close();
+  });
   await check('Own scoreboard on a phone: the phone layout comes by itself, minus needs a second tap, the desktop switch works and is remembered (owner 2026-12-11)', async () => {
     const feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
     const mctx = await hermetic(await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }));

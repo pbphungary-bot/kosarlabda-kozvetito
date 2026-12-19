@@ -122,6 +122,16 @@
   </div>
 </div>
 
+<div class="box" id="dockBox"><h2>Stream Dock (gombsor)</h2>
+  <p class="hint">A gombsor gombjai ugyanazt csinálják, mint az oldal gombjai (pont, hiba, időkérés, óra, támadóidő, negyed) – de csak a <b>KÉZI</b> elemeket. A dock neve azonosítja a gombsort (több helyen, több embernél is lehet külön dock); a gombokat egyszer kell beállítani, meccsenként csak az alábbi gombot kell megnyomni.</p>
+  <div class="row"><label>Dock neve <input type="text" id="dockName" size="12" maxlength="24" value="dock1"></label>
+    <button id="dockSet">Ez legyen a dock meccse</button></div>
+  <div class="row"><span id="dockInfo" class="hint">–</span></div>
+  <div class="row"><label>A központi gép címe a gombfájlokban <input type="text" id="dockBase" size="40"></label>
+    <button id="dockZip">Gombfájlok letöltése (ZIP)</button></div>
+  <p class="hint">A ZIP a hozzáférési kulcsot tartalmazza: csak a saját gépeden használd. Lépések a ZIP-ben lévő _OLVASSEL.txt fájlban.</p>
+</div>
+
 <div class="box" id="other"><h2>Egyéb</h2>
   <div class="row"><label>Csapat a sávon <select id="mode"><option value="both">Logó + rövid név</option><option value="name">Csak a rövid név</option><option value="logo">Csak a logó</option></select></label></div>
   <div class="row"><label><input type="checkbox" id="showTo"> Időkérés-pöttyök a sáv alatt</label>
@@ -131,6 +141,7 @@
 <script type="module">
   import { startBoard } from './js/scoreboard-run.js';
   import { gameCode } from './js/live.js';
+  import { buildDockZip, cleanDock } from './js/dock-files.js';
   import { SRC_ITEMS, fullState, clockPatch, periodPatch, secsLeft, clockText, periodLabel } from './js/scoreboard-state.js';
     const $ = id => document.getElementById(id), ls = { get: k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
   const qs = new URLSearchParams(location.search);
@@ -212,6 +223,21 @@
   $('showTo').onchange = e => send({ opts: { ...st().opts, timeouts: e.target.checked } });
   $('mode').onchange = e => send({ opts: { ...st().opts, mode: e.target.value } });
   $('credit').onchange = e => send({ opts: { ...st().opts, credit: e.target.value } });
+  // ===== Stream Dock (hardware key pad, owner 2026-12-19) =====
+  const dockName = () => cleanDock($('dockName').value), dockBase = () => $('dockBase').value.trim() || location.origin, tokenNow = () => $('token').value.trim();
+  $('dockName').value = ls.get('nbia.dock.name') || 'dock1'; $('dockBase').value = ls.get('nbia.dock.base') || location.origin;
+  const dockQ = extra => `dock=${encodeURIComponent(dockName())}${tokenNow() ? '&token=' + encodeURIComponent(tokenNow()) : ''}${extra || ''}`;
+  async function dockRefresh() {
+    try { const r = await fetch(new URL(`../dock-game?${dockQ()}`, location.href), { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); const j = await r.json(), l = j.last;
+      $('dockInfo').textContent = `A(z) ${j.dock} dock meccse: ${j.game || 'még nincs beállítva'}` + (l ? ` · utolsó gomb: ${l.do} – ${l.ok ? 'rendben' : 'NEM TÖRTÉNT MEG'}: ${l.msg} (${new Date(l.at * 1000).toLocaleTimeString('hu-HU')})` : ''); }
+    catch (e) { $('dockInfo').textContent = 'A dock állapota nem érhető el (' + e.message + ')'; }
+  }
+  $('dockName').onchange = () => { $('dockName').value = dockName(); ls.set('nbia.dock.name', dockName()); dockRefresh(); };
+  $('dockBase').onchange = () => ls.set('nbia.dock.base', dockBase());
+  $('dockSet').onclick = async () => { const code = gameCode($('game').value); if (!code) { $('dockInfo').textContent = 'Előbb add meg a meccskódot fent.'; return; }
+    try { const r = await fetch(new URL(`../dock-game?${dockQ('&game=' + code)}`, location.href), { method: 'POST' }); if (!r.ok) throw new Error(r.status === 403 ? 'hibás kulcs' : r.status); ls.set('nbia.dock.name', dockName()); } catch (e) { $('dockInfo').textContent = 'Nem sikerült: ' + e.message; return; } dockRefresh(); };
+  $('dockZip').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buildDockZip(dockBase(), dockName(), tokenNow())], { type: 'application/zip' })); a.download = `StreamDock_gombok_${dockName()}.zip`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+  setInterval(dockRefresh, 2000); dockRefresh();
   $('load').onclick = start;
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('obs').value); $('copy').textContent = 'Kimásolva ✓'; setTimeout(() => ($('copy').textContent = 'Link másolása'), 1500); } catch { $('obs').select(); } };
   if ($('game').value) start();
