@@ -425,3 +425,10 @@ Az **Eredményjelző** oldal (`scoreboard.html`) új **Stream Dock** dobozában:
 3. A gombok **csak a KÉZI elemeket** vezérlik (pontszám, negyed, csapathiba, időkérés; az óra és a támadóidő mindig kézi). Ha egy elem automatikus, a gomb nem változtat semmit, a doboz kiírja az okot – állítsd kézire a „Mi legyen automatikus?” részben (pl. *Minden kézi*).
 4. A dobozban látszik a dock meccse és az **utolsó megnyomott gomb** (sikerült-e).
 A központi gépet újra kell indítani, hogy a gombok működjenek.
+
+### QR-kód (sarokdoboz) a haladó statisztikával (2026-12-19)
+A **Sarok betét** (`corner.html`) dobozát (pl. egy QR-kódot) beállíthatod úgy, hogy **magától jöjjön be a haladó statisztikával**, ugyanazzal a mozgással (címsor betolódik, a panel kigördül), amíg a statisztika adásban van, és vele együtt gördül vissza.
+1. Nyisd meg az oldalt az admin linkkel: `corner.html?token=…&admin=…` (ugyanaz a kulcs, mint a `live.html` adminnál). Csak így jelenik meg az **Élő: a haladó statisztika mellé** rész.
+2. Tervezd meg a dobozt (QR-kód vagy kép, szín, sarok, méret; a kimeneti kép 1920×1080), majd nyomd meg az **Ez a doboz jöjjön a haladó statisztikával** gombot. Minden meccsre és mindkét ligára ez érvényes.
+3. **Elrejtve** jelölő: a doboz elmentve marad, de nem jön be. **Törlés**: nincs doboz.
+Csak az admin állíthatja; videó nem használható. A központi gépet újra kell indítani.

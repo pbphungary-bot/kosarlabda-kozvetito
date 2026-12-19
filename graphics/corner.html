@@ -131,6 +131,13 @@
       <small class="hint" id="outInfo"></small>
       <small class="hint">A teljes kép (az előnézet, a PNG-kocka és a videó) mérete. Az elemek helye px-ben marad: a méret váltása után a pozíciót (és a méretet) érdemes az új képhez igazítani. A videó méretének párosnak kell lennie (ezért a páratlan szám lefelé kerekítve páros lesz). A nagyon nagy képet a böngésző kocka-kocka kódolója nem biztos, hogy tudja – ilyenkor valós idejű felvételre vált.</small>
     </details>
+    <details class="box" data-key="live" id="liveBox" hidden>
+      <summary><h2>Élő: a haladó statisztika mellé</h2></summary>
+      <div class="row"><button id="liveSave" class="primary">Ez a doboz jöjjön a haladó statisztikával</button><button id="liveClear">Törlés (nincs doboz)</button></div>
+      <div class="row"><label class="chk"><input type="checkbox" id="liveHide"> Elrejtve: a mentett doboz megmarad, de nem jön be a statisztikával</label></div>
+      <small class="hint" id="liveInfo"></small>
+      <small class="hint">A doboz (pl. a QR-kód) a <b>haladó statisztikával együtt jön be</b> ugyanazzal a mozgással (címsor, kigördülés), amíg a statisztika adásban van, és vele együtt gördül vissza. Minden meccsre és mindkét ligára ugyanaz. Csak <b>QR / kép</b> lehet (videó nem), a kimeneti kép 1920×1080. Ez az oldal csak a <code>&amp;admin=…</code> linkkel mutatja ezt a részt.</small>
+    </details>
     <button id="reset">Mindent alaphelyzetbe</button>
   </div>
   <div class="sticky">

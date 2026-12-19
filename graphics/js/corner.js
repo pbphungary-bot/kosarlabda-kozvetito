@@ -2,6 +2,7 @@
 // The video handling and the export follow the (finished) Webshop insert, graphics/js/webshop.js, which is NOT touched.
 import { CORNER_DEFAULTS, sidesFor, outSize, OUT_PRESETS, stateAt, timeline, layout, fixPlacement, unrollRect, hasExtraQr, wipeRect, slideOffset, gradientLine, normHex, fitRect, holdSeconds, rgba } from './corner-anim.js';
 import { slideFit, captionSplit } from './webshop-anim.js';
+import { drawCornerFrame } from './corner-draw.js';
 import { fixStyles, sizeK, familyOf, drawStyled, fitPx, styleHtml, bindStyle } from './textstyle.js';
 import { loadFonts, FONT_FAMILIES } from './engine.js';
 import qrcode from '../vendor/qrcode-generator.mjs';
@@ -11,7 +12,6 @@ let W = 1920, H = 1080; // the size of the output picture (applySize)
 const KEY = { magenta: '#ff00ff', green: '#00b140' }, STORE = 'nbia.corner.v1', MAX_VIDEO_MB = 80, FPS = 60;
 const $ = id => document.getElementById(id);
 const canvas = $('c');
-let ctx = canvas.getContext('2d'); // drawFrame() points it at its target for one frame
 const clone = o => JSON.parse(JSON.stringify(o));
 let cfg = load(), t = 0, playing = true, last = 0, bgView = 'checker', recording = false, driving = false;
 const imgs = new Map(); // dataURL → decoded image
@@ -89,78 +89,39 @@ function videoImage(local) {
 }
 
 // ───────────────────────── drawing ─────────────────────────
-const dim = im => [im.naturalWidth || im.videoWidth || im.width, im.naturalHeight || im.videoHeight || im.height];
-function boxFill(L, c) {
-  const f = c.fill, c1 = normHex(f.c1) || '#1c2bb8', c2 = normHex(f.c2) || c1;
-  if (f.mode === 'gradient') {
-    const [x0, y0, x1, y1] = gradientLine(L.x, L.y, L.w, L.h, f.angle), g = ctx.createLinearGradient(x0, y0, x1, y1);
-    g.addColorStop(0, rgba(c1, c.fillA)); g.addColorStop(1, rgba(c2, c.fillA)); ctx.fillStyle = g;
-  } else ctx.fillStyle = rgba(c1, c.fillA);
-  ctx.fillRect(L.x, L.y, L.w, L.h);
-}
-/** The headline bar (text in League Gothic, squeezed to the width, or a picture). r = the bar's rectangle. */
-function headline(c, r) {
-  const ti = c.title;
-  if (ti.mode === 'image') { const im = pic(ti.image); if (im) { const [nw, nh] = dim(im); ctx.drawImage(im, ...fitRect(nw, nh, r.x + 6, r.y + 6, r.w - 12, r.h - 12, 'contain')); } return; }
-  const has2 = !!String(ti.line2 || '').trim();
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  // each line has its own look (size %, font, spacing, outline, shadow: textstyle.js, owner 2026-12-14); the size % comes after the automatic fitting to the bar
-  const line = (s, y, px, col, st) => {
-    s = String(s || '').toLocaleUpperCase('hu-HU'); if (!s.trim()) return;
-    px = fitPx(ctx, s, px, r.w - 20, st, FONT_FAMILIES) * sizeK(st);
-    drawStyled(ctx, s, r.x + r.w / 2, y, px, st, col, FONT_FAMILIES);
-  };
-  line(ti.line1, r.y + r.h * (has2 ? 0.4 : 0.52), r.h * (has2 ? 0.58 : 0.74), ti.c1, ti.s1); line(ti.line2, r.y + r.h * 0.82, r.h * 0.2, ti.c2, ti.s2);
-}
-/** The optional caption line in the band at the bottom of a QR panel P (owner 2026-12-14); returns the band's height (0 = none) so the QR picture fits above it. */
-function qrCaption(c, P) {
-  const st = c.qrCapSt, cap = captionSplit(c.qrCap, c.qrCapText, P.h, sizeK(st)); if (!cap.capH) return 0;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const px = fitPx(ctx, cap.text, cap.capH / sizeK(st) * 0.85, P.w - 16, st, FONT_FAMILIES) * sizeK(st);
-  drawStyled(ctx, cap.text, P.x + P.w / 2, P.y + P.h - 8 - cap.capH / 2 + 3, px, st, c.qrCapColor, FONT_FAMILIES);
-  return cap.capH;
-}
-/** The panel with the picture / video (or, when the panel itself is a QR code, the QR code): its background and the content. */
-function mediaPanel(c, P) {
-  ctx.fillStyle = rgba(c.panelBg, c.panelBgA); ctx.fillRect(P.x, P.y, P.w, P.h);
-  const k = c.content.kind, inset = k === 'qr' || c.content.fit !== 'cover' ? 8 : 0, a = [P.x + inset, P.y + inset, P.w - 2 * inset, P.h - 2 * inset];
-  ctx.save(); ctx.beginPath(); ctx.rect(P.x, P.y, P.w, P.h); ctx.clip();
-  if (k === 'qr') { const ch = qrCaption(c, P); a[3] -= ch; }
-  const im = k === 'video' ? videoImage(stateAt(t0, c).li) : pic(k === 'qr' ? c.content.qrImage : c.content.image);
-  if (im) { const [nw, nh] = dim(im); ctx.drawImage(im, ...(k === 'qr' ? fitRect(nw, nh, ...a, 'contain') : slideFit(nw, nh, ...a, c.content))); } // a picture / video: fit, zoom and shift as set (like the Webshop's phone screen)
-  else if (k === 'qr') placeholderQr(P);
-  ctx.restore();
-}
-/** The optional extra QR panel between the headline and the picture / video. */
-function extraQrPanel(c, P) {
-  ctx.fillStyle = rgba(c.panelBg, c.panelBgA); ctx.fillRect(P.x, P.y, P.w, P.h);
-  const im = pic(c.content.xqrImage), ch = qrCaption(c, P);
-  if (im) { const [nw, nh] = dim(im); ctx.drawImage(im, ...fitRect(nw, nh, P.x + 8, P.y + 8, P.w - 16, P.h - 16 - ch, 'contain')); } else placeholderQr(P);
-}
-function placeholderQr(P) { ctx.fillStyle = '#b8b8b8'; ctx.font = `${Math.min(P.w, P.h) * 0.3}px "${FONT_FAMILIES.regular}"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('QR', P.x + P.w / 2, P.y + P.h / 2); }
-function panels(c, L) { mediaPanel(c, L.panel); if (L.qrPanel) extraQrPanel(c, L.qrPanel); }
-let t0 = 0; // the time of the frame being drawn (panel() asks the state for the video clock)
 /** One frame at `time` into `target` on `bg` (a colour, or null = transparent). Nothing but the config and the time decide the picture. */
 export function drawFrame(target, time, c, bg) {
-  const keep = ctx; ctx = target.getContext('2d'); used = false; t0 = time;
-  try {
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
-    if (bg) { ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); }
-    const st = stateAt(time, c), L = layout(c), pl = fixPlacement(c);
-    if (st.wipe > 0) {
-      const [ox, oy] = slideOffset(pl.from, st.slide), wr = wipeRect(L.head, pl.from, st.wipe);
-      ctx.save(); ctx.translate(ox, oy);
-      ctx.beginPath(); ctx.roundRect(L.x, L.y, L.w, L.h, L.r); ctx.clip(); // the box shape (rounded corners)
-      ctx.beginPath(); ctx.rect(...wr); if (st.unroll > 0) ctx.rect(...unrollRect(L, st.unroll)); ctx.clip(); // what is revealed so far
-      boxFill(L, c);
-      ctx.save(); ctx.beginPath(); ctx.rect(L.head.x, L.head.y, L.head.w, L.head.h); ctx.clip(); headline(c, L.head); ctx.restore();
-      if (st.unroll > 0) panels(c, L);
-      ctx.restore();
-    }
-    if (vid && !used && !vid.el.paused) vid.el.pause(); // a video that is not on screen does not keep playing
-    if (vid && !used && !recording && vid.el.readyState >= 2 && !vid.el.seeking && vid.el.currentTime > 0.04) vid.el.currentTime = 0; // waits on its first frame for the next loop
-    return st;
-  } finally { ctx = keep; }
+  used = false;
+  const st = drawCornerFrame(target, time, c, bg, { pic, videoImage });
+  if (vid && !used && !vid.el.paused) vid.el.pause(); // a video that is not on screen does not keep playing
+  if (vid && !used && !recording && vid.el.readyState >= 2 && !vid.el.seeking && vid.el.currentTime > 0.04) vid.el.currentTime = 0; // waits on its first frame for the next loop
+  return st;
+}
+
+
+// ───────────────────────── live: the box that comes up with the advanced statistics (owner 2026-12-19) ─────────────────────────
+// Needs the central computer's address (this page is served by it) and the admin key in the link (`?token=…&admin=…`, as for live.html).
+function liveBox() {
+  const q = new URLSearchParams(location.search), admin = q.get('admin'), token = q.get('token');
+  if (!admin) return;
+  $('liveBox').hidden = false;
+  const url = () => new URL(`../live-config?admin=${encodeURIComponent(admin)}${token ? '&token=' + encodeURIComponent(token) : ''}`, location.href);
+  const info = m => { $('liveInfo').textContent = m; };
+  const post = async body => {
+    const r = await fetch(url(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(r.status === 403 ? 'hibás vagy hiányzó kulcs a linkben' : r.status === 400 ? 'a doboz nem menthető (túl nagy kép? videó?)' : `a kiszolgáló ${r.status}`);
+    return r.json();
+  };
+  const show = async () => { try { const r = await fetch(url(), { cache: 'no-store' }); const j = await r.json(); $('liveHide').checked = j.cornerXHidden === true; info(j.cornerX ? `Most mentve: „${j.cornerX.title?.line1 || ''} ${j.cornerX.title?.line2 || ''}” – ${j.cornerXHidden ? 'ELREJTVE, nem jön be.' : 'a haladó statisztikával jön be.'}` : 'Most nincs mentett doboz: a haladó statisztika egyedül jön.'); } catch (e) { info('A központi gép nem érhető el (' + e.message + ').'); } };
+  $('liveSave').onclick = async () => {
+    try {
+      const c = clone(cfg); if (c.content.kind === 'video') throw new Error('videót nem lehet élőben használni: válassz QR-t vagy képet');
+      c.outW = 1920; c.outH = 1080; delete c.sound; await post({ cornerX: c }); await show(); $('liveInfo').textContent = 'Elmentve. ' + $('liveInfo').textContent;
+    } catch (e) { info('Nem sikerült: ' + e.message); }
+  };
+  $('liveClear').onclick = async () => { try { await post({ cornerX: null }); await show(); } catch (e) { info('Nem sikerült: ' + e.message); } };
+  $('liveHide').onchange = async () => { try { await post({ cornerXHidden: $('liveHide').checked }); await show(); } catch (e) { info('Nem sikerült: ' + e.message); } };
+  show();
 }
 
 // ───────────────────────── preview ─────────────────────────
@@ -430,7 +391,7 @@ async function recordVideo() {
 (async () => {
   try { await loadFonts('fonts/'); } catch (e) { /* falls back to a system font; the page still works */ }
   await restoreVideo();
-  bind(); paint(); requestAnimationFrame(tick);
+  bind(); liveBox(); paint(); requestAnimationFrame(tick);
   // hooks for the tests: pure time travel, no timers
   window.__corner = { seek: x => { playing = false; driving = false; t = x; paint(); }, play: x => { t = x; playing = true; last = 0; $('play').textContent = 'Szünet'; }, config: () => cfg, soundCues: () => soundCues(), state: () => stateAt(t, cfg), total: () => timeline(cfg).total, timeline: () => timeline(cfg), layout: () => layout(cfg), draw: (x, bg) => { driving = false; drawFrame(off, x, cfg, bg); return off; }, videoReady: () => !!vid && vid.el.readyState >= 2, videoProbe: () => (vid ? { ct: vid.el.currentTime, paused: vid.el.paused, ended: vid.el.ended } : null), ready: true };
 })();

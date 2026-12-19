@@ -195,6 +195,24 @@ class LogoSetting(LiveConfig):
         self.s.stop(); self.s = Server(self.cfg)
         self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['optDefaults'], {'courtMode': 'circle'})
 
+    def test_corner_box_for_the_advanced_stat_is_admin_only_validated_and_persistent(self):
+        adm = f'?token={KEY}&admin={ADMIN}'; box = {'corner': 'bl', 'title': {'line1': 'QR'}, 'content': {'kind': 'qr', 'qrImage': 'data:image/png;base64,AAAA', 'vid': 'x', 'vdur': 3}, 'sound': {'a': 1}}
+        self.assertNotIn('cornerX', call(self.s.port, f'?token={KEY}')[1], 'nothing saved: not in the answer')
+        self.assertEqual(call(self.s.port, f'?token={KEY}', {'cornerX': box})[0], 403, 'a commentator cannot set it')
+        c, j = call(self.s.port, adm, {'cornerX': box}); self.assertEqual(c, 200)
+        self.assertEqual(j['cornerX']['content'], {'kind': 'qr', 'qrImage': 'data:image/png;base64,AAAA'}, 'video fields are dropped'); self.assertNotIn('sound', j['cornerX']); self.assertEqual(j['rev'], 1)
+        self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['cornerX']['title'], {'line1': 'QR'}, 'everybody reads it')
+        self.assertEqual(call(self.s.port, adm, {'cornerX': {**box, 'content': {'kind': 'video'}}})[0], 400, 'a video cannot be kept')
+        self.assertEqual(call(self.s.port, adm, {'cornerX': {**box, 'title': {'line1': 'x' * 400000}}})[0], 400, 'too big')
+        self.assertEqual(call(self.s.port, adm, {'cornerX': 'no'})[0], 400)
+        self.s.stop(); self.s = Server(self.cfg); self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['cornerX']['corner'], 'bl', 'survives a restart')
+        self.assertEqual(call(self.s.port, f'?token={KEY}', {'cornerXHidden': True})[0], 403, 'hiding is admin only')
+        self.assertEqual(call(self.s.port, adm, {'cornerXHidden': 'yes'})[0], 400)
+        j = call(self.s.port, adm, {'cornerXHidden': True})[1]; self.assertEqual((j['cornerXHidden'], 'cornerX' in j), (True, True), 'hidden but still saved')
+        self.s.stop(); self.s = Server(self.cfg); self.assertTrue(call(self.s.port, f'?token={KEY}')[1]['cornerXHidden'], 'hidden survives a restart')
+        self.assertNotIn('cornerXHidden', call(self.s.port, adm, {'cornerXHidden': False})[1])
+        c, j = call(self.s.port, adm, {'cornerX': None}); self.assertEqual((c, 'cornerX' in j), (200, False))
+
     def test_hidden_graphics_are_admin_only_validated_replaced_and_persistent(self):
         adm = f'?token={KEY}&admin={ADMIN}'
         self.assertEqual(call(self.s.port, f'?token={KEY}')[1]['hiddenG'], ['livecourt'], 'Pálya is hidden from the commentators by default, the box score is visible')

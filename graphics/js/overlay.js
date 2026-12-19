@@ -11,6 +11,9 @@ import { X_STATS, xVisibleKeys, xGameFor } from './statbuilt.js';
 import { parseOverlay, normOnAir, withDefaults } from './overlay-params.js';
 import { imageUrl } from './image-urls.js';
 import { replayAt } from './replay.js';
+import { drawCornerFrame } from './corner-draw.js';
+import { CORNER_DEFAULTS, timeline } from './corner-anim.js';
+import { fixStyles } from './textstyle.js';
 
 const P = parseOverlay(location.search);
 const canvas = document.getElementById('c'), dbg = document.getElementById('dbg');
@@ -118,6 +121,44 @@ async function draw(text) {
   say(`${game.teams.home.short} ${game.score.home}–${game.score.away} ${game.teams.away.short}`);
 }
 
+// ───────── the corner box (QR code …) beside the advanced statistics (owner 2026-12-19) ─────────
+// ONE global setting of the server (/live-config cornerX, saved from corner.html with the admin key): while the advanced stat is on air the box
+// comes in with the corner insert's motion (headline wipes in, the panel unrolls), stays open as long as the stat is up, and rolls up when it leaves.
+let globalCornerX = null, cxHidden = false, cxCfg = null, cx = { phase: 'closed', since: 0, key: '' };
+const cxCanvas = document.getElementById('cx'), cxImgs = new Map();
+function cxPic(src) {
+  if (!src) return null;
+  let im = cxImgs.get(src);
+  if (!im) { im = new Image(); im.src = src; cxImgs.set(src, im); im.onload = () => { cx.key = ''; }; }
+  return im.complete && im.naturalWidth ? im : null;
+}
+function setCornerX(v) {
+  if (JSON.stringify(v || null) === JSON.stringify(globalCornerX)) return;
+  globalCornerX = v || null; cx.key = '';
+  if (!globalCornerX) { cxCfg = null; return; }
+  const d = JSON.parse(JSON.stringify(CORNER_DEFAULTS)), s = globalCornerX;
+  cxCfg = fixStyles({ ...d, ...s, outW: 1920, outH: 1080, title: { ...d.title, ...(s.title || {}) }, content: { ...d.content, ...(s.content || {}), kind: s.content?.kind === 'image' ? 'image' : 'qr' }, fill: { ...d.fill, ...(s.fill || {}) } });
+}
+function cxFrame(now) {
+  const want = !!cxCfg && !cxHidden && onAir.graphic === 'livex' && drawnKey.startsWith('livex');
+  if (want && (cx.phase === 'closed' || cx.phase === 'out')) { cx.phase = 'in'; cx.since = now; cx.key = ''; }
+  else if (!want && (cx.phase === 'in' || cx.phase === 'open')) { cx.phase = cxCfg ? 'out' : 'closed'; cx.since = now; cx.key = ''; }
+  let time = 0;
+  if (cx.phase !== 'closed') {
+    const tl = timeline(cxCfg || CORNER_DEFAULTS), el = (now - cx.since) / 1000;
+    if (cx.phase === 'in') { time = el; if (el >= tl.showStart) { cx.phase = 'open'; time = tl.showStart; } }
+    else if (cx.phase === 'open') time = tl.showStart;
+    else { time = tl.showEnd + el; if (time >= tl.outEnd) { cx.phase = 'closed'; cx.key = ''; } }
+  }
+  const key = cx.phase === 'closed' ? 'closed' : cx.phase === 'open' ? 'open' : time.toFixed(3);
+  if (key !== cx.key && cxCfg) {
+    cx.key = key;
+    if (cx.phase === 'closed') cxCanvas.getContext('2d').clearRect(0, 0, cxCanvas.width, cxCanvas.height);
+    else drawCornerFrame(cxCanvas, time, cxCfg, null, { pic: cxPic, videoImage: () => null });
+  } else if (!cxCfg && cx.key !== 'none') { cx.key = 'none'; cxCanvas.getContext('2d').clearRect(0, 0, cxCanvas.width, cxCanvas.height); }
+  requestAnimationFrame(cxFrame);
+}
+
 /** The official spelling of the names (mkosz.hu match page, relayed by the server); asked only when the feed has a "?" in a name, at most once a minute until it works. */
 async function loadOfficialNames() {
   if (officialNames || Date.now() - namesTried < 60000) return;
@@ -145,6 +186,7 @@ async function pollConfig() {
   const d = j.defaults && typeof j.defaults === 'object' ? j.defaults : {}, dKey = JSON.stringify(d);
   const bg = j.background === 'bw' ? 'bw' : 'color', hid = Array.isArray(j.hiddenX) ? j.hiddenX : [];
   const logo = j.logo && typeof j.logo === 'object' ? j.logo : {};
+  setCornerX(j.cornerX); cxHidden = j.cornerXHidden === true;
   const cl = j.courtLogo && typeof j.courtLogo === 'object' ? j.courtLogo : { on: false };
   if (JSON.stringify(cl) !== JSON.stringify(globalCourt)) { globalCourt = cl; dirty = true; }
   const bx = j.boxStyle && typeof j.boxStyle === 'object' ? j.boxStyle : {};
@@ -202,7 +244,7 @@ async function main() {
     try { const r = await fetch('players/index.json', { cache: 'no-store' }); if (r.ok) photoIds = new Set((await r.json()).ids); } catch { /* no photos */ }
     await Promise.all(Object.keys(CLUBS[P.league]).map(id => loadImage(`${P.league}/${id}`, `logos/${P.league}/${id}.png`)));
   } catch (e) { say(`indítási hiba: ${e.message}`); }
-  document.body.dataset.ready = '1';
+  document.body.dataset.ready = '1'; requestAnimationFrame(cxFrame);
   await tickConfig();
   if (!P.fixed) await tickState();
   await tickFeed();
@@ -211,4 +253,4 @@ async function main() {
   setInterval(tickFeed, P.refresh * 1000);
 }
 main();
-window.__overlay = { params: P, status: () => status, onAir: () => onAir, drawn: () => drawnKey, draws: () => drawCount, keys: () => lastKeys, xKeys: () => lastXKeys, auto: () => (autoState ? autoState.code : null), names: () => ({ Halasy: officialNames?.['201536'] }) }; // names(): test hook
+window.__overlay = { cornerX: () => ({ phase: cx.phase, set: !!cxCfg, hidden: cxHidden }), params: P, status: () => status, onAir: () => onAir, drawn: () => drawnKey, draws: () => drawCount, keys: () => lastKeys, xKeys: () => lastXKeys, auto: () => (autoState ? autoState.code : null), names: () => ({ Halasy: officialNames?.['201536'] }) }; // names(): test hook

@@ -82,11 +82,25 @@ def clean_box_style(v):
 REFEREE_CHANGES_URL = os.environ.get('REFEREE_CHANGES_URL', 'https://raw.githubusercontent.com/pbphungary-bot/kosarlabda-kozvetito/main/data/referee_changes.json')  # '' = only the local file
 _ref_cache = {'body': None, 'at': 0}
 _hidden_g_set = False  # True once the owner has chosen the visible graphics himself (kept in the config file only, not in the answer)
+CORNER_X_MAX = 380000  # characters of the saved corner box (a QR picture is a small data URL; a big photo does not belong here)
+def clean_corner_x(v):
+    """The corner box (QR code etc.) that comes up with the advanced statistics (owner 2026-12-19): None = none, else the corner page's own config (a dict) without any video; anything else / too big = None."""
+    if not isinstance(v, dict): return None
+    c = dict(v); ct = dict(c.get('content') if isinstance(c.get('content'), dict) else {})
+    if ct.get('kind') not in ('qr', 'image'): return None  # a video cannot be kept on the server
+    for k in ('vid', 'vdur', 'name'): ct.pop(k, None)
+    c['content'] = ct; c.pop('sound', None)
+    try:
+        if len(json.dumps(c, ensure_ascii=False)) > CORNER_X_MAX: return None
+    except Exception: return None
+    return c
 _config = {'look': 'outline', 'rev': 0, 'defaults': {}, 'background': 'color', 'hiddenX': [], 'logo': clean_logos(None), 'boxStyle': clean_box_style(None), 'courtLogo': dict(COURT_LOGO0), 'optDefaults': {}, 'hiddenG': list(HIDDEN_G0)}  # hiddenX: advanced-stat rows the owner switched off for everybody (owner 2026-12-02)
 _clock = threading.Lock()
 try:
     _c = json.load(open(CONFIG_FILE, encoding='utf-8'))
     _config = {'look': _c['look'] if _c.get('look') in LOOKS else 'outline', 'rev': int(_c.get('rev', 0)), 'defaults': clean_defaults(_c.get('defaults')), 'background': _c['background'] if _c.get('background') in BACKGROUNDS else 'color', 'hiddenX': clean_keys(_c.get('hiddenX')), 'logo': clean_logos(_c.get('logo')), 'boxStyle': clean_box_style(_c.get('boxStyle')), 'courtLogo': clean_court_logo(_c.get('courtLogo')), 'optDefaults': clean_opt_defaults(_c.get('optDefaults')), 'hiddenG': clean_hidden_g(list(HIDDEN_G0) if (not _c.get('hiddenGSet') and _c.get('hiddenG') == ['livebox']) else _c.get('hiddenG'))}
+    if _c.get('cornerXHidden') is True: _config['cornerXHidden'] = True
+    if clean_corner_x(_c.get('cornerX')): _config['cornerX'] = clean_corner_x(_c.get('cornerX'))  # present in the answer only when a box is saved
     _hidden_g_set = bool(_c.get('hiddenGSet'))  # False + a stored ['livebox'] = the OLD default (never chosen by the owner): the new default applies
 except Exception: pass
 
@@ -133,6 +147,27 @@ def set_logo(logo):
     with _clock:
         new = clean_logo({**_config['logo'][g], **{k: v for k, v in logo.items() if k != 'graphic'}})
         if new != _config['logo'][g]: _config['logo'] = {**_config['logo'], g: new}; _config['rev'] += 1; _save_config()
+        return dict(_config)
+
+def set_corner_x(v):
+    """Stores (or, with None, removes) the corner box of the advanced statistics. Returns the new config, or None when the value is bad."""
+    new = None if v is None else clean_corner_x(v)
+    if v is not None and new is None: return None
+    with _clock:
+        if new != _config.get('cornerX'):
+            if new is None: _config.pop('cornerX', None)
+            else: _config['cornerX'] = new
+            _config['rev'] += 1; _save_config()
+        return dict(_config)
+
+def set_corner_x_hidden(v):
+    """Hides / shows the saved corner box without deleting it (the key is in the answer only while hidden). Returns the new config, or None when the value is not a boolean."""
+    if not isinstance(v, bool): return None
+    with _clock:
+        if v != bool(_config.get('cornerXHidden')):
+            if v: _config['cornerXHidden'] = True
+            else: _config.pop('cornerXHidden', None)
+            _config['rev'] += 1; _save_config()
         return dict(_config)
 
 def set_court_logo(patch):
@@ -459,11 +494,12 @@ class H(http.server.SimpleHTTPRequestHandler):
         if not is_admin((q.get('admin') or [''])[0]): return self._reply(403, b'admin key missing or wrong')
         try:
             n = int(self.headers.get('Content-Length') or 0)
-            if n <= 0 or n > 4096: return self._reply(400, b'bad size')
+            if n <= 0 or n > CORNER_X_MAX + 4096: return self._reply(400, b'bad size')
             body = json.loads(self.rfile.read(n).decode('utf-8'))
             if not isinstance(body, dict): return self._reply(400, b'bad json')
+            if n > 4096 and 'cornerX' not in body: return self._reply(400, b'bad size')
         except Exception: return self._reply(400, b'bad json')
-        if not any(k in body for k in ('look', 'defaults', 'background', 'hiddenX', 'logo', 'boxStyle', 'courtLogo', 'optDefaults', 'hiddenG')): return self._reply(400, b'nothing to set')
+        if not any(k in body for k in ('cornerX', 'cornerXHidden', 'look', 'defaults', 'background', 'hiddenX', 'logo', 'boxStyle', 'courtLogo', 'optDefaults', 'hiddenG')): return self._reply(400, b'nothing to set')
         cfg = None
         if 'look' in body:
             cfg = set_look(body['look'])
@@ -483,6 +519,12 @@ class H(http.server.SimpleHTTPRequestHandler):
         if 'optDefaults' in body:
             cfg = set_opt_defaults(body['optDefaults'])
             if cfg is None: return self._reply(400, b'bad optDefaults')
+        if 'cornerX' in body:
+            cfg = set_corner_x(body['cornerX'])
+            if cfg is None: return self._reply(400, b'bad cornerX')
+        if 'cornerXHidden' in body:
+            cfg = set_corner_x_hidden(body['cornerXHidden'])
+            if cfg is None: return self._reply(400, b'bad cornerXHidden')
         if 'courtLogo' in body:
             cfg = set_court_logo(body['courtLogo'])
             if cfg is None: return self._reply(400, b'bad courtLogo')
