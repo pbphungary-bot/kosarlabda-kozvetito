@@ -2,7 +2,7 @@
   "league": "women",
   "source": "hunbasket",
   "source_url": "https://hunbasket.hu/csapatok",
-  "updated_at": "2026-12-18T12:50:08.582324+00:00",
+  "updated_at": "2026-12-18T22:01:10.836925+00:00",
   "teams": [
     {
       "name": "BKG-PRIMA Szigetszentmiklós",
@@ -135,18 +135,18 @@
       "aliases": [],
       "periods": {
         "season": {
-          "ppg": 71.9,
-          "fg2_pct": 45.6,
-          "fg3_pct": 29.9,
-          "ft_pct": 70.7,
-          "dreb": 26.2,
-          "oreb": 12.5,
+          "ppg": 73.6,
+          "fg2_pct": 47.2,
+          "fg3_pct": 29.6,
+          "ft_pct": 69.9,
+          "dreb": 25.9,
+          "oreb": 12.8,
           "reb": 38.7,
-          "ast": 16.4,
-          "stl": 10.8,
+          "ast": 17.5,
+          "stl": 11.6,
           "tov": 18.0,
           "blk": 1.5,
-          "val": 99.4
+          "val": 103.3
         }
       },
       "source_url": "https://hunbasket.hu/csapatstatisztika/x2627/whun/19006"
@@ -199,17 +199,17 @@
       "periods": {
         "season": {
           "ppg": 58.9,
-          "fg2_pct": 40.0,
-          "fg3_pct": 22.3,
-          "ft_pct": 68.9,
-          "dreb": 26.6,
-          "oreb": 11.0,
-          "reb": 37.6,
-          "ast": 10.2,
-          "stl": 9.8,
+          "fg2_pct": 39.5,
+          "fg3_pct": 24.2,
+          "ft_pct": 68.1,
+          "dreb": 26.4,
+          "oreb": 11.1,
+          "reb": 37.5,
+          "ast": 10.4,
+          "stl": 9.4,
           "tov": 21.0,
           "blk": 2.8,
-          "val": 75.5
+          "val": 74.7
         }
       },
       "source_url": "https://hunbasket.hu/csapatstatisztika/x2627/whun/51149"

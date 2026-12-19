@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T02:52:47.499709+00:00",
+ "updated_at": "2026-12-18T23:45:30.637926+00:00",
  "changes": [
   {
    "game": "hun_134913",
@@ -25,6 +25,84 @@
    ],
    "added": [
     "Goda László"
+   ]
+  },
+  {
+   "game": "hun_134911",
+   "league": "men",
+   "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134911",
+   "home": "Falco-Vulcano Energia KC Szombathely",
+   "away": "NHSZ-Szolnoki Olajbányász",
+   "at": "2026-12-18T23:45:30.637926+00:00",
+   "id": "hun_134911|referees|2026-12-18T23:45:30.637926+00:00",
+   "kind": "referees",
+   "old": [
+    "Földházi Tamás Péter",
+    "Makrai Márton",
+    "Minár László Balázs"
+   ],
+   "new": [
+    "Benczur Tamás",
+    "Makrai Márton",
+    "Minár László Balázs"
+   ],
+   "removed": [
+    "Földházi Tamás Péter"
+   ],
+   "added": [
+    "Benczur Tamás"
+   ]
+  },
+  {
+   "game": "hun_134917",
+   "league": "men",
+   "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134917",
+   "home": "Endo Plus Service-Honvéd",
+   "away": "Délút-SZTE-Szedeák",
+   "at": "2026-12-18T23:45:30.637926+00:00",
+   "id": "hun_134917|referees|2026-12-18T23:45:30.637926+00:00",
+   "kind": "referees",
+   "old": [
+    "Benczur Tamás",
+    "Dr. Németh Patrik",
+    "Horváth Csongor Béla"
+   ],
+   "new": [
+    "Györfy Rúben",
+    "Dr. Németh Patrik",
+    "Horváth Csongor Béla"
+   ],
+   "removed": [
+    "Benczur Tamás"
+   ],
+   "added": [
+    "Györfy Rúben"
+   ]
+  },
+  {
+   "game": "whun_135617",
+   "league": "women",
+   "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135617",
+   "home": "KSC Szekszárd",
+   "away": "DVTK HUNTHERM",
+   "at": "2026-12-18T23:45:30.637926+00:00",
+   "id": "whun_135617|referees|2026-12-18T23:45:30.637926+00:00",
+   "kind": "referees",
+   "old": [
+    "Györfy Rúben",
+    "Söjtöry Tamás Ferenc",
+    "Téczely Roland Balázs"
+   ],
+   "new": [
+    "Söjtöry Tamás Ferenc",
+    "Rózsavölgyi Alexandra",
+    "Téczely Roland Balázs"
+   ],
+   "removed": [
+    "Györfy Rúben"
+   ],
+   "added": [
+    "Rózsavölgyi Alexandra"
    ]
   }
  ]

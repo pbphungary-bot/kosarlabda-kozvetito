@@ -341,9 +341,11 @@ export function psNormalize(league, cfg) {
   c.auto = Math.min(c.cols, Math.max(0, Math.round(c.auto ?? d.auto)));
   // data source of every column: manual | season | career | last (last N games); default: the old "auto" column is the season
   c.lastN = Math.min(20, Math.max(1, Math.round(c.lastN) || 5));
-  const ok = ['manual', 'season', 'seasonAll', 'prev', 'prevAll', 'pick', 'pickAll', 'career', 'last'];
+  const ok = ['manual', 'season', 'seasonAll', 'prev', 'prevAll', 'pick', 'pickAll', 'career', 'last', 'range'];
   c.colSrc = Array.from({ length: c.cols }, (_, i) => (ok.includes(cfg?.colSrc?.[i]) ? cfg.colSrc[i] : (cfg?.colSrc ? 'manual' : (i + 1 === c.auto ? 'season' : 'manual'))));
   c.colN = Array.from({ length: c.cols }, (_, i) => Math.min(20, Math.max(1, Math.round(cfg?.colN?.[i]) || c.lastN))); // N of a "last N games" column: its own, the old shared value as default
+  c.colFrom = Array.from({ length: c.cols }, (_, i) => Math.min(99, Math.max(1, Math.round(cfg?.colFrom?.[i]) || 1))); // games X–Y of a "range" column (owner 2026-12-16), counted from 1 in playing order
+  c.colTo = Array.from({ length: c.cols }, (_, i) => Math.min(99, Math.max(1, Math.round(cfg?.colTo?.[i]) || 6)));
   c.colSeason = Array.from({ length: c.cols }, (_, i) => (/^\d{4}\/\d{4}$/.test(cfg?.colSeason?.[i] || '') ? cfg.colSeason[i] : '')); // season picked by hand per column ('' = the newest earlier one)
   c.photoH = c.photoH > 0 ? c.photoH : 0; // 0 = as tall as the panel allows
   for (const k of ['fsRows', 'fsHeaders', 'fsTitle', 'fsSub']) c[k] = c[k] > 0 ? Math.min(300, c[k]) : 0; // font sizes in px, 0 = the PSD's
