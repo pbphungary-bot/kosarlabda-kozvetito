@@ -107,6 +107,17 @@ test('player special (owner 2026-12-16): a column can show games X–Y in playin
   assert.ok(c.colFrom[1] >= 1 && c.colTo[1] >= 1);
 });
 
+test('player special (owner 2026-12-19): a column can show only the games the team won or lost', async () => {
+  const { psNormalize } = await import('../graphics/js/templates.js');
+  const { resultGamesMap } = await import('../graphics/js/binders.js');
+  assert.deepEqual(psNormalize('men', { cols: 2, colSrc: ['wins', 'losses'] }).colSrc, ['wins', 'losses']);
+  const row = (win, pts) => ({ date: '2026. 10. 01.', win, loss: !win, stats: Array.from({ length: 23 }, (_, i) => (i === 1 ? String(pts) : '1')) });
+  const page = { gamelog: [row(true, 20), row(true, 10), row(false, 4)] };
+  assert.equal(resultGamesMap(page, true)['M.'], '2'); assert.equal(+resultGamesMap(page, true)['P.'], 15);
+  assert.equal(+resultGamesMap(page, false)['P.'], 4);
+  assert.equal(resultGamesMap({ gamelog: [row(true, 9)] }, false), null, 'no lost game: nothing invented');
+});
+
 test('player special (owner 2026-12-11): every season of the player page can be picked by hand, regular season or all series', async () => {
   const avg = pts => Array.from({ length: 24 }, (_, i) => (i === 2 ? String(pts) : '1'));
   const page = { url: 'https://hunbasket.hu/jatekos/x2627/hun/A1/x', career: {

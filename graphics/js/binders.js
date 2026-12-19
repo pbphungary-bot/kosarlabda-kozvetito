@@ -465,6 +465,8 @@ export function chronoLog(page) {
   const key = x => { const d = String(x.date || '').match(/\d+/g) || []; return d.length >= 3 ? +d[0] * 10000 + +d[1] * 100 + +d[2] : 0; };
   return (page?.gamelog || []).map((x, i) => [x, i]).sort((a, b) => key(a[0]) - key(b[0]) || a[1] - b[1]).map(e => e[0]);
 }
+/** Average of the player's games his team won (win = true) or lost (win = false); null when there is none (owner 2026-12-19). */
+export function resultGamesMap(page, win) { return gamesMap((page?.gamelog || []).filter(x => (win ? x.win : x.loss) === true)); }
 /** Average of a list of game-log rows, as a map of the season column names (percentages from the sums); null for an empty list. */
 function gamesMap(g) {
   if (!g.length) return null;
@@ -552,6 +554,7 @@ export function bindPlayerSpecial(store, lg, teamId, playerKey, tpl) {
     if (kind === 'manual') return null;
     if (kind === 'career') return car ? { map: car.map, label: 'Hunbasket játékosoldal – karrier (alapszakasz)', head: car.seasons.length ? `Karrier\n${car.seasons[0].slice(0, 4)}–${car.seasons.at(-1).slice(5)}` : 'Karrier' } : null;
     if (kind === 'last') { const n = cfg.colN[k - 1], m = lastGamesMap(page, n); return m ? { map: m, label: `Hunbasket játékosoldal – az utolsó ${m['M.']} meccs átlaga`, head: `Utolsó ${m['M.']}\nmeccs` } : null; }
+    if (kind === 'wins' || kind === 'losses') { const m = resultGamesMap(page, kind === 'wins'); return m ? { map: m, label: `Hunbasket játékosoldal – a ${kind === 'wins' ? 'győzelmekben' : 'vereségekben'} (${m['M.']} meccs) mért átlag`, head: `${kind === 'wins' ? 'Győzelmekben' : 'Vereségekben'}\n(${m['M.']} meccs)` } : null; }
     if (kind === 'range') { const rg = gamesRange(page, cfg.colFrom[k - 1], cfg.colTo[k - 1]), m = rg.total ? rangeGamesMap(page, rg.from, rg.to) : null; return m ? { map: m, label: `Hunbasket játékosoldal – a(z) ${rg.from}.–${rg.to}. meccs átlaga (lejátszás sorrendben)`, head: `${rg.from}.–${rg.to}.\nmeccs` } : null; }
     if (kind === 'pick' || kind === 'pickAll') return pickSeason(kind === 'pick' ? 'regular' : 'summary', k);
     return seasonMaps[kind] || null;
