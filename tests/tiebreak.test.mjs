@@ -102,3 +102,10 @@ test('Minitabella: taller rows and wider columns move every row / column, the pa
   assert.deepEqual(same.panel, base.panel, 'no change asked = nothing moves');
   assert.equal(tbDims({ row: 9999 }).row, 200, 'limits');
 });
+
+test('mini table column: a club outside the tied group gets a dash, the footnote names the tied clubs (owner 2026-12-19)', async () => {
+  const store = await loadStore(), v = bindTiebreak(store, 'men', ['szedeak', 'sopron', 'kormend']);
+  const h = [0, 1, 2].map(i => v[`r${i}.name`].text + ':' + v[`r${i}.h2h`].text);
+  assert.equal(v['r2.h2h'].text, '–', h.join(' | '));
+  assert.match(v['r0.h2h'].text, /^\d–\d/); assert.match(v.foot.text, /mini tabella: .+ – .+/);
+});

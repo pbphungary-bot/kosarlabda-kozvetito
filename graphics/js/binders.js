@@ -465,8 +465,19 @@ export function chronoLog(page) {
   const key = x => { const d = String(x.date || '').match(/\d+/g) || []; return d.length >= 3 ? +d[0] * 10000 + +d[1] * 100 + +d[2] : 0; };
   return (page?.gamelog || []).map((x, i) => [x, i]).sort((a, b) => key(a[0]) - key(b[0]) || a[1] - b[1]).map(e => e[0]);
 }
+/** Did the player's team win this game-log row? Decided from the real match score (the collector's own win / loss flags are NOT reliable: every row came out as a win), true / false / null (game not in the schedule data = not counted, nothing invented).
+ *  `fixtures` = the league's schedule; the player's side is the one that is NOT the logged opponent (works after a transfer too), `teamId` is the fallback. */
+export function gameWon(g, fixtures, teamId) {
+  const f = (fixtures || []).find(x => x.url && g.game_url && x.url === g.game_url);
+  if (!f || f.status !== 'finished' || !f.score) return null;
+  const norm = x => String(x || '').toLowerCase().replace(/\s+/g, ' ').trim(), opp = norm(g.opponent);
+  const home = norm(f.home) === opp ? false : norm(f.away) === opp ? true : f.homeId === teamId ? true : f.awayId === teamId ? false : null;
+  if (home === null) return null;
+  const own = home ? f.score.home : f.score.away, other = home ? f.score.away : f.score.home;
+  return own === other ? null : own > other;
+}
 /** Average of the player's games his team won (win = true) or lost (win = false); null when there is none (owner 2026-12-19). */
-export function resultGamesMap(page, win) { return gamesMap((page?.gamelog || []).filter(x => (win ? x.win : x.loss) === true)); }
+export function resultGamesMap(page, win, fixtures, teamId) { return gamesMap((page?.gamelog || []).filter(g => gameWon(g, fixtures, teamId) === win)); }
 /** Average of a list of game-log rows, as a map of the season column names (percentages from the sums); null for an empty list. */
 function gamesMap(g) {
   if (!g.length) return null;
@@ -554,7 +565,7 @@ export function bindPlayerSpecial(store, lg, teamId, playerKey, tpl) {
     if (kind === 'manual') return null;
     if (kind === 'career') return car ? { map: car.map, label: 'Hunbasket játékosoldal – karrier (alapszakasz)', head: car.seasons.length ? `Karrier\n${car.seasons[0].slice(0, 4)}–${car.seasons.at(-1).slice(5)}` : 'Karrier' } : null;
     if (kind === 'last') { const n = cfg.colN[k - 1], m = lastGamesMap(page, n); return m ? { map: m, label: `Hunbasket játékosoldal – az utolsó ${m['M.']} meccs átlaga`, head: `Utolsó ${m['M.']}\nmeccs` } : null; }
-    if (kind === 'wins' || kind === 'losses') { const m = resultGamesMap(page, kind === 'wins'); return m ? { map: m, label: `Hunbasket játékosoldal – a ${kind === 'wins' ? 'győzelmekben' : 'vereségekben'} (${m['M.']} meccs) mért átlag`, head: `${kind === 'wins' ? 'Győzelmekben' : 'Vereségekben'}\n(${m['M.']} meccs)` } : null; }
+    if (kind === 'wins' || kind === 'losses') { const m = resultGamesMap(page, kind === 'wins', store.league(lg).fixtures, teamId); return m ? { map: m, label: `Hunbasket játékosoldal – a ${kind === 'wins' ? 'győzelmekben' : 'vereségekben'} (${m['M.']} meccs) mért átlag`, head: `${kind === 'wins' ? 'Győzelmekben' : 'Vereségekben'}\n(${m['M.']} meccs)` } : null; }
     if (kind === 'range') { const rg = gamesRange(page, cfg.colFrom[k - 1], cfg.colTo[k - 1]), m = rg.total ? rangeGamesMap(page, rg.from, rg.to) : null; return m ? { map: m, label: `Hunbasket játékosoldal – a(z) ${rg.from}.–${rg.to}. meccs átlaga (lejátszás sorrendben)`, head: `${rg.from}.–${rg.to}.\nmeccs` } : null; }
     if (kind === 'pick' || kind === 'pickAll') return pickSeason(kind === 'pick' ? 'regular' : 'summary', k);
     return seasonMaps[kind] || null;
@@ -754,7 +765,7 @@ export function bindTiebreak(store, lg, ids, kupa = null) {
   const SRC = 'Hunbasket tabella + az idei menetrend (lejátszott meccsek)';
   const { rows } = miniTable(store.league(lg).fixtures, chosen, id => store.standing(lg, id));
   const kupaSt = kupa && store.league(lg).kupaq?.teams ? kupaStatus(store.league(lg).kupaq, store.league(lg).fixtures, kupa.manual || {}) : null, anyIn = !!kupaSt && rows.some(r => kupaSt[r.id]?.state === 'in');
-  const w = tbWidth(n), h = tbHeight(n);
+  const anyTied = rows.some(r => r.crit), w = tbWidth(n), h = tbHeight(n);
   v.panel = n ? { geom: { box: [x + w / 2, y + h / 2, w, h] } } : { visible: false };
   v.strip = n ? trio(lg, { geom: { box: trioBox(lg, x + w / 2, y + h + TRIO_GAP, 1, true) } }) : trio(lg, { visible: false });
   const T = (text, extra = {}) => ({ text, source: SRC, ...extra });
@@ -772,7 +783,8 @@ export function bindTiebreak(store, lg, ids, kupa = null) {
     v[`r${r}.name`] = T((c.short || c.official || R.id).toUpperCase());
     if (kupaSt?.[R.id]?.state === 'in') { v[`r${r}.name`] = T((c.short || c.official || R.id).toUpperCase(), { color: WIN, source: 'Magyar Kupa: bejutott (a kisokos feltételei és a kör eredményei alapján)' }); v[`r${r}.star`] = T('*', { color: WIN, source: 'Magyar Kupa: bejutott' }); }
     v[`r${r}.wl`] = R.missing ? T('–', { source: 'Nincs tabella-adat ehhez a csapathoz', missing: true }) : T(`${R.wins}–${R.losses}`);
-    v[`r${r}.h2h`] = T(`${R.h2hW}–${R.h2hL}  (${sgn(R.h2hDiff)})`, { source: 'A kiválasztott csapatok egymás elleni meccsei' });
+    // owner 2026-12-19 ("mathematically bad"): when some clubs are level on wins, the mini table belongs to THEM only; a club outside the tied group has no mini table (its cell would count other games than the tied clubs' cells)
+    v[`r${r}.h2h`] = anyTied && !R.crit ? T('–', { color: '#8d95a3', source: 'Nem azonos győzelemszámú csapat: nincs mini tabella (az eredményei az oszlopokban látszanak)' }) : T(`${R.h2hW}–${R.h2hL}  (${sgn(R.h2hDiff)})`, { source: 'A kiválasztott csapatok egymás elleni meccsei' });
     v[`r${r}.all`] = R.missing ? T('–', { missing: true, source: 'Nincs tabella-adat ehhez a csapathoz' }) : T(sgn(R.diff), { color: R.diff > 0 ? WIN : R.diff < 0 ? RED : WHITE_TXT });
     for (let j = 0; j < n; j++) {
       if (j === r) { v[`r${r}.c${j}.0`] = T('–', { color: '#8d95a3', source: '', geom: { y: y + pad + head + row * r + row / 2 + 0.3715 * 26 } }); continue; } // the dash of the diagonal stands in the middle of the cell
@@ -780,8 +792,9 @@ export function bindTiebreak(store, lg, ids, kupa = null) {
       res.forEach((g, k) => { v[`r${r}.c${j}.${k}`] = T(`${g.home ? '' : '@ '}${g.own}–${g.opp}`, { color: g.own > g.opp ? WIN : g.own < g.opp ? RED : WHITE_TXT, source: `${SRC} – ${g.home ? 'hazai' : 'idegenbeli (@)'}${g.date ? ', ' + g.date : ''}`, ...(res.length === 1 ? { geom: { y: cy + 0.3715 * 26 } } : {}) }); });
     }
   }
+  const tiedGroups = [...new Set(rows.filter(r => r.crit).map(r => r.wins))].map(w => rows.filter(r => r.crit && r.wins === w).map(r => (club(lg, r.id).short || r.id).toUpperCase())), tiedNote = tiedGroups.length ? ' · mini tabella: ' + tiedGroups.map(g => g.join(' – ')).join(' / ') : '';
   const crits = [...new Set(rows.map(r => r.crit).filter(Boolean))], footY = y + h - pad - TB_PANEL.foot / 2 + 0.3715 * 24 + 4;
-  v.foot = T((crits.length ? 'Azonos győzelemszámnál: ' + crits.join(' / ').toLowerCase() + ' dönt' : 'Az egymás elleni mutatók az azonos győzelemszámú csapatok mini tabelláját mutatják') + ' · @ = idegenben' + (anyIn ? ' · * = bejutott a Magyar Kupába' : ''), { geom: { y: footY } });
+  v.foot = T((crits.length ? 'Azonos győzelemszámnál: ' + crits.join(' / ').toLowerCase() + ' dönt' : 'Az egymás elleni mutatók az azonos győzelemszámú csapatok mini tabelláját mutatják') + tiedNote + ' · @ = idegenben' + (anyIn ? ' · * = bejutott a Magyar Kupába' : ''), { geom: { y: footY } });
   return v;
 }
 
