@@ -1,18 +1,18 @@
 {
   "competition": "Férfi NB I/A",
   "source": "https://hunbasket.hu/tabella/ferfi",
-  "updated_at": "2026-12-19T17:34:20.518129+00:00",
-  "checked_at": "2026-12-19T17:34:20.518129+00:00",
+  "updated_at": "2026-12-19T20:29:28.445849+00:00",
+  "checked_at": "2026-12-19T20:29:28.445849+00:00",
   "standings": [
     {
       "rank": 1,
       "name": "Atomerőmű SE",
-      "played": 12,
-      "points": 23,
-      "wins": 11,
+      "played": 13,
+      "points": 25,
+      "wins": 12,
       "losses": 1,
-      "scored": 1183,
-      "conceded": 958
+      "scored": 1280,
+      "conceded": 1028
     },
     {
       "rank": 2,
@@ -26,6 +26,16 @@
     },
     {
       "rank": 3,
+      "name": "Alba Fehérvár",
+      "played": 13,
+      "points": 21,
+      "wins": 8,
+      "losses": 5,
+      "scored": 1181,
+      "conceded": 1109
+    },
+    {
+      "rank": 4,
       "name": "Kometa-KVGY Kaposvári KK",
       "played": 13,
       "points": 21,
@@ -35,7 +45,7 @@
       "conceded": 1241
     },
     {
-      "rank": 4,
+      "rank": 5,
       "name": "NHSZ-Szolnoki Olajbányász",
       "played": 13,
       "points": 21,
@@ -45,44 +55,34 @@
       "conceded": 1102
     },
     {
-      "rank": 5,
-      "name": "Endo Plus Service-Honvéd",
-      "played": 12,
-      "points": 19,
-      "wins": 7,
-      "losses": 5,
-      "scored": 1102,
-      "conceded": 1079
-    },
-    {
       "rank": 6,
-      "name": "Alba Fehérvár",
-      "played": 12,
-      "points": 19,
+      "name": "Délút-SZTE-Szedeák",
+      "played": 13,
+      "points": 20,
       "wins": 7,
-      "losses": 5,
-      "scored": 1088,
-      "conceded": 1022
+      "losses": 6,
+      "scored": 1033,
+      "conceded": 1070
     },
     {
       "rank": 7,
-      "name": "Délút-SZTE-Szedeák",
-      "played": 12,
-      "points": 18,
-      "wins": 6,
+      "name": "Sopron KC",
+      "played": 13,
+      "points": 20,
+      "wins": 7,
       "losses": 6,
-      "scored": 950,
-      "conceded": 990
+      "scored": 1086,
+      "conceded": 1069
     },
     {
       "rank": 8,
-      "name": "Sopron KC",
-      "played": 12,
-      "points": 18,
-      "wins": 6,
+      "name": "Endo Plus Service-Honvéd",
+      "played": 13,
+      "points": 20,
+      "wins": 7,
       "losses": 6,
-      "scored": 996,
-      "conceded": 984
+      "scored": 1182,
+      "conceded": 1162
     },
     {
       "rank": 9,
@@ -97,52 +97,52 @@
     {
       "rank": 10,
       "name": "Egis Körmend",
-      "played": 12,
-      "points": 17,
+      "played": 13,
+      "points": 18,
       "wins": 5,
-      "losses": 7,
-      "scored": 1069,
-      "conceded": 1130
+      "losses": 8,
+      "scored": 1152,
+      "conceded": 1227
     },
     {
       "rank": 11,
-      "name": "OSE Lions",
-      "played": 12,
-      "points": 16,
+      "name": "DEAC",
+      "played": 13,
+      "points": 17,
       "wins": 4,
-      "losses": 8,
-      "scored": 1009,
-      "conceded": 1092
+      "losses": 9,
+      "scored": 1126,
+      "conceded": 1162
     },
     {
       "rank": 12,
-      "name": "DEAC",
-      "played": 12,
-      "points": 15,
-      "wins": 3,
+      "name": "OSE Lions",
+      "played": 13,
+      "points": 17,
+      "wins": 4,
       "losses": 9,
-      "scored": 1029,
-      "conceded": 1079
+      "scored": 1079,
+      "conceded": 1189
     },
     {
       "rank": 13,
       "name": "Duna Aszfalt-DTKH Kecskemét",
-      "played": 12,
-      "points": 15,
+      "played": 13,
+      "points": 16,
       "wins": 3,
-      "losses": 9,
-      "scored": 929,
-      "conceded": 1081
+      "losses": 10,
+      "scored": 1014,
+      "conceded": 1171
     },
     {
       "rank": 14,
       "name": "NKA Universitas Pécs",
-      "played": 12,
-      "points": 13,
+      "played": 13,
+      "points": 14,
       "wins": 1,
-      "losses": 11,
-      "scored": 974,
-      "conceded": 1113
+      "losses": 12,
+      "scored": 1061,
+      "conceded": 1206
     }
   ]
 }

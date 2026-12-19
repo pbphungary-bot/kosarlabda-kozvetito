@@ -1,8 +1,8 @@
 {
   "competition": "Női NB I/A",
   "source": "https://hunbasket.hu/tabella/noi",
-  "updated_at": "2026-12-18T22:22:14.854489+00:00",
-  "checked_at": "2026-12-19T17:34:22.696919+00:00",
+  "updated_at": "2026-12-19T20:29:32.825939+00:00",
+  "checked_at": "2026-12-19T20:29:32.825939+00:00",
   "standings": [
     {
       "rank": 1,
@@ -17,42 +17,42 @@
     {
       "rank": 2,
       "name": "Csata TKK",
-      "played": 11,
-      "points": 20,
+      "played": 12,
+      "points": 21,
       "wins": 9,
-      "losses": 2,
-      "scored": 876,
-      "conceded": 703
+      "losses": 3,
+      "scored": 945,
+      "conceded": 774
     },
     {
       "rank": 3,
       "name": "DVTK HUNTHERM",
-      "played": 11,
-      "points": 20,
+      "played": 12,
+      "points": 21,
       "wins": 9,
-      "losses": 2,
-      "scored": 818,
-      "conceded": 638
+      "losses": 3,
+      "scored": 878,
+      "conceded": 702
     },
     {
       "rank": 4,
       "name": "KSC Szekszárd",
-      "played": 11,
-      "points": 18,
-      "wins": 7,
+      "played": 12,
+      "points": 20,
+      "wins": 8,
       "losses": 4,
-      "scored": 878,
-      "conceded": 723
+      "scored": 942,
+      "conceded": 783
     },
     {
       "rank": 5,
       "name": "ETO Basket",
-      "played": 11,
-      "points": 18,
-      "wins": 7,
+      "played": 12,
+      "points": 20,
+      "wins": 8,
       "losses": 4,
-      "scored": 763,
-      "conceded": 705
+      "scored": 834,
+      "conceded": 774
     },
     {
       "rank": 6,
@@ -67,12 +67,12 @@
     {
       "rank": 7,
       "name": "VBW CEKK Cegléd",
-      "played": 11,
-      "points": 16,
-      "wins": 5,
+      "played": 12,
+      "points": 18,
+      "wins": 6,
       "losses": 6,
-      "scored": 723,
-      "conceded": 839
+      "scored": 788,
+      "conceded": 891
     },
     {
       "rank": 8,
@@ -87,12 +87,12 @@
     {
       "rank": 9,
       "name": "TFSE",
-      "played": 10,
-      "points": 12,
+      "played": 11,
+      "points": 13,
       "wins": 2,
-      "losses": 8,
-      "scored": 662,
-      "conceded": 703
+      "losses": 9,
+      "scored": 714,
+      "conceded": 768
     },
     {
       "rank": 10,
