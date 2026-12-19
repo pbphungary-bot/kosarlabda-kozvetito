@@ -10,3 +10,4 @@ node_modules/
 .live-server.log
 .live-config.json*
 data/.alumni_roster_*.json
+.live-docks.json*
