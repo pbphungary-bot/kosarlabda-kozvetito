@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-19T13:54:44.171709+00:00",
+  "checked_at": "2026-12-19T18:08:07.214745+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 3,
+      "added": 1,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -13,8 +13,8 @@
     {
       "source": "WBasket.hu",
       "status": "ok",
-      "candidates": 33,
-      "added": 4,
+      "candidates": 34,
+      "added": 1,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -47,8 +47,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 48,
-      "added": 1,
-      "repaired": 47,
+      "added": 0,
+      "repaired": 48,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -116,8 +116,8 @@
       "candidates": 40,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 30,
+      "added": 1,
+      "repaired": 29,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -164,8 +164,8 @@
       "candidates": 14,
       "attempted": 14,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 13,
+      "added": 0,
+      "repaired": 14,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 14,
@@ -539,22 +539,71 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "ok",
-      "reason": "articles_available",
+      "status": "partial",
+      "reason": "partial_extraction_or_listing_failure",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
       "candidates": 30,
       "attempted": 30,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 29,
-      "article_errors": 0,
-      "listing_errors": [],
-      "usable_articles": 30,
+      "added": 0,
+      "repaired": 27,
+      "article_errors": 3,
+      "listing_errors": [
+        "article https://tfse.hu/a-zaro-negyed-dontott-bekescsaban/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/harom-negyeden-at-szoros-csata-az-utolso-negyedben-dontott-a-pecs/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/a-masodik-negyedben-kerult-donto-elonybe-a-sopron/: TimeoutError: The read operation timed out"
+      ],
+      "usable_articles": 27,
       "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "BB1.hu",
+      "title": "Jól kezdett Szombathelyen, de vereséget szenvedett a Szolnok idegenben",
+      "summary": "Játékvezetők: Benczur Tamás, Makrai Márton, Minár László Balázs (Dr.",
+      "url": "https://bball1.hu/jol-kezdett-szombathelyen-de-vereseget-szenvedett-a-szolnok-idegenben/",
+      "published_at": "2026-12-19T18:15:16+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "",
+      "summary": "Az első percekben fej-fej mellett haladtak a csapatok.",
+      "url": "https://wbasket.hu/210398-2/",
+      "published_at": "2026.12.19. 18:11",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "Klub: Duna Aszfalt-DTKH Kecskemét",
+      "title": "Évzáró Sopronban",
+      "summary": "Az egyre jobb formába lendülő Duna Aszfalt-DTKH Kecskemét a Pécs és a Körmend legyőzése után ezúttal Sopronba látogat.",
+      "url": "https://ktekosar.hu/hirek/evzaro-sopronban/",
+      "published_at": "2026. 12. 19., 18:00",
+      "summary_method": "article_body",
+      "publisher_club": "Duna Aszfalt-DTKH Kecskemét",
+      "league": "men",
+      "teams": [
+        "men|Kecskemét"
+      ]
+    },
+    {
+      "source": "Klub: DVTK HUNTHERM",
+      "title": "KSC Szekszárd - DVTK HUNTHERM élőben",
+      "summary": "December 19., szombat 14:00 (Szekszárd, Szekszárdi Sportközpont) KSC Szekszárd - DVTK HUNTHERM",
+      "url": "http://dvtk.eu/37825-KSC_Szekszard_DVTK_HUNTHERM_eloben-cikk-kosarlabda/",
+      "published_at": "2026-12-19T17:50:00+01:00",
+      "summary_method": "article_body",
+      "publisher_club": "DVTK HUNTHERM",
+      "league": "women",
+      "teams": [
+        "women|DVTK HUNTHERM"
+      ]
+    },
     {
       "source": "BB1.hu",
       "title": "Élő közvetítések",
@@ -17626,19 +17675,6 @@
       ]
     },
     {
-      "source": "Klub: Duna Aszfalt-DTKH Kecskemét",
-      "title": "Évzáró Sopronban",
-      "summary": "Az egyre jobb formába lendülő Duna Aszfalt-DTKH Kecskemét a Pécs és a Körmend legyőzése után ezúttal Sopronba látogat.",
-      "url": "https://ktekosar.hu/hirek/evzaro-sopronban/",
-      "published_at": null,
-      "summary_method": "article_body",
-      "publisher_club": "Duna Aszfalt-DTKH Kecskemét",
-      "league": "men",
-      "teams": [
-        "men|Kecskemét"
-      ]
-    },
-    {
       "source": "Klub: TFSE",
       "title": "Értékes győzelmet arattunk Debrecenben!",
       "summary": "Női csapatunk négygólos győzelmet aratott a DVSC SKYLINE U20 otthonában.",
@@ -21960,6 +21996,19 @@
       "published_at": null,
       "summary_method": "headline_fallback",
       "teams": []
+    },
+    {
+      "source": "Klub: Egis Körmend",
+      "title": "A Magyar Kupa-indulásért lépünk pályára Debrecenben!",
+      "summary": "Egis Körmend - A háromszoros magyar bajnok, hétszeres kupagyőztes férfi kosárlabda csapat hivatalos oldala.",
+      "url": "https://www.egiskormend.hu/Hirek/A_Magyar_Kupaindulasert_lepunk_palyara_Debrecenben.html",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "Egis Körmend",
+      "league": "men",
+      "teams": [
+        "men|Körmend"
+      ]
     },
     {
       "source": "Hunbasket",
