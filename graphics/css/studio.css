@@ -56,6 +56,9 @@ body.women .template-list button.on { outline-color: var(--accent-w); }
 .selection .row2 > *, .selection .row2 select, .selection .row2 input { min-width: 0; max-width: 100%; }
 .selection label { font-size: 12px; color: var(--muted); display: grid; gap: 3px; }
 .selection .players { max-height: 220px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; padding: 6px; display: grid; gap: 2px; }
+/* a tick box with its text on ONE row (owner 2026-12-19: the boxes of the Minitabella list stood one line away from their names) */
+.selection label.chk { display: flex; flex-direction: row; align-items: center; gap: 8px; color: var(--text); font-size: 13px; }
+.selection label.chk input { width: auto; flex: none; }
 .selection .players label { flex-direction: row; display: flex; gap: 6px; align-items: center; color: var(--text); }
 .selection .players input.pnum { width: 44px; padding: 2px 4px; text-align: center; }
 

@@ -657,6 +657,38 @@ function cupDrawTpl(id, league) {
   return t;
 }
 
+// ───────────────────────── Magyar Kupa kisokos (owner 2026-12-19) ─────────────────────────
+// The federation's table of conditions as a graphic: per club "if it wins" / "if it loses" (hand-kept wording in data/kupa_qualification_<league>.json); a club that has qualified
+// (decided by kupaqual.js from the round's results or the operator's entries) gets a green name and a big green * – live, as the results arrive.
+export const CQ_PANEL = { x: 40, y: 40, w: 1150, pad: 24, head: 124, colHead: 50, row: 112, foot: 46, max: 6, name: 330, col: 410 }; // stays left of the large score bug (x ≥ 1200)
+export const cqHeight = n => CQ_PANEL.pad * 2 + CQ_PANEL.head + CQ_PANEL.colHead + CQ_PANEL.row * n + CQ_PANEL.foot;
+function cupQualTpl(id, league) {
+  const { x, y, w, pad, head, colHead, row, foot, max, name, col } = CQ_PANEL, op = 0.9882, h = cqHeight(max), els = [panelFrame(league, x, y, w, h), trioEl(league, x + w / 2, y + h + TRIO_GAP, 1, true)];
+  const txt = (size, extra) => ({ type: 'text', group: 'Magyar Kupa kisokos', size, tracking: 25, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
+  const x0 = x + pad + 8, xw = x0 + name, xl = xw + col, hy = y + pad + 40;
+  els.push(
+    txt(68, { id: 'title', label: 'Cím', x: x0, y: hy + 0.3715 * 68, align: 'left', maxWidth: w - pad * 2 - 16, minScale: 0.6 }),
+    txt(30, { id: 'subtitle', label: 'Alcím', x: x0, y: y + pad + 96 + 0.3715 * 30, align: 'left', color: '#ffc929', maxWidth: w - pad * 2 - 16, minScale: 0.6 }),
+    txt(30, { id: 'hdr.team', label: 'Fejléc – csapat', x: x0, y: y + pad + head + colHead / 2 + 0.3715 * 30, align: 'left', color: '#ffc929', maxWidth: name - 10, minScale: 0.6 }),
+    txt(30, { id: 'hdr.win', label: 'Fejléc – győzelem esetén', x: xw, y: y + pad + head + colHead / 2 + 0.3715 * 30, align: 'left', color: '#ffc929', maxWidth: col - 20, minScale: 0.6 }),
+    txt(30, { id: 'hdr.loss', label: 'Fejléc – vereség esetén', x: xl, y: y + pad + head + colHead / 2 + 0.3715 * 30, align: 'left', color: '#ffc929', maxWidth: col - 20, minScale: 0.6 }),
+  );
+  for (let r = 0; r < max; r++) {
+    const cy = y + pad + head + colHead + row * r + row / 2, g = `${r + 1}. sor`, two = (k, X, size) => [-1, 1].map((d, i) => txt(size, { id: `r${r}.${k}${i + 1}`, label: `${r + 1}. sor – ${k === 'win' ? 'győzelem' : 'vereség'} (${i + 1}. sor)`, group: g, x: X, y: cy + d * 17 + 0.3715 * size, align: 'left', maxWidth: col - 24, minScale: 0.6 }));
+    els.push(
+      { id: `r${r}.logo`, type: 'image', label: `${r + 1}. sor – logó`, group: g, box: [x0 + 38, cy, 76, 70], fit: 'contain', opacity: op, logoOutline: true },
+      txt(40, { id: `r${r}.name`, label: `${r + 1}. sor – név`, group: g, x: x0 + 90, y: cy + 0.3715 * 40, align: 'left', maxWidth: name - 150, minScale: 0.55 }),
+      txt(110, { id: `r${r}.star`, label: `${r + 1}. sor – csillag (bejutott)`, group: g, color: WIN, x: xw - 18, y: cy + 0.3715 * 110 + 26, align: 'right', maxWidth: 56, minScale: 0.6 }),
+      ...two('win', xw, 30), ...two('loss', xl, 30),
+    );
+  }
+  els.push(txt(22, { id: 'foot', label: 'Lábjegyzet', x: x0, y: y + h - pad - foot / 2 + 0.3715 * 22 + 4, align: 'left', maxWidth: w - pad * 2 - 16, minScale: 0.5 }));
+  const t = base(id, league, 'cupqual', 'Forma-panel (saját)', 'Magyar Kupa – kisokos', { elements: els, background: null, reference: null, thumb: `templates/${id}/thumb.jpg` });
+  t.panel = { box: [x, y, x + w, y + h], alpha: 0.965 };
+  t.inner = { box: [x + 8, y + 8, x + w - 8, y + h - 8], r: 22 };
+  return t;
+}
+
 // ───────────────────────── Élő statisztika (live player insert) ─────────────────────────
 // A thin pop-up strip for timeouts / quarter breaks: the official roster photo of the chosen player, name and a few statistics from the live boxscore.
 // It must not hide the broadcaster's score bug: both versions of it sit in the bottom-right corner (measured on the owner's screenshots of the two feeds:
@@ -1303,6 +1335,8 @@ const TEMPLATE_LIST = [
   tiebreakTpl('tiebreak-women', 'women'),
   cupDrawTpl('cupdraw-men', 'men'),
   cupDrawTpl('cupdraw-women', 'women'),
+  cupQualTpl('cupqual-men', 'men'),
+  cupQualTpl('cupqual-women', 'women'),
   coachTpl('coach-men', 'men'),
   coachTpl('coach-women', 'women'),
   liveEntry('livestat-men', 'men'),
@@ -1325,7 +1359,7 @@ const TEMPLATE_LIST = [
 ];
 
 /** The order of the graphics in the studio's template list (owner 2026-11-27), the same for men and women; a type not listed here would come last. */
-export const TEMPLATE_ORDER = ['intro', 'nextmatch', 'referees', 'roster', 'rostergrid', 'comparison', 'teamstats', 'results', 'resultrows', 'schedule', 'form', 'formpair', 'nextfive', 'h2h', 'tiebreak', 'cupdraw', 'playercompare', 'playerspecial', 'coach', 'extra', 'livestat', 'liveteam', 'liveleaders'];
+export const TEMPLATE_ORDER = ['intro', 'nextmatch', 'referees', 'roster', 'rostergrid', 'comparison', 'teamstats', 'results', 'resultrows', 'schedule', 'form', 'formpair', 'nextfive', 'h2h', 'tiebreak', 'cupdraw', 'cupqual', 'playercompare', 'playerspecial', 'coach', 'extra', 'livestat', 'liveteam', 'liveleaders'];
 const orderOf = t => { const i = TEMPLATE_ORDER.indexOf(t.type); return i < 0 ? TEMPLATE_ORDER.length : i; };
 export const TEMPLATES = TEMPLATE_LIST.map((t, i) => [t, i]).sort((a, b) => orderOf(a[0]) - orderOf(b[0]) || a[1] - b[1]).map(x => x[0]); // stable: the same type keeps its registry order
 
@@ -1348,6 +1382,7 @@ export const TEMPLATE_TYPES = {
   h2h: 'Egymás ellen',
   tiebreak: 'Minitabella',
   cupdraw: 'Magyar Kupa',
+  cupqual: 'Magyar Kupa – kisokos',
   extra: 'Extra (MKOSZ)',
   livestat: 'Élő statisztika (játékos)',
   liveteam: 'Élő statisztika (csapat-összevetés)',

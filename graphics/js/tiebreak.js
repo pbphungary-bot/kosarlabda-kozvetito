@@ -31,6 +31,7 @@ export function miniTable(fixtures, ids, standing) {
     r.h2hDiff = r.h2hFor - r.h2hAgainst;
     return r;
   });
+  for (const r of rows) { r.allW = r.h2hW; r.allL = r.h2hL; r.allDiff = r.h2hFor - r.h2hAgainst; } // the games among ALL chosen clubs (shown in the mini-table column, owner 2026-12-19); the ranking below still uses the tied group's own mini table
   const order = [...rows].sort((a, b) => b.wins - a.wins), out = [];
   for (let i = 0; i < order.length;) {
     let j = i; while (j < order.length && order[j].wins === order[i].wins) j++;

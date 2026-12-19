@@ -94,7 +94,7 @@ try {
     await page.waitForTimeout(400);
     const ids = await page.$$eval('#templateList button', bs => bs.map(b => b.dataset.id));
     await check(`${lg}: 20 templates offered, all of this league`, async () => {
-      assert.equal(ids.length, 23);
+      assert.equal(ids.length, 24);
       assert.ok(ids.every(id => id.endsWith('-' + lg)));
     });
     for (const id of ids) {
