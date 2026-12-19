@@ -2023,6 +2023,10 @@ try {
     await ov.waitForFunction(() => window.__overlay?.draws() > 0 && window.__overlay.cornerX().phase === 'open', null, { timeout: 30000 });
     const px = () => ov.evaluate(() => { const d = document.getElementById('cx').getContext('2d').getImageData(0, 0, 1920, 1080).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 60) n++; return n; });
     assert.ok(await px() > 5000, 'the box is on screen beside the stat');
+    const lp = await ctx.newPage(); await lp.goto(`${URL}/graphics/live.html?admin=e2e-admin-key`); await lp.waitForSelector('details[data-def="cornerX"]'); await lp.locator('details[data-def="cornerX"] summary').click();
+    assert.equal(await lp.locator('#cornerXOn').isChecked(), true, 'the live page shows the saved box as on'); await lp.uncheck('#cornerXOn');
+    for (let i = 0; i < 40 && !(await cfg()).cornerXHidden; i++) await new Promise(r => setTimeout(r, 250)); assert.equal((await cfg()).cornerXHidden, true, 'the live page can hide it');
+    await lp.check('#cornerXOn'); for (let i = 0; i < 40 && (await cfg()).cornerXHidden; i++) await new Promise(r => setTimeout(r, 250));
     await ap.check('#liveHide'); await ov.waitForFunction(() => window.__overlay.cornerX().hidden && window.__overlay.cornerX().phase === 'closed', null, { timeout: 30000 });
     assert.equal(await px(), 0, 'hidden: nothing is drawn, the box stays saved'); assert.ok((await cfg()).cornerX);
     await ap.uncheck('#liveHide'); await ov.waitForFunction(() => window.__overlay.cornerX().phase === 'open', null, { timeout: 30000 });
