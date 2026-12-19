@@ -625,7 +625,7 @@ export function rosterPlayers(store, lg, teamId, numOv = {}, hide = []) {
   }).filter(p => !(hide || []).includes(p.key)).sort((a, b) => (parseInt(a.number, 10) || 0) - (parseInt(b.number, 10) || 0) || a.i - b.i);
 }
 
-export function bindRoster(store, lg, teamId, tpl, photoIds = new Set(), numOv = {}, hide = []) {
+export function bindRoster(store, lg, teamId, tpl, photoIds = new Set(), numOv = {}, hide = [], ownPhotos = new Set()) {
   const page = store.teamPage(lg, teamId);
   const players = rosterPlayers(store, lg, teamId, numOv, hide), all = rosterPlayers(store, lg, teamId, numOv); // `all` = also the switched-off players (for the tick list)
   const src = 'Hunbasket csapatoldal (keret)';
@@ -655,8 +655,8 @@ export function bindRoster(store, lg, teamId, tpl, photoIds = new Set(), numOv =
       v[`r${i}.first`] = { text: (isForeign(p) ? n.given.slice(0, 1) : n.given.slice(0, 2)).join(' '), source: src };
       v[`r${i}.info`] = { text: [p.position, h].filter(Boolean).join(' · '), source: src };
       const id = idOf(p.url);
-      const has = !!(id && photoIds && photoIds.has(id));
-      v[`r${i}.photo`] = { src: has ? `photo/${id}` : 'photo/none', source: has ? 'Hunbasket fotó' : 'Nincs fotó (helyőrző)' };
+      const has = !!(id && photoIds && photoIds.has(id)), own = !has && ownPhotos.has(p.key); // owner 2026-12-19: the operator's own photo fills a player who has none
+      v[`r${i}.photo`] = own ? { src: `upload/rp:${p.key}`, source: 'Feltöltött fotó' } : { src: has ? `photo/${id}` : 'photo/none', source: has ? 'Hunbasket fotó' : 'Nincs fotó (helyőrző)' };
     } else {
       v[`r${i}.name`] = field(displayName(p), src);
       v[`r${i}.pos`] = field(p.position, src);
@@ -664,7 +664,8 @@ export function bindRoster(store, lg, teamId, tpl, photoIds = new Set(), numOv =
       v[`r${i}.year`] = field(p.birth_year, src);
     }
   }
-  return { values: v, players, all, missing: false };
+  const noPhoto = grid ? all.filter(p => { const id = idOf(p.url); return !(id && photoIds && photoIds.has(id)); }).map(p => p.key) : [];
+  return { values: v, players, all, noPhoto, missing: false };
 }
 
 

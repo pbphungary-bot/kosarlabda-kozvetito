@@ -401,3 +401,6 @@ Minden oldalnál új forrás: **Meccsek X–Y (lejátszás sorrendjében)**. Az 
 
 ### Magyar Kupa jelölés a Minitabellán (2026-12-18)
 A Minitabella panelen a **Magyar Kupa – jelölés (kisokos)** dobozban kipipálható: a kisokos feltételei szerint bejutott csapat neve **zöld** lesz és mellé kerül egy nagy **\***, a lábjegyzet pedig megmagyarázza (* = bejutott a Magyar Kupába). A feltételek a kézzel vezetett `data/kupa_qualification_men.json` fájlban vannak (a 13. forduló: Kaposvár, Fót, Szedeák, Sopron, Körmend). Az eredményt a Hunbasket lejátszott meccséből veszi (kb. félóránként frissül); **élőben** csapatonként megadhatod, hogy *győzött* vagy *kikapott* – ez mindig előnyt élvez, az „auto” a Hunbasket eredménye. Amíg valami nem dől el (egy feltétel még lejátszatlan meccstől függ), a csapat nincs megjelölve. Kiesettet nem jelöl.
+
+### Saját fotó a Keret (Fotókkal) grafikában (2026-12-19)
+A játékoslista alatt minden olyan játékosnál, akinek **nincs fotója a Hunbasketen**, megjelenik egy fájlválasztó: a feltöltött kép a helyőrző helyére kerül (átlátszó PNG a legjobb, a kép alulról igazodik a keretben). A **Törlés** gomb visszaadja a helyőrzőt. A Hunbasket-fotó mindig előnyt élvez. A feltöltött kép csak az adott böngészőben marad meg (nem mentődik, és nem kerül a ZIP-csomagba).

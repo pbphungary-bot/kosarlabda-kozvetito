@@ -800,6 +800,8 @@ $('tbList').onchange = e => { const id = e.target.dataset.id; if (!id) return; s
         if (v === '') delete m[inp.dataset.key]; else m[inp.dataset.key] = v;
         update(true);
       });
+      box.querySelectorAll('.rpUp').forEach(inp => inp.onchange = e => { const f = e.target.files[0]; if (!f) return; const img = new Image(), key = 'upload/rp:' + inp.dataset.key; img.onload = () => { images[key] = img; renderSelection(); update(true); }; img.onerror = () => toast('A képet nem sikerült beolvasni.'); img.src = URL.createObjectURL(f); });
+      box.querySelectorAll('.rpClear').forEach(btn => btn.onclick = () => { delete images['upload/rp:' + btn.dataset.key]; renderSelection(); update(true); });
       box.querySelectorAll('.players input[type=checkbox]').forEach(cb => cb.onchange = () => {
         if (t.type === 'roster' || t.type === 'rostergrid') { // keret: switch a player off / on (kept per team)
           const all = [...box.querySelectorAll('.players input[type=checkbox]')];
@@ -848,9 +850,9 @@ function autoValues() {
     v = bindForm(store, lg, [s.teamId]);
     if (store.playedGames(lg, s.teamId).length < 5) info.notices.push({ text: 'Ennek a csapatnak 5-nél kevesebb lejátszott meccse van: az üres oszlopok nem jelennek meg.' });
   } else if (t.type === 'roster' || t.type === 'rostergrid') {
-    const hideR = s.hideR?.[s.teamId] || [], r = bindRoster(store, lg, s.teamId, t, photoIds, s.numOv?.[s.teamId], hideR);
+    const hideR = s.hideR?.[s.teamId] || [], r = bindRoster(store, lg, s.teamId, t, photoIds, s.numOv?.[s.teamId], hideR, new Set(Object.keys(images).filter(k => k.startsWith('upload/rp:')).map(k => k.slice(10))));
     v = r.values;
-    info.rowKeys = r.players.map(x => x.key); info.rosterAll = r.all; info.rosterHide = hideR;
+    info.rowKeys = r.players.map(x => x.key); info.rosterAll = r.all; info.rosterNoPhoto = r.noPhoto || []; info.rosterHide = hideR;
     if (hideR.length && r.all.length > r.players.length) info.notices.push({ text: `${r.all.length - r.players.length} játékos nincs kipipálva a listában, ezért nem szerepel a grafikán.` });
     if (r.missing) info.notices.push({ bad: true, text: 'Ehhez a csapathoz nincs Hunbasket keret-adat (data/team_pages_*.json). Töltsd ki kézzel.' });
     else {
@@ -1129,6 +1131,8 @@ async function update(full) {
     if ((t.type === 'roster' || t.type === 'rostergrid') && info.rosterAll?.length) {
       const off = new Set(info.rosterHide || []);
       playersHtml = `<label>Megjelenő játékosok (a kipipálatlan nem kerül a grafikára – pl. aki elhagyta a csapatot, de még rajta van a Hunbasketen)</label><div class="players">${info.rosterAll.map(x => `<label><input type="checkbox" value="${esc(x.key)}" ${off.has(x.key) ? '' : 'checked'}> <input type="text" class="pnum" data-key="${esc(x.key)}" value="${esc(x.number ?? '')}" placeholder="?" inputmode="numeric" maxlength="3" title="Mezszám – ha beírod, a sor a mezszám szerinti helyre kerül" aria-label="Mezszám"> ${esc(x.name)} <small>(${esc(x.position || '')})</small></label>`).join('')}</div>`;
+      const nop = (info.rosterNoPhoto || []).map(k => info.rosterAll.find(x => x.key === k)).filter(Boolean);
+      if (t.type === 'rostergrid' && nop.length) playersHtml += `<label>Saját fotó azoknak, akiknek nincs a Hunbasketen (átlátszó PNG a legjobb; a kép csak ebben a böngészőben marad meg)</label><div class="players rpUps">${nop.map(x => `<span class="import-row">${esc(x.name)} <input type="file" class="rpUp" data-key="${esc(x.key)}" accept="image/png,image/webp,image/jpeg"> <button type="button" class="rpClear ghost" data-key="${esc(x.key)}" ${images['upload/rp:' + x.key] ? '' : 'disabled'}>Törlés</button></span>`).join('')}</div>`;
     }
     let gamesHtml = '';
     if (info.candidates) {
