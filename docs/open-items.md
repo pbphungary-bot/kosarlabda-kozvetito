@@ -54,3 +54,4 @@ Detail file of the project record. The short front page is `MANIFEST.md`; the te
 - Következő 5 meccs (2026-12-19): built for the two teams of a match. NOT built: a one-team version, the venue. (In the ZIP package since the same day.)
 - Magyar Kupa kisokos graphic (2026-12-19): built for the men's round-13 table. NOT built: women's table, a mark for clubs that are out, automatic live marking from the netcasting feed, a later-rounds table.
 - Stream Dock keys (2026-12-19): built (24 actions, dock name → game, key files ZIP). NOT built: seeding automatic items from the feed on a key press (they are refused), a confirmation for minus keys, a native pad plugin, a visual key-icon set.
+- QR box with the advanced stat (2026-12-19): built for `livex` only. NOT built: the other live graphics, per-game boxes, video / sound in the box, a hold time, a Stream Dock key for hide / show.

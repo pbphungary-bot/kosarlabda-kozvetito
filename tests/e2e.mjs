@@ -2007,6 +2007,29 @@ try {
     assert.deepEqual((await cfg()).hiddenX, [], 'switched back on'); await cctx.close(); await ctx.close();
   });
 
+  await check('Live graphics: the corner box (QR) saved from corner.html (admin only) comes in with the advanced stat and is gone when removed', async () => {
+    const fx = readFileSync(path.join(ROOT, 'tests/fixtures/statbuilt/game.json'), 'utf8'), feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
+    const ctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1500 } }));
+    await ctx.route(u => u.pathname === '/stat', route => route.fulfill({ status: 200, contentType: 'application/json', body: fx })); await ctx.route(isLive, route => route.fulfill({ status: 200, contentType: 'text/plain', body: feed }));
+    const cfg = () => ctx.request.get(`${URL}/live-config`).then(r => r.json());
+    assert.equal((await ctx.request.post(`${URL}/live-config`, { data: { cornerX: { content: { kind: 'qr' } } } })).status(), 403, 'a commentator cannot set it');
+    const np = await ctx.newPage(); await np.goto(`${URL}/graphics/corner.html`); await np.waitForSelector('#reset');
+    assert.equal(await np.locator('#liveBox').isHidden(), true, 'no admin link: no live box');
+    const ap = await ctx.newPage(); await ap.goto(`${URL}/graphics/corner.html?admin=e2e-admin-key`); await ap.waitForSelector('#liveBox:not([hidden])');
+    await ap.locator('#liveBox').evaluate(el => { el.open = true; }); await ap.click('#liveSave');
+    for (let i = 0; i < 40 && !(await cfg()).cornerX; i++) await new Promise(r => setTimeout(r, 250));
+    assert.equal((await cfg()).cornerX.content.kind, 'qr');
+    const ov = await ctx.newPage(); await ov.goto(`${URL}/graphics/overlay.html?game=hun_134875&g=livex&xStats=efg&refresh=2`);
+    await ov.waitForFunction(() => window.__overlay?.draws() > 0 && window.__overlay.cornerX().phase === 'open', null, { timeout: 30000 });
+    const px = () => ov.evaluate(() => { const d = document.getElementById('cx').getContext('2d').getImageData(0, 0, 1920, 1080).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 60) n++; return n; });
+    assert.ok(await px() > 5000, 'the box is on screen beside the stat');
+    await ap.check('#liveHide'); await ov.waitForFunction(() => window.__overlay.cornerX().hidden && window.__overlay.cornerX().phase === 'closed', null, { timeout: 30000 });
+    assert.equal(await px(), 0, 'hidden: nothing is drawn, the box stays saved'); assert.ok((await cfg()).cornerX);
+    await ap.uncheck('#liveHide'); await ov.waitForFunction(() => window.__overlay.cornerX().phase === 'open', null, { timeout: 30000 });
+    await ap.click('#liveClear'); for (let i = 0; i < 40 && (await cfg()).cornerX; i++) await new Promise(r => setTimeout(r, 250));
+    await ov.waitForFunction(() => window.__overlay.cornerX().phase === 'closed', null, { timeout: 30000 });
+    assert.equal(await px(), 0, 'removed: nothing is drawn'); await ctx.close();
+  });
   await check('Live graphics: the owner\'s partner logo (admin only) is drawn on the overlay at the chosen place; a commentator cannot set it', async () => {
     const fx = readFileSync(path.join(ROOT, 'tests/fixtures/statbuilt/game.json'), 'utf8'), feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
     const ctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1500 } }));
