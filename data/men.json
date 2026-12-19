@@ -856,60 +856,60 @@
       "round": "13.",
       "home": "Falco-Vulcano Energia KC Szombathely",
       "away": "NHSZ-Szolnoki Olajbányász",
-      "result": "Előzetes",
+      "result": "112–71",
       "date": "2026. 12. 19.",
       "time": "16:30",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134911"
     },
     {
       "round": "13.",
       "home": "Alba Fehérvár",
       "away": "NKA Universitas Pécs",
-      "result": "Előzetes",
+      "result": "93–87",
       "date": "2026. 12. 19.",
       "time": "17:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134919"
     },
     {
       "round": "13.",
       "home": "Endo Plus Service-Honvéd",
       "away": "Délút-SZTE-Szedeák",
-      "result": "Előzetes",
+      "result": "80–83",
       "date": "2026. 12. 19.",
       "time": "17:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134917"
     },
     {
       "round": "13.",
       "home": "Atomerőmű SE",
       "away": "OSE Lions",
-      "result": "Előzetes",
+      "result": "97–70",
       "date": "2026. 12. 19.",
       "time": "18:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134915"
     },
     {
       "round": "13.",
       "home": "DEAC",
       "away": "Egis Körmend",
-      "result": "Előzetes",
+      "result": "97–83",
       "date": "2026. 12. 19.",
       "time": "18:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134923"
     },
     {
       "round": "13.",
       "home": "Sopron KC",
       "away": "Duna Aszfalt-DTKH Kecskemét",
-      "result": "Előzetes",
+      "result": "86–84",
       "date": "2026. 12. 19.",
       "time": "18:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134921"
     },
     {
@@ -1823,5 +1823,5 @@
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_135095"
     }
   ],
-  "updated_at": "2026-12-18T19:53:04.517117+00:00"
+  "updated_at": "2026-12-19T18:56:11.806767+00:00"
 }

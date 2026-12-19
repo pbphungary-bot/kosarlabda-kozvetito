@@ -616,30 +616,30 @@
       "round": "13.",
       "home": "ETO Basket",
       "away": "Csata TKK",
-      "result": "Előzetes",
+      "result": "71–69",
       "date": "2026. 12. 19.",
       "time": "17:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135625"
     },
     {
       "round": "13.",
       "home": "KSC Szekszárd",
       "away": "DVTK HUNTHERM",
-      "result": "Előzetes",
+      "result": "62–60",
       "date": "2026. 12. 19.",
       "time": "18:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135617"
     },
     {
       "round": "13.",
       "home": "VBW CEKK Cegléd",
       "away": "TFSE",
-      "result": "Előzetes",
+      "result": "65–52",
       "date": "2026. 12. 19.",
       "time": "18:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135621"
     },
     {
@@ -1103,5 +1103,5 @@
       "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135725"
     }
   ],
-  "updated_at": "2026-12-18T23:38:31.224494+00:00"
+  "updated_at": "2026-12-19T18:56:11.807578+00:00"
 }
