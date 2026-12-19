@@ -1,8 +1,8 @@
 {
   "competition": "Férfi NB I/A",
   "source": "https://hunbasket.hu/tabella/ferfi",
-  "updated_at": "2026-12-18T22:22:13.259715+00:00",
-  "checked_at": "2026-12-19T13:04:39.299619+00:00",
+  "updated_at": "2026-12-19T17:34:20.518129+00:00",
+  "checked_at": "2026-12-19T17:34:20.518129+00:00",
   "standings": [
     {
       "rank": 1,
@@ -17,25 +17,15 @@
     {
       "rank": 2,
       "name": "Falco-Vulcano Energia KC Szombathely",
-      "played": 12,
-      "points": 22,
-      "wins": 10,
+      "played": 13,
+      "points": 24,
+      "wins": 11,
       "losses": 2,
-      "scored": 1131,
-      "conceded": 935
+      "scored": 1243,
+      "conceded": 1006
     },
     {
       "rank": 3,
-      "name": "NHSZ-Szolnoki Olajbányász",
-      "played": 12,
-      "points": 20,
-      "wins": 8,
-      "losses": 4,
-      "scored": 1044,
-      "conceded": 990
-    },
-    {
-      "rank": 4,
       "name": "Kometa-KVGY Kaposvári KK",
       "played": 13,
       "points": 21,
@@ -43,6 +33,16 @@
       "losses": 5,
       "scored": 1214,
       "conceded": 1241
+    },
+    {
+      "rank": 4,
+      "name": "NHSZ-Szolnoki Olajbányász",
+      "played": 13,
+      "points": 21,
+      "wins": 8,
+      "losses": 5,
+      "scored": 1115,
+      "conceded": 1102
     },
     {
       "rank": 5,
