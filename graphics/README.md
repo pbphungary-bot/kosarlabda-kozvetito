@@ -430,5 +430,6 @@ A központi gépet újra kell indítani, hogy a gombok működjenek.
 A **Sarok betét** (`corner.html`) dobozát (pl. egy QR-kódot) beállíthatod úgy, hogy **magától jöjjön be a haladó statisztikával**, ugyanazzal a mozgással (címsor betolódik, a panel kigördül), amíg a statisztika adásban van, és vele együtt gördül vissza.
 1. Nyisd meg az oldalt az admin linkkel: `corner.html?token=…&admin=…` (ugyanaz a kulcs, mint a `live.html` adminnál). Csak így jelenik meg az **Élő: a haladó statisztika mellé** rész.
 2. Tervezd meg a dobozt (QR-kód vagy kép, szín, sarok, méret; a kimeneti kép 1920×1080), majd nyomd meg az **Ez a doboz jöjjön a haladó statisztikával** gombot. Minden meccsre és mindkét ligára ez érvényes.
-3. **Elrejtve** jelölő: a doboz elmentve marad, de nem jön be. **Törlés**: nincs doboz.
+3. A **Közvetítő oldal admin nézetében** (`live.html?admin=…`, *Alapbeállítások szerkesztése* → **QR-doboz a haladó statisztikával**) egy jelölővel bármikor el lehet rejteni / vissza lehet kapcsolni, és ott van a gomb a Sarok betét megnyitásához.
+4. **Elrejtve** jelölő: a doboz elmentve marad, de nem jön be. **Törlés**: nincs doboz.
 Csak az admin állíthatja; videó nem használható. A központi gépet újra kell indítani.

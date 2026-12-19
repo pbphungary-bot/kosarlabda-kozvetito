@@ -136,6 +136,10 @@ const defaultsHtml = () => S.isAdmin ? `<label>Dobozok megjelenése (minden mecc
     <button type="button" class="ghost" id="defEdit">${S.editDef ? 'Kész – vissza a meccshez' : 'Alapbeállítások szerkesztése'}</button></div>
   <div style="margin-top:10px"><b>Alapértelmezett pipák</b> <small class="hint">(nem kell hozzá meccs: amit itt kipipálsz, azzal indul minden meccs, ahol a közvetítő még nem állított be semmit – az OBS-ben is. A közvetítők saját pipái meccsenként megmaradnak és ezt nem írják át.)</small>
   <details class="xGroup" data-def="hiddenX" style="margin-top:8px"><summary><b>Haladó statisztika – mit lássanak a közvetítők</b></summary><div><small class="hint">A kikapcsolt (nem pipált) sor mindenkinek eltűnik: a közvetítők listájából és a grafikáról is, minden meccsen. A kategória négyzete az egész kategóriát ki-/bekapcsolja.</small>${X_GROUPS.map(([gk, gl]) => { const list = X_STATS.filter(x => x.group === gk), off = new Set(S.hiddenX); return `<div class="hint"><label style="display:inline-flex;flex-direction:row;gap:4px;align-items:center"><input type="checkbox" class="hxCat" data-g="${gk}" ${list.every(x => !off.has(x.key)) ? 'checked' : ''}> <b>${esc(gl)}</b></label></div><div class="ticks">${list.map(x => `<label title="${esc(x.title)}"><input type="checkbox" class="hxRow" data-g="${gk}" value="${x.key}" ${off.has(x.key) ? '' : 'checked'}> ${esc(x.label)}</label>`).join('')}</div>`; }).join('')}<div id="hxInfo" class="hint"></div></div></details>
+  <details class="xGroup" data-def="cornerX" style="margin-top:8px"><summary><b>QR-doboz a haladó statisztikával</b></summary><div><small class="hint">A Sarok betét dobozát (pl. QR-kód) a haladó statisztika magától behozza és vele együtt visszagördül, minden meccsen. A dobozt a Sarok betét oldalon kell megtervezni és elmenteni (lent a gomb); itt csak el lehet rejteni / vissza lehet kapcsolni.</small>
+    <label class="chk"><input type="checkbox" id="cornerXOn" ${S.cornerX && !S.cornerXHidden ? 'checked' : ''} ${S.cornerX ? '' : 'disabled'}> Behozza a haladó statisztikával</label>
+    <div class="hint" id="cornerXInfo">${S.cornerX ? (S.cornerXHidden ? 'Van mentett doboz, de el van rejtve.' : 'Van mentett doboz: bejön a haladó statisztikával.') : 'Még nincs mentett doboz: tervezd meg és told fel a Sarok betét oldalon.'}</div>
+    <a class="ghost" id="cornerXLink" target="_blank" href="corner.html?admin=${encodeURIComponent(adminKey() || '')}${tokenQ()}">Sarok betét megnyitása (admin) →</a></div></details>
   ${DEF_PANELS.map(([g, label, cls, html]) => `<details class="xGroup" data-def="${g}"><summary><b>${esc(label)}</b></summary><div>${html()}</div></details>`).join('')}<div id="defInfo" class="hint"></div></div>` : '';
 /** Which categories of the advanced stats are folded away: remembered in this browser only (a convenience of the viewer, like the sections of the Corner / Webshop pages). */
 const X_OPEN = 'nbia.live.xopen', X_EMPTY = 'nbia.live.xempty'; // X_EMPTY: show the rows without data too (this browser)
@@ -430,7 +434,7 @@ async function loadConfig() {
     if (typeof j.look === 'string') S.teamLook = j.look;
     S.defaults = j.defaults && typeof j.defaults === 'object' ? j.defaults : {};
     S.background = j.background === 'bw' ? 'bw' : 'color';
-    S.hiddenX = Array.isArray(j.hiddenX) ? j.hiddenX : [];
+    S.hiddenX = Array.isArray(j.hiddenX) ? j.hiddenX : []; S.cornerX = !!j.cornerX; S.cornerXHidden = j.cornerXHidden === true;
     if (j.logo && typeof j.logo === 'object') S.logos = j.logo;
     if (j.courtLogo && typeof j.courtLogo === 'object') S.court = { ...S.court, ...j.courtLogo };
     S.hiddenG = Array.isArray(j.hiddenG) ? j.hiddenG : ['livecourt'];
@@ -616,6 +620,10 @@ $('defaults').addEventListener('change', e => {
   if (e.target.id === 'defaultLook') return setLook(e.target.value);
   if (e.target.id === 'defaultBg') return setBackground(e.target.value);
   if (e.target.classList?.contains('gVis')) { const hidden = [...document.querySelectorAll('#defaults .gVis')].filter(c => !c.checked).map(c => c.value); return setHiddenG(hidden); }
+  if (e.target.id === 'cornerXOn') return (async () => { const info = $('cornerXInfo'); try {
+    const r = await fetch(`../live-config?${tokenQ().slice(1)}&admin=${encodeURIComponent(adminKey())}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cornerXHidden: !e.target.checked }) });
+    if (!r.ok) throw new Error(`a kiszolgáló ${r.status}`); S.cornerXHidden = !e.target.checked; if (info) info.textContent = S.cornerXHidden ? 'Elrejtve – az OBS-ben egy-két másodpercen belül érvényes.' : 'Bekapcsolva – az OBS-ben egy-két másodpercen belül érvényes.';
+  } catch (err) { if (info) info.innerHTML = `<span style="color:var(--warn)">Nem sikerült: ${esc(err.message)}.</span>`; } })();
   if (e.target.id === 'courtOn') return setCourtLogo({ on: e.target.checked });
   if (e.target.id === 'courtWhite') return setCourtLogo({ white: e.target.checked });
   if (e.target.id === 'courtOpacity') return setCourtLogo({ opacity: Number(e.target.value) });
