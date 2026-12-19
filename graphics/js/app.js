@@ -10,7 +10,7 @@ import { render, loadFonts, measure, logoOutlines } from './engine.js';
 import { createPanels } from './panels.js';
 import { PACKAGE_ITEMS, fileNameFor, zipName, readmeText, buildZip } from './package.js';
 import {
-  bindComparison, bindPlayerCompare, bindPlayerSpecial, pageSeasons, playerIdFor, gameCount, bindRoster, rosterPlayers, isForeign, bindForm, bindH2H, bindTiebreak, bindCupDraw, applyTiebreakDims, tbDims, TB_DIM_LIMITS, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
+  bindComparison, bindPlayerCompare, bindPlayerSpecial, pageSeasons, playerIdFor, gameCount, bindRoster, rosterPlayers, isForeign, bindForm, bindNextFive, bindH2H, bindTiebreak, bindCupDraw, applyTiebreakDims, tbDims, TB_DIM_LIMITS, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
   , PHOTO_OUTLINE_MAX, photoOutlineSize
 } from './binders.js';
 import { decodeFeed, parseGame, gameCode, feedUrl, feedProblem, applyOfficialNames, needsOfficialNames } from './live.js';
@@ -471,7 +471,7 @@ function setTeam(id, usesTeam) {
   restoreRosterOverrides(id);
 }
 /** Forma / Forma (két csapat): hand changes (hidden badges, logo choices) belong to the teams shown, so any team or match change starts both Forma graphics clean – whichever graphic is open (owner 2026-12-10). */
-function resetFormOverrides() { for (const t of ['form', 'formpair']) delete state.overrides[`${t}-${state.league}`]; }
+function resetFormOverrides() { for (const t of ['form', 'formpair', 'nextfive']) delete state.overrides[`${t}-${state.league}`]; }
 /** Keret (tábla) / Keret (fotókkal): the operator's hand changes are remembered PER TEAM (owner 2026-12-10) – leaving a team files them away, picking it again brings them back automatically; every other team-bound graphic still starts clean. */
 const ROSTER_TYPES = ['roster', 'rostergrid'];
 const rosterIds = () => ROSTER_TYPES.map(t => `${t}-${state.league}`);
@@ -495,7 +495,7 @@ function followHomeTeam(usesTeam) {
 
 /** The match and team pickers: two fixed lines at the very top of the page, the same for every graphic (owner 2026-11-27).
  *  The one the current graphic does not use is dimmed, but still works (match and team are shared by all graphics of a league). */
-const MATCH_TYPES = ['intro', 'comparison', 'playercompare', 'nextmatch', 'formpair', 'h2h', 'referees'];
+const MATCH_TYPES = ['intro', 'comparison', 'playercompare', 'nextmatch', 'formpair', 'nextfive', 'h2h', 'referees'];
 function renderPickBar() {
   const t = tpl(), s = sel(), lg = state.league, bar = $('pickBar');
   if (!bar) return;
@@ -572,7 +572,7 @@ function renderSelection(extra = {}) {
   const t = tpl(), s = sel(), lg = state.league;
   const box = $('selection');
   $('sizeBar').hidden = true; // only the roster templates show it (set below)
-  if (t.type === 'intro' || t.type === 'comparison' || t.type === 'playercompare' || t.type === 'nextmatch' || t.type === 'formpair' || t.type === 'h2h') {
+  if (t.type === 'intro' || t.type === 'comparison' || t.type === 'playercompare' || t.type === 'nextmatch' || t.type === 'formpair' || t.type === 'nextfive' || t.type === 'h2h') {
     $('selectTitle').textContent = '2. Mérkőzés';
     box.innerHTML = `${t.type === 'playercompare' ? playerSelects() : ''}${t.type === 'comparison' || t.type === 'playercompare' ? cmpOptionsHtml(s, t) : ''}`;
     if (t.type === 'comparison' || t.type === 'playercompare') wireCmpOptions(s);
@@ -836,10 +836,11 @@ function autoValues() {
   const info = { notices: [] };
   if (t.elements.some(e => e.id === 'panel' && e.type === 'framed')) info.notices.push({ text: 'A panel mérete szabadon állítható: Elrendezés fül → „Szerkesztés” bekapcsolva → kattints a panel szélére, és húzd a sarkait – alapból szabadon; Shift lenyomva tartva arányosan.' });
   let v = {};
-  if (t.type === 'comparison' || t.type === 'playercompare' || t.type === 'intro' || t.type === 'nextmatch' || t.type === 'formpair' || t.type === 'h2h') {
+  if (t.type === 'comparison' || t.type === 'playercompare' || t.type === 'intro' || t.type === 'nextmatch' || t.type === 'formpair' || t.type === 'nextfive' || t.type === 'h2h') {
     const m = currentMatch();
     if (!m) { info.notices.push({ bad: true, text: 'Nincs kiválasztható mérkőzés ebben a bajnokságban.' }); return { v, info }; }
     if (t.type === 'formpair') v = bindForm(store, lg, [m.homeId, m.awayId]);
+    else if (t.type === 'nextfive') { v = bindNextFive(store, lg, [m.homeId, m.awayId]); if ([m.homeId, m.awayId].some(id => store.nextGames(lg, id, 5).length < 5)) info.notices.push({ text: 'Valamelyik csapatnak 5-nél kevesebb következő meccse van az adatokban: az üres oszlopok nem jelennek meg. Ahol még nincs időpont, az mező üres (a mező kézzel kitölthető).' }); }
     else if (t.type === 'h2h') { v = bindH2H(store, lg, m.homeId, m.awayId); if (!store.h2hGames(lg, m.homeId, m.awayId).length) info.notices.push({ text: 'Ennek a két csapatnak nincs korábbi egymás elleni meccse az adatokban (Hunbasket 2020/21-től).' }); }
     else if (t.type === 'nextmatch') v = bindNextMatch(store, lg, m);
     else if (t.type === 'comparison') v = bindComparison(store, lg, m.homeId, m.awayId, s.srcColor);
@@ -1080,7 +1081,7 @@ let current = { values: null };
 function fileName(values) {
   const t = tpl(), lg = state.league, s = sel();
   let who;
-  if (t.type === 'intro' || t.type === 'comparison' || t.type === 'playercompare' || t.type === 'referees' || t.type === 'nextmatch' || t.type === 'formpair' || t.type === 'h2h') {
+  if (t.type === 'intro' || t.type === 'comparison' || t.type === 'playercompare' || t.type === 'referees' || t.type === 'nextmatch' || t.type === 'formpair' || t.type === 'nextfive' || t.type === 'h2h') {
     const m = currentMatch();
     who = m ? `${club(lg, m.homeId)?.short}-${club(lg, m.awayId)?.short}` : 'meccs';
   } else if (t.type === 'cupdraw') {

@@ -68,3 +68,18 @@ test('Magyar Kupa graphic: the score, the day and the time appear when they are 
   const v = bindCupDraw(store, 'women').values;
   assert.equal(v['r1.when'].text, '01.16. 18:30'); assert.equal(v['r2.mid'].text, '80–71'); assert.equal(v['r0.when'].text, '');
 });
+
+test('Következő 5 (owner 2026-12-19): the next five games with opponent logo, date and time; away games get @; no time = empty, nothing invented', async () => {
+  const { bindNextFive } = await import('../graphics/js/binders.js');
+  const { TEMPLATES } = await import('../graphics/js/templates.js');
+  const store = await loadStore(undefined, false, true), lg = 'women', t = TEMPLATES.find(x => x.id === 'nextfive-women');
+  assert.ok(t && t.type === 'nextfive');
+  const home = 'sopronbasket', v = bindNextFive(store, lg, [home, null]);
+  const games = store.nextGames(lg, home, 5);
+  assert.ok(games.length > 0);
+  assert.equal(v['t0.g0.time'].text, games[0].time || '');
+  assert.match(v['t0.g0.date'].text, /\d\d\.\d\d\.|\d{4}\./);
+  assert.equal(v['t1.g0.logo'].src, '', 'no second team: empty row');
+  const away = games.findIndex(g => g.awayId === home);
+  if (away >= 0) assert.ok(v[`t0.g${away}.date`].text.startsWith('@ '));
+});

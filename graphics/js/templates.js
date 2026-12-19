@@ -535,6 +535,31 @@ function formTpl(id, league, rows) {
   return t;
 }
 
+// ───────────────────────── Következő 5 (the next five games of both teams, owner 2026-12-19) ─────────────────────────
+// The two-team Forma layout with the NEXT five games: per game the opponent's logo (a foreign opponent: its name over the competition's logo, as in Forma) and, where the score would be, the date and the time. Soonest on the left.
+function nextFiveTpl(id, league) {
+  const { x, y, w, row, pad } = FORM_PANEL, op = 0.9882, rows = 2, h = pad * 2 + row * rows;
+  const els = [panelFrame(league, x, y, w, h), trioEl(league, x + w / 2, y + h + TRIO_GAP, 1, true)];
+  const txt = (size, extra) => ({ type: 'text', size, tracking: 25, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, align: 'center', ...extra });
+  for (let r = 0; r < rows; r++) {
+    const top = y + pad + r * row, k = `t${r}`, grp = `${r + 1}. csapat`;
+    els.push({ id: `${k}.logo`, type: 'image', label: `${r + 1}. csapat logója`, group: grp, box: [x + pad + 85, top + 100, 140, 140], fit: 'contain', opacity: op, logoOutline: true });
+    for (let i = 0; i < 5; i++) {
+      const cx = x + pad + 190 + 146 * i + 73;
+      els.push(
+        { id: `${k}.g${i}.logo`, type: 'image', label: `${i + 1}. meccs – ellenfél logója`, group: grp, box: [cx, top + 72, 104, 92], fit: 'contain', opacity: op, logoOutline: true },
+        txt(26, { id: `${k}.g${i}.name`, label: `${i + 1}. meccs – ellenfél neve (külföldi csapatnál a sorozat logóján)`, group: grp, x: cx, y: top + 84, maxWidth: 138, caps: true, minScale: 0.6 }),
+        txt(34, { id: `${k}.g${i}.date`, label: `${i + 1}. meccs – dátum`, group: grp, x: cx, y: top + 160, maxWidth: 140, minScale: 0.6 }),
+        txt(40, { id: `${k}.g${i}.time`, label: `${i + 1}. meccs – időpont`, group: grp, x: cx, y: top + 204, maxWidth: 140, minScale: 0.6 }),
+      );
+    }
+  }
+  const t = base(id, league, 'nextfive', 'Forma', 'Következő 5 meccs (két csapat)', { elements: els, background: null, reference: null, thumb: `templates/nextfive-${league}/thumb.jpg` });
+  t.panel = { box: [x, y, x + w, y + h], alpha: 0.965 };
+  t.inner = { box: [x + 8, y + 8, x + w - 8, y + h - 8], r: 22 };
+  return t;
+}
+
 // ───────────────────────── Head to head (last five meetings) ─────────────────────────
 // One row per meeting, newest on top: date · home badge · score · away badge. Panel 680x478 (top-left, like the form graphic).
 export const H2H_PANEL = { x: 40, y: 40, w: 680, row: 86, pad: 24, rows: 6 }; // up to 6 meetings; the panel height follows the real number (bindH2H)
@@ -1270,6 +1295,8 @@ const TEMPLATE_LIST = [
   formTpl('form-women', 'women', 1),
   formTpl('formpair-men', 'men', 2),
   formTpl('formpair-women', 'women', 2),
+  nextFiveTpl('nextfive-men', 'men'),
+  nextFiveTpl('nextfive-women', 'women'),
   h2hTpl('h2h-men', 'men'),
   h2hTpl('h2h-women', 'women'),
   tiebreakTpl('tiebreak-men', 'men'),
@@ -1298,7 +1325,7 @@ const TEMPLATE_LIST = [
 ];
 
 /** The order of the graphics in the studio's template list (owner 2026-11-27), the same for men and women; a type not listed here would come last. */
-export const TEMPLATE_ORDER = ['intro', 'nextmatch', 'referees', 'roster', 'rostergrid', 'comparison', 'teamstats', 'results', 'resultrows', 'schedule', 'form', 'formpair', 'h2h', 'tiebreak', 'cupdraw', 'playercompare', 'playerspecial', 'coach', 'extra', 'livestat', 'liveteam', 'liveleaders'];
+export const TEMPLATE_ORDER = ['intro', 'nextmatch', 'referees', 'roster', 'rostergrid', 'comparison', 'teamstats', 'results', 'resultrows', 'schedule', 'form', 'formpair', 'nextfive', 'h2h', 'tiebreak', 'cupdraw', 'playercompare', 'playerspecial', 'coach', 'extra', 'livestat', 'liveteam', 'liveleaders'];
 const orderOf = t => { const i = TEMPLATE_ORDER.indexOf(t.type); return i < 0 ? TEMPLATE_ORDER.length : i; };
 export const TEMPLATES = TEMPLATE_LIST.map((t, i) => [t, i]).sort((a, b) => orderOf(a[0]) - orderOf(b[0]) || a[1] - b[1]).map(x => x[0]); // stable: the same type keeps its registry order
 
@@ -1310,6 +1337,7 @@ export const TEMPLATE_TYPES = {
   playerspecial: 'Játékos-különleges',
   form: 'Forma',
   formpair: 'Forma (két csapat)',
+  nextfive: 'Következő 5 meccs',
   roster: 'Keret (tábla)',
   rostergrid: 'Keret (fotókkal)',
   teamstats: 'Csapatstatisztika',

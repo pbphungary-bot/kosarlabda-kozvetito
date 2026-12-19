@@ -107,15 +107,23 @@ test('player special (owner 2026-12-16): a column can show games X–Y in playin
   assert.ok(c.colFrom[1] >= 1 && c.colTo[1] >= 1);
 });
 
-test('player special (owner 2026-12-19): a column can show only the games the team won or lost', async () => {
+test('player special (owner 2026-12-19): a column can show only the games the team won or lost – decided from the real score, not the collector flags', async () => {
   const { psNormalize } = await import('../graphics/js/templates.js');
-  const { resultGamesMap } = await import('../graphics/js/binders.js');
+  const { resultGamesMap, gameWon } = await import('../graphics/js/binders.js');
   assert.deepEqual(psNormalize('men', { cols: 2, colSrc: ['wins', 'losses'] }).colSrc, ['wins', 'losses']);
-  const row = (win, pts) => ({ date: '2026. 10. 01.', win, loss: !win, stats: Array.from({ length: 23 }, (_, i) => (i === 1 ? String(pts) : '1')) });
-  const page = { gamelog: [row(true, 20), row(true, 10), row(false, 4)] };
-  assert.equal(resultGamesMap(page, true)['M.'], '2'); assert.equal(+resultGamesMap(page, true)['P.'], 15);
-  assert.equal(+resultGamesMap(page, false)['P.'], 4);
-  assert.equal(resultGamesMap({ gamelog: [row(true, 9)] }, false), null, 'no lost game: nothing invented');
+  const fx = [
+    { url: 'u1', status: 'finished', home: 'Alpha', away: 'Beta', homeId: 'a', awayId: 'b', score: { home: 90, away: 80 } },
+    { url: 'u2', status: 'finished', home: 'Beta', away: 'Alpha', homeId: 'b', awayId: 'a', score: { home: 70, away: 75 } },
+    { url: 'u3', status: 'finished', home: 'Gamma', away: 'Beta', homeId: 'c', awayId: 'b', score: { home: 60, away: 50 } },
+  ];
+  const row = (url, opponent, pts) => ({ game_url: url, opponent, win: true, loss: false, stats: Array.from({ length: 23 }, (_, i) => (i === 1 ? String(pts) : '1')) }); // the broken flags say "win" everywhere
+  // the player plays for Beta: loses u1 (80–90 away), loses u2 (home 70–75), wins nothing; u3 he plays for Beta away and loses too
+  const page = { gamelog: [row('u1', 'Alpha', 20), row('u2', 'Alpha', 10), row('u3', 'Gamma', 6), row('uX', 'Alpha', 99)] };
+  assert.equal(gameWon(page.gamelog[0], fx, 'b'), false); assert.equal(gameWon(page.gamelog[3], fx, 'b'), null, 'a game missing from the schedule is not counted');
+  assert.equal(resultGamesMap(page, true, fx, 'b'), null, 'no won game: nothing invented');
+  const lost = resultGamesMap(page, false, fx, 'b'); assert.equal(lost['M.'], '3'); assert.equal(+lost['P.'], 12);
+  const page2 = { gamelog: [row('u1', 'Beta', 30), row('u2', 'Beta', 10)] }; // the player plays for Alpha: wins both
+  assert.equal(resultGamesMap(page2, true, fx, 'a')['M.'], '2'); assert.equal(resultGamesMap(page2, false, fx, 'a'), null);
 });
 
 test('player special (owner 2026-12-11): every season of the player page can be picked by hand, regular season or all series', async () => {

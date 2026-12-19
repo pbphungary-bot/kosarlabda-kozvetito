@@ -74,7 +74,7 @@ test('Játékvezetők: the accents of the top referee line keep clear of the pan
 
 test('partner logos: every studio graphic with room carries the Hunbasket · Tippmix · MKOSZ strip, and the binder fills it', async () => {
   const { TEMPLATES } = await import('../graphics/js/templates.js'), { bindForm, bindH2H, bindNextMatch } = await import('../graphics/js/binders.js'), store = await loadStore();
-  for (const t of TEMPLATES.filter(x => ['form', 'formpair', 'h2h', 'tiebreak', 'nextmatch'].includes(x.type))) { const st = t.elements.find(e => e.id === 'strip'), pn = t.elements.find(e => e.id === 'panel'); assert.ok(st, `${t.id} has the strip`); assert.equal(st.visible, false, `${t.id}: the strip is unticked by default`); if (pn) assert.ok(Math.abs(st.box[0] - pn.box[0]) < 0.5, `${t.id}: the strip is centred under the panel`); }
+  for (const t of TEMPLATES.filter(x => ['form', 'formpair', 'nextfive', 'h2h', 'tiebreak', 'nextmatch'].includes(x.type))) { const st = t.elements.find(e => e.id === 'strip'), pn = t.elements.find(e => e.id === 'panel'); assert.ok(st, `${t.id} has the strip`); assert.equal(st.visible, false, `${t.id}: the strip is unticked by default`); if (pn) assert.ok(Math.abs(st.box[0] - pn.box[0]) < 0.5, `${t.id}: the strip is centred under the panel`); }
   const m = store.upcoming('men')[0];
   assert.ok(bindForm(store, 'men', ['sopron']).strip.src.startsWith('strip/'));
   assert.ok(bindNextMatch(store, 'men', m).strip.src.startsWith('strip/'));
@@ -101,4 +101,11 @@ test('Minitabella: taller rows and wider columns move every row / column, the pa
   const same = applyTiebreakDims(bindTiebreak(store, 'men', ids), t.elements, {}, ids.length, 'men');
   assert.deepEqual(same.panel, base.panel, 'no change asked = nothing moves');
   assert.equal(tbDims({ row: 9999 }).row, 200, 'limits');
+});
+
+test('mini table column: a club outside the tied group gets a dash, the footnote names the tied clubs (owner 2026-12-19)', async () => {
+  const store = await loadStore(), v = bindTiebreak(store, 'men', ['szedeak', 'sopron', 'kormend']);
+  const h = [0, 1, 2].map(i => v[`r${i}.name`].text + ':' + v[`r${i}.h2h`].text);
+  assert.equal(v['r2.h2h'].text, '–', h.join(' | '));
+  assert.match(v['r0.h2h'].text, /^\d–\d/); assert.match(v.foot.text, /mini tabella: .+ – .+/);
 });
