@@ -8,12 +8,15 @@
   html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; width: 1920px; height: 1080px; }
   canvas { display: block; width: 1920px; height: 1080px; }
   #cx { position: absolute; left: 0; top: 0; pointer-events: none; }
+  #ka { position: absolute; right: 0; bottom: 0; width: 1px; height: 1px; background: #000; opacity: 0.01; animation: ka 1s steps(2) infinite; pointer-events: none; } /* keep-alive: a tiny always-changing pixel so OBS's browser keeps repainting the source */
+  @keyframes ka { from { opacity: 0.01; } to { opacity: 0.02; } }
   #dbg { position: fixed; left: 8px; bottom: 8px; font: 14px/1.3 monospace; color: #fff; background: rgba(0,0,0,.7); padding: 4px 8px; display: none; }
 </style>
 </head>
 <body>
 <canvas id="c" width="1920" height="1080"></canvas>
 <canvas id="cx" width="1920" height="1080"></canvas>
+<div id="ka"></div>
 <div id="dbg"></div>
 <script type="module" src="js/overlay.js"></script>
 </body>

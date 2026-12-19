@@ -433,3 +433,6 @@ A **Sarok betét** (`corner.html`) dobozát (pl. egy QR-kódot) beállíthatod �
 3. A **Közvetítő oldal admin nézetében** (`live.html?admin=…`, *Alapbeállítások szerkesztése* → **QR-doboz a haladó statisztikával**) egy jelölővel bármikor el lehet rejteni / vissza lehet kapcsolni, és ott van a gomb a Sarok betét megnyitásához.
 4. **Elrejtve** jelölő: a doboz elmentve marad, de nem jön be. **Törlés**: nincs doboz.
 Csak az admin állíthatja; videó nem használható. A központi gépet újra kell indítani.
+
+### OBS: a megakadt Statisztika (2026-12-19)
+Ha az OBS-ben a grafika látszik, de megáll, és csak a *Tulajdonságok* megnyitása indítja újra: az átfedő oldal mostantól magától feladja az elakadt kéréseket (10 mp), az el nem érkező képet (8 mp) és az elakadt frissítést (20 mp), és egy láthatatlan villogó pontot is tartalmaz, hogy az OBS folyamatosan újrafesse a forrást. A központi gépet újra kell indítani, az OBS-ben pedig egyszer *Az aktuális oldal gyorsítótárának frissítése* kell. Ha mégis előfordul, add a linkhez a `&debug=1`-et: a bal alsó sarokban látszik az állapot.

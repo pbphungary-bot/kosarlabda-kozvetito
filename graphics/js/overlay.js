@@ -42,9 +42,9 @@ const say = s => { status = s; if (P.debug) { dbg.style.display = 'block'; dbg.t
 function loadImage(key, url) {
   if (images[key]) return Promise.resolve(images[key]);
   return new Promise(resolve => {
-    const img = new Image();
-    img.onload = () => { images[key] = img; resolve(img); };
-    img.onerror = () => resolve(null);
+    const img = new Image(), giveUp = setTimeout(() => resolve(null), 8000); // a picture that never answers must not freeze the whole overlay (it is asked again at the next redraw)
+    img.onload = () => { clearTimeout(giveUp); images[key] = img; resolve(img); };
+    img.onerror = () => { clearTimeout(giveUp); resolve(null); };
     img.src = url;
   });
 }
@@ -164,7 +164,7 @@ async function loadOfficialNames() {
   if (officialNames || Date.now() - namesTried < 60000) return;
   namesTried = Date.now();
   try {
-    const r = await fetch(new URL(`../mkosz?game=${P.game}${P.token ? '&token=' + encodeURIComponent(P.token) : ''}`, location.href), { cache: 'no-store' });
+    const r = await fetch(new URL(`../mkosz?game=${P.game}${P.token ? '&token=' + encodeURIComponent(P.token) : ''}`, location.href), { cache: 'no-store', signal: AbortSignal.timeout(10000) });
     if (!r.ok) throw new Error(`a kiszolgáló ${r.status}`);
     officialNames = (await r.json()).names || {};
     dirty = true; // draw again with the right letters
@@ -173,14 +173,14 @@ async function loadOfficialNames() {
 
 /** The builder's choice of this game from the server: when it changed, the overlay switches by itself (no change in OBS needed). */
 async function pollState() {
-  const r = await fetch(new URL(`../live-state?game=${P.game}${P.token ? '&token=' + encodeURIComponent(P.token) : ''}`, location.href), { cache: 'no-store' });
+  const r = await fetch(new URL(`../live-state?game=${P.game}${P.token ? '&token=' + encodeURIComponent(P.token) : ''}`, location.href), { cache: 'no-store', signal: AbortSignal.timeout(10000) });
   if (!r.ok) throw new Error(r.status === 403 ? 'hibás vagy hiányzó kulcs a linkben' : `a kiszolgáló ${r.status}`);
   const j = await r.json();
   if (j.rev !== stateRev) { stateRev = j.rev; onAir = ownGraphic(normOnAir(j.state)); dirty = true; if (onAir.graphic === 'off') { clearCanvas(); say('nincs adásban (az átlátszó kép marad)'); } else await pollFeed(); }
 }
 /** The owner's global look: when it changed, redraw with the next feed answer; a failing answer keeps the last look (and the last good picture). */
 async function pollConfig() {
-  const r = await fetch(new URL(`../live-config${P.token ? '?token=' + encodeURIComponent(P.token) : ''}`, location.href), { cache: 'no-store' });
+  const r = await fetch(new URL(`../live-config${P.token ? '?token=' + encodeURIComponent(P.token) : ''}`, location.href), { cache: 'no-store', signal: AbortSignal.timeout(10000) });
   if (!r.ok) throw new Error(r.status === 403 ? 'hibás vagy hiányzó kulcs a linkben' : `a kiszolgáló ${r.status}`);
   const j = await r.json();
   const d = j.defaults && typeof j.defaults === 'object' ? j.defaults : {}, dKey = JSON.stringify(d);
@@ -195,12 +195,12 @@ async function pollConfig() {
 /** Advanced stats (statbuilt): the server relays and caches the game's JSON (/stat, at most one upstream request per 5 s); the same redraw rules as the feed. */
 async function pollStat() {
   if (xGame === undefined) {
-    const get = async f => { const r = await fetch(`../data/${f}?v=${Math.floor(Date.now() / 600000)}`, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+    const get = async f => { const r = await fetch(`../data/${f}?v=${Math.floor(Date.now() / 600000)}`, { cache: 'no-store', signal: AbortSignal.timeout(10000) }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
     [xGames, xMatches] = await Promise.all([get('statbuilt_games.json'), get(`${P.league}.json`).then(j => j.matches)]);
     xGame = xGameFor(P.game, xMatches, xGames, P.league);
   }
   if (!xGame) throw new Error('ez a meccs nincs a haladó statisztika meccslistájában');
-  const r = await fetch(new URL(`../stat?gid=${xGame.gid}${P.token ? '&token=' + encodeURIComponent(P.token) : ''}`, location.href), { cache: 'no-store' });
+  const r = await fetch(new URL(`../stat?gid=${xGame.gid}${P.token ? '&token=' + encodeURIComponent(P.token) : ''}`, location.href), { cache: 'no-store', signal: AbortSignal.timeout(10000) });
   if (!r.ok) throw new Error(r.status === 403 ? 'hibás vagy hiányzó token a linkben' : `a statisztikai forrás nem érhető el (${r.status}${r.status === 424 ? ': ' + (await r.text()).slice(0, 120) : ''})`);
   const text = await r.text();
   if (text !== lastText || dirty) { dirty = false; lastText = text; await drawX(text); }
@@ -226,22 +226,22 @@ async function pollFeed() {
   if (onAir.graphic === 'off') return; // nothing on air: the feed is not even asked
   if (onAir.graphic === 'livex') return pollStat();
   const url = new URL(`../live?game=${P.game}&kind=full${P.token ? '&token=' + encodeURIComponent(P.token) : ''}`, location.href);
-  const r = await fetch(url, { cache: 'no-store' });
+  const r = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(10000) });
   if (!r.ok) throw new Error(r.status === 403 ? 'hibás vagy hiányzó token a linkben' : `a kiszolgáló ${r.status}`);
   const text = await r.text();
   if (text !== lastText || dirty || autoWaiting) { dirty = false; lastText = text; await draw(text); } // unchanged feed and choice → nothing to redraw (a queued last scorer is re-checked on every tick)
 }
 // two independent timers (no clock arithmetic): the feed every `refresh` seconds, the builder's choice every 1.5 s (fixed link only); an error keeps the last good picture
-const guarded = fn => { let busy = false; return async () => { if (busy) return; busy = true; try { await fn(); } catch (e) { say(`hiba: ${e.message} (az utolsó jó kép marad)`); console.warn('overlay', e); } finally { busy = false; } }; };
+const guarded = fn => { let busy = false, since = 0; return async () => { if (busy && Date.now() - since < 20000) return; busy = true; since = Date.now(); /* a run that hangs for 20 s is abandoned (OBS stayed stuck until the source was reloaded) */ try { await fn(); } catch (e) { say(`hiba: ${e.message} (az utolsó jó kép marad)`); console.warn('overlay', e); } finally { busy = false; } }; };
 const tickFeed = guarded(pollFeed), tickState = guarded(pollState), tickConfig = guarded(pollConfig);
 
 async function main() {
   if (!P.game) return say('hiányzik a meccs a linkből (?game=whun_135563)');
   try {
     await loadFonts('fonts/');
-    store = await loadDashboard(async f => { const r = await fetch(`../data/${f}?v=${Math.floor(Date.now() / 600000)}`, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    store = await loadDashboard(async f => { const r = await fetch(`../data/${f}?v=${Math.floor(Date.now() / 600000)}`, { cache: 'no-store', signal: AbortSignal.timeout(10000) }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
     try { outlines = logoOutlines(await (await fetch('logos/logos.json')).json()); } catch { outlines = {}; }
-    try { const r = await fetch('players/index.json', { cache: 'no-store' }); if (r.ok) photoIds = new Set((await r.json()).ids); } catch { /* no photos */ }
+    try { const r = await fetch('players/index.json', { cache: 'no-store', signal: AbortSignal.timeout(10000) }); if (r.ok) photoIds = new Set((await r.json()).ids); } catch { /* no photos */ }
     await Promise.all(Object.keys(CLUBS[P.league]).map(id => loadImage(`${P.league}/${id}`, `logos/${P.league}/${id}.png`)));
   } catch (e) { say(`indítási hiba: ${e.message}`); }
   document.body.dataset.ready = '1'; requestAnimationFrame(cxFrame);
