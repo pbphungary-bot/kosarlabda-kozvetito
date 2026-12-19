@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-18T23:28:05.326497+00:00",
+  "checked_at": "2026-12-19T02:23:12.505710+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 4,
+      "added": 0,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -14,7 +14,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 33,
-      "added": 2,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -23,8 +23,8 @@
       "source": "Hunbasket",
       "status": "ok",
       "candidates": 12,
-      "added": 2,
-      "repaired": 8,
+      "added": 0,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -36,19 +36,19 @@
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [
-        "https://kezdo5.hu/magyar-ferfi: HTTP Error 403: Forbidden",
-        "https://kezdo5.hu/noi: HTTP Error 403: Forbidden",
-        "https://kezdo5.hu/magyar-ferfi/hirek: HTTP Error 403: Forbidden",
-        "https://kezdo5.hu/noi/hirek: HTTP Error 403: Forbidden",
-        "https://kezdo5.hu/europa: HTTP Error 403: Forbidden"
+        "https://kezdo5.hu/magyar-ferfi: <urlopen error timed out>",
+        "https://kezdo5.hu/noi: <urlopen error timed out>",
+        "https://kezdo5.hu/magyar-ferfi/hirek: <urlopen error timed out>",
+        "https://kezdo5.hu/noi/hirek: <urlopen error timed out>",
+        "https://kezdo5.hu/europa: <urlopen error timed out>"
       ]
     },
     {
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 48,
-      "added": 2,
-      "repaired": 46,
+      "added": 0,
+      "repaired": 48,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 29,
+      "added": 0,
+      "repaired": 30,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -100,8 +100,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 10,
+      "added": 1,
+      "repaired": 9,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -109,19 +109,29 @@
     },
     {
       "source": "Klub: Egis Körmend",
-      "status": "ok",
-      "reason": "articles_available",
-      "listing_pages_ok": 2,
-      "listing_pages_failed": 0,
-      "candidates": 40,
-      "attempted": 30,
+      "status": "error",
+      "reason": "listing_unreachable",
+      "listing_pages_ok": 0,
+      "listing_pages_failed": 2,
+      "candidates": 0,
+      "attempted": 0,
       "already_saved": 0,
       "added": 0,
-      "repaired": 30,
+      "repaired": 0,
       "article_errors": 0,
-      "listing_errors": [],
-      "usable_articles": 30,
-      "source_coverage": true
+      "listing_errors": [
+        "https://www.egiskormend.hu/: TimeoutError: The read operation timed out",
+        "https://www.egiskormend.hu/Hirek.html: TimeoutError: The read operation timed out"
+      ],
+      "usable_articles": 0,
+      "source_coverage": false,
+      "fallback": [
+        "wp-json:HTTPError",
+        "sitemap:HTTPError",
+        "sitemap:HTTPError",
+        "sitemap:HTTPError",
+        "sitemap:0"
+      ]
     },
     {
       "source": "Klub: NHSZ-Szolnoki Olajbányász",
@@ -173,19 +183,23 @@
     },
     {
       "source": "Klub: Sopron KC",
-      "status": "ok",
-      "reason": "articles_available",
+      "status": "empty",
+      "reason": "no_article_links",
       "listing_pages_ok": 1,
       "listing_pages_failed": 0,
-      "candidates": 16,
-      "attempted": 16,
+      "candidates": 0,
+      "attempted": 0,
       "already_saved": 0,
       "added": 0,
-      "repaired": 16,
+      "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
-      "usable_articles": 16,
-      "source_coverage": true
+      "usable_articles": 0,
+      "source_coverage": false,
+      "fallback": [
+        "wp-json:JSONDecodeError",
+        "sitemap:0"
+      ]
     },
     {
       "source": "Klub: Duna Aszfalt-DTKH Kecskemét",
@@ -230,19 +244,23 @@
     },
     {
       "source": "Klub: Csata TKK",
-      "status": "ok",
-      "reason": "articles_available",
+      "status": "empty",
+      "reason": "no_article_links",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
-      "candidates": 10,
-      "attempted": 10,
+      "candidates": 0,
+      "attempted": 0,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 9,
+      "added": 0,
+      "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
-      "usable_articles": 10,
-      "source_coverage": true
+      "usable_articles": 0,
+      "source_coverage": false,
+      "fallback": [
+        "wp-json:JSONDecodeError",
+        "sitemap:0"
+      ]
     },
     {
       "source": "Klub: NKA Universitas Pécs (női)",
@@ -253,8 +271,8 @@
       "candidates": 16,
       "attempted": 16,
       "already_saved": 0,
-      "added": 2,
-      "repaired": 13,
+      "added": 1,
+      "repaired": 14,
       "article_errors": 1,
       "listing_errors": [
         "article https://www.nkapecswomen.hu/tartalmak/kapcsolat/: ValueError: redirected to a non-article URL"
@@ -264,19 +282,23 @@
     },
     {
       "source": "Klub: BKG-PRIMA Szigetszentmiklós",
-      "status": "ok",
-      "reason": "articles_available",
+      "status": "empty",
+      "reason": "no_article_links",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
-      "candidates": 20,
-      "attempted": 20,
-      "already_saved": 20,
+      "candidates": 0,
+      "attempted": 0,
+      "already_saved": 0,
       "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
-      "usable_articles": 20,
-      "source_coverage": true
+      "usable_articles": 0,
+      "source_coverage": false,
+      "fallback": [
+        "wp-json:JSONDecodeError",
+        "sitemap:0"
+      ]
     },
     {
       "source": "Klub: Vasas Akadémia",
@@ -286,8 +308,8 @@
       "listing_pages_failed": 0,
       "candidates": 13,
       "attempted": 13,
-      "already_saved": 8,
-      "added": 2,
+      "already_saved": 10,
+      "added": 0,
       "repaired": 3,
       "article_errors": 0,
       "listing_errors": [],
@@ -326,25 +348,8 @@
       "usable_articles": 0,
       "source_coverage": false,
       "fallback": [
-        "wp-json:HTTPError",
-        "sitemap:HTTPError",
-        "sitemap:HTTPError",
-        "sitemap:HTTPError",
+        "wp-json:JSONDecodeError",
         "sitemap:0"
-      ],
-      "sample_links": [
-        "Kezdőlap -> https://kosarlabda.ase.hu",
-        "Aktuális -> #",
-        "Hírek -> https://kosarlabda.ase.hu/hirek",
-        "Események -> https://kosarlabda.ase.hu/esemenyek",
-        "Bemutatkozás -> https://kosarlabda.ase.hu/bemutatkozas",
-        "Szakosztályok -> https://kosarlabda.ase.hu/kozerdeku/szakosztalyok",
-        "Szakmai stáb -> https://kosarlabda.ase.hu/kosarlabda-szakmai-stab",
-        "Játékosok -> https://kosarlabda.ase.hu/kosarlabda-jatekosok",
-        "Média -> #",
-        "Galéria -> https://kosarlabda.ase.hu/galeria",
-        "Videók -> https://kosarlabda.ase.hu/videok",
-        "Élő közvetítés -> /"
       ]
     },
     {
@@ -376,15 +381,15 @@
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [
-        "https://honved.hu/kosarlabda/: HTTPError: HTTP Error 403: Forbidden"
+        "https://honved.hu/kosarlabda/: URLError: <urlopen error timed out>"
       ],
       "usable_articles": 0,
       "source_coverage": false,
       "fallback": [
-        "wp-json:HTTPError",
-        "sitemap:HTTPError",
-        "sitemap:HTTPError",
-        "sitemap:HTTPError",
+        "wp-json:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
         "sitemap:0"
       ]
     },
@@ -394,26 +399,24 @@
       "reason": "listing_unreachable",
       "listing_pages_ok": 0,
       "listing_pages_failed": 2,
-      "candidates": 3,
-      "attempted": 3,
+      "candidates": 0,
+      "attempted": 0,
       "already_saved": 0,
       "added": 0,
       "repaired": 0,
-      "article_errors": 3,
+      "article_errors": 0,
       "listing_errors": [
-        "https://www.delfinek.hu/: HTTPError: HTTP Error 403: Forbidden",
-        "https://www.delfinek.hu/hirek: HTTPError: HTTP Error 403: Forbidden",
-        "article http://www.delfinek.hu/hirek/szurkoloi-hirek/: HTTPError: HTTP Error 403: Forbidden",
-        "article http://www.delfinek.hu/hirek/news-in-english/: HTTPError: HTTP Error 403: Forbidden",
-        "article http://www.delfinek.hu/hirek/felkeszulesi-merkozesek/: HTTPError: HTTP Error 403: Forbidden"
+        "https://www.delfinek.hu/: URLError: <urlopen error timed out>",
+        "https://www.delfinek.hu/hirek: URLError: <urlopen error timed out>"
       ],
       "usable_articles": 0,
       "source_coverage": false,
       "fallback": [
-        "wp-json:HTTPError",
-        "sitemap:HTTPError",
-        "sitemap:HTTPError",
-        "sitemap:3"
+        "wp-json:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
+        "sitemap:0"
       ]
     },
     {
@@ -503,15 +506,15 @@
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [
-        "https://kscszekszard.hu/: HTTPError: HTTP Error 403: Forbidden"
+        "https://kscszekszard.hu/: URLError: <urlopen error timed out>"
       ],
       "usable_articles": 0,
       "source_coverage": false,
       "fallback": [
-        "wp-json:HTTPError",
-        "sitemap:HTTPError",
-        "sitemap:HTTPError",
-        "sitemap:HTTPError",
+        "wp-json:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
         "sitemap:0"
       ]
     },
@@ -544,8 +547,8 @@
       "candidates": 31,
       "attempted": 30,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 29,
+      "added": 0,
+      "repaired": 30,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -18885,6 +18888,19 @@
       "league": "men",
       "teams": [
         "men|Falco KC"
+      ]
+    },
+    {
+      "source": "Klub: DEAC",
+      "title": "NB I. B: Szűkös vereség az évzárón",
+      "summary": "Kovács Márk tanítványai tizenkilenc pontos hátrányból kapaszkodtak vissza a Vasas Akadémia otthonában, a fordítás viszont ezúttal elmaradt, így vereséggel zárták a 2026-os naptári évet.",
+      "url": "https://kosarlabda.deac.hu/hirek/nb-i-b-szukos-vereseg-az-evzaron/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "DEAC",
+      "league": "men",
+      "teams": [
+        "men|DEAC"
       ]
     },
     {
