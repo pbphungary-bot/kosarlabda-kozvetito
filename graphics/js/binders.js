@@ -705,6 +705,28 @@ export function bindForm(store, lg, teamIds) {
   return v;
 }
 
+// ───────────────────────── next five games (owner 2026-12-19) ─────────────────────────
+/** One row per team id: the next five games (NB I/A, cups and European), soonest on the left: the opponent's logo (a foreign one: its name over the competition's logo, as in the form graphic), the date and the time. Nothing is invented: no time = empty. */
+export function bindNextFive(store, lg, teamIds) {
+  const v = { strip: trio(lg) };
+  const src = 'Hunbasket menetrend + kupa-/európai meccsek';
+  teamIds.forEach((teamId, r) => {
+    const k = `t${r}`;
+    v[`${k}.logo`] = teamId ? logo(lg, teamId) : { src: '' };
+    const games = teamId ? store.nextGames(lg, teamId, 5) : [];
+    for (let i = 0; i < 5; i++) {
+      const m = games[i], e = ['logo', 'name', 'date', 'time'].map(x => `${k}.g${i}.${x}`);
+      if (!m) { v[e[0]] = { src: '' }; v[e[1]] = { text: '', source: 'Nincs ennyi következő meccs az adatokban' }; v[e[2]] = { text: '', source: 'Nincs ennyi következő meccs az adatokban' }; v[e[3]] = { text: '', source: 'Nincs ennyi következő meccs az adatokban' }; continue; }
+      const home = m.homeId === teamId, oppId = home ? m.awayId : m.homeId, oppName = home ? m.away : m.home, compLogo = !oppId && m.compKey;
+      v[e[0]] = oppId ? logo(lg, oppId) : compLogo ? { src: m.compKey, source: `A sorozat logója (${m.competition || m.compKey}) – nincs logó a(z) ${oppName} csapathoz` } : { src: '', source: 'Nincs logó ehhez a csapathoz' };
+      v[e[1]] = { text: oppId ? '' : String(oppName || '').split(' ').slice(0, 2).join(' '), source: oppId ? 'Van logó' : compLogo ? `${oppName} (a neve a sorozat logója fölött áll)` : `${oppName} (nincs logó)` };
+      v[e[2]] = { text: `${home ? '' : '@ '}${m.dateText || (m.date ? m.date.slice(5).replace('-', '.') + '.' : '')}`, source: `${src}${home ? ' – hazai' : ' – idegenbeli (@)'}${m.cup ? ' – kupa/európai' : ''}` };
+      v[e[3]] = { text: m.time || '', source: m.time ? src : 'Az időpont még nincs az adatokban', ...(m.time ? {} : { missing: true }) };
+    }
+  });
+  return v;
+}
+
 // ───────────────────────── head to head ─────────────────────────
 /** The last meetings of the two clubs of a match (newest on top, up to 6): date, badges, score. The score is coloured from the point of view of
  *  the match's HOME team (green = it won that meeting, red = it lost); the panel is exactly as tall as the list. Nothing is invented. */

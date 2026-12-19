@@ -51,3 +51,4 @@ Detail file of the project record. The short front page is `MANIFEST.md`; the te
 - Keret (Fotókkal) own photos (2026-12-19): built. NOT built: saving the uploads between sessions, AI background removal for them, the ZIP package.
 - Minitabella (2026-12-19): the non-tied club's mini-table cell is now a dash. If the owner prefers the numbers of ALL chosen clubs in that column (ordering still by the tied group), that is a separate decision.
 - Collector bug (found 2026-12-19): `scripts/update_player_pages.py` writes `win: true` for EVERY game-log row (the `green-col` class test is true for all rows). Nothing uses the flags now (wins / losses columns use the real score); fix the collector before anything reads them. Cup games in the log are not counted by the wins / losses columns (no schedule row).
+- Következő 5 meccs (2026-12-19): built for the two teams of a match. NOT built: a one-team version, the venue, the ZIP package.

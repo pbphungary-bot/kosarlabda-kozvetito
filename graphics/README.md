@@ -407,3 +407,6 @@ A játékoslista alatt minden olyan játékosnál, akinek **nincs fotója a Hunb
 
 ### Minitabella: a „mini tabella” oszlop javítása (2026-12-19)
 Ha a kiválasztott csapatok közül néhány azonos győzelemszámú, a mini tabella **csak az ő** egymás elleni meccseikből áll. Aki nem azonos győzelemszámú senkivel (pl. egy harmadik csapat), annak ebben az oszlopban **kötőjel** áll (korábban más meccsekből számolt szám állt ott, ami ellentmondásban volt a többiekkel). A lábjegyzet megnevezi, mely csapatok mini tabellájáról van szó. Az egyes eredmények az oszlopokban továbbra is minden kiválasztott csapat ellen látszanak.
+
+### Következő 5 meccs (két csapat) (2026-12-19)
+Új grafika a *Forma (két csapat)* mintájára, de a **következő öt meccsel**: a kiválasztott mérkőzés mindkét csapatának sora, meccsenként az ellenfél logója, alatta a **dátum** (HÓ.NAP., idegenben **@**) és az **időpont** – oda, ahol a Formában az eredmény áll. Külföldi ellenfélnél a megszokott csapatnév a sorozat (pl. BCL) logóján áll, alatta a dátum és az idő. A legközelebbi meccs van balra. Ha az adatokban még nincs időpont, a mező üres (kézzel kitölthető); a Magyar Kupa negyeddöntő addig a hétvége időszakát mutatja. Nem kerül a ZIP-csomagba.
