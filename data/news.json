@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-19T08:02:48.062085+00:00",
+  "checked_at": "2026-12-19T13:54:44.171709+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 0,
+      "added": 3,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -14,7 +14,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 33,
-      "added": 0,
+      "added": 4,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -47,8 +47,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 48,
-      "added": 0,
-      "repaired": 48,
+      "added": 1,
+      "repaired": 47,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -164,8 +164,8 @@
       "candidates": 14,
       "attempted": 14,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 14,
+      "added": 1,
+      "repaired": 13,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 14,
@@ -458,6 +458,7 @@
         "sitemap:HTTPError",
         "sitemap:HTTPError",
         "sitemap:TimeoutError",
+        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -542,11 +543,11 @@
       "reason": "articles_available",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
-      "candidates": 31,
+      "candidates": 30,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 30,
+      "added": 1,
+      "repaired": 29,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -554,6 +555,114 @@
     }
   ],
   "articles": [
+    {
+      "source": "BB1.hu",
+      "title": "Élő közvetítések",
+      "summary": "A 16:30-kor kezdődő Falco-Vulcano Energia KC Szombathely – NHSZ-Szolnoki Olajbányász mérkőzésről Fullcourtért, klikk ide .",
+      "url": "https://bball1.hu/elo-kozvetitesek-926/",
+      "published_at": "2026-12-19T13:59:43+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Falco KC",
+        "men|Szolnok"
+      ],
+      "league": "men"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Jó ügyért állt baristának Keller Ákos, Patrick Whelan és Marko Csurovics",
+      "summary": "Az Esőemberke Alapítvány javára gyűjtöttek adományokat.",
+      "url": "https://bball1.hu/jo-ugyert-allt-baristanak-keller-akos-patrick-whelan-es-marko-csurovics/",
+      "published_at": "2026-12-19T13:13:06+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "ÉLŐ: három bajnoki mérkőzés szombaton",
+      "summary": "Az alábbiakban linkeket ajánlunk az élő eseménykövetéshez:",
+      "url": "https://wbasket.hu/elo-harom-bajnoki-merkozes-szombaton-5/",
+      "published_at": "2026.12.19. 12:05",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "Nemzeti Sport",
+      "title": "Molnár Márton: Támogatjuk egymást negyven percen át, mint eddig",
+      "summary": "Molnár Márton: Támogatjuk egymást negyven percen át, mint eddig",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/molnar-marton-tamogatjuk-egymast-negyven-percen-at-mint-eddig/",
+      "published_at": "2026-12-19T11:36:15+01:00",
+      "summary_method": "headline_fallback",
+      "teams": []
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Surmann Gábor: Különösen fájó ez a vereség, mert úgy érzem, egy kicsivel jobb dobóteljesítménnyel akár meg is nyerhettük volna a mérkőzést",
+      "summary": "Muhamed Pasalic : A mérkőzést nagyon jól kezdtük, aztán zónavédekezésre váltott az ellenfelünk, s ez lelassított minket, nem igazán találtuk az ellenszert.",
+      "url": "https://bball1.hu/surmann-gabor-kulonosen-fajo-ez-a-vereseg-mert-ugy-erzem-egy-kicsivel-jobb-doboteljesitmennyel-akar-meg-is-nyerhettuk-volna-a-merkozest/",
+      "published_at": "2026-12-19T09:29:34+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "Klub: DVTK HUNTHERM",
+      "title": "Ma idegenben játszik a DVTK HUNTHERM",
+      "summary": "Magyar Gergely: - Sajnos megint nem a legjobb előjelekkel várjuk a mérkőzést, többen betegséggel küzdenek, és a sérültjeink állapota sem javult jelentősen.",
+      "url": "http://dvtk.eu/37824-Ma_idegenben_jatszik_a_DVTK_HUNTHERM-cikk-kosarlabda/",
+      "published_at": "2026-12-19T09:00:00+01:00",
+      "summary_method": "article_body",
+      "publisher_club": "DVTK HUNTHERM",
+      "league": "women",
+      "teams": [
+        "women|DVTK HUNTHERM"
+      ]
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Videós összefoglaló a Vasas Akadémia – NKA Universitas Pécs találkozóról",
+      "summary": "Ahogy arról beszámoltunk , pénteken egy mérkőzésre került sor a hazai élvonalban.",
+      "url": "https://wbasket.hu/videos-osszefoglalo-a-vasas-akademia-nka-universitas-pecs-talalkozorol/",
+      "published_at": "2026.12.19. 08:37",
+      "summary_method": "article_body",
+      "teams": [
+        "women|NKA Universitas Pécs"
+      ],
+      "league": "women"
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Villámértékelések a Vasas – Pécs mérkőzés után",
+      "summary": "Ahogy arról beszámoltunk , pénteken egy mérkőzésre került sor a hazai élvonalban.",
+      "url": "https://wbasket.hu/villamertekelesek-a-vasas-pecs-merkozes-utan/",
+      "published_at": "2026.12.19. 08:25",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "Klub: NKA Universitas Pécs (férfi)",
+      "title": "Az idei utolsó idegenbeli meccsünket játsszuk, az Alba vendégei leszünk",
+      "summary": "Az alapszakasz 13. fordulójában nagyon kemény mérkőzés vár ránk, hiszen a mezőny egyik legerősebb csapatával, az Alba Fehérvárral találkozunk, ráadásul…",
+      "url": "https://www.nkapecs.hu/tartalmak/Az-idei-utolso-idegenbeli-meccsunket-jatsszuk--az-Alba-vendegei-leszunk/",
+      "published_at": "2026-12-19T08:00:00+01:00",
+      "summary_method": "source_description",
+      "publisher_club": "NKA Universitas Pécs (férfi)",
+      "league": "men",
+      "teams": [
+        "men|NKA Pécs"
+      ]
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Nyilatkozatcsokor a szombati bajnoki mérkőzések előtt",
+      "summary": "Szombaton három találkozót rendeznek a hazai élvonalban.",
+      "url": "https://wbasket.hu/nyilatkozatcsokor-a-szombati-bajnoki-merkozesek-elott-44/",
+      "published_at": "2026.12.19. 07:57",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
     {
       "source": "Nemzeti Sport",
       "title": "Női kosárlabda NB I: Pasaréten nyert a címvédő Pécs",
@@ -18809,6 +18918,19 @@
         "men|Falco KC"
       ],
       "league": "men"
+    },
+    {
+      "source": "Klub: TFSE",
+      "title": "Nagy fordítás és késői felzárkózás után vereség az Eger ellen",
+      "summary": "Férfi kosárlabdacsapatunk 67–76-ra kikapott az Eszterházy SC-től az NB I.",
+      "url": "https://tfse.hu/nagy-forditas-es-kesoi-felzarkozas-utan-vereseg-az-eger-ellen/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "TFSE",
+      "league": "women",
+      "teams": [
+        "women|TFSE"
+      ]
     },
     {
       "source": "Klub: VBW CEKK Cegléd",
