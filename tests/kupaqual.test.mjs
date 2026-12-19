@@ -42,3 +42,16 @@ test('mini table: green name + star only for a qualified club and only when aske
   const rows = ids.map((_, i) => on[`r${i}.name`]).filter(x => x.color === '#1fbf1b');
   assert.equal(rows.length, 1); assert.match(on.foot.text, /bejutott a Magyar Kupába/);
 });
+
+test('Magyar Kupa kisokos graphic: the federation wording per club, green name + * only for a qualified club, nothing for the women (no table)', async () => {
+  const { bindCupQual } = await import('../graphics/js/binders.js');
+  const store = await loadStore(); store.league('men').kupaq = cfg;
+  const off = bindCupQual(store, 'men', { manual: {} });
+  assert.equal(off['r0.name'].text, 'KAPOSVÁR'); assert.equal(off['r0.win1'].text, 'Bejut.'); assert.match(off['r0.loss1'].text + ' ' + off['r0.loss2'].text, /Sopron vagy a Szedeák kikap/);
+  assert.equal(off.title.text, 'Magyar Kupa – kisokos');
+  const on = bindCupQual(store, 'men', { manual: { fot: 'W', kaposvar: 'L', sopron: 'W', szedeak: 'W', kormend: 'W' } });
+  const names = [0, 1, 2, 3, 4].map(i => on[`r${i}.name`]), green = names.filter(n => n.color === '#1fbf1b').map(n => n.text);
+  assert.deepEqual(green, ['FÓTI TIGRISEK', 'SZEDEÁK', 'SOPRON KC'], 'Fót, Szedeák and Sopron win -> in; Kaposvár lost with both rivals winning -> out; Körmend won but too few others lost');
+  assert.equal(on['r1.star'].text, '*'); assert.equal(on['r0.star'].text, ''); assert.match(on.foot.text, /bejutott/);
+  const women = bindCupQual(store, 'women', {}); assert.equal(women.panel.visible, false);
+});

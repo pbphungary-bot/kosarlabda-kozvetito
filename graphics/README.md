@@ -410,3 +410,8 @@ Ha a kiválasztott csapatok közül néhány azonos győzelemszámú, a mini tab
 
 ### Következő 5 meccs (két csapat) (2026-12-19)
 Új grafika a *Forma (két csapat)* mintájára, de a **következő öt meccsel**: a kiválasztott mérkőzés mindkét csapatának sora, meccsenként az ellenfél logója, alatta a **dátum** (HÓ.NAP., idegenben **@**) és az **időpont** – oda, ahol a Formában az eredmény áll. Külföldi ellenfélnél a megszokott csapatnév a sorozat (pl. BCL) logóján áll, alatta a dátum és az idő. A legközelebbi meccs van balra. Ha az adatokban még nincs időpont, a mező üres (kézzel kitölthető); a Magyar Kupa negyeddöntő addig a hétvége időszakát mutatja. Nem kerül a ZIP-csomagba.
+
+### Magyar Kupa – kisokos grafika (2026-12-19)
+Új grafika: a szövetség **feltételtáblázata** (Csapat | Győzelem esetén | Vereség esetén) a stúdióban. Aki a feltételek szerint **bejutott**, annak a neve **zöld** lesz és nagy **\*** kerül mellé (a lábjegyzet megmagyarázza); az eredményeket a 13. forduló lejátszott meccseiből veszi (Hunbasket, kb. félóránként frissül), élőben pedig csapatonként megadhatod, hogy *győzött* vagy *kikapott* – ez mindig előnyt élvez. A szövegek és a sorrend a kézzel vezetett `data/kupa_qualification_men.json` fájlban vannak. Amíg valami nem dől el, a csapat nincs megjelölve; kiesettet nem jelöl. A nőknél még nincs táblázat.
+
+**Minitabella:** a „MINI TABELLA” oszlop mostantól **mindenkinél** a kiválasztott csapatok egymás elleni meccseit számolja (így minden szám egyezik a mellette lévő eredményekkel); az azonos győzelemszámú csapatok sorrendjét továbbra is az ő egymás elleni meccsük dönti el, a lábjegyzet megmondja, melyeké.

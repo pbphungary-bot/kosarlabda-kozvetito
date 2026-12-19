@@ -9,7 +9,7 @@ import { timeoutsLeft, teamFouls, periodText, teamCode, scoreMode } from './scor
 import { SB_COLORS, LB_COLORS, LB_MAX_ROWS, LB, LNS, liveBoxSize, liveBoxLineLayout, liveBoxNameCol, liveBoxLogos, LB_PM } from './templates.js';
 import { miniTable } from './tiebreak.js';
 import { kupaStatus } from './kupaqual.js';
-import { SOFT_FILL, liveBarsLayout, liveBarBox, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, CD_PANEL, cdHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
+import { SOFT_FILL, liveBarsLayout, liveBarBox, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, CD_PANEL, cdHeight, CQ_PANEL, cqHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey, windowText } from './data.js';
 import { projectionCtx, resultsFromStore } from './projection.js';
 import { xVisibleKeys, xStat, xRow, xHeaderGame, xPeriodLabel, xTimeLabel } from './statbuilt.js';
@@ -705,6 +705,42 @@ export function bindForm(store, lg, teamIds) {
   return v;
 }
 
+// ───────────────────────── Magyar Kupa kisokos (owner 2026-12-19) ─────────────────────────
+/** Splits a condition into at most two lines at a space near the middle (the cell is two lines high); a short text stays on one line. */
+function cqLines(text, max = 36) {
+  const t = String(text || '').trim();
+  if (t.length <= max) return [t, ''];
+  const words = t.split(' '); let a = '';
+  for (const w of words) { if ((a + ' ' + w).trim().length > Math.ceil(t.length / 2) + 6 && a) break; a = (a + ' ' + w).trim(); }
+  return [a, t.slice(a.length).trim()];
+}
+/** The federation's table of conditions per club; a club that has qualified (kupaqual.js: the round's results or the operator's entries) gets a green name and a big *. */
+export function bindCupQual(store, lg, opts = {}) {
+  const cfg = store.league(lg).kupaq, order = (cfg?.order || Object.keys(cfg?.teams || {})).filter(id => cfg?.teams?.[id]).slice(0, CQ_PANEL.max), n = order.length, v = {};
+  const { x, y, w, pad, head, colHead, row, foot } = CQ_PANEL, SRC = 'Magyar Kupa kisokos (kézzel vezetett feltételek, data/kupa_qualification_*.json) + a forduló eredményei';
+  const st = n ? kupaStatus(cfg, store.league(lg).fixtures, opts.manual || {}) : {}, h = cqHeight(n);
+  v.panel = n ? { geom: { box: [x + w / 2, y + h / 2, w, h] } } : { visible: false };
+  v.strip = n ? trio(lg, { geom: { box: trioBox(lg, x + w / 2, y + h + TRIO_GAP, 1, true) } }) : trio(lg, { visible: false });
+  const T = (text, extra = {}) => ({ text, source: SRC, ...extra });
+  v.title = T(n ? String(cfg.title || 'Magyar Kupa – kisokos') : ''); v.subtitle = T(n ? String(cfg.subtitle || '') : '');
+  v['hdr.team'] = T(n ? 'Csapat' : ''); v['hdr.win'] = T(n ? 'Győzelem esetén' : ''); v['hdr.loss'] = T(n ? 'Vereség esetén' : '');
+  let anyIn = false;
+  for (let r = 0; r < CQ_PANEL.max; r++) {
+    const id = order[r];
+    for (const k of ['name', 'star', 'win1', 'win2', 'loss1', 'loss2']) v[`r${r}.${k}`] = T('');
+    v[`r${r}.logo`] = id ? logo(lg, id) : { src: '' };
+    if (!id) continue;
+    const c = club(lg, id), rule = cfg.teams[id], s = st[id], isIn = s?.state === 'in';
+    anyIn = anyIn || isIn;
+    v[`r${r}.name`] = T((c.short || c.official || id).toUpperCase(), isIn ? { color: WIN, source: 'Bejutott (a feltételek és a forduló eredményei alapján)' } : {});
+    if (isIn) v[`r${r}.star`] = T('*', { color: WIN, source: 'Bejutott' });
+    const [w1, w2] = cqLines(rule.winText), [l1, l2] = cqLines(rule.lossText);
+    v[`r${r}.win1`] = T(w1); v[`r${r}.win2`] = T(w2); v[`r${r}.loss1`] = T(l1); v[`r${r}.loss2`] = T(l2);
+  }
+  v.foot = T(n ? (anyIn ? '* = bejutott a Magyar Kupába' : '') : '', { geom: { y: y + h - pad - foot / 2 + 0.3715 * 22 + 4 } });
+  return v;
+}
+
 // ───────────────────────── next five games (owner 2026-12-19) ─────────────────────────
 /** One row per team id: the next five games (NB I/A, cups and European), soonest on the left: the opponent's logo (a foreign one: its name over the competition's logo, as in the form graphic), the date and the time. Nothing is invented: no time = empty. */
 export function bindNextFive(store, lg, teamIds) {
@@ -787,7 +823,7 @@ export function bindTiebreak(store, lg, ids, kupa = null) {
   const SRC = 'Hunbasket tabella + az idei menetrend (lejátszott meccsek)';
   const { rows } = miniTable(store.league(lg).fixtures, chosen, id => store.standing(lg, id));
   const kupaSt = kupa && store.league(lg).kupaq?.teams ? kupaStatus(store.league(lg).kupaq, store.league(lg).fixtures, kupa.manual || {}) : null, anyIn = !!kupaSt && rows.some(r => kupaSt[r.id]?.state === 'in');
-  const anyTied = rows.some(r => r.crit), w = tbWidth(n), h = tbHeight(n);
+  const w = tbWidth(n), h = tbHeight(n);
   v.panel = n ? { geom: { box: [x + w / 2, y + h / 2, w, h] } } : { visible: false };
   v.strip = n ? trio(lg, { geom: { box: trioBox(lg, x + w / 2, y + h + TRIO_GAP, 1, true) } }) : trio(lg, { visible: false });
   const T = (text, extra = {}) => ({ text, source: SRC, ...extra });
@@ -805,8 +841,8 @@ export function bindTiebreak(store, lg, ids, kupa = null) {
     v[`r${r}.name`] = T((c.short || c.official || R.id).toUpperCase());
     if (kupaSt?.[R.id]?.state === 'in') { v[`r${r}.name`] = T((c.short || c.official || R.id).toUpperCase(), { color: WIN, source: 'Magyar Kupa: bejutott (a kisokos feltételei és a kör eredményei alapján)' }); v[`r${r}.star`] = T('*', { color: WIN, source: 'Magyar Kupa: bejutott' }); }
     v[`r${r}.wl`] = R.missing ? T('–', { source: 'Nincs tabella-adat ehhez a csapathoz', missing: true }) : T(`${R.wins}–${R.losses}`);
-    // owner 2026-12-19 ("mathematically bad"): when some clubs are level on wins, the mini table belongs to THEM only; a club outside the tied group has no mini table (its cell would count other games than the tied clubs' cells)
-    v[`r${r}.h2h`] = anyTied && !R.crit ? T('–', { color: '#8d95a3', source: 'Nem azonos győzelemszámú csapat: nincs mini tabella (az eredményei az oszlopokban látszanak)' }) : T(`${R.h2hW}–${R.h2hL}  (${sgn(R.h2hDiff)})`, { source: 'A kiválasztott csapatok egymás elleni meccsei' });
+    // owner 2026-12-19: the column shows the games among ALL chosen clubs, so every cell agrees with the results in the columns next to it; the ORDER of clubs level on wins is still decided by their own mini table (footnote)
+    v[`r${r}.h2h`] = T(`${R.allW}–${R.allL}  (${sgn(R.allDiff)})`, { source: 'A kiválasztott csapatok egymás elleni meccsei' });
     v[`r${r}.all`] = R.missing ? T('–', { missing: true, source: 'Nincs tabella-adat ehhez a csapathoz' }) : T(sgn(R.diff), { color: R.diff > 0 ? WIN : R.diff < 0 ? RED : WHITE_TXT });
     for (let j = 0; j < n; j++) {
       if (j === r) { v[`r${r}.c${j}.0`] = T('–', { color: '#8d95a3', source: '', geom: { y: y + pad + head + row * r + row / 2 + 0.3715 * 26 } }); continue; } // the dash of the diagonal stands in the middle of the cell
@@ -814,7 +850,7 @@ export function bindTiebreak(store, lg, ids, kupa = null) {
       res.forEach((g, k) => { v[`r${r}.c${j}.${k}`] = T(`${g.home ? '' : '@ '}${g.own}–${g.opp}`, { color: g.own > g.opp ? WIN : g.own < g.opp ? RED : WHITE_TXT, source: `${SRC} – ${g.home ? 'hazai' : 'idegenbeli (@)'}${g.date ? ', ' + g.date : ''}`, ...(res.length === 1 ? { geom: { y: cy + 0.3715 * 26 } } : {}) }); });
     }
   }
-  const tiedGroups = [...new Set(rows.filter(r => r.crit).map(r => r.wins))].map(w => rows.filter(r => r.crit && r.wins === w).map(r => (club(lg, r.id).short || r.id).toUpperCase())), tiedNote = tiedGroups.length ? ' · mini tabella: ' + tiedGroups.map(g => g.join(' – ')).join(' / ') : '';
+  const tiedGroups = [...new Set(rows.filter(r => r.crit).map(r => r.wins))].map(w => rows.filter(r => r.crit && r.wins === w).map(r => (club(lg, r.id).short || r.id).toUpperCase())), tiedNote = tiedGroups.length ? ' · sorrend: ' + tiedGroups.map(g => g.join(' – ')).join(' / ') + ' egymás elleni meccse dönt' : '';
   const crits = [...new Set(rows.map(r => r.crit).filter(Boolean))], footY = y + h - pad - TB_PANEL.foot / 2 + 0.3715 * 24 + 4;
   v.foot = T((crits.length ? 'Azonos győzelemszámnál: ' + crits.join(' / ').toLowerCase() + ' dönt' : 'Az egymás elleni mutatók az azonos győzelemszámú csapatok mini tabelláját mutatják') + tiedNote + ' · @ = idegenben' + (anyIn ? ' · * = bejutott a Magyar Kupába' : ''), { geom: { y: footY } });
   return v;

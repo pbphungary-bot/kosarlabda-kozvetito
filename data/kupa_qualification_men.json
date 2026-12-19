@@ -1,13 +1,72 @@
 {
   "updated_at": null,
   "title": "Magyar Kupa – kisokos",
-  "note": "Hand-kept (owner 2026-12-18, the federation's table of conditions before the end of the first half of the regular season). A rule per club: win / loss -> true (qualifies), false (out) or { atLeast: n, lose: [club ids] } = qualifies when at least n of those clubs lose their game of the round.",
+  "note": "Hand-kept (owner 2026-12-18, the federation's table of conditions before the end of the first half of the regular season). A rule per club: win / loss -> true (qualifies), false (out) or { atLeast: n, lose: [club ids] } = qualifies when at least n of those clubs lose their game of the round. winText / lossText = the wording of the federation's table (shown in the Magyar Kupa kisokos graphic); order = the rows of that table.",
   "roundNo": 13,
   "teams": {
-    "kaposvar": { "win": true, "loss": { "atLeast": 1, "lose": ["sopron", "szedeak"] } },
-    "fot": { "win": true, "loss": false },
-    "szedeak": { "win": true, "loss": { "atLeast": 2, "lose": ["fot", "kormend", "sopron"] } },
-    "sopron": { "win": true, "loss": { "atLeast": 2, "lose": ["fot", "kormend"] } },
-    "kormend": { "win": { "atLeast": 2, "lose": ["fot", "sopron", "szedeak"] }, "loss": false }
-  }
+    "kaposvar": {
+      "win": true,
+      "loss": {
+        "atLeast": 1,
+        "lose": [
+          "sopron",
+          "szedeak"
+        ]
+      },
+      "winText": "Bejut.",
+      "lossText": "Bejut, ha a Sopron vagy a Szedeák kikap."
+    },
+    "fot": {
+      "win": true,
+      "loss": false,
+      "winText": "Bejut.",
+      "lossText": "Kiesik."
+    },
+    "szedeak": {
+      "win": true,
+      "loss": {
+        "atLeast": 2,
+        "lose": [
+          "fot",
+          "kormend",
+          "sopron"
+        ]
+      },
+      "winText": "Bejut.",
+      "lossText": "Bejut, ha a Fót, a Körmend és a Sopron közül legalább kettő kikap."
+    },
+    "sopron": {
+      "win": true,
+      "loss": {
+        "atLeast": 2,
+        "lose": [
+          "fot",
+          "kormend"
+        ]
+      },
+      "winText": "Bejut.",
+      "lossText": "Bejut, ha a Fót és a Körmend egyaránt kikap."
+    },
+    "kormend": {
+      "win": {
+        "atLeast": 2,
+        "lose": [
+          "fot",
+          "sopron",
+          "szedeak"
+        ]
+      },
+      "loss": false,
+      "winText": "Bejut, ha a Fót, a Sopron és a Szedeák közül legalább kettő kikap.",
+      "lossText": "Kiesik."
+    }
+  },
+  "subtitle": "A kvalifikációs feltételek az alapszakasz első körének zárása előtt",
+  "order": [
+    "kaposvar",
+    "fot",
+    "szedeak",
+    "sopron",
+    "kormend"
+  ]
 }

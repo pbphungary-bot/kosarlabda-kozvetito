@@ -10,7 +10,7 @@ import { render, loadFonts, measure, logoOutlines } from './engine.js';
 import { createPanels } from './panels.js';
 import { PACKAGE_ITEMS, fileNameFor, zipName, readmeText, buildZip } from './package.js';
 import {
-  bindComparison, bindPlayerCompare, bindPlayerSpecial, pageSeasons, playerIdFor, gameCount, bindRoster, rosterPlayers, isForeign, bindForm, bindNextFive, bindH2H, bindTiebreak, bindCupDraw, applyTiebreakDims, tbDims, TB_DIM_LIMITS, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
+  bindComparison, bindPlayerCompare, bindPlayerSpecial, pageSeasons, playerIdFor, gameCount, bindRoster, rosterPlayers, isForeign, bindForm, bindNextFive, bindH2H, bindTiebreak, bindCupDraw, bindCupQual, applyTiebreakDims, tbDims, TB_DIM_LIMITS, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
   , PHOTO_OUTLINE_MAX, photoOutlineSize
 } from './binders.js';
 import { decodeFeed, parseGame, gameCode, feedUrl, feedProblem, applyOfficialNames, needsOfficialNames } from './live.js';
@@ -499,7 +499,7 @@ const MATCH_TYPES = ['intro', 'comparison', 'playercompare', 'nextmatch', 'formp
 function renderPickBar() {
   const t = tpl(), s = sel(), lg = state.league, bar = $('pickBar');
   if (!bar) return;
-  const isRef = t.type === 'referees', usesMatch = MATCH_TYPES.includes(t.type), usesTeam = !usesMatch && !isLiveType(t.type) && t.type !== 'extra' && t.type !== 'tiebreak' && t.type !== 'cupdraw';
+  const isRef = t.type === 'referees', usesMatch = MATCH_TYPES.includes(t.type), usesTeam = !usesMatch && !isLiveType(t.type) && t.type !== 'extra' && t.type !== 'tiebreak' && t.type !== 'cupdraw' && t.type !== 'cupqual';
   const showPast = !!s.showPast;
   const hasRefs = m => !!store.matchStaff(lg, m)?.referees?.length;
   let games = showPast ? store.league(lg).fixtures : store.upcoming(lg);
@@ -646,6 +646,16 @@ $('tbList').onchange = e => { const id = e.target.dataset.id; if (!id) return; s
         <small class="hint">A párosításokat a kézzel vezetett <code>data/magyar_kupa_${lg === 'men' ? 'men' : 'women'}.json</code> adja; a pontos nap, idő és eredmény ide kerül be, ha megvan (addig a kör időszaka látszik). Az első helyen álló csapat a pályaválasztó (az alapszakasz 11 forduló utáni jobb helyezettje).</small>`
       : '<div class="notice">Ehhez a bajnoksághoz még nincs Magyar Kupa sorsolás.</div>';
     if ($('cdRound')) $('cdRound').onchange = e => { (s.cd ||= {}).round = e.target.value; update(true); saveState(); };
+  } else if (t.type === 'cupqual') {
+    $('selectTitle').textContent = '2. Magyar Kupa kisokos – eredmények';
+    const kq = store.league(lg).kupaq, ids2 = (kq?.order || Object.keys(kq?.teams || {})).filter(id => kq?.teams?.[id]);
+    if (!ids2.length) box.innerHTML = '<div class="notice">Ehhez a bajnoksághoz nincs Magyar Kupa kisokos (data/kupa_qualification_*.json).</div>';
+    else {
+      const cq = ((s.cq ||= {}).manual ||= {}), stt = kupaStatus(kq, store.league(lg).fixtures, cq), lab = { in: 'bejutott', out: 'kiesett', pending: 'még nem dőlt el' };
+      box.innerHTML = `<small class="hint">A ${esc(kq.roundNo)}. forduló eredményeiből számol (Hunbasket, kb. félóránként frissül): aki a feltételek szerint bejutott, annak a neve <b>zöld</b> lesz és nagy <b>*</b> kerül mellé. Élőben kézzel is megadhatod, ki nyert / kapott ki – az mindig előnyt élvez; „auto” = a Hunbasket eredménye. A feltételek szövege a kézzel vezetett <code>data/kupa_qualification_${lg}.json</code> fájlban van.</small>
+        <table class="tbLookTable">${ids2.map(id => `<tr><td>${esc(club(lg, id).short || id)}</td><td><select class="cqRes" data-id="${id}"><option value="">auto</option><option value="W" ${cq[id] === 'W' ? 'selected' : ''}>győzött</option><option value="L" ${cq[id] === 'L' ? 'selected' : ''}>kikapott</option></select></td><td>${stt[id].result ? (stt[id].result === 'W' ? 'győzelem' : 'vereség') + ' – ' : ''}<b>${lab[stt[id].state]}</b></td></tr>`).join('')}</table>`;
+      box.querySelectorAll('.cqRes').forEach(el => { el.onchange = () => { if (el.value) cq[el.dataset.id] = el.value; else delete cq[el.dataset.id]; renderSelection(); update(true); saveState(); }; });
+    }
   } else if (t.type === 'extra') {
     $('selectTitle').textContent = '2. Képek és keretek';
     box.innerHTML = extraPanelHtml(s);
@@ -893,6 +903,9 @@ function autoValues() {
     const r = bindCupDraw(store, lg, s.cd?.round); v = r.values;
     if (!r.round) info.notices.push({ bad: true, text: 'Ehhez a bajnoksághoz még nincs Magyar Kupa sorsolás (data/magyar_kupa_*.json).' });
     else if (r.ties.some(g => !g.date)) info.notices.push({ text: 'A pontos nap és idő még nincs megadva: a kör időszaka látszik, semmit nem találgatunk. Ha megvan, a kézzel vezetett fájlba kell beírni (vagy szólj).' });
+  } else if (t.type === 'cupqual') {
+    v = bindCupQual(store, lg, { manual: s.cq?.manual || {} });
+    if (!store.league(lg).kupaq?.order?.length) info.notices.push({ bad: true, text: 'Ehhez a bajnoksághoz nincs Magyar Kupa kisokos (data/kupa_qualification_*.json).' });
   } else if (t.type === 'tiebreak') {
     const ids = tbIds(s); v = bindTiebreak(store, lg, ids, s.tb?.kupa?.on ? s.tb.kupa : null); applyTiebreakDims(v, tpl().elements, s.tb?.dims, ids.length, lg); applyTbLook(v, s.tb?.look || {});
     const mt = miniTable(store.league(lg).fixtures, ids, id => store.standing(lg, id));
@@ -1084,6 +1097,8 @@ function fileName(values) {
   if (t.type === 'intro' || t.type === 'comparison' || t.type === 'playercompare' || t.type === 'referees' || t.type === 'nextmatch' || t.type === 'formpair' || t.type === 'nextfive' || t.type === 'h2h') {
     const m = currentMatch();
     who = m ? `${club(lg, m.homeId)?.short}-${club(lg, m.awayId)?.short}` : 'meccs';
+  } else if (t.type === 'cupqual') {
+    who = 'magyar-kupa-kisokos';
   } else if (t.type === 'cupdraw') {
     who = `magyar-kupa-${s.cd?.round || 'sorsolas'}`;
   } else if (t.type === 'tiebreak') {
