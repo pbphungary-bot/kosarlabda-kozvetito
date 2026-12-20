@@ -3,8 +3,9 @@
 // a value that is not in the data stays null and is reported as missing.
 import { clubId, club, CLUBS, clubIdStrict, historyClubId } from './clubs.js';
 
-/** Competition of a Hunbasket match url: 'playoff' (…/whun_ply/…), 'cup' (…/whun_cup/…), otherwise 'rs' (regular season). */
-const compOfUrl = url => { const m = String(url || '').match(/\/(?:w?hun)(_ply|_cup)\//); return m ? (m[1] === '_ply' ? 'playoff' : 'cup') : 'rs'; };
+/** Competition of a Hunbasket match url: 'playoff' (…/whun_ply/…), 'playout' (…/hun_plo/…, the relegation round), 'cup' (…/whun_cup/…), otherwise 'rs' (regular season). */
+const PHASE_LABEL = { playoff: 'Playoff', playout: 'Play-out', cup: 'Magyar Kupa' };
+const compOfUrl = url => { const m = String(url || '').match(/\/(?:w?hun)(_ply|_plo|_cup)\//); return m ? (m[1] === '_ply' ? 'playoff' : m[1] === '_plo' ? 'playout' : 'cup') : 'rs'; };
 
 export const LEAGUES = {
   men: { label: 'Férfi NB I/A', short: 'Férfi' },
@@ -75,7 +76,7 @@ export class Store {
   }
 
   #index(lg, r) {
-    const L = { updated: {}, fixtures: [], standings: {}, teamStats: {}, players: {}, referees: {}, cups: [], checked: {}, teamPages: {}, playerPages: {}, h2h: [], statSource: null };
+    const L = { updated: {}, fixtures: [], extra: [], standings: {}, teamStats: {}, players: {}, referees: {}, cups: [], checked: {}, teamPages: {}, playerPages: {}, h2h: [], statSource: null };
     if (r.fixtures) {
       L.updated.fixtures = r.fixtures.updated_at || null;
       const today = this.now.toISOString().slice(0, 10);
@@ -90,6 +91,17 @@ export class Store {
           // past date but no final result in the data: never shown as a result
           resultMissing: m.status !== 'finished' && !!date && date < today,
           finishedWithoutScore: m.status === 'finished' && !score,
+        };
+      }).sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.time || '').localeCompare(b.time || '') || a.idx - b.idx);
+      // the other phases of the season (owner 2026-12-20): playoff, play-out, Hunbasket's Magyar Kupa page – the same shape as a fixture, `phase` + `competition` say which; empty until the phase starts.
+      // Kept out of `fixtures` (= the regular season: mini tables, cup rules, projection count only that) and added by allFixtures().
+      L.extra = (r.fixtures.extra || []).map((m, i) => {
+        const date = parseHuDate(m.date), score = m.status === 'finished' ? parseScore(m.result) : null;
+        return {
+          idx: 100000 + i, round: m.round, roundNo: null, phase: m.phase, competition: PHASE_LABEL[m.phase] || m.phase,
+          home: m.home, away: m.away, homeId: this.#resolve(lg, m.home, 'fixtures'), awayId: this.#resolve(lg, m.away, 'fixtures'),
+          date, time: m.time || null, status: m.status, score, url: m.url,
+          resultMissing: m.status !== 'finished' && !!date && date < today, finishedWithoutScore: m.status === 'finished' && !score,
         };
       }).sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.time || '').localeCompare(b.time || '') || a.idx - b.idx);
     }
@@ -157,16 +169,24 @@ export class Store {
       .sort((a, b) => a.official.localeCompare(b.official, 'hu'));
   }
 
+  /** The regular season plus the playoff / play-out / Hunbasket cup games (owner 2026-12-20): everything a match can be picked from and every team list shows. */
+  allFixtures(lg) {
+    const L = this.leagues[lg];
+    return L.extra?.length ? [...L.fixtures, ...L.extra].sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.time || '').localeCompare(b.time || '') || a.idx - b.idx) : L.fixtures;
+  }
+
   /** Matches not yet played (status scheduled and date today or later). */
   upcoming(lg) {
     const today = this.now.toISOString().slice(0, 10);
-    return this.leagues[lg].fixtures.filter(m => m.status !== 'finished' && m.date && m.date >= today);
+    return this.allFixtures(lg).filter(m => m.status !== 'finished' && m.date && m.date >= today);
   }
 
   /** NB I/A games from the dashboard data plus uploaded cup / European games of the team, by date. */
   teamFixtures(lg, id) {
-    const base = this.leagues[lg].fixtures.filter(m => m.homeId === id || m.awayId === id);
-    const cups = this.cupFixtures(lg, id);
+    const base = this.allFixtures(lg).filter(m => m.homeId === id || m.awayId === id);
+    // a hand-kept / uploaded Magyar Kupa row that Hunbasket now lists itself (same day, same pair) is dropped: Hunbasket's own game wins
+    const hb = new Set(base.filter(m => m.phase === 'cup').map(m => `${m.date}|${m.homeId}|${m.awayId}`));
+    const cups = this.cupFixtures(lg, id).filter(c => !hb.has(`${c.date}|${c.homeId}|${c.awayId}`));
     if (!cups.length) return base;
     return [...base, ...cups].sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.time || '').localeCompare(b.time || ''));
   }

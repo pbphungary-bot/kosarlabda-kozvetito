@@ -40,12 +40,14 @@ def official_match_link(row, status):
     # Hunbasket's fixture rows can be clickable via JavaScript rather than <a>.
     # Search explicit URLs and IDs in markup, but never invent an ID.
     markup = str(row)
-    for match in re.finditer(r'(?:https?://(?:www\.)?hunbasket\.hu)?/(?:merkozes|merkozesbeharangozo)/x\d{4}/(?:hun|whun)/(?:hun|whun)_\d+', markup, re.I):
+    for match in re.finditer(r'(?:https?://(?:www\.)?hunbasket\.hu)?/(?:merkozes|merkozesbeharangozo)/x\d{4}/(?:hun|whun)(?:_ply|_plo|_cup)?/(?:hun|whun)(?:_ply|_plo|_cup)?_\d+', markup, re.I):
         candidates.append(urljoin('https://hunbasket.hu', match.group(0)))
-    for match in re.finditer(r'\b(?:hun|whun)_\d{5,7}\b', markup, re.I):
+    for match in re.finditer(r'\b(?:hun|whun)(?:_ply|_plo|_cup)?_\d{5,7}\b', markup, re.I):
         ident = match.group(0).lower()
-        league = 'whun' if ident.startswith('whun_') else 'hun'
-        candidates.append(f'https://hunbasket.hu/merkozes/x2627/{league}/{ident}')
+        league = 'whun' if ident.startswith('whun') else 'hun'
+        suffix = re.search(r'_(ply|plo|cup)_', ident)
+        folder = league + ('_' + suffix.group(1) if suffix else '')
+        candidates.append(f'https://hunbasket.hu/merkozes/x2627/{folder}/{ident}')
 
     valid = []
     for link in candidates:
@@ -57,7 +59,7 @@ def official_match_link(row, status):
     return sorted(set(valid), key=lambda u: ('/merkozesbeharangozo/' in u, u))[0] if valid else None
 
 
-def collect(competition):
+def collect(competition, strict=True):
     request = urllib.request.Request(
         competition["url"],
         headers={"User-Agent": "Mozilla/5.0 BasketballDashboard/1.0"},
@@ -144,7 +146,7 @@ def collect(competition):
     print("Diagnostics:", counters)
     if examples:
         print("Rejected examples:", json.dumps(examples, ensure_ascii=False))
-    if len(matches) < 20 or finished < 5:
+    if strict and (len(matches) < 20 or finished < 5):
         raise RuntimeError(
             f"Incomplete schedule for {competition['name']}: "
             f"{len(matches)} matches, {finished} finished. Existing data preserved."
@@ -152,11 +154,30 @@ def collect(competition):
     return matches
 
 
+# The other phases of the season (owner 2026-12-20: "we will need those later"): Hunbasket keeps one schedule page per phase – <code>_ply playoff,
+# <code>_plo play-out (the relegation round; women have none so far), <code>_cup Magyar Kupa. They are empty until the phase starts. Kept apart from
+# "matches" (= the regular season, which standings / mini tables / the cup rules count) in the "extra" list, every game with its "phase".
+PHASES = (("_ply", "playoff"), ("_plo", "playout"), ("_cup", "cup"))
+
+def collect_extra(competition):
+    extra = []
+    for suffix, phase in PHASES:
+        url = competition["url"] + suffix
+        try:
+            games = collect({**competition, "url": url, "name": f"{competition['name']} – {phase}"}, strict=False)
+        except Exception as exc:  # a missing / changed phase page never stops the regular season
+            print(f"WARNING {phase} {url}: {exc}")
+            return None
+        extra += [{**g, "phase": phase} for g in games]
+    return sorted(extra, key=lambda m: (m["date"], m["time"], m["home"]))
+
+
 def main():
     Path("data").mkdir(exist_ok=True)
-    collected = {}
+    collected, extras = {}, {}
     for key, competition in SOURCES.items():
         collected[key] = collect(competition)
+        extras[key] = collect_extra(competition)
 
     # Only write after BOTH leagues have passed validation.
     for key, competition in SOURCES.items():
@@ -175,13 +196,15 @@ def main():
                     if (parsed.scheme == "https" and parsed.hostname in {"hunbasket.hu", "www.hunbasket.hu"}
                             and MATCH_LINK_PATTERN.search(parsed.path)):
                         match["url"] = previous_url
-            if old.get("matches") == matches:
+            if extras.get(key) is None: extras[key] = old.get("extra", [])  # the phase pages failed: keep what was there
+            if old.get("matches") == matches and old.get("extra", []) == (extras.get(key) or []):
                 print(f"{key}: unchanged ({len(matches)} matches)")
                 continue
         output = {
             "competition": competition["name"],
             "source": competition["url"],
             "matches": matches,
+            "extra": extras.get(key) or [],
             "updated_at": datetime.now(timezone.utc).isoformat(),
         }
         path.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -439,3 +439,6 @@ Ha az OBS-ben a grafika látszik, de megáll, és csak a *Tulajdonságok* megnyi
 
 ### Következő 5 meccs: a közvetített meccs nem szerepel benne (2026-12-20)
 A kiválasztott (éppen zajló vagy soron következő) mérkőzés, amelyet közvetítesz, **már nem kerül bele** a két csapat következő öt meccsébe – ahogy a Menetrendben sem. A lista a közvetített meccs utáni öt meccsel indul.
+
+### Rájátszás, play-out és Magyar Kupa a menetrendben és az eredményekben (2026-12-20)
+A Hunbasket mindhárom szakaszt külön oldalon vezeti (azonos szerkezettel, csak a sorozat kódja más), ezeket a gyűjtő mostantól beolvassa: **rájátszás**, **play-out** (csak a férfiaknál van) és a **Hunbasket Magyar Kupa**-oldala. Amíg a szakasz nem indul el, ezek üresek, ezért most nem látszik belőlük semmi; a következő szezonban csak a szezonkód változik, mint minden másnál. Ha vannak ilyen meccsek, megjelennek: a meccsválasztóban, a **Menetrendben**, az **Eredményekben**, a **Formában**, a **Következő 5 meccsben**, a Játékos-különleges győzelmi / vereségi oszlopaiban, és a **Bevezetőben** a szakasz neve áll (*Rájátszás - Negyeddöntő*, *Play-out - Playout 3.*, *Magyar Kupa - 2. forduló*). A **Minitabella** és a Kupa-kisokos továbbra is csak az alapszakasz eredményeit számolja. Az **Egymás ellen** grafika a play-out meccseket is tartalmazza (*Play-out* felirattal).
