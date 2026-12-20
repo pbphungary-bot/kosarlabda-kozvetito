@@ -1,8 +1,8 @@
 {
   "competition": "Női NB I/A",
   "source": "https://hunbasket.hu/tabella/noi",
-  "updated_at": "2026-12-19T20:29:32.825939+00:00",
-  "checked_at": "2026-12-20T19:31:46.612837+00:00",
+  "updated_at": "2026-12-20T22:44:18.391762+00:00",
+  "checked_at": "2026-12-20T22:44:18.391762+00:00",
   "standings": [
     {
       "rank": 1,
@@ -77,12 +77,12 @@
     {
       "rank": 8,
       "name": "ELTE BEAC Újbuda",
-      "played": 11,
-      "points": 14,
-      "wins": 3,
+      "played": 12,
+      "points": 16,
+      "wins": 4,
       "losses": 8,
-      "scored": 780,
-      "conceded": 921
+      "scored": 879,
+      "conceded": 988
     },
     {
       "rank": 9,
@@ -107,12 +107,12 @@
     {
       "rank": 11,
       "name": "BKG-PRIMA Szigetszentmiklós",
-      "played": 11,
-      "points": 11,
+      "played": 12,
+      "points": 12,
       "wins": 0,
-      "losses": 11,
-      "scored": 648,
-      "conceded": 1040
+      "losses": 12,
+      "scored": 715,
+      "conceded": 1139
     }
   ]
 }
