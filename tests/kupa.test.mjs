@@ -84,6 +84,18 @@ test('Következő 5 (owner 2026-12-19): the next five games with opponent logo, 
   if (away >= 0) assert.ok(v[`t0.g${away}.date`].text.startsWith('@ '));
 });
 
+test('Következő 5 leaves out the game being covered, like the Menetrend (owner 2026-12-20)', async () => {
+  const { bindNextFive } = await import('../graphics/js/binders.js');
+  const store = await loadStore(undefined, false, true), lg = 'women', home = 'sopronbasket';
+  const all = store.nextGames(lg, home, 5), covered = all[0];
+  assert.ok(covered && all.length > 1);
+  const rest = store.nextGames(lg, home, 5, covered);
+  assert.ok(!rest.some(g => g === covered || (g.date === covered.date && g.homeId === covered.homeId && g.awayId === covered.awayId)), 'the covered game is not in the list');
+  assert.equal(rest[0].date, all[1].date, 'the following game moves up');
+  const v = bindNextFive(store, lg, [home, null], covered);
+  assert.equal(v['t0.g0.time'].text, rest[0].time || '');
+});
+
 test('Következő 5 is part of the match package (ZIP) (owner 2026-12-19)', async () => {
   const { PACKAGE_ITEMS } = await import('../graphics/js/package.js');
   const it = PACKAGE_ITEMS.find(x => x.type === 'nextfive');
