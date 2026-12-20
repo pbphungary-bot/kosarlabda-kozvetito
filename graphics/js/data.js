@@ -3,9 +3,9 @@
 // a value that is not in the data stays null and is reported as missing.
 import { clubId, club, CLUBS, clubIdStrict, historyClubId } from './clubs.js';
 
-/** Competition of a Hunbasket match url: 'playoff' (…/whun_ply/…), 'playout' (…/hun_plo/…, the relegation round), 'cup' (…/whun_cup/…), otherwise 'rs' (regular season). */
+/** Competition of a Hunbasket match url: 'playoff' (…/whun_ply/…), 'playout' (…/hun_plo/…, women …/whun_plya/…, the relegation round), 'cup' (…/whun_cup/…), otherwise 'rs' (regular season). */
 const PHASE_LABEL = { playoff: 'Playoff', playout: 'Play-out', cup: 'Magyar Kupa' };
-const compOfUrl = url => { const m = String(url || '').match(/\/(?:w?hun)(_ply|_plo|_cup)\//); return m ? (m[1] === '_ply' ? 'playoff' : m[1] === '_plo' ? 'playout' : 'cup') : 'rs'; };
+const compOfUrl = url => { const m = String(url || '').match(/\/(?:w?hun)(_plya|_ply|_plo|_cup)\//); return m ? (m[1] === '_ply' ? 'playoff' : m[1] === '_plo' || m[1] === '_plya' ? 'playout' : 'cup') : 'rs'; };
 
 export const LEAGUES = {
   men: { label: 'Férfi NB I/A', short: 'Férfi' },

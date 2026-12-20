@@ -100,7 +100,7 @@ def parse_player_page(html):
 # …/hun_plo/… play-out, …/hun_cup/… cup) with its own game log. The games of the other series are merged into `gamelog` (every row tagged `phase`) so the
 # last-N / games X–Y / wins / losses sources of the graphics count them too. A phase page is only asked once that phase has games in the schedule
 # (data/<league>.json "extra"), and only for the clubs that play in it.
-PHASES = (('_ply', 'playoff'), ('_plo', 'playout'), ('_cup', 'cup'))
+PHASES = (('_ply', 'playoff'), ('_plo', 'playout'), ('_plya', 'playout'), ('_cup', 'cup'))  # play-out: men hun_plo, women whun_plya
 
 
 def phase_url(url, suffix):

@@ -445,3 +445,6 @@ A Hunbasket mindhárom szakaszt külön oldalon vezeti (azonos szerkezettel, csa
 
 ### Játékos-különleges és Kulcsjátékosok: rájátszás / play-out meccsek (2026-12-20)
 A játékosoldalak „utolsó N meccs”, „X–Y. meccs”, „csak a győzelmekben / vereségekben” forrásai mostantól a **rájátszás, play-out és kupa** meccseit is számolják (amint az adott szakasz elindul, a gyűjtő beolvassa a játékos oldalát az adott sorozatban). A „idei” forrás továbbra is az alapszakasz átlaga; a **„minden sorozat együtt”** forrás az egész szezont tartalmazza (a play-outtal együtt).
+
+### Play-out mindkét ligában (2026-12-20)
+A **női play-out** is benne van (a Hunbasketen `whun_plya`, a férfié `hun_plo`): az *Egymás ellen* grafika és a menetrend / eredmények ezt is olvassa. Korábban a női play-out kimaradt (hiba volt, javítva); pl. a BKG-Prima – BEAC meccsek 2022.03.26., 2022.04.16., 2025.03.26. és 2025.04.19. most már szerepelnek *(Play-out)* felirattal.

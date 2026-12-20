@@ -1,6 +1,6 @@
 {
   "source": "Hunbasket",
-  "updated_at": "2026-12-20T11:00:48.849916+00:00",
+  "updated_at": "2026-12-20T11:42:20.698552+00:00",
   "coverage": [
     {
       "league": "men",
@@ -22,6 +22,13 @@
       "competition": "playout",
       "count": 0,
       "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun_plo"
+    },
+    {
+      "league": "men",
+      "season": "2627",
+      "competition": "playout",
+      "count": 0,
+      "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun_plya"
     },
     {
       "league": "men",
@@ -54,6 +61,13 @@
     {
       "league": "men",
       "season": "2526",
+      "competition": "playout",
+      "count": 0,
+      "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2526/hun_plya"
+    },
+    {
+      "league": "men",
+      "season": "2526",
       "competition": "cup",
       "count": 8,
       "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2526/hun_cup"
@@ -78,6 +92,13 @@
       "competition": "playout",
       "count": 30,
       "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2425/hun_plo"
+    },
+    {
+      "league": "men",
+      "season": "2425",
+      "competition": "playout",
+      "count": 0,
+      "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2425/hun_plya"
     },
     {
       "league": "men",
@@ -110,6 +131,13 @@
     {
       "league": "men",
       "season": "2324",
+      "competition": "playout",
+      "count": 0,
+      "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2324/hun_plya"
+    },
+    {
+      "league": "men",
+      "season": "2324",
       "competition": "cup",
       "count": 8,
       "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2324/hun_cup"
@@ -134,6 +162,13 @@
       "competition": "playout",
       "count": 30,
       "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2223/hun_plo"
+    },
+    {
+      "league": "men",
+      "season": "2223",
+      "competition": "playout",
+      "count": 0,
+      "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2223/hun_plya"
     },
     {
       "league": "men",
@@ -166,6 +201,13 @@
     {
       "league": "men",
       "season": "2122",
+      "competition": "playout",
+      "count": 0,
+      "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2122/hun_plya"
+    },
+    {
+      "league": "men",
+      "season": "2122",
       "competition": "cup",
       "count": 8,
       "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2122/hun_cup"
@@ -190,6 +232,13 @@
       "competition": "playout",
       "count": 30,
       "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2021/hun_plo"
+    },
+    {
+      "league": "men",
+      "season": "2021",
+      "competition": "playout",
+      "count": 0,
+      "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2021/hun_plya"
     },
     {
       "league": "men",
@@ -222,6 +271,13 @@
     {
       "league": "women",
       "season": "2627",
+      "competition": "playout",
+      "count": 0,
+      "url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun_plya"
+    },
+    {
+      "league": "women",
+      "season": "2627",
       "competition": "cup",
       "count": 0,
       "url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun_cup"
@@ -246,6 +302,13 @@
       "competition": "playout",
       "count": 0,
       "url": "https://hunbasket.hu/menetrend-teljes/noi/x2526/whun_plo"
+    },
+    {
+      "league": "women",
+      "season": "2526",
+      "competition": "playout",
+      "count": 12,
+      "url": "https://hunbasket.hu/menetrend-teljes/noi/x2526/whun_plya"
     },
     {
       "league": "women",
@@ -278,6 +341,13 @@
     {
       "league": "women",
       "season": "2425",
+      "competition": "playout",
+      "count": 12,
+      "url": "https://hunbasket.hu/menetrend-teljes/noi/x2425/whun_plya"
+    },
+    {
+      "league": "women",
+      "season": "2425",
       "competition": "cup",
       "count": 8,
       "url": "https://hunbasket.hu/menetrend-teljes/noi/x2425/whun_cup"
@@ -302,6 +372,13 @@
       "competition": "playout",
       "count": 0,
       "url": "https://hunbasket.hu/menetrend-teljes/noi/x2324/whun_plo"
+    },
+    {
+      "league": "women",
+      "season": "2324",
+      "competition": "playout",
+      "count": 3,
+      "url": "https://hunbasket.hu/menetrend-teljes/noi/x2324/whun_plya"
     },
     {
       "league": "women",
@@ -334,6 +411,13 @@
     {
       "league": "women",
       "season": "2223",
+      "competition": "playout",
+      "count": 12,
+      "url": "https://hunbasket.hu/menetrend-teljes/noi/x2223/whun_plya"
+    },
+    {
+      "league": "women",
+      "season": "2223",
       "competition": "cup",
       "count": 8,
       "url": "https://hunbasket.hu/menetrend-teljes/noi/x2223/whun_cup"
@@ -362,6 +446,13 @@
     {
       "league": "women",
       "season": "2122",
+      "competition": "playout",
+      "count": 12,
+      "url": "https://hunbasket.hu/menetrend-teljes/noi/x2122/whun_plya"
+    },
+    {
+      "league": "women",
+      "season": "2122",
       "competition": "cup",
       "count": 8,
       "url": "https://hunbasket.hu/menetrend-teljes/noi/x2122/whun_cup"
@@ -386,6 +477,13 @@
       "competition": "playout",
       "count": 0,
       "url": "https://hunbasket.hu/menetrend-teljes/noi/x2021/whun_plo"
+    },
+    {
+      "league": "women",
+      "season": "2021",
+      "competition": "playout",
+      "count": 12,
+      "url": "https://hunbasket.hu/menetrend-teljes/noi/x2021/whun_plya"
     },
     {
       "league": "women",
@@ -2751,6 +2849,28 @@
       "source": "Hunbasket"
     },
     {
+      "league": "women",
+      "season": "2025/2026",
+      "home": "BKG-PRIMA Szigetszentmiklós",
+      "away": "UNI Győr",
+      "date": "2026-04-26",
+      "score": "71–79",
+      "url": "https://hunbasket.hu/merkozes/x2526/whun_plya/whun_plya_133191",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2025/2026",
+      "home": "Dávid Kornél Kosárlabda Akadémia",
+      "away": "VBW CEKK Cegléd",
+      "date": "2026-04-26",
+      "score": "81–103",
+      "url": "https://hunbasket.hu/merkozes/x2526/whun_plya/whun_plya_133201",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "men",
       "season": "2025/2026",
       "home": "Egis Körmend",
@@ -2927,6 +3047,28 @@
       "source": "Hunbasket"
     },
     {
+      "league": "women",
+      "season": "2025/2026",
+      "home": "VBW CEKK Cegléd",
+      "away": "UNI Győr",
+      "date": "2026-04-22",
+      "score": "93–92",
+      "url": "https://hunbasket.hu/merkozes/x2526/whun_plya/whun_plya_133197",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2025/2026",
+      "home": "BKG-PRIMA Szigetszentmiklós",
+      "away": "Dávid Kornél Kosárlabda Akadémia",
+      "date": "2026-04-22",
+      "score": "74–57",
+      "url": "https://hunbasket.hu/merkozes/x2526/whun_plya/whun_plya_133199",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "men",
       "season": "2025/2026",
       "home": "Endo Plus Service-Honvéd",
@@ -3092,6 +3234,28 @@
       "source": "Hunbasket"
     },
     {
+      "league": "women",
+      "season": "2025/2026",
+      "home": "UNI Győr",
+      "away": "Dávid Kornél Kosárlabda Akadémia",
+      "date": "2026-04-15",
+      "score": "97–75",
+      "url": "https://hunbasket.hu/merkozes/x2526/whun_plya/whun_plya_133195",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2025/2026",
+      "home": "BKG-PRIMA Szigetszentmiklós",
+      "away": "VBW CEKK Cegléd",
+      "date": "2026-04-15",
+      "score": "61–79",
+      "url": "https://hunbasket.hu/merkozes/x2526/whun_plya/whun_plya_133193",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "men",
       "season": "2025/2026",
       "home": "Falco-Vulcano Energia KC Szombathely",
@@ -3166,6 +3330,28 @@
       "score": "87–84",
       "url": "https://hunbasket.hu/merkozes/x2526/hun/hun_123081",
       "competition": "rs",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2025/2026",
+      "home": "UNI Győr",
+      "away": "BKG-PRIMA Szigetszentmiklós",
+      "date": "2026-04-11",
+      "score": "90–92",
+      "url": "https://hunbasket.hu/merkozes/x2526/whun_plya/whun_plya_133203",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2025/2026",
+      "home": "VBW CEKK Cegléd",
+      "away": "Dávid Kornél Kosárlabda Akadémia",
+      "date": "2026-04-11",
+      "score": "91–89",
+      "url": "https://hunbasket.hu/merkozes/x2526/whun_plya/whun_plya_133189",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -3292,12 +3478,45 @@
     {
       "league": "women",
       "season": "2025/2026",
+      "home": "UNI Győr",
+      "away": "VBW CEKK Cegléd",
+      "date": "2026-04-01",
+      "score": "70–101",
+      "url": "https://hunbasket.hu/merkozes/x2526/whun_plya/whun_plya_133185",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2025/2026",
+      "home": "Dávid Kornél Kosárlabda Akadémia",
+      "away": "BKG-PRIMA Szigetszentmiklós",
+      "date": "2026-04-01",
+      "score": "74–60",
+      "url": "https://hunbasket.hu/merkozes/x2526/whun_plya/whun_plya_133187",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2025/2026",
       "home": "TARR KSC Szekszárd",
       "away": "TFSE",
       "date": "2026-03-31",
       "score": "69–82",
       "url": "https://hunbasket.hu/merkozes/x2526/whun_ply/whun_ply_133131",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2025/2026",
+      "home": "Dávid Kornél Kosárlabda Akadémia",
+      "away": "UNI Győr",
+      "date": "2026-03-29",
+      "score": "76–73",
+      "url": "https://hunbasket.hu/merkozes/x2526/whun_plya/whun_plya_133183",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -3397,6 +3616,17 @@
       "score": "65–59",
       "url": "https://hunbasket.hu/merkozes/x2526/whun_ply/whun_ply_133129",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2025/2026",
+      "home": "VBW CEKK Cegléd",
+      "away": "BKG-PRIMA Szigetszentmiklós",
+      "date": "2026-03-28",
+      "score": "76–64",
+      "url": "https://hunbasket.hu/merkozes/x2526/whun_plya/whun_plya_133181",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -7360,6 +7590,17 @@
       "source": "Hunbasket"
     },
     {
+      "league": "women",
+      "season": "2024/2025",
+      "home": "BKG-PRIMA NATURA Szigetszentmiklós",
+      "away": "Darazsak Sportakadémia",
+      "date": "2025-04-27",
+      "score": "75–71",
+      "url": "https://hunbasket.hu/merkozes/x2425/whun_plya/whun_plya_117841",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "men",
       "season": "2024/2025",
       "home": "NKA Universitas Pécs",
@@ -7389,6 +7630,17 @@
       "date": "2025-04-26",
       "score": "84–83",
       "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122091",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2024/2025",
+      "home": "E.ON ELTE BEAC",
+      "away": "Dávid Kornél KA",
+      "date": "2025-04-26",
+      "score": "70–75",
+      "url": "https://hunbasket.hu/merkozes/x2425/whun_plya/whun_plya_117831",
       "competition": "playout",
       "source": "Hunbasket"
     },
@@ -7448,6 +7700,17 @@
       "source": "Hunbasket"
     },
     {
+      "league": "women",
+      "season": "2024/2025",
+      "home": "Dávid Kornél KA",
+      "away": "BKG-PRIMA NATURA Szigetszentmiklós",
+      "date": "2025-04-24",
+      "score": "75–82",
+      "url": "https://hunbasket.hu/merkozes/x2425/whun_plya/whun_plya_117811",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "men",
       "season": "2024/2025",
       "home": "PVSK-VEOLIA",
@@ -7477,6 +7740,17 @@
       "date": "2025-04-23",
       "score": "72–71",
       "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122085",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2024/2025",
+      "home": "Darazsak Sportakadémia",
+      "away": "E.ON ELTE BEAC",
+      "date": "2025-04-23",
+      "score": "64–70",
+      "url": "https://hunbasket.hu/merkozes/x2425/whun_plya/whun_plya_117821",
       "competition": "playout",
       "source": "Hunbasket"
     },
@@ -7643,6 +7917,28 @@
       "score": "78–47",
       "url": "https://hunbasket.hu/merkozes/x2425/whun_ply/whun_ply_120141",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2024/2025",
+      "home": "Darazsak Sportakadémia",
+      "away": "Dávid Kornél KA",
+      "date": "2025-04-19",
+      "score": "77–83",
+      "url": "https://hunbasket.hu/merkozes/x2425/whun_plya/whun_plya_117791",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2024/2025",
+      "home": "BKG-PRIMA NATURA Szigetszentmiklós",
+      "away": "E.ON ELTE BEAC",
+      "date": "2025-04-19",
+      "score": "65–72",
+      "url": "https://hunbasket.hu/merkozes/x2425/whun_plya/whun_plya_117801",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -7844,6 +8140,17 @@
       "source": "Hunbasket"
     },
     {
+      "league": "women",
+      "season": "2024/2025",
+      "home": "Dávid Kornél KA",
+      "away": "E.ON ELTE BEAC",
+      "date": "2025-04-07",
+      "score": "74–81",
+      "url": "https://hunbasket.hu/merkozes/x2425/whun_plya/whun_plya_117771",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "men",
       "season": "2024/2025",
       "home": "NKA Universitas Pécs",
@@ -7967,6 +8274,17 @@
     {
       "league": "women",
       "season": "2024/2025",
+      "home": "Darazsak Sportakadémia",
+      "away": "BKG-PRIMA NATURA Szigetszentmiklós",
+      "date": "2025-04-05",
+      "score": "55–65",
+      "url": "https://hunbasket.hu/merkozes/x2425/whun_plya/whun_plya_117781",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2024/2025",
       "home": "SERCO UNI Győr",
       "away": "TARR KSC Szekszárd",
       "date": "2025-04-03",
@@ -7984,6 +8302,28 @@
       "score": "91–81",
       "url": "https://hunbasket.hu/merkozes/x2425/hun/hun_76142",
       "competition": "rs",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2024/2025",
+      "home": "BKG-PRIMA NATURA Szigetszentmiklós",
+      "away": "Dávid Kornél KA",
+      "date": "2025-04-02",
+      "score": "69–75",
+      "url": "https://hunbasket.hu/merkozes/x2425/whun_plya/whun_plya_117751",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2024/2025",
+      "home": "E.ON ELTE BEAC",
+      "away": "Darazsak Sportakadémia",
+      "date": "2025-04-02",
+      "score": "88–41",
+      "url": "https://hunbasket.hu/merkozes/x2425/whun_plya/whun_plya_117761",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -8130,6 +8470,17 @@
       "source": "Hunbasket"
     },
     {
+      "league": "women",
+      "season": "2024/2025",
+      "home": "Dávid Kornél KA",
+      "away": "Darazsak Sportakadémia",
+      "date": "2025-03-29",
+      "score": "84–54",
+      "url": "https://hunbasket.hu/merkozes/x2425/whun_plya/whun_plya_117731",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "men",
       "season": "2024/2025",
       "home": "Alba Fehérvár",
@@ -8160,6 +8511,17 @@
       "score": "81–95",
       "url": "https://hunbasket.hu/merkozes/x2425/hun/hun_75802",
       "competition": "rs",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2024/2025",
+      "home": "E.ON ELTE BEAC",
+      "away": "BKG-PRIMA NATURA Szigetszentmiklós",
+      "date": "2025-03-26",
+      "score": "69–70",
+      "url": "https://hunbasket.hu/merkozes/x2425/whun_plya/whun_plya_117741",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -12530,6 +12892,17 @@
       "source": "Hunbasket"
     },
     {
+      "league": "women",
+      "season": "2023/2024",
+      "home": "BKG-PRIMA NATURA Szigetszentmiklós",
+      "away": "VBW CEKK Cegléd",
+      "date": "2024-04-03",
+      "score": "68–60",
+      "url": "https://hunbasket.hu/merkozes/x2324/whun_plya/whun_plya_68852",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "men",
       "season": "2023/2024",
       "home": "Arconic-Alba Fehérvár",
@@ -12653,6 +13026,17 @@
     {
       "league": "women",
       "season": "2023/2024",
+      "home": "VBW CEKK Cegléd",
+      "away": "BKG-PRIMA NATURA Szigetszentmiklós",
+      "date": "2024-03-30",
+      "score": "70–56",
+      "url": "https://hunbasket.hu/merkozes/x2324/whun_plya/whun_plya_68842",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2023/2024",
       "home": "DVTK Hun-Therm",
       "away": "E.ON ELTE BEAC",
       "date": "2024-03-27",
@@ -12692,6 +13076,17 @@
       "score": "77–54",
       "url": "https://hunbasket.hu/merkozes/x2324/whun_ply/whun_ply_68682",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2023/2024",
+      "home": "BKG-PRIMA NATURA Szigetszentmiklós",
+      "away": "VBW CEKK Cegléd",
+      "date": "2024-03-27",
+      "score": "77–45",
+      "url": "https://hunbasket.hu/merkozes/x2324/whun_plya/whun_plya_68832",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -16325,6 +16720,28 @@
       "source": "Hunbasket"
     },
     {
+      "league": "women",
+      "season": "2022/2023",
+      "home": "PINKK Pécsi 424",
+      "away": "VBW CEKK Cegléd",
+      "date": "2023-04-22",
+      "score": "79–77",
+      "url": "https://hunbasket.hu/merkozes/x2223/whun_plya/whun_plya_61",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2022/2023",
+      "home": "BKG-PRIMA NATURA Szigetszentmiklós",
+      "away": "Ludovika Csata",
+      "date": "2023-04-22",
+      "score": "64–50",
+      "url": "https://hunbasket.hu/merkozes/x2223/whun_plya/whun_plya_60",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "men",
       "season": "2022/2023",
       "home": "Egis Körmend",
@@ -16413,6 +16830,28 @@
       "source": "Hunbasket"
     },
     {
+      "league": "women",
+      "season": "2022/2023",
+      "home": "VBW CEKK Cegléd",
+      "away": "Ludovika Csata",
+      "date": "2023-04-19",
+      "score": "54–107",
+      "url": "https://hunbasket.hu/merkozes/x2223/whun_plya/whun_plya_58",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2022/2023",
+      "home": "PINKK Pécsi 424",
+      "away": "BKG-PRIMA NATURA Szigetszentmiklós",
+      "date": "2023-04-19",
+      "score": "68–71",
+      "url": "https://hunbasket.hu/merkozes/x2223/whun_plya/whun_plya_59",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "men",
       "season": "2022/2023",
       "home": "Falco-Vulcano Energia KC Szombathely",
@@ -16476,6 +16915,17 @@
       "score": "100–52",
       "url": "https://hunbasket.hu/merkozes/x2223/whun_ply/whun_ply_196",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2022/2023",
+      "home": "BKG-PRIMA NATURA Szigetszentmiklós",
+      "away": "VBW CEKK Cegléd",
+      "date": "2023-04-16",
+      "score": "76–56",
+      "url": "https://hunbasket.hu/merkozes/x2223/whun_plya/whun_plya_57",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -16586,6 +17036,17 @@
       "score": "62–77",
       "url": "https://hunbasket.hu/merkozes/x2223/whun_ply/whun_ply_193",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2022/2023",
+      "home": "PINKK Pécsi 424",
+      "away": "Ludovika Csata",
+      "date": "2023-04-15",
+      "score": "78–86",
+      "url": "https://hunbasket.hu/merkozes/x2223/whun_plya/whun_plya_56",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -16778,6 +17239,28 @@
     {
       "league": "women",
       "season": "2022/2023",
+      "home": "Ludovika Csata",
+      "away": "BKG-PRIMA NATURA Szigetszentmiklós",
+      "date": "2023-04-08",
+      "score": "73–70",
+      "url": "https://hunbasket.hu/merkozes/x2223/whun_plya/whun_plya_54",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2022/2023",
+      "home": "VBW CEKK Cegléd",
+      "away": "PINKK Pécsi 424",
+      "date": "2023-04-08",
+      "score": "75–64",
+      "url": "https://hunbasket.hu/merkozes/x2223/whun_plya/whun_plya_55",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2022/2023",
       "home": "SERCO UNI Győr",
       "away": "DVTK-Hun-Therm",
       "date": "2023-04-07",
@@ -16864,6 +17347,28 @@
       "source": "Hunbasket"
     },
     {
+      "league": "women",
+      "season": "2022/2023",
+      "home": "Ludovika Csata",
+      "away": "VBW CEKK Cegléd",
+      "date": "2023-04-05",
+      "score": "70–65",
+      "url": "https://hunbasket.hu/merkozes/x2223/whun_plya/whun_plya_52",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2022/2023",
+      "home": "BKG-PRIMA NATURA Szigetszentmiklós",
+      "away": "PINKK Pécsi 424",
+      "date": "2023-04-05",
+      "score": "92–65",
+      "url": "https://hunbasket.hu/merkozes/x2223/whun_plya/whun_plya_53",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "men",
       "season": "2022/2023",
       "home": "Arconic-Alba Fehérvár",
@@ -16943,6 +17448,17 @@
     {
       "league": "women",
       "season": "2022/2023",
+      "home": "VBW CEKK Cegléd",
+      "away": "BKG-PRIMA NATURA Szigetszentmiklós",
+      "date": "2023-04-01",
+      "score": "59–76",
+      "url": "https://hunbasket.hu/merkozes/x2223/whun_plya/whun_plya_51",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2022/2023",
       "home": "Atomerőmű KSC Szekszárd",
       "away": "NKA Universitas PEAC",
       "date": "2023-03-31",
@@ -16982,6 +17498,17 @@
       "score": "52–71",
       "url": "https://hunbasket.hu/merkozes/x2223/whun_ply/whun_ply_167",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2022/2023",
+      "home": "Ludovika Csata",
+      "away": "PINKK Pécsi 424",
+      "date": "2023-03-31",
+      "score": "87–55",
+      "url": "https://hunbasket.hu/merkozes/x2223/whun_plya/whun_plya_50",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -20903,6 +21430,28 @@
     {
       "league": "women",
       "season": "2021/2022",
+      "home": "BKG-PRIMA Szigetszentmiklós",
+      "away": "PINKK Pécsi 424",
+      "date": "2022-04-23",
+      "score": "76–70",
+      "url": "https://hunbasket.hu/merkozes/x2122/whun_plya/whun_plya_42",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2021/2022",
+      "home": "VBW CEKK Cegléd",
+      "away": "ELTE BEAC Újbuda",
+      "date": "2022-04-22",
+      "score": "82–61",
+      "url": "https://hunbasket.hu/merkozes/x2122/whun_plya/whun_plya_41",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2021/2022",
       "home": "Atomerőmű KSC Szekszárd",
       "away": "Sopron Basket",
       "date": "2022-04-20",
@@ -20958,6 +21507,28 @@
     {
       "league": "women",
       "season": "2021/2022",
+      "home": "PINKK Pécsi 424",
+      "away": "VBW CEKK Cegléd",
+      "date": "2022-04-16",
+      "score": "73–71",
+      "url": "https://hunbasket.hu/merkozes/x2122/whun_plya/whun_plya_40",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2021/2022",
+      "home": "ELTE BEAC Újbuda",
+      "away": "BKG-PRIMA Szigetszentmiklós",
+      "date": "2022-04-16",
+      "score": "65–67",
+      "url": "https://hunbasket.hu/merkozes/x2122/whun_plya/whun_plya_39",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2021/2022",
       "home": "NKA Universitas PEAC",
       "away": "DVTK",
       "date": "2022-04-15",
@@ -20991,12 +21562,34 @@
     {
       "league": "women",
       "season": "2021/2022",
+      "home": "BKG-PRIMA Szigetszentmiklós",
+      "away": "VBW CEKK Cegléd",
+      "date": "2022-04-10",
+      "score": "73–68",
+      "url": "https://hunbasket.hu/merkozes/x2122/whun_plya/whun_plya_38",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2021/2022",
       "home": "Atomerőmű KSC Szekszárd",
       "away": "NKA Universitas PEAC",
       "date": "2022-04-09",
       "score": "75–54",
       "url": "https://hunbasket.hu/merkozes/x2122/whun_ply/whun_ply_132",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2021/2022",
+      "home": "PINKK Pécsi 424",
+      "away": "ELTE BEAC Újbuda",
+      "date": "2022-04-09",
+      "score": "76–92",
+      "url": "https://hunbasket.hu/merkozes/x2122/whun_plya/whun_plya_37",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -21099,6 +21692,17 @@
       "source": "Hunbasket"
     },
     {
+      "league": "women",
+      "season": "2021/2022",
+      "home": "ELTE BEAC Újbuda",
+      "away": "VBW CEKK Cegléd",
+      "date": "2022-04-02",
+      "score": "80–63",
+      "url": "https://hunbasket.hu/merkozes/x2122/whun_plya/whun_plya_35",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "men",
       "season": "2021/2022",
       "home": "Naturtex-SZTE-Szedeák",
@@ -21129,6 +21733,17 @@
       "score": "66–60",
       "url": "https://hunbasket.hu/merkozes/x2122/whun_ply/whun_ply_128",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2021/2022",
+      "home": "PINKK Pécsi 424",
+      "away": "BKG-PRIMA Szigetszentmiklós",
+      "date": "2022-04-01",
+      "score": "74–65",
+      "url": "https://hunbasket.hu/merkozes/x2122/whun_plya/whun_plya_36",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -21288,6 +21903,28 @@
     {
       "league": "women",
       "season": "2021/2022",
+      "home": "VBW CEKK Cegléd",
+      "away": "PINKK Pécsi 424",
+      "date": "2022-03-26",
+      "score": "92–80",
+      "url": "https://hunbasket.hu/merkozes/x2122/whun_plya/whun_plya_34",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2021/2022",
+      "home": "BKG-PRIMA Szigetszentmiklós",
+      "away": "ELTE BEAC Újbuda",
+      "date": "2022-03-26",
+      "score": "64–65",
+      "url": "https://hunbasket.hu/merkozes/x2122/whun_plya/whun_plya_33",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2021/2022",
       "home": "Atomerőmű KSC Szekszárd",
       "away": "Vasas Akadémia",
       "date": "2022-03-24",
@@ -21415,6 +22052,28 @@
       "score": "73–77",
       "url": "https://hunbasket.hu/merkozes/x2122/whun_ply/whun_ply_116",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2021/2022",
+      "home": "ELTE BEAC Újbuda",
+      "away": "PINKK Pécsi 424",
+      "date": "2022-03-19",
+      "score": "65–68",
+      "url": "https://hunbasket.hu/merkozes/x2122/whun_plya/whun_plya_31",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2021/2022",
+      "home": "VBW CEKK Cegléd",
+      "away": "BKG-PRIMA Szigetszentmiklós",
+      "date": "2022-03-19",
+      "score": "82–68",
+      "url": "https://hunbasket.hu/merkozes/x2122/whun_plya/whun_plya_32",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -25246,6 +25905,17 @@
       "source": "Hunbasket"
     },
     {
+      "league": "women",
+      "season": "2020/2021",
+      "home": "PINKK-Pécsi 424",
+      "away": "ZTE Női Kosárlabda Klub",
+      "date": "2021-04-24",
+      "score": "85–63",
+      "url": "https://hunbasket.hu/merkozes/x2021/whun_plya/whun_plya_30",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "men",
       "season": "2020/2021",
       "home": "Szolnoki Olajbányász",
@@ -25331,6 +26001,17 @@
       "score": "75–67",
       "url": "https://hunbasket.hu/merkozes/x2021/whun_ply/whun_ply_106",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2020/2021",
+      "home": "ELTE BEAC Újbuda",
+      "away": "VBW CEKK Cegléd",
+      "date": "2021-04-21",
+      "score": "78–66",
+      "url": "https://hunbasket.hu/merkozes/x2021/whun_plya/whun_plya_29",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -25479,6 +26160,28 @@
     {
       "league": "women",
       "season": "2020/2021",
+      "home": "VBW CEKK Cegléd",
+      "away": "PINKK-Pécsi 424",
+      "date": "2021-04-17",
+      "score": "54–57",
+      "url": "https://hunbasket.hu/merkozes/x2021/whun_plya/whun_plya_27",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2020/2021",
+      "home": "ZTE Női Kosárlabda Klub",
+      "away": "ELTE BEAC Újbuda",
+      "date": "2021-04-16",
+      "score": "63–85",
+      "url": "https://hunbasket.hu/merkozes/x2021/whun_plya/whun_plya_28",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2020/2021",
       "home": "PEAC-Pécs",
       "away": "TFSE-MTK",
       "date": "2021-04-15",
@@ -25595,6 +26298,28 @@
       "score": "95–77",
       "url": "https://hunbasket.hu/merkozes/x2021/whun_ply/whun_ply_101",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2020/2021",
+      "home": "PINKK-Pécsi 424",
+      "away": "ELTE BEAC Újbuda",
+      "date": "2021-04-10",
+      "score": "78–99",
+      "url": "https://hunbasket.hu/merkozes/x2021/whun_plya/whun_plya_26",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2020/2021",
+      "home": "ZTE Női Kosárlabda Klub",
+      "away": "VBW CEKK Cegléd",
+      "date": "2021-04-10",
+      "score": "74–78",
+      "url": "https://hunbasket.hu/merkozes/x2021/whun_plya/whun_plya_25",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -25754,6 +26479,28 @@
     {
       "league": "women",
       "season": "2020/2021",
+      "home": "VBW CEKK Cegléd",
+      "away": "ELTE BEAC Újbuda",
+      "date": "2021-04-03",
+      "score": "70–63",
+      "url": "https://hunbasket.hu/merkozes/x2021/whun_plya/whun_plya_23",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2020/2021",
+      "home": "ZTE Női Kosárlabda Klub",
+      "away": "PINKK-Pécsi 424",
+      "date": "2021-04-03",
+      "score": "60–71",
+      "url": "https://hunbasket.hu/merkozes/x2021/whun_plya/whun_plya_24",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2020/2021",
       "home": "Atomerőmű KSC Szekszárd",
       "away": "Uni Győr MÉLY-ÚT",
       "date": "2021-04-02",
@@ -25793,6 +26540,17 @@
       "score": "89–64",
       "url": "https://hunbasket.hu/merkozes/x2021/whun_ply/whun_ply_89",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2020/2021",
+      "home": "VBW CEKK Cegléd",
+      "away": "ZTE Női Kosárlabda Klub",
+      "date": "2021-03-31",
+      "score": "69–48",
+      "url": "https://hunbasket.hu/merkozes/x2021/whun_plya/whun_plya_20",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -25892,6 +26650,28 @@
       "score": "40–92",
       "url": "https://hunbasket.hu/merkozes/x2021/whun_ply/whun_ply_81",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2020/2021",
+      "home": "ELTE BEAC Újbuda",
+      "away": "ZTE Női Kosárlabda Klub",
+      "date": "2021-03-27",
+      "score": "83–45",
+      "url": "https://hunbasket.hu/merkozes/x2021/whun_plya/whun_plya_22",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2020/2021",
+      "home": "PINKK-Pécsi 424",
+      "away": "VBW CEKK Cegléd",
+      "date": "2021-03-27",
+      "score": "64–77",
+      "url": "https://hunbasket.hu/merkozes/x2021/whun_plya/whun_plya_21",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -26013,6 +26793,17 @@
       "score": "93–75",
       "url": "https://hunbasket.hu/merkozes/x2021/whun_ply/whun_ply_78",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2020/2021",
+      "home": "ELTE BEAC Újbuda",
+      "away": "PINKK-Pécsi 424",
+      "date": "2021-03-20",
+      "score": "70–63",
+      "url": "https://hunbasket.hu/merkozes/x2021/whun_plya/whun_plya_19",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
