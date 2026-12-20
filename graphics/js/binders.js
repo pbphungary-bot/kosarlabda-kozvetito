@@ -786,7 +786,7 @@ export function bindH2H(store, lg, homeId, awayId, rows = H2H_PANEL.rows) {
     const own = g.homeId === homeId ? g.home : g.away, opp = g.homeId === homeId ? g.away : g.home;
     const comp = H2H_COMP_LABEL[g.comp] || ''; // regular season: no label (owner 2026-11-24)
     v[e[0]] = { text: g.date.replace(/-/g, '.') + '.', source: `${src}${g.season ? ' – ' + g.season : ''}`, ...(comp ? { geom: { y: y + pad + row * r + row / 2 + 0.3715 * 34 - H2H_COMP_LIFT } } : {}) };
-    v[`h${r}.comp`] = { text: comp ? `(${comp})` : '', source: `Hunbasket – a meccs oldala (${g.comp === 'playoff' ? '…_ply' : g.comp === 'playout' ? '…_plo' : g.comp === 'cup' ? '…_cup' : 'alapszakasz'})` };
+    v[`h${r}.comp`] = { text: comp ? `(${comp})` : '', source: `Hunbasket – a meccs oldala (${g.comp === 'playoff' ? '…_ply' : g.comp === 'playout' ? '…_plo / …_plya' : g.comp === 'cup' ? '…_cup' : 'alapszakasz'})` };
     v[e[1]] = h2hLogo(lg, g.homeId, g.date); v[e[2]] = h2hLogo(lg, g.awayId, g.date);
     v[e[3]] = { text: `${g.home}–${g.away}`, color: own > opp ? WIN : own < opp ? RED : WHITE_TXT, source: `${src} – ${own > opp ? 'a mérkőzés hazai csapatának győzelme' : own < opp ? 'a mérkőzés hazai csapatának veresége' : 'döntetlen'}` };
   }

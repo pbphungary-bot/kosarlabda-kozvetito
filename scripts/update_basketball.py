@@ -40,12 +40,12 @@ def official_match_link(row, status):
     # Hunbasket's fixture rows can be clickable via JavaScript rather than <a>.
     # Search explicit URLs and IDs in markup, but never invent an ID.
     markup = str(row)
-    for match in re.finditer(r'(?:https?://(?:www\.)?hunbasket\.hu)?/(?:merkozes|merkozesbeharangozo)/x\d{4}/(?:hun|whun)(?:_ply|_plo|_cup)?/(?:hun|whun)(?:_ply|_plo|_cup)?_\d+', markup, re.I):
+    for match in re.finditer(r'(?:https?://(?:www\.)?hunbasket\.hu)?/(?:merkozes|merkozesbeharangozo)/x\d{4}/(?:hun|whun)(?:_plya|_ply|_plo|_cup)?/(?:hun|whun)(?:_plya|_ply|_plo|_cup)?_\d+', markup, re.I):
         candidates.append(urljoin('https://hunbasket.hu', match.group(0)))
-    for match in re.finditer(r'\b(?:hun|whun)(?:_ply|_plo|_cup)?_\d{5,7}\b', markup, re.I):
+    for match in re.finditer(r'\b(?:hun|whun)(?:_plya|_ply|_plo|_cup)?_\d{5,7}\b', markup, re.I):
         ident = match.group(0).lower()
         league = 'whun' if ident.startswith('whun') else 'hun'
-        suffix = re.search(r'_(ply|plo|cup)_', ident)
+        suffix = re.search(r'_(plya|ply|plo|cup)_', ident)
         folder = league + ('_' + suffix.group(1) if suffix else '')
         candidates.append(f'https://hunbasket.hu/merkozes/x2627/{folder}/{ident}')
 
@@ -155,9 +155,9 @@ def collect(competition, strict=True):
 
 
 # The other phases of the season (owner 2026-12-20: "we will need those later"): Hunbasket keeps one schedule page per phase – <code>_ply playoff,
-# <code>_plo play-out (the relegation round; women have none so far), <code>_cup Magyar Kupa. They are empty until the phase starts. Kept apart from
+# <code>_plo (men) / <code>_plya (women) play-out (the relegation round), <code>_cup Magyar Kupa. They are empty until the phase starts. Kept apart from
 # "matches" (= the regular season, which standings / mini tables / the cup rules count) in the "extra" list, every game with its "phase".
-PHASES = (("_ply", "playoff"), ("_plo", "playout"), ("_cup", "cup"))
+PHASES = (("_ply", "playoff"), ("_plo", "playout"), ("_plya", "playout"), ("_cup", "cup"))  # play-out: men hun_plo, women whun_plya
 
 def collect_extra(competition):
     extra = []

@@ -37,6 +37,7 @@ class PlayerPages(unittest.TestCase):
     def test_other_series_pages_are_merged_into_the_game_log(self):
         self.assertEqual(u.phase_url('https://hunbasket.hu/jatekos/x2627/hun/A1/x-y', '_plo'), 'https://hunbasket.hu/jatekos/x2627/hun_plo/A1/x-y')
         self.assertEqual(u.phase_url('https://hunbasket.hu/jatekos/x2627/whun/A1/x-y', '_ply'), 'https://hunbasket.hu/jatekos/x2627/whun_ply/A1/x-y')
+        self.assertEqual(u.phase_url('https://hunbasket.hu/jatekos/x2627/whun/A1/x-y', '_plya'), 'https://hunbasket.hu/jatekos/x2627/whun_plya/A1/x-y')
         main = [{'no': '1', 'date': '2027. 03. 01.', 'result': '80–70'}, {'no': '2', 'date': '2027. 03. 08.', 'result': '70–75'}]
         merged = u.merge_gamelog(main, [{'no': '1', 'date': '2027. 04. 15.', 'result': '90–60', 'phase': 'playout'}, {'no': '2', 'date': '2027. 03. 05.', 'result': '60–61', 'phase': 'playout'}])
         self.assertEqual([(r['date'], r.get('phase')) for r in merged], [('2027. 03. 01.', None), ('2027. 03. 05.', 'playout'), ('2027. 03. 08.', None), ('2027. 04. 15.', 'playout')])

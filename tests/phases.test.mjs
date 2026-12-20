@@ -41,3 +41,17 @@ test('the intro line names the phase and round', async () => {
   assert.match(bindIntro(store, 'men', cup).round.text, /^Magyar Kupa - \d+\. forduló - /);
   assert.match(bindIntro(store, 'men', L.fixtures.find(m => m.roundNo && m.homeId && m.awayId)).round.text, /^Alapszakasz - \d+\. forduló - /);
 });
+
+test('head to head: the women\'s play-out (whun_plya) and the men\'s (hun_plo) are play-out games, also when only the match link says so (owner 2026-12-20)', async () => {
+  const { loadStore } = await import('./helpers.mjs');
+  const { historyClubId } = await import('../graphics/js/clubs.js');
+  const store = await loadStore();
+  const w = store.league('women'), a = historyClubId('women', 'ELTE BEAC Újbuda'), b = historyClubId('women', 'BKG-PRIMA Szigetszentmiklós');
+  assert.ok(a && b);
+  w.h2h = [
+    { home: 'BKG-PRIMA NATURA Szigetszentmiklós', away: 'E.ON ELTE BEAC', date: '2025-04-19', score: '65–72', season: '2024/2025', url: 'https://hunbasket.hu/merkozes/x2425/whun_plya/whun_plya_117801' },
+    { home: 'E.ON ELTE BEAC', away: 'BKG-PRIMA NATURA Szigetszentmiklós', date: '2025-03-26', score: '69–70', season: '2024/2025', url: 'https://hunbasket.hu/merkozes/x2425/whun_plya/whun_plya_117741', competition: 'playout' },
+    { home: 'E.ON ELTE BEAC', away: 'BKG-PRIMA NATURA Szigetszentmiklós', date: '2025-01-19', score: '96–80', season: '2024/2025', url: 'https://hunbasket.hu/merkozes/x2425/whun/whun_1' },
+  ];
+  assert.deepEqual(store.h2hGames('women', a, b).map(g => g.comp), ['rs', 'playout', 'playout', 'rs'], 'newest first: this season\'s regular-season game from the schedule, then the two play-out games, then 2025-01-19');
+});
