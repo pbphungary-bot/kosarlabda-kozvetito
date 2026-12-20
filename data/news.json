@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-20T15:02:42.648606+00:00",
+  "checked_at": "2026-12-20T19:08:51.650785+00:00",
   "sources": [
     {
       "source": "BB1.hu",
@@ -14,7 +14,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 40,
-      "added": 6,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 30,
+      "added": 1,
+      "repaired": 29,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -131,8 +131,8 @@
       "listing_pages_failed": 0,
       "candidates": 11,
       "attempted": 11,
-      "already_saved": 10,
-      "added": 1,
+      "already_saved": 11,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
@@ -237,8 +237,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 10,
+      "added": 1,
+      "repaired": 9,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -537,25 +537,44 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "partial",
-      "reason": "partial_extraction_or_listing_failure",
+      "status": "ok",
+      "reason": "articles_available",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
       "candidates": 29,
       "attempted": 29,
       "already_saved": 0,
       "added": 0,
-      "repaired": 27,
-      "article_errors": 2,
-      "listing_errors": [
-        "article https://tfse.hu/44474-2/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/a-masodik-negyedben-kerult-donto-elonybe-a-sopron/: TimeoutError: The read operation timed out"
-      ],
-      "usable_articles": 27,
+      "repaired": 29,
+      "article_errors": 0,
+      "listing_errors": [],
+      "usable_articles": 29,
       "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "BB1.hu",
+      "title": "A 13. forduló csapata",
+      "summary": "Henderson az MVP, a magyarok közül Juhos emelkedett ki.",
+      "url": "https://bball1.hu/a-13-fordulo-csapata-4/",
+      "published_at": "2026-12-20T17:27:19+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "Klub: Csata TKK",
+      "title": "Drámai végjátékban maradtunk alul Győrben",
+      "summary": "Rendkívül izgalmas, az utolsó másodpercig kiélezett mérkőzéssel zártuk az évet Győrben.",
+      "url": "https://csatatkk.hu/2026/12/20/dramai-vegjatekban-maradtunk-alul-gyorben/",
+      "published_at": "2026-12-20T15:08:39+00:00",
+      "summary_method": "source_description",
+      "publisher_club": "Csata TKK",
+      "league": "women",
+      "teams": [
+        "women|Csata TTK"
+      ]
+    },
     {
       "source": "WBasket.hu",
       "title": "ÉLŐ: BKG-PRIMA Szigetszentmiklós – ELTE BEAC Újbuda",
@@ -21604,6 +21623,19 @@
       "league": "men",
       "teams": [
         "men|Körmend"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "DT A FORDULÓ ÖTÖSÉBEN!",
+      "summary": "DT A FORDULÓ ÖTÖSÉBEN!",
+      "url": "https://falcokc.com/dt-a-fordulo-otoseben/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
       ]
     },
     {
