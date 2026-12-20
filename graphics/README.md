@@ -448,3 +448,6 @@ A játékosoldalak „utolsó N meccs”, „X–Y. meccs”, „csak a győzelm
 
 ### Play-out mindkét ligában (2026-12-20)
 A **női play-out** is benne van (a Hunbasketen `whun_plya`, a férfié `hun_plo`): az *Egymás ellen* grafika és a menetrend / eredmények ezt is olvassa. Korábban a női play-out kimaradt (hiba volt, javítva); pl. a BKG-Prima – BEAC meccsek 2022.03.26., 2022.04.16., 2025.03.26. és 2025.04.19. most már szerepelnek *(Play-out)* felirattal.
+
+### OBS: az átfedő magától újraindul, ha lefagy (2026-12-20)
+Ha az OBS-ben egy élő grafika (pl. a Statisztika) megáll, az oldal **egy-két perc után magától újratölti magát** – ugyanazt teszi, mint a *Tulajdonságok* megnyitása –, és ha a forrás újra látszik (jelenet / forrás bekapcsolása), azonnal lekéri az adatokat. Szerverkiesésnél nem tölt újra, az utolsó jó kép marad. Hibakereséshez add a linkhez a `&debug=1`-et (bal alsó sarok).

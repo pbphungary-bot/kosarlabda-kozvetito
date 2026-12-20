@@ -232,7 +232,18 @@ async function pollFeed() {
   if (text !== lastText || dirty || autoWaiting) { dirty = false; lastText = text; await draw(text); } // unchanged feed and choice → nothing to redraw (a queued last scorer is re-checked on every tick)
 }
 // two independent timers (no clock arithmetic): the feed every `refresh` seconds, the builder's choice every 1.5 s (fixed link only); an error keeps the last good picture
-const guarded = fn => { let busy = false, since = 0; return async () => { if (busy && Date.now() - since < 20000) return; busy = true; since = Date.now(); /* a run that hangs for 20 s is abandoned (OBS stayed stuck until the source was reloaded) */ try { await fn(); } catch (e) { say(`hiba: ${e.message} (az utolsó jó kép marad)`); console.warn('overlay', e); } finally { busy = false; } }; };
+let lastRun = Date.now(); // the last time ANY poll run ended (well or badly): a server outage keeps it fresh (the last good picture stays), a frozen page does not
+const guarded = fn => { let busy = false, since = 0; return async () => { if (busy && Date.now() - since < 20000) return; busy = true; since = Date.now(); /* a run that hangs for 20 s is abandoned (OBS stayed stuck until the source was reloaded) */ try { await fn(); } catch (e) { say(`hiba: ${e.message} (az utolsó jó kép marad)`); console.warn('overlay', e); } finally { busy = false; lastRun = Date.now(); } }; };
+/** Self-heal (owner 2026-12-20: the Statisztika source stayed stuck until OBS Properties was clicked): when no poll run has ended for a long time while the page is
+ *  visible, the page is frozen – reload it, exactly what Properties does. Never during a server outage (failing runs still end), at most once a minute. */
+const STUCK_MS = () => Math.max(45000, P.refresh * 3000 + 15000);
+const isStuck = (now, last = lastRun, limit = STUCK_MS()) => now - last > limit;
+function watchdog(now = Date.now(), dry = false) {
+  if (document.visibilityState === 'hidden' || !isStuck(now)) return false;
+  if (dry) return true;
+  try { if (now - Number(sessionStorage.getItem('nbia.overlay.reload') || 0) < 60000) return false; sessionStorage.setItem('nbia.overlay.reload', String(now)); } catch { /* no storage: reload anyway */ }
+  location.reload(); return true;
+}
 const tickFeed = guarded(pollFeed), tickState = guarded(pollState), tickConfig = guarded(pollConfig);
 
 async function main() {
@@ -251,6 +262,8 @@ async function main() {
   if (!P.fixed) setInterval(tickState, 1500);
   setInterval(tickConfig, 1500);
   setInterval(tickFeed, P.refresh * 1000);
+  setInterval(() => watchdog(), 5000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { lastRun = Date.now(); dirty = true; if (!P.fixed) tickState(); tickConfig(); tickFeed(); } }); // shown again (OBS scene / source switched on): ask everything at once, do not wait for throttled timers
 }
 main();
-window.__overlay = { cornerX: () => ({ phase: cx.phase, set: !!cxCfg, hidden: cxHidden }), params: P, status: () => status, onAir: () => onAir, drawn: () => drawnKey, draws: () => drawCount, keys: () => lastKeys, xKeys: () => lastXKeys, auto: () => (autoState ? autoState.code : null), names: () => ({ Halasy: officialNames?.['201536'] }) }; // names(): test hook
+window.__overlay = { stuck: (ms = 120000) => watchdog(Date.now() + ms, true), cornerX: () => ({ phase: cx.phase, set: !!cxCfg, hidden: cxHidden }), params: P, status: () => status, onAir: () => onAir, drawn: () => drawnKey, draws: () => drawCount, keys: () => lastKeys, xKeys: () => lastXKeys, auto: () => (autoState ? autoState.code : null), names: () => ({ Halasy: officialNames?.['201536'] }) }; // names(): test hook
