@@ -2007,6 +2007,14 @@ try {
     assert.deepEqual((await cfg()).hiddenX, [], 'switched back on'); await cctx.close(); await ctx.close();
   });
 
+  await check('Overlay self-heal: a page whose polls stopped for a long time counts as stuck (reload, like OBS Properties); a healthy one does not', async () => {
+    const ctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 900 } })), op = await ctx.newPage();
+    await op.goto(`${URL}/graphics/overlay.html?game=hun_134875&g=livex&refresh=2`); await op.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 30000 });
+    assert.equal(await op.evaluate(() => window.__overlay.stuck(5000)), false, 'five seconds without a poll is normal');
+    assert.equal(await op.evaluate(() => window.__overlay.stuck(10 * 60000)), true, 'ten minutes without any poll run ending is a frozen page');
+    await ctx.close();
+  });
+
   await check('Live graphics: the corner box (QR) saved from corner.html (admin only) comes in with the advanced stat and is gone when removed', async () => {
     const fx = readFileSync(path.join(ROOT, 'tests/fixtures/statbuilt/game.json'), 'utf8'), feed = readFileSync(path.join(ROOT, 'tests/fixtures/live/whun_135563.full.txt'), 'utf8');
     const ctx = await hermetic(await browser.newContext({ viewport: { width: 1500, height: 1500 } }));
