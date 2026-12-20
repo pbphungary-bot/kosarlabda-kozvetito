@@ -436,3 +436,6 @@ Csak az admin állíthatja; videó nem használható. A központi gépet újra k
 
 ### OBS: a megakadt Statisztika (2026-12-19)
 Ha az OBS-ben a grafika látszik, de megáll, és csak a *Tulajdonságok* megnyitása indítja újra: az átfedő oldal mostantól magától feladja az elakadt kéréseket (10 mp), az el nem érkező képet (8 mp) és az elakadt frissítést (20 mp), és egy láthatatlan villogó pontot is tartalmaz, hogy az OBS folyamatosan újrafesse a forrást. A központi gépet újra kell indítani, az OBS-ben pedig egyszer *Az aktuális oldal gyorsítótárának frissítése* kell. Ha mégis előfordul, add a linkhez a `&debug=1`-et: a bal alsó sarokban látszik az állapot.
+
+### Következő 5 meccs: a közvetített meccs nem szerepel benne (2026-12-20)
+A kiválasztott (éppen zajló vagy soron következő) mérkőzés, amelyet közvetítesz, **már nem kerül bele** a két csapat következő öt meccsébe – ahogy a Menetrendben sem. A lista a közvetített meccs utáni öt meccsel indul.

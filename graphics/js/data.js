@@ -231,9 +231,10 @@ export class Store {
     return done.slice(-n);
   }
 
-  nextGames(lg, id, n) {
-    const today = this.now.toISOString().slice(0, 10);
-    return this.teamFixtures(lg, id).filter(m => m.status !== 'finished' && m.date && m.date >= today).slice(0, n);
+  /** The next n unplayed games of a club; `skip` = the game being covered (it is the graphic's subject, so it is not in the list, as in the Menetrend). */
+  nextGames(lg, id, n, skip = null) {
+    const today = this.now.toISOString().slice(0, 10), same = m => !!skip && (skip.url && m.url ? skip.url === m.url : m.date === skip.date && m.homeId === skip.homeId && m.awayId === skip.awayId);
+    return this.teamFixtures(lg, id).filter(m => m.status !== 'finished' && m.date && m.date >= today && !same(m)).slice(0, n);
   }
 
   /** Played matches in the window that have no result in the data (stale feed). */

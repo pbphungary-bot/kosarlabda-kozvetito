@@ -743,13 +743,13 @@ export function bindCupQual(store, lg, opts = {}) {
 
 // ───────────────────────── next five games (owner 2026-12-19) ─────────────────────────
 /** One row per team id: the next five games (NB I/A, cups and European), soonest on the left: the opponent's logo (a foreign one: its name over the competition's logo, as in the form graphic), the date and the time. Nothing is invented: no time = empty. */
-export function bindNextFive(store, lg, teamIds) {
+export function bindNextFive(store, lg, teamIds, skip = null) { // skip = the covered match: not one of the five (owner 2026-12-20)
   const v = { strip: trio(lg) };
   const src = 'Hunbasket menetrend + kupa-/európai meccsek';
   teamIds.forEach((teamId, r) => {
     const k = `t${r}`;
     v[`${k}.logo`] = teamId ? logo(lg, teamId) : { src: '' };
-    const games = teamId ? store.nextGames(lg, teamId, 5) : [];
+    const games = teamId ? store.nextGames(lg, teamId, 5, skip) : [];
     for (let i = 0; i < 5; i++) {
       const m = games[i], e = ['logo', 'name', 'date', 'time'].map(x => `${k}.g${i}.${x}`);
       if (!m) { v[e[0]] = { src: '' }; v[e[1]] = { text: '', source: 'Nincs ennyi következő meccs az adatokban' }; v[e[2]] = { text: '', source: 'Nincs ennyi következő meccs az adatokban' }; v[e[3]] = { text: '', source: 'Nincs ennyi következő meccs az adatokban' }; continue; }

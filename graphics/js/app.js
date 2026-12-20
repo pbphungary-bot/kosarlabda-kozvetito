@@ -850,7 +850,7 @@ function autoValues() {
     const m = currentMatch();
     if (!m) { info.notices.push({ bad: true, text: 'Nincs kiválasztható mérkőzés ebben a bajnokságban.' }); return { v, info }; }
     if (t.type === 'formpair') v = bindForm(store, lg, [m.homeId, m.awayId]);
-    else if (t.type === 'nextfive') { v = bindNextFive(store, lg, [m.homeId, m.awayId]); if ([m.homeId, m.awayId].some(id => store.nextGames(lg, id, 5).length < 5)) info.notices.push({ text: 'Valamelyik csapatnak 5-nél kevesebb következő meccse van az adatokban: az üres oszlopok nem jelennek meg. Ahol még nincs időpont, az mező üres (a mező kézzel kitölthető).' }); }
+    else if (t.type === 'nextfive') { v = bindNextFive(store, lg, [m.homeId, m.awayId], m); if ([m.homeId, m.awayId].some(id => store.nextGames(lg, id, 5, m).length < 5)) info.notices.push({ text: 'Valamelyik csapatnak 5-nél kevesebb következő meccse van az adatokban: az üres oszlopok nem jelennek meg. Ahol még nincs időpont, az mező üres (a mező kézzel kitölthető).' }); }
     else if (t.type === 'h2h') { v = bindH2H(store, lg, m.homeId, m.awayId); if (!store.h2hGames(lg, m.homeId, m.awayId).length) info.notices.push({ text: 'Ennek a két csapatnak nincs korábbi egymás elleni meccse az adatokban (Hunbasket 2020/21-től).' }); }
     else if (t.type === 'nextmatch') v = bindNextMatch(store, lg, m);
     else if (t.type === 'comparison') v = bindComparison(store, lg, m.homeId, m.awayId, s.srcColor);

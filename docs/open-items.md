@@ -56,3 +56,4 @@ Detail file of the project record. The short front page is `MANIFEST.md`; the te
 - Stream Dock keys (2026-12-19): built (24 actions, dock name → game, key files ZIP). NOT built: seeding automatic items from the feed on a key press (they are refused), a confirmation for minus keys, a native pad plugin, a visual key-icon set.
 - QR box with the advanced stat (2026-12-19): built for `livex` only. NOT built: the other live graphics, per-game boxes, video / sound in the box, a hold time, a Stream Dock key for hide / show.
 - Statisztika stuck in OBS (2026-12-19): timeouts + keep-alive added as the likely fix; the real cause was not reproduced. If it still happens: ask for the `&debug=1` status line and the OBS source settings (hardware acceleration, shutdown when not visible).
+- Következő 5 (2026-12-20): the covered match is left out. The match is recognised by its URL (else date + both clubs); a cup game of the same day with other clubs is unaffected.
