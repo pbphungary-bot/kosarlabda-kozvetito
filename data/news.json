@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-20T08:41:30.959126+00:00",
+  "checked_at": "2026-12-20T15:02:42.648606+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 0,
+      "added": 1,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -13,8 +13,8 @@
     {
       "source": "WBasket.hu",
       "status": "ok",
-      "candidates": 35,
-      "added": 0,
+      "candidates": 40,
+      "added": 6,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 29,
+      "added": 0,
+      "repaired": 30,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -132,8 +132,8 @@
       "candidates": 11,
       "attempted": 11,
       "already_saved": 10,
-      "added": 0,
-      "repaired": 1,
+      "added": 1,
+      "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 11,
@@ -270,8 +270,8 @@
       "listing_pages_failed": 0,
       "candidates": 21,
       "attempted": 21,
-      "already_saved": 20,
-      "added": 1,
+      "already_saved": 21,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
@@ -457,8 +457,6 @@
         "wp-json:HTTPError",
         "sitemap:HTTPError",
         "sitemap:HTTPError",
-        "sitemap:TimeoutError",
-        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -539,22 +537,115 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "ok",
-      "reason": "articles_available",
+      "status": "partial",
+      "reason": "partial_extraction_or_listing_failure",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
       "candidates": 29,
       "attempted": 29,
       "already_saved": 0,
       "added": 0,
-      "repaired": 29,
-      "article_errors": 0,
-      "listing_errors": [],
-      "usable_articles": 29,
+      "repaired": 27,
+      "article_errors": 2,
+      "listing_errors": [
+        "article https://tfse.hu/44474-2/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/a-masodik-negyedben-kerult-donto-elonybe-a-sopron/: TimeoutError: The read operation timed out"
+      ],
+      "usable_articles": 27,
       "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "WBasket.hu",
+      "title": "ÉLŐ: BKG-PRIMA Szigetszentmiklós – ELTE BEAC Újbuda",
+      "summary": "Vasárnap egy mérkőzést rendeznek a hazai oldalon.",
+      "url": "https://wbasket.hu/elo-bkg-prima-szigetszentmiklos-elte-beac-ujbuda/",
+      "published_at": "2026.12.20. 15:06",
+      "summary_method": "article_body",
+      "teams": [
+        "women|ELTE BEAC Újbuda",
+        "women|BKG-PRIMA Szigetszentmiklós"
+      ],
+      "league": "women"
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Vasárnap BKG – BEAC mérkőzéssel zárjuk az évet",
+      "summary": "Vasárnap egy mérkőzésre kerül sor a hazai élvonalban.",
+      "url": "https://wbasket.hu/vasarnap-bkg-beac-merkozessel-zarjuk-az-evet/",
+      "published_at": "2026.12.20. 15:03",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Videós összefoglalók a szombati bajnoki mérkőzésekről",
+      "summary": "Szombaton három összecsapásra került sor a hazai élvonalban.",
+      "url": "https://wbasket.hu/videos-osszefoglalok-a-szombati-bajnoki-merkozesekrol-3/",
+      "published_at": "2026.12.20. 14:54",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Nyilatkozatcsokor a szombati bajnoki mérkőzések után",
+      "summary": "Szombaton három mérkőzést rendeztek a női élvonalban.",
+      "url": "https://wbasket.hu/nyilatkozatcsokor-a-szombati-bajnoki-merkozesek-utan-68/",
+      "published_at": "2026.12.20. 12:55",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Videó: Pusztai Petra győztes találata",
+      "summary": "Szombaton az ETO Basket Pusztai Petra dudaszós találatával múlta felül 71-69-re a Csata TKK gárdáját.",
+      "url": "https://wbasket.hu/video-pusztai-petra-gyoztes-talalata/",
+      "published_at": "2026.12.20. 11:13",
+      "summary_method": "article_body",
+      "teams": [
+        "women|Csata TTK",
+        "women|SERCO UNI Győr"
+      ],
+      "league": "women"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Lakits András: Talán elhisszük azt, hogy oda tartozunk a mezőny elejébe, de az élet és a mezőny szépen helyre rak minket",
+      "summary": "Milos Konakov : Gratulálok a csapatomnak, de nem az első 10 percért, hanem az utána mutatott játékért, azzal elégedett voltam.",
+      "url": "https://bball1.hu/lakits-andras-talan-elhisszuk-azt-hogy-oda-tartozunk-a-mezony-elejebe-de-az-elet-es-a-mezony-szepen-helyre-rak-minket/",
+      "published_at": "2026-12-20T09:30:34+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Videó: megszerezte első A-csoportos pontjait Tóth Frotti",
+      "summary": "Pénteken a Vasas Akadémia az NKA Universitas Pécs együttesével mérkőzött a bajnokság 13. fordulójában.",
+      "url": "https://wbasket.hu/video-megszerezte-elso-a-csoportos-pontjait-toth-frotti/",
+      "published_at": "2026.12.20. 09:21",
+      "summary_method": "article_body",
+      "teams": [
+        "women|NKA Universitas Pécs"
+      ],
+      "league": "women"
+    },
+    {
+      "source": "Klub: NHSZ-Szolnoki Olajbányász",
+      "title": "Egy félidőt bírtunk a Falco otthonában",
+      "summary": "Továbbra is megfogyatkozott kerettel, Madsen, Krnjajski, Rudner és Brantley hiányában állt fel a címvédő Falco-Vulcano Energia KC Szombathely otthonában az Olajbányász.",
+      "url": "https://olajofficial.hu/2026/12/20/egy-felidot-birtunk-a-falco-otthonaban/",
+      "published_at": "2026.12.20.",
+      "summary_method": "article_body",
+      "publisher_club": "NHSZ-Szolnoki Olajbányász",
+      "league": "men",
+      "teams": [
+        "men|Szolnok"
+      ]
+    },
     {
       "source": "Klub: Délút-SZTE-Szedeák",
       "title": "Legyőztük a Honvédot, ott vagyunk a kupa negyeddöntőjében",
@@ -18597,14 +18688,11 @@
     {
       "source": "BB1.hu",
       "title": "Regisztráció",
-      "summary": "A Szolnok a Girona vendége lesz, a Falco az Antwerpet fogadja szerdán.",
+      "summary": "Regisztráció",
       "url": "https://bball1.hu/regisztral/",
       "published_at": null,
-      "summary_method": "source_description",
-      "teams": [
-        "men|Falco KC"
-      ],
-      "league": "men"
+      "summary_method": "headline_fallback",
+      "teams": []
     },
     {
       "source": "Klub: Egis Körmend",
