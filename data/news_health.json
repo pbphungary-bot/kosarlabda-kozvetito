@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-19T23:42:00.535838+00:00",
+  "checked_at": "2026-12-20T02:39:06.309704+00:00",
   "statistics": {
     "total": 1933,
     "fresh": 923,
@@ -7,10 +7,10 @@
     "missing_dates": 405,
     "headline_only": 771,
     "untagged": 807,
-    "sources_ok": 17,
+    "sources_ok": 14,
     "sources_partial": 2,
-    "sources_failed": 12,
-    "new_articles": 11,
+    "sources_failed": 15,
+    "new_articles": 7,
     "sources_total": 31,
     "clubs_with_direct_source_coverage": 14,
     "clubs_configured": 25
@@ -18,28 +18,34 @@
   "sources": [
     {
       "source": "BB1.hu",
-      "status": "ok",
-      "candidates": 32,
-      "added": 0,
-      "repaired": 4,
-      "article_errors": 0,
-      "listing_errors": []
-    },
-    {
-      "source": "WBasket.hu",
-      "status": "ok",
-      "candidates": 35,
+      "status": "error",
+      "candidates": 0,
       "added": 0,
       "repaired": 0,
       "article_errors": 0,
-      "listing_errors": []
+      "listing_errors": [
+        "https://bball1.hu/: <urlopen error timed out>",
+        "https://bball1.hu/hirek/: <urlopen error timed out>",
+        "https://bb1.hu/: <urlopen error timed out>"
+      ]
+    },
+    {
+      "source": "WBasket.hu",
+      "status": "error",
+      "candidates": 0,
+      "added": 0,
+      "repaired": 0,
+      "article_errors": 0,
+      "listing_errors": [
+        "https://wbasket.hu/: <urlopen error timed out>"
+      ]
     },
     {
       "source": "Hunbasket",
       "status": "ok",
       "candidates": 12,
-      "added": 2,
-      "repaired": 8,
+      "added": 0,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -51,11 +57,11 @@
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [
-        "https://kezdo5.hu/magyar-ferfi: HTTP Error 403: Forbidden",
-        "https://kezdo5.hu/noi: HTTP Error 403: Forbidden",
-        "https://kezdo5.hu/magyar-ferfi/hirek: HTTP Error 403: Forbidden",
-        "https://kezdo5.hu/noi/hirek: HTTP Error 403: Forbidden",
-        "https://kezdo5.hu/europa: HTTP Error 403: Forbidden"
+        "https://kezdo5.hu/magyar-ferfi: <urlopen error timed out>",
+        "https://kezdo5.hu/noi: <urlopen error timed out>",
+        "https://kezdo5.hu/magyar-ferfi/hirek: <urlopen error timed out>",
+        "https://kezdo5.hu/noi/hirek: <urlopen error timed out>",
+        "https://kezdo5.hu/europa: <urlopen error timed out>"
       ]
     },
     {
@@ -69,10 +75,23 @@
     },
     {
       "source": "BB1.hu team searches",
-      "status": "ok",
-      "search_pages_ok": 30,
+      "status": "error",
+      "search_pages_ok": 0,
       "articles_added": 0,
-      "failures": []
+      "failures": [
+        "Alba Fehérvár: URLError: <urlopen error timed out>",
+        "Atomerőmű SE: URLError: <urlopen error timed out>",
+        "Atomerőmű SE: URLError: <urlopen error timed out>",
+        "Bp. Honvéd: URLError: <urlopen error timed out>",
+        "Bp. Honvéd: URLError: <urlopen error timed out>",
+        "DEAC: URLError: <urlopen error timed out>",
+        "Falco KC: URLError: <urlopen error timed out>",
+        "Falco KC: URLError: <urlopen error timed out>",
+        "Kaposvár: URLError: <urlopen error timed out>",
+        "Kecskemét: URLError: <urlopen error timed out>",
+        "Kecskemét: URLError: <urlopen error timed out>",
+        "Körmend: URLError: <urlopen error timed out>"
+      ]
     },
     {
       "source": "Klub: Falco KC Szombathely",
@@ -366,8 +385,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 9,
+      "added": 0,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -386,15 +405,15 @@
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [
-        "https://honved.hu/kosarlabda/: HTTPError: HTTP Error 403: Forbidden"
+        "https://honved.hu/kosarlabda/: URLError: <urlopen error timed out>"
       ],
       "usable_articles": 0,
       "source_coverage": false,
       "fallback": [
-        "wp-json:HTTPError",
-        "sitemap:HTTPError",
-        "sitemap:HTTPError",
-        "sitemap:HTTPError",
+        "wp-json:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
         "sitemap:0"
       ]
     },
@@ -404,26 +423,24 @@
       "reason": "listing_unreachable",
       "listing_pages_ok": 0,
       "listing_pages_failed": 2,
-      "candidates": 3,
-      "attempted": 3,
+      "candidates": 0,
+      "attempted": 0,
       "already_saved": 0,
       "added": 0,
       "repaired": 0,
-      "article_errors": 3,
+      "article_errors": 0,
       "listing_errors": [
-        "https://www.delfinek.hu/: HTTPError: HTTP Error 403: Forbidden",
-        "https://www.delfinek.hu/hirek: HTTPError: HTTP Error 403: Forbidden",
-        "article http://www.delfinek.hu/hirek/szurkoloi-hirek/: HTTPError: HTTP Error 403: Forbidden",
-        "article http://www.delfinek.hu/hirek/news-in-english/: HTTPError: HTTP Error 403: Forbidden",
-        "article http://www.delfinek.hu/hirek/felkeszulesi-merkozesek/: HTTPError: HTTP Error 403: Forbidden"
+        "https://www.delfinek.hu/: URLError: <urlopen error timed out>",
+        "https://www.delfinek.hu/hirek: URLError: <urlopen error timed out>"
       ],
       "usable_articles": 0,
       "source_coverage": false,
       "fallback": [
-        "wp-json:HTTPError",
-        "sitemap:HTTPError",
-        "sitemap:HTTPError",
-        "sitemap:3"
+        "wp-json:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
+        "sitemap:0"
       ]
     },
     {
@@ -514,15 +531,15 @@
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [
-        "https://kscszekszard.hu/: HTTPError: HTTP Error 403: Forbidden"
+        "https://kscszekszard.hu/: URLError: <urlopen error timed out>"
       ],
       "usable_articles": 0,
       "source_coverage": false,
       "fallback": [
-        "wp-json:HTTPError",
-        "sitemap:HTTPError",
-        "sitemap:HTTPError",
-        "sitemap:HTTPError",
+        "wp-json:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
+        "sitemap:URLError",
         "sitemap:0"
       ]
     },
@@ -552,23 +569,24 @@
       "reason": "partial_extraction_or_listing_failure",
       "listing_pages_ok": 1,
       "listing_pages_failed": 1,
-      "candidates": 19,
-      "attempted": 19,
+      "candidates": 21,
+      "attempted": 21,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 16,
-      "article_errors": 2,
+      "added": 0,
+      "repaired": 21,
+      "article_errors": 0,
       "listing_errors": [
-        "https://tfse.hu/szakosztaly/kosarlabda/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/keleti-agnes-a-tfse-olimpiai-bajnoka-elott-tisztelegtunk-a-hild-teren/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/harom-sima-szett-gyorben-negyeddontoben-vagyunk-a-kupaban/: TimeoutError: The read operation timed out"
+        "https://tfse.hu/szakosztaly/kosarlabda-nb1-noi/: TimeoutError: The read operation timed out"
       ],
-      "usable_articles": 17,
+      "usable_articles": 21,
       "source_coverage": true
     }
   ],
   "failed_sources": [
+    "BB1.hu",
+    "WBasket.hu",
     "Kezdő5.hu",
+    "BB1.hu team searches",
     "Klub: Sopron KC",
     "Klub: PHOENIX Fóti Tigrisek",
     "Klub: Csata TKK",
