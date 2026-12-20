@@ -174,7 +174,7 @@ function renderTemplateList() {
 }
 
 // ───────────────────────── selection ─────────────────────────
-const matchLabel = m => `${fmtDate(m.date)} ${m.time || ''} · ${m.roundNo ? m.roundNo + '. ford.' : ''} · ${club(state.league, m.homeId)?.short || m.home} – ${club(state.league, m.awayId)?.short || m.away}${m.status === 'finished' && m.score ? ` (${m.score.home}-${m.score.away})` : ''}`;
+const matchLabel = m => `${fmtDate(m.date)} ${m.time || ''} · ${m.roundNo ? m.roundNo + '. ford.' : m.phase ? `${m.competition}${m.round ? ' ' + m.round : ''}` : ''} · ${club(state.league, m.homeId)?.short || m.home} – ${club(state.league, m.awayId)?.short || m.away}${m.status === 'finished' && m.score ? ` (${m.score.home}-${m.score.away})` : ''}`;
 const matchKey = m => m.url || `${m.date}|${m.home}|${m.away}`;
 
 function teamOptions(selected) {
@@ -184,7 +184,7 @@ function teamOptions(selected) {
 function ensureSelection() {
   const s = sel(), lg = state.league;
   const up = store.upcoming(lg);
-  if (!s.matchKey || !store.league(lg).fixtures.some(m => matchKey(m) === s.matchKey)) s.matchKey = up[0] ? matchKey(up[0]) : null;
+  if (!s.matchKey || !store.allFixtures(lg).some(m => matchKey(m) === s.matchKey)) s.matchKey = up[0] ? matchKey(up[0]) : null;
   const m = currentMatch();
   if (!s.teamId || !CLUBS[lg][s.teamId]) s.teamId = m?.homeId || Object.keys(CLUBS[lg])[0];
 }
@@ -192,7 +192,7 @@ function ensureSelection() {
 function currentMatch() {
   const s = sel();
   if (s.custom) return s.custom.homeId && s.custom.awayId ? { custom: true, homeId: s.custom.homeId, awayId: s.custom.awayId, home: club(state.league, s.custom.homeId).official, away: club(state.league, s.custom.awayId).official, roundNo: null, date: null, time: null } : null;
-  return store.league(state.league).fixtures.find(m => matchKey(m) === s.matchKey) || null;
+  return store.allFixtures(state.league).find(m => matchKey(m) === s.matchKey) || null;
 }
 
 // Which score bug the broadcast carries (large: the broadcasts of ETO Basket and Falco, small: all other partners): by the host club of the chosen match / live game,
@@ -502,7 +502,7 @@ function renderPickBar() {
   const isRef = t.type === 'referees', usesMatch = MATCH_TYPES.includes(t.type), usesTeam = !usesMatch && !isLiveType(t.type) && t.type !== 'extra' && t.type !== 'tiebreak' && t.type !== 'cupdraw' && t.type !== 'cupqual';
   const showPast = !!s.showPast;
   const hasRefs = m => !!store.matchStaff(lg, m)?.referees?.length;
-  let games = showPast ? store.league(lg).fixtures : store.upcoming(lg);
+  let games = showPast ? store.allFixtures(lg) : store.upcoming(lg);
   if (isRef && !s.showOpen) games = games.filter(hasRefs); // by default only games whose referees are already published
   if (isRef && (!s.matchKey || !games.some(m => matchKey(m) === s.matchKey)) && games[0]) s.matchKey = matchKey(games[0]); // never wipe the choice: other templates share it
   const custom = !isRef && s.custom;

@@ -17,13 +17,13 @@ SEASONS = ['2627', '2526', '2425', '2324', '2223', '2122', '2021']
 LEAGUES = {'men': ('ferfi', 'hun'), 'women': ('noi', 'whun')}
 DATE = re.compile(r'20\d{2}\.\s*\d{1,2}\.\s*\d{1,2}\.')
 SCORE = re.compile(r'\b(\d{1,3})\s*[-–:]\s*(\d{1,3})\b')
-URL_RE = re.compile(r'/merkozes/(?:x\d{4}/)?(?:hun|whun)(?:_ply|_cup)?/(?:hun|whun)(?:_ply|_cup)?_\d+', re.I)
-# Hunbasket keeps one schedule page per competition: <code> = regular season, <code>_ply = playoff, <code>_cup = Magyar Kupa (the match url has the same suffix)
-COMPETITIONS = (('', 'rs'), ('_ply', 'playoff'), ('_cup', 'cup'))
+URL_RE = re.compile(r'/merkozes/(?:x\d{4}/)?(?:hun|whun)(?:_ply|_plo|_cup)?/(?:hun|whun)(?:_ply|_plo|_cup)?_\d+', re.I)
+# Hunbasket keeps one schedule page per competition: <code> = regular season, <code>_ply = playoff, <code>_plo = play-out (the relegation round, men only so far), <code>_cup = Magyar Kupa (the match url has the same suffix)
+COMPETITIONS = (('', 'rs'), ('_ply', 'playoff'), ('_plo', 'playout'), ('_cup', 'cup'))
 
 def competition_of(url, default='rs'):
-    m = re.search(r'/(?:hun|whun)(_ply|_cup)?/', url or '')
-    return {'_ply': 'playoff', '_cup': 'cup'}.get(m.group(1), 'rs') if m else default
+    m = re.search(r'/(?:hun|whun)(_ply|_plo|_cup)?/', url or '')
+    return {'_ply': 'playoff', '_plo': 'playout', '_cup': 'cup'}.get(m.group(1), 'rs') if m else default
 
 def get(url):
     req = urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0 (compatible; BasketballDashboard/1.0)'})
@@ -57,7 +57,7 @@ def parse(soup, league, season, comp='rs', suffix=''):
             found=URL_RE.search(markup.replace('\\/','/'))
             if found: links.append(urljoin(BASE,found.group(0)))
         if not links:
-            ident=re.search(r'\b(?:hun|whun)(?:_ply|_cup)?_\d{1,7}\b',markup,re.I)
+            ident=re.search(r'\b(?:hun|whun)(?:_ply|_plo|_cup)?_\d{1,7}\b',markup,re.I)
             if ident: links.append(f'{BASE}/merkozes/x{season}/{LEAGUES[league][1]}{suffix}/{ident.group(0)}')
         output.append({'league':league,'season':f'20{season[:2]}/20{season[2:]}' if len(season)==4 else season,
                        'home':home,'away':away,'date':iso,'score':f'{sm.group(1)}–{sm.group(2)}',

@@ -96,6 +96,54 @@ def parse_player_page(html):
     return out
 
 
+# Playoff / play-out / Hunbasket cup (owner 2026-12-20): a player has one page per series (…/jatekos/x2627/hun/<id>/<slug> = regular season, …/hun_ply/… playoff,
+# …/hun_plo/… play-out, …/hun_cup/… cup) with its own game log. The games of the other series are merged into `gamelog` (every row tagged `phase`) so the
+# last-N / games X–Y / wins / losses sources of the graphics count them too. A phase page is only asked once that phase has games in the schedule
+# (data/<league>.json "extra"), and only for the clubs that play in it.
+PHASES = (('_ply', 'playoff'), ('_plo', 'playout'), ('_cup', 'cup'))
+
+
+def phase_url(url, suffix):
+    """The player page of another series: the competition code in the URL gets the suffix (…/x2627/hun/ID/slug -> …/x2627/hun_plo/ID/slug)."""
+    return re.sub(r'(/x\d{4}/)((?:w?hun))/', lambda m: f'{m.group(1)}{m.group(2)}{suffix}/', url or '', count=1)
+
+
+def active_phases(league):
+    """{phase: set of club names} for the phases that already have games in the schedule file."""
+    try:
+        extra = json.loads((ROOT / 'data' / f'{league}.json').read_text(encoding='utf-8')).get('extra') or []
+    except Exception:
+        return {}
+    out = {}
+    for g in extra:
+        if g.get('phase'):
+            out.setdefault(g['phase'], set()).update([g.get('home'), g.get('away')])
+    return out
+
+
+def merge_gamelog(main, extra_rows):
+    """Regular-season rows + tagged rows of the other series, by date (the log's own order breaks ties); `no` is not renumbered (the graphics sort by date)."""
+    def key(r):
+        m = re.match(r'(\d{4})\.\s*(\d+)\.\s*(\d+)', r.get('date') or '')
+        return (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else (0, 0, 0)
+    rows = [dict(r) for r in main] + [dict(r) for r in extra_rows]
+    return [r for _, r in sorted(enumerate(rows), key=lambda t: (key(t[1]), t[0]))]
+
+
+def phase_rows(url, team, active):
+    rows = []
+    for suffix, phase in PHASES:
+        if team not in active.get(phase, ()):
+            continue
+        try:
+            d = parse_player_page(get(phase_url(url, suffix)))
+        except Exception:
+            continue  # no page for this player in that series (did not play): nothing to add
+        rows += [{**g, 'phase': phase} for g in d['gamelog']]
+        time.sleep(1)
+    return rows
+
+
 def player_list(league):
     d = json.loads((ROOT / 'data' / f'team_pages_{league}.json').read_text(encoding='utf-8'))
     for t in d['teams']:
@@ -113,12 +161,15 @@ def main():
         path = ROOT / 'data' / f'player_pages_{league}.json'
         old = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {'players': {}}
         players, errors = {}, []
+        active = active_phases(league)
         for pid, name, team, url in player_list(league):
             try:
                 data = parse_player_page(get(url))
                 if not data['season'].get('average') or not data['gamelog'] and not data['career']:
                     raise ValueError('no tables')
                 data['career'] = {k: v for k, v in data['career'].items() if k in ('regular', 'summary')}  # 'summary' = every series of a season together (regular + play-off + cup: the same games the zone shooting counts)
+                if active:
+                    data['gamelog'] = merge_gamelog(data['gamelog'], phase_rows(url, team, active))
                 players[pid] = {'name': name, 'team': team, 'url': url, **data}
             except Exception as e:
                 errors.append(f'{name}: {e}')

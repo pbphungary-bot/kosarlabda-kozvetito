@@ -1,12 +1,12 @@
 {
   "source": "Hunbasket",
-  "updated_at": "2026-12-14T21:30:11.469848+00:00",
+  "updated_at": "2026-12-20T11:00:48.849916+00:00",
   "coverage": [
     {
       "league": "men",
       "season": "2627",
       "competition": "rs",
-      "count": 84,
+      "count": 91,
       "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun"
     },
     {
@@ -15,6 +15,13 @@
       "competition": "playoff",
       "count": 0,
       "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun_ply"
+    },
+    {
+      "league": "men",
+      "season": "2627",
+      "competition": "playout",
+      "count": 0,
+      "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun_plo"
     },
     {
       "league": "men",
@@ -40,6 +47,13 @@
     {
       "league": "men",
       "season": "2526",
+      "competition": "playout",
+      "count": 30,
+      "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2526/hun_plo"
+    },
+    {
+      "league": "men",
+      "season": "2526",
       "competition": "cup",
       "count": 8,
       "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2526/hun_cup"
@@ -57,6 +71,13 @@
       "competition": "playoff",
       "count": 39,
       "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2425/hun_ply"
+    },
+    {
+      "league": "men",
+      "season": "2425",
+      "competition": "playout",
+      "count": 30,
+      "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2425/hun_plo"
     },
     {
       "league": "men",
@@ -82,6 +103,13 @@
     {
       "league": "men",
       "season": "2324",
+      "competition": "playout",
+      "count": 30,
+      "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2324/hun_plo"
+    },
+    {
+      "league": "men",
+      "season": "2324",
       "competition": "cup",
       "count": 8,
       "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2324/hun_cup"
@@ -99,6 +127,13 @@
       "competition": "playoff",
       "count": 44,
       "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2223/hun_ply"
+    },
+    {
+      "league": "men",
+      "season": "2223",
+      "competition": "playout",
+      "count": 30,
+      "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2223/hun_plo"
     },
     {
       "league": "men",
@@ -124,6 +159,13 @@
     {
       "league": "men",
       "season": "2122",
+      "competition": "playout",
+      "count": 3,
+      "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2122/hun_plo"
+    },
+    {
+      "league": "men",
+      "season": "2122",
       "competition": "cup",
       "count": 8,
       "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2122/hun_cup"
@@ -145,6 +187,13 @@
     {
       "league": "men",
       "season": "2021",
+      "competition": "playout",
+      "count": 30,
+      "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2021/hun_plo"
+    },
+    {
+      "league": "men",
+      "season": "2021",
       "competition": "cup",
       "count": 8,
       "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2021/hun_cup"
@@ -153,7 +202,7 @@
       "league": "women",
       "season": "2627",
       "competition": "rs",
-      "count": 60,
+      "count": 64,
       "url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun"
     },
     {
@@ -162,6 +211,13 @@
       "competition": "playoff",
       "count": 0,
       "url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun_ply"
+    },
+    {
+      "league": "women",
+      "season": "2627",
+      "competition": "playout",
+      "count": 0,
+      "url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun_plo"
     },
     {
       "league": "women",
@@ -187,6 +243,13 @@
     {
       "league": "women",
       "season": "2526",
+      "competition": "playout",
+      "count": 0,
+      "url": "https://hunbasket.hu/menetrend-teljes/noi/x2526/whun_plo"
+    },
+    {
+      "league": "women",
+      "season": "2526",
       "competition": "cup",
       "count": 8,
       "url": "https://hunbasket.hu/menetrend-teljes/noi/x2526/whun_cup"
@@ -204,6 +267,13 @@
       "competition": "playoff",
       "count": 29,
       "url": "https://hunbasket.hu/menetrend-teljes/noi/x2425/whun_ply"
+    },
+    {
+      "league": "women",
+      "season": "2425",
+      "competition": "playout",
+      "count": 0,
+      "url": "https://hunbasket.hu/menetrend-teljes/noi/x2425/whun_plo"
     },
     {
       "league": "women",
@@ -229,6 +299,13 @@
     {
       "league": "women",
       "season": "2324",
+      "competition": "playout",
+      "count": 0,
+      "url": "https://hunbasket.hu/menetrend-teljes/noi/x2324/whun_plo"
+    },
+    {
+      "league": "women",
+      "season": "2324",
       "competition": "cup",
       "count": 8,
       "url": "https://hunbasket.hu/menetrend-teljes/noi/x2324/whun_cup"
@@ -246,6 +323,13 @@
       "competition": "playoff",
       "count": 28,
       "url": "https://hunbasket.hu/menetrend-teljes/noi/x2223/whun_ply"
+    },
+    {
+      "league": "women",
+      "season": "2223",
+      "competition": "playout",
+      "count": 0,
+      "url": "https://hunbasket.hu/menetrend-teljes/noi/x2223/whun_plo"
     },
     {
       "league": "women",
@@ -271,6 +355,13 @@
     {
       "league": "women",
       "season": "2122",
+      "competition": "playout",
+      "count": 0,
+      "url": "https://hunbasket.hu/menetrend-teljes/noi/x2122/whun_plo"
+    },
+    {
+      "league": "women",
+      "season": "2122",
       "competition": "cup",
       "count": 8,
       "url": "https://hunbasket.hu/menetrend-teljes/noi/x2122/whun_cup"
@@ -292,12 +383,140 @@
     {
       "league": "women",
       "season": "2021",
+      "competition": "playout",
+      "count": 0,
+      "url": "https://hunbasket.hu/menetrend-teljes/noi/x2021/whun_plo"
+    },
+    {
+      "league": "women",
+      "season": "2021",
       "competition": "cup",
       "count": 8,
       "url": "https://hunbasket.hu/menetrend-teljes/noi/x2021/whun_cup"
     }
   ],
   "matches": [
+    {
+      "league": "men",
+      "season": "2026/2027",
+      "home": "Falco-Vulcano Energia KC Szombathely",
+      "away": "NHSZ-Szolnoki Olajbányász",
+      "date": "2026-12-19",
+      "score": "112–71",
+      "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134911",
+      "competition": "rs",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2026/2027",
+      "home": "Endo Plus Service-Honvéd",
+      "away": "Délút-SZTE-Szedeák",
+      "date": "2026-12-19",
+      "score": "80–83",
+      "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134917",
+      "competition": "rs",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2026/2027",
+      "home": "Alba Fehérvár",
+      "away": "NKA Universitas Pécs",
+      "date": "2026-12-19",
+      "score": "93–87",
+      "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134919",
+      "competition": "rs",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2026/2027",
+      "home": "Atomerőmű SE",
+      "away": "OSE Lions",
+      "date": "2026-12-19",
+      "score": "97–70",
+      "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134915",
+      "competition": "rs",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2026/2027",
+      "home": "Sopron KC",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2026-12-19",
+      "score": "90–85",
+      "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134921",
+      "competition": "rs",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2026/2027",
+      "home": "DEAC",
+      "away": "Egis Körmend",
+      "date": "2026-12-19",
+      "score": "97–83",
+      "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134923",
+      "competition": "rs",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2026/2027",
+      "home": "ETO Basket",
+      "away": "Csata TKK",
+      "date": "2026-12-19",
+      "score": "71–69",
+      "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135625",
+      "competition": "rs",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2026/2027",
+      "home": "KSC Szekszárd",
+      "away": "DVTK HUNTHERM",
+      "date": "2026-12-19",
+      "score": "64–60",
+      "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135617",
+      "competition": "rs",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2026/2027",
+      "home": "VBW CEKK Cegléd",
+      "away": "TFSE",
+      "date": "2026-12-19",
+      "score": "65–52",
+      "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135621",
+      "competition": "rs",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2026/2027",
+      "home": "Kometa-KVGY Kaposvári KK",
+      "away": "PHOENIX Fóti Tigrisek",
+      "date": "2026-12-18",
+      "score": "87–81",
+      "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134913",
+      "competition": "rs",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "women",
+      "season": "2026/2027",
+      "home": "Vasas Akadémia",
+      "away": "NKA Universitas Pécs",
+      "date": "2026-12-18",
+      "score": "59–92",
+      "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135615",
+      "competition": "rs",
+      "source": "Hunbasket"
+    },
     {
       "league": "women",
       "season": "2026/2027",
@@ -1929,6 +2148,39 @@
     {
       "league": "men",
       "season": "2025/2026",
+      "home": "Egis Körmend",
+      "away": "NKA Universitas Pécs",
+      "date": "2026-05-23",
+      "score": "118–98",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134363",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "SZTE-Szedeák",
+      "away": "Zalakerámia ZTE KK",
+      "date": "2026-05-23",
+      "score": "78–66",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134395",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "MVM-OSE Lions",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2026-05-23",
+      "score": "96–86",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134397",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
       "home": "NHSZ-Szolnoki Olajbányász",
       "away": "Falco-Vulcano Energia KC Szombathely",
       "date": "2026-05-22",
@@ -1946,6 +2198,39 @@
       "score": "85–83",
       "url": "https://hunbasket.hu/merkozes/x2526/hun_ply/hun_ply_134713",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "Egis Körmend",
+      "away": "Zalakerámia ZTE KK",
+      "date": "2026-05-20",
+      "score": "101–99",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134387",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "NKA Universitas Pécs",
+      "date": "2026-05-20",
+      "score": "96–93",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134389",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "MVM-OSE Lions",
+      "away": "SZTE-Szedeák",
+      "date": "2026-05-20",
+      "score": "102–84",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134391",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -1979,6 +2264,39 @@
       "score": "94–79",
       "url": "https://hunbasket.hu/merkozes/x2526/hun_ply/hun_ply_134699",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "Egis Körmend",
+      "date": "2026-05-16",
+      "score": "81–77",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134381",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "Zalakerámia ZTE KK",
+      "away": "MVM-OSE Lions",
+      "date": "2026-05-16",
+      "score": "91–89",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134383",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "NKA Universitas Pécs",
+      "away": "SZTE-Szedeák",
+      "date": "2026-05-16",
+      "score": "69–77",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134385",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -2028,6 +2346,39 @@
     {
       "league": "men",
       "season": "2025/2026",
+      "home": "MVM-OSE Lions",
+      "away": "Egis Körmend",
+      "date": "2026-05-13",
+      "score": "123–87",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134345",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "SZTE-Szedeák",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2026-05-13",
+      "score": "63–68",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134377",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "Zalakerámia ZTE KK",
+      "away": "NKA Universitas Pécs",
+      "date": "2026-05-13",
+      "score": "92–81",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134379",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
       "home": "Sopron KC",
       "away": "DEAC",
       "date": "2026-05-12",
@@ -2056,6 +2407,28 @@
       "score": "79–72",
       "url": "https://hunbasket.hu/merkozes/x2526/hun_ply/hun_ply_134725",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "SZTE-Szedeák",
+      "away": "Egis Körmend",
+      "date": "2026-05-09",
+      "score": "90–82",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134369",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "MVM-OSE Lions",
+      "away": "NKA Universitas Pécs",
+      "date": "2026-05-09",
+      "score": "89–84",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134371",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -2089,6 +2462,17 @@
       "score": "93–92",
       "url": "https://hunbasket.hu/merkozes/x2526/hun_ply/hun_ply_134321",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "Zalakerámia ZTE KK",
+      "date": "2026-05-08",
+      "score": "94–78",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134373",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -2213,6 +2597,39 @@
       "source": "Hunbasket"
     },
     {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "Zalakerámia ZTE KK",
+      "away": "SZTE-Szedeák",
+      "date": "2026-05-02",
+      "score": "90–97",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134365",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "MVM-OSE Lions",
+      "date": "2026-05-02",
+      "score": "80–75",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134367",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "NKA Universitas Pécs",
+      "away": "Egis Körmend",
+      "date": "2026-05-02",
+      "score": "89–83",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134393",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "women",
       "season": "2025/2026",
       "home": "DVTK HUNTHERM",
@@ -2268,6 +2685,39 @@
       "source": "Hunbasket"
     },
     {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "Zalakerámia ZTE KK",
+      "away": "Egis Körmend",
+      "date": "2026-04-29",
+      "score": "105–86",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134357",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "SZTE-Szedeák",
+      "away": "MVM-OSE Lions",
+      "date": "2026-04-29",
+      "score": "95–79",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134361",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "NKA Universitas Pécs",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2026-04-29",
+      "score": "92–60",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134359",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "women",
       "season": "2025/2026",
       "home": "NKA Universitas Pécs",
@@ -2298,6 +2748,39 @@
       "score": "75–73",
       "url": "https://hunbasket.hu/merkozes/x2526/hun_ply/hun_ply_134293",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "Egis Körmend",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2026-04-25",
+      "score": "91–75",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134351",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "MVM-OSE Lions",
+      "away": "Zalakerámia ZTE KK",
+      "date": "2026-04-25",
+      "score": "93–87",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134353",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "SZTE-Szedeák",
+      "away": "NKA Universitas Pécs",
+      "date": "2026-04-25",
+      "score": "101–88",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134355",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -2364,6 +2847,39 @@
       "score": "116–78",
       "url": "https://hunbasket.hu/merkozes/x2526/hun_ply/hun_ply_134301",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "SZTE-Szedeák",
+      "date": "2026-04-22",
+      "score": "95–85",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134347",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "NKA Universitas Pécs",
+      "away": "Zalakerámia ZTE KK",
+      "date": "2026-04-22",
+      "score": "87–75",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134349",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "Egis Körmend",
+      "away": "MVM-OSE Lions",
+      "date": "2026-04-22",
+      "score": "98–89",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134375",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -2499,6 +3015,17 @@
       "source": "Hunbasket"
     },
     {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "Egis Körmend",
+      "away": "SZTE-Szedeák",
+      "date": "2026-04-18",
+      "score": "109–108",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134339",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "women",
       "season": "2025/2026",
       "home": "DVTK HUNTHERM",
@@ -2518,6 +3045,28 @@
       "score": "82–51",
       "url": "https://hunbasket.hu/merkozes/x2526/whun_ply/whun_ply_133133",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "NKA Universitas Pécs",
+      "away": "MVM-OSE Lions",
+      "date": "2026-04-17",
+      "score": "108–69",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134341",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2025/2026",
+      "home": "Zalakerámia ZTE KK",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2026-04-17",
+      "score": "82–93",
+      "url": "https://hunbasket.hu/merkozes/x2526/hun_plo/hun_plo_134343",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -6285,6 +6834,39 @@
     {
       "league": "men",
       "season": "2024/2025",
+      "home": "Endo Plus Service-Honvéd",
+      "away": "NKA Universitas Pécs",
+      "date": "2025-05-24",
+      "score": "83–77",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122129",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "SZTE-Szedeák",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2025-05-24",
+      "score": "68–64",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122131",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "PVSK-VEOLIA",
+      "away": "MVM-OSE Lions",
+      "date": "2025-05-24",
+      "score": "85–89",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122133",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
       "home": "Atomerőmű SE",
       "away": "Zalakerámia ZTE KK",
       "date": "2025-05-23",
@@ -6302,6 +6884,39 @@
       "score": "79–98",
       "url": "https://hunbasket.hu/merkozes/x2425/hun_ply/hun_ply_122287",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "NKA Universitas Pécs",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2025-05-21",
+      "score": "90–51",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122123",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "MVM-OSE Lions",
+      "away": "Endo Plus Service-Honvéd",
+      "date": "2025-05-21",
+      "score": "82–72",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122125",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "PVSK-VEOLIA",
+      "away": "SZTE-Szedeák",
+      "date": "2025-05-21",
+      "score": "108–84",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122127",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -6384,6 +6999,39 @@
     {
       "league": "men",
       "season": "2024/2025",
+      "home": "MVM-OSE Lions",
+      "away": "NKA Universitas Pécs",
+      "date": "2025-05-17",
+      "score": "85–75",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122117",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "PVSK-VEOLIA",
+      "date": "2025-05-17",
+      "score": "99–82",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122119",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "Endo Plus Service-Honvéd",
+      "away": "SZTE-Szedeák",
+      "date": "2025-05-17",
+      "score": "80–84",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122121",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
       "home": "DEAC",
       "away": "Egis Körmend",
       "date": "2025-05-14",
@@ -6406,6 +7054,39 @@
     {
       "league": "men",
       "season": "2024/2025",
+      "home": "NKA Universitas Pécs",
+      "away": "PVSK-VEOLIA",
+      "date": "2025-05-14",
+      "score": "90–80",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122111",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "SZTE-Szedeák",
+      "away": "MVM-OSE Lions",
+      "date": "2025-05-14",
+      "score": "84–67",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122113",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "Endo Plus Service-Honvéd",
+      "date": "2025-05-14",
+      "score": "83–79",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122115",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
       "home": "NHSZ-Szolnoki Olajbányász",
       "away": "Atomerőmű SE",
       "date": "2025-05-12",
@@ -6423,6 +7104,39 @@
       "score": "107–106",
       "url": "https://hunbasket.hu/merkozes/x2425/hun_ply/hun_ply_121953",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "SZTE-Szedeák",
+      "away": "NKA Universitas Pécs",
+      "date": "2025-05-10",
+      "score": "65–48",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122105",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "PVSK-VEOLIA",
+      "away": "Endo Plus Service-Honvéd",
+      "date": "2025-05-10",
+      "score": "72–79",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122107",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "MVM-OSE Lions",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2025-05-10",
+      "score": "86–68",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122109",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -6516,6 +7230,39 @@
     {
       "league": "men",
       "season": "2024/2025",
+      "home": "NKA Universitas Pécs",
+      "away": "Endo Plus Service-Honvéd",
+      "date": "2025-05-03",
+      "score": "84–72",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122099",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "SZTE-Szedeák",
+      "date": "2025-05-03",
+      "score": "76–67",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122101",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "MVM-OSE Lions",
+      "away": "PVSK-VEOLIA",
+      "date": "2025-05-03",
+      "score": "87–88",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122103",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
       "home": "DEAC",
       "away": "Alba Fehérvár",
       "date": "2025-05-02",
@@ -6533,6 +7280,39 @@
       "score": "79–72",
       "url": "https://hunbasket.hu/merkozes/x2425/hun_ply/hun_ply_121949",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "NKA Universitas Pécs",
+      "date": "2025-04-30",
+      "score": "83–91",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122093",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "SZTE-Szedeák",
+      "away": "PVSK-VEOLIA",
+      "date": "2025-04-30",
+      "score": "79–73",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122097",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "Endo Plus Service-Honvéd",
+      "away": "MVM-OSE Lions",
+      "date": "2025-04-29",
+      "score": "77–73",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122095",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -6577,6 +7357,39 @@
       "score": "54–48",
       "url": "https://hunbasket.hu/merkozes/x2425/whun_ply/whun_ply_120171",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "NKA Universitas Pécs",
+      "away": "MVM-OSE Lions",
+      "date": "2025-04-26",
+      "score": "89–74",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122087",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "PVSK-VEOLIA",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2025-04-26",
+      "score": "83–89",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122089",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "SZTE-Szedeák",
+      "away": "Endo Plus Service-Honvéd",
+      "date": "2025-04-26",
+      "score": "84–83",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122091",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -6632,6 +7445,39 @@
       "score": "64–66",
       "url": "https://hunbasket.hu/merkozes/x2425/whun_ply/whun_ply_120161",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "PVSK-VEOLIA",
+      "away": "NKA Universitas Pécs",
+      "date": "2025-04-23",
+      "score": "86–98",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122081",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "MVM-OSE Lions",
+      "away": "SZTE-Szedeák",
+      "date": "2025-04-23",
+      "score": "70–81",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122083",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "Endo Plus Service-Honvéd",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2025-04-23",
+      "score": "72–71",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122085",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -6731,6 +7577,39 @@
       "score": "54–82",
       "url": "https://hunbasket.hu/merkozes/x2425/hun_ply/hun_ply_121913",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "NKA Universitas Pécs",
+      "away": "SZTE-Szedeák",
+      "date": "2025-04-19",
+      "score": "78–52",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122075",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "MVM-OSE Lions",
+      "date": "2025-04-19",
+      "score": "94–92",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122079",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2024/2025",
+      "home": "Endo Plus Service-Honvéd",
+      "away": "PVSK-VEOLIA",
+      "date": "2025-04-19",
+      "score": "78–76",
+      "url": "https://hunbasket.hu/merkozes/x2425/hun_plo/hun_plo_122077",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -10663,6 +11542,39 @@
     {
       "league": "men",
       "season": "2023/2024",
+      "home": "Egis Körmend",
+      "away": "MVM-OSE Lions",
+      "date": "2024-05-18",
+      "score": "100–97",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71852",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "Kometa Kaposvári KK",
+      "away": "SZTE-Szedeák",
+      "date": "2024-05-18",
+      "score": "88–95",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71862",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "Atomerőmű SE",
+      "date": "2024-05-18",
+      "score": "82–80",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71872",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
       "home": "Arconic-Alba Fehérvár",
       "away": "Zalakerámia ZTE KK",
       "date": "2024-05-17",
@@ -10685,6 +11597,28 @@
     {
       "league": "men",
       "season": "2023/2024",
+      "home": "MVM-OSE Lions",
+      "away": "SZTE-Szedeák",
+      "date": "2024-05-15",
+      "score": "108–78",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71822",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "Kometa Kaposvári KK",
+      "date": "2024-05-15",
+      "score": "81–68",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71842",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
       "home": "NHSZ-Szolnoki Olajbányász",
       "away": "Falco-Vulcano Energia KC Szombathely",
       "date": "2024-05-14",
@@ -10702,6 +11636,17 @@
       "score": "67–83",
       "url": "https://hunbasket.hu/merkozes/x2324/hun_ply/hun_ply_73602",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "Atomerőmű SE",
+      "away": "Egis Körmend",
+      "date": "2024-05-14",
+      "score": "99–76",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71832",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -10740,12 +11685,78 @@
     {
       "league": "men",
       "season": "2023/2024",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "SZTE-Szedeák",
+      "date": "2024-05-11",
+      "score": "83–85",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71652",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "Atomerőmű SE",
+      "away": "MVM-OSE Lions",
+      "date": "2024-05-11",
+      "score": "76–91",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71792",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "Egis Körmend",
+      "away": "Kometa Kaposvári KK",
+      "date": "2024-05-11",
+      "score": "83–76",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71812",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
       "home": "Budapesti Honvéd Sportegyesület",
       "away": "NKA Universitas Pécs",
       "date": "2024-05-09",
       "score": "78–77",
       "url": "https://hunbasket.hu/merkozes/x2324/hun_ply/hun_ply_73652",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "MVM-OSE Lions",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2024-05-08",
+      "score": "100–87",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71762",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "Kometa Kaposvári KK",
+      "away": "Atomerőmű SE",
+      "date": "2024-05-08",
+      "score": "82–88",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71772",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "SZTE-Szedeák",
+      "away": "Egis Körmend",
+      "date": "2024-05-08",
+      "score": "98–69",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71782",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -10812,6 +11823,39 @@
       "score": "68–80",
       "url": "https://hunbasket.hu/merkozes/x2324/hun_ply/hun_ply_73672",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "Kometa Kaposvári KK",
+      "away": "MVM-OSE Lions",
+      "date": "2024-05-04",
+      "score": "109–101",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71732",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "Atomerőmű SE",
+      "away": "SZTE-Szedeák",
+      "date": "2024-05-04",
+      "score": "112–108",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71752",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "Egis Körmend",
+      "date": "2024-05-04",
+      "score": "79–73",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71742",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -11002,6 +12046,39 @@
       "source": "Hunbasket"
     },
     {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "SZTE-Szedeák",
+      "away": "Kometa Kaposvári KK",
+      "date": "2024-04-27",
+      "score": "89–94",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71712",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "Atomerőmű SE",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2024-04-27",
+      "score": "74–84",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71722",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "MVM-OSE Lions",
+      "away": "Egis Körmend",
+      "date": "2024-04-27",
+      "score": "101–90",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71702",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "women",
       "season": "2023/2024",
       "home": "TFSE-MTK",
@@ -11046,6 +12123,39 @@
       "source": "Hunbasket"
     },
     {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "SZTE-Szedeák",
+      "away": "MVM-OSE Lions",
+      "date": "2024-04-24",
+      "score": "98–78",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71672",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "Egis Körmend",
+      "away": "Atomerőmű SE",
+      "date": "2024-04-24",
+      "score": "101–92",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71682",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "Kometa Kaposvári KK",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2024-04-24",
+      "score": "83–76",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71692",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "women",
       "season": "2023/2024",
       "home": "Vasas Akadémia",
@@ -11087,6 +12197,39 @@
       "score": "83–79",
       "url": "https://hunbasket.hu/merkozes/x2324/hun_ply/hun_ply_70511",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "MVM-OSE Lions",
+      "away": "Atomerőmű SE",
+      "date": "2024-04-20",
+      "score": "90–97",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71642",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "Kometa Kaposvári KK",
+      "away": "Egis Körmend",
+      "date": "2024-04-20",
+      "score": "96–86",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71662",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "SZTE-Szedeák",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2024-04-20",
+      "score": "105–98",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71802",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -11164,6 +12307,39 @@
       "score": "99–80",
       "url": "https://hunbasket.hu/merkozes/x2324/hun_ply/hun_ply_70451",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "MVM-OSE Lions",
+      "date": "2024-04-17",
+      "score": "99–82",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71612",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "Atomerőmű SE",
+      "away": "Kometa Kaposvári KK",
+      "date": "2024-04-17",
+      "score": "92–88",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71622",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "Egis Körmend",
+      "away": "SZTE-Szedeák",
+      "date": "2024-04-17",
+      "score": "104–96",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71632",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -11263,6 +12439,39 @@
       "score": "99–79",
       "url": "https://hunbasket.hu/merkozes/x2324/hun_ply/hun_ply_70431",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "MVM-OSE Lions",
+      "away": "Kometa Kaposvári KK",
+      "date": "2024-04-13",
+      "score": "83–79",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71582",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "Egis Körmend",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2024-04-13",
+      "score": "74–80",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71592",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2023/2024",
+      "home": "SZTE-Szedeák",
+      "away": "Atomerőmű SE",
+      "date": "2024-04-13",
+      "score": "81–96",
+      "url": "https://hunbasket.hu/merkozes/x2324/hun_plo/hun_plo_71602",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -14590,6 +15799,39 @@
     {
       "league": "men",
       "season": "2022/2023",
+      "home": "Kometa Kaposvári KK",
+      "away": "Atomerőmű SE",
+      "date": "2023-05-24",
+      "score": "85–70",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_37",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "HÜBNER Nyíregyháza BS",
+      "away": "MVM-OSE Lions",
+      "date": "2023-05-24",
+      "score": "69–85",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_38",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "Budapesti Honvéd Sportegyesület",
+      "away": "Naturtex-SZTE-Szedeák",
+      "date": "2023-05-24",
+      "score": "83–79",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_39",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
       "home": "Falco-Vulcano Energia KC Szombathely",
       "away": "Arconic-Alba Fehérvár",
       "date": "2023-05-23",
@@ -14645,6 +15887,39 @@
     {
       "league": "men",
       "season": "2022/2023",
+      "home": "Budapesti Honvéd Sportegyesület",
+      "away": "HÜBNER Nyíregyháza BS",
+      "date": "2023-05-20",
+      "score": "83–76",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_34",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "Atomerőmű SE",
+      "away": "MVM-OSE Lions",
+      "date": "2023-05-20",
+      "score": "80–83",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_35",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "Naturtex-SZTE-Szedeák",
+      "away": "Kometa Kaposvári KK",
+      "date": "2023-05-20",
+      "score": "94–89",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_36",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
       "home": "DEAC",
       "away": "Szolnoki Olajbányász",
       "date": "2023-05-19",
@@ -14689,12 +15964,78 @@
     {
       "league": "men",
       "season": "2022/2023",
+      "home": "Naturtex-SZTE-Szedeák",
+      "away": "Atomerőmű SE",
+      "date": "2023-05-17",
+      "score": "95–74",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_31",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "MVM-OSE Lions",
+      "away": "Budapesti Honvéd Sportegyesület",
+      "date": "2023-05-17",
+      "score": "81–63",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_32",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "Kometa Kaposvári KK",
+      "away": "HÜBNER Nyíregyháza BS",
+      "date": "2023-05-17",
+      "score": "75–80",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_33",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
       "home": "Szolnoki Olajbányász",
       "away": "DEAC",
       "date": "2023-05-16",
       "score": "81–71",
       "url": "https://hunbasket.hu/merkozes/x2223/hun_ply/hun_ply_213",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "Atomerőmű SE",
+      "away": "Budapesti Honvéd Sportegyesület",
+      "date": "2023-05-13",
+      "score": "83–72",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_28",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "HÜBNER Nyíregyháza BS",
+      "away": "Naturtex-SZTE-Szedeák",
+      "date": "2023-05-13",
+      "score": "84–93",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_29",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "MVM-OSE Lions",
+      "away": "Kometa Kaposvári KK",
+      "date": "2023-05-13",
+      "score": "97–86",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_30",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -14717,6 +16058,39 @@
       "score": "83–85",
       "url": "https://hunbasket.hu/merkozes/x2223/hun_ply/hun_ply_198",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "HÜBNER Nyíregyháza BS",
+      "away": "Atomerőmű SE",
+      "date": "2023-05-10",
+      "score": "81–88",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_25",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "Naturtex-SZTE-Szedeák",
+      "away": "MVM-OSE Lions",
+      "date": "2023-05-10",
+      "score": "78–76",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_26",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "Budapesti Honvéd Sportegyesület",
+      "away": "Kometa Kaposvári KK",
+      "date": "2023-05-10",
+      "score": "95–73",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_27",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -14854,6 +16228,39 @@
     {
       "league": "men",
       "season": "2022/2023",
+      "home": "Atomerőmű SE",
+      "away": "Kometa Kaposvári KK",
+      "date": "2023-04-26",
+      "score": "98–77",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_22",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "MVM-OSE Lions",
+      "away": "HÜBNER Nyíregyháza BS",
+      "date": "2023-04-26",
+      "score": "100–76",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_23",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "Naturtex-SZTE-Szedeák",
+      "away": "Budapesti Honvéd Sportegyesület",
+      "date": "2023-04-26",
+      "score": "82–73",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_24",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
       "home": "Szolnoki Olajbányász",
       "away": "Egis Körmend",
       "date": "2023-04-23",
@@ -14865,12 +16272,45 @@
     {
       "league": "men",
       "season": "2022/2023",
+      "home": "HÜBNER Nyíregyháza BS",
+      "away": "Budapesti Honvéd Sportegyesület",
+      "date": "2023-04-23",
+      "score": "84–81",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_21",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
       "home": "Sopron KC",
       "away": "Zalakerámia ZTE KK",
       "date": "2023-04-22",
       "score": "79–84",
       "url": "https://hunbasket.hu/merkozes/x2223/hun_ply/hun_ply_175",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "MVM-OSE Lions",
+      "away": "Atomerőmű SE",
+      "date": "2023-04-22",
+      "score": "99–80",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_19",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "Kometa Kaposvári KK",
+      "away": "Naturtex-SZTE-Szedeák",
+      "date": "2023-04-22",
+      "score": "81–88",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_20",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -14904,6 +16344,39 @@
       "score": "74–55",
       "url": "https://hunbasket.hu/merkozes/x2223/whun_ply/whun_ply_187",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "Atomerőmű SE",
+      "away": "Naturtex-SZTE-Szedeák",
+      "date": "2023-04-19",
+      "score": "87–70",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_16",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "HÜBNER Nyíregyháza BS",
+      "away": "Kometa Kaposvári KK",
+      "date": "2023-04-19",
+      "score": "69–79",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_17",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "Budapesti Honvéd Sportegyesület",
+      "away": "MVM-OSE Lions",
+      "date": "2023-04-19",
+      "score": "67–73",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_18",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -15050,6 +16523,39 @@
       "source": "Hunbasket"
     },
     {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "Kometa Kaposvári KK",
+      "away": "MVM-OSE Lions",
+      "date": "2023-04-15",
+      "score": "71–82",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_13",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "Naturtex-SZTE-Szedeák",
+      "away": "HÜBNER Nyíregyháza BS",
+      "date": "2023-04-15",
+      "score": "89–68",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_14",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "Budapesti Honvéd Sportegyesület",
+      "away": "Atomerőmű SE",
+      "date": "2023-04-15",
+      "score": "75–65",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_15",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "women",
       "season": "2022/2023",
       "home": "Sopron Basket",
@@ -15124,6 +16630,39 @@
       "score": "117–112",
       "url": "https://hunbasket.hu/merkozes/x2223/hun_ply/hun_ply_163",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "Atomerőmű SE",
+      "away": "HÜBNER Nyíregyháza BS",
+      "date": "2023-04-12",
+      "score": "89–72",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_10",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "Kometa Kaposvári KK",
+      "away": "Budapesti Honvéd Sportegyesület",
+      "date": "2023-04-12",
+      "score": "95–72",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_11",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2022/2023",
+      "home": "MVM-OSE Lions",
+      "away": "Naturtex-SZTE-Szedeák",
+      "date": "2023-04-12",
+      "score": "89–76",
+      "url": "https://hunbasket.hu/merkozes/x2223/hun_plo/hun_plo_12",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -19296,6 +20835,39 @@
       "source": "Hunbasket"
     },
     {
+      "league": "men",
+      "season": "2021/2022",
+      "home": "Atomerőmű SE",
+      "away": "Pécsi VSK-VEOLIA",
+      "date": "2022-05-14",
+      "score": "75–70",
+      "url": "https://hunbasket.hu/merkozes/x2122/hun_plo/hun_plo_8",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2021/2022",
+      "home": "Pécsi VSK-VEOLIA",
+      "away": "Atomerőmű SE",
+      "date": "2022-05-11",
+      "score": "73–71",
+      "url": "https://hunbasket.hu/merkozes/x2122/hun_plo/hun_plo_7",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2021/2022",
+      "home": "Atomerőmű SE",
+      "away": "Pécsi VSK-VEOLIA",
+      "date": "2022-05-07",
+      "score": "95–77",
+      "url": "https://hunbasket.hu/merkozes/x2122/hun_plo/hun_plo_6",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "women",
       "season": "2021/2022",
       "home": "NKA Universitas PEAC",
@@ -23324,6 +24896,39 @@
     {
       "league": "men",
       "season": "2020/2021",
+      "home": "PVSK-VEOLIA",
+      "away": "Zalakerámia ZTE KK",
+      "date": "2021-05-15",
+      "score": "103–93",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_35",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "PVSK-VEOLIA",
+      "away": "Kaposvári KK",
+      "date": "2021-05-12",
+      "score": "85–91",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_33",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "Jászberényi KSE",
+      "away": "OSE Lions",
+      "date": "2021-05-12",
+      "score": "86–107",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_34",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
       "home": "Naturtex-SZTE-Szedeák",
       "away": "Falco-Vulcano Energia KC Szombathely",
       "date": "2021-05-10",
@@ -23346,6 +24951,28 @@
     {
       "league": "men",
       "season": "2020/2021",
+      "home": "Kaposvári KK",
+      "away": "OSE Lions",
+      "date": "2021-05-08",
+      "score": "59–72",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_31",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "Zalakerámia ZTE KK",
+      "away": "Jászberényi KSE",
+      "date": "2021-05-08",
+      "score": "91–71",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_32",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
       "home": "Szolnoki Olajbányász",
       "away": "DEAC",
       "date": "2021-05-07",
@@ -23363,6 +24990,39 @@
       "score": "98–74",
       "url": "https://hunbasket.hu/merkozes/x2021/hun_ply/hun_ply_106",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "PVSK-VEOLIA",
+      "date": "2021-05-07",
+      "score": "86–99",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_30",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "OSE Lions",
+      "away": "Zalakerámia ZTE KK",
+      "date": "2021-05-05",
+      "score": "89–56",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_28",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "PVSK-VEOLIA",
+      "away": "Jászberényi KSE",
+      "date": "2021-05-05",
+      "score": "124–83",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_29",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -23421,6 +25081,39 @@
       "source": "Hunbasket"
     },
     {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "Kaposvári KK",
+      "away": "Zalakerámia ZTE KK",
+      "date": "2021-05-01",
+      "score": "81–74",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_24",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "Jászberényi KSE",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2021-05-01",
+      "score": "82–96",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_25",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "OSE Lions",
+      "away": "PVSK-VEOLIA",
+      "date": "2021-05-01",
+      "score": "76–66",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_26",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "women",
       "season": "2020/2021",
       "home": "Sopron Basket",
@@ -23440,6 +25133,39 @@
       "score": "88–85",
       "url": "https://hunbasket.hu/merkozes/x2021/hun_ply/hun_ply_98",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "OSE Lions",
+      "date": "2021-04-28",
+      "score": "101–88",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_21",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "Jászberényi KSE",
+      "away": "Kaposvári KK",
+      "date": "2021-04-28",
+      "score": "86–80",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_22",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "Zalakerámia ZTE KK",
+      "away": "PVSK-VEOLIA",
+      "date": "2021-04-28",
+      "score": "77–84",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_23",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -23489,6 +25215,39 @@
     {
       "league": "men",
       "season": "2020/2021",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "Zalakerámia ZTE KK",
+      "date": "2021-04-24",
+      "score": "83–63",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_18",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "Kaposvári KK",
+      "away": "PVSK-VEOLIA",
+      "date": "2021-04-24",
+      "score": "91–68",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_19",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "OSE Lions",
+      "away": "Jászberényi KSE",
+      "date": "2021-04-24",
+      "score": "92–96",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_20",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
       "home": "Szolnoki Olajbányász",
       "away": "Sopron KC",
       "date": "2021-04-23",
@@ -23528,6 +25287,39 @@
       "score": "97–82",
       "url": "https://hunbasket.hu/merkozes/x2021/hun_ply/hun_ply_90",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "OSE Lions",
+      "away": "Kaposvári KK",
+      "date": "2021-04-21",
+      "score": "99–92",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_15",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "PVSK-VEOLIA",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2021-04-21",
+      "score": "73–83",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_16",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "Jászberényi KSE",
+      "away": "Zalakerámia ZTE KK",
+      "date": "2021-04-21",
+      "score": "90–91",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_17",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -23641,6 +25433,39 @@
       "source": "Hunbasket"
     },
     {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "Kaposvári KK",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2021-04-17",
+      "score": "57–71",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_12",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "Zalakerámia ZTE KK",
+      "away": "OSE Lions",
+      "date": "2021-04-17",
+      "score": "93–91",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_13",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "Jászberényi KSE",
+      "away": "PVSK-VEOLIA",
+      "date": "2021-04-17",
+      "score": "72–98",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_14",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "women",
       "season": "2020/2021",
       "home": "Vasas Akadémia",
@@ -23660,6 +25485,39 @@
       "score": "65–63",
       "url": "https://hunbasket.hu/merkozes/x2021/whun_ply/whun_ply_107",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "Jászberényi KSE",
+      "date": "2021-04-14",
+      "score": "87–65",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_9",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "Zalakerámia ZTE KK",
+      "away": "Kaposvári KK",
+      "date": "2021-04-14",
+      "score": "98–90",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_10",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "PVSK-VEOLIA",
+      "away": "OSE Lions",
+      "date": "2021-04-14",
+      "score": "91–98",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_11",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -23707,6 +25565,17 @@
       "source": "Hunbasket"
     },
     {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "Duna Aszfalt-DTKH Kecskemét",
+      "away": "Kaposvári KK",
+      "date": "2021-04-10",
+      "score": "75–74",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_27",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
       "league": "women",
       "season": "2020/2021",
       "home": "Ludovika-FCSM Csata",
@@ -23748,6 +25617,17 @@
       "score": "102–74",
       "url": "https://hunbasket.hu/merkozes/x2021/hun_cup/hun_cup_22",
       "competition": "cup",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "Zalakerámia ZTE KK",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2021-04-07",
+      "score": "96–66",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_8",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {
@@ -23814,6 +25694,28 @@
       "score": "64–72",
       "url": "https://hunbasket.hu/merkozes/x2021/whun_ply/whun_ply_97",
       "competition": "playoff",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "Kaposvári KK",
+      "away": "Jászberényi KSE",
+      "date": "2021-04-03",
+      "score": "78–63",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_6",
+      "competition": "playout",
+      "source": "Hunbasket"
+    },
+    {
+      "league": "men",
+      "season": "2020/2021",
+      "home": "OSE Lions",
+      "away": "Duna Aszfalt-DTKH Kecskemét",
+      "date": "2021-04-03",
+      "score": "76–77",
+      "url": "https://hunbasket.hu/merkozes/x2021/hun_plo/hun_plo_7",
+      "competition": "playout",
       "source": "Hunbasket"
     },
     {

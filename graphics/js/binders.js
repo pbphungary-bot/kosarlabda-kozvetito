@@ -256,7 +256,9 @@ export function bindRowList(store, lg, teamId, tpl, selected = null, customs = [
 export function bindIntro(store, lg, m, venues = {}) {
   const h = club(lg, m.homeId), a = club(lg, m.awayId);
   const time = m.time ? m.time.replace(':', '.') : null;
-  const parts = ['Alapszakasz', m.roundNo ? `${m.roundNo}. forduló` : null, fmtDate(m.date), time];
+  // the phase and round line: regular season "Alapszakasz - 13. forduló"; playoff "Rájátszás - Negyeddöntő"; play-out "Play-out - Playout 3."; Hunbasket cup "Magyar Kupa - 2. forduló" (owner 2026-12-20)
+  const phase = { playoff: 'Rájátszás', playout: 'Play-out', cup: 'Magyar Kupa' }[m.phase], rnd = m.phase === 'cup' && /^\d+\.?$/.test(m.round || '') ? `${parseInt(m.round, 10)}. forduló` : (m.round || null);
+  const parts = [phase || 'Alapszakasz', phase ? rnd : (m.roundNo ? `${m.roundNo}. forduló` : null), fmtDate(m.date), time];
   const venueKey = `${lg}/${m.homeId}`;
   const dataVenue = store.matchStaff(lg, m)?.venue || null; // arena of this very game (neutral courts, moved games)
   const venue = dataVenue ?? venues[venueKey] ?? KNOWN_VENUES[venueKey] ?? null;
@@ -265,7 +267,7 @@ export function bindIntro(store, lg, m, venues = {}) {
     return s ? `(${s.rank}. hely - ${s.wins}-${s.losses})` : null;
   };
   return {
-    round: field(parts.includes(null) ? null : parts.join(' - '), 'Hunbasket menetrend', { note: 'A szakasz ("Alapszakasz") az adatokban nem szerepel – rájátszásnál írd át.' }),
+    round: field(parts.includes(null) ? null : parts.join(' - '), 'Hunbasket menetrend', { note: 'A szakasz és a forduló a Hunbasket oldalából jön (alapszakasz / rájátszás / play-out / Magyar Kupa); szükség esetén írd át.' }),
     venue: field(venue, dataVenue ? 'Hunbasket teljes menetrend (helyszín)' : venue ? (venues[venueKey] ? 'Mentett helyszín' : 'Helyszín a PSD-ből') : 'Nincs helyszín-adat',
       dataVenue ? {} : { note: 'Ehhez a meccshez nincs helyszín az adatokban. A beírt helyszínt a stúdió a hazai csapathoz menti.' }),
     'home.name': field(h.intro, 'Csapatnév'),
@@ -565,7 +567,7 @@ export function bindPlayerSpecial(store, lg, teamId, playerKey, tpl) {
     if (kind === 'manual') return null;
     if (kind === 'career') return car ? { map: car.map, label: 'Hunbasket játékosoldal – karrier (alapszakasz)', head: car.seasons.length ? `Karrier\n${car.seasons[0].slice(0, 4)}–${car.seasons.at(-1).slice(5)}` : 'Karrier' } : null;
     if (kind === 'last') { const n = cfg.colN[k - 1], m = lastGamesMap(page, n); return m ? { map: m, label: `Hunbasket játékosoldal – az utolsó ${m['M.']} meccs átlaga`, head: `Utolsó ${m['M.']}\nmeccs` } : null; }
-    if (kind === 'wins' || kind === 'losses') { const m = resultGamesMap(page, kind === 'wins', store.league(lg).fixtures, teamId); return m ? { map: m, label: `Hunbasket játékosoldal – a ${kind === 'wins' ? 'győzelmekben' : 'vereségekben'} (${m['M.']} meccs) mért átlag`, head: `${kind === 'wins' ? 'Győzelmekben' : 'Vereségekben'}\n(${m['M.']} meccs)` } : null; }
+    if (kind === 'wins' || kind === 'losses') { const m = resultGamesMap(page, kind === 'wins', store.allFixtures(lg), teamId); return m ? { map: m, label: `Hunbasket játékosoldal – a ${kind === 'wins' ? 'győzelmekben' : 'vereségekben'} (${m['M.']} meccs) mért átlag`, head: `${kind === 'wins' ? 'Győzelmekben' : 'Vereségekben'}\n(${m['M.']} meccs)` } : null; }
     if (kind === 'range') { const rg = gamesRange(page, cfg.colFrom[k - 1], cfg.colTo[k - 1]), m = rg.total ? rangeGamesMap(page, rg.from, rg.to) : null; return m ? { map: m, label: `Hunbasket játékosoldal – a(z) ${rg.from}.–${rg.to}. meccs átlaga (lejátszás sorrendben)`, head: `${rg.from}.–${rg.to}.\nmeccs` } : null; }
     if (kind === 'pick' || kind === 'pickAll') return pickSeason(kind === 'pick' ? 'regular' : 'summary', k);
     return seasonMaps[kind] || null;
@@ -766,7 +768,7 @@ export function bindNextFive(store, lg, teamIds, skip = null) { // skip = the co
 // ───────────────────────── head to head ─────────────────────────
 /** The last meetings of the two clubs of a match (newest on top, up to 6): date, badges, score. The score is coloured from the point of view of
  *  the match's HOME team (green = it won that meeting, red = it lost); the panel is exactly as tall as the list. Nothing is invented. */
-const H2H_COMP_LABEL = { playoff: 'Playoff', cup: 'Magyar Kupa' };
+const H2H_COMP_LABEL = { playoff: 'Playoff', playout: 'Play-out', cup: 'Magyar Kupa' };
 /** A club's crest in a head-to-head row: the crest it had on the day of that game (CSATA Ludovika before the summer of 2025). */
 function h2hLogo(lg, id, date) {
   const key = logoKeyFor(lg, id, date), former = key !== `${lg}/${id}`;
@@ -784,7 +786,7 @@ export function bindH2H(store, lg, homeId, awayId, rows = H2H_PANEL.rows) {
     const own = g.homeId === homeId ? g.home : g.away, opp = g.homeId === homeId ? g.away : g.home;
     const comp = H2H_COMP_LABEL[g.comp] || ''; // regular season: no label (owner 2026-11-24)
     v[e[0]] = { text: g.date.replace(/-/g, '.') + '.', source: `${src}${g.season ? ' – ' + g.season : ''}`, ...(comp ? { geom: { y: y + pad + row * r + row / 2 + 0.3715 * 34 - H2H_COMP_LIFT } } : {}) };
-    v[`h${r}.comp`] = { text: comp ? `(${comp})` : '', source: `Hunbasket – a meccs oldala (${g.comp === 'playoff' ? '…_ply' : g.comp === 'cup' ? '…_cup' : 'alapszakasz'})` };
+    v[`h${r}.comp`] = { text: comp ? `(${comp})` : '', source: `Hunbasket – a meccs oldala (${g.comp === 'playoff' ? '…_ply' : g.comp === 'playout' ? '…_plo' : g.comp === 'cup' ? '…_cup' : 'alapszakasz'})` };
     v[e[1]] = h2hLogo(lg, g.homeId, g.date); v[e[2]] = h2hLogo(lg, g.awayId, g.date);
     v[e[3]] = { text: `${g.home}–${g.away}`, color: own > opp ? WIN : own < opp ? RED : WHITE_TXT, source: `${src} – ${own > opp ? 'a mérkőzés hazai csapatának győzelme' : own < opp ? 'a mérkőzés hazai csapatának veresége' : 'döntetlen'}` };
   }
