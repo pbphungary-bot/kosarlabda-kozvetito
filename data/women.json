@@ -646,10 +646,10 @@
       "round": "13.",
       "home": "BKG-PRIMA Szigetszentmiklós",
       "away": "ELTE BEAC Újbuda",
-      "result": "Előzetes",
+      "result": "67–99",
       "date": "2026. 12. 20.",
       "time": "19:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135623"
     },
     {
@@ -1103,5 +1103,6 @@
       "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135725"
     }
   ],
-  "updated_at": "2026-12-19T22:02:49.583257+00:00"
+  "extra": [],
+  "updated_at": "2026-12-20T20:43:28.255359+00:00"
 }
