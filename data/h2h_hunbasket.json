@@ -1,6 +1,6 @@
 {
   "source": "Hunbasket",
-  "updated_at": "2026-12-20T11:42:20.698552+00:00",
+  "updated_at": "2026-12-21T12:17:40.679800+00:00",
   "coverage": [
     {
       "league": "men",
@@ -251,7 +251,7 @@
       "league": "women",
       "season": "2627",
       "competition": "rs",
-      "count": 64,
+      "count": 65,
       "url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun"
     },
     {
@@ -494,6 +494,17 @@
     }
   ],
   "matches": [
+    {
+      "league": "women",
+      "season": "2026/2027",
+      "home": "BKG-PRIMA Szigetszentmiklós",
+      "away": "ELTE BEAC Újbuda",
+      "date": "2026-12-20",
+      "score": "67–99",
+      "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135623",
+      "competition": "rs",
+      "source": "Hunbasket"
+    },
     {
       "league": "men",
       "season": "2026/2027",
