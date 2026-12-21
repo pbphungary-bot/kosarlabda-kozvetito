@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun",
  "season": "x2627",
- "updated_at": "2026-12-21T13:49:33.405299+00:00",
+ "updated_at": "2026-12-21T21:52:16.951040+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134743": {
    "home": "Falco-Vulcano Energia KC Szombathely",
@@ -1024,8 +1024,12 @@
    "home": "Délút-SZTE-Szedeák",
    "away": "Kometa-KVGY Kaposvári KK",
    "venue": "Városi Sportcsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Nagy Viktor",
+    "Minár László Balázs",
+    "Szőts Dávid István"
+   ],
+   "controller": "Dr. Gincsai János Péter"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134931": {
    "home": "NKA Universitas Pécs",
@@ -1056,8 +1060,12 @@
    "home": "DEAC",
    "away": "Sopron KC",
    "venue": "Oláh Gábor utcai Sportcsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Földházi Tamás Péter",
+    "Csabai-Kaskötő Brigitta",
+    "Makrai Márton"
+   ],
+   "controller": "Gergely Csaba"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134939": {
    "home": "Falco-Vulcano Energia KC Szombathely",
@@ -1070,8 +1078,12 @@
    "home": "PHOENIX Fóti Tigrisek",
    "away": "Délút-SZTE-Szedeák",
    "venue": "PHOENIX Sportcsarnok Fót",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Praksch Péter Árpád",
+    "Csabai-Kaskötő Brigitta",
+    "Gombos Márk Bálint"
+   ],
+   "controller": "Balog György Attila"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134943": {
    "home": "NHSZ-Szolnoki Olajbányász",
@@ -1091,15 +1103,23 @@
    "home": "Atomerőmű SE",
    "away": "Egis Körmend",
    "venue": "ASE Sportcsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Földházi Tamás Péter",
+    "Makrai Márton",
+    "Lengyel Ádám József"
+   ],
+   "controller": "Dernei Gábor"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134949": {
    "home": "Endo Plus Service-Honvéd",
    "away": "DEAC",
    "venue": "Ludovika Aréna",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Goda László",
+    "Jankovics Viktor Zsolt",
+    "Rácz Zsolt Róbert"
+   ],
+   "controller": "Hartyáni Zsolt"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134951": {
    "home": "Sopron KC",

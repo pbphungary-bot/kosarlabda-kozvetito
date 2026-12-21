@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun",
  "season": "x2627",
- "updated_at": "2026-12-21T13:49:33.405299+00:00",
+ "updated_at": "2026-12-21T21:52:16.951040+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135471": {
    "home": "KSC Szekszárd",
@@ -745,8 +745,12 @@
    "home": "ELTE BEAC Újbuda",
    "away": "KSC Szekszárd",
    "venue": "Gabányi László Sportcsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Minár László Balázs",
+    "Jakab László Imre",
+    "Nepp László Oszkár"
+   ],
+   "controller": "Dr. Vigh Péter"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135637": {
    "home": "Csata TKK",
