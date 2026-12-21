@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-21T17:09:59.226652+00:00",
+  "checked_at": "2026-12-21T23:38:43.271695+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 3,
+      "added": 2,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -23,8 +23,8 @@
       "source": "Hunbasket",
       "status": "ok",
       "candidates": 12,
-      "added": 2,
-      "repaired": 9,
+      "added": 1,
+      "repaired": 11,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -47,8 +47,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 48,
-      "added": 0,
-      "repaired": 48,
+      "added": 2,
+      "repaired": 46,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 29,
+      "added": 0,
+      "repaired": 30,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -188,14 +188,14 @@
       "reason": "articles_available",
       "listing_pages_ok": 1,
       "listing_pages_failed": 0,
-      "candidates": 16,
-      "attempted": 16,
+      "candidates": 15,
+      "attempted": 15,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 16,
+      "added": 1,
+      "repaired": 14,
       "article_errors": 0,
       "listing_errors": [],
-      "usable_articles": 16,
+      "usable_articles": 15,
       "source_coverage": true
     },
     {
@@ -281,8 +281,8 @@
       "listing_pages_failed": 0,
       "candidates": 21,
       "attempted": 21,
-      "already_saved": 20,
-      "added": 1,
+      "already_saved": 21,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
@@ -297,8 +297,8 @@
       "listing_pages_failed": 0,
       "candidates": 13,
       "attempted": 13,
-      "already_saved": 9,
-      "added": 1,
+      "already_saved": 10,
+      "added": 0,
       "repaired": 3,
       "article_errors": 0,
       "listing_errors": [],
@@ -468,7 +468,6 @@
         "wp-json:HTTPError",
         "sitemap:HTTPError",
         "sitemap:HTTPError",
-        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -556,8 +555,8 @@
       "candidates": 30,
       "attempted": 30,
       "already_saved": 0,
-      "added": 4,
-      "repaired": 26,
+      "added": 1,
+      "repaired": 29,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -565,6 +564,59 @@
     }
   ],
   "articles": [
+    {
+      "source": "Nemzeti Sport",
+      "title": "Dubei Debóra: A női kosárlabda most kapta meg azt a médiafigyelmet, amit megérdemel",
+      "summary": "Dubei Debóra: A női kosárlabda most kapta meg azt a médiafigyelmet, amit megérdemel",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/dubei-debora-a-noi-kosarlabda-most-kapta-meg-azt-a-mediafigyelmet-amit-megerdemel/",
+      "published_at": "2026-12-21T20:49:58+01:00",
+      "summary_method": "headline_fallback",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "NHSZ-Szolnoki Olajbányász – Coretec Oostende",
+      "summary": "A belga csapat ellen zárja nemzetközi szereplését az Olajbányász.",
+      "url": "https://bball1.hu/nhsz-szolnoki-olajbanyasz-coretec-oostende/",
+      "published_at": "2026-12-21T19:52:47+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Szolnok"
+      ],
+      "league": "men"
+    },
+    {
+      "source": "Nemzeti Sport",
+      "title": "Kosárlabda Tony Parker és Lauren Jackson is bekerül a Hírességek Csarnokába",
+      "summary": "Kosárlabda Tony Parker és Lauren Jackson is bekerül a Hírességek Csarnokába",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/kosarlabda-tony-parker-es-lauren-jackson-is-bekerul-a-hiressegek-csarnokaba/",
+      "published_at": "2026-12-21T19:15:13+01:00",
+      "summary_method": "headline_fallback",
+      "teams": []
+    },
+    {
+      "source": "Klub: Sopron KC",
+      "title": "Példaértékű összefogás a hétvégi mérkőzésen",
+      "summary": "A szombati mérkőzés ismét bebizonyította, hogy milyen fantasztikus közösség áll a Sopron KC mögött!",
+      "url": "https://sopronkc.hu/peldaerteku-osszefogas-hetvegi-merkozesen/",
+      "published_at": "2026-12-21T18:38:27+00:00",
+      "summary_method": "source_description",
+      "publisher_club": "Sopron KC",
+      "league": "men",
+      "teams": [
+        "men|Sopron"
+      ]
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Január elején térhet vissza a teljes értékű edzésmunkához Alexander Madsen",
+      "summary": "A Szolnok beszámolót tett közzé a finn kosárlabdázó rehabilitációjáról.",
+      "url": "https://bball1.hu/januar-elejen-terhet-vissza-a-teljes-erteku-edzesmunkahoz-alexander-madsen/",
+      "published_at": "2026-12-21T18:31:33+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
     {
       "source": "BB1.hu",
       "title": "Salon Vilpas – Falco-Vulcano Energia KC Szombathely",
@@ -683,6 +735,16 @@
       "teams": [
         "women|BKG-PRIMA Szigetszentmiklós"
       ]
+    },
+    {
+      "source": "Hunbasket",
+      "title": "A KosárKaszt hatodik vendége: Dubei Debóra",
+      "summary": "Az hatodik adás vendége Dubei Debóra, a nemzeti csapattól idén nyáron visszavonuló 92-szeres női válogatott kosárlabdázó volt.",
+      "url": "https://hunbasket.hu/hir/77878/a-kosarkaszt-hatodik-vendege-dubei-debora/",
+      "published_at": "2026. 12. 21.",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
     },
     {
       "source": "Nemzeti Sport",
@@ -22558,6 +22620,19 @@
       "title": "A TFSE, ami összeköt – csapatunk az MKOSZ „A Hét csapata” sorozatában",
       "summary": "Női kosárlabdacsapatunkhoz látogatott a Magyar Kosárlabdázók Országos Szövetségének stábja: „A Hét csapata” videósorozat idei negyedik állomásán a TFSE került a középpontba.",
       "url": "https://tfse.hu/a-tfse-ami-osszekot-csapatunk-az-mkosz-a-het-csapata-sorozataban/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "TFSE",
+      "league": "women",
+      "teams": [
+        "women|TFSE"
+      ]
+    },
+    {
+      "source": "Klub: TFSE",
+      "title": "A TFSE kiemelt egyéni sportolóinak 2026-os sikerei",
+      "summary": "A TFSE sportolói 2026-ban egyéniben és csapatban egyaránt számos kiemelkedő hazai és nemzetközi sikert értek el, az Európa- és világbajnoki érmek mellett olimpiai szerepléssel és rangos egyéni elismerésekkel is öregbítve egyesületünk hírnevét.",
+      "url": "https://tfse.hu/a-tfse-kiemelt-egyeni-sportoloinak-2026-os-sikerei/",
       "published_at": null,
       "summary_method": "source_description",
       "publisher_club": "TFSE",
