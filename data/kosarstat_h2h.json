@@ -1,6 +1,6 @@
 {
   "source": "kosarstat",
-  "updated_at": "2026-12-16T03:32:55.012209+00:00",
+  "updated_at": "2026-12-22T15:49:41.192135+00:00",
   "team_ids": {
     "sopron": 163,
     "falco": 127,
@@ -245,11 +245,11 @@
         "falco",
         "szolnok"
       ],
-      "games": 122,
+      "games": 123,
       "first": "1992-10-10",
-      "last": "2026-05-27",
+      "last": "2026-12-19",
       "wins": {
-        "falco": 55,
+        "falco": 56,
         "szolnok": 67
       },
       "source_url": "https://kosarstat.hu/teams/team/opponent/?team=127"
@@ -301,11 +301,11 @@
         "alba",
         "nka"
       ],
-      "games": 6,
+      "games": 7,
       "first": "2023-11-11",
-      "last": "2026-04-11",
+      "last": "2026-12-19",
       "wins": {
-        "alba": 4,
+        "alba": 5,
         "nka": 2
       },
       "source_url": "https://kosarstat.hu/teams/team/opponent/?team=101"
@@ -399,11 +399,11 @@
         "atomeromu",
         "oroszlany"
       ],
-      "games": 22,
+      "games": 23,
       "first": "1989-09-21",
-      "last": "2026-02-14",
+      "last": "2026-12-19",
       "wins": {
-        "atomeromu": 13,
+        "atomeromu": 14,
         "oroszlany": 9
       },
       "source_url": "https://kosarstat.hu/teams/team/opponent/?team=102"
