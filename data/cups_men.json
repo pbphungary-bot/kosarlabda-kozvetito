@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T23:31:38.864Z",
+ "updated_at": "2026-12-22T21:25:29.125Z",
  "source": "FIBA / Basketball Champions League (hivatalos játéklista)",
  "games": [
   {
@@ -264,8 +264,11 @@
    "away": "Coretec Oostende",
    "homeId": "szolnok",
    "awayId": null,
-   "status": "scheduled",
-   "score": null,
+   "status": "finished",
+   "score": {
+    "home": 69,
+    "away": 105
+   },
    "venue": "Varosi Sportcsarnok",
    "round": "Regular Season 2"
   },
@@ -279,8 +282,11 @@
    "away": "Falco KC Szombathely",
    "homeId": null,
    "awayId": "falcokc",
-   "status": "scheduled",
-   "score": null,
+   "status": "finished",
+   "score": {
+    "home": 88,
+    "away": 75
+   },
    "venue": "Kupittaa Hall",
    "round": "Regular Season 1"
   }
