@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-22T04:22:10.997710+00:00",
+  "checked_at": "2026-12-22T11:46:43.916496+00:00",
   "sources": [
     {
       "source": "BB1.hu",
@@ -52,9 +52,9 @@
     {
       "source": "Nemzeti Sport",
       "status": "ok",
-      "candidates": 48,
-      "added": 0,
-      "repaired": 48,
+      "candidates": 47,
+      "added": 1,
+      "repaired": 46,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -87,8 +87,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 30,
+      "added": 2,
+      "repaired": 28,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -146,8 +146,8 @@
       "candidates": 40,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 30,
+      "added": 1,
+      "repaired": 29,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -203,26 +203,21 @@
     },
     {
       "source": "Klub: Sopron KC",
-      "status": "error",
-      "reason": "listing_unreachable",
-      "listing_pages_ok": 0,
-      "listing_pages_failed": 1,
+      "status": "empty",
+      "reason": "no_article_links",
+      "listing_pages_ok": 1,
+      "listing_pages_failed": 0,
       "candidates": 0,
       "attempted": 0,
       "already_saved": 0,
       "added": 0,
       "repaired": 0,
       "article_errors": 0,
-      "listing_errors": [
-        "https://sopronkc.hu/: URLError: <urlopen error _ssl.c:1001: The handshake operation timed out>"
-      ],
+      "listing_errors": [],
       "usable_articles": 0,
       "source_coverage": false,
       "fallback": [
-        "wp-json:URLError",
-        "sitemap:URLError",
-        "sitemap:URLError",
-        "sitemap:URLError",
+        "wp-json:JSONDecodeError",
         "sitemap:0"
       ]
     },
@@ -350,8 +345,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 10,
+      "added": 2,
+      "repaired": 8,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -486,6 +481,7 @@
         "sitemap:HTTPError",
         "sitemap:HTTPError",
         "sitemap:TimeoutError",
+        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -511,8 +507,8 @@
       "listing_pages_failed": 0,
       "candidates": 24,
       "attempted": 24,
-      "already_saved": 24,
-      "added": 0,
+      "already_saved": 23,
+      "added": 1,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
@@ -582,6 +578,18 @@
     }
   ],
   "articles": [
+    {
+      "source": "Nemzeti Sport",
+      "title": "Kosárlabda BL: a Falco utolsó esélye Turkuban",
+      "summary": "Kosárlabda BL: a Falco utolsó esélye Turkuban",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/kosarlabda-bl-a-falco-utolso-eselye-turkuban/",
+      "published_at": "2026-12-22T09:27:13+01:00",
+      "summary_method": "headline_fallback",
+      "teams": [
+        "men|Falco KC"
+      ],
+      "league": "men"
+    },
     {
       "source": "Nemzeti Sport",
       "title": "Dubei Debóra: A női kosárlabda most kapta meg azt a médiafigyelmet, amit megérdemel",
@@ -13896,6 +13904,19 @@
     },
     {
       "source": "Klub: ETO Basket",
+      "title": "Pusztai Petra nem csak a kosárlabdapályán szeret játszani",
+      "summary": "A nyáron teljesen átalakult klubunk, a játékoskeretben is komoly változások voltak.",
+      "url": "https://etobasket.hu/hu/hirek/pusztai-petra-nem-csak-a-kosarlabdapalyan-szeret-jatszani/",
+      "published_at": "2026.09.24. 18:00",
+      "summary_method": "article_body",
+      "publisher_club": "ETO Basket",
+      "league": "women",
+      "teams": [
+        "women|SERCO UNI Győr"
+      ]
+    },
+    {
+      "source": "Klub: ETO Basket",
       "title": "Október legjobbjai: Dúl Panka és Tóth Kíra Boglárka",
       "summary": "Dúl Panka lett október hónap legjobbja a felnőtteknél.",
       "url": "https://etobasket.hu/hu/hirek/oktober-legjobbjai-dul-panka-es-toth-kira-boglarka/",
@@ -18532,6 +18553,19 @@
     },
     {
       "source": "Klub: Falco KC Szombathely",
+      "title": "TUDJUK, MI A TÉT…",
+      "summary": "TUDJUK, MI A TÉT…",
+      "url": "https://falcokc.com/tudjuk-mi-a-tet/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
       "title": "TUDJUK, MI A TÉT! – MINDENT MEGTESZÜNK A GYŐZELEMÉRT!",
       "summary": "TUDJUK, MI A TÉT! – MINDENT MEGTESZÜNK A GYŐZELEMÉRT!",
       "url": "https://falcokc.com/tudjuk-mi-a-tet-mindent-megteszunk-a-gyozelemert/",
@@ -20070,6 +20104,19 @@
     },
     {
       "source": "Klub: Egis Körmend",
+      "title": "Következik az év utolsó mérkőzése, az Alba Fehérvár érkezik Körmendre.",
+      "summary": "Egis Körmend - A háromszoros magyar bajnok, hétszeres kupagyőztes férfi kosárlabda csapat hivatalos oldala.",
+      "url": "https://www.egiskormend.hu/Hirek/Kovetkezik_az_ev_utolso_merkozese_az_Alba_Fehervar_erkezik_Kormendre.html",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "Egis Körmend",
+      "league": "men",
+      "teams": [
+        "men|Körmend"
+      ]
+    },
+    {
+      "source": "Klub: Egis Körmend",
       "title": "Következik az első vasi klasszikus!",
       "summary": "Egis Körmend - A háromszoros magyar bajnok, hétszeres kupagyőztes férfi kosárlabda csapat hivatalos oldala.",
       "url": "https://www.egiskormend.hu/Hirek/Kovetkezik_az_elso_vasi_klasszikus.html",
@@ -21111,6 +21158,19 @@
       ]
     },
     {
+      "source": "Klub: VBW CEKK Cegléd",
+      "title": "Győzelemmel zártuk 2026-ot",
+      "summary": "VBW CEKK Cegléd–TFSE 65–52 (13–12, 23–7, 14–11, 15–22) Cegléd, 295 néző.",
+      "url": "https://www.cekk.hu/new/index.php/hirek/item/404-gyozelemmel-zartuk-2026-ot/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "VBW CEKK Cegléd",
+      "league": "women",
+      "teams": [
+        "women|VBW CEKK Cegléd"
+      ]
+    },
+    {
       "source": "Klub: DEAC",
       "title": "Győzelemmel tért vissza Berényi Sándor",
       "summary": "Tizenkilenc pontos győzelmet aratott a DEAC kosárlabdacspata az NB I.",
@@ -21662,6 +21722,19 @@
       "league": "women",
       "teams": [
         "women|TFSE"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "Este eldőlnek a párok a Magyar Kupa negyeddöntőjében!",
+      "summary": "Este eldőlnek a párok a Magyar Kupa negyeddöntőjében!",
+      "url": "https://falcokc.com/este-eldolnek-a-parok-a-magyar-kupa-negyeddontojeben/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
       ]
     },
     {
@@ -22887,6 +22960,19 @@
       "title": "25 percig pariban voltunk",
       "summary": "Csata TKK–VBW CEKK Cegléd 89–64 (24–22, 18–18, 21–12, 26–12) E.ON Sportcsarnok, 150 néző.",
       "url": "https://www.cekk.hu/new/index.php/hirek/item/398-25-percig-pariban-voltunk/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "VBW CEKK Cegléd",
+      "league": "women",
+      "teams": [
+        "women|VBW CEKK Cegléd"
+      ]
+    },
+    {
+      "source": "Klub: VBW CEKK Cegléd",
+      "title": "2026 utolsó bajnokija következik",
+      "summary": "Szombaton újra hazai pályán játszanak a lányok, ezúttal a TFSE csapatát fogadjuk 18 órakor.",
+      "url": "https://www.cekk.hu/new/index.php/hirek/item/403-2026-utolso-bajnokija-kovetkezik/",
       "published_at": null,
       "summary_method": "source_description",
       "publisher_club": "VBW CEKK Cegléd",
