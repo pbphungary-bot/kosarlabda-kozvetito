@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-22T18:19:26.640019+00:00",
+  "checked_at": "2026-12-22T23:09:19.831723+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 5,
+      "added": 3,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -14,7 +14,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 34,
-      "added": 8,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -47,8 +47,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 47,
-      "added": 1,
-      "repaired": 46,
+      "added": 2,
+      "repaired": 45,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 29,
+      "added": 2,
+      "repaired": 28,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -142,8 +142,8 @@
       "listing_pages_failed": 0,
       "candidates": 11,
       "attempted": 11,
-      "already_saved": 9,
-      "added": 2,
+      "already_saved": 11,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
@@ -367,8 +367,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 10,
+      "added": 1,
+      "repaired": 9,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -550,22 +550,87 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "ok",
-      "reason": "articles_available",
+      "status": "partial",
+      "reason": "partial_extraction_or_listing_failure",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
       "candidates": 30,
       "attempted": 30,
       "already_saved": 0,
       "added": 0,
-      "repaired": 30,
-      "article_errors": 0,
-      "listing_errors": [],
-      "usable_articles": 30,
+      "repaired": 29,
+      "article_errors": 1,
+      "listing_errors": [
+        "article https://tfse.hu/a-cimvedo-ellen-jatsszuk-az-ev-utolso-hazai-bajnokijat/: TimeoutError: The read operation timed out"
+      ],
+      "usable_articles": 29,
       "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "Nemzeti Sport",
+      "title": "Búcsúzott a magyar bajnok a férfi kosárlabda BL-től",
+      "summary": "Búcsúzott a magyar bajnok a férfi kosárlabda BL-től",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/bucsuzott-a-magyar-bajnok-a-ferfi-kosarlabda-bl-tol/",
+      "published_at": "2026-12-22T22:12:15+01:00",
+      "summary_method": "headline_fallback",
+      "teams": [],
+      "league": "men"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Kikapott Finnországban, ezzel kiesett a Falco a BL-ből",
+      "summary": "Rosszul kezdett a magyar bajnok, s bár 16 pontos hátrányból felállt, a Vilpas szinte végig vezetett.",
+      "url": "https://bball1.hu/kikapott-finnorszagban-ezzel-kiesett-a-falco-a-bl-bol/",
+      "published_at": "2026-12-22T21:20:54+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Falco KC"
+      ],
+      "league": "men"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Magyar Kupa: A tavalyi döntő már a negyeddöntőben megismétlődik",
+      "summary": "A Szeged a Honvédot, a Paks a Sopront, az Alba a Kaposvárt fogadja.",
+      "url": "https://bball1.hu/magyar-kupa-a-tavalyi-donto-mar-a-negyeddontoben-megismetlodik/",
+      "published_at": "2026-12-22T20:29:34+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "Nemzeti Sport",
+      "title": "Férfi kosár Ek: szolnoki búcsú nagy zakóval",
+      "summary": "Férfi kosár Ek: szolnoki búcsú nagy zakóval",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/ferfi-kosar-ek-szolnoki-bucsu-nagy-zakoval/",
+      "published_at": "2026-12-22T20:10:32+01:00",
+      "summary_method": "headline_fallback",
+      "teams": [],
+      "league": "men"
+    },
+    {
+      "source": "Klub: Délút-SZTE-Szedeák",
+      "title": "MK-negyeddöntő: itthon a Honvéd ellen",
+      "summary": "Ma este az M4Sport Kosárlabda magazin című műsorában kisorsolták a Magyar Kupa negyeddöntőjének párosítását.",
+      "url": "https://szedeak.com/mk-negyeddonto-itthon-a-honved-ellen/",
+      "published_at": "2026-12-22T19:56:09+00:00",
+      "summary_method": "source_description",
+      "publisher_club": "Délút-SZTE-Szedeák",
+      "league": "men",
+      "teams": [
+        "men|Szedeák"
+      ]
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Jött a papírforma, vereséggel búcsúzott a Szolnok a nemzetközi porondtól",
+      "summary": "FIBA Europe Cup, csoportkör, 10. forduló Szolnok, Városi Sportcsarnok Nikólaosz Ciópanosz (görög), Lauri Jäämaa (finn), Timo Axmann (osztrák)",
+      "url": "https://bball1.hu/jott-a-papirforma-vereseggel-bucsuzott-a-szolnok-a-nemzetkozi-porondtol/",
+      "published_at": "2026-12-22T19:45:49+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
     {
       "source": "BB1.hu",
       "title": "Egis Körmend – Alba Fehérvár",
@@ -18478,6 +18543,19 @@
       ]
     },
     {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "Vereség és búcsú a Bajnokok Ligájától: Salon Vilpas – Falco 88-75",
+      "summary": "Vereség és búcsú a Bajnokok Ligájától: Salon Vilpas – Falco 88-75",
+      "url": "https://falcokc.com/vereseg-es-bucsu-a-bajnokok-ligajatol-salon-vilpas-falco-88-75/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
+      ]
+    },
+    {
       "source": "Hunbasket",
       "title": "Vb-selejtező: Fájó vereséget szenvedett a magyar válogatott Stockholmban",
       "summary": "Vb-selejtező: Fájó vereséget szenvedett a magyar válogatott Stockholmban",
@@ -19087,6 +19165,16 @@
       "teams": [
         "men|Falco KC"
       ]
+    },
+    {
+      "source": "Hunbasket",
+      "title": "Sorsoltak a Tippmix Zsíros Tibor Férfi Magyar Kupában",
+      "summary": "Sorsoltak a Tippmix Zsíros Tibor Férfi Magyar Kupában",
+      "url": "https://hunbasket.hu/hir/77879/sorsoltak-a-tippmix-zsiros-tibor-ferfi-magyar-kupaban/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "teams": [],
+      "league": "men"
     },
     {
       "source": "Hunbasket",
@@ -22908,6 +22996,19 @@
       "league": "women",
       "teams": [
         "women|TFSE"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "A Szolnokkal találkozunk a Magyar Kupa negyeddöntőjében!",
+      "summary": "A Szolnokkal találkozunk a Magyar Kupa negyeddöntőjében!",
+      "url": "https://falcokc.com/a-szolnokkal-talalkozunk-a-magyar-kupa-negyeddontojeben/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
       ]
     },
     {
