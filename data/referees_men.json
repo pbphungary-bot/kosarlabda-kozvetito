@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun",
  "season": "x2627",
- "updated_at": "2026-12-21T21:52:16.951040+00:00",
+ "updated_at": "2026-12-22T17:17:16.292475+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134743": {
    "home": "Falco-Vulcano Energia KC Szombathely",
@@ -1017,8 +1017,12 @@
    "home": "OSE Lions",
    "away": "NHSZ-Szolnoki Olajbányász",
    "venue": "Krajnyik „Akác” András Sportcsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Kapitány Gellért",
+    "Kovács Nimród János",
+    "Téczely Roland Balázs"
+   ],
+   "controller": "Farkas Gábor"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134929": {
    "home": "Délút-SZTE-Szedeák",
