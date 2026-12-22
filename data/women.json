@@ -1103,6 +1103,51 @@
       "url": "https://hunbasket.hu/merkozes/x2627/whun/whun_135725"
     }
   ],
-  "extra": [],
-  "updated_at": "2026-12-20T20:43:28.255359+00:00"
+  "extra": [
+    {
+      "round": "1.",
+      "home": "Csata TKK",
+      "away": "NKA Universitas Pécs",
+      "result": "Előzetes",
+      "date": "2027. 01. 16.",
+      "time": "17:00",
+      "status": "scheduled",
+      "url": "https://hunbasket.hu/merkozesbeharangozo/x2627/whun_cup/whun_cup_76",
+      "phase": "cup"
+    },
+    {
+      "round": "1.",
+      "home": "ETO Basket",
+      "away": "VBW CEKK Cegléd",
+      "result": "Előzetes",
+      "date": "2027. 01. 16.",
+      "time": "17:00",
+      "status": "scheduled",
+      "url": "https://hunbasket.hu/merkozesbeharangozo/x2627/whun_cup/whun_cup_77",
+      "phase": "cup"
+    },
+    {
+      "round": "1.",
+      "home": "Sopron Basket",
+      "away": "ELTE BEAC Újbuda",
+      "result": "Előzetes",
+      "date": "2027. 01. 17.",
+      "time": "18:00",
+      "status": "scheduled",
+      "url": "https://hunbasket.hu/merkozesbeharangozo/x2627/whun_cup/whun_cup_78",
+      "phase": "cup"
+    },
+    {
+      "round": "1.",
+      "home": "DVTK HUNTHERM",
+      "away": "KSC Szekszárd",
+      "result": "Előzetes",
+      "date": "2027. 01. 19.",
+      "time": "18:00",
+      "status": "scheduled",
+      "url": "https://hunbasket.hu/merkozesbeharangozo/x2627/whun_cup/whun_cup_79",
+      "phase": "cup"
+    }
+  ],
+  "updated_at": "2026-12-22T10:02:03.068042+00:00"
 }
