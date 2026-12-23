@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-22T23:09:19.831723+00:00",
+  "checked_at": "2026-12-23T03:19:33.945560+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 3,
+      "added": 0,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -13,8 +13,8 @@
     {
       "source": "WBasket.hu",
       "status": "ok",
-      "candidates": 34,
-      "added": 0,
+      "candidates": 33,
+      "added": 1,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -23,8 +23,8 @@
       "source": "Hunbasket",
       "status": "ok",
       "candidates": 12,
-      "added": 1,
-      "repaired": 10,
+      "added": 0,
+      "repaired": 11,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -47,8 +47,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 47,
-      "added": 2,
-      "repaired": 45,
+      "added": 0,
+      "repaired": 47,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 2,
-      "repaired": 28,
+      "added": 0,
+      "repaired": 30,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -367,8 +367,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 9,
+      "added": 0,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -469,7 +469,6 @@
         "sitemap:HTTPError",
         "sitemap:HTTPError",
         "sitemap:TimeoutError",
-        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -550,24 +549,42 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "partial",
-      "reason": "partial_extraction_or_listing_failure",
-      "listing_pages_ok": 2,
-      "listing_pages_failed": 0,
+      "status": "error",
+      "reason": "listing_unreachable",
+      "listing_pages_ok": 0,
+      "listing_pages_failed": 2,
       "candidates": 30,
       "attempted": 30,
       "already_saved": 0,
       "added": 0,
-      "repaired": 29,
-      "article_errors": 1,
+      "repaired": 28,
+      "article_errors": 2,
       "listing_errors": [
-        "article https://tfse.hu/a-cimvedo-ellen-jatsszuk-az-ev-utolso-hazai-bajnokijat/: TimeoutError: The read operation timed out"
+        "https://tfse.hu/szakosztaly/kosarlabda/: TimeoutError: The read operation timed out",
+        "https://tfse.hu/szakosztaly/kosarlabda-nb1-noi/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/labdarugas-kivalo-hajraval-oszi-bajnokkent-zartak-a-szezon-elso-felet-cero-balint-fiai/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/a-vasas-ellen-nem-sikerult-szombaton-jon-az-ute/: TimeoutError: The read operation timed out"
       ],
-      "usable_articles": 29,
-      "source_coverage": true
+      "usable_articles": 28,
+      "source_coverage": true,
+      "fallback": [
+        "wp-json:30"
+      ]
     }
   ],
   "articles": [
+    {
+      "source": "WBasket.hu",
+      "title": "Január végén nyílt napokkal várja az érdeklődőket a Soproni Darazsak Sportakadémia",
+      "summary": "2027. január 29-30. között nyílt napokkal várja az érdeklődőket a Soproni Darazsak Sportakadémia.",
+      "url": "https://wbasket.hu/januar-vegen-nyilt-napokkal-varja-az-erdeklodoket-a-soproni-darazsak-sportakademia/",
+      "published_at": "2026.12.23. 00:45",
+      "summary_method": "article_body",
+      "teams": [
+        "women|Sopron Basket"
+      ],
+      "league": "women"
+    },
     {
       "source": "Nemzeti Sport",
       "title": "Búcsúzott a magyar bajnok a férfi kosárlabda BL-től",
