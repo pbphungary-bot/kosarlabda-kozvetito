@@ -916,10 +916,10 @@
       "round": "14.",
       "home": "Egis Körmend",
       "away": "Alba Fehérvár",
-      "result": "Előzetes",
+      "result": "0–0",
       "date": "2026. 12. 23.",
       "time": "18:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134935"
     },
     {
@@ -1823,5 +1823,6 @@
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_135095"
     }
   ],
-  "updated_at": "2026-12-19T22:02:49.582285+00:00"
+  "extra": [],
+  "updated_at": "2026-12-23T16:59:10.294387+00:00"
 }
