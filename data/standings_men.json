@@ -1,8 +1,8 @@
 {
   "competition": "Férfi NB I/A",
   "source": "https://hunbasket.hu/tabella/ferfi",
-  "updated_at": "2026-12-19T20:29:28.445849+00:00",
-  "checked_at": "2026-12-23T16:28:20.713644+00:00",
+  "updated_at": "2026-12-23T21:28:44.977899+00:00",
+  "checked_at": "2026-12-23T21:28:44.977899+00:00",
   "standings": [
     {
       "rank": 1,
@@ -26,16 +26,6 @@
     },
     {
       "rank": 3,
-      "name": "Alba Fehérvár",
-      "played": 13,
-      "points": 21,
-      "wins": 8,
-      "losses": 5,
-      "scored": 1181,
-      "conceded": 1109
-    },
-    {
-      "rank": 4,
       "name": "Kometa-KVGY Kaposvári KK",
       "played": 13,
       "points": 21,
@@ -45,7 +35,7 @@
       "conceded": 1241
     },
     {
-      "rank": 5,
+      "rank": 4,
       "name": "NHSZ-Szolnoki Olajbányász",
       "played": 13,
       "points": 21,
@@ -53,6 +43,16 @@
       "losses": 5,
       "scored": 1115,
       "conceded": 1102
+    },
+    {
+      "rank": 5,
+      "name": "Alba Fehérvár",
+      "played": 14,
+      "points": 22,
+      "wins": 8,
+      "losses": 6,
+      "scored": 1268,
+      "conceded": 1201
     },
     {
       "rank": 6,
@@ -97,12 +97,12 @@
     {
       "rank": 10,
       "name": "Egis Körmend",
-      "played": 13,
-      "points": 18,
-      "wins": 5,
+      "played": 14,
+      "points": 20,
+      "wins": 6,
       "losses": 8,
-      "scored": 1152,
-      "conceded": 1227
+      "scored": 1244,
+      "conceded": 1314
     },
     {
       "rank": 11,
