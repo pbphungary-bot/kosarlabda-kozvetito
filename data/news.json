@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-23T03:19:33.945560+00:00",
+  "checked_at": "2026-12-23T10:05:00.162496+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 0,
+      "added": 1,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -13,7 +13,7 @@
     {
       "source": "WBasket.hu",
       "status": "ok",
-      "candidates": 33,
+      "candidates": 32,
       "added": 1,
       "repaired": 0,
       "article_errors": 0,
@@ -23,8 +23,8 @@
       "source": "Hunbasket",
       "status": "ok",
       "candidates": 12,
-      "added": 0,
-      "repaired": 11,
+      "added": 1,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -47,8 +47,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 47,
-      "added": 0,
-      "repaired": 47,
+      "added": 1,
+      "repaired": 46,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 30,
+      "added": 2,
+      "repaired": 28,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -142,8 +142,8 @@
       "listing_pages_failed": 0,
       "candidates": 11,
       "attempted": 11,
-      "already_saved": 11,
-      "added": 0,
+      "already_saved": 10,
+      "added": 1,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
@@ -549,30 +549,53 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "error",
-      "reason": "listing_unreachable",
-      "listing_pages_ok": 0,
-      "listing_pages_failed": 2,
+      "status": "partial",
+      "reason": "partial_extraction_or_listing_failure",
+      "listing_pages_ok": 2,
+      "listing_pages_failed": 0,
       "candidates": 30,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 28,
+      "added": 1,
+      "repaired": 27,
       "article_errors": 2,
       "listing_errors": [
-        "https://tfse.hu/szakosztaly/kosarlabda/: TimeoutError: The read operation timed out",
-        "https://tfse.hu/szakosztaly/kosarlabda-nb1-noi/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/labdarugas-kivalo-hajraval-oszi-bajnokkent-zartak-a-szezon-elso-felet-cero-balint-fiai/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/a-vasas-ellen-nem-sikerult-szombaton-jon-az-ute/: TimeoutError: The read operation timed out"
+        "article https://tfse.hu/ismerjetek-meg-a-tfse-oregfiukat/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/egy-ponttal-maradtunk-alul-a-budapesti-bikak-ellen/: TimeoutError: The read operation timed out"
       ],
       "usable_articles": 28,
-      "source_coverage": true,
-      "fallback": [
-        "wp-json:30"
-      ]
+      "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "BB1.hu",
+      "title": "Milos Konakov: Nem tudok rosszat mondani a játékosokra, nem mondhatom, hogy nem akartak a pályán",
+      "summary": "Milos Konakov : Azt gondolom a mérkőzés folyamán a legfőbb problémát az egy az egy elleni védekezésünk okozta.",
+      "url": "https://bball1.hu/milos-konakov-nem-tudok-rosszat-mondani-a-jatekosokra-nem-mondhatom-hogy-nem-akartak-a-palyan/",
+      "published_at": "2026-12-23T08:27:27+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "Nemzeti Sport",
+      "title": "Djokics Zseljko: Fiatalnak érzem magam",
+      "summary": "Djokics Zseljko: Fiatalnak érzem magam",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/djokics-zseljko-fiatalnak-erzem-magam/",
+      "published_at": "2026-12-23T08:04:26+01:00",
+      "summary_method": "headline_fallback",
+      "teams": []
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Extra második félidővel nyertek Takács-Kiss Virágék",
+      "summary": "Kedden este teljes fordulót rendeztek a spanyol élvonalban.",
+      "url": "https://wbasket.hu/extra-masodik-felidovel-nyertek-takacs-kiss-viragek/",
+      "published_at": "2026.12.23. 07:16",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
     {
       "source": "WBasket.hu",
       "title": "Január végén nyílt napokkal várja az érdeklődőket a Soproni Darazsak Sportakadémia",
@@ -584,6 +607,19 @@
         "women|Sopron Basket"
       ],
       "league": "women"
+    },
+    {
+      "source": "Klub: NHSZ-Szolnoki Olajbányász",
+      "title": "Nem tudtuk lelassítani a kiválóan dobó Oostendét",
+      "summary": "A 3-6-os mérleggel a tabella 5. helyén álló NHSZ-Szolnoki Olajbányász a listavezető, 7-2-es mutatóval bíró Coretec Oostende gárdáját látta vendégül a FIBA Europe Cup tizedik, utolsó csoportmérkőzésén.",
+      "url": "https://olajofficial.hu/2026/12/23/nem-tudtuk-lelassitani-a-kivaloan-dobo-oostendet/",
+      "published_at": "2026.12.23.",
+      "summary_method": "article_body",
+      "publisher_club": "NHSZ-Szolnoki Olajbányász",
+      "league": "men",
+      "teams": [
+        "men|Szolnok"
+      ]
     },
     {
       "source": "Nemzeti Sport",
@@ -20950,6 +20986,19 @@
     },
     {
       "source": "Klub: TFSE",
+      "title": "Interjú Céró Bálinttal, őszi bajnok labdarúgóink vezetőedzőjével",
+      "summary": "Nagyinterjút készítettünk a TFSE-TENT TEAM vezetőedzőjével, Céró Bálinttal, aki a srácokat egészen az őszi bajnoki címig repítette a BLSZ I-ben!",
+      "url": "https://tfse.hu/interju-cero-balinttal-oszi-bajnok-labdarugoink-vezetoedzojevel/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "TFSE",
+      "league": "women",
+      "teams": [
+        "women|TFSE"
+      ]
+    },
+    {
+      "source": "Klub: TFSE",
       "title": "Interjú Csépe Pannával, az év női maratoni kajakosával",
       "summary": "A TFSE színeiben első felnőtt szezonjában máris világbajnoki ezüsttel, három Eb-ezüsttel, országos bajnoki címekkel és a Descenso del Sellán szerzett bronzéremmel berobbant Csépe Panna, akit a Magyar Kajak-Kenu Szövetség „Az év női maratoni kajakosa” díjjal tüntetett ki.",
       "url": "https://tfse.hu/interju-csepe-pannaval-az-ev-noi-maratoni-kajakosaval/",
@@ -20959,6 +21008,19 @@
       "league": "women",
       "teams": [
         "women|TFSE"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "Indul a jegyértékesítés a fóti mérkőzésünkre!",
+      "summary": "Indul a jegyértékesítés a fóti mérkőzésünkre!",
+      "url": "https://falcokc.com/indul-a-jegyertekesites-a-foti-merkozesunkre/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
       ]
     },
     {
@@ -22852,6 +22914,19 @@
     },
     {
       "source": "Klub: Falco KC Szombathely",
+      "title": "A játékosam nagyot küzdöttek, de sok hibát vétettünk, ami nem fért bele…",
+      "summary": "A játékosam nagyot küzdöttek, de sok hibát vétettünk, ami nem fért bele…",
+      "url": "https://falcokc.com/a-jatekosam-nagyot-kuzdottek-de-sok-hibat-vetettunk-ami-nem-fert-bele/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
       "title": "A holnapi rangadón Szombathely hétköznapjainak hősei is részt vesznek!",
       "summary": "A holnapi rangadón Szombathely hétköznapjainak hősei is részt vesznek!",
       "url": "https://falcokc.com/a-holnapi-rangadon-szombathely-hetkoznapjainak-hosei-is-reszt-vesznek/",
@@ -23149,6 +23224,18 @@
       "teams": [
         "women|TFSE"
       ]
+    },
+    {
+      "source": "Hunbasket",
+      "title": "A Falco és a Szolnok is búcsúzott a nemzetközi porondtól",
+      "summary": "A Falco és a Szolnok is búcsúzott a nemzetközi porondtól",
+      "url": "https://hunbasket.hu/hir/77882/a-falco-es-a-szolnok-is-bucsuzott-a-nemzetkozi-porondtol/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "teams": [
+        "men|Falco KC"
+      ],
+      "league": "men"
     },
     {
       "source": "Hunbasket",
