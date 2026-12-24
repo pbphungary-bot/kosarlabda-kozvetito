@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-23T21:58:56.835863+00:00",
+  "checked_at": "2026-12-24T02:16:43.658635+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 1,
+      "added": 0,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -14,7 +14,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 0,
+      "added": 4,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -23,8 +23,8 @@
       "source": "Hunbasket",
       "status": "ok",
       "candidates": 12,
-      "added": 1,
-      "repaired": 10,
+      "added": 0,
+      "repaired": 11,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -47,8 +47,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 48,
-      "added": 1,
-      "repaired": 47,
+      "added": 0,
+      "repaired": 48,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -127,8 +127,8 @@
       "candidates": 40,
       "attempted": 30,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 29,
+      "added": 0,
+      "repaired": 30,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -297,8 +297,8 @@
       "listing_pages_failed": 0,
       "candidates": 13,
       "attempted": 13,
-      "already_saved": 10,
-      "added": 0,
+      "already_saved": 8,
+      "added": 2,
       "repaired": 3,
       "article_errors": 0,
       "listing_errors": [],
@@ -468,8 +468,6 @@
         "wp-json:HTTPError",
         "sitemap:HTTPError",
         "sitemap:HTTPError",
-        "sitemap:TimeoutError",
-        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -550,25 +548,93 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "partial",
-      "reason": "partial_extraction_or_listing_failure",
-      "listing_pages_ok": 1,
-      "listing_pages_failed": 1,
-      "candidates": 22,
-      "attempted": 22,
+      "status": "ok",
+      "reason": "articles_available",
+      "listing_pages_ok": 2,
+      "listing_pages_failed": 0,
+      "candidates": 30,
+      "attempted": 30,
       "already_saved": 0,
       "added": 0,
-      "repaired": 21,
-      "article_errors": 1,
-      "listing_errors": [
-        "https://tfse.hu/szakosztaly/kosarlabda-nb1-noi/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/a-tfse-kiemelt-egyeni-sportoloinak-2026-os-sikerei/: TimeoutError: The read operation timed out"
-      ],
-      "usable_articles": 21,
+      "repaired": 30,
+      "article_errors": 0,
+      "listing_errors": [],
+      "usable_articles": 30,
       "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "WBasket.hu",
+      "title": "Yvonne Turnerék a 2., Mérész Beatrixék a 11. helyről várják a folytatást a lengyel élvonalban",
+      "summary": "December 22-én rendezték az utolsó karácsonyi szünet előtti fordulót a lengyel élvonalban.",
+      "url": "https://wbasket.hu/yvonne-turnerek-a-2-meresz-beatrixek-a-11-helyrol-varjak-a-folytatast-a-lengyel-elvonalban/",
+      "published_at": "2026.12.24. 02:52",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Közösségi programokkal telt az adventi időszak a Soproni Darazsak Sportakadémián",
+      "summary": "A Soproni Darazsak Sportakadémián hagyomány, hogy a sportszakmai képzés és a növendékek tanulmányi előmenetelének támogatása mellett a közösségiépítésre is fontos hangsúlyt fektetnek.",
+      "url": "https://wbasket.hu/kozossegi-programokkal-telt-az-adventi-idoszak-a-soproni-darazsak-sportakademian/",
+      "published_at": "2026.12.24. 01:48",
+      "summary_method": "article_body",
+      "teams": [
+        "women|Sopron Basket"
+      ],
+      "league": "women"
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Juhász Dorka az év legjobbjai között a FIBA-nál",
+      "summary": "A Nemzetközi Kosárlabda Szövetség (FIBA) szavazást indított arról, ki volt 2026 legjobb kosárlabdázója a világon.",
+      "url": "https://wbasket.hu/juhasz-dorka-az-ev-legjobbjai-kozott-a-fiba-nal/",
+      "published_at": "2026.12.24. 01:30",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Ők eddig a legjobbak a bajnokságban a statisztikák alapján",
+      "summary": "Fotók: Kisfaludi István / VBW CEKK Cegléd és Szörényi Laura / Csata TKK",
+      "url": "https://wbasket.hu/ok-eddig-a-legjobbak-a-bajnoksagban-a-statisztikak-alapjan/",
+      "published_at": "2026.12.24. 01:05",
+      "summary_method": "article_body",
+      "teams": [
+        "women|Csata TTK",
+        "women|VBW CEKK Cegléd"
+      ],
+      "league": "women"
+    },
+    {
+      "source": "Klub: Vasas Akadémia",
+      "title": "Becsülettel küzdöttek az év végén, jöhet a jól megérdemelt pihenő",
+      "summary": "A rendkívül sűrű menetrend kivette az erőt a lányokból, így az évzárón most csak egy negyedre futotta a lendületből.",
+      "url": "https://vasasbasket.hu/index.php/becsulettel-kuzdottek-az-ev-vegen-johet-a-jol-megerdemelt-piheno/",
+      "published_at": "2026-12-23T22:48:40+00:00",
+      "summary_method": "article_body",
+      "publisher_club": "Vasas Akadémia",
+      "league": "women",
+      "teams": [
+        "women|Vasas Akadémia"
+      ]
+    },
+    {
+      "source": "Klub: Vasas Akadémia",
+      "title": "Hajszálon múlt a győzelem",
+      "summary": "Izgalmas végjátékot hozó, mindössze kétpontos vereséggel zárult a Kölökös Lányok elleni összecsapás, majd egy hullámzó mérkőzésen a Csepel Basket/A is jobbnak bizonyult a Vasas Bolhák U12-es csapatánál.",
+      "url": "https://vasasbasket.hu/index.php/hajszalon-mult-a-gyozelem-2/",
+      "published_at": "2026-12-23T22:34:34+00:00",
+      "summary_method": "article_body",
+      "publisher_club": "Vasas Akadémia",
+      "league": "women",
+      "teams": [
+        "women|Vasas Akadémia"
+      ]
+    },
     {
       "source": "Nemzeti Sport",
       "title": "Férfi korsár NB I: hiába Vojvoda 30 pontja, legyőzte a Fehérvárt a Körmend",
