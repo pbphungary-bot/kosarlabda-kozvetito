@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-24T16:11:31.021399+00:00",
+  "checked_at": "2026-12-24T21:19:35.271693+00:00",
   "sources": [
     {
       "source": "BB1.hu",
@@ -39,7 +39,7 @@
         "https://kezdo5.hu/magyar-ferfi: HTTP Error 403: Forbidden",
         "https://kezdo5.hu/noi: HTTP Error 403: Forbidden",
         "https://kezdo5.hu/magyar-ferfi/hirek: HTTP Error 403: Forbidden",
-        "https://kezdo5.hu/noi/hirek: HTTP Error 403: Forbidden",
+        "https://kezdo5.hu/noi/hirek: The read operation timed out",
         "https://kezdo5.hu/europa: HTTP Error 403: Forbidden"
       ]
     },
@@ -468,7 +468,6 @@
         "wp-json:HTTPError",
         "sitemap:HTTPError",
         "sitemap:HTTPError",
-        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -557,16 +556,31 @@
       "attempted": 21,
       "already_saved": 0,
       "added": 0,
-      "repaired": 21,
-      "article_errors": 0,
+      "repaired": 15,
+      "article_errors": 6,
       "listing_errors": [
-        "https://tfse.hu/szakosztaly/kosarlabda/: TimeoutError: The read operation timed out"
+        "https://tfse.hu/szakosztaly/kosarlabda/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/a-cimvedo-ellen-jatsszuk-az-ev-utolso-hazai-bajnokijat/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/huszpontos-hatranybol-az-utolso-dobasig-egy-ponttal-maradtunk-alul-a-vasas-ellen/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/a-vasas-erkezik-a-koltaiba-az-1971-es-bajnokcsapatot-koszontjuk/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/ujabb-nehez-hetvege/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/a-masodik-negyedben-kerult-donto-elonybe-a-sopron/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/a-miskolci-teljesitmenyre-epitve-utazunk-a-listavezetohoz/: TimeoutError: The read operation timed out"
       ],
-      "usable_articles": 21,
+      "usable_articles": 15,
       "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "BB1.hu",
+      "title": "Jótékony célért licitálhatnak Perl Zoltán egyedülálló kosárlabdakártyájára",
+      "summary": "A befolyt összeggel daganatos beteg gyermekeket támogatnak.",
+      "url": "https://bball1.hu/jotekony-celert-licitalhatnak-perl-zoltan-egyedulallo-kosarlabdakartyajara/",
+      "published_at": "2026-12-24T19:53:07+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
     {
       "source": "BB1.hu",
       "title": "Kocsis Tamás : Talán egy nappal előbb jött a Jézuska nekünk, nagyon boldogok vagyunk a győzelem miatt",
