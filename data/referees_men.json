@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun",
  "season": "x2627",
- "updated_at": "2026-12-23T21:39:26.302249+00:00",
+ "updated_at": "2026-12-24T08:59:52.780679+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134743": {
    "home": "Falco-Vulcano Energia KC Szombathely",
@@ -1010,8 +1010,12 @@
    "home": "PHOENIX Fóti Tigrisek",
    "away": "Falco-Vulcano Energia KC Szombathely",
    "venue": "PHOENIX Sportcsarnok Fót",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Dr. Mészáros Balázs",
+    "Pozsonyi László",
+    "Nyilas István"
+   ],
+   "controller": "Ádám József"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134927": {
    "home": "OSE Lions",
@@ -1100,8 +1104,12 @@
    "home": "Kometa-KVGY Kaposvári KK",
    "away": "Duna Aszfalt-DTKH Kecskemét",
    "venue": "Kaposvár Aréna",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Dr. Mészáros Balázs",
+    "Györfy Rúben",
+    "Dr. Nagy Zsombor"
+   ],
+   "controller": "Fekete László"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134947": {
    "home": "Atomerőmű SE",
