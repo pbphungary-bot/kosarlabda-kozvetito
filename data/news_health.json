@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-25T01:30:41.071873+00:00",
+  "checked_at": "2026-12-25T08:02:26.768834+00:00",
   "statistics": {
     "total": 2033,
-    "fresh": 881,
-    "fresh_with_summary": 680,
+    "fresh": 880,
+    "fresh_with_summary": 679,
     "missing_dates": 433,
     "headline_only": 809,
     "untagged": 856,
     "sources_ok": 19,
-    "sources_partial": 1,
-    "sources_failed": 11,
+    "sources_partial": 2,
+    "sources_failed": 10,
     "new_articles": 1,
     "sources_total": 31,
     "clubs_with_direct_source_coverage": 16,
@@ -565,35 +565,27 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "error",
-      "reason": "listing_unreachable",
-      "listing_pages_ok": 0,
-      "listing_pages_failed": 2,
-      "candidates": 30,
-      "attempted": 30,
+      "status": "partial",
+      "reason": "partial_extraction_or_listing_failure",
+      "listing_pages_ok": 2,
+      "listing_pages_failed": 0,
+      "candidates": 28,
+      "attempted": 28,
       "already_saved": 0,
       "added": 0,
-      "repaired": 7,
-      "article_errors": 23,
+      "repaired": 21,
+      "article_errors": 7,
       "listing_errors": [
-        "https://tfse.hu/szakosztaly/kosarlabda/: TimeoutError: The read operation timed out",
-        "https://tfse.hu/szakosztaly/kosarlabda-nb1-noi/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/a-tfse-kiemelt-egyeni-sportoloinak-2026-os-sikerei/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/veretlenul-zarta-az-oszt-az-nb-i-es-csapat-31-a-dag-ellen/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/a-knrc-otthonaban-bucsuztunk-2026-tol-januarban-kupanegyeddonto-jon/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/kaposvaron-zartuk-az-evet-a-fino-kaposvar-bizonyult-jobbnak/: HTTPError: HTTP Error 508: Loop Detected",
-        "article https://tfse.hu/tfse-s-dobogo-a-junior-kard-ob-n/: HTTPError: HTTP Error 508: Loop Detected",
-        "article https://tfse.hu/a-masodik-negyed-dontott-vereseg-cegleden/: HTTPError: HTTP Error 508: Loop Detected",
-        "article https://tfse.hu/nagy-forditas-es-kesoi-felzarkozas-utan-vereseg-az-eger-ellen/: HTTPError: HTTP Error 508: Loop Detected",
-        "article https://tfse.hu/gyoztes-evzarasert-utazunk-cegledre/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/felemelt-fejjel-bucsuztunk-a-kupatol-a-mav-elore-bizonyult-jobbnak/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/keleti-agnes-a-tfse-olimpiai-bajnoka-elott-tisztelegtunk-a-hild-teren/: TimeoutError: The read operation timed out"
+        "article https://tfse.hu/interju-cero-balinttal-oszi-bajnok-labdarugoink-vezetoedzojevel/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/miskolcon-kezdjuk-a-decemberi-idegenbeli-sorozatot/: URLError: <urlopen error [SSL] record layer failure (_ssl.c:1018)>",
+        "article https://tfse.hu/harom-negyeden-at-szoros-csata-az-utolso-negyedben-dontott-a-pecs/: URLError: <urlopen error [SSL] record layer failure (_ssl.c:1018)>",
+        "article https://tfse.hu/a-cimvedo-ellen-jatsszuk-az-ev-utolso-hazai-bajnokijat/: URLError: <urlopen error [SSL] record layer failure (_ssl.c:1018)>",
+        "article https://tfse.hu/huszpontos-hatranybol-az-utolso-dobasig-egy-ponttal-maradtunk-alul-a-vasas-ellen/: URLError: <urlopen error [SSL] record layer failure (_ssl.c:1018)>",
+        "article https://tfse.hu/a-vasas-erkezik-a-koltaiba-az-1971-es-bajnokcsapatot-koszontjuk/: URLError: <urlopen error [SSL] record layer failure (_ssl.c:1018)>",
+        "article https://tfse.hu/ujabb-nehez-hetvege/: URLError: <urlopen error [SSL] record layer failure (_ssl.c:1018)>"
       ],
-      "usable_articles": 7,
-      "source_coverage": true,
-      "fallback": [
-        "wp-json:30"
-      ]
+      "usable_articles": 21,
+      "source_coverage": true
     }
   ],
   "failed_sources": [
@@ -606,8 +598,7 @@
     "Klub: OSE Lions",
     "Klub: ELTE BEAC Újbuda",
     "Klub: KSC Szekszárd",
-    "Klub: Sopron Basket",
-    "Klub: TFSE"
+    "Klub: Sopron Basket"
   ],
   "status": "partial"
 }
