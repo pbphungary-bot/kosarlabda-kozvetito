@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-24T21:19:35.271693+00:00",
+  "checked_at": "2026-12-25T01:30:41.071873+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 1,
+      "added": 0,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -39,7 +39,7 @@
         "https://kezdo5.hu/magyar-ferfi: HTTP Error 403: Forbidden",
         "https://kezdo5.hu/noi: HTTP Error 403: Forbidden",
         "https://kezdo5.hu/magyar-ferfi/hirek: HTTP Error 403: Forbidden",
-        "https://kezdo5.hu/noi/hirek: The read operation timed out",
+        "https://kezdo5.hu/noi/hirek: HTTP Error 403: Forbidden",
         "https://kezdo5.hu/europa: HTTP Error 403: Forbidden"
       ]
     },
@@ -468,6 +468,8 @@
         "wp-json:HTTPError",
         "sitemap:HTTPError",
         "sitemap:HTTPError",
+        "sitemap:TimeoutError",
+        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -548,27 +550,35 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "partial",
-      "reason": "partial_extraction_or_listing_failure",
-      "listing_pages_ok": 1,
-      "listing_pages_failed": 1,
-      "candidates": 21,
-      "attempted": 21,
+      "status": "error",
+      "reason": "listing_unreachable",
+      "listing_pages_ok": 0,
+      "listing_pages_failed": 2,
+      "candidates": 30,
+      "attempted": 30,
       "already_saved": 0,
       "added": 0,
-      "repaired": 15,
-      "article_errors": 6,
+      "repaired": 7,
+      "article_errors": 23,
       "listing_errors": [
         "https://tfse.hu/szakosztaly/kosarlabda/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/a-cimvedo-ellen-jatsszuk-az-ev-utolso-hazai-bajnokijat/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/huszpontos-hatranybol-az-utolso-dobasig-egy-ponttal-maradtunk-alul-a-vasas-ellen/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/a-vasas-erkezik-a-koltaiba-az-1971-es-bajnokcsapatot-koszontjuk/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/ujabb-nehez-hetvege/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/a-masodik-negyedben-kerult-donto-elonybe-a-sopron/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/a-miskolci-teljesitmenyre-epitve-utazunk-a-listavezetohoz/: TimeoutError: The read operation timed out"
+        "https://tfse.hu/szakosztaly/kosarlabda-nb1-noi/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/a-tfse-kiemelt-egyeni-sportoloinak-2026-os-sikerei/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/veretlenul-zarta-az-oszt-az-nb-i-es-csapat-31-a-dag-ellen/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/a-knrc-otthonaban-bucsuztunk-2026-tol-januarban-kupanegyeddonto-jon/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/kaposvaron-zartuk-az-evet-a-fino-kaposvar-bizonyult-jobbnak/: HTTPError: HTTP Error 508: Loop Detected",
+        "article https://tfse.hu/tfse-s-dobogo-a-junior-kard-ob-n/: HTTPError: HTTP Error 508: Loop Detected",
+        "article https://tfse.hu/a-masodik-negyed-dontott-vereseg-cegleden/: HTTPError: HTTP Error 508: Loop Detected",
+        "article https://tfse.hu/nagy-forditas-es-kesoi-felzarkozas-utan-vereseg-az-eger-ellen/: HTTPError: HTTP Error 508: Loop Detected",
+        "article https://tfse.hu/gyoztes-evzarasert-utazunk-cegledre/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/felemelt-fejjel-bucsuztunk-a-kupatol-a-mav-elore-bizonyult-jobbnak/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/keleti-agnes-a-tfse-olimpiai-bajnoka-elott-tisztelegtunk-a-hild-teren/: TimeoutError: The read operation timed out"
       ],
-      "usable_articles": 15,
-      "source_coverage": true
+      "usable_articles": 7,
+      "source_coverage": true,
+      "fallback": [
+        "wp-json:30"
+      ]
     }
   ],
   "articles": [
