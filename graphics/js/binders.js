@@ -9,7 +9,7 @@ import { timeoutsLeft, teamFouls, periodText, teamCode, scoreMode } from './scor
 import { SB_COLORS, LB_COLORS, LB_MAX_ROWS, LB, LNS, liveBoxSize, liveBoxLineLayout, liveBoxNameCol, liveBoxLogos, LB_PM } from './templates.js';
 import { miniTable } from './tiebreak.js';
 import { kupaStatus } from './kupaqual.js';
-import { SOFT_FILL, liveBarsLayout, liveBarBox, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, CD_PANEL, cdHeight, CW_PANEL, cwPitch, cwHeight, CQ_PANEL, cqHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
+import { SOFT_FILL, liveBarsLayout, liveBarBox, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, CD_PANEL, cdHeight, CUP_TITLES, CW_PANEL, cwPitch, cwHeight, CQ_PANEL, cqHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey, windowText } from './data.js';
 import { projectionCtx, resultsFromStore } from './projection.js';
 import { xVisibleKeys, xStat, xRow, xHeaderGame, xPeriodLabel, xTimeLabel } from './statbuilt.js';
@@ -253,21 +253,40 @@ export function bindRowList(store, lg, teamId, tpl, selected = null, customs = [
 }
 
 // ───────────────────────── intro ─────────────────────────
+/** The win–loss record of a club in the regular season up to and including round `n` (the halftime the cup draw is seeded on, owner 2026-12-26: "the halftime win loss and the position"), counted from the schedule's played games – null when there is no such game. */
+export function halfRecord(store, lg, id, n) {
+  if (!n) return null;
+  let w = 0, l = 0;
+  for (const g of store.league(lg).fixtures) {
+    if (!g.score || !(g.roundNo >= 1 && g.roundNo <= n) || (g.homeId !== id && g.awayId !== id)) continue;
+    const own = g.homeId === id ? g.score.home : g.score.away, opp = g.homeId === id ? g.score.away : g.score.home;
+    if (own > opp) w++; else if (own < opp) l++;
+  }
+  return w + l ? { w, l } : null;
+}
 export function bindIntro(store, lg, m, venues = {}) {
   const h = club(lg, m.homeId), a = club(lg, m.awayId);
   const time = m.time ? m.time.replace(':', '.') : null;
   // the phase and round line: regular season "Alapszakasz - 13. forduló"; playoff "Rájátszás - Negyeddöntő"; play-out "Play-out - Playout 3."; Hunbasket cup "Magyar Kupa - 2. forduló" (owner 2026-12-20)
   const phase = { playoff: 'Rájátszás', playout: 'Play-out', cup: 'Magyar Kupa' }[m.phase], rnd = m.phase === 'cup' && /^\d+\.?$/.test(m.round || '') ? `${parseInt(m.round, 10)}. forduló` : (m.round || null);
-  const parts = [phase || 'Alapszakasz', phase ? rnd : (m.roundNo ? `${m.roundNo}. forduló` : null), fmtDate(m.date), time];
+  // a pairing of the Magyar Kupa tab (m.cup): the round's name, the day / time of the draw file, or the round's window until the day is entered – never invented, a missing part is left out
+  const parts = m.cup ? ['Magyar Kupa', m.round || null, m.date ? fmtDate(m.date) : (m.dateText || null), time]
+    : [phase || 'Alapszakasz', phase ? rnd : (m.roundNo ? `${m.roundNo}. forduló` : null), fmtDate(m.date), time];
   const venueKey = `${lg}/${m.homeId}`;
-  const dataVenue = store.matchStaff(lg, m)?.venue || null; // arena of this very game (neutral courts, moved games)
+  const dataVenue = m.venue || store.matchStaff(lg, m)?.venue || null; // arena of this very game (neutral courts, moved games)
   const venue = dataVenue ?? venues[venueKey] ?? KNOWN_VENUES[venueKey] ?? null;
   const rank = id => {
+    if (m.cup) { // the draw's seed = the position at halftime (owner's rule) and the record up to that round, from the regular-season schedule
+      const sd = id === m.homeId ? m.homeSeed : m.awaySeed, rec = halfRecord(store, lg, id, m.halfRound);
+      return sd != null ? `(${sd}. hely${rec ? ` - ${rec.w}-${rec.l}` : ''})` : null;
+    }
     const s = store.standing(lg, id);
     return s ? `(${s.rank}. hely - ${s.wins}-${s.losses})` : null;
   };
+  const cupTitle = CUP_TITLES[lg] || ['', ''];
   return {
-    round: field(parts.includes(null) ? null : parts.join(' - '), 'Hunbasket menetrend', { note: 'A szakasz és a forduló a Hunbasket oldalából jön (alapszakasz / rájátszás / play-out / Magyar Kupa); szükség esetén írd át.' }),
+    title1: field(cupTitle[0], 'A verseny hivatalos neve (MKOSZ)'), title2: field(cupTitle[1], 'A verseny hivatalos neve (MKOSZ)'),
+    round: field(m.cup ? parts.filter(Boolean).join(' - ') : parts.includes(null) ? null : parts.join(' - '), m.cup ? 'Magyar Kupa sorsolás (kézzel vezetett fájl)' : 'Hunbasket menetrend', { note: 'A szakasz és a forduló a Hunbasket oldalából jön (alapszakasz / rájátszás / play-out / Magyar Kupa); szükség esetén írd át.' }),
     venue: field(venue, dataVenue ? 'Hunbasket teljes menetrend (helyszín)' : venue ? (venues[venueKey] ? 'Mentett helyszín' : 'Helyszín a PSD-ből') : 'Nincs helyszín-adat',
       dataVenue ? {} : { note: 'Ehhez a meccshez nincs helyszín az adatokban. A beírt helyszínt a stúdió a hazai csapathoz menti.' }),
     'home.name': field(h.intro, 'Csapatnév'),

@@ -134,3 +134,30 @@ test('Magyar Kupa korábbi győztesek (cupwin): the hand-kept list, newest first
   assert.equal(CUP_COLOR.men, '#00a651'); assert.equal(CUP_COLOR.women, '#5f4991');
   assert.equal(templateById('cupdraw-women').elements.find(e => e.id === 'panel').stroke, '#5f4991'); assert.equal(templateById('cupqual-men').elements.find(e => e.id === 'panel').stroke, '#00a651');
 });
+
+test('Magyar Kupa Intro (cupintro): the competition title, the round line from the draw, the seeds, the venue only when typed; the NB I/A Intro is untouched', async () => {
+  const { bindIntro } = await import('../graphics/js/binders.js'), { templateById, TEMPLATES, CUP_TITLES } = await import('../graphics/js/templates.js');
+  const store = await loadStore(new Date('2026-12-26T10:00:00Z'), false, true);
+  for (const lg of ['men', 'women']) {
+    const c = templateById(`cupintro-${lg}`), n = templateById(`intro-${lg}`);
+    assert.ok(c.cup && c.type === 'intro'); assert.ok(['title1', 'title2', 'round', 'venue', 'home.name', 'panel'].every(id => c.elements.some(e => e.id === id)));
+    assert.ok(!n.cup && !n.elements.some(e => e.id === 'title1'), 'the locked NB I/A Intro has no cup title'); assert.equal(n.elements.length + 2, c.elements.length);
+  }
+  assert.equal(TEMPLATES.filter(t => t.type === 'intro').length, 4);
+  const base = { custom: true, cup: true, halfRound: 11, homeId: 'sopronbasket', awayId: 'eltebeacujbuda', home: 'Sopron Basket', away: 'ELTE BEAC Újbuda', competition: 'Magyar Kupa – Negyeddöntő', round: 'Negyeddöntő', homeSeed: 1, awaySeed: 8 };
+  let v = bindIntro(store, 'women', { ...base, date: '2027-01-17', time: '18:00', venue: 'Sopron Aréna' });
+  assert.equal(v.round.text, 'Magyar Kupa - Negyeddöntő - 2027.01.17. - 18.00'); assert.equal(v.venue.text, 'Sopron Aréna');
+  assert.deepEqual([v.title1.text, v.title2.text], CUP_TITLES.women); assert.match(v['home.rank'].text, /^\(1\. hely - \d+-\d+\)$/); assert.match(v['away.rank'].text, /^\(8\. hely - \d+-\d+\)$/, 'position from the draw, record up to round 11');
+  v = bindIntro(store, 'women', { ...base, date: null, dateText: '2027.01.15-17.', time: null });
+  assert.equal(v.round.text, 'Magyar Kupa - Negyeddöntő - 2027.01.15-17.', 'only the window, no invented day or time'); assert.ok(!/Aréna|Sport/.test(v.venue.text || ''), 'no venue invented');
+});
+
+test('halftime records (owner 2026-12-26): the men\'s draw seeds agree with the standing after round 13, the women\'s with round 11', async () => {
+  const { halfRecord } = await import('../graphics/js/binders.js'), { loadDashboard } = await import('../graphics/js/data.js'), live = f => (f.startsWith('cups_') ? Promise.reject(new Error('x')) : readJson('data/' + f)), store = await loadDashboard(live, new Date('2026-12-26T10:00:00Z')); // the live schedule: the halftime rounds are over and never change
+  for (const lg of ['men', 'women']) {
+    const d = await readJson(`data/magyar_kupa_${lg}.json`), ties = d.rounds[0].ties, rec = id => halfRecord(store, lg, id, d.halfRound);
+    const all = ties.flatMap(t => [[t.homeId, t.homeSeed], [t.awayId, t.awaySeed]]).sort((a, b) => a[1] - b[1]);
+    for (let i = 1; i < all.length; i++) assert.ok(rec(all[i - 1][0]).w >= rec(all[i][0]).w, `${lg}: seed ${all[i - 1][1]} has at least as many wins as seed ${all[i][1]}`);
+  }
+  assert.deepEqual(halfRecord(store, 'men', 'atomermomuse', 13), { w: 12, l: 1 }); assert.equal(halfRecord(store, 'men', 'atomermomuse', 0), null);
+});

@@ -244,3 +244,9 @@ label.inline { display: flex; gap: 6px; align-items: flex-start; }
 .xbox .rowoff b { min-width: 150px; }
 .xbox .rowoff label { display: inline-flex; flex-direction: row; align-items: center; gap: 4px; width: auto; }
 .xbox .rowoff input { width: 76px; }
+
+/* Magyar Kupa entity (owner 2026-12-26): league switch inside the pick bar */
+.pickbar .cup-lg { display: inline-flex; gap: 4px; }
+.pickbar .cup-lg button { padding: 3px 14px; border: 1px solid var(--line); background: #1f262e; color: inherit; border-radius: 6px; cursor: pointer; }
+.pickbar .cup-lg button.on { background: #2b6cb0; border-color: #4a90d9; color: #fff; }
+.league-toggle button[data-mode="cup"] { margin-left: 8px; }

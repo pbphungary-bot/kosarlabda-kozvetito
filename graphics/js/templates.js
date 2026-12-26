@@ -1390,9 +1390,21 @@ const TEMPLATE_LIST = [
   }),
 ];
 
+// ───────────────────────── Magyar Kupa Intro (owner 2026-12-26) ─────────────────────────
+// The cup's own version of the Intro (the NB I/A Intro stays untouched, it is LOCKED): the same layout plus the competition's two-line title at the top (as in the owner's cup PSDs),
+// the round line "Magyar Kupa - Negyeddöntő - day - time" and the border in the cup colour (the studio's cup tab colours every panel, see app.js cupBorder).
+export const CUP_TITLES = { men: ['TIPPMIX ZSÍROS TIBOR', 'FÉRFI MAGYAR KUPA'], women: ['TIPPMIX KILLIK LÁSZLÓ', 'NŐI MAGYAR KUPA'] };
+function cupIntro(league, src) {
+  const t = { ...src, id: `cupintro-${league}`, cup: true, label: 'Magyar Kupa – Intro', thumb: `templates/cupintro-${league}/thumb.jpg`, background: `templates/cupintro-${league}/statics.png`, elements: src.elements.map(e => ({ ...e })) };
+  const title = (n, y) => ({ id: `title${n}`, type: 'text', adjust: true, label: `Verseny neve – ${n}. sor`, group: 'Magyar Kupa', x: 960.7, y, size: 58, tracking: 25, color: '#ffffff', outline: ol(4, CUP_COLOR[league]), align: 'center', maxWidth: 1000, minScale: 0.5, hscale: 1 });
+  t.elements.splice(1, 0, title(1, 64), title(2, 124));
+  return t;
+}
+
 /** The order of the graphics in the studio's template list (owner 2026-11-27), the same for men and women; a type not listed here would come last. */
 export const TEMPLATE_ORDER = ['intro', 'nextmatch', 'referees', 'roster', 'rostergrid', 'comparison', 'teamstats', 'results', 'resultrows', 'schedule', 'form', 'formpair', 'nextfive', 'h2h', 'tiebreak', 'cupdraw', 'cupwin', 'cupqual', 'playercompare', 'playerspecial', 'coach', 'extra', 'livestat', 'liveteam', 'liveleaders'];
 const orderOf = t => { const i = TEMPLATE_ORDER.indexOf(t.type); return i < 0 ? TEMPLATE_ORDER.length : i; };
+for (const lg of ['men', 'women']) TEMPLATE_LIST.push(cupIntro(lg, TEMPLATE_LIST.find(x => x.id === `intro-${lg}`)));
 export const TEMPLATES = TEMPLATE_LIST.map((t, i) => [t, i]).sort((a, b) => orderOf(a[0]) - orderOf(b[0]) || a[1] - b[1]).map(x => x[0]); // stable: the same type keeps its registry order
 
 export const TEMPLATE_TYPES = {
