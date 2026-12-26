@@ -451,3 +451,6 @@ A **női play-out** is benne van (a Hunbasketen `whun_plya`, a férfié `hun_plo
 
 ### OBS: az átfedő magától újraindul, ha lefagy (2026-12-20)
 Ha az OBS-ben egy élő grafika (pl. a Statisztika) megáll, az oldal **egy-két perc után magától újratölti magát** – ugyanazt teszi, mint a *Tulajdonságok* megnyitása –, és ha a forrás újra látszik (jelenet / forrás bekapcsolása), azonnal lekéri az adatokat. Szerverkiesésnél nem tölt újra, az utolsó jó kép marad. Hibakereséshez add a linkhez a `&debug=1`-et (bal alsó sarok).
+
+### Megosztott jegyzetek: a Supabase nem alszik el (2026-12-26)
+A Közvetítőhub megosztott jegyzeteit tároló ingyenes Supabase-projektet a Supabase 7 nap tétlenség után felfüggeszti. Egy ütemezett GitHub-feladat (`supabase-keepalive`, kétnaponta) egyetlen olvasással aktívan tartja, a jegyzetek közben nem változnak. Ha a feladat egyszer hibával leáll, a GitHub e-mailt küld.
