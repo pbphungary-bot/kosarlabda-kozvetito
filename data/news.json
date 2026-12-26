@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-26T06:48:28.132824+00:00",
+  "checked_at": "2026-12-26T13:55:53.954173+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 0,
+      "added": 1,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -14,7 +14,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 0,
+      "added": 2,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -47,8 +47,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 48,
-      "added": 0,
-      "repaired": 48,
+      "added": 1,
+      "repaired": 47,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -227,7 +227,7 @@
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [
-        "https://www.megyeritigrisek.hu/: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1018)>"
+        "https://www.megyeritigrisek.hu/: URLError: <urlopen error timed out>"
       ],
       "usable_articles": 0,
       "source_coverage": false,
@@ -468,6 +468,8 @@
         "wp-json:HTTPError",
         "sitemap:HTTPError",
         "sitemap:HTTPError",
+        "sitemap:TimeoutError",
+        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -548,24 +550,51 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "partial",
-      "reason": "partial_extraction_or_listing_failure",
-      "listing_pages_ok": 1,
-      "listing_pages_failed": 1,
-      "candidates": 22,
-      "attempted": 22,
+      "status": "ok",
+      "reason": "articles_available",
+      "listing_pages_ok": 2,
+      "listing_pages_failed": 0,
+      "candidates": 30,
+      "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 22,
+      "added": 1,
+      "repaired": 29,
       "article_errors": 0,
-      "listing_errors": [
-        "https://tfse.hu/szakosztaly/kosarlabda-nb1-noi/: TimeoutError: The read operation timed out"
-      ],
-      "usable_articles": 22,
+      "listing_errors": [],
+      "usable_articles": 30,
       "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "BB1.hu",
+      "title": "Hol van már a tavalyi légiós? – 2. rész",
+      "summary": "A Honvéddal, az Albával, a Sopronnal és a DEAC-cal folytatjuk.",
+      "url": "https://bball1.hu/hol-van-mar-a-tavalyi-legios-2-resz-4/",
+      "published_at": "2026-12-26T13:23:43+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "A játék minden eleme fontos számomra – interjú Drahos Leilával",
+      "summary": "Az év végi ünnepi időszakkal kisebb szünethez érkezett a bajnokság.",
+      "url": "https://wbasket.hu/a-jatek-minden-eleme-fontos-szamomra-interju-drahos-leilaval/",
+      "published_at": "2026.12.26. 08:13",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Juhász Dorkáék bejutottak a Török Kupa fináléjába, a Fenerbahce lesz az ellenfelük",
+      "summary": "Péntektől vasárnapig Çayırova városa ad otthont a Török Kupa négyes döntőjének.",
+      "url": "https://wbasket.hu/juhasz-dorkaek-bejutottak-a-torok-kupa-finalejaba-a-fenerbahce-lesz-az-ellenfeluk/",
+      "published_at": "2026.12.26. 08:00",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
     {
       "source": "BB1.hu",
       "title": "Bejelentette Woolridge távozását a Kaposvár",
@@ -694,6 +723,16 @@
       "teams": [
         "women|Vasas Akadémia"
       ]
+    },
+    {
+      "source": "Nemzeti Sport",
+      "title": "Férfi kosár NB I: hiába Vojvoda 30 pontja, legyőzte a Fehérvárt a Körmend",
+      "summary": "Férfi kosár NB I: hiába Vojvoda 30 pontja, legyőzte a Fehérvárt a Körmend",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/ferfi-kosar-nb-i-hiaba-vojvoda-30-pontja-legyozte-a-fehervart-a-kormend/",
+      "published_at": "2026-12-23T20:12:33+01:00",
+      "summary_method": "headline_fallback",
+      "teams": [],
+      "league": "men"
     },
     {
       "source": "Nemzeti Sport",
@@ -20648,6 +20687,19 @@
       "league": "men",
       "teams": [
         "men|Körmend"
+      ]
+    },
+    {
+      "source": "Klub: TFSE",
+      "title": "Két ötszettes bravúr és kupanegyeddöntő, így telt a női röplabdacsapat ősze",
+      "summary": "Tizenhárom bajnoki, két ötszettes győzelem, kupanegyeddöntő és egy 36 pontos egyéni csúcs.",
+      "url": "https://tfse.hu/ket-otszettes-bravur-es-kupanegyeddonto-igy-telt-a-noi-roplabdacsapat-osze/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "TFSE",
+      "league": "women",
+      "teams": [
+        "women|TFSE"
       ]
     },
     {
