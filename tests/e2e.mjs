@@ -93,8 +93,8 @@ try {
     await page.click(`.league-toggle button[data-league="${lg}"]`);
     await page.waitForTimeout(400);
     const ids = await page.$$eval('#templateList button', bs => bs.map(b => b.dataset.id));
-    await check(`${lg}: 25 templates offered, all of this league`, async () => {
-      assert.equal(ids.length, 25);
+    await check(`${lg}: 22 templates offered (the 3 cup graphics live in the Magyar Kupa tab), all of this league`, async () => {
+      assert.equal(ids.length, 22); assert.ok(!ids.some(id => /^cup/.test(id)), 'no cup graphic in the NB I/A tabs');
       assert.ok(ids.every(id => id.endsWith('-' + lg)));
     });
     for (const id of ids) {
@@ -3378,19 +3378,33 @@ try {
     await sctx.close();
   });
 
-  await check('Magyar Kupa graphic (cupdraw): round select, the pairings from the hand-kept draw, nothing invented (owner 2026-12-18)', async () => {
+  await check('Magyar Kupa tab (owner 2026-12-26): its own entity – league inside, round + pairing, the team of the pairing; the cup graphics are only there; NB I/A keeps its own picks', async () => {
     const kctx = await hermetic(await browser.newContext({ viewport: { width: 1600, height: 1000 } }));
-    await kctx.route(/\/data\/magyar_kupa_women\.json/, r => r.fulfill({ contentType: 'application/json', body: readFileSync(path.join(ROOT, DATA_DIR, 'magyar_kupa_women.json')) }));
+    for (const lg of ['men', 'women']) await kctx.route(new RegExp(`/data/magyar_kupa_(winners_)?${lg}\\.json`), r => r.fulfill({ contentType: 'application/json', body: readFileSync(path.join(ROOT, DATA_DIR, r.request().url().split('/data/')[1].split('?')[0])) }));
     const kp = await kctx.newPage(); await kp.goto(`${URL}/graphics/index.html`); await kp.waitForSelector('#templateList button');
-    await kp.click('.league-toggle button[data-league="women"]'); await kp.waitForSelector('#templateList button[data-id="cupdraw-women"]');
-    assert.ok((await kp.textContent('#templateList button[data-id="cupdraw-women"]')).includes('Magyar Kupa'));
+    await kp.click('#cupTab'); await kp.waitForSelector('#cupPair');
+    const ids = await kp.$$eval('#templateList button', bs => bs.map(b => b.dataset.id));
+    assert.deepEqual(ids.slice(0, 4), ['cupdraw-men', 'cupwin-men', 'cupqual-men', 'cupintro-men']); assert.ok(!ids.includes('intro-men'), 'the cup tab has its own Intro'); assert.ok(ids.includes('cupintro-men') && ids.includes('h2h-men') && !ids.some(id => id.startsWith('live')), ids.join());
+    assert.match(await kp.textContent('#cupPair'), /Falco.*Szolnok/);
+    await kp.click('[data-cuplg="women"]'); await kp.waitForFunction(() => document.querySelector('[data-cuplg="women"].on'));
+    assert.match(await kp.textContent('#templateList button[data-id="cupdraw-women"]'), /Magyar Kupa/);
+    assert.equal(await kp.$$eval('#cupPair option', o => o.length), 4); assert.equal(await kp.$eval('#teamSel', e => e.value), 'sopronbasket');
     await kp.click('#templateList button[data-id="cupdraw-women"]'); await kp.waitForSelector('#cdRound');
     assert.match(await kp.textContent('#cdRound'), /Negyeddöntő \(4 párosítás\)/);
     const vals = await kp.evaluate(() => { const v = window.__studio.current().values; return ['r0.hname', 'r0.aname', 'r3.hname', 'r0.hseed', 'round', 'window'].map(k => v[k]?.text); });
     assert.deepEqual(vals, ['SOPRON BASKET', 'BEAC ÚJBUDA', 'DVTK HUNTHERM', '1', 'NEGYEDDÖNTŐ', '2027.01.15-17.']);
     assert.match(await kp.textContent('#notices'), /nincs megadva/);
-    await kp.click('.league-toggle button[data-league="men"]'); await kp.click('#templateList button[data-id="cupdraw-men"]');
-    await kp.waitForFunction(() => /nincs Magyar Kupa sorsolás/.test(document.getElementById('selection').textContent) || /nincs Magyar Kupa sorsolás/.test(document.getElementById('notices').textContent));
+    await kp.selectOption('#cupPair', { index: 1 }); await kp.waitForFunction(() => /Csata/.test(document.getElementById('teamSel').textContent));
+    assert.equal(await kp.$eval('#teamSel', e => e.value), 'csatattk'); assert.equal(await kp.$$eval('#teamSel option', o => o.length), 2, 'only the two teams of the pairing');
+    await kp.click('#templateList button[data-id="h2h-women"]'); await kp.waitForFunction(() => window.__studio.current().values?.panel?.stroke === '#5f4991');
+    await kp.fill('#cupBorderHex', '#ffaa00'); await kp.dispatchEvent('#cupBorderHex', 'change'); await kp.waitForFunction(() => window.__studio.current().values?.panel?.stroke === '#ffaa00');
+    await kp.click('#cupBorderReset'); await kp.waitForFunction(() => window.__studio.current().values?.panel?.stroke === '#5f4991');
+    await kp.click('#templateList button[data-id="cupintro-women"]'); await kp.waitForFunction(() => /^Magyar Kupa - Negyeddöntő - 2027\.01\.15-17\.$/.test(window.__studio.current().values?.round?.text || ''));
+    await kp.click('[data-cuplg="men"]'); await kp.waitForFunction(() => document.querySelector('[data-cuplg="men"].on'));
+    await kp.click('#templateList button[data-id="cupwin-men"]'); await kp.waitForFunction(() => window.__studio.current().values?.['r0.name']?.text === 'Szolnoki Olajbányász');
+    await kp.click('.league-toggle button[data-league="women"]'); await kp.waitForSelector('#matchSel');
+    assert.ok(!(await kp.$$eval('#templateList button', bs => bs.some(b => /^cup/.test(b.dataset.id)))), 'back in NB I/A: no cup graphic');
+    assert.notEqual(await kp.$eval('#matchSel', e => e.value), '__custom', 'the cup pairing did not leak into the NB I/A match');
     await kctx.close();
   });
 

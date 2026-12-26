@@ -69,5 +69,6 @@
    "ties": []
   }
  ],
- "color": "#00a651"
+ "color": "#00a651",
+ "halfRound": 13
 }
