@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadStore, readJson } from './helpers.mjs';
+import { loadStore, readJson, DATA_DIR } from './helpers.mjs';
 import { windowText, gameKey } from '../graphics/js/data.js';
 import { bindRowList } from '../graphics/js/binders.js';
 import { templateById } from '../graphics/js/templates.js';
@@ -13,7 +13,7 @@ test('Magyar Kupa draw: the window text', () => {
 });
 
 test('Magyar Kupa draw (women, owner 2026-12-18): four pairings, the better standing after round 11 is the home team', async () => {
-  const d = await readJson('data/magyar_kupa_women.json'), qf = d.rounds.find(r => r.key === 'qf');
+  const d = await readJson(DATA_DIR + '/magyar_kupa_women.json'), qf = d.rounds.find(r => r.key === 'qf');
   assert.equal(qf.ties.length, 4); assert.equal(qf.from, '2027-01-15'); assert.equal(qf.to, '2027-01-17');
   for (const t of qf.ties) assert.ok(t.homeSeed < t.awaySeed, `${t.home} (${t.homeSeed}) hosts ${t.away} (${t.awaySeed})`);
   assert.deepEqual(qf.ties.map(t => [t.homeSeed, t.awaySeed]), [[1, 8], [2, 6], [5, 7], [3, 4]]);
@@ -22,7 +22,7 @@ test('Magyar Kupa draw (women, owner 2026-12-18): four pairings, the better stan
 });
 
 test('Magyar Kupa draw: every club of the draw has a Menetrend row with the window as its date, and no invented time', async () => {
-  const store = await loadStore(new Date('2026-12-18T10:00:00Z'), false, true), d = await readJson('data/magyar_kupa_women.json');
+  const store = await loadStore(new Date('2026-12-18T10:00:00Z'), false, true), d = await readJson(DATA_DIR + '/magyar_kupa_women.json');
   for (const t of d.rounds.find(r => r.key === 'qf').ties) for (const id of [t.homeId, t.awayId]) {
     const g = store.cupFixtures('women', id).filter(x => x.competition === 'Magyar Kupa – Negyeddöntő');
     assert.equal(g.length, 1, `${id} has the quarter-final`); assert.equal(g[0].homeId, t.homeId); assert.equal(g[0].dateText, '2027.01.15-17.'); assert.equal(g[0].time, null);
@@ -36,7 +36,7 @@ test('Magyar Kupa draw: every club of the draw has a Menetrend row with the wind
 
 test('Magyar Kupa draw: an exact day / time entered in the file replaces the window', async () => {
   const { loadDashboard } = await import('../graphics/js/data.js'), { readJson: rj, DATA_DIR } = await import('./helpers.mjs');
-  const kupa = await rj('data/magyar_kupa_women.json'); kupa.rounds[0].ties[0].date = '2027-01-16'; kupa.rounds[0].ties[0].time = '18:00'; kupa.rounds[0].ties[0].venue = 'Arena Sopron';
+  const kupa = await rj(DATA_DIR + '/magyar_kupa_women.json'); kupa.rounds[0].ties[0].date = '2027-01-16'; kupa.rounds[0].ties[0].time = '18:00'; kupa.rounds[0].ties[0].venue = 'Arena Sopron';
   const store = await loadDashboard(f => (f.startsWith('cups_') ? Promise.reject(new Error('x')) : f === 'magyar_kupa_women.json' ? Promise.resolve(kupa) : f.startsWith('magyar_kupa_') ? Promise.reject(new Error('x')) : rj(DATA_DIR + '/' + f)), new Date('2026-12-18T10:00:00Z'));
   const g = store.cupFixtures('women', 'sopronbasket')[0]; assert.equal(g.date, '2027-01-16'); assert.equal(g.dateText, null); assert.equal(g.time, '18:00'); assert.equal(g.venue, 'Arena Sopron');
   const sch = bindRowList(store, 'women', 'sopronbasket', templateById('schedule-women'), [gameKey(g)]); assert.equal(sch.values['r0.date'].text, '2027.01.16. - 18:00');
@@ -57,13 +57,13 @@ test('Magyar Kupa graphic (cupdraw): the pairings, seeds, crests, dash and windo
   assert.deepEqual([0, 1, 2, 3].map(i => v[`r${i}.mid`].text), ['–', '–', '–', '–'], 'no score yet'); assert.deepEqual([0, 1, 2, 3].map(i => v[`r${i}.when`].text), ['', '', '', ''], 'no day / time invented');
   assert.deepEqual(v.panel.geom.box, [CD_PANEL.x + CD_PANEL.w / 2, CD_PANEL.y + cdHeight(4) / 2, CD_PANEL.w, cdHeight(4)]);
   const f4 = bindCupDraw(store, 'women', 'f4'); assert.equal(f4.round.key, 'qf', 'a round without pairings is not offered: the first round with pairings is used');
-  const men = bindCupDraw(store, 'men'); assert.equal(men.round, null); assert.equal(men.values.panel.visible, false, 'no men\'s draw yet: no panel');
+  const men = bindCupDraw(store, 'men'); assert.equal(men.round.key, 'qf', 'the men\'s draw (owner 2026-12-26)'); assert.equal(men.ties.length, 4);
   const none = bindCupDraw(await loadStore(), 'women'); assert.equal(none.round, null, 'no file loaded');
 });
 
 test('Magyar Kupa graphic: the score, the day and the time appear when they are entered', async () => {
   const { loadDashboard } = await import('../graphics/js/data.js'), { readJson: rj, DATA_DIR } = await import('./helpers.mjs'), { bindCupDraw } = await import('../graphics/js/binders.js');
-  const kupa = await rj('data/magyar_kupa_women.json'); Object.assign(kupa.rounds[0].ties[1], { date: '2027-01-16', time: '18:30' }); kupa.rounds[0].ties[2].score = { home: 80, away: 71 };
+  const kupa = await rj(DATA_DIR + '/magyar_kupa_women.json'); Object.assign(kupa.rounds[0].ties[1], { date: '2027-01-16', time: '18:30' }); kupa.rounds[0].ties[2].score = { home: 80, away: 71 };
   const store = await loadDashboard(f => (f.startsWith('cups_') ? Promise.reject(new Error('x')) : f === 'magyar_kupa_women.json' ? Promise.resolve(kupa) : f.startsWith('magyar_kupa_') ? Promise.reject(new Error('x')) : rj(DATA_DIR + '/' + f)), new Date('2026-12-18T10:00:00Z'));
   const v = bindCupDraw(store, 'women').values;
   assert.equal(v['r1.when'].text, '01.16. 18:30'); assert.equal(v['r2.mid'].text, '80–71'); assert.equal(v['r0.when'].text, '');
@@ -100,4 +100,37 @@ test('Következő 5 is part of the match package (ZIP) (owner 2026-12-19)', asyn
   const { PACKAGE_ITEMS } = await import('../graphics/js/package.js');
   const it = PACKAGE_ITEMS.find(x => x.type === 'nextfive');
   assert.ok(it && it.who === 'match' && it.defaultOn !== false);
+});
+
+test('Magyar Kupa men (owner 2026-12-26): the quarter-final pairings as given, the bracket order, no dates invented', async () => {
+  const d = await readJson('data/magyar_kupa_men.json'), qf = d.rounds.find(r => r.key === 'qf');
+  assert.equal(d.color, '#00a651');
+  assert.deepEqual(qf.ties.map(t => [t.homeId, t.homeSeed, t.awayId, t.awaySeed]), [['falcokc', 2, 'szolnok', 5], ['szedeak', 6, 'bphonved', 8], ['albafehervar', 3, 'kaposvar', 4], ['atomermomuse', 1, 'sopron', 7]]);
+  for (const t of qf.ties) { assert.ok(t.homeSeed < t.awaySeed); assert.equal(t.date, null, 'the exact days are not known yet: nothing invented'); }
+  const store = await loadStore(new Date('2026-12-26T10:00:00Z'), false, true), { bindCupDraw } = await import('../graphics/js/binders.js'), v = bindCupDraw(store, 'men').values;
+  assert.deepEqual([0, 1, 2, 3].map(i => v[`r${i}.hname`].text), ['FALCO-VULCANO KC', 'SZEDEÁK', 'ALBA FEHÉRVÁR', 'ATOMERŐMŰ']);
+  assert.ok([0, 1, 2, 3].every(i => v[`r${i}.hlogo`].src.startsWith('men/') && v[`r${i}.alogo`].src.startsWith('men/')));
+  assert.equal(store.cupFixtures('men', 'szolnok').filter(g => g.competition === 'Magyar Kupa – Negyeddöntő').length, 1);
+});
+
+test('Magyar Kupa women (2026-12-26): the days and times of the official MKOSZ page are in the live file', async () => {
+  const d = await readJson('data/magyar_kupa_women.json'), qf = d.rounds.find(r => r.key === 'qf');
+  assert.equal(d.color, '#5f4991');
+  assert.deepEqual(qf.ties.map(t => [t.homeId, t.date, t.time]), [['sopronbasket', '2027-01-17', '18:00'], ['csatattk', '2027-01-16', '17:00'], ['sercounigyor', '2027-01-16', '17:00'], ['dvtkhuntherm', '2027-01-19', '18:00']]);
+  for (const t of qf.ties) assert.ok(t.date >= qf.from && t.date <= qf.to, 'inside the round\'s window');
+});
+
+test('Magyar Kupa korábbi győztesek (cupwin): the hand-kept list, newest first, 2026 on top; the panel follows the rows; both leagues', async () => {
+  const { bindCupWinners } = await import('../graphics/js/binders.js'), { templateById, CW_PANEL, cwHeight, cwPitch, TEMPLATES, CUP_COLOR } = await import('../graphics/js/templates.js');
+  const store = await loadStore(new Date('2026-12-26T10:00:00Z'), false, true);
+  assert.equal(TEMPLATES.filter(t => t.type === 'cupwin').length, 2);
+  for (const [lg, first, title] of [['men', 'Szolnoki Olajbányász', 'ZSÍROS TIBOR FÉRFI MAGYAR KUPA'], ['women', 'Sopron Basket', 'KILLIK LÁSZLÓ NŐI MAGYAR KUPA']]) {
+    const t = templateById(`cupwin-${lg}`), r = bindCupWinners(store, lg), v = r.values;
+    assert.equal(t.elements.find(e => e.id === 'panel').stroke, CUP_COLOR[lg], 'the official competition colour on the border');
+    assert.equal(r.n, 13); assert.equal(v['r0.year'].text, '2026'); assert.equal(v['r0.name'].text, first); assert.equal(v['r12.year'].text, '2014'); assert.equal(v['r13.year'].text, '');
+    assert.equal(v.title.text, title); assert.deepEqual(v.panel.geom.box, [CW_PANEL.x + CW_PANEL.w / 2, CW_PANEL.y + cwHeight(13) / 2, CW_PANEL.w, cwHeight(13)]);
+  }
+  assert.ok(cwHeight(13) < 900 && cwHeight(24) <= 900.01, 'any number of rows fits the picture'); assert.ok(cwPitch(24) < cwPitch(13));
+  assert.equal(CUP_COLOR.men, '#00a651'); assert.equal(CUP_COLOR.women, '#5f4991');
+  assert.equal(templateById('cupdraw-women').elements.find(e => e.id === 'panel').stroke, '#5f4991'); assert.equal(templateById('cupqual-men').elements.find(e => e.id === 'panel').stroke, '#00a651');
 });

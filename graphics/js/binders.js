@@ -9,7 +9,7 @@ import { timeoutsLeft, teamFouls, periodText, teamCode, scoreMode } from './scor
 import { SB_COLORS, LB_COLORS, LB_MAX_ROWS, LB, LNS, liveBoxSize, liveBoxLineLayout, liveBoxNameCol, liveBoxLogos, LB_PM } from './templates.js';
 import { miniTable } from './tiebreak.js';
 import { kupaStatus } from './kupaqual.js';
-import { SOFT_FILL, liveBarsLayout, liveBarBox, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, CD_PANEL, cdHeight, CQ_PANEL, cqHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
+import { SOFT_FILL, liveBarsLayout, liveBarBox, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, CD_PANEL, cdHeight, CW_PANEL, cwPitch, cwHeight, CQ_PANEL, cqHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey, windowText } from './data.js';
 import { projectionCtx, resultsFromStore } from './projection.js';
 import { xVisibleKeys, xStat, xRow, xHeaderGame, xPeriodLabel, xTimeLabel } from './statbuilt.js';
@@ -815,6 +815,23 @@ export function bindCupDraw(store, lg, roundKey = '') {
     v[`r${r}.when`] = { text: [day(t.date), t.time].filter(Boolean).join(' '), source: t.date ? src : 'A pontos nap és idő még nincs megadva (nem találgatunk)' };
   }
   return { values: v, round, ties };
+}
+
+// ───────────────────────── Magyar Kupa – korábbi győztesek (owner 2026-12-26) ─────────────────────────
+/** The former winners of the cup (hand-kept data/magyar_kupa_winners_<league>.json, newest first): year + club per row; the panel and the row pitch follow the number of rows, so nothing is cut off. */
+export function bindCupWinners(store, lg) {
+  const v = {}, kw = store.league(lg).kupaw, rows = (kw?.winners || []).slice(0, CW_PANEL.max), n = rows.length, src = 'Magyar Kupa korábbi győztesei (kézzel vezetett fájl, a tulajdonos ellenőrizte)';
+  const { x, y, w, pad, head } = CW_PANEL, h = cwHeight(n), p = cwPitch(n), size = Math.min(38, Math.round(p * 0.76)), p0 = cwPitch(13);
+  v.panel = n ? { geom: { box: [x + w / 2, y + h / 2, w, h] } } : { visible: false };
+  v.strip = n ? trio(lg, { geom: { box: trioBox(lg, x + w / 2, y + h + TRIO_GAP, 1, true) } }) : trio(lg, { visible: false });
+  v.title = { text: (kw?.title || '').toLocaleUpperCase('hu'), source: src };
+  for (let r = 0; r < CW_PANEL.max; r++) {
+    const R = rows[r];
+    if (!R) { v[`r${r}.year`] = { text: '' }; v[`r${r}.name`] = { text: '' }; continue; }
+    const cy = y + pad + head + p * r + p / 2, geom = { size, y: cy + 0.3715 * size }; // the middle line of a row stays on the row's centre
+    v[`r${r}.year`] = { text: String(R.year), source: src, geom }; v[`r${r}.name`] = { text: R.name, source: src, geom };
+  }
+  return { values: v, rows, n, pitch: p, size, base: p0 };
 }
 
 // ───────────────────────── head-to-head mini table (Egymás elleni tabella) ─────────────────────────

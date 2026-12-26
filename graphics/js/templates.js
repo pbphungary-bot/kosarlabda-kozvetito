@@ -507,6 +507,9 @@ function rosterEntry(id, league, type, psd, label, bgId) {
 const FORM_PANEL = { x: 40, y: 40, w: 960, row: 215, pad: 24 };
 // The panel of the compact graphics (form, head to head) is a shape filled with the court texture, so it can be resized freely.
 const BORDER = { men: '#0b9444', women: '#ef4036' }; // the PSDs' outline colours
+/** The official colours of the Magyar Kupa competitions (owner 2026-12-26): men 00a651, women 5f4991. Every cup graphic's panel border carries it (the court look stays the usual one). */
+export const CUP_COLOR = { men: '#00a651', women: '#5f4991' };
+const cupFrame = (league, x, y, w, h) => ({ ...panelFrame(league, x, y, w, h), stroke: CUP_COLOR[league] });
 function panelFrame(league, x, y, w, h) {
   return { id: 'panel', type: 'framed', label: 'Panel (háttér + szegély)', group: 'Panel', box: [x + w / 2, y + h / 2, w, h], texture: 'assets/court/court.png',
     stroke: BORDER[league], sw: 6, r: 28, useBase: true, opacity: 0.965, fixedFrame: true, lockAspect: false };
@@ -629,7 +632,7 @@ function tiebreakTpl(id, league) {
 export const CD_PANEL = { x: 40, y: 40, w: 960, pad: 24, head: 108, row: 92, foot: 50, max: 4 };
 export const cdHeight = n => CD_PANEL.pad * 2 + CD_PANEL.head + CD_PANEL.row * n + CD_PANEL.foot;
 function cupDrawTpl(id, league) {
-  const { x, y, w, pad, head, row, foot, max } = CD_PANEL, op = 0.9882, h = cdHeight(max), els = [panelFrame(league, x, y, w, h), trioEl(league, x + w / 2, y + h + TRIO_GAP, 1, true)];
+  const { x, y, w, pad, head, row, foot, max } = CD_PANEL, op = 0.9882, h = cdHeight(max), els = [cupFrame(league, x, y, w, h), trioEl(league, x + w / 2, y + h + TRIO_GAP, 1, true)];
   const txt = (size, extra) => ({ type: 'text', group: 'Magyar Kupa', size, tracking: 25, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
   const hy = y + pad + 38;
   els.push(
@@ -657,13 +660,40 @@ function cupDrawTpl(id, league) {
   return t;
 }
 
+// ───────────────────────── Magyar Kupa – korábbi győztesek (owner 2026-12-26) ─────────────────────────
+// The list of the former winners (hand-kept data/magyar_kupa_winners_<league>.json, newest first): year in gold, the club's name next to it. The panel's height and the row pitch follow
+// the number of rows (bindCupWinners), so a new winner is one line in the file and no row is ever cut off.
+export const CW_PANEL = { x: 40, y: 40, w: 760, pad: 24, head: 150, row: 50, foot: 14, max: 24, maxH: 900 };
+export const cwPitch = n => Math.min(CW_PANEL.row, (CW_PANEL.maxH - CW_PANEL.pad * 2 - CW_PANEL.head - CW_PANEL.foot) / Math.max(n, 1));
+export const cwHeight = n => CW_PANEL.pad * 2 + CW_PANEL.head + CW_PANEL.foot + cwPitch(n) * n;
+function cupWinnersTpl(id, league) {
+  const { x, y, w, pad, head, max } = CW_PANEL, op = 0.9882, h = cwHeight(max > 13 ? 13 : max), els = [cupFrame(league, x, y, w, h), trioEl(league, x + w / 2, y + h + TRIO_GAP, 1, true)];
+  const txt = (size, extra) => ({ type: 'text', group: 'Korábbi győztesek', size, tracking: 25, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
+  const hy = y + pad + 40, p0 = cwPitch(13);
+  els.push(
+    txt(58, { id: 'title', label: 'Cím (a kupa neve)', x: x + w / 2, y: hy + 0.3715 * 58, align: 'center', maxWidth: w - pad * 2 - 16, minScale: 0.5 }),
+    txt(44, { id: 'sub', label: 'Alcím', x: x + w / 2, y: hy + 62 + 0.3715 * 44, align: 'center', defaultText: 'KORÁBBI GYŐZTESEK', fixed: true, color: '#ffc929', maxWidth: w - pad * 2 - 16, minScale: 0.6 }),
+  );
+  for (let r = 0; r < max; r++) {
+    const cy = y + pad + head + p0 * r + p0 / 2, g = `${r + 1}. sor`;
+    els.push(
+      txt(38, { id: `r${r}.year`, label: `${r + 1}. sor – év`, group: g, x: x + pad + 8, y: cy + 0.3715 * 38, align: 'left', color: '#ffc929', maxWidth: 90, minScale: 0.6 }),
+      txt(38, { id: `r${r}.name`, label: `${r + 1}. sor – győztes`, group: g, x: x + pad + 124, y: cy + 0.3715 * 38, align: 'left', maxWidth: w - pad * 2 - 140, minScale: 0.5 }),
+    );
+  }
+  const t = base(id, league, 'cupwin', 'Forma-panel (saját)', 'Magyar Kupa – korábbi győztesek', { elements: els, background: null, reference: null, thumb: `templates/${id}/thumb.jpg` });
+  t.panel = { box: [x, y, x + w, y + h], alpha: 0.965 };
+  t.inner = { box: [x + 8, y + 8, x + w - 8, y + h - 8], r: 22 };
+  return t;
+}
+
 // ───────────────────────── Magyar Kupa kisokos (owner 2026-12-19) ─────────────────────────
 // The federation's table of conditions as a graphic: per club "if it wins" / "if it loses" (hand-kept wording in data/kupa_qualification_<league>.json); a club that has qualified
 // (decided by kupaqual.js from the round's results or the operator's entries) gets a green name and a big green * – live, as the results arrive.
 export const CQ_PANEL = { x: 40, y: 40, w: 1150, pad: 24, head: 124, colHead: 50, row: 112, foot: 46, max: 6, name: 330, col: 410 }; // stays left of the large score bug (x ≥ 1200)
 export const cqHeight = n => CQ_PANEL.pad * 2 + CQ_PANEL.head + CQ_PANEL.colHead + CQ_PANEL.row * n + CQ_PANEL.foot;
 function cupQualTpl(id, league) {
-  const { x, y, w, pad, head, colHead, row, foot, max, name, col } = CQ_PANEL, op = 0.9882, h = cqHeight(max), els = [panelFrame(league, x, y, w, h), trioEl(league, x + w / 2, y + h + TRIO_GAP, 1, true)];
+  const { x, y, w, pad, head, colHead, row, foot, max, name, col } = CQ_PANEL, op = 0.9882, h = cqHeight(max), els = [cupFrame(league, x, y, w, h), trioEl(league, x + w / 2, y + h + TRIO_GAP, 1, true)];
   const txt = (size, extra) => ({ type: 'text', group: 'Magyar Kupa kisokos', size, tracking: 25, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
   const x0 = x + pad + 8, xw = x0 + name, xl = xw + col, hy = y + pad + 40;
   els.push(
@@ -1335,6 +1365,8 @@ const TEMPLATE_LIST = [
   tiebreakTpl('tiebreak-women', 'women'),
   cupDrawTpl('cupdraw-men', 'men'),
   cupDrawTpl('cupdraw-women', 'women'),
+  cupWinnersTpl('cupwin-men', 'men'),
+  cupWinnersTpl('cupwin-women', 'women'),
   cupQualTpl('cupqual-men', 'men'),
   cupQualTpl('cupqual-women', 'women'),
   coachTpl('coach-men', 'men'),
@@ -1359,7 +1391,7 @@ const TEMPLATE_LIST = [
 ];
 
 /** The order of the graphics in the studio's template list (owner 2026-11-27), the same for men and women; a type not listed here would come last. */
-export const TEMPLATE_ORDER = ['intro', 'nextmatch', 'referees', 'roster', 'rostergrid', 'comparison', 'teamstats', 'results', 'resultrows', 'schedule', 'form', 'formpair', 'nextfive', 'h2h', 'tiebreak', 'cupdraw', 'cupqual', 'playercompare', 'playerspecial', 'coach', 'extra', 'livestat', 'liveteam', 'liveleaders'];
+export const TEMPLATE_ORDER = ['intro', 'nextmatch', 'referees', 'roster', 'rostergrid', 'comparison', 'teamstats', 'results', 'resultrows', 'schedule', 'form', 'formpair', 'nextfive', 'h2h', 'tiebreak', 'cupdraw', 'cupwin', 'cupqual', 'playercompare', 'playerspecial', 'coach', 'extra', 'livestat', 'liveteam', 'liveleaders'];
 const orderOf = t => { const i = TEMPLATE_ORDER.indexOf(t.type); return i < 0 ? TEMPLATE_ORDER.length : i; };
 export const TEMPLATES = TEMPLATE_LIST.map((t, i) => [t, i]).sort((a, b) => orderOf(a[0]) - orderOf(b[0]) || a[1] - b[1]).map(x => x[0]); // stable: the same type keeps its registry order
 
@@ -1382,6 +1414,7 @@ export const TEMPLATE_TYPES = {
   h2h: 'Egymás ellen',
   tiebreak: 'Minitabella',
   cupdraw: 'Magyar Kupa',
+  cupwin: 'Magyar Kupa – korábbi győztesek',
   cupqual: 'Magyar Kupa – kisokos',
   extra: 'Extra (MKOSZ)',
   livestat: 'Élő statisztika (játékos)',
