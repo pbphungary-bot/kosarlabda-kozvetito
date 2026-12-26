@@ -5,12 +5,12 @@ import { readFile } from './xlsx.js';
 import * as LAY from './layout.js';
 import { importWorkbook, detectLeague, clubLabel, parseEredmenyekText, compKey } from './importer.js';
 import { club, CLUBS, clubIdStrict, FORMER_LOGOS } from './clubs.js';
-import { CUP_COLOR, TB_PANEL, TEMPLATES, TEMPLATE_TYPES, templateById, rosterBuild, psBuild, psNormalize, rosterDims, STAT_ROWS, PC_BUILDERS, pcRowKeys, LIVE_BUILDERS, TEAMSTATS_BUILDERS, TEAMSTATS_MAX, LIVE_TEAM_BUILDERS, TEAM_LOOKS, TEAM_LOOK_LABELS, TEAM_LOOK_DEFAULT_KEY, storedTeamLook, teamLook, LIVE_LEADER_BUILDERS, LIVE_TEAM_STATS, liveTeamKeys, LIVE_VARIANTS, LIVE_STATS, liveKeys, liveVariant, LIVE_CORNERS, liveCorner, BUG, bugSizeOf, COACH_LOOKS, coachLook } from './templates.js';
+import { CUP_COLOR, liveBoxTemplate, TB_PANEL, TEMPLATES, TEMPLATE_TYPES, templateById, rosterBuild, psBuild, psNormalize, rosterDims, STAT_ROWS, PC_BUILDERS, pcRowKeys, LIVE_BUILDERS, TEAMSTATS_BUILDERS, TEAMSTATS_MAX, LIVE_TEAM_BUILDERS, TEAM_LOOKS, TEAM_LOOK_LABELS, TEAM_LOOK_DEFAULT_KEY, storedTeamLook, teamLook, LIVE_LEADER_BUILDERS, LIVE_TEAM_STATS, liveTeamKeys, LIVE_VARIANTS, LIVE_STATS, liveKeys, liveVariant, LIVE_CORNERS, liveCorner, BUG, bugSizeOf, COACH_LOOKS, coachLook } from './templates.js';
 import { render, loadFonts, measure, logoOutlines } from './engine.js';
 import { createPanels } from './panels.js';
 import { PACKAGE_ITEMS, fileNameFor, zipName, readmeText, buildZip } from './package.js';
 import {
-  bindComparison, bindPlayerCompare, bindPlayerSpecial, pageSeasons, playerIdFor, gameCount, bindRoster, rosterPlayers, bindCupWinners, isForeign, bindForm, bindNextFive, bindH2H, bindTiebreak, bindCupDraw, bindCupQual, applyTiebreakDims, tbDims, TB_DIM_LIMITS, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
+  bindComparison, bindPlayerCompare, bindPlayerSpecial, pageSeasons, playerIdFor, gameCount, bindRoster, rosterPlayers, bindCupWinners, bindLiveBox, boxPlayers, isForeign, bindForm, bindNextFive, bindH2H, bindTiebreak, bindCupDraw, bindCupQual, applyTiebreakDims, tbDims, TB_DIM_LIMITS, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
   , PHOTO_OUTLINE_MAX, photoOutlineSize
 } from './binders.js';
 import { decodeFeed, parseGame, gameCode, feedUrl, feedProblem, applyOfficialNames, needsOfficialNames } from './live.js';
@@ -46,10 +46,12 @@ if (state.mode === 'cup') { state.sel = modes.cup.sel; state.template = modes.cu
 const isCup = () => state.mode === 'cup';
 /** The graphics of the Magyar Kupa entity, in this order: the cup's own ones first, then the ones that work from the picked pairing / team. NB I/A keeps all the others. */
 const CUP_OWN = ['cupdraw', 'cupwin', 'cupqual'];
-const CUP_ORDER = [...CUP_OWN, 'intro', 'nextmatch', 'comparison', 'h2h', 'formpair', 'nextfive', 'form', 'roster', 'rostergrid', 'teamstats', 'playercompare', 'playerspecial', 'coach', 'referees', 'schedule', 'results', 'resultrows', 'extra'];
+const CUP_ORDER = [...CUP_OWN, 'intro', 'nextmatch', 'comparison', 'h2h', 'liveteam', 'liveleaders', 'livebox', 'formpair', 'nextfive', 'form', 'roster', 'rostergrid', 'teamstats', 'playercompare', 'playerspecial', 'coach', 'referees', 'schedule', 'results', 'resultrows', 'extra'];
+/** In the cup tab the two live-statistics graphics show the statistics of the pairing's EARLIER meeting of the season (owner 2026-12-26), so they carry their own names there. */
+const CUP_LABELS = { liveteam: 'Eddigi meccs – csapatok összevetése', liveleaders: 'Eddigi meccs – három vezető', livebox: 'Eddigi meccs – Statisztika' };
 const modeTemplates = () => (isCup()
   ? CUP_ORDER.map(ty => TEMPLATES.find(t => t.type === ty && t.league === state.league && (ty !== 'intro' || t.cup))).filter(Boolean) // the cup tab has its own Intro (title, round line)
-  : TEMPLATES.filter(t => t.league === state.league && !CUP_OWN.includes(t.type) && !t.cup));
+  : TEMPLATES.filter(t => t.league === state.league && !CUP_OWN.includes(t.type) && !t.cup && !t.cupOnly));
 /** Every graphic of the Magyar Kupa tab carries the cup's colour on its panel border (official colours, owner 2026-12-26); the operator can change it per league (kept in the browser). */
 const cupBorder = () => { const c = (sel().cupBorder || '').trim(); return /^#[0-9a-f]{6}$/i.test(c) ? c : CUP_COLOR[state.league]; };
 let store = null;
@@ -137,6 +139,11 @@ const tpl = () => {
     if (!psCache.has(key)) { if (psCache.size > 40) psCache.clear(); psCache.set(key, TEAMSTATS_BUILDERS[t.id](n)); }
     return psCache.get(key);
   }
+  if (t.type === 'livebox') { // the box score: its height follows the number of players of the loaded game
+    const g = live.game, nh = g ? boxPlayers(g, 'home').length : 12, na = g ? boxPlayers(g, 'away').length : 12, key = `${t.id}|${nh}|${na}`;
+    if (!psCache.has(key)) { if (psCache.size > 40) psCache.clear(); psCache.set(key, { ...liveBoxTemplate(t.league, nh, na), cupOnly: true }); }
+    return psCache.get(key);
+  }
   if (t.type === 'liveleaders') { // live three leaders: the ticked statistics
     const keys = liveKeys(state.sel[t.league]?.live?.leaderStats), key = `${t.id}|${keys.join()}`;
     if (!psCache.has(key)) { if (psCache.size > 40) psCache.clear(); psCache.set(key, LIVE_LEADER_BUILDERS[t.id](keys)); }
@@ -187,7 +194,7 @@ function renderFreshness() {
 function renderTemplateList() {
   const list = modeTemplates();
   $('templateList').innerHTML = list.map(t => `<button data-id="${t.id}" class="${t.id === tpl().id ? 'on' : ''}">
-    <img src="${t.thumb || `templates/${t.id}/thumb.jpg`}" alt="" loading="lazy"><span>${esc(TEMPLATE_TYPES[t.type])}</span></button>`).join('');
+    <img src="${t.thumb || `templates/${t.id}/thumb.jpg`}" alt="" loading="lazy"><span>${esc((isCup() && CUP_LABELS[t.type]) || TEMPLATE_TYPES[t.type])}</span></button>`).join('');
 }
 
 // ───────────────────────── selection ─────────────────────────
@@ -205,10 +212,25 @@ function cupPairings(lg) {
   return out;
 }
 const cupPairLabel = p => `${club(state.league, p.tie.homeId)?.short || p.tie.home} – ${club(state.league, p.tie.awayId)?.short || p.tie.away}${p.tie.date ? ' · ' + fmtDate(p.tie.date) + (p.tie.time ? ' ' + p.tie.time : '') : ''}`;
+/** The finished games the two clubs of the picked pairing have played against each other this season (regular season, play-out, earlier cup rounds), oldest first – each carries its Hunbasket / netcasting game code. */
+function pairMeetings() {
+  const m = currentMatch(); if (!m) return [];
+  return store.allFixtures(state.league).filter(g => g.score && g.url && gameCode(g.url) && ((g.homeId === m.homeId && g.awayId === m.awayId) || (g.homeId === m.awayId && g.awayId === m.homeId))).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+}
+const meetingLabel = g => `${fmtDate(g.date)} ${club(state.league, g.homeId)?.short || g.home} ${g.score.home}–${g.score.away} ${club(state.league, g.awayId)?.short || g.away}${g.roundNo ? ' · ' + g.roundNo + '. ford.' : g.round ? ' · ' + g.round : ''}`;
+/** The live-statistics graphics of the cup tab read the chosen earlier meeting through the central computer's relay (the finished game's feed): load it when it is not the one in memory. */
+async function ensurePrevGame() {
+  if (!isCup() || !isLiveType(tpl().type)) return;
+  const meets = pairMeetings(), s = sel(), g = meets.find(x => x.url === s.prevPick) || meets[0];
+  if (!g) { live.game = null; live.error = ''; return; }
+  s.prevPick = g.url; const L = (s.live ||= {}); L.auto = false; L.code = gameCode(g.url);
+  if (live.game?.id === L.code) return;
+  await liveFetchNow(); live.players = live.game?.players.length || 0; L.player = null; L.side = 'home';
+}
 /** Picking a pairing: the match of every pairing-bound graphic becomes this pair (with the round / day / time / venue of the draw), the round of the pairings graphic follows. */
 function applyCupPairing(p) {
   const s = sel(), r = p.round, t = p.tie;
-  s.cupPick = `${r.key}:${p.idx}`; (s.cd ||= {}).round = r.key;
+  s.cupPick = `${r.key}:${p.idx}`; (s.cd ||= {}).round = r.key; s.prevPick = null; // another pairing: its own earlier meeting
   s.custom = { homeId: t.homeId, awayId: t.awayId, cup: { roundName: r.name, round: r.key, competition: `Magyar Kupa – ${r.name}`, date: t.date || null, dateText: t.date ? null : windowText(r.from, r.to), time: t.time || null, venue: t.venue || null, score: t.score || null, homeSeed: t.homeSeed ?? null, awaySeed: t.awaySeed ?? null, halfRound: store.league(state.league).kupa?.halfRound || null } };
 }
 function ensureCupPairing() {
@@ -342,7 +364,7 @@ function rowOffHtml(s, rows) {
 // ───────────────────────── live statistics (Élő statisztika) ─────────────────────────
 // The feed of the MKOSZ netcasting page cannot be read by a browser directly (no CORS header, cloud networks are refused): tools/serve.py relays it at /live.
 // Without the relay the operator pastes the feed text (open …/storage/full<code>.html, Ctrl+A, Ctrl+C).
-function isLiveType(t) { return t === 'livestat' || t === 'liveteam' || t === 'liveleaders'; }
+function isLiveType(t) { return t === 'livestat' || t === 'liveteam' || t === 'liveleaders' || t === 'livebox'; }
 const live = { game: null, fetchedAt: '', error: '', busy: false, timer: null, players: 0, names: null, namesFor: '', namesTried: 0 };
 const liveToken = () => { try { return localStorage.getItem('nbia.live.token') || ''; } catch { return ''; } };
 const liveRelay = (code, kind = 'full') => new URL(`../live?game=${code}&kind=${kind}${liveToken() ? '&token=' + encodeURIComponent(liveToken()) : ''}`, location.href).href;
@@ -401,7 +423,7 @@ function liveInfoHtml() {
 /** The ticked stats of the live player insert: the saved list, else the chosen preset. */
 const liveSpec = L => (Array.isArray(L?.stats) && L.stats.length ? L.stats : L?.variant);
 function livePanelHtml(s) {
-  const L = s.live || {}, mode = tpl().type, teamMode = mode === 'liveteam' || mode === 'liveleaders', g = live.game, side = L.side === 'away' ? 'away' : 'home';
+  const L = s.live || {}, mode = tpl().type, teamMode = mode === 'liveteam' || mode === 'liveleaders' || mode === 'livebox', g = live.game, side = L.side === 'away' ? 'away' : 'home';
   const ch = g ? liveChoice(store, state.league, g, side, L.player) : null;
   const ticked = liveKeys(liveSpec(L)), variants = `<option value="">Saját választás</option>` + Object.entries(LIVE_VARIANTS).map(([k, v]) => `<option value="${k}" ${liveKeys(k).join() === ticked.join() ? 'selected' : ''}>${esc(v.label)}</option>`).join('');
   const tickHtml = LIVE_STATS.map(x => `<label style="flex-direction:row;display:inline-flex;gap:4px;align-items:center;margin-right:10px"><input type="checkbox" class="liveStat" value="${x.key}" ${ticked.includes(x.key) ? 'checked' : ''}> ${x.label}</label>`).join('');
@@ -416,7 +438,7 @@ function livePanelHtml(s) {
   return `<label>Élő meccs (netcasting link vagy kód)<span class="import-row"><input type="text" id="liveCode" style="flex:1;min-width:0" placeholder="https://netcasting4.webpont.com/?whun_135563" value="${esc(L.code || '')}"> <button type="button" id="liveLoad">Betöltés</button></span></label>
     <label style="flex-direction:row;display:flex;gap:6px;align-items:center"><input type="checkbox" id="liveAuto" ${L.auto ? 'checked' : ''}> Automatikus frissítés 5 másodpercenként</label>
     <small id="liveInfo" class="hint">${liveInfoHtml()}</small>
-    ${mode === 'liveleaders' ? leaderTicks : teamMode ? teamTicks + lookPick : playerRows}
+    ${mode === 'livebox' ? '<small class="hint">A teljes statisztika-tábla (játékosok, negyedek): nincs külön beállítás.</small>' : mode === 'liveleaders' ? leaderTicks : teamMode ? teamTicks + lookPick : playerRows}
     <details ${live.error || !live.game ? 'open' : ''}><summary>Beillesztés (ha az élő lekérés nem működik)</summary>
       <small class="hint" id="liveOpenRow">${liveOpenHtml(L.code)}</small>
       <textarea id="livePaste" rows="3" style="width:100%" placeholder="A böngészőben nyisd meg: https://netcasting4.webpont.com/storage/full<kód>.html – Ctrl+A, Ctrl+C, majd illeszd be ide."></textarea>
@@ -544,7 +566,7 @@ const MATCH_TYPES = ['intro', 'comparison', 'playercompare', 'nextmatch', 'formp
 /** The pick bar of the Magyar Kupa entity (owner 2026-12-26): league (men / women) → round → pairing → team of that pairing. */
 function renderCupPickBar(bar) {
   const s = sel(), lg = state.league, all = cupPairings(lg), rounds = [...new Map(all.map(p => [p.round.key, p.round])).values()], cur = all.find(x => `${x.round.key}:${x.idx}` === s.cupPick) || all[0];
-  const inRound = cur ? all.filter(x => x.round.key === cur.round.key) : [], m = currentMatch();
+  const inRound = cur ? all.filter(x => x.round.key === cur.round.key) : [], m = currentMatch(), meets = cur ? pairMeetings() : [];
   bar.innerHTML = `
     <div class="pick-row"><b>Bajnokság</b>
       <span class="cup-lg"><button type="button" data-cuplg="men" class="${lg === 'men' ? 'on' : ''}">Férfi</button><button type="button" data-cuplg="women" class="${lg === 'women' ? 'on' : ''}">Női</button></span>
@@ -555,6 +577,8 @@ function renderCupPickBar(bar) {
     ${all.length ? `<div class="pick-row"><b>Kör és párosítás</b>
       <select id="cupRound" aria-label="Kör">${rounds.map(r => `<option value="${esc(r.key)}" ${r.key === cur.round.key ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</select>
       <select id="cupPair" class="pick-main" aria-label="Párosítás">${inRound.map(x => `<option value="${x.round.key}:${x.idx}" ${x === cur ? 'selected' : ''}>${esc(cupPairLabel(x))}</option>`).join('')}</select></div>
+    <div class="pick-row ${isLiveType(tpl().type) ? '' : 'idle'}" title="Az Eddigi meccs grafikák ennek a meccsnek a statisztikáját mutatják (a központi gépen át)"><b>Eddigi meccs</b>
+      <select id="prevSel" class="pick-main" aria-label="Eddigi meccs">${meets.length ? meets.map(g => `<option value="${esc(g.url)}" ${g.url === (s.prevPick || meets[0].url) ? 'selected' : ''}>${esc(meetingLabel(g))}</option>`).join('') : '<option value="">Még nem játszottak egymás ellen ebben a szezonban</option>'}</select></div>
     <div class="pick-row"><b>Csapat</b>
       <select id="teamSel" class="pick-main" aria-label="Csapat">${[m.homeId, m.awayId].map(id => `<option value="${id}" ${id === s.teamId ? 'selected' : ''}>${esc(club(lg, id).official)}${id === m.homeId ? ' (hazai)' : ' (vendég)'}</option>`).join('')}</select></div>`
     : '<div class="pick-row"><div class="notice">Ehhez a bajnoksághoz még nincs Magyar Kupa sorsolás (data/magyar_kupa_*.json).</div></div>'}`;
@@ -563,9 +587,10 @@ function renderCupPickBar(bar) {
   $('cupBorderHex').onchange = e => { const c = e.target.value.trim(); if (/^#[0-9a-f]{6}$/i.test(c)) setBorder(c.toLowerCase()); else e.target.value = cupBorder(); };
   $('cupBorderReset').onclick = () => setBorder(CUP_COLOR[lg]);
   bar.querySelectorAll('[data-cuplg]').forEach(b => b.onclick = () => { if (b.dataset.cuplg !== state.league) switchLeague(b.dataset.cuplg); });
-  const pick = p => { applyCupPairing(p); resetMatchOverrides(); resetFormOverrides(); followHomeTeam(true); renderSelection(); update(true); saveState(); };
+  const pick = async p => { applyCupPairing(p); resetMatchOverrides(); resetFormOverrides(); followHomeTeam(true); live.game = null; await ensurePrevGame(); renderSelection(); update(true); saveState(); };
   if ($('cupRound')) $('cupRound').onchange = e => pick(all.find(x => x.round.key === e.target.value));
   if ($('cupPair')) $('cupPair').onchange = e => pick(all.find(x => `${x.round.key}:${x.idx}` === e.target.value));
+  if ($('prevSel')) $('prevSel').onchange = async e => { s.prevPick = e.target.value || null; live.game = null; await ensurePrevGame(); renderSelection(); update(true); saveState(); };
   if ($('teamSel')) $('teamSel').onchange = e => { setTeam(e.target.value, true); update(true); };
   const stack = $('topStack');
   if (stack) document.documentElement.style.setProperty('--top-h', stack.offsetHeight + 'px');
@@ -951,6 +976,10 @@ function autoValues() {
       info.notices.push({ text: 'A keret a Hunbasket csapatoldaláról jön (mezszám szerint rendezve). A kapitány-jelölés (©) az adatokban nincs: kézzel írd a név mögé, ha kell. A nevek hosszú, több keresztnevesek lerövidülnek (3 szó).' });
       if (t.type === 'rostergrid') info.notices.push({ text: 'A fotók a Hunbasketről valók (az MKOSZ engedélyével, letöltve a repóba). Ahol nincs fotó, helyőrző jelenik meg.' });
     }
+  } else if (t.type === 'livebox') {
+    const g = live.game;
+    if (!g) info.notices.push({ bad: true, text: 'Még nincs meccs betöltve: válaszd az Eddigi meccs sorban a párosítás meccsét (a központi gépen át nyitott stúdióban), vagy add meg a kódot.' });
+    else { v = bindLiveBox(store, lg, g, { ...(s.live || {}), fetchedAt: live.fetchedAt }); info.notices.push({ text: `Statisztika – ${g.teams.home.short} ${g.score.home}–${g.score.away} ${g.teams.away.short}, ${g.finished ? 'végeredmény' : 'élő állás'} (frissítve: ${live.fetchedAt}).` }); }
   } else if (t.type === 'liveleaders') {
     const g = live.game;
     if (!g) info.notices.push({ bad: true, text: 'Még nincs élő meccs betöltve: add meg a netcasting linket / kódot a Meccs mezőben, vagy illeszd be a hírcsatorna szövegét.' });
@@ -1190,7 +1219,7 @@ function fileName(values) {
     who = `magyar-kupa-${s.cd?.round || 'sorsolas'}`;
   } else if (t.type === 'tiebreak') {
     who = tbIds(s).map(id => club(lg, id)?.short).join('-') || 'csapatok';
-  } else if (t.type === 'liveteam' || t.type === 'liveleaders') {
+  } else if (t.type === 'liveteam' || t.type === 'liveleaders' || t.type === 'livebox') {
     who = live.game ? `${live.game.teams.home.short}-${live.game.teams.away.short}` : 'meccs';
   } else if (t.type === 'livestat') {
     const ch = live.game ? liveChoice(store, lg, live.game, s.live?.side === 'away' ? 'away' : 'home', s.live?.player) : null;
@@ -1932,7 +1961,7 @@ function applyZoom() {
 
 async function main() {
   document.querySelectorAll('.league-toggle button').forEach(b => b.onclick = () => (b.dataset.mode ? setMode(b.dataset.mode) : isCup() ? setMode('nb').then(() => switchLeague(b.dataset.league)) : switchLeague(b.dataset.league)));
-  $('templateList').onclick = e => { const b = e.target.closest('button'); if (!b) return; state.template[state.league] = b.dataset.id; ensureSelection(); renderTemplateList(); update(true); if (mobileMQ.matches) setTab('data'); };
+  $('templateList').onclick = async e => { const b = e.target.closest('button'); if (!b) return; state.template[state.league] = b.dataset.id; ensureSelection(); await ensurePrevGame(); renderTemplateList(); update(true); if (mobileMQ.matches) setTab('data'); };
   $('fields').addEventListener('input', onFieldEvent);
   $('fields').addEventListener('change', onFieldEvent);
   $('fields').addEventListener('click', e => { if (e.target.classList.contains('reset')) onFieldEvent(e); });

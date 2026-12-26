@@ -3384,11 +3384,13 @@ try {
     const kp = await kctx.newPage(); await kp.goto(`${URL}/graphics/index.html`); await kp.waitForSelector('#templateList button');
     await kp.click('#cupTab'); await kp.waitForSelector('#cupPair');
     const ids = await kp.$$eval('#templateList button', bs => bs.map(b => b.dataset.id));
-    assert.deepEqual(ids.slice(0, 4), ['cupdraw-men', 'cupwin-men', 'cupqual-men', 'cupintro-men']); assert.ok(!ids.includes('intro-men'), 'the cup tab has its own Intro'); assert.ok(ids.includes('cupintro-men') && ids.includes('h2h-men') && !ids.some(id => id.startsWith('live')), ids.join());
+    assert.deepEqual(ids.slice(0, 4), ['cupdraw-men', 'cupwin-men', 'cupqual-men', 'cupintro-men']); assert.ok(!ids.includes('intro-men'), 'the cup tab has its own Intro'); assert.ok(ids.includes('cupintro-men') && ids.includes('h2h-men') && !ids.includes('livestat-men') && ids.includes('liveteam-men'), ids.join());
     assert.match(await kp.textContent('#cupPair'), /Falco.*Szolnok/);
     await kp.click('[data-cuplg="women"]'); await kp.waitForFunction(() => document.querySelector('[data-cuplg="women"].on'));
     assert.match(await kp.textContent('#templateList button[data-id="cupdraw-women"]'), /Magyar Kupa/);
     assert.equal(await kp.$$eval('#cupPair option', o => o.length), 4); assert.equal(await kp.$eval('#teamSel', e => e.value), 'sopronbasket');
+    assert.match(await kp.textContent('#prevSel'), /Sopron Basket 106–64 BEAC Újbuda/, 'the pairing\'s earlier meeting of the season is offered (owner 2026-12-26)');
+    assert.match(await kp.textContent('#templateList button[data-id="liveteam-women"]'), /Eddigi meccs – csapatok összevetése/); assert.match(await kp.textContent('#templateList button[data-id="liveleaders-women"]'), /Eddigi meccs – három vezető/); assert.match(await kp.textContent('#templateList button[data-id="livebox-women"]'), /Eddigi meccs – Statisztika/);
     await kp.click('#templateList button[data-id="cupdraw-women"]'); await kp.waitForSelector('#cdRound');
     assert.match(await kp.textContent('#cdRound'), /Negyeddöntő \(4 párosítás\)/);
     const vals = await kp.evaluate(() => { const v = window.__studio.current().values; return ['r0.hname', 'r0.aname', 'r3.hname', 'r0.hseed', 'round', 'window'].map(k => v[k]?.text); });
