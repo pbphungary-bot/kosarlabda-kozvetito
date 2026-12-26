@@ -1,11 +1,11 @@
 import { levelGroups, miniTable } from './tiebreak.js';
 import { kupaStatus } from './kupaqual.js';
-import { loadDashboard, LEAGUES, SOURCES, gameKey } from './data.js';
+import { loadDashboard, LEAGUES, SOURCES, gameKey, windowText } from './data.js';
 import { readFile } from './xlsx.js';
 import * as LAY from './layout.js';
 import { importWorkbook, detectLeague, clubLabel, parseEredmenyekText, compKey } from './importer.js';
 import { club, CLUBS, clubIdStrict, FORMER_LOGOS } from './clubs.js';
-import { TB_PANEL, TEMPLATES, TEMPLATE_TYPES, templateById, rosterBuild, psBuild, psNormalize, rosterDims, STAT_ROWS, PC_BUILDERS, pcRowKeys, LIVE_BUILDERS, TEAMSTATS_BUILDERS, TEAMSTATS_MAX, LIVE_TEAM_BUILDERS, TEAM_LOOKS, TEAM_LOOK_LABELS, TEAM_LOOK_DEFAULT_KEY, storedTeamLook, teamLook, LIVE_LEADER_BUILDERS, LIVE_TEAM_STATS, liveTeamKeys, LIVE_VARIANTS, LIVE_STATS, liveKeys, liveVariant, LIVE_CORNERS, liveCorner, BUG, bugSizeOf, COACH_LOOKS, coachLook } from './templates.js';
+import { CUP_COLOR, TB_PANEL, TEMPLATES, TEMPLATE_TYPES, templateById, rosterBuild, psBuild, psNormalize, rosterDims, STAT_ROWS, PC_BUILDERS, pcRowKeys, LIVE_BUILDERS, TEAMSTATS_BUILDERS, TEAMSTATS_MAX, LIVE_TEAM_BUILDERS, TEAM_LOOKS, TEAM_LOOK_LABELS, TEAM_LOOK_DEFAULT_KEY, storedTeamLook, teamLook, LIVE_LEADER_BUILDERS, LIVE_TEAM_STATS, liveTeamKeys, LIVE_VARIANTS, LIVE_STATS, liveKeys, liveVariant, LIVE_CORNERS, liveCorner, BUG, bugSizeOf, COACH_LOOKS, coachLook } from './templates.js';
 import { render, loadFonts, measure, logoOutlines } from './engine.js';
 import { createPanels } from './panels.js';
 import { PACKAGE_ITEMS, fileNameFor, zipName, readmeText, buildZip } from './package.js';
@@ -35,6 +35,23 @@ const state = Object.assign({
   zoom: 'fit',
   baseOpacity: 0.965, // court/panel opacity of the export; null = the PSD's own value
 }, lsGet(LS.state, {}));
+// Magyar Kupa is its own entity (owner 2026-12-26): a second set of selections (league → round + pairing → team) next to the NB I/A one. `state.sel` / `state.template` always point at the set of the mode
+// in use, so every other function keeps working unchanged; `modes` keeps both sets and the league each mode was on.
+const modes = {
+  nb: { sel: state.sel, template: state.template, league: state.league },
+  cup: Object.assign({ sel: { men: {}, women: {} }, template: { men: 'cupdraw-men', women: 'cupdraw-women' }, league: 'men' }, state.cupMode || {}),
+};
+state.mode = state.mode === 'cup' ? 'cup' : 'nb';
+if (state.mode === 'cup') { state.sel = modes.cup.sel; state.template = modes.cup.template; state.league = modes.cup.league; }
+const isCup = () => state.mode === 'cup';
+/** The graphics of the Magyar Kupa entity, in this order: the cup's own ones first, then the ones that work from the picked pairing / team. NB I/A keeps all the others. */
+const CUP_OWN = ['cupdraw', 'cupwin', 'cupqual'];
+const CUP_ORDER = [...CUP_OWN, 'intro', 'nextmatch', 'comparison', 'h2h', 'formpair', 'nextfive', 'form', 'roster', 'rostergrid', 'teamstats', 'playercompare', 'playerspecial', 'coach', 'referees', 'schedule', 'results', 'resultrows', 'extra'];
+const modeTemplates = () => (isCup()
+  ? CUP_ORDER.map(ty => TEMPLATES.find(t => t.type === ty && t.league === state.league && (ty !== 'intro' || t.cup))).filter(Boolean) // the cup tab has its own Intro (title, round line)
+  : TEMPLATES.filter(t => t.league === state.league && !CUP_OWN.includes(t.type) && !t.cup));
+/** Every graphic of the Magyar Kupa tab carries the cup's colour on its panel border (official colours, owner 2026-12-26); the operator can change it per league (kept in the browser). */
+const cupBorder = () => { const c = (sel().cupBorder || '').trim(); return /^#[0-9a-f]{6}$/i.test(c) ? c : CUP_COLOR[state.league]; };
 let store = null;
 // saved layouts per template: { [templateId]: { benchmark: {items} | null, saved: { [name]: {items} } } }
 state.layouts = lsGet(LS.layouts, {});
@@ -59,7 +76,7 @@ function syncLiveSettings() {
     for (const k of LIVE_SHARED) if (from[k] !== undefined) to[k] = JSON.parse(JSON.stringify(from[k]));
   }
 }
-const saveState = () => { syncLiveSettings(); lsSet(LS.state, { league: state.league, template: state.template, sel: state.sel, overrides: state.overrides, teamOv: state.teamOv, zoom: state.zoom, baseOpacity: state.baseOpacity }); };
+const saveState = () => { syncLiveSettings(); modes[state.mode].league = state.league; lsSet(LS.state, { league: modes.nb.league, template: modes.nb.template, sel: modes.nb.sel, mode: state.mode, cupMode: { sel: modes.cup.sel, template: modes.cup.template, league: modes.cup.league }, overrides: state.overrides, teamOv: state.teamOv, zoom: state.zoom, baseOpacity: state.baseOpacity }); };
 const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); };
 
 let photoIds = new Set(); // ids of the downloaded player photos (players/index.json); a missing photo shows the placeholder
@@ -168,7 +185,7 @@ function renderFreshness() {
 
 // ───────────────────────── template list ─────────────────────────
 function renderTemplateList() {
-  const list = TEMPLATES.filter(t => t.league === state.league);
+  const list = modeTemplates();
   $('templateList').innerHTML = list.map(t => `<button data-id="${t.id}" class="${t.id === tpl().id ? 'on' : ''}">
     <img src="${t.thumb || `templates/${t.id}/thumb.jpg`}" alt="" loading="lazy"><span>${esc(TEMPLATE_TYPES[t.type])}</span></button>`).join('');
 }
@@ -181,7 +198,30 @@ function teamOptions(selected) {
   return store.clubs(state.league).map(c => `<option value="${c.id}" ${c.id === selected ? 'selected' : ''}>${esc(c.official)}${c.rank ? ` (${c.rank}.)` : ''}</option>`).join('');
 }
 
+/** The pairings of the hand-kept Magyar Kupa draw as a flat list: [{ round, idx, tie }], only pairings whose two clubs are known. */
+function cupPairings(lg) {
+  const out = [];
+  for (const r of store.league(lg).kupa?.rounds || []) (r.ties || []).forEach((t, idx) => { if (t.homeId && t.awayId) out.push({ round: r, idx, tie: t }); });
+  return out;
+}
+const cupPairLabel = p => `${club(state.league, p.tie.homeId)?.short || p.tie.home} – ${club(state.league, p.tie.awayId)?.short || p.tie.away}${p.tie.date ? ' · ' + fmtDate(p.tie.date) + (p.tie.time ? ' ' + p.tie.time : '') : ''}`;
+/** Picking a pairing: the match of every pairing-bound graphic becomes this pair (with the round / day / time / venue of the draw), the round of the pairings graphic follows. */
+function applyCupPairing(p) {
+  const s = sel(), r = p.round, t = p.tie;
+  s.cupPick = `${r.key}:${p.idx}`; (s.cd ||= {}).round = r.key;
+  s.custom = { homeId: t.homeId, awayId: t.awayId, cup: { roundName: r.name, round: r.key, competition: `Magyar Kupa – ${r.name}`, date: t.date || null, dateText: t.date ? null : windowText(r.from, r.to), time: t.time || null, venue: t.venue || null, score: t.score || null, homeSeed: t.homeSeed ?? null, awaySeed: t.awaySeed ?? null, halfRound: store.league(state.league).kupa?.halfRound || null } };
+}
+function ensureCupPairing() {
+  const s = sel(), all = cupPairings(state.league);
+  let p = all.find(x => `${x.round.key}:${x.idx}` === s.cupPick) || all[0];
+  if (!p) { s.custom = null; return; }
+  applyCupPairing(p); // refreshed on every load, so a day / time entered in the file reaches the graphics
+  const m = currentMatch();
+  if (!s.teamId || ![m.homeId, m.awayId].includes(s.teamId)) s.teamId = m.homeId;
+}
+
 function ensureSelection() {
+  if (isCup()) { ensureCupPairing(); return; }
   const s = sel(), lg = state.league;
   const up = store.upcoming(lg);
   if (!s.matchKey || !store.allFixtures(lg).some(m => matchKey(m) === s.matchKey)) s.matchKey = up[0] ? matchKey(up[0]) : null;
@@ -191,7 +231,12 @@ function ensureSelection() {
 
 function currentMatch() {
   const s = sel();
-  if (s.custom) return s.custom.homeId && s.custom.awayId ? { custom: true, homeId: s.custom.homeId, awayId: s.custom.awayId, home: club(state.league, s.custom.homeId).official, away: club(state.league, s.custom.awayId).official, roundNo: null, date: null, time: null } : null;
+  if (s.custom) {
+    if (!(s.custom.homeId && s.custom.awayId)) return null;
+    const c = s.custom.cup; // a pairing of the Magyar Kupa tab carries its round, day, time and venue (never invented: empty until entered)
+    return { custom: true, homeId: s.custom.homeId, awayId: s.custom.awayId, home: club(state.league, s.custom.homeId).official, away: club(state.league, s.custom.awayId).official, roundNo: null, date: c?.date || null, time: c?.time || null,
+      ...(c ? { cup: true, homeSeed: c.homeSeed, awaySeed: c.awaySeed, halfRound: c.halfRound, competition: c.competition, round: c.roundName, venue: c.venue, dateText: c.dateText, score: c.score, status: c.score ? 'finished' : 'scheduled' } : {}) };
+  }
   return store.allFixtures(state.league).find(m => matchKey(m) === s.matchKey) || null;
 }
 
@@ -496,9 +541,40 @@ function followHomeTeam(usesTeam) {
 /** The match and team pickers: two fixed lines at the very top of the page, the same for every graphic (owner 2026-11-27).
  *  The one the current graphic does not use is dimmed, but still works (match and team are shared by all graphics of a league). */
 const MATCH_TYPES = ['intro', 'comparison', 'playercompare', 'nextmatch', 'formpair', 'nextfive', 'h2h', 'referees'];
+/** The pick bar of the Magyar Kupa entity (owner 2026-12-26): league (men / women) → round → pairing → team of that pairing. */
+function renderCupPickBar(bar) {
+  const s = sel(), lg = state.league, all = cupPairings(lg), rounds = [...new Map(all.map(p => [p.round.key, p.round])).values()], cur = all.find(x => `${x.round.key}:${x.idx}` === s.cupPick) || all[0];
+  const inRound = cur ? all.filter(x => x.round.key === cur.round.key) : [], m = currentMatch();
+  bar.innerHTML = `
+    <div class="pick-row"><b>Bajnokság</b>
+      <span class="cup-lg"><button type="button" data-cuplg="men" class="${lg === 'men' ? 'on' : ''}">Férfi</button><button type="button" data-cuplg="women" class="${lg === 'women' ? 'on' : ''}">Női</button></span>
+      <small class="hint">${lg === 'men' ? 'Zsíros Tibor Férfi Magyar Kupa' : 'Killik László Női Magyar Kupa'}</small></div>
+    <div class="pick-row"><b>Szegély színe</b>
+      <input type="color" id="cupBorder" value="${cupBorder()}" aria-label="Szegély színe"><input type="text" id="cupBorderHex" value="${cupBorder()}" maxlength="7" size="8" aria-label="Szegély színe (hex)">
+      <button type="button" id="cupBorderReset" title="Vissza a verseny hivatalos színére">Hivatalos szín (${CUP_COLOR[lg]})</button><small class="hint">minden kupa-grafikára érvényes (${lg === 'men' ? 'férfi' : 'női'})</small></div>
+    ${all.length ? `<div class="pick-row"><b>Kör és párosítás</b>
+      <select id="cupRound" aria-label="Kör">${rounds.map(r => `<option value="${esc(r.key)}" ${r.key === cur.round.key ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</select>
+      <select id="cupPair" class="pick-main" aria-label="Párosítás">${inRound.map(x => `<option value="${x.round.key}:${x.idx}" ${x === cur ? 'selected' : ''}>${esc(cupPairLabel(x))}</option>`).join('')}</select></div>
+    <div class="pick-row"><b>Csapat</b>
+      <select id="teamSel" class="pick-main" aria-label="Csapat">${[m.homeId, m.awayId].map(id => `<option value="${id}" ${id === s.teamId ? 'selected' : ''}>${esc(club(lg, id).official)}${id === m.homeId ? ' (hazai)' : ' (vendég)'}</option>`).join('')}</select></div>`
+    : '<div class="pick-row"><div class="notice">Ehhez a bajnoksághoz még nincs Magyar Kupa sorsolás (data/magyar_kupa_*.json).</div></div>'}`;
+  const setBorder = c => { sel().cupBorder = c === CUP_COLOR[lg] ? '' : c; $('cupBorder').value = cupBorder(); $('cupBorderHex').value = cupBorder(); update(false); saveState(); };
+  $('cupBorder').oninput = e => setBorder(e.target.value);
+  $('cupBorderHex').onchange = e => { const c = e.target.value.trim(); if (/^#[0-9a-f]{6}$/i.test(c)) setBorder(c.toLowerCase()); else e.target.value = cupBorder(); };
+  $('cupBorderReset').onclick = () => setBorder(CUP_COLOR[lg]);
+  bar.querySelectorAll('[data-cuplg]').forEach(b => b.onclick = () => { if (b.dataset.cuplg !== state.league) switchLeague(b.dataset.cuplg); });
+  const pick = p => { applyCupPairing(p); resetMatchOverrides(); resetFormOverrides(); followHomeTeam(true); renderSelection(); update(true); saveState(); };
+  if ($('cupRound')) $('cupRound').onchange = e => pick(all.find(x => x.round.key === e.target.value));
+  if ($('cupPair')) $('cupPair').onchange = e => pick(all.find(x => `${x.round.key}:${x.idx}` === e.target.value));
+  if ($('teamSel')) $('teamSel').onchange = e => { setTeam(e.target.value, true); update(true); };
+  const stack = $('topStack');
+  if (stack) document.documentElement.style.setProperty('--top-h', stack.offsetHeight + 'px');
+}
+
 function renderPickBar() {
   const t = tpl(), s = sel(), lg = state.league, bar = $('pickBar');
   if (!bar) return;
+  if (isCup()) return renderCupPickBar(bar);
   const isRef = t.type === 'referees', usesMatch = MATCH_TYPES.includes(t.type), usesTeam = !usesMatch && !isLiveType(t.type) && t.type !== 'extra' && t.type !== 'tiebreak' && t.type !== 'cupdraw' && t.type !== 'cupwin' && t.type !== 'cupqual';
   const showPast = !!s.showPast;
   const hasRefs = m => !!store.matchStaff(lg, m)?.referees?.length;
@@ -962,6 +1038,7 @@ function autoValues() {
   const f = store.freshness(lg);
   const stale = Object.entries(f).filter(([, x]) => x.stale).map(([k]) => ({ fixtures: 'menetrend', standings: 'tabella', teamStats: 'csapatstatisztika', players: 'játékosstatisztika' }[k]));
   if (stale.length && t.type !== 'referees' && !isLiveType(t.type)) info.notices.push({ text: `Régi adat (48 óránál régebbi): ${stale.join(', ')}. Adás előtt ellenőrizd az értékeket.` });
+  if (isCup() && t.elements.some(e => e.id === 'panel' && e.type === 'framed')) v.panel = { ...(v.panel || {}), stroke: cupBorder() }; // the cup tab: every panel border in the cup's colour
   return { v, info };
 }
 
@@ -1739,9 +1816,23 @@ function wireLayoutEditor() {
 }
 
 // ───────────────────────── wiring ─────────────────────────
+/** Switch between the NB I/A tabs and the Magyar Kupa entity: the selections of the two never mix (each keeps its own league, graphic and picks). */
+async function setMode(mode) {
+  if (mode === state.mode) return;
+  modes[state.mode].league = state.league;
+  state.mode = mode; state.sel = modes[mode].sel; state.template = modes[mode].template;
+  for (const lg of ['men', 'women']) state.sel[lg] ||= {};
+  if (!state.template[modes[mode].league]) state.template[modes[mode].league] = mode === 'cup' ? `cupdraw-${modes[mode].league}` : `intro-${modes[mode].league}`;
+  selectedId = null;
+  await switchLeague(modes[mode].league, true);
+  saveState();
+}
+const syncTabs = () => document.querySelectorAll('.league-toggle button').forEach(b => b.classList.toggle('on', b.dataset.mode ? isCup() : !isCup() && b.dataset.league === state.league));
 async function switchLeague(lg, keep) {
   state.league = lg;
-  document.querySelectorAll('.league-toggle button').forEach(b => b.classList.toggle('on', b.dataset.league === lg));
+  // a template of the other league / mode cannot stay open: fall back to this mode's first graphic
+  if (!modeTemplates().some(t => t.id === state.template[lg])) state.template[lg] = (modeTemplates()[0] || {}).id;
+  syncTabs();
   await loadLeagueImages(lg);
   if (!keep) ensureSelection(); else ensureSelection();
   renderFreshness();
@@ -1840,7 +1931,7 @@ function applyZoom() {
 }
 
 async function main() {
-  document.querySelectorAll('.league-toggle button').forEach(b => b.onclick = () => switchLeague(b.dataset.league));
+  document.querySelectorAll('.league-toggle button').forEach(b => b.onclick = () => (b.dataset.mode ? setMode(b.dataset.mode) : isCup() ? setMode('nb').then(() => switchLeague(b.dataset.league)) : switchLeague(b.dataset.league)));
   $('templateList').onclick = e => { const b = e.target.closest('button'); if (!b) return; state.template[state.league] = b.dataset.id; ensureSelection(); renderTemplateList(); update(true); if (mobileMQ.matches) setTab('data'); };
   $('fields').addEventListener('input', onFieldEvent);
   $('fields').addEventListener('change', onFieldEvent);
