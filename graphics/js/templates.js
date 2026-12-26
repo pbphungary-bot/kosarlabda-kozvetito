@@ -670,6 +670,7 @@ function cupWinnersTpl(id, league) {
   const { x, y, w, pad, head, max } = CW_PANEL, op = 0.9882, h = cwHeight(max > 13 ? 13 : max), els = [cupFrame(league, x, y, w, h), trioEl(league, x + w / 2, y + h + TRIO_GAP, 1, true)];
   const txt = (size, extra) => ({ type: 'text', group: 'Korábbi győztesek', size, tracking: 25, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
   const hy = y + pad + 40, p0 = cwPitch(13);
+  els.push({ id: 'trophy', type: 'image', label: 'Vándorserleg (a kupa képe)', group: 'Panel', box: [x + w - pad - 105, y + h / 2, 205, 640], fit: 'contain', opacity: op, fixedSrc: true });
   els.push(
     txt(58, { id: 'title', label: 'Cím (a kupa neve)', x: x + w / 2, y: hy + 0.3715 * 58, align: 'center', maxWidth: w - pad * 2 - 16, minScale: 0.5 }),
     txt(44, { id: 'sub', label: 'Alcím', x: x + w / 2, y: hy + 62 + 0.3715 * 44, align: 'center', defaultText: 'KORÁBBI GYŐZTESEK', fixed: true, color: '#ffc929', maxWidth: w - pad * 2 - 16, minScale: 0.6 }),

@@ -6,7 +6,7 @@ import { club, clubIdStrict, logoKeyFor, FORMER_LOGOS } from './clubs.js';
 import { playedPlayers, topByEff, mmss } from './live.js';
 import { startersOf, gameBegun, sidePoints } from './lineup.js';
 import { timeoutsLeft, teamFouls, periodText, teamCode, scoreMode } from './scoreboard.js';
-import { SB_COLORS, LB_COLORS, LB_MAX_ROWS, LB, LNS, liveBoxSize, liveBoxLineLayout, liveBoxNameCol, liveBoxLogos, LB_PM } from './templates.js';
+import { SB_COLORS, LB_COLORS, LB_MAX_ROWS, LB, LNS, liveBoxSize, liveBoxLineLayout, liveBoxNameCol, liveBoxLogos, lgTextWidth, LB_PM } from './templates.js';
 import { miniTable } from './tiebreak.js';
 import { kupaStatus } from './kupaqual.js';
 import { SOFT_FILL, liveBarsLayout, liveBarBox, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, CD_PANEL, cdHeight, CUP_TITLES, CW_PANEL, cwPitch, cwHeight, CQ_PANEL, cqHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
@@ -844,11 +844,15 @@ export function bindCupWinners(store, lg) {
   v.panel = n ? { geom: { box: [x + w / 2, y + h / 2, w, h] } } : { visible: false };
   v.strip = n ? trio(lg, { geom: { box: trioBox(lg, x + w / 2, y + h + TRIO_GAP, 1, true) } }) : trio(lg, { visible: false });
   v.title = { text: (kw?.title || '').toLocaleUpperCase('hu'), source: src };
+  // the cup's own picture (the men's wandering trophy, owner 2026-12-26) at the right, as tall as the rows; the names keep clear of it. The women's trophy picture has not been given yet: nothing is drawn.
+  const trophy = lg === 'men' && n, rowsTop = y + pad + head, rowsH = h - pad - CW_PANEL.foot - head - pad, th = Math.min(720, rowsH + 40), tw = th * 230 / 721;
+  v.trophy = trophy ? { src: 'cup/trophy-men', source: 'A Zsíros Tibor Férfi Magyar Kupa vándorserlege (a tulajdonos képe)', geom: { box: [x + w - pad - tw / 2 - 2, rowsTop + rowsH / 2, tw, th] } } : { src: '', visible: false, source: 'Ehhez a kupához még nincs serleg-kép' };
+  const nameW = w - pad * 2 - 140 - (trophy ? tw + 16 : 0);
   for (let r = 0; r < CW_PANEL.max; r++) {
     const R = rows[r];
     if (!R) { v[`r${r}.year`] = { text: '' }; v[`r${r}.name`] = { text: '' }; continue; }
     const cy = y + pad + head + p * r + p / 2, geom = { size, y: cy + 0.3715 * size }; // the middle line of a row stays on the row's centre
-    v[`r${r}.year`] = { text: String(R.year), source: src, geom }; v[`r${r}.name`] = { text: R.name, source: src, geom };
+    v[`r${r}.year`] = { text: String(R.year), source: src, geom }; v[`r${r}.name`] = { text: R.name, source: src, geom: { ...geom, maxWidth: nameW } };
   }
   return { values: v, rows, n, pitch: p, size, base: p0 };
 }
@@ -1122,9 +1126,11 @@ export function bindLiveBox(store, lg, game, sel = {}) {
     { const g = liveBoxLogos(liveBoxSize(0, 0).w, L.W); v.mark.geom = { box: g.mark }; v.pbp.geom = { box: g.tip }; } // the sponsor logos 75 px from the ends of the score block
     const head = i => (i < 4 ? String(i + 1) : ot === 1 ? 'H' : `H${i - 3}`);
     v['lsp.name'] = { text: '', visible: false }; v.lspT = { text: '', visible: false }; // no header over the total column (owner 2026-12-12)
+    // both team names of the line score are drawn at the SAME size (owner 2026-12-26: "looks weird that one is smaller"): when the longer one has to shrink to fit the column, the other shrinks with it
+    const nameSize = Math.round(LNS.sizes[1] * Math.min(1, Math.max(0.5, (L.nameCol - 2) / Math.max(...names.map(t => lgTextWidth(t, LNS.sizes[1])), 1))) * 10) / 10;
     for (const [key, side, q, score, ri] of [['h', 'home', qh, game.score.home, 1], ['a', 'away', qa, game.score.away, 2]]) {
       const t = game.teams[side], id = clubIdStrict(lg, t.short) || clubIdStrict(lg, t.name) || null;
-      v[`ls${key}.name`] = { text: names[ri - 1], source: 'Csapatnév', geom: { x: L.name, maxWidth: L.nameCol } };
+      v[`ls${key}.name`] = { text: names[ri - 1], source: 'Csapatnév', geom: { x: L.name, maxWidth: L.nameCol, size: nameSize, y: LB.y + LNS.rows[ri] + 0.3715 * nameSize } }; // the middle line stays where it was (middle = baseline − 0.3715 × size)
       v[`ls${key}.logo`] = id ? { ...logo(lg, id), geom: { box: [L.logo, LB.y + LNS.rows[ri], LNS.logo, LNS.logo] } } : { src: '', visible: false, source: 'A klub logója nem található' };
       v[`ls${key}T`] = { text: String(score), source: `${src} – állás`, geom: { x: L.tot } };
     }
