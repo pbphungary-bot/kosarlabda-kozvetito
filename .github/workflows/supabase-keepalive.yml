@@ -1,0 +1,16 @@
+name: Supabase keep-alive
+# The free Supabase project of the shared dashboard notes is paused after 7 days without activity (owner 2026-12-26). One read every 2 days keeps it awake.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 */2 * *'
+permissions:
+  contents: read
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read one row of the notes table (public key, read only)
+        run: python3 scripts/supabase_keepalive.py
