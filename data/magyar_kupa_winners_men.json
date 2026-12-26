@@ -1,0 +1,61 @@
+{
+ "updated_at": "2026-12-26",
+ "source": "A tulajdonos PSD-i (korábbi győztesek, ellenőrizve) + a 2026-os győztes a tulajdonos szerint",
+ "hand_kept": true,
+ "note": "Kézzel vezetett fájl: a Magyar Kupa korábbi győztesei, a legfrissebb elöl. Új döntő után egy sort kell a lista elejére írni. A grafika annyi sort mutat, ahány itt van.",
+ "title": "Zsíros Tibor Férfi Magyar Kupa",
+ "winners": [
+  {
+   "year": 2026,
+   "name": "Szolnoki Olajbányász"
+  },
+  {
+   "year": 2025,
+   "name": "Falco Vulcano Energia KC"
+  },
+  {
+   "year": 2024,
+   "name": "Szolnoki Olaj KK"
+  },
+  {
+   "year": 2023,
+   "name": "Falco Vulcano Energia KC"
+  },
+  {
+   "year": 2022,
+   "name": "Szolnoki Olajbányász"
+  },
+  {
+   "year": 2021,
+   "name": "Falco Vulcano Energia KC"
+  },
+  {
+   "year": 2020,
+   "name": "COVID-miatt törölve"
+  },
+  {
+   "year": 2019,
+   "name": "Szolnoki Olaj KK"
+  },
+  {
+   "year": 2018,
+   "name": "Szolnoki Olaj KK"
+  },
+  {
+   "year": 2017,
+   "name": "Alba Fehérvár"
+  },
+  {
+   "year": 2016,
+   "name": "EGIS Körmend"
+  },
+  {
+   "year": 2015,
+   "name": "Szolnoki Olaj KK"
+  },
+  {
+   "year": 2014,
+   "name": "Szolnoki Olaj KK"
+  }
+ ]
+}

@@ -18,6 +18,7 @@ export const SOURCES = {
   referees: { men: 'referees_men.json', women: 'referees_women.json', label: 'Játékvezetők, ellenőr, helyszín (Hunbasket)' },
   cups: { men: 'cups_men.json', women: 'cups_women.json', label: 'Európai / kupameccsek (FIBA)', optional: true },
   kupa: { men: 'magyar_kupa_men.json', women: 'magyar_kupa_women.json', label: 'Magyar Kupa párosítások (kézzel vezetett)', optional: true },
+  kupaw: { men: 'magyar_kupa_winners_men.json', women: 'magyar_kupa_winners_women.json', label: 'Magyar Kupa – korábbi győztesek (kézzel vezetett)', optional: true },
   kupaq: { men: 'kupa_qualification_men.json', women: 'kupa_qualification_women.json', label: 'Magyar Kupa kisokos – feltételek (kézzel vezetett)', optional: true },
   playerPages: { men: 'player_pages_men.json', women: 'player_pages_women.json', label: 'Játékosoldalak (Hunbasket)', optional: true, lazy: true },
   previews: { men: 'previews.json', women: 'previews.json', label: 'Előzetes-nyilatkozatok (BB1)', optional: true, lazy: true },
@@ -121,6 +122,7 @@ export class Store {
       L.updated.cups = r.cups.updated_at || null;
       L.cups = (r.cups.games || []).filter(g => g.date && (g.homeId || g.awayId));
     }
+    if (r.kupaw) L.kupaw = r.kupaw; // hand-kept list of the former cup winners (Magyar Kupa – korábbi győztesek)
     if (r.kupaq) L.kupaq = r.kupaq; // hand-kept qualification conditions (kupaqual.js); no freshness entry
     if (r.kupa) { // the Hungarian Cup draw, a hand-kept file (owner 2026-12-18): one game per pairing, dated by the round's window until the exact day is entered
       L.kupa = r.kupa; // no freshness entry: a hand-kept file never goes stale

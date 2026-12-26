@@ -1,0 +1,61 @@
+{
+ "updated_at": "2026-12-26",
+ "source": "A tulajdonos PSD-i (korábbi győztesek, ellenőrizve) + a 2026-os győztes a tulajdonos szerint",
+ "hand_kept": true,
+ "note": "Kézzel vezetett fájl: a Magyar Kupa korábbi győztesei, a legfrissebb elöl. Új döntő után egy sort kell a lista elejére írni. A grafika annyi sort mutat, ahány itt van.",
+ "title": "Killik László Női Magyar Kupa",
+ "winners": [
+  {
+   "year": 2026,
+   "name": "Sopron Basket"
+  },
+  {
+   "year": 2025,
+   "name": "Diósgyőri VTK-HunTherm"
+  },
+  {
+   "year": 2024,
+   "name": "Sopron Basket"
+  },
+  {
+   "year": 2023,
+   "name": "Sopron Basket"
+  },
+  {
+   "year": 2022,
+   "name": "Diósgyőri VTK"
+  },
+  {
+   "year": 2021,
+   "name": "Sopron Basket"
+  },
+  {
+   "year": 2020,
+   "name": "Sopron Basket"
+  },
+  {
+   "year": 2019,
+   "name": "Sopron Basket"
+  },
+  {
+   "year": 2018,
+   "name": "Atomerőmű KSC Szekszárd"
+  },
+  {
+   "year": 2017,
+   "name": "Uniqa Sopron"
+  },
+  {
+   "year": 2016,
+   "name": "Aluinvent-Diósgyőri VTK-Miskolc"
+  },
+  {
+   "year": 2015,
+   "name": "Uniqa-Euroleasing Sopron"
+  },
+  {
+   "year": 2014,
+   "name": "PEAC-Pécs"
+  }
+ ]
+}
