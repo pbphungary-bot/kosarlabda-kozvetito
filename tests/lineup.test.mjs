@@ -183,6 +183,16 @@ test('Statisztika: PE total = 5 × the minutes played (the netcasting page count
   assert.equal(bindLiveBox(store, 'women', game, { boxLine: '#123456' })['h.bar'].fill, '#123456', 'the admin line colour wins over the club colour');
 });
 
+test('Statisztika (owner 2026-12-26): the two team names of the line score are drawn at the same size, also when the longer one has to shrink', async () => {
+  const { bindLiveBox } = await import('../graphics/js/binders.js'), { LNS, LB } = await import('../graphics/js/templates.js');
+  const g = JSON.parse(JSON.stringify(game));
+  g.teams.home.short = 'Falco-Vulcano Energia KC Szombathely'; g.teams.home.name = g.teams.home.short; g.teams.away.short = 'DEAC'; g.teams.away.name = 'DEAC';
+  const v = bindLiveBox(store, 'men', g, {});
+  assert.ok(v['lsh.name'].geom.size < LNS.sizes[1], 'the long name shrinks'); assert.equal(v['lsh.name'].geom.size, v['lsa.name'].geom.size, 'and the short one shrinks with it');
+  assert.ok(Math.abs(v['lsa.name'].geom.y - (LB.y + LNS.rows[2] + 0.3715 * v['lsa.name'].geom.size)) < 1e-9, 'the middle line stays: baseline = middle + 0.3715 × size');
+  const w = bindLiveBox(store, 'women', game, {}); assert.equal(w['lsh.name'].geom.size, w['lsa.name'].geom.size);
+});
+
 test('Statisztika: the shadow (text outline) colour is the owner\'s; the Play by Play logo is on the title; no tab', async () => {
   const { liveBoxTemplate } = await import('../graphics/js/templates.js');
   const def = liveBoxTemplate('women', 12, 12), red = liveBoxTemplate('women', 12, 12, { shadow: '#ff0000', head: '#00ff00' });
