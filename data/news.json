@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T01:40:43.766558+00:00",
+  "checked_at": "2026-12-27T07:49:46.397852+00:00",
   "sources": [
     {
       "source": "BB1.hu",
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 30,
+      "added": 1,
+      "repaired": 29,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -558,15 +558,12 @@
       "attempted": 30,
       "already_saved": 0,
       "added": 0,
-      "repaired": 26,
-      "article_errors": 4,
+      "repaired": 29,
+      "article_errors": 1,
       "listing_errors": [
-        "article https://tfse.hu/44474-2/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/a-cimvedo-ellen-jatsszuk-az-ev-utolso-hazai-bajnokijat/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/huszpontos-hatranybol-az-utolso-dobasig-egy-ponttal-maradtunk-alul-a-vasas-ellen/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/a-vasas-erkezik-a-koltaiba-az-1971-es-bajnokcsapatot-koszontjuk/: TimeoutError: The read operation timed out"
+        "article https://tfse.hu/a-masodik-negyedben-kerult-donto-elonybe-a-sopron/: TimeoutError: The read operation timed out"
       ],
-      "usable_articles": 26,
+      "usable_articles": 29,
       "source_coverage": true
     }
   ],
@@ -19527,6 +19524,19 @@
       "title": "SOROZATBAN A MÁSODIK MECCSÜNKÖN KÖVETJÜK EL UGYANAZOKAT A HIBÁKAT…",
       "summary": "SOROZATBAN A MÁSODIK MECCSÜNKÖN KÖVETJÜK EL UGYANAZOKAT A HIBÁKAT…",
       "url": "https://falcokc.com/sorozatban-a-masodik-meccsunkon-kovetjuk-el-ugyanazokat-a-hibakat/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "SIKERESEN ZÁRULT A JÓTÉKONYSÁGI LICIT!",
+      "summary": "SIKERESEN ZÁRULT A JÓTÉKONYSÁGI LICIT!",
+      "url": "https://falcokc.com/sikeresen-zarult-a-jotekonysagi-licit/",
       "published_at": null,
       "summary_method": "headline_fallback",
       "publisher_club": "Falco KC Szombathely",
