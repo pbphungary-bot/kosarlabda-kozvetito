@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T22:21:59.389366+00:00",
+  "checked_at": "2026-12-27T01:40:43.766558+00:00",
   "statistics": {
     "total": 2043,
     "fresh": 839,
@@ -7,10 +7,10 @@
     "missing_dates": 434,
     "headline_only": 812,
     "untagged": 864,
-    "sources_ok": 20,
-    "sources_partial": 1,
+    "sources_ok": 19,
+    "sources_partial": 2,
     "sources_failed": 10,
-    "new_articles": 2,
+    "new_articles": 1,
     "sources_total": 31,
     "clubs_with_direct_source_coverage": 16,
     "clubs_configured": 25
@@ -29,7 +29,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 1,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -565,18 +565,23 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "ok",
-      "reason": "articles_available",
+      "status": "partial",
+      "reason": "partial_extraction_or_listing_failure",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
       "candidates": 30,
       "attempted": 30,
       "already_saved": 0,
       "added": 0,
-      "repaired": 30,
-      "article_errors": 0,
-      "listing_errors": [],
-      "usable_articles": 30,
+      "repaired": 26,
+      "article_errors": 4,
+      "listing_errors": [
+        "article https://tfse.hu/44474-2/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/a-cimvedo-ellen-jatsszuk-az-ev-utolso-hazai-bajnokijat/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/huszpontos-hatranybol-az-utolso-dobasig-egy-ponttal-maradtunk-alul-a-vasas-ellen/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/a-vasas-erkezik-a-koltaiba-az-1971-es-bajnokcsapatot-koszontjuk/: TimeoutError: The read operation timed out"
+      ],
+      "usable_articles": 26,
       "source_coverage": true
     }
   ],
