@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-27T19:29:30.763715+00:00",
+  "checked_at": "2026-12-27T23:13:16.453623+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 1,
+      "added": 0,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -14,7 +14,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 0,
+      "added": 2,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -47,8 +47,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 48,
-      "added": 0,
-      "repaired": 48,
+      "added": 1,
+      "repaired": 47,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -550,24 +550,51 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "partial",
-      "reason": "partial_extraction_or_listing_failure",
+      "status": "ok",
+      "reason": "articles_available",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
       "candidates": 31,
       "attempted": 30,
       "already_saved": 0,
       "added": 0,
-      "repaired": 29,
-      "article_errors": 1,
-      "listing_errors": [
-        "article https://tfse.hu/ket-otszettes-bravur-es-kupanegyeddonto-igy-telt-a-noi-roplabdacsapat-osze/: TimeoutError: The read operation timed out"
-      ],
-      "usable_articles": 29,
+      "repaired": 30,
+      "article_errors": 0,
+      "listing_errors": [],
+      "usable_articles": 30,
       "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "WBasket.hu",
+      "title": "Válogatottunk világbajnoki szereplését is kiemelte a FIBA",
+      "summary": "A karácsonyi hétvégén publikált év végi visszatekintő összeállítást a Nemzetközi Kosárlabda Szövetség (FIBA) a szeptemberi, berlini női világbajnokság tíz legemlékezetesebb történetéről.",
+      "url": "https://wbasket.hu/valogatottunk-vilagbajnoki-szerepleset-is-kiemelte-a-fiba/",
+      "published_at": "2026.12.27. 23:12",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Nézőtéri rendbontás miatt félbeszakadt a Török Kupa fináléja, hétfőn fejezik be a meccset",
+      "summary": "Nézőtéri rendbontás miatt nem tudták befejezni vasárnap a Török Kupa 2026-os fináléját, melyet a Juhász Dorkával felálló Galatasaray és a Fenerbahce vívott.",
+      "url": "https://wbasket.hu/nezoteri-rendbontas-miatt-felbeszakadt-a-torok-kupa-finaleja-hetfon-fejezik-be-a-meccset/",
+      "published_at": "2026.12.27. 23:08",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "Nemzeti Sport",
+      "title": "Óriási botrány a lelátón, félbeszakadt Juhász Dorkáék kupadöntője – videó",
+      "summary": "Óriási botrány a lelátón, félbeszakadt Juhász Dorkáék kupadöntője – videó",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/oriasi-botrany-a-lelaton-felbeszakadt-juhasz-dorkaek-kupadontoje-video/",
+      "published_at": "2026-12-27T20:31:25+01:00",
+      "summary_method": "headline_fallback",
+      "teams": []
+    },
     {
       "source": "BB1.hu",
       "title": "Hol van már a tavalyi légiós? – 3. rész",

@@ -1,16 +1,16 @@
 {
-  "checked_at": "2026-12-27T19:29:30.763715+00:00",
+  "checked_at": "2026-12-27T23:13:16.453623+00:00",
   "statistics": {
-    "total": 2048,
-    "fresh": 830,
-    "fresh_with_summary": 637,
+    "total": 2051,
+    "fresh": 832,
+    "fresh_with_summary": 638,
     "missing_dates": 436,
-    "headline_only": 814,
-    "untagged": 865,
-    "sources_ok": 19,
-    "sources_partial": 2,
+    "headline_only": 815,
+    "untagged": 868,
+    "sources_ok": 20,
+    "sources_partial": 1,
     "sources_failed": 10,
-    "new_articles": 2,
+    "new_articles": 4,
     "sources_total": 31,
     "clubs_with_direct_source_coverage": 16,
     "clubs_configured": 25
@@ -20,7 +20,7 @@
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 1,
+      "added": 0,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -29,7 +29,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 0,
+      "added": 2,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -62,8 +62,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 48,
-      "added": 0,
-      "repaired": 48,
+      "added": 1,
+      "repaired": 47,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -565,20 +565,18 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "partial",
-      "reason": "partial_extraction_or_listing_failure",
+      "status": "ok",
+      "reason": "articles_available",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
       "candidates": 31,
       "attempted": 30,
       "already_saved": 0,
       "added": 0,
-      "repaired": 29,
-      "article_errors": 1,
-      "listing_errors": [
-        "article https://tfse.hu/ket-otszettes-bravur-es-kupanegyeddonto-igy-telt-a-noi-roplabdacsapat-osze/: TimeoutError: The read operation timed out"
-      ],
-      "usable_articles": 29,
+      "repaired": 30,
+      "article_errors": 0,
+      "listing_errors": [],
+      "usable_articles": 30,
       "source_coverage": true
     }
   ],
