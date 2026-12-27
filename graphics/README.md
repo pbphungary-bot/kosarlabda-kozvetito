@@ -459,3 +459,6 @@ Ha az OBS-ben egy élő grafika (pl. a Statisztika) megáll, az oldal **egy-két
 
 ### Megosztott jegyzetek: a Supabase nem alszik el (2026-12-26)
 A Közvetítőhub megosztott jegyzeteit tároló ingyenes Supabase-projektet a Supabase 7 nap tétlenség után felfüggeszti. Egy ütemezett GitHub-feladat (`supabase-keepalive`, kétnaponta) egyetlen olvasással aktívan tartja, a jegyzetek közben nem változnak. Ha a feladat egyszer hibával leáll, a GitHub e-mailt küld.
+
+## Utánpótlás döntők (TERV – még nincs megépítve, 2026-12-27)
+A 7 utánpótlás-bajnokság **A döntőjének** (nyolcas döntő) grafikái készülnek majd: U21 fiú (Morgen Ferdinánd Emlékbajnokság), U19 fiú, U18 leány, U16 fiú, U16 leány, U14 fiú, U14 leány. Mindegyik ugyanazt a keretet kapja, csak a keret színe más (versenyenként állítható hexa kóddal), a logósor: Hunbasket · a verseny saját logója · Play By Play (Tippmix **nincs**). Betűtípus: League Gothic. Egy „ki lenne most benne a döntőben" nézet is lesz (biztos / még nyitott helyek, döntetlennél az NB I A szabálya: az érintett csapatok egymás elleni mini táblája). Részletek: `docs/youth.md`; ami még hiányzik: `docs/open-items.md`.
