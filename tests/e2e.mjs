@@ -1368,14 +1368,17 @@ try {
   });
 
   await check('dashboard Csapatok: open button sits in the card header row, way back, printable team sheet, clean crests', async () => {
-    const dp = await (await hermetic(await browser.newContext({ viewport: { width: 1440, height: 900 } }))).newPage();
+    const dctx = await hermetic(await browser.newContext({ viewport: { width: 1440, height: 900 } }));
+    // the crests arrive late (as on a loaded CI runner): a crest that is lazy AND far below the fold then never starts loading, because the overview ribbon's copy is not in the cache yet (this made the check time out only on GitHub, 2026-12-27/28)
+    await dctx.route(/\/graphics\/logos\//, async r => { await new Promise(res => setTimeout(res, 1200)); await r.continue(); });
+    const dp = await dctx.newPage();
     await dp.addInitScript(() => { window.__printed = 0; window.print = () => { window.__printed++; }; });
     await dp.goto(`${URL}/index.html`);
     await dp.click('nav [data-tab="teams"]');
     await dp.waitForSelector('#teamCards .club-panel .club-panel-head .open-team');
     const same = await dp.$eval('#teamCards .club-panel', c => { const h = c.querySelector('h3').getBoundingClientRect(), b = c.querySelector('.open-team').getBoundingClientRect(); return Math.abs((h.top + h.bottom) / 2 - (b.top + b.bottom) / 2) < 30 && b.left > h.right; });
     assert.ok(same, 'button on the same line as the team name, to its right');
-    await dp.waitForFunction(() => [...document.querySelectorAll('#teamCards .club-mark img')].every(i => i.complete && i.naturalWidth > 0), null, { timeout: 60000 });
+    await dp.waitForFunction(() => [...document.querySelectorAll('#teamCards .club-mark img')].every(i => i.complete && i.naturalWidth > 0), null, { timeout: 20000 });
     assert.ok((await dp.$$eval('#teamCards .club-mark img', is => is.every(i => i.getAttribute('src').startsWith('graphics/logos/')))), 'transparent studio logos');
     await dp.click('.open-team >> nth=0');
     await dp.waitForSelector('.team-back');

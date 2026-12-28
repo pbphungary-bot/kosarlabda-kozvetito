@@ -5,6 +5,7 @@ Detail file of the project record. The short front page is `MANIFEST.md`; the te
 ## 6. Open items / ideas
 
 **How to write an entry (owner rule 2026-12-26):** every merged PR records what it left open here – tag it **OPTION** (a choice for the owner, e.g. "should *idei* switch to all series?") or **TASK** (decided, still to build) – and the PR description has a `Left open: …` line. Entries below older than this rule are untagged.
+- **OPTION (2026-12-28):** the only remaining `loading="lazy"` image is the studio template thumbnail list (`graphics/js/app.js`, many different files, no test waits on it); left as is.
 
 **Open items of 2026-12-14 (live OBS round):** (a) referee alert: the e-mail is built as a GitHub issue (the owner must Watch the repo); extras NOT built (not asked): kick-off time / venue / postponement alerts, phone push. (b) The golf-app messages in the chat belong to another repository (no code here); waiting for the owner to name it. (c) All features of this round are REVIEW until the owner approves them in a live game.
 
