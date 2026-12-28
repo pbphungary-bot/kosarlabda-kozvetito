@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T10:48:19.463593+00:00",
+  "checked_at": "2026-12-28T21:19:18.403147+00:00",
   "sources": [
     {
       "source": "BB1.hu",
@@ -23,8 +23,8 @@
       "source": "Hunbasket",
       "status": "ok",
       "candidates": 12,
-      "added": 1,
-      "repaired": 10,
+      "added": 2,
+      "repaired": 9,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -47,19 +47,17 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 48,
-      "added": 1,
-      "repaired": 47,
+      "added": 2,
+      "repaired": 46,
       "article_errors": 0,
       "listing_errors": []
     },
     {
       "source": "BB1.hu team searches",
-      "status": "partial",
-      "search_pages_ok": 29,
+      "status": "ok",
+      "search_pages_ok": 30,
       "articles_added": 0,
-      "failures": [
-        "Alba Fehérvár: URLError: <urlopen error timed out>"
-      ]
+      "failures": []
     },
     {
       "source": "Klub: Falco KC Szombathely",
@@ -113,8 +111,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 9,
+      "added": 0,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -471,6 +469,7 @@
         "sitemap:HTTPError",
         "sitemap:HTTPError",
         "sitemap:TimeoutError",
+        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -558,8 +557,8 @@
       "candidates": 32,
       "attempted": 30,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 29,
+      "added": 0,
+      "repaired": 30,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -567,6 +566,47 @@
     }
   ],
   "articles": [
+    {
+      "source": "Nemzeti Sport",
+      "title": "„Nekünk nyolc – a vb-sikersztori” – dokumentumfilm készült a női kosárlabda-válogatott meneteléséről",
+      "summary": "„Nekünk nyolc – a vb-sikersztori” – dokumentumfilm készült a női kosárlabda-válogatott meneteléséről",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/nekunk-nyolc-a-vb-sikersztori-dokumentumfilm-keszult-a-noi-kosarlabda-valogatott-meneteleserol/",
+      "published_at": "2026-12-28T20:04:53+01:00",
+      "summary_method": "headline_fallback",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "Nemzeti Sport",
+      "title": "Juhász Dorka csapata nyerte a Török Kupát",
+      "summary": "Juhász Dorka csapata nyerte a Török Kupát",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/juhasz-dorka-csapata-nyerte-a-torok-kupat/",
+      "published_at": "2026-12-28T17:26:11+01:00",
+      "summary_method": "headline_fallback",
+      "teams": []
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Új másodedző érkezett Szolnokra",
+      "summary": "Személyes okok miatt szerződése felbontását kérte Risto-Matti Rousku, az NHSZ-Szolnoki Olajbányász másodedzője.",
+      "url": "https://bball1.hu/uj-masodedzo-erkezett-szolnokra/",
+      "published_at": "2026-12-28T14:35:55+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Szolnok"
+      ],
+      "league": "men"
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Takács-Kiss Virág, Sitku-Varga Alíz és Juhász Dorka is pályán",
+      "summary": "Hétfőn és kedden magyar szempontból igazi nagyüzem lesz az európai pályákon.",
+      "url": "https://wbasket.hu/takacs-kiss-virag-sitku-varga-aliz-es-juhasz-dorka-is-palyan/",
+      "published_at": "2026.12.28. 13:57",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
     {
       "source": "Nemzeti Sport",
       "title": "Soproni válságmenedzser: Baksa Szabolcs a nehéz körülmények dacára szerepel jól csapatával",
@@ -604,6 +644,35 @@
       "summary_method": "article_body",
       "teams": [],
       "league": "women"
+    },
+    {
+      "source": "Hunbasket",
+      "title": "Női NB I: Negyed órát bírt a BKG a BEAC ellen",
+      "summary": "Nem adta könnyen magát a BEAC, nem sokkal később már megint csak egy pont volt az újbudaiak hátránya (14-13), de Gergő Janka és Aijanen találatai után újfent a BKG vezetett hattal (19-13).",
+      "url": "https://hunbasket.hu/hir/77875/noi-nb-i-negyed-orat-birt-a-bkg-a-beac-ellen/",
+      "published_at": "2026. 12. 28.",
+      "summary_method": "source_description",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "Hunbasket",
+      "title": "Fantasy: Vojvoda Dávid volt a legjobb",
+      "summary": "<div>A múlt héten összesen egyetlen mérkőzést játszottak a női és a férfi élvonalban (a Körmend fogadta és legyőzte az Alba Fehérvárt), így viszont álomcsapatot ezen a héten nem raktunk össze - mivel abba 5+3 ember kell, egy csapatból viszont maximum 2-2 játékos választható.</div> <div> </div> <div>A legjobb teljesítményt <strong>Vojvoda Dávid</strong> nyújtotta fantasy szempontból, aki a padról beszállva szórt egy 30-ast (30 pont, 3 gólpassz, 2 szerzett és 1 eladott labda, 39.5 fantasy pont).",
+      "url": "https://hunbasket.hu/hir/77893/fantasy-vojvoda-david-volt-a-legjobb/",
+      "published_at": "2026. 12. 28.",
+      "summary_method": "source_description",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "Hunbasket",
+      "title": "Az eddigi legsikeresebb Cipősdoboz Akciónk!",
+      "summary": "<p style=text-align: justify;><strong>A Magyar Kosárlabdázók Országos Szövetsége (MKOSZ) az elmúlt évekhez hasonlóan, idén is csatlakozott a Baptista Szeretetszolgálat nagyszabású Cipősdoboz Akciójához, amelynek keretében a magyar kosárlabda közössége összefogott azért, hogy minél több rászoruló gyermek karácsonyát tegye szebbé.",
+      "url": "https://hunbasket.hu/hir/77880/az-eddigi-legsikeresebb-ciposdoboz-akcionk/",
+      "published_at": "2026. 12. 28.",
+      "summary_method": "source_description",
+      "teams": []
     },
     {
       "source": "WBasket.hu",
@@ -938,16 +1007,6 @@
     },
     {
       "source": "Hunbasket",
-      "title": "Női NB I: Negyed órát bírt a BKG a BEAC ellen",
-      "summary": "Nem adta könnyen magát a BEAC, nem sokkal később már megint csak egy pont volt az újbudaiak hátránya (14-13), de Gergő Janka és Aijanen találatai után újfent a BKG vezetett hattal (19-13).",
-      "url": "https://hunbasket.hu/hir/77875/noi-nb-i-negyed-orat-birt-a-bkg-a-beac-ellen/",
-      "published_at": "2026. 12. 23.",
-      "summary_method": "source_description",
-      "teams": [],
-      "league": "women"
-    },
-    {
-      "source": "Hunbasket",
       "title": "Női NB I: Idegenben győzte le a Vasast a Pécs",
       "summary": "<p style=text-align: justify;><strong>Kiütéses pécsi győzelem Pasaréten</strong><br /> <br /> Halmágyi Kitti triplájával a pécsiek szereztek vezetést, ezután azonban Szirony és Kendelényi közreműködésével zsinórban hat pontot szerzett a Vasas (6-3).",
       "url": "https://hunbasket.hu/hir/77872/noi-nb-i-idegenben-gyozte-le-a-vasast-a-pecs/",
@@ -968,25 +1027,6 @@
       "teams": [
         "men|Szolnok"
       ]
-    },
-    {
-      "source": "Hunbasket",
-      "title": "Fantasy: Vojvoda Dávid volt a legjobb",
-      "summary": "<div>A múlt héten összesen egyetlen mérkőzést játszottak a női és a férfi élvonalban (a Körmend fogadta és legyőzte az Alba Fehérvárt), így viszont álomcsapatot ezen a héten nem raktunk össze - mivel abba 5+3 ember kell, egy csapatból viszont maximum 2-2 játékos választható.</div> <div> </div> <div>A legjobb teljesítményt <strong>Vojvoda Dávid</strong> nyújtotta fantasy szempontból, aki a padról beszállva szórt egy 30-ast (30 pont, 3 gólpassz, 2 szerzett és 1 eladott labda, 39.5 fantasy pont).",
-      "url": "https://hunbasket.hu/hir/77893/fantasy-vojvoda-david-volt-a-legjobb/",
-      "published_at": "2026. 12. 23.",
-      "summary_method": "source_description",
-      "teams": [],
-      "league": "women"
-    },
-    {
-      "source": "Hunbasket",
-      "title": "Az eddigi legsikeresebb Cipősdoboz Akciónk!",
-      "summary": "<p style=text-align: justify;><strong>A Magyar Kosárlabdázók Országos Szövetsége (MKOSZ) az elmúlt évekhez hasonlóan, idén is csatlakozott a Baptista Szeretetszolgálat nagyszabású Cipősdoboz Akciójához, amelynek keretében a magyar kosárlabda közössége összefogott azért, hogy minél több rászoruló gyermek karácsonyát tegye szebbé.",
-      "url": "https://hunbasket.hu/hir/77880/az-eddigi-legsikeresebb-ciposdoboz-akcionk/",
-      "published_at": "2026. 12. 23.",
-      "summary_method": "source_description",
-      "teams": []
     },
     {
       "source": "Nemzeti Sport",
@@ -20192,6 +20232,15 @@
       ]
     },
     {
+      "source": "Hunbasket",
+      "title": "Nekünk nyolc: dokumentumfilm a vb-szereplésről",
+      "summary": "Nekünk nyolc: dokumentumfilm a vb-szereplésről",
+      "url": "https://hunbasket.hu/hir/77890/nekunk-nyolc-dokumentumfilm-a-vb-szereplesrol/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "teams": []
+    },
+    {
       "source": "Klub: BKG-PRIMA Szigetszentmiklós",
       "title": "Nehéz este Újbudán",
       "summary": "Nehéz este Újbudán",
@@ -21220,6 +21269,19 @@
       "league": "women",
       "teams": [
         "women|NKA Universitas Pécs"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "KEDDEN 08:00 ÓRAKOR INDUL AZ OSE ELLENI MECCSÜNK ONLINE JEGYÉRTÉKESÍTÉS!",
+      "summary": "KEDDEN 08:00 ÓRAKOR INDUL AZ OSE ELLENI MECCSÜNK ONLINE JEGYÉRTÉKESÍTÉS!",
+      "url": "https://falcokc.com/kedden-0800-orakor-indul-az-ose-elleni-meccsunk-online-jegyertekesites/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
       ]
     },
     {
@@ -22763,6 +22825,15 @@
       "teams": [
         "women|TFSE"
       ]
+    },
+    {
+      "source": "Hunbasket",
+      "title": "Dobi Antal: Egy Sportszeletért vagy egy kóláért is vérre menő dobóverseny volt",
+      "summary": "Dobi Antal: Egy Sportszeletért vagy egy kóláért is vérre menő dobóverseny volt",
+      "url": "https://hunbasket.hu/hir/77892/dobi-antal-egy-sportszeletert-vagy-egy-kolaert-is-verre-meno-doboverseny-volt/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "teams": []
     },
     {
       "source": "Hunbasket",
