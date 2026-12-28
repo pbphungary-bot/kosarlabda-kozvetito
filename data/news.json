@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T23:13:16.453623+00:00",
+  "checked_at": "2026-12-28T03:02:38.529689+00:00",
   "sources": [
     {
       "source": "BB1.hu",
@@ -13,8 +13,8 @@
     {
       "source": "WBasket.hu",
       "status": "ok",
-      "candidates": 32,
-      "added": 2,
+      "candidates": 31,
+      "added": 1,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -23,8 +23,8 @@
       "source": "Hunbasket",
       "status": "ok",
       "candidates": 12,
-      "added": 0,
-      "repaired": 11,
+      "added": 1,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -47,8 +47,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 48,
-      "added": 1,
-      "repaired": 47,
+      "added": 0,
+      "repaired": 48,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -469,7 +469,6 @@
         "sitemap:HTTPError",
         "sitemap:HTTPError",
         "sitemap:TimeoutError",
-        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -550,22 +549,34 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "ok",
-      "reason": "articles_available",
+      "status": "partial",
+      "reason": "partial_extraction_or_listing_failure",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
       "candidates": 31,
       "attempted": 30,
       "already_saved": 0,
       "added": 0,
-      "repaired": 30,
-      "article_errors": 0,
-      "listing_errors": [],
-      "usable_articles": 30,
+      "repaired": 29,
+      "article_errors": 1,
+      "listing_errors": [
+        "article https://tfse.hu/veretlenul-zarta-az-oszt-az-nb-i-es-csapat-31-a-dag-ellen/: HTTPError: HTTP Error 500: Internal Server Error"
+      ],
+      "usable_articles": 29,
       "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "WBasket.hu",
+      "title": "Május 7-én rajtol a 2027-es WNBA szezon",
+      "summary": "Ahogy közeledünk a 2026-os év végéhez, a női kosárlabda szerelmeseinek már érdemes előre tekinteniük a következő esztendőre.",
+      "url": "https://wbasket.hu/wnba-2027-rajt/",
+      "published_at": "2026.12.28. 03:45",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
     {
       "source": "WBasket.hu",
       "title": "Válogatottunk világbajnoki szereplését is kiemelte a FIBA",
@@ -19666,6 +19677,15 @@
       "teams": [
         "men|Körmend"
       ]
+    },
+    {
+      "source": "Hunbasket",
+      "title": "Papp Klaudia-interjú Lyonból, az első légiós idény tapasztalatairól",
+      "summary": "Papp Klaudia-interjú Lyonból, az első légiós idény tapasztalatairól",
+      "url": "https://hunbasket.hu/hir/77891/papp-klaudia-interju-lyonbol-az-elso-legios-ideny-tapasztalatairol/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "teams": []
     },
     {
       "source": "Klub: Falco KC Szombathely",

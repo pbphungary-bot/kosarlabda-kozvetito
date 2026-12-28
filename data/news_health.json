@@ -1,16 +1,16 @@
 {
-  "checked_at": "2026-12-27T23:13:16.453623+00:00",
+  "checked_at": "2026-12-28T03:02:38.529689+00:00",
   "statistics": {
-    "total": 2051,
-    "fresh": 832,
-    "fresh_with_summary": 638,
-    "missing_dates": 436,
-    "headline_only": 815,
-    "untagged": 868,
-    "sources_ok": 20,
-    "sources_partial": 1,
+    "total": 2053,
+    "fresh": 833,
+    "fresh_with_summary": 639,
+    "missing_dates": 437,
+    "headline_only": 816,
+    "untagged": 870,
+    "sources_ok": 19,
+    "sources_partial": 2,
     "sources_failed": 10,
-    "new_articles": 4,
+    "new_articles": 3,
     "sources_total": 31,
     "clubs_with_direct_source_coverage": 16,
     "clubs_configured": 25
@@ -28,8 +28,8 @@
     {
       "source": "WBasket.hu",
       "status": "ok",
-      "candidates": 32,
-      "added": 2,
+      "candidates": 31,
+      "added": 1,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -38,8 +38,8 @@
       "source": "Hunbasket",
       "status": "ok",
       "candidates": 12,
-      "added": 0,
-      "repaired": 11,
+      "added": 1,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -62,8 +62,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 48,
-      "added": 1,
-      "repaired": 47,
+      "added": 0,
+      "repaired": 48,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -484,7 +484,6 @@
         "sitemap:HTTPError",
         "sitemap:HTTPError",
         "sitemap:TimeoutError",
-        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -565,18 +564,20 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "ok",
-      "reason": "articles_available",
+      "status": "partial",
+      "reason": "partial_extraction_or_listing_failure",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
       "candidates": 31,
       "attempted": 30,
       "already_saved": 0,
       "added": 0,
-      "repaired": 30,
-      "article_errors": 0,
-      "listing_errors": [],
-      "usable_articles": 30,
+      "repaired": 29,
+      "article_errors": 1,
+      "listing_errors": [
+        "article https://tfse.hu/veretlenul-zarta-az-oszt-az-nb-i-es-csapat-31-a-dag-ellen/: HTTPError: HTTP Error 500: Internal Server Error"
+      ],
+      "usable_articles": 29,
       "source_coverage": true
     }
   ],
