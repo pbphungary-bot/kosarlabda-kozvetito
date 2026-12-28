@@ -102,10 +102,8 @@ def parse_game_cells(clubs_td, date_td, point_td, code, round_name=None):
     return game, refs
 
 
-def parse_standings(soup, code):
-    tab = soup.select_one('table.champ_tabella')
-    if not tab:
-        return []
+def parse_standings(tab, code):
+    """Rows of ONE standings table (header names decide the columns)."""
     head, rows = None, []
     for tr in tab.find_all('tr'):
         ths = tr.find_all('th')
@@ -134,8 +132,22 @@ def parse_standings(soup, code):
     return rows
 
 
+def parse_groups(soup, code):
+    """[{'name', 'standings'}]: every standings table of the page. A tournament phase (U14 Főtábla) has several, each
+    right after its box-table whose title is the group name ('I csoport'); a plain group phase has one, name None."""
+    out = []
+    for tab in soup.select('table.champ_tabella'):
+        rows = parse_standings(tab, code)
+        if not rows:
+            continue
+        box = tab.find_previous('table', class_='box-table')
+        th = box.select_one('thead th') if box else None
+        out.append({'name': clean(th.get_text(' ')) if th else None, 'standings': rows})
+    return out
+
+
 def parse_phase(html, code):
-    """One phase (or league) page -> {'teams': {id: name}, 'standings', 'games', 'venue'} (empty lists when nothing)."""
+    """One phase (or league) page -> {'teams': {id: name}, 'groups', 'games', 'venue'} (empty lists when nothing)."""
     soup = BeautifulSoup(html, 'html.parser')
     teams, games, venue = {}, [], None
 
@@ -180,7 +192,7 @@ def parse_phase(html, code):
         if v and venue is None:
             venue = v
     # standings (names + ids) and the team list of the page ("Csapatok - <phase>")
-    standings = parse_standings(soup, code)
+    groups = parse_groups(soup, code)
     for row in soup.select('table.champ_tabella a[title]'):
         ref = team_ref(row, code)
         if ref:
@@ -189,9 +201,10 @@ def parse_phase(html, code):
         ref = team_ref(a, code)
         if ref:
             add([ref])
-    for r in standings:
-        teams.setdefault(r['team'], '')
-    return {'teams': teams, 'standings': standings, 'games': games, 'venue': venue}
+    for g in groups:
+        for r in g['standings']:
+            teams.setdefault(r['team'], '')
+    return {'teams': teams, 'groups': groups, 'games': games, 'venue': venue}
 
 
 def parse_matrix(html, code):
@@ -245,11 +258,47 @@ def merge_games(page_games, matrix_games):
 
 # ---------------------------------------------------------------- building the file
 
+def parse_team_players(html):
+    """{player id: games played} of a team statistics page (the last table = all phases together)."""
+    soup = BeautifulSoup(html, 'html.parser')
+    tabs = soup.select('table.boxscore_table')
+    out = {}
+    for tr in (tabs[-1].find_all('tr') if tabs else []):
+        a = tr.find('a', href=re.compile(r'/jatekos/'))
+        tds = tr.find_all('td')
+        if not a or len(tds) < 3:
+            continue
+        pid = re.search(r'/jatekos/[^/]+/[^/]+/(\d+)', a['href'])
+        games = re.sub(r'\D', '', tds[2].get_text())
+        if pid:
+            out[pid.group(1)] = {'name': clean(a.get('title') or a.get_text(' ')), 'games': int(games or 0)}
+    return out
+
+
+def sibling_pairs(names, relevant):
+    """{second team id: first ('/A') team id} for the relevant teams: same club name before the slash, suffix other than /A."""
+    club = lambda n: re.sub(r'\s*/\s*[A-Z]\s*$', '', n or '').strip().lower()
+    firsts = {club(n): tid for tid, n in names.items() if re.search(r'/\s*A\s*$', n or '')}
+    return {tid: firsts[club(n)] for tid, n in names.items()
+            if tid in relevant and re.search(r'/\s*[B-Z]\s*$', n or '') and club(n) in firsts}
+
+
+def second_team_check(second, first, season, code, fetcher, cache):
+    """Rule 4.16 (owner 2026-12-28): a B team cannot reach the A final when it shares at least one player with the club's A team
+    and that player played at least one game for both. Compared on the teams' statistics pages (player id = the key)."""
+    for tid in (second, first):
+        if tid not in cache:
+            cache[tid] = parse_team_players(fetcher(f"{BASE}/csapat-statisztika/{season}/{code}/{tid}"))
+    shared = [{'player': pid, 'name': cache[first][pid]['name'], 'games': [cache[first][pid]['games'], cache[second][pid]['games']]}
+              for pid in cache[second] if pid in cache[first] and cache[second][pid]['games'] > 0 and cache[first][pid]['games'] > 0]
+    return {'first': first, 'shared': shared}
+
+
 def build_phase(info, parsed, kind):
     teams = sorted(parsed['teams'], key=lambda t: int(t))
-    has = bool(parsed['games'] or parsed['standings'])
+    has = bool(parsed['games'] or parsed['groups'])
     return {'id': info['id'], 'name': info['name'], 'status': 'has_data' if has else 'empty',
-            'teams': teams, 'standings': parsed['standings'], 'games': parsed['games'],
+            'teams': teams, 'groups': parsed['groups'], 'games': parsed['games'],
             'venue': parsed['venue']}
 
 
@@ -342,7 +391,7 @@ def collect(comp, season, old, now, fetcher=fetch):
     for info in infos:
         try:
             parsed = parse_phase(fetcher(urls[info['id']]), code)
-            if comp['kind'] == 'phases' and parsed['standings']:
+            if comp['kind'] == 'phases' and len(parsed['groups']) == 1 and parsed['groups'][0]['name'] is None:
                 try:
                     full = parse_matrix(fetcher(f"{BASE}/tabella-matrix/{season}/{code}/{info['id']}"), code)
                     if full:
@@ -356,13 +405,29 @@ def collect(comp, season, old, now, fetcher=fetch):
         except Exception as exc:  # noqa: BLE001
             errors.append(f"{info['name']}: {exc}")
             ph = dict(old_phases.get(info['id']) or {'id': info['id'], 'name': info['name'], 'status': 'unread',
-                                                     'teams': [], 'standings': [], 'games': [], 'venue': None})
+                                                     'teams': [], 'groups': [], 'games': [], 'venue': None})
             ph['error'] = str(exc)[:200]
         ph['final'] = info['name'] == comp['finalPhase']
         phases.append(ph)
     for tid, t in ((old or {}).get('teams') or {}).items():  # keep a known name when this run did not see one
         names.setdefault(tid, t.get('name', ''))
-    return build_competition(comp, season, phases, names, now.isoformat(timespec='seconds')), errors
+    doc = build_competition(comp, season, phases, names, now.isoformat(timespec='seconds'))
+    # second teams that can matter for the A final (they play the main groups A / B, the crossover, Piros, Fehér or the final)
+    relevant = set()
+    for ph in phases:
+        if re.search(r'"[AB]"\s*csoport|^Keresztjáték|^Rájátszás - (Piros|Fehér)|^Döntő$', ph['name']):
+            relevant.update(ph['teams'])
+    second, cache, old_second = {}, {}, (old or {}).get('secondTeams') or {}
+    for tid, first in sibling_pairs({k: v['name'] for k, v in doc['teams'].items()}, relevant).items():
+        try:
+            second[tid] = second_team_check(tid, first, season, code, fetcher, cache)
+        except Exception as exc:  # noqa: BLE001 - keep the last good answer, say so
+            errors.append(f'second team {tid}: {exc}')
+            if tid in old_second:
+                second[tid] = old_second[tid]
+    if second:
+        doc['secondTeams'] = second
+    return doc, errors
 
 
 def main(argv=None):
