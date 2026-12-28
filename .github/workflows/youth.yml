@@ -7,6 +7,7 @@ on:
     - cron: '17 5,11,17 * * *'
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: basketball-youth
   cancel-in-progress: false
@@ -22,6 +23,11 @@ jobs:
       - run: python -m pip install beautifulsoup4
       - name: Read the youth competitions (polite, one request every 1.5 s)
         run: python scripts/update_youth.py
+      - name: Missing-logo notice (GitHub issue for a team that became fixed for an A final and has no logo)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/youth_logo_alert.py || true
       - name: Commit changed youth data (also when one competition failed; the run then stays red)
         if: always()
         run: |

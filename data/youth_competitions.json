@@ -3,12 +3,111 @@
   "season": "x2627",
   "seasonLabel": "2026/27",
   "competitions": [
-    {"code": "hunu20_ply", "kind": "league", "label": "U21 fiú", "name": "Morgen Ferdinánd Emlékbajnokság", "gender": "boys", "ageGroup": "U21", "color": "#c61611", "logoFolder": "U21", "finalPhase": "Morgen Ferdinánd Emlékbajnokság", "finalDays": 3},
-    {"code": "hunu18", "kind": "phases", "label": "U19 fiú", "name": "Nemzeti Junior Bajnokság (fiú)", "gender": "boys", "ageGroup": "U19", "color": "#cc7610", "logoFolder": "U19_fiu", "finalPhase": "Döntő", "finalDays": 3},
-    {"code": "whunu18", "kind": "phases", "label": "U18 leány", "name": "Nemzeti Junior Bajnokság (leány)", "gender": "girls", "ageGroup": "U18", "color": "#962267", "logoFolder": "U18_leany", "finalPhase": "Döntő", "finalDays": 3},
-    {"code": "hunu16", "kind": "phases", "label": "U16 fiú", "name": "Nemzeti Kadett Bajnokság (fiú)", "gender": "boys", "ageGroup": "U16", "color": "#25aae2", "logoFolder": "U16_fiu", "finalPhase": "Döntő", "finalDays": 3},
-    {"code": "whunu16", "kind": "phases", "label": "U16 leány", "name": "Nemzeti Kadett Bajnokság (leány)", "gender": "girls", "ageGroup": "U16", "color": "#df1f91", "logoFolder": "U16_leany", "finalPhase": "Döntő", "finalDays": 3},
-    {"code": "hunu14", "kind": "phases", "label": "U14 fiú", "name": "Nemzeti Serdülő Bajnokság (fiú)", "gender": "boys", "ageGroup": "U14", "color": "#039445", "logoFolder": "U14_fiu", "finalPhase": "Döntő", "finalDays": 4},
-    {"code": "whunu14", "kind": "phases", "label": "U14 leány", "name": "Nemzeti Serdülő Bajnokság (leány)", "gender": "girls", "ageGroup": "U14", "color": "#059d90", "logoFolder": "U14_leany", "finalPhase": "Döntő", "finalDays": 4}
+    {
+      "code": "hunu20_ply",
+      "kind": "league",
+      "label": "U21 fiú",
+      "name": "Morgen Ferdinánd Emlékbajnokság",
+      "gender": "boys",
+      "ageGroup": "U21",
+      "color": "#c61611",
+      "logoFolder": "U21",
+      "finalPhase": "Morgen Ferdinánd Emlékbajnokság",
+      "finalDays": 3,
+      "sources": [
+        {
+          "key": "A",
+          "code": "hunu20",
+          "name": "MFB A csoport (NB I. A, U21)"
+        },
+        {
+          "key": "P",
+          "code": "hun2au20",
+          "name": "MFB Piros csoport (NB I. B, U21)"
+        },
+        {
+          "key": "Z",
+          "code": "hun2bu20",
+          "name": "MFB Zöld csoport (NB I. B, U21)"
+        },
+        {
+          "key": "F",
+          "code": "hunu20_ply",
+          "name": "Morgen Ferdinánd Emlékbajnokság"
+        }
+      ]
+    },
+    {
+      "code": "hunu18",
+      "kind": "phases",
+      "label": "U19 fiú",
+      "name": "Nemzeti Junior Bajnokság (fiú)",
+      "gender": "boys",
+      "ageGroup": "U19",
+      "color": "#cc7610",
+      "logoFolder": "U19_fiu",
+      "finalPhase": "Döntő",
+      "finalDays": 3
+    },
+    {
+      "code": "whunu18",
+      "kind": "phases",
+      "label": "U18 leány",
+      "name": "Nemzeti Junior Bajnokság (leány)",
+      "gender": "girls",
+      "ageGroup": "U18",
+      "color": "#962267",
+      "logoFolder": "U18_leany",
+      "finalPhase": "Döntő",
+      "finalDays": 3
+    },
+    {
+      "code": "hunu16",
+      "kind": "phases",
+      "label": "U16 fiú",
+      "name": "Nemzeti Kadett Bajnokság (fiú)",
+      "gender": "boys",
+      "ageGroup": "U16",
+      "color": "#25aae2",
+      "logoFolder": "U16_fiu",
+      "finalPhase": "Döntő",
+      "finalDays": 3
+    },
+    {
+      "code": "whunu16",
+      "kind": "phases",
+      "label": "U16 leány",
+      "name": "Nemzeti Kadett Bajnokság (leány)",
+      "gender": "girls",
+      "ageGroup": "U16",
+      "color": "#df1f91",
+      "logoFolder": "U16_leany",
+      "finalPhase": "Döntő",
+      "finalDays": 3
+    },
+    {
+      "code": "hunu14",
+      "kind": "phases",
+      "label": "U14 fiú",
+      "name": "Nemzeti Serdülő Bajnokság (fiú)",
+      "gender": "boys",
+      "ageGroup": "U14",
+      "color": "#039445",
+      "logoFolder": "U14_fiu",
+      "finalPhase": "Döntő",
+      "finalDays": 4
+    },
+    {
+      "code": "whunu14",
+      "kind": "phases",
+      "label": "U14 leány",
+      "name": "Nemzeti Serdülő Bajnokság (leány)",
+      "gender": "girls",
+      "ageGroup": "U14",
+      "color": "#059d90",
+      "logoFolder": "U14_leany",
+      "finalPhase": "Döntő",
+      "finalDays": 4
+    }
   ]
 }

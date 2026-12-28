@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { analyseGroup, finalists, YOUTH_RULES } from '../graphics/js/youth-final.js';
+import { analyseGroup, finalists, YOUTH_RULES, _internal } from '../graphics/js/youth-final.js';
 import { ROOT } from './helpers.mjs';
 
 const CODES = ['whunu16', 'hunu16', 'whunu18', 'hunu18', 'whunu14', 'hunu14'];
@@ -93,7 +93,7 @@ test('2025/26 whunu16 with only the Alapszakasz and Keresztjáték: Piros spots 
   assert.match(diverted.how, /shares a player/);
   assert.ok(diverted.candidates.length >= 2);
   assert.equal(v.spots.filter(s => s.group === 'Fehér').length, 2);
-  assert.ok(v.assumptions.some(a => /total points/.test(a)));
+  assert.deepEqual(v.assumptions, []); // the two-leg rule is the owner's (2026-12-28), not an assumption any more
 });
 
 test('rule 4.16: a /B team that shares a player with the A team is out; one that does not is treated like any team', { skip: !load('whunu16') }, () => {
@@ -113,6 +113,42 @@ test('rule 4.16: a /B team that shares a player with the A team is out; one that
   assert.equal(piros(finalists(base)).filter(s => s.status === 'fixed').length, 5);
 });
 
+test('U21 MFB: the three league tables, the crossovers, and the table "as if it were today"', () => {
+  // A: 6 teams (a1..a6), Piros: p1..p3, Zöld: z1 - small single-leg-per-pair leagues, a1 > a2 > ... by wins (double round robin in the real thing)
+  const mk = (pre, n) => Array.from({ length: n }, (_, i) => pre + (i + 1));
+  const league = (ids, played) => { // team i beats every team j > i; `played` = how many rounds are in
+    const games = []; let k = 0;
+    for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) { if (k++ < played) games.push({ home: ids[i], away: ids[j], homeScore: 90 - j, awayScore: 60, game: ids[i] + ids[j] }); }
+    return games;
+  };
+  const A = mk('a', 6), P = mk('p', 4), Z = mk('z', 3);
+  const doc = { code: 'hunu20_ply', label: 'U21 fiú', teams: Object.fromEntries([...A, ...P, ...Z].map(i => [i, { name: i.toUpperCase() }])), phases: [
+    { key: 'A', name: 'A', teams: A, games: league(A, 99), groups: [] }, { key: 'P', name: 'P', teams: P, games: league(P, 99), groups: [] },
+    { key: 'Z', name: 'Z', teams: Z, games: league(Z, 99), groups: [] }, { key: 'F', name: 'F', final: true, teams: [], games: [], groups: [] }] };
+  const v = finalists(doc);
+  assert.equal(v.source, 'rules');
+  assert.deepEqual(v.today.map(r => r.team || r.pending.join('/')), ['a1', 'a2', 'a3', 'a4', 'p1', 'p2', 'a5/z1', 'a6/p3']);
+  assert.equal(v.spots.length, 8);
+  assert.ok(v.spots.filter(s => /KJ/.test(s.group)).every(s => s.status === 'open' && s.candidates.length >= 2)); // a crossover nobody played yet is open
+  // single round robin played in full: a team that has won all its games is certain 1st only when the group is finished (legs=2 makes it open here)
+  assert.equal(v.spots[0].status, 'open');
+  // the final page wins as soon as it lists the eight
+  const withFinal = { ...doc, phases: doc.phases.map(p => p.key === 'F' ? { ...p, teams: [...A.slice(0, 4), 'p1', 'p2', 'z1', 'p3'] } : p) };
+  assert.equal(finalists(withFinal).source, 'final page');
+});
+
+test('Keresztjáték: the aggregate of the two legs decides (second leg goes on until it differs)', () => {
+  const g = (h, a, hs, as, n) => ({ home: h, away: a, homeScore: hs, awayScore: as, game: 'k' + n });
+  const doc = { code: 'whunu16', teams: {}, phases: [
+    ...['A', 'B', 'C', 'D'].map(L => ({ name: `Alapszakasz - Főtábla "${L}" csoport`, teams: [], games: [], groups: [] })),
+    { name: 'Keresztjáték', teams: [], games: [g('x', 'y', 70, 60, 1), g('y', 'x', 80, 72, 2)], groups: [] }] };
+  assert.equal(finalists(doc).spots.length, 8); // no crash with empty groups
+  // the aggregate helper: x 70+72 = 142, y 60+80 = 140 -> x wins although y won the second leg
+  const x = _internal.crossover(doc, 'x', 'y');
+  assert.deepEqual([x.done, x.winner, x.loser], [true, 'x', 'y']);
+  assert.equal(_internal.crossover({ ...doc, phases: [{ name: 'Keresztjáték', games: [g('x', 'y', 70, 60, 1)] }] }, 'x', 'y').done, false); // one leg: not decided
+});
+
 test('2026/27 before anything is played: everything open, nothing invented', () => {
   const empty = { code: 'whunu16', label: 'U16 leány', phases: [{ name: 'Döntő', final: true, teams: [], games: [], groups: [] }], teams: {} };
   const v = finalists(empty);
@@ -122,5 +158,4 @@ test('2026/27 before anything is played: everything open, nothing invented', () 
   const u14 = finalists({ code: 'hunu14', phases: [{ name: 'Döntő', final: true, teams: [] }], teams: {} });
   assert.equal(u14.fixedCount, 0);
   assert.equal(u14.spots.length, 8);
-  assert.equal(finalists({ code: 'hunu20_ply', phases: [], teams: {} }).source, 'unsupported');
 });

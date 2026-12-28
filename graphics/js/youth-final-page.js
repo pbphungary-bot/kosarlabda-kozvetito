@@ -16,8 +16,8 @@ const HU = [
   [/^a \/B team: whether it shares a player.*$/, 'B csapat: még nincs ellenőrizve, van-e közös játékosa az A csapattal (4.16) – addig nem biztos'],
   [/^the \/B team shares a player with the A team.*$/, 'a B csapatnak közös játékosa van az A csapattal (4.16), ezért a következő helyezett kerül be'],
   [/^Fehér group: (\d+) of (\d+) members known; the best (\d+) go to the final\.$/, 'Fehér csoport: $1 / $2 tag ismert, a legjobb $3 jut a döntőbe.'],
-  [/^A two-leg Keresztjáték is decided on the total points.*$/, 'A kétmeccses Keresztjáték győztese az összpontszám alapján dől el (az Ön megerősítésére vár).'],
   [/^U21: the qualification comes from.*$/, 'U21: a továbbjutás az NB I. A / B tabelláktól és két keresztjátéktól függ, ezeket még nem gyűjtjük.'],
+  [/^U21: the league tables are.*$/, 'U21: az NB I. U21 három tabella alapján; a Keresztjáték meccsei a alapszakasz vége előtt nincsenek fent az oldalon.'],
   [/^no qualification rule modelled.*$/, 'ehhez a versenyhez nincs szabály megírva'],
 ];
 const hu = s => { for (const [re, to] of HU) if (re.test(s)) return s.replace(re, to); return s; };
@@ -30,10 +30,11 @@ function card(comp, doc) {
     : `<div class="spot open"><span class="dot"></span><div><div class="nm">még nyitott${s.group ? ' – ' + esc(s.group) : ''}</div><div class="why">${s.candidates.length ? 'lehet: ' + esc(s.candidates.map(name).join(', ')) + ' · ' : ''}${esc(hu(s.how))}</div></div></div>`).join('')
     : `<div class="note">${esc(v.notes.map(hu).join(' '))}</div>`;
   const notes = [...new Set([...v.notes.map(hu), ...v.assumptions.map(hu), ...v.decidedBy.map(d => `Döntetlennél (${d.group} csoport): ${d.crit.toLowerCase()}`)])];
+  const today = v.today ? `<div class="today"><b>Ha ma lenne vége az alapszakasznak</b>${v.today.map(r => `<div class="trow"><span>${esc(r.label)}</span><span class="nm">${r.team ? esc(name(r.team)) : r.pending.map(x => esc(x ? name(x) : '?')).join(' – ') + ' <i>(a győztes még nem ismert)</i>'}</span></div>`).join('')}</div>` : '';
   const fresh = doc.checked ? `adat: ${esc(doc.checked.replace('T', ' ').slice(0, 16))} (UTC)` : '';
   return `<div class="card" style="--c:${esc(comp.color)}"><h2>${esc(comp.label)}</h2>
     <div class="sum">${v.fixedCount} / ${v.expected} biztos · ${v.source === 'final page' ? 'a Döntő oldal szerint' : v.source === 'rules' ? 'a szabályokból számolva' : 'nem számolható'} · ${fresh}</div>
-    ${rows}${notes.length ? `<div class="note">${notes.map(esc).join('<br>')}</div>` : ''}</div>`;
+    ${rows}${today}${notes.length ? `<div class="note">${notes.map(esc).join('<br>')}</div>` : ''}</div>`;
 }
 
 const cfg = await json('../data/youth_competitions.json');
