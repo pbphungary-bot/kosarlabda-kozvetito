@@ -1,0 +1,31 @@
+{
+ "code": "hunu20_ply",
+ "season": "x2627",
+ "label": "U21 fiú",
+ "gender": "boys",
+ "ageGroup": "U21",
+ "source": "https://mkosz.hu/bajnoksag/x2627/hunu20_ply",
+ "phases": [
+  {
+   "id": "hunu20_ply",
+   "name": "Morgen Ferdinánd Emlékbajnokság",
+   "status": "empty",
+   "teams": [],
+   "standings": [],
+   "games": [],
+   "venue": null,
+   "final": true
+  }
+ ],
+ "teams": {},
+ "final": {
+  "phase": "Morgen Ferdinánd Emlékbajnokság",
+  "found": true,
+  "known": false,
+  "teams": [],
+  "venue": null,
+  "note": "not yet known"
+ },
+ "updated_at": "2026-12-28T09:10:15+00:00",
+ "checked": "2026-12-28T09:10:15+00:00"
+}

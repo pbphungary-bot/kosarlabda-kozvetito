@@ -1,0 +1,3121 @@
+{
+ "code": "whunu14",
+ "season": "x2627",
+ "label": "U14 leány",
+ "gender": "girls",
+ "ageGroup": "U14",
+ "source": "https://mkosz.hu/utanpotlas/x2627/whunu14/",
+ "phases": [
+  {
+   "id": "10206",
+   "name": "Előselejtező",
+   "status": "has_data",
+   "teams": [
+    "183",
+    "185",
+    "734",
+    "740",
+    "746",
+    "1936",
+    "1938",
+    "1941",
+    "1942",
+    "1943",
+    "1945",
+    "1949",
+    "1950",
+    "1952",
+    "1959",
+    "1962",
+    "1965",
+    "2231",
+    "2235",
+    "2251",
+    "3078",
+    "3558",
+    "3561",
+    "3562",
+    "3564",
+    "3588",
+    "5891",
+    "7205",
+    "10190",
+    "10310",
+    "90003"
+   ],
+   "standings": [
+    {
+     "rank": 1,
+     "team": "185",
+     "played": 2,
+     "points": 4,
+     "wins": 2,
+     "losses": 0,
+     "scored": 134,
+     "conceded": 84
+    },
+    {
+     "rank": 2,
+     "team": "1942",
+     "played": 2,
+     "points": 3,
+     "wins": 1,
+     "losses": 1,
+     "scored": 126,
+     "conceded": 122
+    },
+    {
+     "rank": 3,
+     "team": "1952",
+     "played": 2,
+     "points": 2,
+     "wins": 0,
+     "losses": 2,
+     "scored": 70,
+     "conceded": 124
+    }
+   ],
+   "games": [
+    {
+     "home": "746",
+     "away": "3561",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 16,
+     "awayScore": 202,
+     "game": "whunu14_1",
+     "round": "Nyugat \"A\" csoport"
+    },
+    {
+     "home": "740",
+     "away": "7205",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 61,
+     "awayScore": 67,
+     "game": "whunu14_16",
+     "round": "Közép \"B\" csoport"
+    },
+    {
+     "home": "1941",
+     "away": "740",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 38,
+     "awayScore": 64,
+     "game": "whunu14_17",
+     "round": "Közép \"B\" csoport"
+    },
+    {
+     "home": "7205",
+     "away": "1941",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 81,
+     "awayScore": 39,
+     "game": "whunu14_18",
+     "round": "Közép \"B\" csoport"
+    },
+    {
+     "home": "1936",
+     "away": "734",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 45,
+     "awayScore": 80,
+     "game": "whunu14_19",
+     "round": "Közép \"C\" csoport"
+    },
+    {
+     "home": "1965",
+     "away": "746",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 119,
+     "awayScore": 46,
+     "game": "whunu14_2",
+     "round": "Nyugat \"A\" csoport"
+    },
+    {
+     "home": "10310",
+     "away": "1936",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 41,
+     "awayScore": 114,
+     "game": "whunu14_20",
+     "round": "Közép \"C\" csoport"
+    },
+    {
+     "home": "734",
+     "away": "10310",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 146,
+     "awayScore": 24,
+     "game": "whunu14_21",
+     "round": "Közép \"C\" csoport"
+    },
+    {
+     "home": "3558",
+     "away": "1943",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 44,
+     "awayScore": 74,
+     "game": "whunu14_22",
+     "round": "Közép \"D\" csoport"
+    },
+    {
+     "home": "1945",
+     "away": "3558",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 38,
+     "awayScore": 75,
+     "game": "whunu14_23",
+     "round": "Közép \"D\" csoport"
+    },
+    {
+     "home": "1943",
+     "away": "1945",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 131,
+     "awayScore": 9,
+     "game": "whunu14_24",
+     "round": "Közép \"D\" csoport"
+    },
+    {
+     "home": "1952",
+     "away": "1942",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 41,
+     "awayScore": 71,
+     "game": "whunu14_25",
+     "round": "Kelet \"A\" csoport"
+    },
+    {
+     "home": "185",
+     "away": "1952",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 53,
+     "awayScore": 29,
+     "game": "whunu14_26",
+     "round": "Kelet \"A\" csoport"
+    },
+    {
+     "home": "1942",
+     "away": "185",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 55,
+     "awayScore": 81,
+     "game": "whunu14_27",
+     "round": "Kelet \"A\" csoport"
+    },
+    {
+     "home": "1950",
+     "away": "1949",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 73,
+     "awayScore": 50,
+     "game": "whunu14_28",
+     "round": "Kelet \"B\" csoport"
+    },
+    {
+     "home": "2251",
+     "away": "1959",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 111,
+     "awayScore": 23,
+     "game": "whunu14_29",
+     "round": "Kelet \"B\" csoport"
+    },
+    {
+     "home": "3561",
+     "away": "1965",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 119,
+     "awayScore": 50,
+     "game": "whunu14_3",
+     "round": "Nyugat \"A\" csoport"
+    },
+    {
+     "home": "1959",
+     "away": "1950",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 49,
+     "awayScore": 86,
+     "game": "whunu14_30",
+     "round": "Kelet \"B\" csoport"
+    },
+    {
+     "home": "2251",
+     "away": "1949",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 70,
+     "awayScore": 33,
+     "game": "whunu14_31",
+     "round": "Kelet \"B\" csoport"
+    },
+    {
+     "home": "1962",
+     "away": "90003",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 40,
+     "awayScore": 88,
+     "game": "whunu14_4",
+     "round": "Nyugat \"B\" csoport"
+    },
+    {
+     "home": "5891",
+     "away": "1962",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 119,
+     "awayScore": 22,
+     "game": "whunu14_5",
+     "round": "Nyugat \"B\" csoport"
+    },
+    {
+     "home": "90003",
+     "away": "5891",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 40,
+     "awayScore": 68,
+     "game": "whunu14_6",
+     "round": "Nyugat \"B\" csoport"
+    },
+    {
+     "home": "3564",
+     "away": "2231",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 6,
+     "awayScore": 72,
+     "game": "whunu14_7",
+     "round": "Nyugat \"C\" csoport"
+    },
+    {
+     "home": "3588",
+     "away": "3564",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 108,
+     "awayScore": 25,
+     "game": "whunu14_8",
+     "round": "Nyugat \"C\" csoport"
+    },
+    {
+     "home": "2231",
+     "away": "3588",
+     "date": "2026-09-05",
+     "time": null,
+     "homeScore": 92,
+     "awayScore": 31,
+     "game": "whunu14_9",
+     "round": "Nyugat \"C\" csoport"
+    },
+    {
+     "home": "3562",
+     "away": "10190",
+     "date": "2026-09-06",
+     "time": null,
+     "homeScore": 28,
+     "awayScore": 116,
+     "game": "whunu14_10",
+     "round": "Nyugat \"D\" csoport"
+    },
+    {
+     "home": "1938",
+     "away": "3562",
+     "date": "2026-09-06",
+     "time": null,
+     "homeScore": 96,
+     "awayScore": 45,
+     "game": "whunu14_11",
+     "round": "Nyugat \"D\" csoport"
+    },
+    {
+     "home": "10190",
+     "away": "1938",
+     "date": "2026-09-06",
+     "time": null,
+     "homeScore": 93,
+     "awayScore": 37,
+     "game": "whunu14_12",
+     "round": "Nyugat \"D\" csoport"
+    },
+    {
+     "home": "183",
+     "away": "3078",
+     "date": "2026-09-06",
+     "time": null,
+     "homeScore": 66,
+     "awayScore": 77,
+     "game": "whunu14_13",
+     "round": "Közép \"A\" csoport"
+    },
+    {
+     "home": "2235",
+     "away": "183",
+     "date": "2026-09-06",
+     "time": null,
+     "homeScore": 56,
+     "awayScore": 63,
+     "game": "whunu14_14",
+     "round": "Közép \"A\" csoport"
+    },
+    {
+     "home": "3078",
+     "away": "2235",
+     "date": "2026-09-06",
+     "time": null,
+     "homeScore": 71,
+     "awayScore": 59,
+     "game": "whunu14_15",
+     "round": "Közép \"A\" csoport"
+    },
+    {
+     "home": "1949",
+     "away": "1959",
+     "date": "2026-09-06",
+     "time": null,
+     "homeScore": 55,
+     "awayScore": 43,
+     "game": "whunu14_32",
+     "round": "Kelet \"B\" csoport"
+    },
+    {
+     "home": "1950",
+     "away": "2251",
+     "date": "2026-09-06",
+     "time": null,
+     "homeScore": 49,
+     "awayScore": 59,
+     "game": "whunu14_33",
+     "round": "Kelet \"B\" csoport"
+    }
+   ],
+   "venue": {
+    "name": "DVTK Multifunkciós Sportcsarnok Centerpálya",
+    "address": "3533 Miskolc, Vanger Vilmos utca 6/A."
+   },
+   "final": false
+  },
+  {
+   "id": "10212",
+   "name": "Selejtező",
+   "status": "has_data",
+   "teams": [
+    "185",
+    "734",
+    "1943",
+    "2229",
+    "2231",
+    "2234",
+    "2238",
+    "2250",
+    "2251",
+    "3078",
+    "3080",
+    "3144",
+    "3561",
+    "5891",
+    "7205",
+    "10190",
+    "90002",
+    "90016",
+    "90023",
+    "90029"
+   ],
+   "standings": [
+    {
+     "rank": 1,
+     "team": "2238",
+     "played": 3,
+     "points": 6,
+     "wins": 3,
+     "losses": 0,
+     "scored": 281,
+     "conceded": 80
+    },
+    {
+     "rank": 2,
+     "team": "3080",
+     "played": 3,
+     "points": 5,
+     "wins": 2,
+     "losses": 1,
+     "scored": 198,
+     "conceded": 166
+    },
+    {
+     "rank": 3,
+     "team": "2251",
+     "played": 3,
+     "points": 4,
+     "wins": 1,
+     "losses": 2,
+     "scored": 108,
+     "conceded": 219
+    },
+    {
+     "rank": 4,
+     "team": "10190",
+     "played": 3,
+     "points": 3,
+     "wins": 0,
+     "losses": 3,
+     "scored": 130,
+     "conceded": 252
+    }
+   ],
+   "games": [
+    {
+     "home": "2238",
+     "away": "2251",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 97,
+     "awayScore": 14,
+     "game": "whunu14_141827",
+     "round": "\"A\" csoport"
+    },
+    {
+     "home": "3080",
+     "away": "10190",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 80,
+     "awayScore": 60,
+     "game": "whunu14_141829",
+     "round": "\"A\" csoport"
+    },
+    {
+     "home": "10190",
+     "away": "2238",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 28,
+     "awayScore": 115,
+     "game": "whunu14_141831",
+     "round": "\"A\" csoport"
+    },
+    {
+     "home": "3080",
+     "away": "2251",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 80,
+     "awayScore": 37,
+     "game": "whunu14_141833",
+     "round": "\"A\" csoport"
+    },
+    {
+     "home": "3144",
+     "away": "1943",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 80,
+     "awayScore": 48,
+     "game": "whunu14_141839",
+     "round": "\"B\" csoport"
+    },
+    {
+     "home": "2229",
+     "away": "3561",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 100,
+     "awayScore": 58,
+     "game": "whunu14_141841",
+     "round": "\"B\" csoport"
+    },
+    {
+     "home": "3561",
+     "away": "3144",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 66,
+     "awayScore": 73,
+     "game": "whunu14_141843",
+     "round": "\"B\" csoport"
+    },
+    {
+     "home": "2229",
+     "away": "1943",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 103,
+     "awayScore": 28,
+     "game": "whunu14_141845",
+     "round": "\"B\" csoport"
+    },
+    {
+     "home": "2250",
+     "away": "7205",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 69,
+     "awayScore": 34,
+     "game": "whunu14_141851",
+     "round": "\"C\" csoport"
+    },
+    {
+     "home": "90029",
+     "away": "3078",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 47,
+     "awayScore": 48,
+     "game": "whunu14_141853",
+     "round": "\"C\" csoport"
+    },
+    {
+     "home": "3078",
+     "away": "2250",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 50,
+     "awayScore": 74,
+     "game": "whunu14_141855",
+     "round": "\"C\" csoport"
+    },
+    {
+     "home": "90029",
+     "away": "7205",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 72,
+     "awayScore": 70,
+     "game": "whunu14_141857",
+     "round": "\"C\" csoport"
+    },
+    {
+     "home": "2234",
+     "away": "5891",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 112,
+     "awayScore": 41,
+     "game": "whunu14_141863",
+     "round": "\"D\" csoport"
+    },
+    {
+     "home": "90023",
+     "away": "2231",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 65,
+     "awayScore": 50,
+     "game": "whunu14_141865",
+     "round": "\"D\" csoport"
+    },
+    {
+     "home": "2231",
+     "away": "2234",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 17,
+     "awayScore": 113,
+     "game": "whunu14_141867",
+     "round": "\"D\" csoport"
+    },
+    {
+     "home": "90023",
+     "away": "5891",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 78,
+     "awayScore": 55,
+     "game": "whunu14_141869",
+     "round": "\"D\" csoport"
+    },
+    {
+     "home": "90002",
+     "away": "734",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 74,
+     "awayScore": 47,
+     "game": "whunu14_141875",
+     "round": "\"E\" csoport"
+    },
+    {
+     "home": "90016",
+     "away": "185",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 30,
+     "awayScore": 66,
+     "game": "whunu14_141877",
+     "round": "\"E\" csoport"
+    },
+    {
+     "home": "185",
+     "away": "90002",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 8,
+     "awayScore": 176,
+     "game": "whunu14_141879",
+     "round": "\"E\" csoport"
+    },
+    {
+     "home": "90016",
+     "away": "734",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 21,
+     "awayScore": 128,
+     "game": "whunu14_141881",
+     "round": "\"E\" csoport"
+    },
+    {
+     "home": "2251",
+     "away": "10190",
+     "date": "2026-09-20",
+     "time": null,
+     "homeScore": 57,
+     "awayScore": 42,
+     "game": "whunu14_141835",
+     "round": "\"A\" csoport"
+    },
+    {
+     "home": "2238",
+     "away": "3080",
+     "date": "2026-09-20",
+     "time": null,
+     "homeScore": 69,
+     "awayScore": 38,
+     "game": "whunu14_141837",
+     "round": "\"A\" csoport"
+    },
+    {
+     "home": "1943",
+     "away": "3561",
+     "date": "2026-09-20",
+     "time": null,
+     "homeScore": 48,
+     "awayScore": 58,
+     "game": "whunu14_141847",
+     "round": "\"B\" csoport"
+    },
+    {
+     "home": "3144",
+     "away": "2229",
+     "date": "2026-09-20",
+     "time": null,
+     "homeScore": 62,
+     "awayScore": 76,
+     "game": "whunu14_141849",
+     "round": "\"B\" csoport"
+    },
+    {
+     "home": "7205",
+     "away": "3078",
+     "date": "2026-09-20",
+     "time": null,
+     "homeScore": 54,
+     "awayScore": 71,
+     "game": "whunu14_141859",
+     "round": "\"C\" csoport"
+    },
+    {
+     "home": "2250",
+     "away": "90029",
+     "date": "2026-09-20",
+     "time": null,
+     "homeScore": 70,
+     "awayScore": 54,
+     "game": "whunu14_141861",
+     "round": "\"C\" csoport"
+    },
+    {
+     "home": "5891",
+     "away": "2231",
+     "date": "2026-09-20",
+     "time": null,
+     "homeScore": 66,
+     "awayScore": 43,
+     "game": "whunu14_141871",
+     "round": "\"D\" csoport"
+    },
+    {
+     "home": "2234",
+     "away": "90023",
+     "date": "2026-09-20",
+     "time": null,
+     "homeScore": 99,
+     "awayScore": 45,
+     "game": "whunu14_141873",
+     "round": "\"D\" csoport"
+    },
+    {
+     "home": "734",
+     "away": "185",
+     "date": "2026-09-20",
+     "time": null,
+     "homeScore": 105,
+     "awayScore": 21,
+     "game": "whunu14_141883",
+     "round": "\"E\" csoport"
+    },
+    {
+     "home": "90002",
+     "away": "90016",
+     "date": "2026-09-20",
+     "time": null,
+     "homeScore": 135,
+     "awayScore": 19,
+     "game": "whunu14_141885",
+     "round": "\"E\" csoport"
+    }
+   ],
+   "venue": {
+    "name": "Székesfehérvári Ciszterci Szent István Gimnázium",
+    "address": "8000 Székesfehérvár, Jókai Mór utca 20."
+   },
+   "final": false
+  },
+  {
+   "id": "10207",
+   "name": "Alapszakasz - alsóház",
+   "status": "has_data",
+   "teams": [
+    "183",
+    "740",
+    "1936",
+    "1938",
+    "1941",
+    "1942",
+    "1943",
+    "1949",
+    "1950",
+    "1952",
+    "1962",
+    "1965",
+    "2231",
+    "2235",
+    "3558",
+    "3588",
+    "7205",
+    "10190",
+    "90003",
+    "90016"
+   ],
+   "standings": [
+    {
+     "rank": 1,
+     "team": "1942",
+     "played": 6,
+     "points": 12,
+     "wins": 6,
+     "losses": 0,
+     "scored": 574,
+     "conceded": 235
+    },
+    {
+     "rank": 2,
+     "team": "1950",
+     "played": 6,
+     "points": 10,
+     "wins": 4,
+     "losses": 2,
+     "scored": 372,
+     "conceded": 352
+    },
+    {
+     "rank": 3,
+     "team": "1952",
+     "played": 8,
+     "points": 12,
+     "wins": 4,
+     "losses": 4,
+     "scored": 469,
+     "conceded": 493
+    },
+    {
+     "rank": 4,
+     "team": "1941",
+     "played": 6,
+     "points": 8,
+     "wins": 2,
+     "losses": 4,
+     "scored": 366,
+     "conceded": 447
+    },
+    {
+     "rank": 5,
+     "team": "1949",
+     "played": 6,
+     "points": 6,
+     "wins": 0,
+     "losses": 6,
+     "scored": 279,
+     "conceded": 533
+    }
+   ],
+   "games": [
+    {
+     "home": "90016",
+     "away": "3558",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 98,
+     "awayScore": 39,
+     "game": "whunu14_142002",
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "1938",
+     "away": "183",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 36,
+     "awayScore": 116,
+     "game": "whunu14_142003",
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "1938",
+     "away": "90016",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 35,
+     "awayScore": 87,
+     "game": "whunu14_142004",
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "183",
+     "away": "3558",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 116,
+     "awayScore": 42,
+     "game": "whunu14_142005",
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "1936",
+     "away": "1943",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 60,
+     "awayScore": 56,
+     "game": "whunu14_142018",
+     "round": "Közép csoport"
+    },
+    {
+     "home": "2235",
+     "away": "7205",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 60,
+     "awayScore": 80,
+     "game": "whunu14_142019",
+     "round": "Közép csoport"
+    },
+    {
+     "home": "1936",
+     "away": "7205",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 67,
+     "awayScore": 46,
+     "game": "whunu14_142020",
+     "round": "Közép csoport"
+    },
+    {
+     "home": "2235",
+     "away": "1943",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 63,
+     "awayScore": 72,
+     "game": "whunu14_142021",
+     "round": "Közép csoport"
+    },
+    {
+     "home": "2231",
+     "away": "1962",
+     "date": "2026-10-04",
+     "time": null,
+     "homeScore": 106,
+     "awayScore": 34,
+     "game": "whunu14_141982",
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "3588",
+     "away": "10190",
+     "date": "2026-10-04",
+     "time": null,
+     "homeScore": 50,
+     "awayScore": 76,
+     "game": "whunu14_141983",
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "3588",
+     "away": "2231",
+     "date": "2026-10-04",
+     "time": null,
+     "homeScore": 60,
+     "awayScore": 82,
+     "game": "whunu14_141984",
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "10190",
+     "away": "1962",
+     "date": "2026-10-04",
+     "time": null,
+     "homeScore": 79,
+     "awayScore": 57,
+     "game": "whunu14_141985",
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "1952",
+     "away": "1949",
+     "date": "2026-10-04",
+     "time": null,
+     "homeScore": 102,
+     "awayScore": 57,
+     "game": "whunu14_142030",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "1941",
+     "away": "1942",
+     "date": "2026-10-04",
+     "time": null,
+     "homeScore": 62,
+     "awayScore": 97,
+     "game": "whunu14_142031",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "1949",
+     "away": "1941",
+     "date": "2026-10-04",
+     "time": null,
+     "homeScore": 54,
+     "awayScore": 71,
+     "game": "whunu14_142032",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "1952",
+     "away": "1942",
+     "date": "2026-10-04",
+     "time": null,
+     "homeScore": 40,
+     "awayScore": 80,
+     "game": "whunu14_142033",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "90016",
+     "away": "1938",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 85,
+     "awayScore": 29,
+     "game": "whunu14_141986",
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "90003",
+     "away": "183",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 51,
+     "awayScore": 84,
+     "game": "whunu14_141987",
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "1938",
+     "away": "90003",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 39,
+     "awayScore": 88,
+     "game": "whunu14_141988",
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "183",
+     "away": "90016",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 60,
+     "awayScore": 79,
+     "game": "whunu14_141989",
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "740",
+     "away": "1943",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 36,
+     "awayScore": 65,
+     "game": "whunu14_142010",
+     "round": "Közép csoport"
+    },
+    {
+     "home": "2235",
+     "away": "1936",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 55,
+     "awayScore": 102,
+     "game": "whunu14_142011",
+     "round": "Közép csoport"
+    },
+    {
+     "home": "1943",
+     "away": "2235",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 57,
+     "awayScore": 54,
+     "game": "whunu14_142012",
+     "round": "Közép csoport"
+    },
+    {
+     "home": "740",
+     "away": "1936",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 39,
+     "awayScore": 87,
+     "game": "whunu14_142013",
+     "round": "Közép csoport"
+    },
+    {
+     "home": "1950",
+     "away": "1941",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 69,
+     "awayScore": 63,
+     "game": "whunu14_142042",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "1949",
+     "away": "1952",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 58,
+     "awayScore": 73,
+     "game": "whunu14_142043",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "1949",
+     "away": "1950",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 55,
+     "awayScore": 101,
+     "game": "whunu14_142044",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "1952",
+     "away": "1941",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 72,
+     "awayScore": 68,
+     "game": "whunu14_142045",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "1965",
+     "away": "3588",
+     "date": "2026-10-18",
+     "time": null,
+     "homeScore": 99,
+     "awayScore": 38,
+     "game": "whunu14_141978",
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "1962",
+     "away": "2231",
+     "date": "2026-10-18",
+     "time": null,
+     "homeScore": 9,
+     "awayScore": 163,
+     "game": "whunu14_141979",
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "1965",
+     "away": "2231",
+     "date": "2026-10-18",
+     "time": null,
+     "homeScore": 48,
+     "awayScore": 88,
+     "game": "whunu14_141980",
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "1962",
+     "away": "3588",
+     "date": "2026-10-18",
+     "time": null,
+     "homeScore": 40,
+     "awayScore": 128,
+     "game": "whunu14_141981",
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "2231",
+     "away": "3588",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 84,
+     "awayScore": 48,
+     "game": "whunu14_141966",
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "1965",
+     "away": "10190",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 70,
+     "awayScore": 86,
+     "game": "whunu14_141967",
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "3588",
+     "away": "1965",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 67,
+     "awayScore": 66,
+     "game": "whunu14_141968",
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "10190",
+     "away": "2231",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 61,
+     "awayScore": 42,
+     "game": "whunu14_141969",
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "90016",
+     "away": "90003",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 69,
+     "awayScore": 71,
+     "game": "whunu14_141994",
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "3558",
+     "away": "183",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 27,
+     "awayScore": 86,
+     "game": "whunu14_141995",
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "90016",
+     "away": "183",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 58,
+     "awayScore": 85,
+     "game": "whunu14_141996",
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "90003",
+     "away": "3558",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 82,
+     "awayScore": 59,
+     "game": "whunu14_141997",
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "7205",
+     "away": "1936",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 43,
+     "awayScore": 65,
+     "game": "whunu14_142014",
+     "round": "Közép csoport"
+    },
+    {
+     "home": "2235",
+     "away": "740",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 70,
+     "awayScore": 39,
+     "game": "whunu14_142015",
+     "round": "Közép csoport"
+    },
+    {
+     "home": "7205",
+     "away": "740",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 99,
+     "awayScore": 26,
+     "game": "whunu14_142016",
+     "round": "Közép csoport"
+    },
+    {
+     "home": "1936",
+     "away": "2235",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 77,
+     "awayScore": 56,
+     "game": "whunu14_142017",
+     "round": "Közép csoport"
+    },
+    {
+     "home": "1950",
+     "away": "1949",
+     "date": "2026-11-15",
+     "time": null,
+     "homeScore": 60,
+     "awayScore": 38,
+     "game": "whunu14_142026",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "1942",
+     "away": "1952",
+     "date": "2026-11-15",
+     "time": null,
+     "homeScore": 77,
+     "awayScore": 25,
+     "game": "whunu14_142027",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "1949",
+     "away": "1942",
+     "date": "2026-11-15",
+     "time": null,
+     "homeScore": 17,
+     "awayScore": 126,
+     "game": "whunu14_142028",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "1952",
+     "away": "1950",
+     "date": "2026-11-15",
+     "time": null,
+     "homeScore": 65,
+     "awayScore": 50,
+     "game": "whunu14_142029",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "10190",
+     "away": "3588",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 80,
+     "awayScore": 60,
+     "game": "whunu14_141970",
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "1962",
+     "away": "1965",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 45,
+     "awayScore": 115,
+     "game": "whunu14_141971",
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "3588",
+     "away": "1962",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 73,
+     "awayScore": 47,
+     "game": "whunu14_141972",
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "10190",
+     "away": "1965",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 97,
+     "awayScore": 63,
+     "game": "whunu14_141973",
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "7205",
+     "away": "2235",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 44,
+     "awayScore": 79,
+     "game": "whunu14_142022",
+     "round": "Közép csoport"
+    },
+    {
+     "home": "1943",
+     "away": "740",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 54,
+     "awayScore": 22,
+     "game": "whunu14_142023",
+     "round": "Közép csoport"
+    },
+    {
+     "home": "1943",
+     "away": "7205",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 65,
+     "awayScore": 44,
+     "game": "whunu14_142024",
+     "round": "Közép csoport"
+    },
+    {
+     "home": "740",
+     "away": "2235",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 27,
+     "awayScore": 73,
+     "game": "whunu14_142025",
+     "round": "Közép csoport"
+    },
+    {
+     "home": "90003",
+     "away": "1938",
+     "date": "2026-12-06",
+     "time": null,
+     "homeScore": 84,
+     "awayScore": 44,
+     "game": "whunu14_141998",
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "3558",
+     "away": "90016",
+     "date": "2026-12-06",
+     "time": null,
+     "homeScore": 46,
+     "awayScore": 80,
+     "game": "whunu14_141999",
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "90003",
+     "away": "90016",
+     "date": "2026-12-06",
+     "time": null,
+     "homeScore": 82,
+     "awayScore": 72,
+     "game": "whunu14_142000",
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "3558",
+     "away": "1938",
+     "date": "2026-12-06",
+     "time": null,
+     "homeScore": 53,
+     "awayScore": 52,
+     "game": "whunu14_142001",
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "1950",
+     "away": "1942",
+     "date": "2026-12-06",
+     "time": null,
+     "homeScore": 45,
+     "awayScore": 88,
+     "game": "whunu14_142034",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "1941",
+     "away": "1952",
+     "date": "2026-12-06",
+     "time": null,
+     "homeScore": 56,
+     "awayScore": 49,
+     "game": "whunu14_142035",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "1950",
+     "away": "1952",
+     "date": "2026-12-06",
+     "time": null,
+     "homeScore": 47,
+     "awayScore": 43,
+     "game": "whunu14_142036",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "1942",
+     "away": "1941",
+     "date": "2026-12-06",
+     "time": null,
+     "homeScore": 106,
+     "awayScore": 46,
+     "game": "whunu14_142037",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "1941",
+     "away": "1949",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "1942",
+     "away": "1950",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "1941",
+     "away": "1950",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "1942",
+     "away": "1949",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "2231",
+     "away": "1965",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "1962",
+     "away": "10190",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "1965",
+     "away": "1962",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "2231",
+     "away": "10190",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Nyugati \"A\" csoport"
+    },
+    {
+     "home": "183",
+     "away": "1938",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "3558",
+     "away": "90003",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "1938",
+     "away": "3558",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "183",
+     "away": "90003",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Nyugati \"B\" csoport"
+    },
+    {
+     "home": "7205",
+     "away": "1943",
+     "date": "2027-01-10",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Közép csoport"
+    },
+    {
+     "home": "1936",
+     "away": "740",
+     "date": "2027-01-10",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Közép csoport"
+    },
+    {
+     "home": "1943",
+     "away": "1936",
+     "date": "2027-01-10",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Közép csoport"
+    },
+    {
+     "home": "740",
+     "away": "7205",
+     "date": "2027-01-10",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Közép csoport"
+    }
+   ],
+   "venue": null,
+   "final": false
+  },
+  {
+   "id": "10208",
+   "name": "Alapszakasz - középház",
+   "status": "has_data",
+   "teams": [
+    "185",
+    "734",
+    "2251",
+    "3078",
+    "3080",
+    "3144",
+    "3561",
+    "5891",
+    "90023",
+    "90029"
+   ],
+   "standings": [
+    {
+     "rank": 1,
+     "team": "734",
+     "played": 6,
+     "points": 11,
+     "wins": 5,
+     "losses": 1,
+     "scored": 511,
+     "conceded": 316
+    },
+    {
+     "rank": 2,
+     "team": "3144",
+     "played": 6,
+     "points": 10,
+     "wins": 4,
+     "losses": 2,
+     "scored": 558,
+     "conceded": 345
+    },
+    {
+     "rank": 3,
+     "team": "185",
+     "played": 6,
+     "points": 9,
+     "wins": 3,
+     "losses": 3,
+     "scored": 377,
+     "conceded": 375
+    },
+    {
+     "rank": 4,
+     "team": "90029",
+     "played": 8,
+     "points": 11,
+     "wins": 3,
+     "losses": 5,
+     "scored": 415,
+     "conceded": 674
+    },
+    {
+     "rank": 5,
+     "team": "2251",
+     "played": 6,
+     "points": 7,
+     "wins": 1,
+     "losses": 5,
+     "scored": 311,
+     "conceded": 462
+    }
+   ],
+   "games": [
+    {
+     "home": "3078",
+     "away": "3080",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 57,
+     "awayScore": 54,
+     "game": "whunu14_141930",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "3561",
+     "away": "90023",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 48,
+     "awayScore": 50,
+     "game": "whunu14_141931",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "3080",
+     "away": "3561",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 49,
+     "awayScore": 76,
+     "game": "whunu14_141932",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "3078",
+     "away": "90023",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 50,
+     "awayScore": 55,
+     "game": "whunu14_141933",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "185",
+     "away": "2251",
+     "date": "2026-10-04",
+     "time": null,
+     "homeScore": 49,
+     "awayScore": 63,
+     "game": "whunu14_141962",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "90029",
+     "away": "3144",
+     "date": "2026-10-04",
+     "time": null,
+     "homeScore": 36,
+     "awayScore": 116,
+     "game": "whunu14_141963",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "90029",
+     "away": "185",
+     "date": "2026-10-04",
+     "time": null,
+     "homeScore": 54,
+     "awayScore": 51,
+     "game": "whunu14_141964",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "3144",
+     "away": "2251",
+     "date": "2026-10-04",
+     "time": null,
+     "homeScore": 129,
+     "awayScore": 53,
+     "game": "whunu14_141965",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "5891",
+     "away": "3561",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 56,
+     "awayScore": 79,
+     "game": "whunu14_141942",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "3080",
+     "away": "3078",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 63,
+     "awayScore": 69,
+     "game": "whunu14_141943",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "3080",
+     "away": "5891",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 71,
+     "awayScore": 51,
+     "game": "whunu14_141944",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "3078",
+     "away": "3561",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 64,
+     "awayScore": 84,
+     "game": "whunu14_141945",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "734",
+     "away": "90029",
+     "date": "2026-10-18",
+     "time": null,
+     "homeScore": 102,
+     "awayScore": 43,
+     "game": "whunu14_141958",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "2251",
+     "away": "185",
+     "date": "2026-10-18",
+     "time": null,
+     "homeScore": 52,
+     "awayScore": 77,
+     "game": "whunu14_141959",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "734",
+     "away": "185",
+     "date": "2026-10-18",
+     "time": null,
+     "homeScore": 87,
+     "awayScore": 36,
+     "game": "whunu14_141960",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "2251",
+     "away": "90029",
+     "date": "2026-10-18",
+     "time": null,
+     "homeScore": 47,
+     "awayScore": 69,
+     "game": "whunu14_141961",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "5891",
+     "away": "3080",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 43,
+     "awayScore": 49,
+     "game": "whunu14_141926",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "90023",
+     "away": "3078",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 64,
+     "awayScore": 31,
+     "game": "whunu14_141927",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "3080",
+     "away": "90023",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 58,
+     "awayScore": 74,
+     "game": "whunu14_141928",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "3078",
+     "away": "5891",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 75,
+     "awayScore": 65,
+     "game": "whunu14_141929",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "3144",
+     "away": "90029",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 105,
+     "awayScore": 47,
+     "game": "whunu14_141950",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "2251",
+     "away": "734",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 47,
+     "awayScore": 73,
+     "game": "whunu14_141951",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "90029",
+     "away": "2251",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 65,
+     "awayScore": 49,
+     "game": "whunu14_141952",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "3144",
+     "away": "734",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 86,
+     "awayScore": 50,
+     "game": "whunu14_141953",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "90023",
+     "away": "3080",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 75,
+     "awayScore": 67,
+     "game": "whunu14_141938",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "3561",
+     "away": "5891",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 58,
+     "awayScore": 47,
+     "game": "whunu14_141939",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "90023",
+     "away": "5891",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 57,
+     "awayScore": 47,
+     "game": "whunu14_141940",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "3561",
+     "away": "3080",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 62,
+     "awayScore": 57,
+     "game": "whunu14_141941",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "185",
+     "away": "90029",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 88,
+     "awayScore": 51,
+     "game": "whunu14_141946",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "734",
+     "away": "3144",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 83,
+     "awayScore": 54,
+     "game": "whunu14_141947",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "90029",
+     "away": "734",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 50,
+     "awayScore": 116,
+     "game": "whunu14_141948",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "3144",
+     "away": "185",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 68,
+     "awayScore": 76,
+     "game": "whunu14_141949",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "185",
+     "away": "734",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "2251",
+     "away": "3144",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "185",
+     "away": "3144",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "734",
+     "away": "2251",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "5891",
+     "away": "90023",
+     "date": "2027-01-10",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "3561",
+     "away": "3078",
+     "date": "2027-01-10",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "5891",
+     "away": "3078",
+     "date": "2027-01-10",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "90023",
+     "away": "3561",
+     "date": "2027-01-10",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Nyugati csoport"
+    }
+   ],
+   "venue": null,
+   "final": false
+  },
+  {
+   "id": "10209",
+   "name": "Alapszakasz - felsőház",
+   "status": "has_data",
+   "teams": [
+    "184",
+    "2229",
+    "2234",
+    "2238",
+    "2250",
+    "2253",
+    "2881",
+    "3081",
+    "90000",
+    "90002"
+   ],
+   "standings": [
+    {
+     "rank": 1,
+     "team": "90000",
+     "played": 6,
+     "points": 12,
+     "wins": 6,
+     "losses": 0,
+     "scored": 488,
+     "conceded": 187
+    },
+    {
+     "rank": 2,
+     "team": "2234",
+     "played": 6,
+     "points": 11,
+     "wins": 5,
+     "losses": 1,
+     "scored": 487,
+     "conceded": 280
+    },
+    {
+     "rank": 3,
+     "team": "3081",
+     "played": 8,
+     "points": 12,
+     "wins": 4,
+     "losses": 4,
+     "scored": 541,
+     "conceded": 454
+    },
+    {
+     "rank": 4,
+     "team": "2250",
+     "played": 6,
+     "points": 7,
+     "wins": 1,
+     "losses": 5,
+     "scored": 224,
+     "conceded": 535
+    },
+    {
+     "rank": 5,
+     "team": "2881",
+     "played": 6,
+     "points": 6,
+     "wins": 0,
+     "losses": 6,
+     "scored": 223,
+     "conceded": 507
+    }
+   ],
+   "games": [
+    {
+     "home": "2229",
+     "away": "2238",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 51,
+     "awayScore": 69,
+     "game": "whunu14_141898",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "90002",
+     "away": "184",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 84,
+     "awayScore": 39,
+     "game": "whunu14_141899",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "2229",
+     "away": "184",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 59,
+     "awayScore": 86,
+     "game": "whunu14_141900",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "90002",
+     "away": "2238",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 75,
+     "awayScore": 53,
+     "game": "whunu14_141901",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "90000",
+     "away": "3081",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 68,
+     "awayScore": 46,
+     "game": "whunu14_141914",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "2234",
+     "away": "2881",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 85,
+     "awayScore": 37,
+     "game": "whunu14_141915",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "90000",
+     "away": "2881",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 96,
+     "awayScore": 16,
+     "game": "whunu14_141916",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "3081",
+     "away": "2234",
+     "date": "2026-10-03",
+     "time": null,
+     "homeScore": 51,
+     "awayScore": 65,
+     "game": "whunu14_141917",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "2253",
+     "away": "2238",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 57,
+     "awayScore": 70,
+     "game": "whunu14_141890",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "90002",
+     "away": "2229",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 95,
+     "awayScore": 57,
+     "game": "whunu14_141891",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "2238",
+     "away": "90002",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 36,
+     "awayScore": 81,
+     "game": "whunu14_141892",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "2253",
+     "away": "2229",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 78,
+     "awayScore": 70,
+     "game": "whunu14_141893",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "2881",
+     "away": "2250",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 67,
+     "awayScore": 69,
+     "game": "whunu14_141910",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "2234",
+     "away": "3081",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 87,
+     "awayScore": 46,
+     "game": "whunu14_141911",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "2250",
+     "away": "2234",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 38,
+     "awayScore": 94,
+     "game": "whunu14_141912",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "2881",
+     "away": "3081",
+     "date": "2026-10-17",
+     "time": null,
+     "homeScore": 46,
+     "awayScore": 86,
+     "game": "whunu14_141913",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "3081",
+     "away": "2250",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 86,
+     "awayScore": 37,
+     "game": "whunu14_141918",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "2234",
+     "away": "90000",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 48,
+     "awayScore": 78,
+     "game": "whunu14_141919",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "3081",
+     "away": "90000",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 43,
+     "awayScore": 78,
+     "game": "whunu14_141920",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "2234",
+     "away": "2250",
+     "date": "2026-11-14",
+     "time": null,
+     "homeScore": 108,
+     "awayScore": 30,
+     "game": "whunu14_141921",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "184",
+     "away": "90002",
+     "date": "2026-11-28",
+     "time": null,
+     "homeScore": 51,
+     "awayScore": 81,
+     "game": "whunu14_141902",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "2238",
+     "away": "2253",
+     "date": "2026-11-28",
+     "time": null,
+     "homeScore": 72,
+     "awayScore": 37,
+     "game": "whunu14_141903",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "2238",
+     "away": "184",
+     "date": "2026-11-28",
+     "time": null,
+     "homeScore": 51,
+     "awayScore": 55,
+     "game": "whunu14_141904",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "2253",
+     "away": "90002",
+     "date": "2026-11-28",
+     "time": null,
+     "homeScore": 29,
+     "awayScore": 101,
+     "game": "whunu14_141905",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "184",
+     "away": "2238",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 66,
+     "awayScore": 45,
+     "game": "whunu14_141886",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "2229",
+     "away": "2253",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 96,
+     "awayScore": 69,
+     "game": "whunu14_141887",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "2238",
+     "away": "2229",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 74,
+     "awayScore": 84,
+     "game": "whunu14_141888",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "2253",
+     "away": "184",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 35,
+     "awayScore": 91,
+     "game": "whunu14_141889",
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "90000",
+     "away": "2250",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 72,
+     "awayScore": 15,
+     "game": "whunu14_141906",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "3081",
+     "away": "2881",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 75,
+     "awayScore": 38,
+     "game": "whunu14_141907",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "2250",
+     "away": "3081",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 35,
+     "awayScore": 108,
+     "game": "whunu14_141908",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "2881",
+     "away": "90000",
+     "date": "2026-12-05",
+     "time": null,
+     "homeScore": 19,
+     "awayScore": 96,
+     "game": "whunu14_141909",
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "90000",
+     "away": "2234",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "2250",
+     "away": "2881",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "2250",
+     "away": "90000",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "2881",
+     "away": "2234",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Keleti csoport"
+    },
+    {
+     "home": "184",
+     "away": "2229",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "90002",
+     "away": "2253",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "184",
+     "away": "2253",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Nyugati csoport"
+    },
+    {
+     "home": "2229",
+     "away": "90002",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Nyugati csoport"
+    }
+   ],
+   "venue": null,
+   "final": false
+  },
+  {
+   "id": "10213",
+   "name": "Mérkőzések a 25-40. helyért",
+   "status": "empty",
+   "teams": [],
+   "standings": [],
+   "games": [],
+   "venue": null,
+   "final": false
+  },
+  {
+   "id": "10214",
+   "name": "Mérkőzések a 21-24. helyért",
+   "status": "empty",
+   "teams": [],
+   "standings": [],
+   "games": [],
+   "venue": null,
+   "final": false
+  },
+  {
+   "id": "10215",
+   "name": "Mérkőzések a 17-20. helyért",
+   "status": "empty",
+   "teams": [],
+   "standings": [],
+   "games": [],
+   "venue": null,
+   "final": false
+  },
+  {
+   "id": "10210",
+   "name": "Főtábla selejtező I. - alsóház",
+   "status": "empty",
+   "teams": [],
+   "standings": [],
+   "games": [],
+   "venue": null,
+   "final": false
+  },
+  {
+   "id": "10199",
+   "name": "Főtábla selejtező I. - felsőház",
+   "status": "empty",
+   "teams": [],
+   "standings": [],
+   "games": [],
+   "venue": null,
+   "final": false
+  },
+  {
+   "id": "10200",
+   "name": "Főtábla selejtező II. - alsóház",
+   "status": "empty",
+   "teams": [],
+   "standings": [],
+   "games": [],
+   "venue": null,
+   "final": false
+  },
+  {
+   "id": "10211",
+   "name": "Főtábla selejtező II. - felsőház",
+   "status": "empty",
+   "teams": [],
+   "standings": [],
+   "games": [],
+   "venue": null,
+   "final": false
+  },
+  {
+   "id": "10204",
+   "name": "Főtábla I.",
+   "status": "empty",
+   "teams": [],
+   "standings": [],
+   "games": [],
+   "venue": null,
+   "final": false
+  },
+  {
+   "id": "10203",
+   "name": "Főtábla II.",
+   "status": "empty",
+   "teams": [],
+   "standings": [],
+   "games": [],
+   "venue": null,
+   "final": false
+  },
+  {
+   "id": "10202",
+   "name": "Főtábla III.",
+   "status": "empty",
+   "teams": [],
+   "standings": [],
+   "games": [],
+   "venue": null,
+   "final": false
+  },
+  {
+   "id": "10201",
+   "name": "„B” Döntő",
+   "status": "empty",
+   "teams": [],
+   "standings": [],
+   "games": [],
+   "venue": null,
+   "final": false
+  },
+  {
+   "id": "10205",
+   "name": "Döntő",
+   "status": "empty",
+   "teams": [],
+   "standings": [],
+   "games": [],
+   "venue": null,
+   "final": true
+  }
+ ],
+ "teams": {
+  "183": {
+   "name": "BSC",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-183.gif",
+   "phases": [
+    "Előselejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "184": {
+   "name": "Darazsak Sportakadémia",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-184.gif",
+   "phases": [
+    "Alapszakasz - felsőház"
+   ]
+  },
+  "185": {
+   "name": "DEAC LU14/A",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-185.gif",
+   "phases": [
+    "Előselejtező",
+    "Selejtező",
+    "Alapszakasz - középház"
+   ]
+  },
+  "734": {
+   "name": "Csata DSE/B",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-734.gif",
+   "phases": [
+    "Előselejtező",
+    "Selejtező",
+    "Alapszakasz - középház"
+   ]
+  },
+  "740": {
+   "name": "Gödi SE",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-740.gif",
+   "phases": [
+    "Előselejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "746": {
+   "name": "Szombathelyi Sportiskola U14L",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-746.gif",
+   "phases": [
+    "Előselejtező"
+   ]
+  },
+  "1936": {
+   "name": "BEAC-Újbuda KA/C",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-1936.gif",
+   "phases": [
+    "Előselejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "1938": {
+   "name": "Dávid Kornél KA/B",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-1938.gif",
+   "phases": [
+    "Előselejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "1941": {
+   "name": "Dunaharaszti MTK",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-1941.gif",
+   "phases": [
+    "Előselejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "1942": {
+   "name": "DVTK Akadémia/B",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-1942.gif",
+   "phases": [
+    "Előselejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "1943": {
+   "name": "FSE Fóti Tigrisek/A",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-1943.gif",
+   "phases": [
+    "Előselejtező",
+    "Selejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "1945": {
+   "name": "ICT Pilots Farkasrét",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-1945.gif",
+   "phases": [
+    "Előselejtező"
+   ]
+  },
+  "1949": {
+   "name": "KS Szeged U14",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-1949.gif",
+   "phases": [
+    "Előselejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "1950": {
+   "name": "Mezőberényi KK",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-1950.gif",
+   "phases": [
+    "Előselejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "1952": {
+   "name": "DVTK Tiszaújváros",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-1952.gif",
+   "phases": [
+    "Előselejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "1959": {
+   "name": "SZEDEÁK U14 Leány",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-1959.gif",
+   "phases": [
+    "Előselejtező"
+   ]
+  },
+  "1962": {
+   "name": "VESC",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-1962.gif",
+   "phases": [
+    "Előselejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "1965": {
+   "name": "Zalaegerszegi KTE",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-1965.gif",
+   "phases": [
+    "Előselejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "2229": {
+   "name": "ETO Basket/A",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-2229.gif",
+   "phases": [
+    "Selejtező",
+    "Alapszakasz - felsőház"
+   ]
+  },
+  "2231": {
+   "name": "Soproni Darazsak Akadémia/A",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-2231.gif",
+   "phases": [
+    "Előselejtező",
+    "Selejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "2234": {
+   "name": "BEAC-Újbuda KA/A",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-2234.gif",
+   "phases": [
+    "Selejtező",
+    "Alapszakasz - felsőház"
+   ]
+  },
+  "2235": {
+   "name": "MTK Budapest",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-2235.gif",
+   "phases": [
+    "Előselejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "2238": {
+   "name": "Vasas Akadémia/A",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-2238.gif",
+   "phases": [
+    "Selejtező",
+    "Alapszakasz - felsőház"
+   ]
+  },
+  "2250": {
+   "name": "Kecskeméti KA U14/A",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-2250.gif",
+   "phases": [
+    "Selejtező",
+    "Alapszakasz - felsőház"
+   ]
+  },
+  "2251": {
+   "name": "Kecskeméti KA U14/B",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-2251.gif",
+   "phases": [
+    "Előselejtező",
+    "Selejtező",
+    "Alapszakasz - középház"
+   ]
+  },
+  "2253": {
+   "name": "KSC Szekszárd",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-2253.gif",
+   "phases": [
+    "Alapszakasz - felsőház"
+   ]
+  },
+  "2881": {
+   "name": "Zsíros Akadémia Kőbánya/A",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-2881.gif",
+   "phases": [
+    "Alapszakasz - felsőház"
+   ]
+  },
+  "3078": {
+   "name": "BEAC-Újbuda KA/B",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-3078.gif",
+   "phases": [
+    "Előselejtező",
+    "Selejtező",
+    "Alapszakasz - középház"
+   ]
+  },
+  "3080": {
+   "name": "Dávid Kornél KA/A",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-3080.gif",
+   "phases": [
+    "Selejtező",
+    "Alapszakasz - középház"
+   ]
+  },
+  "3081": {
+   "name": "DVTK Akadémia/A",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-3081.gif",
+   "phases": [
+    "Alapszakasz - felsőház"
+   ]
+  },
+  "3144": {
+   "name": "Kiss Lenke KS/A",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-3144.gif",
+   "phases": [
+    "Selejtező",
+    "Alapszakasz - középház"
+   ]
+  },
+  "3558": {
+   "name": "Csepel Basket",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-3558.gif",
+   "phases": [
+    "Előselejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "3561": {
+   "name": "Kanizsai Vadmacskák SE",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-3561.gif",
+   "phases": [
+    "Előselejtező",
+    "Selejtező",
+    "Alapszakasz - középház"
+   ]
+  },
+  "3562": {
+   "name": "Parthus SE",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-3562.gif",
+   "phases": [
+    "Előselejtező"
+   ]
+  },
+  "3564": {
+   "name": "Tatabányai Sport Club U14L",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-3564.gif",
+   "phases": [
+    "Előselejtező"
+   ]
+  },
+  "3588": {
+   "name": "ETO BASKET/B",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-3588.gif",
+   "phases": [
+    "Előselejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "5891": {
+   "name": "NKA Pécs U14 Leány/B",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-5891.gif",
+   "phases": [
+    "Előselejtező",
+    "Selejtező",
+    "Alapszakasz - középház"
+   ]
+  },
+  "7205": {
+   "name": "Vasas Akadémia/B",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-7205.gif",
+   "phases": [
+    "Előselejtező",
+    "Selejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "10190": {
+   "name": "OSE Lions U14L",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-10190.gif",
+   "phases": [
+    "Előselejtező",
+    "Selejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "10310": {
+   "name": "Radobasket",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-10310.gif",
+   "phases": [
+    "Előselejtező"
+   ]
+  },
+  "90000": {
+   "name": "Csata DSE/A",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-90000.gif",
+   "phases": [
+    "Alapszakasz - felsőház"
+   ]
+  },
+  "90002": {
+   "name": "NKA Pécs U14 Leány/A",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-90002.gif",
+   "phases": [
+    "Selejtező",
+    "Alapszakasz - felsőház"
+   ]
+  },
+  "90003": {
+   "name": "Pécsi VSK",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-90003.gif",
+   "phases": [
+    "Előselejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "90016": {
+   "name": "Bajai Női Kosárlabda Klub/A",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-90016.gif",
+   "phases": [
+    "Selejtező",
+    "Alapszakasz - alsóház"
+   ]
+  },
+  "90023": {
+   "name": "Óbudai Kaszások/A",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-90023.gif",
+   "phases": [
+    "Selejtező",
+    "Alapszakasz - középház"
+   ]
+  },
+  "90029": {
+   "name": "Szolnoki Sportcentrum",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-90029.gif",
+   "phases": [
+    "Selejtező",
+    "Alapszakasz - középház"
+   ]
+  }
+ },
+ "final": {
+  "phase": "Döntő",
+  "found": true,
+  "known": false,
+  "teams": [],
+  "venue": null,
+  "note": "not yet known"
+ },
+ "updated_at": "2026-12-28T09:10:15+00:00",
+ "checked": "2026-12-28T09:10:15+00:00"
+}
