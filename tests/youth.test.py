@@ -79,8 +79,10 @@ class Parsing(unittest.TestCase):
 
     def test_group_standings_and_matrix(self):
         p = y.parse_phase(fx('whunu16_x2526_piros.html'), 'whunu16')
-        self.assertEqual(len(p['standings']), 6)
-        self.assertEqual(p['standings'][0], {'rank': 1, 'team': '51137', 'played': 10, 'points': 20, 'wins': 10,
+        self.assertEqual(len(p['groups']), 1)
+        self.assertIsNone(p['groups'][0]['name'])
+        self.assertEqual(len(p['groups'][0]['standings']), 6)
+        self.assertEqual(p['groups'][0]['standings'][0], {'rank': 1, 'team': '51137', 'played': 10, 'points': 20, 'wins': 10,
                                              'losses': 0, 'scored': 822, 'conceded': 402})
         self.assertEqual(len(p['games']), 6)  # the phase page lists only the latest round
         m = y.parse_matrix(fx('whunu16_x2526_piros_matrix.html'), 'whunu16')
@@ -91,7 +93,7 @@ class Parsing(unittest.TestCase):
         dated = [g for g in full if g['date']]
         self.assertEqual(len(dated), 6)  # a date the site did not give stays null, never guessed
         # the standings agree with the games (points scored)
-        for row in p['standings']:
+        for row in p['groups'][0]['standings']:
             scored = sum(g['homeScore'] if g['home'] == row['team'] else g['awayScore'] for g in full if row['team'] in (g['home'], g['away']))
             self.assertEqual(scored, row['scored'], row['team'])
 
@@ -103,7 +105,7 @@ class Parsing(unittest.TestCase):
 
     def test_empty_final_is_not_known(self):
         e = y.parse_phase(fx('whunu16_x2627_donto.html'), 'whunu16')
-        self.assertEqual((e['teams'], e['standings'], e['games'], e['venue']), ({}, [], [], None))
+        self.assertEqual((e['teams'], e['groups'], e['games'], e['venue']), ({}, [], [], None))
         comp = next(c for c in CONFIG['competitions'] if c['code'] == 'whunu16')
         info = {'id': '10187', 'name': 'Döntő'}
         ph = y.build_phase(info, e, 'phases')
@@ -116,8 +118,8 @@ class Parsing(unittest.TestCase):
 
     def test_league_page(self):
         l = y.parse_phase(fx('hunu20_ply_x2526_league.html'), 'hunu20_ply')
-        self.assertEqual(len(l['standings']), 10)
-        self.assertEqual([r['rank'] for r in l['standings']], list(range(1, 11)))
+        self.assertEqual(len(l['groups'][0]['standings']), 10)
+        self.assertEqual([r['rank'] for r in l['groups'][0]['standings']], list(range(1, 11)))
         self.assertTrue(all(g['home'] in l['teams'] and g['away'] in l['teams'] for g in l['games']))
         self.assertTrue(all(g['date'] for g in l['games']))
 
@@ -190,6 +192,37 @@ class Writing(unittest.TestCase):
         empty = next(p for p in doc['phases'] if p['name'] == 'Előselejtező')
         self.assertEqual(empty['status'], 'empty')
         self.assertTrue(all(u.startswith('https://mkosz.hu/') for u in calls))
+
+
+def stat_page(players):
+    rows = ''.join(f'<tr><td class="players_result_img"><a href="https://mkosz.hu/jatekos/x2627/whunu16/{pid}/x" title="{name}"></a></td>'
+                   f'<td class="name"><a href="https://mkosz.hu/jatekos/x2627/whunu16/{pid}/x" title="{name}">{name}</a></td><td>{games}</td><td>5</td></tr>'
+                   for pid, name, games in players)
+    return f'<table class="boxscore_table"><tr><th>x</th></tr><tr><th>y</th></tr>{rows}</table>'
+
+
+class SecondTeams(unittest.TestCase):
+    def test_parse_team_players(self):
+        got = y.parse_team_players(stat_page([('11', 'Anna', 7), ('12', 'Bea', 0)]))
+        self.assertEqual(got, {'11': {'name': 'Anna', 'games': 7}, '12': {'name': 'Bea', 'games': 0}})
+
+    def test_sibling_pairs_only_second_teams_of_a_club_with_an_A_team(self):
+        names = {'1': 'Csata DSE/A', '2': 'Csata DSE/B', '3': 'Solo/B', '4': 'ETO Basket', '5': 'BEAC-Újbuda KA/A', '6': 'BEAC-Újbuda KA/M'}
+        self.assertEqual(y.sibling_pairs(names, {'1', '2', '3', '4', '5', '6'}), {'2': '1', '6': '5'})
+        self.assertEqual(y.sibling_pairs(names, {'2'}), {'2': '1'})  # only the relevant ones
+        self.assertEqual(y.sibling_pairs(names, {'1'}), {})
+
+    def test_shared_player_needs_a_game_for_both(self):
+        pages = {'/10': stat_page([('1', 'A1', 5), ('2', 'A2', 0), ('3', 'A3', 4)]),
+                 '/20': stat_page([('2', 'A2', 3), ('3', 'A3', 0), ('9', 'B9', 6)]),
+                 '/21': stat_page([('1', 'A1', 2)])}
+        fetch = lambda url: next(v for k, v in pages.items() if url.endswith(k))
+        # nobody played for both teams: A2 played only for B, A3 only for A
+        self.assertEqual(y.second_team_check('20', '10', 'x2627', 'whunu16', fetch, {})['shared'], [])
+        # A1 played for both
+        got = y.second_team_check('21', '10', 'x2627', 'whunu16', fetch, {})
+        self.assertEqual([(s['player'], s['games']) for s in got['shared']], [('1', [5, 2])])
+        self.assertEqual(got['first'], '10')
 
 
 if __name__ == '__main__':

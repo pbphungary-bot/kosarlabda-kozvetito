@@ -18,7 +18,7 @@
     "3386",
     "3517"
    ],
-   "standings": [],
+   "groups": [],
    "games": [
     {
      "home": "2181",
@@ -119,46 +119,231 @@
     "90012",
     "90032"
    ],
-   "standings": [
+   "groups": [
     {
-     "rank": 1,
-     "team": "2203",
-     "played": 3,
-     "points": 6,
-     "wins": 3,
-     "losses": 0,
-     "scored": 270,
-     "conceded": 117
+     "name": "\"A\" csoport",
+     "standings": [
+      {
+       "rank": 1,
+       "team": "2203",
+       "played": 3,
+       "points": 6,
+       "wins": 3,
+       "losses": 0,
+       "scored": 270,
+       "conceded": 117
+      },
+      {
+       "rank": 2,
+       "team": "3571",
+       "played": 3,
+       "points": 5,
+       "wins": 2,
+       "losses": 1,
+       "scored": 166,
+       "conceded": 186
+      },
+      {
+       "rank": 3,
+       "team": "90012",
+       "played": 3,
+       "points": 4,
+       "wins": 1,
+       "losses": 2,
+       "scored": 180,
+       "conceded": 195
+      },
+      {
+       "rank": 4,
+       "team": "2301",
+       "played": 3,
+       "points": 3,
+       "wins": 0,
+       "losses": 3,
+       "scored": 102,
+       "conceded": 220
+      }
+     ]
     },
     {
-     "rank": 2,
-     "team": "3571",
-     "played": 3,
-     "points": 5,
-     "wins": 2,
-     "losses": 1,
-     "scored": 166,
-     "conceded": 186
+     "name": "\"B\" csoport",
+     "standings": [
+      {
+       "rank": 1,
+       "team": "2185",
+       "played": 3,
+       "points": 6,
+       "wins": 3,
+       "losses": 0,
+       "scored": 331,
+       "conceded": 115
+      },
+      {
+       "rank": 2,
+       "team": "1678",
+       "played": 3,
+       "points": 5,
+       "wins": 2,
+       "losses": 1,
+       "scored": 170,
+       "conceded": 206
+      },
+      {
+       "rank": 3,
+       "team": "2302",
+       "played": 3,
+       "points": 4,
+       "wins": 1,
+       "losses": 2,
+       "scored": 133,
+       "conceded": 171
+      },
+      {
+       "rank": 4,
+       "team": "3386",
+       "played": 3,
+       "points": 3,
+       "wins": 0,
+       "losses": 3,
+       "scored": 112,
+       "conceded": 254
+      }
+     ]
     },
     {
-     "rank": 3,
-     "team": "90012",
-     "played": 3,
-     "points": 4,
-     "wins": 1,
-     "losses": 2,
-     "scored": 180,
-     "conceded": 195
+     "name": "\"C\" csoport",
+     "standings": [
+      {
+       "rank": 1,
+       "team": "2184",
+       "played": 3,
+       "points": 6,
+       "wins": 3,
+       "losses": 0,
+       "scored": 422,
+       "conceded": 116
+      },
+      {
+       "rank": 2,
+       "team": "2181",
+       "played": 3,
+       "points": 5,
+       "wins": 2,
+       "losses": 1,
+       "scored": 183,
+       "conceded": 280
+      },
+      {
+       "rank": 3,
+       "team": "90011",
+       "played": 3,
+       "points": 4,
+       "wins": 1,
+       "losses": 2,
+       "scored": 179,
+       "conceded": 265
+      },
+      {
+       "rank": 4,
+       "team": "3330",
+       "played": 3,
+       "points": 3,
+       "wins": 0,
+       "losses": 3,
+       "scored": 157,
+       "conceded": 280
+      }
+     ]
     },
     {
-     "rank": 4,
-     "team": "2301",
-     "played": 3,
-     "points": 3,
-     "wins": 0,
-     "losses": 3,
-     "scored": 102,
-     "conceded": 220
+     "name": "\"D\" csoport",
+     "standings": [
+      {
+       "rank": 1,
+       "team": "2179",
+       "played": 3,
+       "points": 6,
+       "wins": 3,
+       "losses": 0,
+       "scored": 349,
+       "conceded": 69
+      },
+      {
+       "rank": 2,
+       "team": "3375",
+       "played": 3,
+       "points": 5,
+       "wins": 2,
+       "losses": 1,
+       "scored": 165,
+       "conceded": 209
+      },
+      {
+       "rank": 3,
+       "team": "2187",
+       "played": 3,
+       "points": 4,
+       "wins": 1,
+       "losses": 2,
+       "scored": 125,
+       "conceded": 234
+      },
+      {
+       "rank": 4,
+       "team": "2176",
+       "played": 3,
+       "points": 3,
+       "wins": 0,
+       "losses": 3,
+       "scored": 124,
+       "conceded": 251
+      }
+     ]
+    },
+    {
+     "name": "\"E\" csoport",
+     "standings": [
+      {
+       "rank": 1,
+       "team": "660",
+       "played": 3,
+       "points": 6,
+       "wins": 3,
+       "losses": 0,
+       "scored": 367,
+       "conceded": 100
+      },
+      {
+       "rank": 2,
+       "team": "90032",
+       "played": 3,
+       "points": 5,
+       "wins": 2,
+       "losses": 1,
+       "scored": 230,
+       "conceded": 149
+      },
+      {
+       "rank": 3,
+       "team": "3517",
+       "played": 3,
+       "points": 4,
+       "wins": 1,
+       "losses": 2,
+       "scored": 136,
+       "conceded": 270
+      },
+      {
+       "rank": 4,
+       "team": "10344",
+       "played": 3,
+       "points": 3,
+       "wins": 0,
+       "losses": 3,
+       "scored": 108,
+       "conceded": 322
+      }
+     ]
     }
    ],
    "games": [
@@ -170,7 +355,8 @@
      "homeScore": 78,
      "awayScore": 59,
      "game": "whunu18_141767",
-     "round": "\"A\" csoport"
+     "round": "\"A\" csoport",
+     "venue": "Zsíros Tibor Kosárlabda Csarnok"
     },
     {
      "home": "3571",
@@ -180,7 +366,8 @@
      "homeScore": 66,
      "awayScore": 27,
      "game": "whunu18_141769",
-     "round": "\"A\" csoport"
+     "round": "\"A\" csoport",
+     "venue": "Zsíros Tibor Kosárlabda Csarnok"
     },
     {
      "home": "2301",
@@ -190,7 +377,8 @@
      "homeScore": 34,
      "awayScore": 101,
      "game": "whunu18_141771",
-     "round": "\"A\" csoport"
+     "round": "\"A\" csoport",
+     "venue": "Zsíros Tibor Kosárlabda Csarnok"
     },
     {
      "home": "3571",
@@ -200,167 +388,8 @@
      "homeScore": 76,
      "awayScore": 68,
      "game": "whunu18_141773",
-     "round": "\"A\" csoport"
-    },
-    {
-     "home": "2185",
-     "away": "2302",
-     "date": "2026-09-19",
-     "time": null,
-     "homeScore": 93,
-     "awayScore": 33,
-     "game": "whunu18_141779",
-     "round": "\"B\" csoport"
-    },
-    {
-     "home": "1678",
-     "away": "3386",
-     "date": "2026-09-19",
-     "time": null,
-     "homeScore": 80,
-     "awayScore": 42,
-     "game": "whunu18_141781",
-     "round": "\"B\" csoport"
-    },
-    {
-     "home": "3386",
-     "away": "2185",
-     "date": "2026-09-19",
-     "time": null,
-     "homeScore": 39,
-     "awayScore": 114,
-     "game": "whunu18_141783",
-     "round": "\"B\" csoport"
-    },
-    {
-     "home": "1678",
-     "away": "2302",
-     "date": "2026-09-19",
-     "time": null,
-     "homeScore": 47,
-     "awayScore": 40,
-     "game": "whunu18_141785",
-     "round": "\"B\" csoport"
-    },
-    {
-     "home": "2184",
-     "away": "3330",
-     "date": "2026-09-19",
-     "time": null,
-     "homeScore": 139,
-     "awayScore": 27,
-     "game": "whunu18_141791",
-     "round": "\"C\" csoport"
-    },
-    {
-     "home": "90011",
-     "away": "2181",
-     "date": "2026-09-19",
-     "time": null,
-     "homeScore": 59,
-     "awayScore": 73,
-     "game": "whunu18_141793",
-     "round": "\"C\" csoport"
-    },
-    {
-     "home": "2181",
-     "away": "2184",
-     "date": "2026-09-19",
-     "time": null,
-     "homeScore": 39,
-     "awayScore": 152,
-     "game": "whunu18_141795",
-     "round": "\"C\" csoport"
-    },
-    {
-     "home": "90011",
-     "away": "3330",
-     "date": "2026-09-19",
-     "time": null,
-     "homeScore": 70,
-     "awayScore": 61,
-     "game": "whunu18_141797",
-     "round": "\"C\" csoport"
-    },
-    {
-     "home": "2179",
-     "away": "3375",
-     "date": "2026-09-19",
-     "time": null,
-     "homeScore": 120,
-     "awayScore": 29,
-     "game": "whunu18_141803",
-     "round": "\"D\" csoport"
-    },
-    {
-     "home": "2187",
-     "away": "2176",
-     "date": "2026-09-19",
-     "time": null,
-     "homeScore": 62,
-     "awayScore": 58,
-     "game": "whunu18_141805",
-     "round": "\"D\" csoport"
-    },
-    {
-     "home": "2176",
-     "away": "2179",
-     "date": "2026-09-19",
-     "time": null,
-     "homeScore": 21,
-     "awayScore": 120,
-     "game": "whunu18_141807",
-     "round": "\"D\" csoport"
-    },
-    {
-     "home": "2187",
-     "away": "3375",
-     "date": "2026-09-19",
-     "time": null,
-     "homeScore": 44,
-     "awayScore": 67,
-     "game": "whunu18_141809",
-     "round": "\"D\" csoport"
-    },
-    {
-     "home": "660",
-     "away": "10344",
-     "date": "2026-09-19",
-     "time": null,
-     "homeScore": 144,
-     "awayScore": 33,
-     "game": "whunu18_141815",
-     "round": "\"E\" csoport"
-    },
-    {
-     "home": "90032",
-     "away": "3517",
-     "date": "2026-09-19",
-     "time": null,
-     "homeScore": 83,
-     "awayScore": 38,
-     "game": "whunu18_141817",
-     "round": "\"E\" csoport"
-    },
-    {
-     "home": "3517",
-     "away": "660",
-     "date": "2026-09-19",
-     "time": null,
-     "homeScore": 33,
-     "awayScore": 137,
-     "game": "whunu18_141819",
-     "round": "\"E\" csoport"
-    },
-    {
-     "home": "90032",
-     "away": "10344",
-     "date": "2026-09-19",
-     "time": null,
-     "homeScore": 113,
-     "awayScore": 25,
-     "game": "whunu18_141821",
-     "round": "\"E\" csoport"
+     "round": "\"A\" csoport",
+     "venue": "Zsíros Tibor Kosárlabda Csarnok"
     },
     {
      "home": "90012",
@@ -370,7 +399,8 @@
      "homeScore": 53,
      "awayScore": 41,
      "game": "whunu18_141775",
-     "round": "\"A\" csoport"
+     "round": "\"A\" csoport",
+     "venue": "Zsíros Tibor Kosárlabda Csarnok"
     },
     {
      "home": "2203",
@@ -380,7 +410,52 @@
      "homeScore": 91,
      "awayScore": 24,
      "game": "whunu18_141777",
-     "round": "\"A\" csoport"
+     "round": "\"A\" csoport",
+     "venue": "Zsíros Tibor Kosárlabda Csarnok"
+    },
+    {
+     "home": "2185",
+     "away": "2302",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 93,
+     "awayScore": 33,
+     "game": "whunu18_141779",
+     "round": "\"B\" csoport",
+     "venue": "Bajai Női Kosárlabda Klub Sportcsarnok"
+    },
+    {
+     "home": "1678",
+     "away": "3386",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 80,
+     "awayScore": 42,
+     "game": "whunu18_141781",
+     "round": "\"B\" csoport",
+     "venue": "Bajai Női Kosárlabda Klub Sportcsarnok"
+    },
+    {
+     "home": "3386",
+     "away": "2185",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 39,
+     "awayScore": 114,
+     "game": "whunu18_141783",
+     "round": "\"B\" csoport",
+     "venue": "Bajai Női Kosárlabda Klub Sportcsarnok"
+    },
+    {
+     "home": "1678",
+     "away": "2302",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 47,
+     "awayScore": 40,
+     "game": "whunu18_141785",
+     "round": "\"B\" csoport",
+     "venue": "Bajai Női Kosárlabda Klub Sportcsarnok"
     },
     {
      "home": "2302",
@@ -390,7 +465,8 @@
      "homeScore": 60,
      "awayScore": 31,
      "game": "whunu18_141787",
-     "round": "\"B\" csoport"
+     "round": "\"B\" csoport",
+     "venue": "Bajai Női Kosárlabda Klub Sportcsarnok"
     },
     {
      "home": "2185",
@@ -400,7 +476,52 @@
      "homeScore": 124,
      "awayScore": 43,
      "game": "whunu18_141789",
-     "round": "\"B\" csoport"
+     "round": "\"B\" csoport",
+     "venue": "Bajai Női Kosárlabda Klub Sportcsarnok"
+    },
+    {
+     "home": "2184",
+     "away": "3330",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 139,
+     "awayScore": 27,
+     "game": "whunu18_141791",
+     "round": "\"C\" csoport",
+     "venue": "Szent Imre Katolikus Gimnázium, Általános Iskola Kollégium és Óvoda Tornaterme"
+    },
+    {
+     "home": "90011",
+     "away": "2181",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 59,
+     "awayScore": 73,
+     "game": "whunu18_141793",
+     "round": "\"C\" csoport",
+     "venue": "Szent Imre Katolikus Gimnázium, Általános Iskola Kollégium és Óvoda Tornaterme"
+    },
+    {
+     "home": "2181",
+     "away": "2184",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 39,
+     "awayScore": 152,
+     "game": "whunu18_141795",
+     "round": "\"C\" csoport",
+     "venue": "Szent Imre Katolikus Gimnázium, Általános Iskola Kollégium és Óvoda Tornaterme"
+    },
+    {
+     "home": "90011",
+     "away": "3330",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 70,
+     "awayScore": 61,
+     "game": "whunu18_141797",
+     "round": "\"C\" csoport",
+     "venue": "Szent Imre Katolikus Gimnázium, Általános Iskola Kollégium és Óvoda Tornaterme"
     },
     {
      "home": "3330",
@@ -410,7 +531,8 @@
      "homeScore": 69,
      "awayScore": 71,
      "game": "whunu18_141799",
-     "round": "\"C\" csoport"
+     "round": "\"C\" csoport",
+     "venue": "Szent Imre Katolikus Gimnázium, Általános Iskola Kollégium és Óvoda Tornaterme"
     },
     {
      "home": "2184",
@@ -420,7 +542,52 @@
      "homeScore": 131,
      "awayScore": 50,
      "game": "whunu18_141801",
-     "round": "\"C\" csoport"
+     "round": "\"C\" csoport",
+     "venue": "Szent Imre Katolikus Gimnázium, Általános Iskola Kollégium és Óvoda Tornaterme"
+    },
+    {
+     "home": "2179",
+     "away": "3375",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 120,
+     "awayScore": 29,
+     "game": "whunu18_141803",
+     "round": "\"D\" csoport",
+     "venue": "MTK Kosárlabda Csarnok"
+    },
+    {
+     "home": "2187",
+     "away": "2176",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 62,
+     "awayScore": 58,
+     "game": "whunu18_141805",
+     "round": "\"D\" csoport",
+     "venue": "MTK Kosárlabda Csarnok"
+    },
+    {
+     "home": "2176",
+     "away": "2179",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 21,
+     "awayScore": 120,
+     "game": "whunu18_141807",
+     "round": "\"D\" csoport",
+     "venue": "MTK Kosárlabda Csarnok"
+    },
+    {
+     "home": "2187",
+     "away": "3375",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 44,
+     "awayScore": 67,
+     "game": "whunu18_141809",
+     "round": "\"D\" csoport",
+     "venue": "MTK Kosárlabda Csarnok"
     },
     {
      "home": "3375",
@@ -430,7 +597,8 @@
      "homeScore": 69,
      "awayScore": 45,
      "game": "whunu18_141811",
-     "round": "\"D\" csoport"
+     "round": "\"D\" csoport",
+     "venue": "MTK Kosárlabda Csarnok"
     },
     {
      "home": "2179",
@@ -440,7 +608,52 @@
      "homeScore": 109,
      "awayScore": 19,
      "game": "whunu18_141813",
-     "round": "\"D\" csoport"
+     "round": "\"D\" csoport",
+     "venue": "MTK Kosárlabda Csarnok"
+    },
+    {
+     "home": "660",
+     "away": "10344",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 144,
+     "awayScore": 33,
+     "game": "whunu18_141815",
+     "round": "\"E\" csoport",
+     "venue": "Pasaréti Sportcentrum"
+    },
+    {
+     "home": "90032",
+     "away": "3517",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 83,
+     "awayScore": 38,
+     "game": "whunu18_141817",
+     "round": "\"E\" csoport",
+     "venue": "Pasaréti Sportcentrum"
+    },
+    {
+     "home": "3517",
+     "away": "660",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 33,
+     "awayScore": 137,
+     "game": "whunu18_141819",
+     "round": "\"E\" csoport",
+     "venue": "Pasaréti Sportcentrum"
+    },
+    {
+     "home": "90032",
+     "away": "10344",
+     "date": "2026-09-19",
+     "time": null,
+     "homeScore": 113,
+     "awayScore": 25,
+     "game": "whunu18_141821",
+     "round": "\"E\" csoport",
+     "venue": "Pasaréti Sportcentrum"
     },
     {
      "home": "10344",
@@ -450,7 +663,8 @@
      "homeScore": 50,
      "awayScore": 65,
      "game": "whunu18_141823",
-     "round": "\"E\" csoport"
+     "round": "\"E\" csoport",
+     "venue": "Pasaréti Sportcentrum"
     },
     {
      "home": "660",
@@ -460,7 +674,8 @@
      "homeScore": 86,
      "awayScore": 34,
      "game": "whunu18_141825",
-     "round": "\"E\" csoport"
+     "round": "\"E\" csoport",
+     "venue": "Pasaréti Sportcentrum"
     }
    ],
    "venue": {
@@ -480,56 +695,61 @@
     "90011",
     "90032"
    ],
-   "standings": [
+   "groups": [
     {
-     "rank": 1,
-     "team": "90032",
-     "played": 8,
-     "points": 15,
-     "wins": 7,
-     "losses": 1,
-     "scored": 676,
-     "conceded": 463
-    },
-    {
-     "rank": 2,
-     "team": "2187",
-     "played": 8,
-     "points": 15,
-     "wins": 7,
-     "losses": 1,
-     "scored": 631,
-     "conceded": 494
-    },
-    {
-     "rank": 3,
-     "team": "90011",
-     "played": 8,
-     "points": 12,
-     "wins": 4,
-     "losses": 4,
-     "scored": 567,
-     "conceded": 572
-    },
-    {
-     "rank": 4,
-     "team": "3517",
-     "played": 8,
-     "points": 10,
-     "wins": 2,
-     "losses": 6,
-     "scored": 592,
-     "conceded": 635
-    },
-    {
-     "rank": 5,
-     "team": "3571",
-     "played": 8,
-     "points": 8,
-     "wins": 0,
-     "losses": 8,
-     "scored": 473,
-     "conceded": 775
+     "name": null,
+     "standings": [
+      {
+       "rank": 1,
+       "team": "90032",
+       "played": 8,
+       "points": 15,
+       "wins": 7,
+       "losses": 1,
+       "scored": 676,
+       "conceded": 463
+      },
+      {
+       "rank": 2,
+       "team": "2187",
+       "played": 8,
+       "points": 15,
+       "wins": 7,
+       "losses": 1,
+       "scored": 631,
+       "conceded": 494
+      },
+      {
+       "rank": 3,
+       "team": "90011",
+       "played": 8,
+       "points": 12,
+       "wins": 4,
+       "losses": 4,
+       "scored": 567,
+       "conceded": 572
+      },
+      {
+       "rank": 4,
+       "team": "3517",
+       "played": 8,
+       "points": 10,
+       "wins": 2,
+       "losses": 6,
+       "scored": 592,
+       "conceded": 635
+      },
+      {
+       "rank": 5,
+       "team": "3571",
+       "played": 8,
+       "points": 8,
+       "wins": 0,
+       "losses": 8,
+       "scored": 473,
+       "conceded": 775
+      }
+     ]
     }
    ],
    "games": [
@@ -738,56 +958,61 @@
     "3375",
     "90012"
    ],
-   "standings": [
+   "groups": [
     {
-     "rank": 1,
-     "team": "3375",
-     "played": 8,
-     "points": 14,
-     "wins": 6,
-     "losses": 2,
-     "scored": 568,
-     "conceded": 444
-    },
-    {
-     "rank": 2,
-     "team": "1678",
-     "played": 8,
-     "points": 14,
-     "wins": 6,
-     "losses": 2,
-     "scored": 537,
-     "conceded": 393
-    },
-    {
-     "rank": 3,
-     "team": "2302",
-     "played": 8,
-     "points": 12,
-     "wins": 4,
-     "losses": 4,
-     "scored": 487,
-     "conceded": 462
-    },
-    {
-     "rank": 4,
-     "team": "90012",
-     "played": 8,
-     "points": 12,
-     "wins": 4,
-     "losses": 4,
-     "scored": 457,
-     "conceded": 529
-    },
-    {
-     "rank": 5,
-     "team": "2181",
-     "played": 8,
-     "points": 8,
-     "wins": 0,
-     "losses": 8,
-     "scored": 441,
-     "conceded": 662
+     "name": null,
+     "standings": [
+      {
+       "rank": 1,
+       "team": "3375",
+       "played": 8,
+       "points": 14,
+       "wins": 6,
+       "losses": 2,
+       "scored": 568,
+       "conceded": 444
+      },
+      {
+       "rank": 2,
+       "team": "1678",
+       "played": 8,
+       "points": 14,
+       "wins": 6,
+       "losses": 2,
+       "scored": 537,
+       "conceded": 393
+      },
+      {
+       "rank": 3,
+       "team": "2302",
+       "played": 8,
+       "points": 12,
+       "wins": 4,
+       "losses": 4,
+       "scored": 487,
+       "conceded": 462
+      },
+      {
+       "rank": 4,
+       "team": "90012",
+       "played": 8,
+       "points": 12,
+       "wins": 4,
+       "losses": 4,
+       "scored": 457,
+       "conceded": 529
+      },
+      {
+       "rank": 5,
+       "team": "2181",
+       "played": 8,
+       "points": 8,
+       "wins": 0,
+       "losses": 8,
+       "scored": 441,
+       "conceded": 662
+      }
+     ]
     }
    ],
    "games": [
@@ -996,56 +1221,61 @@
     "2184",
     "2203"
    ],
-   "standings": [
+   "groups": [
     {
-     "rank": 1,
-     "team": "2173",
-     "played": 8,
-     "points": 15,
-     "wins": 7,
-     "losses": 1,
-     "scored": 558,
-     "conceded": 399
-    },
-    {
-     "rank": 2,
-     "team": "2184",
-     "played": 8,
-     "points": 14,
-     "wins": 6,
-     "losses": 2,
-     "scored": 694,
-     "conceded": 447
-    },
-    {
-     "rank": 3,
-     "team": "2169",
-     "played": 8,
-     "points": 12,
-     "wins": 4,
-     "losses": 4,
-     "scored": 481,
-     "conceded": 494
-    },
-    {
-     "rank": 4,
-     "team": "660",
-     "played": 8,
-     "points": 11,
-     "wins": 3,
-     "losses": 5,
-     "scored": 528,
-     "conceded": 530
-    },
-    {
-     "rank": 5,
-     "team": "2203",
-     "played": 8,
-     "points": 8,
-     "wins": 0,
-     "losses": 8,
-     "scored": 333,
-     "conceded": 724
+     "name": null,
+     "standings": [
+      {
+       "rank": 1,
+       "team": "2173",
+       "played": 8,
+       "points": 15,
+       "wins": 7,
+       "losses": 1,
+       "scored": 558,
+       "conceded": 399
+      },
+      {
+       "rank": 2,
+       "team": "2184",
+       "played": 8,
+       "points": 14,
+       "wins": 6,
+       "losses": 2,
+       "scored": 694,
+       "conceded": 447
+      },
+      {
+       "rank": 3,
+       "team": "2169",
+       "played": 8,
+       "points": 12,
+       "wins": 4,
+       "losses": 4,
+       "scored": 481,
+       "conceded": 494
+      },
+      {
+       "rank": 4,
+       "team": "660",
+       "played": 8,
+       "points": 11,
+       "wins": 3,
+       "losses": 5,
+       "scored": 528,
+       "conceded": 530
+      },
+      {
+       "rank": 5,
+       "team": "2203",
+       "played": 8,
+       "points": 8,
+       "wins": 0,
+       "losses": 8,
+       "scored": 333,
+       "conceded": 724
+      }
+     ]
     }
    ],
    "games": [
@@ -1254,56 +1484,61 @@
     "10339",
     "90009"
    ],
-   "standings": [
+   "groups": [
     {
-     "rank": 1,
-     "team": "90009",
-     "played": 8,
-     "points": 14,
-     "wins": 6,
-     "losses": 2,
-     "scored": 496,
-     "conceded": 427
-    },
-    {
-     "rank": 2,
-     "team": "43",
-     "played": 8,
-     "points": 14,
-     "wins": 6,
-     "losses": 2,
-     "scored": 433,
-     "conceded": 390
-    },
-    {
-     "rank": 3,
-     "team": "10339",
-     "played": 8,
-     "points": 13,
-     "wins": 5,
-     "losses": 3,
-     "scored": 473,
-     "conceded": 477
-    },
-    {
-     "rank": 4,
-     "team": "2185",
-     "played": 8,
-     "points": 10,
-     "wins": 2,
-     "losses": 6,
-     "scored": 433,
-     "conceded": 480
-    },
-    {
-     "rank": 5,
-     "team": "2179",
-     "played": 8,
-     "points": 9,
-     "wins": 1,
-     "losses": 7,
-     "scored": 405,
-     "conceded": 466
+     "name": null,
+     "standings": [
+      {
+       "rank": 1,
+       "team": "90009",
+       "played": 8,
+       "points": 14,
+       "wins": 6,
+       "losses": 2,
+       "scored": 496,
+       "conceded": 427
+      },
+      {
+       "rank": 2,
+       "team": "43",
+       "played": 8,
+       "points": 14,
+       "wins": 6,
+       "losses": 2,
+       "scored": 433,
+       "conceded": 390
+      },
+      {
+       "rank": 3,
+       "team": "10339",
+       "played": 8,
+       "points": 13,
+       "wins": 5,
+       "losses": 3,
+       "scored": 473,
+       "conceded": 477
+      },
+      {
+       "rank": 4,
+       "team": "2185",
+       "played": 8,
+       "points": 10,
+       "wins": 2,
+       "losses": 6,
+       "scored": 433,
+       "conceded": 480
+      },
+      {
+       "rank": 5,
+       "team": "2179",
+       "played": 8,
+       "points": 9,
+       "wins": 1,
+       "losses": 7,
+       "scored": 405,
+       "conceded": 466
+      }
+     ]
     }
    ],
    "games": [
@@ -1517,7 +1752,7 @@
     "90018",
     "90032"
    ],
-   "standings": [],
+   "groups": [],
    "games": [
     {
      "home": "2169",
@@ -1628,7 +1863,7 @@
    "name": "Rájátszás - Zöld \"B\" csoport",
    "status": "empty",
    "teams": [],
-   "standings": [],
+   "groups": [],
    "games": [],
    "venue": null,
    "final": false
@@ -1638,7 +1873,7 @@
    "name": "Rájátszás - Zöld \"A\" csoport",
    "status": "empty",
    "teams": [],
-   "standings": [],
+   "groups": [],
    "games": [],
    "venue": null,
    "final": false
@@ -1648,7 +1883,7 @@
    "name": "Rájátszás - Fehér csoport",
    "status": "empty",
    "teams": [],
-   "standings": [],
+   "groups": [],
    "games": [],
    "venue": null,
    "final": false
@@ -1658,7 +1893,7 @@
    "name": "Rájátszás - Piros csoport",
    "status": "empty",
    "teams": [],
-   "standings": [],
+   "groups": [],
    "games": [],
    "venue": null,
    "final": false
@@ -1668,7 +1903,7 @@
    "name": "\"B\" Döntő",
    "status": "empty",
    "teams": [],
-   "standings": [],
+   "groups": [],
    "games": [],
    "venue": null,
    "final": false
@@ -1678,7 +1913,7 @@
    "name": "Döntő",
    "status": "empty",
    "teams": [],
-   "standings": [],
+   "groups": [],
    "games": [],
    "venue": null,
    "final": true
@@ -1924,6 +2159,98 @@
   "venue": null,
   "note": "not yet known"
  },
- "updated_at": "2026-12-28T09:10:15+00:00",
- "checked": "2026-12-28T09:10:15+00:00"
+ "secondTeams": {
+  "1675": {
+   "first": "2184",
+   "shared": [
+    {
+     "player": "203135",
+     "name": "ONDER Gerda Viktória",
+     "games": [
+      9,
+      2
+     ]
+    },
+    {
+     "player": "198004",
+     "name": "HEGYMEGI Laura",
+     "games": [
+      8,
+      2
+     ]
+    },
+    {
+     "player": "202743",
+     "name": "MüLLER Fanni",
+     "games": [
+      6,
+      2
+     ]
+    },
+    {
+     "player": "194922",
+     "name": "DOHáNY Maja",
+     "games": [
+      4,
+      2
+     ]
+    }
+   ]
+  },
+  "90032": {
+   "first": "2179",
+   "shared": [
+    {
+     "player": "230949",
+     "name": "BANACK-BóK Zoé Nadin",
+     "games": [
+      13,
+      2
+     ]
+    },
+    {
+     "player": "205092",
+     "name": "POZSGAI Petra Hanna",
+     "games": [
+      1,
+      6
+     ]
+    },
+    {
+     "player": "196895",
+     "name": "BARABáS Anna",
+     "games": [
+      2,
+      4
+     ]
+    },
+    {
+     "player": "197892",
+     "name": "TOMPA Noémi Flóra",
+     "games": [
+      5,
+      4
+     ]
+    },
+    {
+     "player": "203995",
+     "name": "BáCSALMáSI Dóra",
+     "games": [
+      2,
+      3
+     ]
+    },
+    {
+     "player": "191883",
+     "name": "KENDELéNYI Léda",
+     "games": [
+      13,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ "updated_at": "2026-12-28T14:17:51+00:00",
+ "checked": "2026-12-28T14:17:51+00:00"
 }

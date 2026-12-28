@@ -11,7 +11,7 @@
    "name": "Morgen Ferdinánd Emlékbajnokság",
    "status": "empty",
    "teams": [],
-   "standings": [],
+   "groups": [],
    "games": [],
    "venue": null,
    "final": true
@@ -26,6 +26,6 @@
   "venue": null,
   "note": "not yet known"
  },
- "updated_at": "2026-12-28T09:10:15+00:00",
- "checked": "2026-12-28T09:10:15+00:00"
+ "updated_at": "2026-12-28T14:17:51+00:00",
+ "checked": "2026-12-28T14:17:51+00:00"
 }
