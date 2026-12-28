@@ -27,7 +27,7 @@ function card(comp, doc) {
   const logo = id => doc.teams?.[id]?.logo ? `<img src="${esc(doc.teams[id].logo)}" alt="" onerror="this.remove()">` : '';
   const rows = v.spots.length ? v.spots.map(s => s.status === 'fixed'
     ? `<div class="spot fixed"><span class="dot"></span><div><div class="nm">${logo(s.team)}${esc(name(s.team))}</div><div class="why">${esc(s.group)} · ${esc(hu(s.how))}</div></div></div>`
-    : `<div class="spot open"><span class="dot"></span><div><div class="nm">még nyitott${s.group ? ' – ' + esc(s.group) : ''}</div><div class="why">${s.candidates.length ? 'lehet: ' + esc(s.candidates.map(name).join(', ')) + ' · ' : ''}${esc(hu(s.how))}</div></div></div>`).join('')
+    : `<div class="spot open"><span class="dot"></span><div><div class="nm">még nyitott${s.group ? ' – ' + esc(s.group) : ''}</div><div class="why">${s.candidates.length > 6 ? s.candidates.length + ' csapat még versenyben' : s.candidates.length ? 'lehet: ' + esc(s.candidates.map(name).join(', ')) : ''}${s.how && s.how !== 'open' ? ' · ' + esc(hu(s.how)) : ''}</div></div></div>`).join('')
     : `<div class="note">${esc(v.notes.map(hu).join(' '))}</div>`;
   const notes = [...new Set([...v.notes.map(hu), ...v.assumptions.map(hu), ...v.decidedBy.map(d => `Döntetlennél (${d.group} csoport): ${d.crit.toLowerCase()}`)])];
   const today = v.today ? `<div class="today"><b>Ha ma lenne vége az alapszakasznak</b>${v.today.map(r => `<div class="trow"><span>${esc(r.label)}</span><span class="nm">${r.team ? esc(name(r.team)) : r.pending.map(x => esc(x ? name(x) : '?')).join(' – ') + ' <i>(a győztes még nem ismert)</i>'}</span></div>`).join('')}</div>` : '';
