@@ -1,12 +1,12 @@
 {
   "source": "Hunbasket",
-  "updated_at": "2026-12-21T12:17:40.679800+00:00",
+  "updated_at": "2026-12-28T13:39:03.615940+00:00",
   "coverage": [
     {
       "league": "men",
       "season": "2627",
       "competition": "rs",
-      "count": 91,
+      "count": 92,
       "url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun"
     },
     {
@@ -494,6 +494,17 @@
     }
   ],
   "matches": [
+    {
+      "league": "men",
+      "season": "2026/2027",
+      "home": "Egis Körmend",
+      "away": "Alba Fehérvár",
+      "date": "2026-12-23",
+      "score": "92–87",
+      "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134935",
+      "competition": "rs",
+      "source": "Hunbasket"
+    },
     {
       "league": "women",
       "season": "2026/2027",
