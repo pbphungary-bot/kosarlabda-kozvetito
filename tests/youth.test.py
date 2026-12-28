@@ -201,6 +201,25 @@ def stat_page(players):
     return f'<table class="boxscore_table"><tr><th>x</th></tr><tr><th>y</th></tr>{rows}</table>'
 
 
+class LeagueSources(unittest.TestCase):
+    def test_u21_reads_three_league_tables_plus_the_final_page(self):
+        comp = next(c for c in CONFIG['competitions'] if c['code'] == 'hunu20_ply')
+        self.assertEqual([s['key'] for s in comp['sources']], ['A', 'P', 'Z', 'F'])
+        league = fx('hunu20_ply_x2526_league.html').replace('/hunu20_ply/', '/hunu20/')  # any league page will do for the structure
+        calls = []
+
+        def fake(url):
+            calls.append(url)
+            if 'tabella-matrix' in url:
+                return '<table class="box-table"><thead><tr><th></th></tr></thead><tbody></tbody></table>'
+            return league
+        doc, errors = y.collect(comp, 'x2627', None, datetime(2026, 12, 28, tzinfo=timezone.utc), fetcher=fake)
+        self.assertEqual([p['key'] for p in doc['phases']], ['A', 'P', 'Z', 'F'])
+        self.assertEqual([p['final'] for p in doc['phases']], [False, False, False, True])
+        self.assertTrue(any('/bajnoksag/x2627/hun2au20' in u for u in calls) and any('/bajnoksag/x2627/hun2bu20' in u for u in calls))
+        self.assertEqual(doc['final']['phase'], 'Morgen Ferdinánd Emlékbajnokság')
+
+
 class SecondTeams(unittest.TestCase):
     def test_parse_team_players(self):
         got = y.parse_team_players(stat_page([('11', 'Anna', 7), ('12', 'Bea', 0)]))

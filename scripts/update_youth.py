@@ -379,9 +379,10 @@ def collect(comp, season, old, now, fetcher=fetch):
     """Read one competition. Raises when the phase list cannot be read; a single phase failure keeps its old data."""
     code = comp['code']
     old_phases = {p['id']: p for p in (old or {}).get('phases', [])}
-    if comp['kind'] == 'league':
-        infos = [{'id': code, 'name': comp['finalPhase']}]
-        urls = {code: source_url(comp, season)}
+    if comp['kind'] == 'league':  # no phase list: every source is one league page (U21: the NB I. A / B Piros / B Zöld tables + the MFB final page)
+        srcs = comp.get('sources') or [{'key': 'F', 'code': code, 'name': comp['finalPhase']}]
+        infos = [{'id': s['code'], 'name': s['name'], 'key': s['key'], 'code': s['code']} for s in srcs]
+        urls = {s['code']: f"{BASE}/bajnoksag/{season}/{s['code']}" for s in srcs}
     else:
         infos = parse_phase_list(fetcher(source_url(comp, season)), code)
         if not infos:
@@ -390,8 +391,17 @@ def collect(comp, season, old, now, fetcher=fetch):
     phases, names, errors = [], {}, []
     for info in infos:
         try:
-            parsed = parse_phase(fetcher(urls[info['id']]), code)
-            if comp['kind'] == 'phases' and len(parsed['groups']) == 1 and parsed['groups'][0]['name'] is None:
+            page = fetcher(urls[info['id']])
+            parsed = parse_phase(page, info.get('code', code))
+            if comp['kind'] == 'league':  # the page lists only the latest round; the result matrix has every played game
+                try:
+                    mlink = BeautifulSoup(page, 'html.parser').find('a', href=re.compile(r'tabella-matrix'))
+                    full = parse_matrix(fetcher(mlink['href']), info['code']) if mlink else []
+                    if full:
+                        parsed['games'] = merge_games(parsed['games'], full)
+                except Exception as exc:  # noqa: BLE001
+                    errors.append(f"{info['name']} (result matrix): {exc}")
+            elif len(parsed['groups']) == 1 and parsed['groups'][0]['name'] is None:
                 try:
                     full = parse_matrix(fetcher(f"{BASE}/tabella-matrix/{season}/{code}/{info['id']}"), code)
                     if full:
@@ -408,6 +418,8 @@ def collect(comp, season, old, now, fetcher=fetch):
                                                      'teams': [], 'groups': [], 'games': [], 'venue': None})
             ph['error'] = str(exc)[:200]
         ph['final'] = info['name'] == comp['finalPhase']
+        if info.get('key'):
+            ph['key'] = info['key']
         phases.append(ph)
     for tid, t in ((old or {}).get('teams') or {}).items():  # keep a known name when this run did not see one
         names.setdefault(tid, t.get('name', ''))

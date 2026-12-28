@@ -1,0 +1,30 @@
+{
+ "_note": "Hand-kept logo set of the youth A finals (scripts/youth_logo_alert.py, docs/youth.md section 11). Team id = the key. files: team id -> repo path of an existing logo file. covered: teams that were already fixed for an A final on 2026-12-28 when the missing-logo notice was built; the owner said then that nothing is missing, so they never open an issue - delete an id here to get a notice for it. New files go to graphics/logos/youth/<team id>.png.",
+ "files": {
+  "2198": "graphics/logos/women/sercounigyor.png"
+ },
+ "covered": {
+  "43": "Darazsak Sportakadémia",
+  "66": "Darazsak Sportakadémia",
+  "2007": "AKMÉ Körmendi Törpördögök/A",
+  "2025": "Vasas Akadémia",
+  "2026": "DEAC KA U19",
+  "2042": "NKA Pécs U19 Fiú",
+  "2045": "Kecskeméti KA U19/A",
+  "2057": "NKA Pécs U16 Fiú/A",
+  "2067": "MAFC/A",
+  "2074": "DEAC KA U16",
+  "2123": "Vasas Akadémia/A",
+  "2173": "BEAC-Újbuda KA/A",
+  "2184": "DVTK Akadémia/A",
+  "2200": "BEAC-Újbuda KA/A",
+  "2205": "Vasas Akadémia/A",
+  "2254": "NKA Pécs U16 Leány/A",
+  "2266": "Soproni Sportiskola KA U16/A",
+  "10339": "NKA Pécs U18 Leány",
+  "51137": "Csata DSE/A",
+  "90009": "Csata DSE",
+  "90033": "DVTK Akadémia/A",
+  "90085": "Óbudai Kaszások/A"
+ }
+}

@@ -5,7 +5,7 @@
 //  * the bounds are conservative (a tie at the cut line counts against the team until the group is finished); once a group is
 //    complete the owner's tiebreak decides (tiebreak.js: teams level on wins -> the mini table of the tied teams only);
 //  * a Piros / Fehér / Döntő page that lists its teams overrides the computation (the site's own answer);
-//  * the two-leg Keresztjáték winner = total points of the two legs (ASSUMPTION, to be confirmed by the owner; flagged in `assumptions`).
+//  * the two-leg Keresztjáték winner = total points of the two legs; the second leg is played on until the aggregate differs by at least 1 point (owner 2026-12-28), so it can never end level.
 import { miniTable } from './tiebreak.js';
 
 const FINAL_SIZE = 8;
@@ -24,8 +24,10 @@ export const YOUTH_RULES = {
   // U14: the last Főtábla round has the groups; every spot is "group X, the best N" (rules 12 / 15, annexes I-IV)
   whunu14: { kind: 'groups', phase: /^Főtábla III\.?$/, legs: 1, slots: [{ group: 'I', take: 4 }, { group: 'J', take: 2 }, { group: 'K', take: 2 }] },
   hunu14: { kind: 'groups', phase: /^Országos Főtábla - 6\. forduló$/, legs: 1, slots: [{ group: 'FA', take: 4 }, { group: 'FB', take: 2 }, { group: 'FC', take: 2 }] },
-  // U21 MFB: needs the NB I. A / B league tables and the crossovers, which are not collected yet (docs/open-items.md)
-  hunu20_ply: { kind: 'external' },
+  // U21 MFB (rule 17, annex VI): NB I. A places 1-4, B Piros places 1-2, the winners of KJ1 (A 5th - Zöld 1st) and KJ2 (A 6th - Piros 3rd).
+  // The groups are the league tables the collector stores as phases with key A / P / Z; the quarter-finals are FBP1-FA4, FA1-KJ2, FBP2-FA3, FA2-KJ1.
+  hunu20_ply: { kind: 'mfb', picks: ['A1', 'A2', 'A3', 'A4', 'P1', 'P2', 'KJ1w', 'KJ2w'], kj: { KJ1: ['A5', 'Z1'], KJ2: ['A6', 'P3'] },
+    labels: { A1: 'NB I. A 1.', A2: 'NB I. A 2.', A3: 'NB I. A 3.', A4: 'NB I. A 4.', P1: 'NB I. B Piros 1.', P2: 'NB I. B Piros 2.', KJ1w: 'KJ1 győztes', KJ2w: 'KJ2 győztes' } },
 };
 
 const clean = s => String(s || '').replace(/\s+/g, ' ').trim();
@@ -127,13 +129,19 @@ function crossover(doc, a, b) {
   return { done: true, winner: pts[a] > pts[b] ? a : b, loser: pts[a] > pts[b] ? b : a, total: pts };
 }
 
+function keyGroups(doc) { // league tables stored with a `key` (U21): A, P, Z
+  const out = {};
+  for (const ph of doc.phases || []) if (ph.key && ph.key !== 'F') { const ids = ph.teams || []; out[ph.key] = { phase: ph, ids, an: ids.length ? analyseGroup(ids, ph.games, 2, ph.groups?.[0]?.standings) : null }; }
+  return out;
+}
+
 function resolveSources(doc, rule) {
-  const groups = mainGroups(doc);
+  const groups = rule.kind === 'mfb' ? keyGroups(doc) : mainGroups(doc);
   const memo = {};
   const resolve = src => {
     if (memo[src]) return memo[src];
     let r;
-    const gp = /^([A-D])(\d)$/.exec(src), kj = /^(KJ\d)([wl])$/.exec(src);
+    const gp = /^([A-Z])(\d+)$/.exec(src), kj = /^(KJ\d)([wl])$/.exec(src);
     if (gp) {
       const g = groups[gp[1]];
       r = !g || !g.an ? { team: null, candidates: [], how: 'group not read' } : placeSource(g.an, Number(gp[2]));
@@ -143,7 +151,7 @@ function resolveSources(doc, rule) {
       if (sa.team && sb.team) {
         const x = crossover(doc, sa.team, sb.team);
         if (x.done) r = { team: kj[2] === 'w' ? x.winner : x.loser, candidates: [kj[2] === 'w' ? x.winner : x.loser], how: `${kj[1]} decided (total points)` };
-        else r = { team: null, candidates: [sa.team, sb.team], how: x.level ? `${kj[1]} level on total points` : `${kj[1]} not finished` };
+        else r = { team: null, candidates: [sa.team, sb.team], how: x.level ? `${kj[1]} level on total points (cannot be: the second leg goes on)` : `${kj[1]} not finished` };
       } else r = { team: null, candidates: [...new Set([...sa.candidates, ...sb.candidates])], how: `${kj[1]} not decided` };
     } else r = { team: null, candidates: [], how: 'unknown source' };
     return (memo[src] = r);
@@ -155,7 +163,7 @@ const listed = (phase, size) => (phase && phase.teams && phase.teams.length >= s
 
 function playoffView(doc, rule, label) {
   const spots = [], notes = [], decided = [];
-  const assumptions = ['A two-leg Keresztjáték is decided on the total points of the two legs (to be confirmed by the owner).'];
+  const assumptions = [];
   const { resolve } = resolveSources(doc, rule);
   const rPiros = phaseNamed(doc, /^Rájátszás - Piros/), rFeher = phaseNamed(doc, /^Rájátszás - Fehér/);
   const pirosList = listed(rPiros, rule.piros.length), feherList = listed(rFeher, rule.feher.length), extraFeher = [];
@@ -163,7 +171,7 @@ function playoffView(doc, rule, label) {
   if (pirosList) pirosList.forEach((id, i) => spots.push({ id: `piros-${i + 1}`, group: 'Piros', status: 'fixed', team: id, candidates: [id], how: 'Piros phase page' }));
   else rule.piros.forEach(src => {
     let r = resolve(src), how = r.how;
-    const gp = /^([A-D])(\d)$/.exec(src);
+    const gp = /^([A-Z])(\d+)$/.exec(src);
     // a barred /B team never takes a Piros spot: the next place of its group does (as the site did in 2025/26)
     for (let k = 1; gp && r.team && secondState(doc, r.team) === 'barred' && k < 4; k++) { r = resolve(gp[1] + (Number(gp[2]) + k)); how = BARRED_NOTE; }
     if (r.decidedBy) decided.push(r.decidedBy);
@@ -192,6 +200,46 @@ function playoffView(doc, rule, label) {
     notes.push(`Fehér group: ${fixedMembers} of ${rule.feher.length} members known; the best ${rule.feherTop} go to the final.`);
   }
   return finish(doc, label, spots, notes, assumptions, decided);
+}
+
+/** The order of a group RIGHT NOW (as if the season ended today): wins, then the owner's mini table among teams level on wins. */
+export function rankNow(ids, games, standings = []) {
+  const played = playedAmong(games, ids), st = new Map(standings.map(r => [r.team, r]));
+  const info = {};
+  for (const id of ids) info[id] = { wins: 0, losses: 0, scored: 0, conceded: 0 };
+  for (const g of played) {
+    const h = info[g.home], a = info[g.away];
+    h.scored += g.homeScore; h.conceded += g.awayScore; a.scored += g.awayScore; a.conceded += g.homeScore;
+    if (g.homeScore > g.awayScore) { h.wins++; a.losses++; } else if (g.homeScore < g.awayScore) { a.wins++; h.losses++; }
+  }
+  if (!played.length) for (const id of ids) { const r = st.get(id); if (r) Object.assign(info[id], { wins: r.wins ?? 0, losses: r.losses ?? 0, scored: r.scored ?? 0, conceded: r.conceded ?? 0 }); }
+  const fixtures = played.map(g => ({ homeId: g.home, awayId: g.away, score: { home: g.homeScore, away: g.awayScore }, date: g.date || '' }));
+  const mt = miniTable(fixtures, ids, id => info[id]);
+  return { order: mt.rows.map(r => r.id), crit: mt.rows.find(r => r.crit)?.crit || null };
+}
+
+/** U21 MFB: spots by the rules + the table "if the season ended today" (owner 2026-12-28). */
+function mfbView(doc, rule, label) {
+  const { resolve, groups } = resolveSources(doc, rule);
+  const spots = [], decided = [], today = [];
+  const nowCache = {};
+  const nowTeam = src => { // the team on that place today
+    const m = /^([A-Z])(\d+)$/.exec(src), g = groups[m[1]];
+    if (!g || !g.ids.length) return null;
+    const r = (nowCache[m[1]] ||= rankNow(g.ids, g.phase.games, g.phase.groups?.[0]?.standings));
+    if (r.crit && !decided.some(d => d.group === m[1])) decided.push({ group: m[1], crit: r.crit });
+    return r.order[Number(m[2]) - 1] || null;
+  };
+  for (const src of rule.picks) {
+    const kj = /^(KJ\d)w$/.exec(src), r = resolve(src), lab = rule.labels[src];
+    spots.push({ id: `mfb-${src}`, group: lab, source: src, status: r.team ? 'fixed' : 'open', team: r.team, candidates: r.candidates, how: r.how });
+    if (kj) { const [a, b] = rule.kj[kj[1]]; today.push({ label: lab, team: null, pending: [nowTeam(a), nowTeam(b)], pendingLabels: [rule.labels[a] || a, rule.labels[b] || b] }); }
+    else today.push({ label: lab, team: nowTeam(src), pending: null });
+  }
+  const out = finish(doc, label, spots, [], [], decided);
+  out.today = today;
+  out.notes = ['U21: the league tables are the three NB I. U21 groups; the Keresztjáték games are not on the site before the regular season ends.'];
+  return out;
 }
 
 function groupsView(doc, rule, label) {
@@ -226,8 +274,7 @@ export function finalists(doc, rules = YOUTH_RULES) {
     return { ...finish(doc, label, spots, [], [], []), source: 'final page' };
   }
   if (!rule) return { code: doc.code, label, expected: FINAL_SIZE, source: 'none', spots: [], fixedTeams: [], fixedCount: 0, openCount: FINAL_SIZE, complete: false, notes: ['no qualification rule modelled for this competition'], assumptions: [], decidedBy: [] };
-  if (rule.kind === 'external') return { code: doc.code, label, expected: FINAL_SIZE, source: 'unsupported', spots: [], fixedTeams: [], fixedCount: 0, openCount: FINAL_SIZE, complete: false, notes: ['U21: the qualification comes from the NB I. A / B league tables and the crossovers, which are not collected yet'], assumptions: [], decidedBy: [] };
-  return rule.kind === 'playoff' ? playoffView(doc, rule, label) : groupsView(doc, rule, label);
+  return rule.kind === 'playoff' ? playoffView(doc, rule, label) : rule.kind === 'mfb' ? mfbView(doc, rule, label) : groupsView(doc, rule, label);
 }
 
 export const _internal = { placeSource, topStatus, crossover, teamName };

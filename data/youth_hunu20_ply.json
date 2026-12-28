@@ -7,6 +7,2849 @@
  "source": "https://mkosz.hu/bajnoksag/x2627/hunu20_ply",
  "phases": [
   {
+   "id": "hunu20",
+   "name": "MFB A csoport (NB I. A, U21)",
+   "status": "has_data",
+   "teams": [
+    "10298",
+    "27000",
+    "27001",
+    "27002",
+    "27003",
+    "27004",
+    "27006",
+    "27007",
+    "27008",
+    "27012",
+    "27013",
+    "27020",
+    "27031",
+    "81245"
+   ],
+   "groups": [
+    {
+     "name": null,
+     "standings": [
+      {
+       "rank": 1,
+       "team": "27008",
+       "played": 13,
+       "points": 25,
+       "wins": 12,
+       "losses": 1,
+       "scored": 1262,
+       "conceded": 904
+      },
+      {
+       "rank": 2,
+       "team": "27006",
+       "played": 13,
+       "points": 24,
+       "wins": 11,
+       "losses": 2,
+       "scored": 1146,
+       "conceded": 905
+      },
+      {
+       "rank": 3,
+       "team": "27020",
+       "played": 13,
+       "points": 23,
+       "wins": 10,
+       "losses": 3,
+       "scored": 1168,
+       "conceded": 899
+      },
+      {
+       "rank": 4,
+       "team": "10298",
+       "played": 12,
+       "points": 21,
+       "wins": 9,
+       "losses": 3,
+       "scored": 954,
+       "conceded": 819
+      },
+      {
+       "rank": 5,
+       "team": "27013",
+       "played": 13,
+       "points": 22,
+       "wins": 9,
+       "losses": 4,
+       "scored": 1172,
+       "conceded": 1050
+      },
+      {
+       "rank": 6,
+       "team": "27003",
+       "played": 14,
+       "points": 23,
+       "wins": 9,
+       "losses": 5,
+       "scored": 1218,
+       "conceded": 1056
+      },
+      {
+       "rank": 7,
+       "team": "27031",
+       "played": 13,
+       "points": 21,
+       "wins": 8,
+       "losses": 5,
+       "scored": 1108,
+       "conceded": 1090
+      },
+      {
+       "rank": 8,
+       "team": "27002",
+       "played": 13,
+       "points": 19,
+       "wins": 6,
+       "losses": 7,
+       "scored": 986,
+       "conceded": 1027
+      },
+      {
+       "rank": 9,
+       "team": "81245",
+       "played": 13,
+       "points": 19,
+       "wins": 6,
+       "losses": 7,
+       "scored": 1112,
+       "conceded": 1113
+      },
+      {
+       "rank": 10,
+       "team": "27012",
+       "played": 13,
+       "points": 17,
+       "wins": 4,
+       "losses": 9,
+       "scored": 1016,
+       "conceded": 1002
+      },
+      {
+       "rank": 11,
+       "team": "27004",
+       "played": 12,
+       "points": 15,
+       "wins": 3,
+       "losses": 9,
+       "scored": 951,
+       "conceded": 1054
+      },
+      {
+       "rank": 12,
+       "team": "27001",
+       "played": 14,
+       "points": 17,
+       "wins": 3,
+       "losses": 11,
+       "scored": 989,
+       "conceded": 1268
+      },
+      {
+       "rank": 13,
+       "team": "27000",
+       "played": 13,
+       "points": 14,
+       "wins": 1,
+       "losses": 12,
+       "scored": 866,
+       "conceded": 1274
+      },
+      {
+       "rank": 14,
+       "team": "27007",
+       "played": 13,
+       "points": 13,
+       "wins": 0,
+       "losses": 13,
+       "scored": 811,
+       "conceded": 1298
+      }
+     ]
+    }
+   ],
+   "games": [
+    {
+     "home": "27002",
+     "away": "27000",
+     "date": "2026-12-19",
+     "time": null,
+     "homeScore": 111,
+     "awayScore": 64,
+     "game": "hunu20_135275",
+     "round": "13. forduló"
+    },
+    {
+     "home": "27007",
+     "away": "27031",
+     "date": "2026-12-19",
+     "time": null,
+     "homeScore": 65,
+     "awayScore": 96,
+     "game": "hunu20_135279",
+     "round": "13. forduló"
+    },
+    {
+     "home": "27020",
+     "away": "27008",
+     "date": "2026-12-19",
+     "time": null,
+     "homeScore": 87,
+     "awayScore": 78,
+     "game": "hunu20_135281",
+     "round": "13. forduló"
+    },
+    {
+     "home": "27001",
+     "away": "10298",
+     "date": "2026-12-19",
+     "time": null,
+     "homeScore": 67,
+     "awayScore": 100,
+     "game": "hunu20_135283",
+     "round": "13. forduló"
+    },
+    {
+     "home": "27006",
+     "away": "27012",
+     "date": "2026-12-19",
+     "time": null,
+     "homeScore": 82,
+     "awayScore": 62,
+     "game": "hunu20_135285",
+     "round": "13. forduló"
+    },
+    {
+     "home": "27013",
+     "away": "27003",
+     "date": "2026-12-19",
+     "time": null,
+     "homeScore": 102,
+     "awayScore": 84,
+     "game": "hunu20_135287",
+     "round": "13. forduló"
+    },
+    {
+     "home": "27003",
+     "away": "27001",
+     "date": "2026-12-23",
+     "time": null,
+     "homeScore": 88,
+     "awayScore": 63,
+     "game": "hunu20_135299",
+     "round": "14. forduló"
+    },
+    {
+     "home": "10298",
+     "away": "27007",
+     "date": "2026-12-30",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "14. forduló"
+    },
+    {
+     "home": "27031",
+     "away": "27000",
+     "date": "2026-12-30",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "14. forduló"
+    },
+    {
+     "home": "27013",
+     "away": "27006",
+     "date": "2026-12-30",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "14. forduló"
+    },
+    {
+     "home": "27008",
+     "away": "27004",
+     "date": "2026-12-30",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "14. forduló"
+    },
+    {
+     "home": "81245",
+     "away": "27002",
+     "date": "2026-12-30",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "14. forduló"
+    },
+    {
+     "home": "27002",
+     "away": "27031",
+     "date": "2027-01-02",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "15. forduló"
+    },
+    {
+     "home": "27004",
+     "away": "27012",
+     "date": "2027-01-02",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "15. forduló"
+    },
+    {
+     "home": "27002",
+     "away": "81245",
+     "date": null,
+     "time": null,
+     "homeScore": 110,
+     "awayScore": 106,
+     "game": "hunu20_135107"
+    },
+    {
+     "home": "27000",
+     "away": "27031",
+     "date": null,
+     "time": null,
+     "homeScore": 72,
+     "awayScore": 115,
+     "game": "hunu20_135109"
+    },
+    {
+     "home": "27004",
+     "away": "27008",
+     "date": null,
+     "time": null,
+     "homeScore": 85,
+     "awayScore": 97,
+     "game": "hunu20_135111"
+    },
+    {
+     "home": "27007",
+     "away": "10298",
+     "date": null,
+     "time": null,
+     "homeScore": 75,
+     "awayScore": 81,
+     "game": "hunu20_135113"
+    },
+    {
+     "home": "27020",
+     "away": "27012",
+     "date": null,
+     "time": null,
+     "homeScore": 75,
+     "awayScore": 72,
+     "game": "hunu20_135115"
+    },
+    {
+     "home": "27001",
+     "away": "27003",
+     "date": null,
+     "time": null,
+     "homeScore": 73,
+     "awayScore": 100,
+     "game": "hunu20_135117"
+    },
+    {
+     "home": "27006",
+     "away": "27013",
+     "date": null,
+     "time": null,
+     "homeScore": 91,
+     "awayScore": 68,
+     "game": "hunu20_135119"
+    },
+    {
+     "home": "27031",
+     "away": "27002",
+     "date": null,
+     "time": null,
+     "homeScore": 76,
+     "awayScore": 66,
+     "game": "hunu20_135121"
+    },
+    {
+     "home": "27008",
+     "away": "81245",
+     "date": null,
+     "time": null,
+     "homeScore": 94,
+     "awayScore": 78,
+     "game": "hunu20_135123"
+    },
+    {
+     "home": "10298",
+     "away": "27000",
+     "date": null,
+     "time": null,
+     "homeScore": 94,
+     "awayScore": 58,
+     "game": "hunu20_135125"
+    },
+    {
+     "home": "27012",
+     "away": "27004",
+     "date": null,
+     "time": null,
+     "homeScore": 100,
+     "awayScore": 58,
+     "game": "hunu20_135127"
+    },
+    {
+     "home": "27003",
+     "away": "27007",
+     "date": null,
+     "time": null,
+     "homeScore": 96,
+     "awayScore": 68,
+     "game": "hunu20_135129"
+    },
+    {
+     "home": "27013",
+     "away": "27020",
+     "date": null,
+     "time": null,
+     "homeScore": 94,
+     "awayScore": 90,
+     "game": "hunu20_135131"
+    },
+    {
+     "home": "27001",
+     "away": "27006",
+     "date": null,
+     "time": null,
+     "homeScore": 73,
+     "awayScore": 98,
+     "game": "hunu20_135133"
+    },
+    {
+     "home": "27002",
+     "away": "27008",
+     "date": null,
+     "time": null,
+     "homeScore": 67,
+     "awayScore": 76,
+     "game": "hunu20_135135"
+    },
+    {
+     "home": "27031",
+     "away": "10298",
+     "date": null,
+     "time": null,
+     "homeScore": 87,
+     "awayScore": 85,
+     "game": "hunu20_135137"
+    },
+    {
+     "home": "81245",
+     "away": "27012",
+     "date": null,
+     "time": null,
+     "homeScore": 88,
+     "awayScore": 77,
+     "game": "hunu20_135139"
+    },
+    {
+     "home": "27000",
+     "away": "27003",
+     "date": null,
+     "time": null,
+     "homeScore": 72,
+     "awayScore": 84,
+     "game": "hunu20_135141"
+    },
+    {
+     "home": "27004",
+     "away": "27013",
+     "date": null,
+     "time": null,
+     "homeScore": 95,
+     "awayScore": 107,
+     "game": "hunu20_135143"
+    },
+    {
+     "home": "27007",
+     "away": "27006",
+     "date": null,
+     "time": null,
+     "homeScore": 43,
+     "awayScore": 99,
+     "game": "hunu20_135145"
+    },
+    {
+     "home": "27020",
+     "away": "27001",
+     "date": null,
+     "time": null,
+     "homeScore": 112,
+     "awayScore": 43,
+     "game": "hunu20_135147"
+    },
+    {
+     "home": "10298",
+     "away": "27002",
+     "date": null,
+     "time": null,
+     "homeScore": 71,
+     "awayScore": 46,
+     "game": "hunu20_135149"
+    },
+    {
+     "home": "27012",
+     "away": "27008",
+     "date": null,
+     "time": null,
+     "homeScore": 87,
+     "awayScore": 104,
+     "game": "hunu20_135151"
+    },
+    {
+     "home": "27003",
+     "away": "27031",
+     "date": null,
+     "time": null,
+     "homeScore": 85,
+     "awayScore": 70,
+     "game": "hunu20_135153"
+    },
+    {
+     "home": "27013",
+     "away": "81245",
+     "date": null,
+     "time": null,
+     "homeScore": 77,
+     "awayScore": 92,
+     "game": "hunu20_135155"
+    },
+    {
+     "home": "27006",
+     "away": "27000",
+     "date": null,
+     "time": null,
+     "homeScore": 85,
+     "awayScore": 49,
+     "game": "hunu20_135157"
+    },
+    {
+     "home": "27001",
+     "away": "27004",
+     "date": null,
+     "time": null,
+     "homeScore": 62,
+     "awayScore": 95,
+     "game": "hunu20_135159"
+    },
+    {
+     "home": "27007",
+     "away": "27020",
+     "date": null,
+     "time": null,
+     "homeScore": 66,
+     "awayScore": 117,
+     "game": "hunu20_135161"
+    },
+    {
+     "home": "27002",
+     "away": "27012",
+     "date": null,
+     "time": null,
+     "homeScore": 71,
+     "awayScore": 67,
+     "game": "hunu20_135163"
+    },
+    {
+     "home": "10298",
+     "away": "27003",
+     "date": null,
+     "time": null,
+     "homeScore": 94,
+     "awayScore": 82,
+     "game": "hunu20_135165"
+    },
+    {
+     "home": "27008",
+     "away": "27013",
+     "date": null,
+     "time": null,
+     "homeScore": 109,
+     "awayScore": 70,
+     "game": "hunu20_135167"
+    },
+    {
+     "home": "27031",
+     "away": "27006",
+     "date": null,
+     "time": null,
+     "homeScore": 80,
+     "awayScore": 98,
+     "game": "hunu20_135169"
+    },
+    {
+     "home": "81245",
+     "away": "27001",
+     "date": null,
+     "time": null,
+     "homeScore": 86,
+     "awayScore": 87,
+     "game": "hunu20_135171"
+    },
+    {
+     "home": "27000",
+     "away": "27020",
+     "date": null,
+     "time": null,
+     "homeScore": 62,
+     "awayScore": 100,
+     "game": "hunu20_135173"
+    },
+    {
+     "home": "27004",
+     "away": "27007",
+     "date": null,
+     "time": null,
+     "homeScore": 108,
+     "awayScore": 62,
+     "game": "hunu20_135175"
+    },
+    {
+     "home": "27003",
+     "away": "27002",
+     "date": null,
+     "time": null,
+     "homeScore": 93,
+     "awayScore": 48,
+     "game": "hunu20_135177"
+    },
+    {
+     "home": "27013",
+     "away": "27012",
+     "date": null,
+     "time": null,
+     "homeScore": 68,
+     "awayScore": 66,
+     "game": "hunu20_135179"
+    },
+    {
+     "home": "27006",
+     "away": "10298",
+     "date": null,
+     "time": null,
+     "homeScore": 77,
+     "awayScore": 76,
+     "game": "hunu20_135181"
+    },
+    {
+     "home": "27001",
+     "away": "27008",
+     "date": null,
+     "time": null,
+     "homeScore": 54,
+     "awayScore": 100,
+     "game": "hunu20_135183"
+    },
+    {
+     "home": "27020",
+     "away": "27031",
+     "date": null,
+     "time": null,
+     "homeScore": 98,
+     "awayScore": 70,
+     "game": "hunu20_135185"
+    },
+    {
+     "home": "27007",
+     "away": "81245",
+     "date": null,
+     "time": null,
+     "homeScore": 93,
+     "awayScore": 101,
+     "game": "hunu20_135187"
+    },
+    {
+     "home": "27000",
+     "away": "27004",
+     "date": null,
+     "time": null,
+     "homeScore": 56,
+     "awayScore": 118,
+     "game": "hunu20_135189"
+    },
+    {
+     "home": "27002",
+     "away": "27013",
+     "date": null,
+     "time": null,
+     "homeScore": 79,
+     "awayScore": 90,
+     "game": "hunu20_135191"
+    },
+    {
+     "home": "27003",
+     "away": "27006",
+     "date": null,
+     "time": null,
+     "homeScore": 89,
+     "awayScore": 65,
+     "game": "hunu20_135193"
+    },
+    {
+     "home": "27012",
+     "away": "27001",
+     "date": null,
+     "time": null,
+     "homeScore": 71,
+     "awayScore": 52,
+     "game": "hunu20_135195"
+    },
+    {
+     "home": "10298",
+     "away": "27020",
+     "date": null,
+     "time": null,
+     "homeScore": 74,
+     "awayScore": 58,
+     "game": "hunu20_135197"
+    },
+    {
+     "home": "27008",
+     "away": "27007",
+     "date": null,
+     "time": null,
+     "homeScore": 104,
+     "awayScore": 54,
+     "game": "hunu20_135199"
+    },
+    {
+     "home": "27031",
+     "away": "27004",
+     "date": null,
+     "time": null,
+     "homeScore": 78,
+     "awayScore": 73,
+     "game": "hunu20_135201"
+    },
+    {
+     "home": "81245",
+     "away": "27000",
+     "date": null,
+     "time": null,
+     "homeScore": 99,
+     "awayScore": 63,
+     "game": "hunu20_135203"
+    },
+    {
+     "home": "27006",
+     "away": "27002",
+     "date": null,
+     "time": null,
+     "homeScore": 92,
+     "awayScore": 47,
+     "game": "hunu20_135205"
+    },
+    {
+     "home": "27001",
+     "away": "27013",
+     "date": null,
+     "time": null,
+     "homeScore": 70,
+     "awayScore": 104,
+     "game": "hunu20_135207"
+    },
+    {
+     "home": "27020",
+     "away": "27003",
+     "date": null,
+     "time": null,
+     "homeScore": 91,
+     "awayScore": 72,
+     "game": "hunu20_135209"
+    },
+    {
+     "home": "27007",
+     "away": "27012",
+     "date": null,
+     "time": null,
+     "homeScore": 65,
+     "awayScore": 89,
+     "game": "hunu20_135211"
+    },
+    {
+     "home": "27000",
+     "away": "27008",
+     "date": null,
+     "time": null,
+     "homeScore": 57,
+     "awayScore": 112,
+     "game": "hunu20_135215"
+    },
+    {
+     "home": "81245",
+     "away": "27031",
+     "date": null,
+     "time": null,
+     "homeScore": 93,
+     "awayScore": 102,
+     "game": "hunu20_135217"
+    },
+    {
+     "home": "27002",
+     "away": "27001",
+     "date": null,
+     "time": null,
+     "homeScore": 99,
+     "awayScore": 96,
+     "game": "hunu20_135219"
+    },
+    {
+     "home": "27006",
+     "away": "27020",
+     "date": null,
+     "time": null,
+     "homeScore": 88,
+     "awayScore": 74,
+     "game": "hunu20_135221"
+    },
+    {
+     "home": "27013",
+     "away": "27007",
+     "date": null,
+     "time": null,
+     "homeScore": 124,
+     "awayScore": 41,
+     "game": "hunu20_135223"
+    },
+    {
+     "home": "27003",
+     "away": "27004",
+     "date": null,
+     "time": null,
+     "homeScore": 101,
+     "awayScore": 86,
+     "game": "hunu20_135225"
+    },
+    {
+     "home": "27012",
+     "away": "27000",
+     "date": null,
+     "time": null,
+     "homeScore": 105,
+     "awayScore": 85,
+     "game": "hunu20_135227"
+    },
+    {
+     "home": "10298",
+     "away": "81245",
+     "date": null,
+     "time": null,
+     "homeScore": 71,
+     "awayScore": 58,
+     "game": "hunu20_135229"
+    },
+    {
+     "home": "27008",
+     "away": "27031",
+     "date": null,
+     "time": null,
+     "homeScore": 104,
+     "awayScore": 77,
+     "game": "hunu20_135231"
+    },
+    {
+     "home": "27020",
+     "away": "27002",
+     "date": null,
+     "time": null,
+     "homeScore": 70,
+     "awayScore": 57,
+     "game": "hunu20_135233"
+    },
+    {
+     "home": "27007",
+     "away": "27001",
+     "date": null,
+     "time": null,
+     "homeScore": 66,
+     "awayScore": 94,
+     "game": "hunu20_135235"
+    },
+    {
+     "home": "27004",
+     "away": "27006",
+     "date": null,
+     "time": null,
+     "homeScore": 46,
+     "awayScore": 129,
+     "game": "hunu20_135237"
+    },
+    {
+     "home": "27000",
+     "away": "27013",
+     "date": null,
+     "time": null,
+     "homeScore": 64,
+     "awayScore": 110,
+     "game": "hunu20_135239"
+    },
+    {
+     "home": "81245",
+     "away": "27003",
+     "date": null,
+     "time": null,
+     "homeScore": 85,
+     "awayScore": 83,
+     "game": "hunu20_135241"
+    },
+    {
+     "home": "27031",
+     "away": "27012",
+     "date": null,
+     "time": null,
+     "homeScore": 92,
+     "awayScore": 87,
+     "game": "hunu20_135243"
+    },
+    {
+     "home": "27008",
+     "away": "10298",
+     "date": null,
+     "time": null,
+     "homeScore": 78,
+     "awayScore": 56,
+     "game": "hunu20_135245"
+    },
+    {
+     "home": "27002",
+     "away": "27007",
+     "date": null,
+     "time": null,
+     "homeScore": 98,
+     "awayScore": 57,
+     "game": "hunu20_135247"
+    },
+    {
+     "home": "27020",
+     "away": "27004",
+     "date": null,
+     "time": null,
+     "homeScore": 85,
+     "awayScore": 54,
+     "game": "hunu20_135249"
+    },
+    {
+     "home": "27001",
+     "away": "27000",
+     "date": null,
+     "time": null,
+     "homeScore": 85,
+     "awayScore": 73,
+     "game": "hunu20_135251"
+    },
+    {
+     "home": "27006",
+     "away": "81245",
+     "date": null,
+     "time": null,
+     "homeScore": 81,
+     "awayScore": 67,
+     "game": "hunu20_135253"
+    },
+    {
+     "home": "27013",
+     "away": "27031",
+     "date": null,
+     "time": null,
+     "homeScore": 94,
+     "awayScore": 89,
+     "game": "hunu20_135255"
+    },
+    {
+     "home": "27003",
+     "away": "27008",
+     "date": null,
+     "time": null,
+     "homeScore": 71,
+     "awayScore": 75,
+     "game": "hunu20_135257"
+    },
+    {
+     "home": "27012",
+     "away": "10298",
+     "date": null,
+     "time": null,
+     "homeScore": 69,
+     "awayScore": 72,
+     "game": "hunu20_135259"
+    },
+    {
+     "home": "27004",
+     "away": "27002",
+     "date": null,
+     "time": null,
+     "homeScore": 69,
+     "awayScore": 87,
+     "game": "hunu20_135261"
+    },
+    {
+     "home": "27000",
+     "away": "27007",
+     "date": null,
+     "time": null,
+     "homeScore": 91,
+     "awayScore": 56,
+     "game": "hunu20_135263"
+    },
+    {
+     "home": "81245",
+     "away": "27020",
+     "date": null,
+     "time": null,
+     "homeScore": 69,
+     "awayScore": 111,
+     "game": "hunu20_135265"
+    },
+    {
+     "home": "27031",
+     "away": "27001",
+     "date": null,
+     "time": null,
+     "homeScore": 76,
+     "awayScore": 70,
+     "game": "hunu20_135267"
+    },
+    {
+     "home": "27008",
+     "away": "27006",
+     "date": null,
+     "time": null,
+     "homeScore": 131,
+     "awayScore": 61,
+     "game": "hunu20_135269"
+    },
+    {
+     "home": "10298",
+     "away": "27013",
+     "date": null,
+     "time": null,
+     "homeScore": 80,
+     "awayScore": 64,
+     "game": "hunu20_135271"
+    },
+    {
+     "home": "27012",
+     "away": "27003",
+     "date": null,
+     "time": null,
+     "homeScore": 64,
+     "awayScore": 90,
+     "game": "hunu20_135273"
+    },
+    {
+     "home": "27004",
+     "away": "81245",
+     "date": null,
+     "time": null,
+     "homeScore": 64,
+     "awayScore": 90,
+     "game": "hunu20_135277"
+    }
+   ],
+   "venue": null,
+   "final": false,
+   "key": "A"
+  },
+  {
+   "id": "hun2au20",
+   "name": "MFB Piros csoport (NB I. B, U21)",
+   "status": "has_data",
+   "teams": [
+    "10905",
+    "27005",
+    "27009",
+    "27010",
+    "27011",
+    "27021",
+    "27023",
+    "27025",
+    "27027",
+    "27029",
+    "27042",
+    "27047"
+   ],
+   "groups": [
+    {
+     "name": null,
+     "standings": [
+      {
+       "rank": 1,
+       "team": "27010",
+       "played": 11,
+       "points": 22,
+       "wins": 11,
+       "losses": 0,
+       "scored": 1173,
+       "conceded": 779
+      },
+      {
+       "rank": 2,
+       "team": "27009",
+       "played": 11,
+       "points": 21,
+       "wins": 10,
+       "losses": 1,
+       "scored": 1016,
+       "conceded": 761
+      },
+      {
+       "rank": 3,
+       "team": "27029",
+       "played": 11,
+       "points": 20,
+       "wins": 9,
+       "losses": 2,
+       "scored": 1219,
+       "conceded": 899
+      },
+      {
+       "rank": 4,
+       "team": "27005",
+       "played": 11,
+       "points": 19,
+       "wins": 8,
+       "losses": 3,
+       "scored": 963,
+       "conceded": 856
+      },
+      {
+       "rank": 5,
+       "team": "27027",
+       "played": 11,
+       "points": 17,
+       "wins": 6,
+       "losses": 5,
+       "scored": 921,
+       "conceded": 786
+      },
+      {
+       "rank": 6,
+       "team": "27021",
+       "played": 11,
+       "points": 17,
+       "wins": 6,
+       "losses": 5,
+       "scored": 1000,
+       "conceded": 840
+      },
+      {
+       "rank": 7,
+       "team": "27025",
+       "played": 11,
+       "points": 17,
+       "wins": 6,
+       "losses": 5,
+       "scored": 1020,
+       "conceded": 851
+      },
+      {
+       "rank": 8,
+       "team": "27047",
+       "played": 11,
+       "points": 14,
+       "wins": 3,
+       "losses": 8,
+       "scored": 804,
+       "conceded": 912
+      },
+      {
+       "rank": 9,
+       "team": "10905",
+       "played": 11,
+       "points": 14,
+       "wins": 3,
+       "losses": 8,
+       "scored": 854,
+       "conceded": 948
+      },
+      {
+       "rank": 10,
+       "team": "27042",
+       "played": 11,
+       "points": 13,
+       "wins": 2,
+       "losses": 9,
+       "scored": 774,
+       "conceded": 1168
+      },
+      {
+       "rank": 11,
+       "team": "27023",
+       "played": 11,
+       "points": 13,
+       "wins": 2,
+       "losses": 9,
+       "scored": 811,
+       "conceded": 1265
+      },
+      {
+       "rank": 12,
+       "team": "27011",
+       "played": 11,
+       "points": 11,
+       "wins": 0,
+       "losses": 11,
+       "scored": 736,
+       "conceded": 1226
+      }
+     ]
+    }
+   ],
+   "games": [
+    {
+     "home": "27029",
+     "away": "27047",
+     "date": "2026-12-13",
+     "time": null,
+     "homeScore": 100,
+     "awayScore": 65,
+     "game": "hun2au20_137351",
+     "round": "12. forduló"
+    },
+    {
+     "home": "27011",
+     "away": "27027",
+     "date": "2026-12-13",
+     "time": null,
+     "homeScore": 41,
+     "awayScore": 117,
+     "game": "hun2au20_137355",
+     "round": "12. forduló"
+    },
+    {
+     "home": "27021",
+     "away": "27029",
+     "date": "2026-12-17",
+     "time": null,
+     "homeScore": 76,
+     "awayScore": 79,
+     "game": "hun2au20_137363",
+     "round": "13. forduló"
+    },
+    {
+     "home": "27047",
+     "away": "27011",
+     "date": "2026-12-18",
+     "time": null,
+     "homeScore": 101,
+     "awayScore": 63,
+     "game": "hun2au20_137367",
+     "round": "13. forduló"
+    },
+    {
+     "home": "27005",
+     "away": "27025",
+     "date": "2026-12-19",
+     "time": null,
+     "homeScore": 93,
+     "awayScore": 87,
+     "game": "hun2au20_137361",
+     "round": "13. forduló"
+    },
+    {
+     "home": "27010",
+     "away": "27023",
+     "date": "2026-12-19",
+     "time": null,
+     "homeScore": 101,
+     "awayScore": 65,
+     "game": "hun2au20_137365",
+     "round": "13. forduló"
+    },
+    {
+     "home": "10905",
+     "away": "27042",
+     "date": "2026-12-20",
+     "time": null,
+     "homeScore": 130,
+     "awayScore": 80,
+     "game": "hun2au20_137359",
+     "round": "13. forduló"
+    },
+    {
+     "home": "27029",
+     "away": "27042",
+     "date": "2027-01-02",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "14. forduló"
+    },
+    {
+     "home": "27023",
+     "away": "27005",
+     "date": "2027-01-03",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "14. forduló"
+    },
+    {
+     "home": "27021",
+     "away": "27011",
+     "date": "2027-01-03",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "14. forduló"
+    },
+    {
+     "home": "27025",
+     "away": "10905",
+     "date": "2027-01-04",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "14. forduló"
+    },
+    {
+     "home": "27009",
+     "away": "27010",
+     "date": "2027-01-06",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "14. forduló"
+    },
+    {
+     "home": "27010",
+     "away": "27027",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "15. forduló"
+    },
+    {
+     "home": "27005",
+     "away": "27009",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "15. forduló"
+    },
+    {
+     "home": "10905",
+     "away": "27025",
+     "date": null,
+     "time": null,
+     "homeScore": 49,
+     "awayScore": 72,
+     "game": "hun2au20_137191"
+    },
+    {
+     "home": "27042",
+     "away": "27029",
+     "date": null,
+     "time": null,
+     "homeScore": 61,
+     "awayScore": 146,
+     "game": "hun2au20_137193"
+    },
+    {
+     "home": "27005",
+     "away": "27023",
+     "date": null,
+     "time": null,
+     "homeScore": 119,
+     "awayScore": 67,
+     "game": "hun2au20_137195"
+    },
+    {
+     "home": "27011",
+     "away": "27021",
+     "date": null,
+     "time": null,
+     "homeScore": 86,
+     "awayScore": 113,
+     "game": "hun2au20_137197"
+    },
+    {
+     "home": "27010",
+     "away": "27009",
+     "date": null,
+     "time": null,
+     "homeScore": 108,
+     "awayScore": 57,
+     "game": "hun2au20_137199"
+    },
+    {
+     "home": "27029",
+     "away": "10905",
+     "date": null,
+     "time": null,
+     "homeScore": 116,
+     "awayScore": 80,
+     "game": "hun2au20_137205"
+    },
+    {
+     "home": "27023",
+     "away": "27025",
+     "date": null,
+     "time": null,
+     "homeScore": 92,
+     "awayScore": 119,
+     "game": "hun2au20_137207"
+    },
+    {
+     "home": "27042",
+     "away": "27011",
+     "date": null,
+     "time": null,
+     "homeScore": 89,
+     "awayScore": 56,
+     "game": "hun2au20_137209"
+    },
+    {
+     "home": "27009",
+     "away": "27005",
+     "date": null,
+     "time": null,
+     "homeScore": 90,
+     "awayScore": 57,
+     "game": "hun2au20_137211"
+    },
+    {
+     "home": "27027",
+     "away": "27010",
+     "date": null,
+     "time": null,
+     "homeScore": 56,
+     "awayScore": 100,
+     "game": "hun2au20_137215"
+    },
+    {
+     "home": "10905",
+     "away": "27023",
+     "date": null,
+     "time": null,
+     "homeScore": 109,
+     "awayScore": 60,
+     "game": "hun2au20_137219"
+    },
+    {
+     "home": "27029",
+     "away": "27011",
+     "date": null,
+     "time": null,
+     "homeScore": 139,
+     "awayScore": 77,
+     "game": "hun2au20_137221"
+    },
+    {
+     "home": "27025",
+     "away": "27009",
+     "date": null,
+     "time": null,
+     "homeScore": 73,
+     "awayScore": 80,
+     "game": "hun2au20_137223"
+    },
+    {
+     "home": "27005",
+     "away": "27027",
+     "date": null,
+     "time": null,
+     "homeScore": 77,
+     "awayScore": 67,
+     "game": "hun2au20_137227"
+    },
+    {
+     "home": "27010",
+     "away": "27047",
+     "date": null,
+     "time": null,
+     "homeScore": 88,
+     "awayScore": 59,
+     "game": "hun2au20_137231"
+    },
+    {
+     "home": "27011",
+     "away": "10905",
+     "date": null,
+     "time": null,
+     "homeScore": 50,
+     "awayScore": 114,
+     "game": "hun2au20_137233"
+    },
+    {
+     "home": "27009",
+     "away": "27023",
+     "date": null,
+     "time": null,
+     "homeScore": 105,
+     "awayScore": 67,
+     "game": "hun2au20_137235"
+    },
+    {
+     "home": "27027",
+     "away": "27025",
+     "date": null,
+     "time": null,
+     "homeScore": 88,
+     "awayScore": 68,
+     "game": "hun2au20_137239"
+    },
+    {
+     "home": "27047",
+     "away": "27005",
+     "date": null,
+     "time": null,
+     "homeScore": 62,
+     "awayScore": 80,
+     "game": "hun2au20_137243"
+    },
+    {
+     "home": "27021",
+     "away": "27010",
+     "date": null,
+     "time": null,
+     "homeScore": 90,
+     "awayScore": 93,
+     "game": "hun2au20_137245"
+    },
+    {
+     "home": "10905",
+     "away": "27009",
+     "date": null,
+     "time": null,
+     "homeScore": 73,
+     "awayScore": 102,
+     "game": "hun2au20_137247"
+    },
+    {
+     "home": "27027",
+     "away": "27023",
+     "date": null,
+     "time": null,
+     "homeScore": 110,
+     "awayScore": 53,
+     "game": "hun2au20_137251"
+    },
+    {
+     "home": "27025",
+     "away": "27047",
+     "date": null,
+     "time": null,
+     "homeScore": 85,
+     "awayScore": 62,
+     "game": "hun2au20_137255"
+    },
+    {
+     "home": "27042",
+     "away": "27010",
+     "date": null,
+     "time": null,
+     "homeScore": 83,
+     "awayScore": 142,
+     "game": "hun2au20_137257"
+    },
+    {
+     "home": "27005",
+     "away": "27021",
+     "date": null,
+     "time": null,
+     "homeScore": 80,
+     "awayScore": 76,
+     "game": "hun2au20_137259"
+    },
+    {
+     "home": "27027",
+     "away": "27009",
+     "date": null,
+     "time": null,
+     "homeScore": 56,
+     "awayScore": 84,
+     "game": "hun2au20_137263"
+    },
+    {
+     "home": "27047",
+     "away": "27023",
+     "date": null,
+     "time": null,
+     "homeScore": 79,
+     "awayScore": 104,
+     "game": "hun2au20_137267"
+    },
+    {
+     "home": "27010",
+     "away": "27029",
+     "date": null,
+     "time": null,
+     "homeScore": 104,
+     "awayScore": 87,
+     "game": "hun2au20_137269"
+    },
+    {
+     "home": "27021",
+     "away": "27025",
+     "date": null,
+     "time": null,
+     "homeScore": 88,
+     "awayScore": 89,
+     "game": "hun2au20_137271"
+    },
+    {
+     "home": "27042",
+     "away": "27005",
+     "date": null,
+     "time": null,
+     "homeScore": 55,
+     "awayScore": 89,
+     "game": "hun2au20_137273"
+    },
+    {
+     "home": "10905",
+     "away": "27027",
+     "date": null,
+     "time": null,
+     "homeScore": 74,
+     "awayScore": 88,
+     "game": "hun2au20_137275"
+    },
+    {
+     "home": "27009",
+     "away": "27047",
+     "date": null,
+     "time": null,
+     "homeScore": 98,
+     "awayScore": 60,
+     "game": "hun2au20_137279"
+    },
+    {
+     "home": "27011",
+     "away": "27010",
+     "date": null,
+     "time": null,
+     "homeScore": 59,
+     "awayScore": 147,
+     "game": "hun2au20_137281"
+    },
+    {
+     "home": "27023",
+     "away": "27021",
+     "date": null,
+     "time": null,
+     "homeScore": 72,
+     "awayScore": 145,
+     "game": "hun2au20_137283"
+    },
+    {
+     "home": "27029",
+     "away": "27005",
+     "date": null,
+     "time": null,
+     "homeScore": 108,
+     "awayScore": 104,
+     "game": "hun2au20_137285"
+    },
+    {
+     "home": "27025",
+     "away": "27042",
+     "date": null,
+     "time": null,
+     "homeScore": 115,
+     "awayScore": 48,
+     "game": "hun2au20_137287"
+    },
+    {
+     "home": "27047",
+     "away": "27027",
+     "date": null,
+     "time": null,
+     "homeScore": 57,
+     "awayScore": 85,
+     "game": "hun2au20_137291"
+    },
+    {
+     "home": "27021",
+     "away": "27009",
+     "date": null,
+     "time": null,
+     "homeScore": 71,
+     "awayScore": 86,
+     "game": "hun2au20_137295"
+    },
+    {
+     "home": "27005",
+     "away": "27011",
+     "date": null,
+     "time": null,
+     "homeScore": 87,
+     "awayScore": 83,
+     "game": "hun2au20_137297"
+    },
+    {
+     "home": "27042",
+     "away": "27023",
+     "date": null,
+     "time": null,
+     "homeScore": 111,
+     "awayScore": 72,
+     "game": "hun2au20_137299"
+    },
+    {
+     "home": "27025",
+     "away": "27029",
+     "date": null,
+     "time": null,
+     "homeScore": 92,
+     "awayScore": 94,
+     "game": "hun2au20_137301"
+    },
+    {
+     "home": "10905",
+     "away": "27047",
+     "date": null,
+     "time": null,
+     "homeScore": 52,
+     "awayScore": 90,
+     "game": "hun2au20_137303"
+    },
+    {
+     "home": "27027",
+     "away": "27021",
+     "date": null,
+     "time": null,
+     "homeScore": 76,
+     "awayScore": 80,
+     "game": "hun2au20_137307"
+    },
+    {
+     "home": "27009",
+     "away": "27042",
+     "date": null,
+     "time": null,
+     "homeScore": 123,
+     "awayScore": 45,
+     "game": "hun2au20_137311"
+    },
+    {
+     "home": "27011",
+     "away": "27025",
+     "date": null,
+     "time": null,
+     "homeScore": 67,
+     "awayScore": 132,
+     "game": "hun2au20_137313"
+    },
+    {
+     "home": "27029",
+     "away": "27023",
+     "date": null,
+     "time": null,
+     "homeScore": 176,
+     "awayScore": 61,
+     "game": "hun2au20_137315"
+    },
+    {
+     "home": "27010",
+     "away": "10905",
+     "date": null,
+     "time": null,
+     "homeScore": 109,
+     "awayScore": 53,
+     "game": "hun2au20_137317"
+    },
+    {
+     "home": "27021",
+     "away": "27047",
+     "date": null,
+     "time": null,
+     "homeScore": 91,
+     "awayScore": 59,
+     "game": "hun2au20_137319"
+    },
+    {
+     "home": "27042",
+     "away": "27027",
+     "date": null,
+     "time": null,
+     "homeScore": 66,
+     "awayScore": 101,
+     "game": "hun2au20_137323"
+    },
+    {
+     "home": "27029",
+     "away": "27009",
+     "date": null,
+     "time": null,
+     "homeScore": 88,
+     "awayScore": 102,
+     "game": "hun2au20_137327"
+    },
+    {
+     "home": "27011",
+     "away": "27023",
+     "date": null,
+     "time": null,
+     "homeScore": 91,
+     "awayScore": 98,
+     "game": "hun2au20_137329"
+    },
+    {
+     "home": "10905",
+     "away": "27021",
+     "date": null,
+     "time": null,
+     "homeScore": 50,
+     "awayScore": 86,
+     "game": "hun2au20_137331"
+    },
+    {
+     "home": "27010",
+     "away": "27005",
+     "date": null,
+     "time": null,
+     "homeScore": 91,
+     "awayScore": 82,
+     "game": "hun2au20_137333"
+    },
+    {
+     "home": "27047",
+     "away": "27042",
+     "date": null,
+     "time": null,
+     "homeScore": 110,
+     "awayScore": 66,
+     "game": "hun2au20_137335"
+    },
+    {
+     "home": "27027",
+     "away": "27029",
+     "date": null,
+     "time": null,
+     "homeScore": 77,
+     "awayScore": 86,
+     "game": "hun2au20_137339"
+    },
+    {
+     "home": "27009",
+     "away": "27011",
+     "date": null,
+     "time": null,
+     "homeScore": 89,
+     "awayScore": 63,
+     "game": "hun2au20_137343"
+    },
+    {
+     "home": "27005",
+     "away": "10905",
+     "date": null,
+     "time": null,
+     "homeScore": 95,
+     "awayScore": 70,
+     "game": "hun2au20_137345"
+    },
+    {
+     "home": "27042",
+     "away": "27021",
+     "date": null,
+     "time": null,
+     "homeScore": 70,
+     "awayScore": 84,
+     "game": "hun2au20_137347"
+    },
+    {
+     "home": "27025",
+     "away": "27010",
+     "date": null,
+     "time": null,
+     "homeScore": 88,
+     "awayScore": 90,
+     "game": "hun2au20_137349"
+    }
+   ],
+   "venue": null,
+   "final": false,
+   "key": "P"
+  },
+  {
+   "id": "hun2bu20",
+   "name": "MFB Zöld csoport (NB I. B, U21)",
+   "status": "has_data",
+   "teams": [
+    "1690",
+    "10587",
+    "10830",
+    "10833",
+    "10845",
+    "10846",
+    "10855",
+    "10904",
+    "27024",
+    "27028",
+    "27032",
+    "27046",
+    "27048"
+   ],
+   "groups": [
+    {
+     "name": null,
+     "standings": [
+      {
+       "rank": 1,
+       "team": "10855",
+       "played": 12,
+       "points": 24,
+       "wins": 12,
+       "losses": 0,
+       "scored": 1172,
+       "conceded": 742
+      },
+      {
+       "rank": 2,
+       "team": "10830",
+       "played": 12,
+       "points": 23,
+       "wins": 11,
+       "losses": 1,
+       "scored": 1028,
+       "conceded": 724
+      },
+      {
+       "rank": 3,
+       "team": "10587",
+       "played": 12,
+       "points": 21,
+       "wins": 9,
+       "losses": 3,
+       "scored": 1104,
+       "conceded": 804
+      },
+      {
+       "rank": 4,
+       "team": "10845",
+       "played": 12,
+       "points": 19,
+       "wins": 7,
+       "losses": 5,
+       "scored": 930,
+       "conceded": 905
+      },
+      {
+       "rank": 5,
+       "team": "27048",
+       "played": 12,
+       "points": 19,
+       "wins": 7,
+       "losses": 5,
+       "scored": 968,
+       "conceded": 889
+      },
+      {
+       "rank": 6,
+       "team": "27028",
+       "played": 12,
+       "points": 18,
+       "wins": 6,
+       "losses": 6,
+       "scored": 905,
+       "conceded": 943
+      },
+      {
+       "rank": 7,
+       "team": "27024",
+       "played": 12,
+       "points": 17,
+       "wins": 5,
+       "losses": 7,
+       "scored": 763,
+       "conceded": 905
+      },
+      {
+       "rank": 8,
+       "team": "10833",
+       "played": 12,
+       "points": 17,
+       "wins": 5,
+       "losses": 7,
+       "scored": 944,
+       "conceded": 972
+      },
+      {
+       "rank": 9,
+       "team": "1690",
+       "played": 12,
+       "points": 17,
+       "wins": 5,
+       "losses": 7,
+       "scored": 819,
+       "conceded": 829
+      },
+      {
+       "rank": 10,
+       "team": "10846",
+       "played": 12,
+       "points": 16,
+       "wins": 4,
+       "losses": 8,
+       "scored": 780,
+       "conceded": 831
+      },
+      {
+       "rank": 11,
+       "team": "10904",
+       "played": 12,
+       "points": 16,
+       "wins": 4,
+       "losses": 8,
+       "scored": 984,
+       "conceded": 992
+      },
+      {
+       "rank": 12,
+       "team": "27032",
+       "played": 12,
+       "points": 14,
+       "wins": 2,
+       "losses": 10,
+       "scored": 699,
+       "conceded": 993
+      },
+      {
+       "rank": 13,
+       "team": "27046",
+       "played": 12,
+       "points": 13,
+       "wins": 1,
+       "losses": 11,
+       "scored": 726,
+       "conceded": 1293
+      }
+     ]
+    }
+   ],
+   "games": [
+    {
+     "home": "10846",
+     "away": "10904",
+     "date": "2026-12-12",
+     "time": null,
+     "homeScore": 80,
+     "awayScore": 57,
+     "game": "hun2bu20_139897",
+     "round": "12. forduló"
+    },
+    {
+     "home": "10587",
+     "away": "10830",
+     "date": "2026-12-13",
+     "time": null,
+     "homeScore": 74,
+     "awayScore": 82,
+     "game": "hun2bu20_139901",
+     "round": "12. forduló"
+    },
+    {
+     "home": "27032",
+     "away": "27048",
+     "date": "2026-12-18",
+     "time": null,
+     "homeScore": 70,
+     "awayScore": 75,
+     "game": "hun2bu20_139907",
+     "round": "13. forduló"
+    },
+    {
+     "home": "27024",
+     "away": "10833",
+     "date": "2026-12-18",
+     "time": null,
+     "homeScore": 79,
+     "awayScore": 55,
+     "game": "hun2bu20_139911",
+     "round": "13. forduló"
+    },
+    {
+     "home": "10587",
+     "away": "10904",
+     "date": "2026-12-18",
+     "time": null,
+     "homeScore": 126,
+     "awayScore": 79,
+     "game": "hun2bu20_139913",
+     "round": "13. forduló"
+    },
+    {
+     "home": "10830",
+     "away": "27046",
+     "date": "2026-12-18",
+     "time": null,
+     "homeScore": 122,
+     "awayScore": 60,
+     "game": "hun2bu20_139917",
+     "round": "13. forduló"
+    },
+    {
+     "home": "10855",
+     "away": "27028",
+     "date": "2026-12-20",
+     "time": null,
+     "homeScore": 119,
+     "awayScore": 53,
+     "game": "hun2bu20_139919",
+     "round": "13. forduló"
+    },
+    {
+     "home": "10845",
+     "away": "1690",
+     "date": "2026-12-21",
+     "time": null,
+     "homeScore": 48,
+     "awayScore": 68,
+     "game": "hun2bu20_139915",
+     "round": "13. forduló"
+    },
+    {
+     "home": "10833",
+     "away": "27048",
+     "date": "2027-01-02",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "14. forduló"
+    },
+    {
+     "home": "10855",
+     "away": "10830",
+     "date": "2027-01-03",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "14. forduló"
+    },
+    {
+     "home": "1690",
+     "away": "27024",
+     "date": "2027-01-03",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "14. forduló"
+    },
+    {
+     "home": "27024",
+     "away": "27028",
+     "date": "2027-01-08",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "15. forduló"
+    },
+    {
+     "home": "27032",
+     "away": "10833",
+     "date": "2027-01-08",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "15. forduló"
+    },
+    {
+     "home": "10904",
+     "away": "10855",
+     "date": "2027-01-08",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "15. forduló"
+    },
+    {
+     "home": "10845",
+     "away": "10830",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "15. forduló"
+    },
+    {
+     "home": "1690",
+     "away": "27048",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "15. forduló"
+    },
+    {
+     "home": "27032",
+     "away": "10846",
+     "date": null,
+     "time": null,
+     "homeScore": 54,
+     "awayScore": 74,
+     "game": "hun2bu20_139739"
+    },
+    {
+     "home": "27048",
+     "away": "10833",
+     "date": null,
+     "time": null,
+     "homeScore": 102,
+     "awayScore": 63,
+     "game": "hun2bu20_139741"
+    },
+    {
+     "home": "27024",
+     "away": "1690",
+     "date": null,
+     "time": null,
+     "homeScore": 72,
+     "awayScore": 68,
+     "game": "hun2bu20_139745"
+    },
+    {
+     "home": "10904",
+     "away": "27046",
+     "date": null,
+     "time": null,
+     "homeScore": 114,
+     "awayScore": 71,
+     "game": "hun2bu20_139747"
+    },
+    {
+     "home": "10845",
+     "away": "27028",
+     "date": null,
+     "time": null,
+     "homeScore": 86,
+     "awayScore": 76,
+     "game": "hun2bu20_139749"
+    },
+    {
+     "home": "10830",
+     "away": "10855",
+     "date": null,
+     "time": null,
+     "homeScore": 58,
+     "awayScore": 90,
+     "game": "hun2bu20_139751"
+    },
+    {
+     "home": "10833",
+     "away": "27032",
+     "date": null,
+     "time": null,
+     "homeScore": 85,
+     "awayScore": 89,
+     "game": "hun2bu20_139753"
+    },
+    {
+     "home": "10587",
+     "away": "10846",
+     "date": null,
+     "time": null,
+     "homeScore": 65,
+     "awayScore": 52,
+     "game": "hun2bu20_139755"
+    },
+    {
+     "home": "27048",
+     "away": "1690",
+     "date": null,
+     "time": null,
+     "homeScore": 80,
+     "awayScore": 54,
+     "game": "hun2bu20_139757"
+    },
+    {
+     "home": "27028",
+     "away": "27024",
+     "date": null,
+     "time": null,
+     "homeScore": 65,
+     "awayScore": 46,
+     "game": "hun2bu20_139761"
+    },
+    {
+     "home": "10855",
+     "away": "10904",
+     "date": null,
+     "time": null,
+     "homeScore": 113,
+     "awayScore": 84,
+     "game": "hun2bu20_139763"
+    },
+    {
+     "home": "10830",
+     "away": "10845",
+     "date": null,
+     "time": null,
+     "homeScore": 88,
+     "awayScore": 83,
+     "game": "hun2bu20_139765"
+    },
+    {
+     "home": "27032",
+     "away": "10587",
+     "date": null,
+     "time": null,
+     "homeScore": 49,
+     "awayScore": 109,
+     "game": "hun2bu20_139767"
+    },
+    {
+     "home": "10833",
+     "away": "1690",
+     "date": null,
+     "time": null,
+     "homeScore": 63,
+     "awayScore": 55,
+     "game": "hun2bu20_139769"
+    },
+    {
+     "home": "10846",
+     "away": "27046",
+     "date": null,
+     "time": null,
+     "homeScore": 102,
+     "awayScore": 63,
+     "game": "hun2bu20_139771"
+    },
+    {
+     "home": "27028",
+     "away": "27048",
+     "date": null,
+     "time": null,
+     "homeScore": 60,
+     "awayScore": 90,
+     "game": "hun2bu20_139773"
+    },
+    {
+     "home": "10830",
+     "away": "27024",
+     "date": null,
+     "time": null,
+     "homeScore": 100,
+     "awayScore": 65,
+     "game": "hun2bu20_139777"
+    },
+    {
+     "home": "10904",
+     "away": "10845",
+     "date": null,
+     "time": null,
+     "homeScore": 77,
+     "awayScore": 92,
+     "game": "hun2bu20_139779"
+    },
+    {
+     "home": "1690",
+     "away": "27032",
+     "date": null,
+     "time": null,
+     "homeScore": 67,
+     "awayScore": 48,
+     "game": "hun2bu20_139781"
+    },
+    {
+     "home": "27046",
+     "away": "10587",
+     "date": null,
+     "time": null,
+     "homeScore": 46,
+     "awayScore": 147,
+     "game": "hun2bu20_139783"
+    },
+    {
+     "home": "27028",
+     "away": "10833",
+     "date": null,
+     "time": null,
+     "homeScore": 86,
+     "awayScore": 98,
+     "game": "hun2bu20_139785"
+    },
+    {
+     "home": "10855",
+     "away": "10846",
+     "date": null,
+     "time": null,
+     "homeScore": 73,
+     "awayScore": 59,
+     "game": "hun2bu20_139787"
+    },
+    {
+     "home": "27048",
+     "away": "10830",
+     "date": null,
+     "time": null,
+     "homeScore": 47,
+     "awayScore": 103,
+     "game": "hun2bu20_139789"
+    },
+    {
+     "home": "27024",
+     "away": "10904",
+     "date": null,
+     "time": null,
+     "homeScore": 50,
+     "awayScore": 83,
+     "game": "hun2bu20_139793"
+    },
+    {
+     "home": "27032",
+     "away": "27046",
+     "date": null,
+     "time": null,
+     "homeScore": 59,
+     "awayScore": 65,
+     "game": "hun2bu20_139795"
+    },
+    {
+     "home": "1690",
+     "away": "27028",
+     "date": null,
+     "time": null,
+     "homeScore": 66,
+     "awayScore": 83,
+     "game": "hun2bu20_139797"
+    },
+    {
+     "home": "10587",
+     "away": "10855",
+     "date": null,
+     "time": null,
+     "homeScore": 76,
+     "awayScore": 85,
+     "game": "hun2bu20_139799"
+    },
+    {
+     "home": "10833",
+     "away": "10830",
+     "date": null,
+     "time": null,
+     "homeScore": 51,
+     "awayScore": 80,
+     "game": "hun2bu20_139801"
+    },
+    {
+     "home": "10846",
+     "away": "10845",
+     "date": null,
+     "time": null,
+     "homeScore": 47,
+     "awayScore": 66,
+     "game": "hun2bu20_139803"
+    },
+    {
+     "home": "27048",
+     "away": "10904",
+     "date": null,
+     "time": null,
+     "homeScore": 81,
+     "awayScore": 79,
+     "game": "hun2bu20_139805"
+    },
+    {
+     "home": "27028",
+     "away": "27032",
+     "date": null,
+     "time": null,
+     "homeScore": 96,
+     "awayScore": 52,
+     "game": "hun2bu20_139809"
+    },
+    {
+     "home": "10855",
+     "away": "27046",
+     "date": null,
+     "time": null,
+     "homeScore": 141,
+     "awayScore": 30,
+     "game": "hun2bu20_139811"
+    },
+    {
+     "home": "10830",
+     "away": "1690",
+     "date": null,
+     "time": null,
+     "homeScore": 77,
+     "awayScore": 41,
+     "game": "hun2bu20_139813"
+    },
+    {
+     "home": "10845",
+     "away": "10587",
+     "date": null,
+     "time": null,
+     "homeScore": 76,
+     "awayScore": 82,
+     "game": "hun2bu20_139815"
+    },
+    {
+     "home": "10904",
+     "away": "10833",
+     "date": null,
+     "time": null,
+     "homeScore": 93,
+     "awayScore": 98,
+     "game": "hun2bu20_139817"
+    },
+    {
+     "home": "27024",
+     "away": "10846",
+     "date": null,
+     "time": null,
+     "homeScore": 56,
+     "awayScore": 81,
+     "game": "hun2bu20_139819"
+    },
+    {
+     "home": "10855",
+     "away": "27032",
+     "date": null,
+     "time": null,
+     "homeScore": 93,
+     "awayScore": 54,
+     "game": "hun2bu20_139823"
+    },
+    {
+     "home": "27028",
+     "away": "10830",
+     "date": null,
+     "time": null,
+     "homeScore": 63,
+     "awayScore": 74,
+     "game": "hun2bu20_139825"
+    },
+    {
+     "home": "27046",
+     "away": "10845",
+     "date": null,
+     "time": null,
+     "homeScore": 68,
+     "awayScore": 99,
+     "game": "hun2bu20_139827"
+    },
+    {
+     "home": "10904",
+     "away": "1690",
+     "date": null,
+     "time": null,
+     "homeScore": 75,
+     "awayScore": 89,
+     "game": "hun2bu20_139829"
+    },
+    {
+     "home": "10587",
+     "away": "27024",
+     "date": null,
+     "time": null,
+     "homeScore": 113,
+     "awayScore": 60,
+     "game": "hun2bu20_139831"
+    },
+    {
+     "home": "10846",
+     "away": "27048",
+     "date": null,
+     "time": null,
+     "homeScore": 46,
+     "awayScore": 76,
+     "game": "hun2bu20_139835"
+    },
+    {
+     "home": "10830",
+     "away": "27032",
+     "date": null,
+     "time": null,
+     "homeScore": 101,
+     "awayScore": 46,
+     "game": "hun2bu20_139837"
+    },
+    {
+     "home": "10845",
+     "away": "10855",
+     "date": null,
+     "time": null,
+     "homeScore": 53,
+     "awayScore": 100,
+     "game": "hun2bu20_139839"
+    },
+    {
+     "home": "10904",
+     "away": "27028",
+     "date": null,
+     "time": null,
+     "homeScore": 102,
+     "awayScore": 60,
+     "game": "hun2bu20_139841"
+    },
+    {
+     "home": "27024",
+     "away": "27046",
+     "date": null,
+     "time": null,
+     "homeScore": 82,
+     "awayScore": 42,
+     "game": "hun2bu20_139843"
+    },
+    {
+     "home": "27048",
+     "away": "10587",
+     "date": null,
+     "time": null,
+     "homeScore": 81,
+     "awayScore": 85,
+     "game": "hun2bu20_139847"
+    },
+    {
+     "home": "10846",
+     "away": "10833",
+     "date": null,
+     "time": null,
+     "homeScore": 57,
+     "awayScore": 101,
+     "game": "hun2bu20_139849"
+    },
+    {
+     "home": "27032",
+     "away": "10845",
+     "date": null,
+     "time": null,
+     "homeScore": 58,
+     "awayScore": 79,
+     "game": "hun2bu20_139851"
+    },
+    {
+     "home": "10830",
+     "away": "10904",
+     "date": null,
+     "time": null,
+     "homeScore": 82,
+     "awayScore": 56,
+     "game": "hun2bu20_139853"
+    },
+    {
+     "home": "10855",
+     "away": "27024",
+     "date": null,
+     "time": null,
+     "homeScore": 101,
+     "awayScore": 42,
+     "game": "hun2bu20_139855"
+    },
+    {
+     "home": "27046",
+     "away": "27048",
+     "date": null,
+     "time": null,
+     "homeScore": 78,
+     "awayScore": 109,
+     "game": "hun2bu20_139859"
+    },
+    {
+     "home": "1690",
+     "away": "10846",
+     "date": null,
+     "time": null,
+     "homeScore": 65,
+     "awayScore": 58,
+     "game": "hun2bu20_139861"
+    },
+    {
+     "home": "10587",
+     "away": "10833",
+     "date": null,
+     "time": null,
+     "homeScore": 77,
+     "awayScore": 64,
+     "game": "hun2bu20_139863"
+    },
+    {
+     "home": "10904",
+     "away": "27032",
+     "date": null,
+     "time": null,
+     "homeScore": 85,
+     "awayScore": 50,
+     "game": "hun2bu20_139865"
+    },
+    {
+     "home": "27024",
+     "away": "10845",
+     "date": null,
+     "time": null,
+     "homeScore": 79,
+     "awayScore": 62,
+     "game": "hun2bu20_139867"
+    },
+    {
+     "home": "27048",
+     "away": "10855",
+     "date": null,
+     "time": null,
+     "homeScore": 83,
+     "awayScore": 90,
+     "game": "hun2bu20_139871"
+    },
+    {
+     "home": "10846",
+     "away": "27028",
+     "date": null,
+     "time": null,
+     "homeScore": 76,
+     "awayScore": 94,
+     "game": "hun2bu20_139873"
+    },
+    {
+     "home": "10833",
+     "away": "27046",
+     "date": null,
+     "time": null,
+     "homeScore": 104,
+     "awayScore": 78,
+     "game": "hun2bu20_139875"
+    },
+    {
+     "home": "10587",
+     "away": "1690",
+     "date": null,
+     "time": null,
+     "homeScore": 81,
+     "awayScore": 60,
+     "game": "hun2bu20_139877"
+    },
+    {
+     "home": "27032",
+     "away": "27024",
+     "date": null,
+     "time": null,
+     "homeScore": 70,
+     "awayScore": 64,
+     "game": "hun2bu20_139879"
+    },
+    {
+     "home": "10845",
+     "away": "27048",
+     "date": null,
+     "time": null,
+     "homeScore": 93,
+     "awayScore": 79,
+     "game": "hun2bu20_139883"
+    },
+    {
+     "home": "10830",
+     "away": "10846",
+     "date": null,
+     "time": null,
+     "homeScore": 61,
+     "awayScore": 48,
+     "game": "hun2bu20_139885"
+    },
+    {
+     "home": "10833",
+     "away": "10855",
+     "date": null,
+     "time": null,
+     "homeScore": 79,
+     "awayScore": 83,
+     "game": "hun2bu20_139887"
+    },
+    {
+     "home": "27028",
+     "away": "10587",
+     "date": null,
+     "time": null,
+     "homeScore": 70,
+     "awayScore": 69,
+     "game": "hun2bu20_139889"
+    },
+    {
+     "home": "1690",
+     "away": "27046",
+     "date": null,
+     "time": null,
+     "homeScore": 115,
+     "awayScore": 60,
+     "game": "hun2bu20_139891"
+    },
+    {
+     "home": "27048",
+     "away": "27024",
+     "date": null,
+     "time": null,
+     "homeScore": 65,
+     "awayScore": 68,
+     "game": "hun2bu20_139895"
+    },
+    {
+     "home": "10833",
+     "away": "10845",
+     "date": null,
+     "time": null,
+     "homeScore": 83,
+     "awayScore": 93,
+     "game": "hun2bu20_139899"
+    },
+    {
+     "home": "1690",
+     "away": "10855",
+     "date": null,
+     "time": null,
+     "homeScore": 71,
+     "awayScore": 84,
+     "game": "hun2bu20_139903"
+    },
+    {
+     "home": "27046",
+     "away": "27028",
+     "date": null,
+     "time": null,
+     "homeScore": 65,
+     "awayScore": 99,
+     "game": "hun2bu20_139905"
+    }
+   ],
+   "venue": null,
+   "final": false,
+   "key": "Z"
+  },
+  {
    "id": "hunu20_ply",
    "name": "Morgen Ferdinánd Emlékbajnokság",
    "status": "empty",
@@ -14,10 +2857,285 @@
    "groups": [],
    "games": [],
    "venue": null,
-   "final": true
+   "final": true,
+   "key": "F"
   }
  ],
- "teams": {},
+ "teams": {
+  "1690": {
+   "name": "Budapesti Bikák U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-1690.gif",
+   "phases": [
+    "MFB Zöld csoport (NB I. B, U21)"
+   ]
+  },
+  "10298": {
+   "name": "NKA Universitas Pécs U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-10298.gif",
+   "phases": [
+    "MFB A csoport (NB I. A, U21)"
+   ]
+  },
+  "10587": {
+   "name": "Zsíros Akadémia Kőbánya-DH BASKET U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-10587.gif",
+   "phases": [
+    "MFB Zöld csoport (NB I. B, U21)"
+   ]
+  },
+  "10830": {
+   "name": "TFSE U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-10830.gif",
+   "phases": [
+    "MFB Zöld csoport (NB I. B, U21)"
+   ]
+  },
+  "10833": {
+   "name": "Békéscsabai KK U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-10833.gif",
+   "phases": [
+    "MFB Zöld csoport (NB I. B, U21)"
+   ]
+  },
+  "10845": {
+   "name": "Kozármisleny SE U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-10845.gif",
+   "phases": [
+    "MFB Zöld csoport (NB I. B, U21)"
+   ]
+  },
+  "10846": {
+   "name": "BasketBaja SE U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-10846.gif",
+   "phases": [
+    "MFB Zöld csoport (NB I. B, U21)"
+   ]
+  },
+  "10855": {
+   "name": "Százhalombattai KSE U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-10855.gif",
+   "phases": [
+    "MFB Zöld csoport (NB I. B, U21)"
+   ]
+  },
+  "10904": {
+   "name": "PTE-PEAC U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-10904.gif",
+   "phases": [
+    "MFB Zöld csoport (NB I. B, U21)"
+   ]
+  },
+  "10905": {
+   "name": "BKG PRIMA Akadémia U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-10905.gif",
+   "phases": [
+    "MFB Piros csoport (NB I. B, U21)"
+   ]
+  },
+  "27000": {
+   "name": "NHSZ-Szolnoki Olajbányász U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27000.gif",
+   "phases": [
+    "MFB A csoport (NB I. A, U21)"
+   ]
+  },
+  "27001": {
+   "name": "Alba Fehérvár U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27001.gif",
+   "phases": [
+    "MFB A csoport (NB I. A, U21)"
+   ]
+  },
+  "27002": {
+   "name": "Falco-Vulcano Energia KC Szombathely U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27002.gif",
+   "phases": [
+    "MFB A csoport (NB I. A, U21)"
+   ]
+  },
+  "27003": {
+   "name": "Egis Körmend U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27003.gif",
+   "phases": [
+    "MFB A csoport (NB I. A, U21)"
+   ]
+  },
+  "27004": {
+   "name": "Kometa-KVGY Kaposvári KK U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27004.gif",
+   "phases": [
+    "MFB A csoport (NB I. A, U21)"
+   ]
+  },
+  "27005": {
+   "name": "ZTE KK U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27005.gif",
+   "phases": [
+    "MFB Piros csoport (NB I. B, U21)"
+   ]
+  },
+  "27006": {
+   "name": "Sopron KC U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27006.gif",
+   "phases": [
+    "MFB A csoport (NB I. A, U21)"
+   ]
+  },
+  "27007": {
+   "name": "Atomerőmű SE U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27007.gif",
+   "phases": [
+    "MFB A csoport (NB I. A, U21)"
+   ]
+  },
+  "27008": {
+   "name": "SZEDEÁK U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27008.gif",
+   "phases": [
+    "MFB A csoport (NB I. A, U21)"
+   ]
+  },
+  "27009": {
+   "name": "PVSK-Panthers U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27009.gif",
+   "phases": [
+    "MFB Piros csoport (NB I. B, U21)"
+   ]
+  },
+  "27010": {
+   "name": "Újbuda MAFC U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27010.gif",
+   "phases": [
+    "MFB Piros csoport (NB I. B, U21)"
+   ]
+  },
+  "27011": {
+   "name": "Jászberényi KSE U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27011.gif",
+   "phases": [
+    "MFB Piros csoport (NB I. B, U21)"
+   ]
+  },
+  "27012": {
+   "name": "KTE-Duna Aszfalt U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27012.gif",
+   "phases": [
+    "MFB A csoport (NB I. A, U21)"
+   ]
+  },
+  "27013": {
+   "name": "DEAC KA U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27013.gif",
+   "phases": [
+    "MFB A csoport (NB I. A, U21)"
+   ]
+  },
+  "27020": {
+   "name": "Budapesti Honvéd Sportegyesület U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27020.gif",
+   "phases": [
+    "MFB A csoport (NB I. A, U21)"
+   ]
+  },
+  "27021": {
+   "name": "Nyíregyháza Blue Sharks U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27021.gif",
+   "phases": [
+    "MFB Piros csoport (NB I. B, U21)"
+   ]
+  },
+  "27023": {
+   "name": "Insedo Veszprém Kosárlabda Klub U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27023.gif",
+   "phases": [
+    "MFB Piros csoport (NB I. B, U21)"
+   ]
+  },
+  "27024": {
+   "name": "Vásárhelyi Kosársuli U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27024.gif",
+   "phases": [
+    "MFB Zöld csoport (NB I. B, U21)"
+   ]
+  },
+  "27025": {
+   "name": "TF-BP U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27025.gif",
+   "phases": [
+    "MFB Piros csoport (NB I. B, U21)"
+   ]
+  },
+  "27027": {
+   "name": "Vasas Akadémia U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27027.gif",
+   "phases": [
+    "MFB Piros csoport (NB I. B, U21)"
+   ]
+  },
+  "27028": {
+   "name": "Nagykőrösi Sólymok U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27028.gif",
+   "phases": [
+    "MFB Zöld csoport (NB I. B, U21)"
+   ]
+  },
+  "27029": {
+   "name": "Peka Bau-MEAFC Wolves U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27029.gif",
+   "phases": [
+    "MFB Piros csoport (NB I. B, U21)"
+   ]
+  },
+  "27031": {
+   "name": "OSE Lions U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27031.gif",
+   "phases": [
+    "MFB A csoport (NB I. A, U21)"
+   ]
+  },
+  "27032": {
+   "name": "Győri KC UNI Győr U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27032.gif",
+   "phases": [
+    "MFB Zöld csoport (NB I. B, U21)"
+   ]
+  },
+  "27042": {
+   "name": "Tiszaújvárosi Phoenix KK U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27042.gif",
+   "phases": [
+    "MFB Piros csoport (NB I. B, U21)"
+   ]
+  },
+  "27046": {
+   "name": "Eszterházy SC U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27046.gif",
+   "phases": [
+    "MFB Zöld csoport (NB I. B, U21)"
+   ]
+  },
+  "27047": {
+   "name": "Beszterce KK U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27047.gif",
+   "phases": [
+    "MFB Piros csoport (NB I. B, U21)"
+   ]
+  },
+  "27048": {
+   "name": "BUDAFOK U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-27048.gif",
+   "phases": [
+    "MFB Zöld csoport (NB I. B, U21)"
+   ]
+  },
+  "81245": {
+   "name": "PHOENIX Fóti Tigrisek U21",
+   "logo": "https://hunbasketimg.webpont.com/art/logo/x2627-81245.gif",
+   "phases": [
+    "MFB A csoport (NB I. A, U21)"
+   ]
+  }
+ },
  "final": {
   "phase": "Morgen Ferdinánd Emlékbajnokság",
   "found": true,
@@ -26,6 +3144,6 @@
   "venue": null,
   "note": "not yet known"
  },
- "updated_at": "2026-12-28T14:17:51+00:00",
- "checked": "2026-12-28T14:17:51+00:00"
+ "updated_at": "2026-12-28T14:50:37+00:00",
+ "checked": "2026-12-28T14:50:37+00:00"
 }
