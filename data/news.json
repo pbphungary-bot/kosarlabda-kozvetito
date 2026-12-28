@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-28T03:02:38.529689+00:00",
+  "checked_at": "2026-12-28T10:48:19.463593+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 0,
+      "added": 1,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -47,17 +47,19 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 48,
-      "added": 0,
-      "repaired": 48,
+      "added": 1,
+      "repaired": 47,
       "article_errors": 0,
       "listing_errors": []
     },
     {
       "source": "BB1.hu team searches",
-      "status": "ok",
-      "search_pages_ok": 30,
+      "status": "partial",
+      "search_pages_ok": 29,
       "articles_added": 0,
-      "failures": []
+      "failures": [
+        "Alba Fehérvár: URLError: <urlopen error timed out>"
+      ]
     },
     {
       "source": "Klub: Falco KC Szombathely",
@@ -68,8 +70,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 30,
+      "added": 1,
+      "repaired": 29,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -111,8 +113,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 10,
+      "added": 1,
+      "repaired": 9,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -549,24 +551,50 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "partial",
-      "reason": "partial_extraction_or_listing_failure",
+      "status": "ok",
+      "reason": "articles_available",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
-      "candidates": 31,
+      "candidates": 32,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
+      "added": 1,
       "repaired": 29,
-      "article_errors": 1,
-      "listing_errors": [
-        "article https://tfse.hu/veretlenul-zarta-az-oszt-az-nb-i-es-csapat-31-a-dag-ellen/: HTTPError: HTTP Error 500: Internal Server Error"
-      ],
-      "usable_articles": 29,
+      "article_errors": 0,
+      "listing_errors": [],
+      "usable_articles": 30,
       "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "Nemzeti Sport",
+      "title": "Soproni válságmenedzser: Baksa Szabolcs a nehéz körülmények dacára szerepel jól csapatával",
+      "summary": "Soproni válságmenedzser: Baksa Szabolcs a nehéz körülmények dacára szerepel jól csapatával",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/soproni-valsagmenedzser-baksa-szabolcs-a-nehez-korulmenyek-dacara-szerepel-jol-csapataval/",
+      "published_at": "2026-12-28T11:33:52+01:00",
+      "summary_method": "headline_fallback",
+      "teams": []
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Makk Milán: Idén a pontszerzés az elsődleges feladatom",
+      "summary": "Az U19-es és az U21-es mezőnyben is jól teljesít a 2010-es születésű soproni irányító.",
+      "url": "https://bball1.hu/makk-milan-iden-a-pontszerzes-az-elsoszamu-feladatom/",
+      "published_at": "2026-12-28T09:00:07+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Szeretném megugrani a kihívásokat minden pozitív és negatív oldalukkal együtt – interjú Papp Diával",
+      "summary": "Az idei évadtól a francia élvonalban szereplő LDLC ASVEL Feminin csapatát erősíti Papp Dia, akivel az első légiósévének eddigi tapasztalatairól beszélgettünk.",
+      "url": "https://wbasket.hu/szeretnem-megugrani-a-kihivasokat-minden-pozitiv-es-negativ-oldalukkal-egyutt-interju-papp-diaval/",
+      "published_at": "2026.12.28. 08:32",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
     {
       "source": "WBasket.hu",
       "title": "Május 7-én rajtol a 2027-es WNBA szezon",
@@ -940,6 +968,16 @@
       "teams": [
         "men|Szolnok"
       ]
+    },
+    {
+      "source": "Hunbasket",
+      "title": "Fantasy: Vojvoda Dávid volt a legjobb",
+      "summary": "<div>A múlt héten összesen egyetlen mérkőzést játszottak a női és a férfi élvonalban (a Körmend fogadta és legyőzte az Alba Fehérvárt), így viszont álomcsapatot ezen a héten nem raktunk össze - mivel abba 5+3 ember kell, egy csapatból viszont maximum 2-2 játékos választható.</div> <div> </div> <div>A legjobb teljesítményt <strong>Vojvoda Dávid</strong> nyújtotta fantasy szempontból, aki a padról beszállva szórt egy 30-ast (30 pont, 3 gólpassz, 2 szerzett és 1 eladott labda, 39.5 fantasy pont).",
+      "url": "https://hunbasket.hu/hir/77893/fantasy-vojvoda-david-volt-a-legjobb/",
+      "published_at": "2026. 12. 23.",
+      "summary_method": "source_description",
+      "teams": [],
+      "league": "women"
     },
     {
       "source": "Hunbasket",
@@ -18767,6 +18805,19 @@
     },
     {
       "source": "Klub: TFSE",
+      "title": "Öt meccs, öt győzelem, így maradt veretlen az NB I-es csapat",
+      "summary": "Öt bajnoki, öt győzelem, két 16–14-es döntő szett és egy szezonzáró rangadó, amelyen a listavezető veretlensége is véget ért.",
+      "url": "https://tfse.hu/ot-meccs-ot-gyozelem-igy-maradt-veretlen-az-nb-i-es-csapat/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "TFSE",
+      "league": "women",
+      "teams": [
+        "women|TFSE"
+      ]
+    },
+    {
+      "source": "Klub: TFSE",
       "title": "Óriási győzelem Nyíregyházán",
       "summary": "Hatalmas győzelmet aratott női csapatunk: a TippmixPro Női Extraliga alapszakaszában öt játszmás csatában, 3:2-re nyertünk a FATUM Nyíregyháza otthonában, ezzel megszereztük a szezon első idegenbeli győzelmét.",
       "url": "https://tfse.hu/oriasi-gyozelem-nyiregyhazan/",
@@ -21774,6 +21825,19 @@
     },
     {
       "source": "Klub: Falco KC Szombathely",
+      "title": "HETI MENET 2026.12.28-2027.01.03.",
+      "summary": "HETI MENET 2026.12.28-2027.01.03.",
+      "url": "https://falcokc.com/heti-menet-2026-12-28-2027-01-03/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
       "title": "HETI MENET 12.21-27.",
       "summary": "HETI MENET 12.21-27.",
       "url": "https://falcokc.com/heti-menet-12-21-27/",
@@ -23537,6 +23601,19 @@
       "league": "women",
       "teams": [
         "women|VBW CEKK Cegléd"
+      ]
+    },
+    {
+      "source": "Klub: DEAC",
+      "title": "A Sopron érkezik az év utolsó mérkőzésén",
+      "summary": "Az év utolsó bajnokiján a Sopron KC együttesét fogadja a DEAC kosárlabdacsapata az Oláh Gábor utcai Sportcsarnokban.",
+      "url": "https://kosarlabda.deac.hu/hirek/a-sopron-erkezik-az-ev-utolso-merkozesen/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "DEAC",
+      "league": "men",
+      "teams": [
+        "men|DEAC"
       ]
     },
     {
