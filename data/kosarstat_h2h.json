@@ -1,6 +1,6 @@
 {
   "source": "kosarstat",
-  "updated_at": "2026-12-22T15:49:41.192135+00:00",
+  "updated_at": "2026-12-29T15:17:26.338540+00:00",
   "team_ids": {
     "sopron": 163,
     "falco": 127,
@@ -97,6 +97,20 @@
       "wins": {
         "sopron": 14,
         "oroszlany": 16
+      },
+      "source_url": "https://kosarstat.hu/teams/team/opponent/?team=163"
+    },
+    "sopron|szedeak": {
+      "teams": [
+        "sopron",
+        "szedeak"
+      ],
+      "games": 42,
+      "first": "2001-04-07",
+      "last": "2026-12-11",
+      "wins": {
+        "sopron": 23,
+        "szedeak": 19
       },
       "source_url": "https://kosarstat.hu/teams/team/opponent/?team=163"
     },
@@ -287,12 +301,12 @@
         "alba",
         "kormend"
       ],
-      "games": 118,
+      "games": 119,
       "first": "1976-02-16",
-      "last": "2026-09-25",
+      "last": "2026-12-23",
       "wins": {
         "alba": 67,
-        "kormend": 51
+        "kormend": 52
       },
       "source_url": "https://kosarstat.hu/teams/team/opponent/?team=101"
     },
@@ -335,6 +349,20 @@
       "wins": {
         "alba": 35,
         "szedeak": 6
+      },
+      "source_url": "https://kosarstat.hu/teams/team/opponent/?team=101"
+    },
+    "alba|szolnok": {
+      "teams": [
+        "alba",
+        "szolnok"
+      ],
+      "games": 131,
+      "first": "1984-02-19",
+      "last": "2026-12-05",
+      "wins": {
+        "alba": 67,
+        "szolnok": 64
       },
       "source_url": "https://kosarstat.hu/teams/team/opponent/?team=101"
     },
@@ -492,6 +520,20 @@
       },
       "source_url": "https://kosarstat.hu/teams/team/opponent/?team=114"
     },
+    "honved|szedeak": {
+      "teams": [
+        "honved",
+        "szedeak"
+      ],
+      "games": 17,
+      "first": "1999-04-02",
+      "last": "2026-12-19",
+      "wins": {
+        "honved": 9,
+        "szedeak": 8
+      },
+      "source_url": "https://kosarstat.hu/teams/team/opponent/?team=114"
+    },
     "honved|szolnok": {
       "teams": [
         "honved",
@@ -534,6 +576,48 @@
       },
       "source_url": "https://kosarstat.hu/teams/team/opponent/?team=136"
     },
+    "kaposvar|oroszlany": {
+      "teams": [
+        "kaposvar",
+        "oroszlany"
+      ],
+      "games": 23,
+      "first": "1983-11-19",
+      "last": "2026-10-31",
+      "wins": {
+        "kaposvar": 11,
+        "oroszlany": 12
+      },
+      "source_url": "https://kosarstat.hu/teams/team/opponent/?team=136"
+    },
+    "kaposvar|szedeak": {
+      "teams": [
+        "kaposvar",
+        "szedeak"
+      ],
+      "games": 52,
+      "first": "1998-04-04",
+      "last": "2026-09-26",
+      "wins": {
+        "kaposvar": 29,
+        "szedeak": 23
+      },
+      "source_url": "https://kosarstat.hu/teams/team/opponent/?team=136"
+    },
+    "kaposvar|szolnok": {
+      "teams": [
+        "kaposvar",
+        "szolnok"
+      ],
+      "games": 90,
+      "first": "1984-02-27",
+      "last": "2026-09-29",
+      "wins": {
+        "kaposvar": 25,
+        "szolnok": 65
+      },
+      "source_url": "https://kosarstat.hu/teams/team/opponent/?team=136"
+    },
     "kecskemet|kormend": {
       "teams": [
         "kecskemet",
@@ -559,6 +643,48 @@
       "wins": {
         "kecskemet": 4,
         "nka": 7
+      },
+      "source_url": "https://kosarstat.hu/teams/team/opponent/?team=138"
+    },
+    "kecskemet|oroszlany": {
+      "teams": [
+        "kecskemet",
+        "oroszlany"
+      ],
+      "games": 44,
+      "first": "1978-02-06",
+      "last": "2026-11-14",
+      "wins": {
+        "kecskemet": 23,
+        "oroszlany": 21
+      },
+      "source_url": "https://kosarstat.hu/teams/team/opponent/?team=138"
+    },
+    "kecskemet|szedeak": {
+      "teams": [
+        "kecskemet",
+        "szedeak"
+      ],
+      "games": 45,
+      "first": "2003-02-01",
+      "last": "2026-10-20",
+      "wins": {
+        "kecskemet": 22,
+        "szedeak": 23
+      },
+      "source_url": "https://kosarstat.hu/teams/team/opponent/?team=138"
+    },
+    "kecskemet|szolnok": {
+      "teams": [
+        "kecskemet",
+        "szolnok"
+      ],
+      "games": 68,
+      "first": "1982-10-17",
+      "last": "2026-11-21",
+      "wins": {
+        "kecskemet": 21,
+        "szolnok": 47
       },
       "source_url": "https://kosarstat.hu/teams/team/opponent/?team=138"
     },
@@ -617,109 +743,16 @@
         "szolnok": 81
       },
       "source_url": "https://kosarstat.hu/teams/team/opponent/?team=140"
-    },
-    "nka|oroszlany": {
-      "teams": [
-        "nka",
-        "oroszlany"
-      ],
-      "games": 11,
-      "first": "2023-12-02",
-      "last": "2026-10-10",
-      "wins": {
-        "nka": 7,
-        "oroszlany": 4
-      },
-      "source_url": "https://kosarstat.hu/teams/team/opponent/?team=180"
-    },
-    "nka|szedeak": {
-      "teams": [
-        "nka",
-        "szedeak"
-      ],
-      "games": 11,
-      "first": "2023-11-23",
-      "last": "2026-11-14",
-      "wins": {
-        "nka": 5,
-        "szedeak": 6
-      },
-      "source_url": "https://kosarstat.hu/teams/team/opponent/?team=180"
-    },
-    "nka|szolnok": {
-      "teams": [
-        "nka",
-        "szolnok"
-      ],
-      "games": 10,
-      "first": "2023-12-16",
-      "last": "2026-10-03",
-      "wins": {
-        "nka": 2,
-        "szolnok": 8
-      },
-      "source_url": "https://kosarstat.hu/teams/team/opponent/?team=180"
-    },
-    "oroszlany|szedeak": {
-      "teams": [
-        "oroszlany",
-        "szedeak"
-      ],
-      "games": 24,
-      "first": "2019-12-12",
-      "last": "2026-11-11",
-      "wins": {
-        "oroszlany": 13,
-        "szedeak": 11
-      },
-      "source_url": "https://kosarstat.hu/teams/team/opponent/?team=155"
-    },
-    "oroszlany|szolnok": {
-      "teams": [
-        "oroszlany",
-        "szolnok"
-      ],
-      "games": 20,
-      "first": "1983-01-30",
-      "last": "2026-09-25",
-      "wins": {
-        "oroszlany": 9,
-        "szolnok": 11
-      },
-      "source_url": "https://kosarstat.hu/teams/team/opponent/?team=155"
-    },
-    "szedeak|szolnok": {
-      "teams": [
-        "szedeak",
-        "szolnok"
-      ],
-      "games": 33,
-      "first": "2001-10-10",
-      "last": "2026-11-07",
-      "wins": {
-        "szedeak": 4,
-        "szolnok": 29
-      },
-      "source_url": "https://kosarstat.hu/teams/team/opponent/?team=166"
     }
   },
   "conflicts": [
     "alba|kaposvar",
     "alba|kecskemet",
     "alba|sopron",
-    "alba|szolnok",
     "atomeromu|kecskemet",
     "honved|kecskemet",
-    "honved|szedeak",
     "kaposvar|kecskemet",
-    "kaposvar|oroszlany",
     "kaposvar|sopron",
-    "kaposvar|szedeak",
-    "kaposvar|szolnok",
-    "kecskemet|oroszlany",
-    "kecskemet|sopron",
-    "kecskemet|szedeak",
-    "kecskemet|szolnok",
-    "sopron|szedeak"
+    "kecskemet|sopron"
   ]
 }
