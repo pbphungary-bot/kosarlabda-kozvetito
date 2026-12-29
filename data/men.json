@@ -1004,16 +1004,6 @@
     },
     {
       "round": "15.",
-      "home": "Sopron KC",
-      "away": "Alba Fehérvár",
-      "result": "Előzetes",
-      "date": "2027. 01. 03.",
-      "time": "17:00",
-      "status": "scheduled",
-      "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134951"
-    },
-    {
-      "round": "15.",
       "home": "Atomerőmű SE",
       "away": "Egis Körmend",
       "result": "Előzetes",
@@ -1031,6 +1021,16 @@
       "time": "18:00",
       "status": "scheduled",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134949"
+    },
+    {
+      "round": "15.",
+      "home": "Sopron KC",
+      "away": "Alba Fehérvár",
+      "result": "Előzetes",
+      "date": "2027. 01. 03.",
+      "time": "18:00",
+      "status": "scheduled",
+      "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134951"
     },
     {
       "round": "16.",
@@ -1054,6 +1054,16 @@
     },
     {
       "round": "16.",
+      "home": "Délút-SZTE-Szedeák",
+      "away": "Falco-Vulcano Energia KC Szombathely",
+      "result": "Előzetes",
+      "date": "2027. 01. 09.",
+      "time": "17:00",
+      "status": "scheduled",
+      "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134953"
+    },
+    {
+      "round": "16.",
       "home": "DEAC",
       "away": "Kometa-KVGY Kaposvári KK",
       "result": "Előzetes",
@@ -1061,16 +1071,6 @@
       "time": "18:00",
       "status": "scheduled",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134961"
-    },
-    {
-      "round": "16.",
-      "home": "Délút-SZTE-Szedeák",
-      "away": "Falco-Vulcano Energia KC Szombathely",
-      "result": "Előzetes",
-      "date": "2027. 01. 09.",
-      "time": "18:00",
-      "status": "scheduled",
-      "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134953"
     },
     {
       "round": "16.",
@@ -1824,5 +1824,5 @@
     }
   ],
   "extra": [],
-  "updated_at": "2026-12-23T21:54:57.032162+00:00"
+  "updated_at": "2026-12-29T17:39:19.308054+00:00"
 }
