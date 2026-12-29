@@ -3760,16 +3760,16 @@
    "first": "90006",
    "shared": [
     {
-     "player": "193974",
-     "name": "ERDőS Dávid",
+     "player": "190005",
+     "name": "DUDáS Olivér",
      "games": [
       4,
       5
      ]
     },
     {
-     "player": "190005",
-     "name": "DUDáS Olivér",
+     "player": "193974",
+     "name": "ERDőS Dávid",
      "games": [
       4,
       5
@@ -3794,6 +3794,6 @@
    ]
   }
  },
- "updated_at": "2026-12-28T14:17:51+00:00",
- "checked": "2026-12-28T14:17:51+00:00"
+ "updated_at": "2026-12-29T01:05:44+00:00",
+ "checked": "2026-12-29T01:05:44+00:00"
 }
