@@ -5,7 +5,8 @@ watchers (same pattern as referee_alert.py). It is closed again once the logo ex
 
 Logo set (team id = the key, never the name):
   * graphics/logos/youth/<team id>.png  - the owner's logo file for that team, or
-  * data/youth_logos.json  "files": {"<team id>": "<repo path of an existing logo>"}  (e.g. ETO Basket = the senior team's logo), or
+  * data/youth_logos.json  "files" (hand-kept) or "mapped" (written by scripts/youth_logo_map.py from the club logos extracted from the owner's PSDs):
+    {"<team id>": "<repo path of an existing logo>"}  (e.g. ETO Basket = the senior team's logo), or
   * data/youth_logos.json  "covered": {"<team id>": "<name>"}  - teams the owner confirmed to have logos when this notice was built
     (2026-12-28: "nothing is missing now"); they never trigger a notice until removed from the list.
 Run from .github/workflows/youth.yml after the collector (needs node, the gh CLI and GH_TOKEN). --dry-run only prints."""
@@ -28,9 +29,10 @@ def logo_config(root=ROOT):
 def has_logo(team_id, cfg, root=ROOT):
     if (root / FOLDER / f'{team_id}.png').exists():
         return True
-    f = (cfg.get('files') or {}).get(str(team_id))
-    if f and (root / f).exists():
-        return True
+    for key in ('files', 'mapped'):
+        f = (cfg.get(key) or {}).get(str(team_id))
+        if f and (root / f).exists():
+            return True
     return str(team_id) in (cfg.get('covered') or {})
 
 

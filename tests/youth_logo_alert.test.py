@@ -60,11 +60,19 @@ class T(unittest.TestCase):
         for f in data['fixed']:
             self.assertTrue(f['team'].isdigit() and f['name'])
 
-    def test_seed_list_is_in_the_config(self):
+    def test_mapped_logo_counts(self):
+        (self.root / 'x.png').write_bytes(b'x')
+        self.assertTrue(m.has_logo('5', {'mapped': {'5': 'x.png'}}, self.root))
+        self.assertFalse(m.has_logo('5', {'mapped': {'5': 'gone.png'}}, self.root))
+
+    def test_config_is_consistent(self):
         cfg = m.logo_config()
-        self.assertTrue(cfg['covered'])  # the teams fixed on 2026-12-28 (owner: nothing is missing) never flood the mailbox on the first run
-        self.assertTrue(all(k.isdigit() for k in cfg['covered']) and all(k.isdigit() for k in cfg['files']))
-        self.assertTrue(all((ROOT / f).exists() for f in cfg['files'].values()))
+        for key in ('files', 'mapped'):
+            self.assertTrue(all(k.isdigit() for k in cfg[key]))
+            self.assertTrue(all((ROOT / f).exists() for f in cfg[key].values()), key)
+        self.assertTrue(all(k.isdigit() for k in cfg['covered']))
+        self.assertTrue(all((ROOT / c['file']).exists() for c in cfg['clubs'].values()))
+        self.assertFalse(set(cfg['covered']) & set(cfg['mapped']))  # a covered team that has a logo now is not "covered" any more
 
 
 if __name__ == '__main__':
