@@ -2145,16 +2145,6 @@
      "round": "14. forduló"
     },
     {
-     "home": "10855",
-     "away": "10830",
-     "date": "2027-01-03",
-     "time": null,
-     "homeScore": null,
-     "awayScore": null,
-     "game": null,
-     "round": "14. forduló"
-    },
-    {
      "home": "1690",
      "away": "27024",
      "date": "2027-01-03",
@@ -2207,6 +2197,16 @@
     {
      "home": "1690",
      "away": "27048",
+     "date": "2027-01-09",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "15. forduló"
+    },
+    {
+     "home": "10846",
+     "away": "10587",
      "date": "2027-01-09",
      "time": null,
      "homeScore": null,
@@ -3144,6 +3144,6 @@
   "venue": null,
   "note": "not yet known"
  },
- "updated_at": "2026-12-28T14:50:37+00:00",
- "checked": "2026-12-28T14:50:37+00:00"
+ "updated_at": "2026-12-29T13:30:55+00:00",
+ "checked": "2026-12-29T13:30:55+00:00"
 }
