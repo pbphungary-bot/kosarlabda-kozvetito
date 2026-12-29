@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-29T03:53:06.192563+00:00",
+  "checked_at": "2026-12-29T11:49:55.639894+00:00",
   "sources": [
     {
       "source": "BB1.hu",
@@ -14,7 +14,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 31,
-      "added": 0,
+      "added": 4,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -47,8 +47,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 48,
-      "added": 0,
-      "repaired": 48,
+      "added": 2,
+      "repaired": 46,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 30,
+      "added": 1,
+      "repaired": 29,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -168,22 +168,18 @@
     },
     {
       "source": "Klub: NKA Universitas Pécs (férfi)",
-      "status": "partial",
-      "reason": "partial_extraction_or_listing_failure",
+      "status": "ok",
+      "reason": "articles_available",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
       "candidates": 14,
       "attempted": 14,
       "already_saved": 0,
       "added": 0,
-      "repaired": 11,
-      "article_errors": 3,
-      "listing_errors": [
-        "article https://www.nkapecs.hu/tartalmak/Ugy-kell-ma-kuzdeni--mintha-nem-lenne-holnap/: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-        "article https://www.nkapecs.hu/tartalmak/Edzomeccsen-hosszabbitasban-gyoztunk-a-Szeged-ellen/: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-        "article https://www.nkapecs.hu/tartalmak/Minusz-tizennyolcrol-feljottunk-minusz-egyre-a-fiuk-megmutattak--hogy-nincs-itt-meg-veszve-semmi/: URLError: <urlopen error _ssl.c:1001: The handshake operation timed out>"
-      ],
-      "usable_articles": 11,
+      "repaired": 14,
+      "article_errors": 0,
+      "listing_errors": [],
+      "usable_articles": 14,
       "source_coverage": true
     },
     {
@@ -268,8 +264,8 @@
       "candidates": 16,
       "attempted": 16,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 14,
+      "added": 2,
+      "repaired": 13,
       "article_errors": 1,
       "listing_errors": [
         "article https://www.nkapecswomen.hu/tartalmak/kapcsolat/: ValueError: redirected to a non-article URL"
@@ -279,17 +275,19 @@
     },
     {
       "source": "Klub: BKG-PRIMA Szigetszentmiklós",
-      "status": "ok",
-      "reason": "articles_available",
-      "listing_pages_ok": 2,
-      "listing_pages_failed": 0,
+      "status": "partial",
+      "reason": "partial_extraction_or_listing_failure",
+      "listing_pages_ok": 1,
+      "listing_pages_failed": 1,
       "candidates": 21,
       "attempted": 21,
       "already_saved": 21,
       "added": 0,
       "repaired": 0,
       "article_errors": 0,
-      "listing_errors": [],
+      "listing_errors": [
+        "https://www.bkgakademia.hu/: TimeoutError: The read operation timed out"
+      ],
       "usable_articles": 21,
       "source_coverage": true
     },
@@ -472,6 +470,8 @@
         "wp-json:HTTPError",
         "sitemap:HTTPError",
         "sitemap:HTTPError",
+        "sitemap:TimeoutError",
+        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -556,11 +556,11 @@
       "reason": "articles_available",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
-      "candidates": 32,
+      "candidates": 33,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 30,
+      "added": 1,
+      "repaired": 29,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -568,6 +568,81 @@
     }
   ],
   "articles": [
+    {
+      "source": "WBasket.hu",
+      "title": "Dara Mabrey szerződtetésével erősített az NKA Universitas Pécs",
+      "summary": "Az NKA Universitas Pécs a hivatalos felületein jelentette be, hogy szerződtette Dara Mabrey-t.",
+      "url": "https://wbasket.hu/dara-mabrey-szerzodtetesevel-erositett-az-nka-universitas-pecs/",
+      "published_at": "2026.12.29. 10:54",
+      "summary_method": "article_body",
+      "teams": [
+        "women|NKA Universitas Pécs"
+      ],
+      "league": "women"
+    },
+    {
+      "source": "Nemzeti Sport",
+      "title": "Női kosár NB I: amerikai irányítót igazolt a címvédő Pécs",
+      "summary": "Női kosár NB I: amerikai irányítót igazolt a címvédő Pécs",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/noi-kosar-nb-i-amerikai-iranyitot-igazolt-a-cimvedo-pecs/",
+      "published_at": "2026-12-29T10:52:46+01:00",
+      "summary_method": "headline_fallback",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "Nemzeti Sport",
+      "title": "Hiába reménykedtünk az előrelépésben – férfi kosárlabda évértékelő",
+      "summary": "Hiába reménykedtünk az előrelépésben – férfi kosárlabda évértékelő",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/hiaba-remenykedtunk-az-elorelepesben-ferfi-kosarlabda-evertekelo/",
+      "published_at": "2026-12-29T07:51:01+01:00",
+      "summary_method": "headline_fallback",
+      "teams": [],
+      "league": "men"
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Nekünk nyolc – Hunbasket dokumentumfilm a vb-szereplésről",
+      "summary": "A magyar női kosárlabda-válogatott történelmi sikert ért el a szeptemberi, berlini világbajnokságon.",
+      "url": "https://wbasket.hu/nekunk-nyolc-hunbasket-dokumentumfilm-a-vb-szereplesrol/",
+      "published_at": "2026.12.29. 05:10",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Sitku-Varga Alízék közel voltak a bravúrhoz az Olasz Szuperkupán",
+      "summary": "Hétfőn rendezték Schióban az Olasz Szuperkupa négyes döntőjének elődöntőit.",
+      "url": "https://wbasket.hu/sitku-varga-alizek-kozel-voltak-a-bravurhoz-az-olasz-szuperkupan/",
+      "published_at": "2026.12.29. 05:05",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "A Galatasaray nyerte a Török Kupát 2026-ban",
+      "summary": "Hétfőn végül befejezték a Török Kupa 2026-os fináléját.",
+      "url": "https://wbasket.hu/a-galatasaray-nyerte-a-torok-kupat-2026-ban/",
+      "published_at": "2026.12.29. 04:58",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "Klub: NKA Universitas Pécs (női)",
+      "title": "Karácsonyi erősítés: Dara Mabrey Pécsett folytatja",
+      "summary": "A magyar bajnokságban is bizonyított amerikai–olasz irányító-dobóhátvéddel bővült keretünk: Dara Mabrey karácsony másnapján érkezett Pécsre, és bekapcsolódott…",
+      "url": "https://www.nkapecswomen.hu/tartalmak/Karacsonyi-erosites-Dara-Mabrey-Pecsett-folytatja/",
+      "published_at": "2026-12-28T22:00:00+01:00",
+      "summary_method": "source_description",
+      "publisher_club": "NKA Universitas Pécs (női)",
+      "league": "women",
+      "teams": [
+        "women|NKA Universitas Pécs"
+      ]
+    },
     {
       "source": "Nemzeti Sport",
       "title": "„Nekünk nyolc – a vb-sikersztori” – dokumentumfilm készült a női kosárlabda-válogatott meneteléséről",
@@ -21639,6 +21714,19 @@
       "teams": []
     },
     {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "Három érdekesség 2026 utolsó sárga-fekete bajnokijáról",
+      "summary": "Három érdekesség 2026 utolsó sárga-fekete bajnokijáról",
+      "url": "https://falcokc.com/harom-erdekesseg-2026-utolso-sarga-fekete-bajnokijarol/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
+      ]
+    },
+    {
       "source": "Klub: TFSE",
       "title": "Három szett a Kaposvár ellen, kedden kupameccs Győrben",
       "summary": "Férfi csapatunk hazai pályán, a Dr.",
@@ -22333,6 +22421,19 @@
       "league": "women",
       "teams": [
         "women|BKG-PRIMA Szigetszentmiklós"
+      ]
+    },
+    {
+      "source": "Klub: TFSE",
+      "title": "Futsal: Kiütéses sikerek a lányoknál, győzelemmel zárták a fiúk is 2026-ot",
+      "summary": "Éles kontrasztokkal, de végül mindkét felnőttcsapatunk esetében győzelemmel zárult a 2026-os esztendő a futsalpályákon.",
+      "url": "https://tfse.hu/futsal-kiuteses-sikerek-a-lanyoknal-gyozelemmel-zartak-a-fiuk-is-2026-ot/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "TFSE",
+      "league": "women",
+      "teams": [
+        "women|TFSE"
       ]
     },
     {
