@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-29T11:49:55.639894+00:00",
+  "checked_at": "2026-12-29T19:18:56.130213+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 0,
+      "added": 6,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -14,7 +14,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 31,
-      "added": 4,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -47,8 +47,8 @@
       "source": "Nemzeti Sport",
       "status": "ok",
       "candidates": 48,
-      "added": 2,
-      "repaired": 46,
+      "added": 0,
+      "repaired": 48,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -264,8 +264,8 @@
       "candidates": 16,
       "attempted": 16,
       "already_saved": 0,
-      "added": 2,
-      "repaired": 13,
+      "added": 1,
+      "repaired": 14,
       "article_errors": 1,
       "listing_errors": [
         "article https://www.nkapecswomen.hu/tartalmak/kapcsolat/: ValueError: redirected to a non-article URL"
@@ -275,19 +275,17 @@
     },
     {
       "source": "Klub: BKG-PRIMA Szigetszentmiklós",
-      "status": "partial",
-      "reason": "partial_extraction_or_listing_failure",
-      "listing_pages_ok": 1,
-      "listing_pages_failed": 1,
+      "status": "ok",
+      "reason": "articles_available",
+      "listing_pages_ok": 2,
+      "listing_pages_failed": 0,
       "candidates": 21,
       "attempted": 21,
-      "already_saved": 21,
-      "added": 0,
+      "already_saved": 20,
+      "added": 1,
       "repaired": 0,
       "article_errors": 0,
-      "listing_errors": [
-        "https://www.bkgakademia.hu/: TimeoutError: The read operation timed out"
-      ],
+      "listing_errors": [],
       "usable_articles": 21,
       "source_coverage": true
     },
@@ -369,8 +367,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 10,
+      "added": 1,
+      "repaired": 9,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -552,22 +550,119 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "ok",
-      "reason": "articles_available",
+      "status": "partial",
+      "reason": "partial_extraction_or_listing_failure",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
-      "candidates": 33,
+      "candidates": 31,
       "attempted": 30,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 29,
-      "article_errors": 0,
-      "listing_errors": [],
-      "usable_articles": 30,
+      "added": 3,
+      "repaired": 26,
+      "article_errors": 1,
+      "listing_errors": [
+        "article https://tfse.hu/gyoztes-evzarasert-utazunk-cegledre/: TimeoutError: The read operation timed out"
+      ],
+      "usable_articles": 29,
       "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "BB1.hu",
+      "title": "Heti program: Szerdán, szombaton és vasárnap is várnak ránk bajnokik",
+      "summary": "17:00 PHOENIX Fóti Tigrisek – Falco-Vulcano Energia KC Szombathely 18:00 OSE Lions – NHSZ-Szolnoki Olajbányász 18:00 NKA Universitas Pécs – Atomerőmű SE 18:30 DEAC – Sopron KC 19:30 Délút-SZTE-Szedeák – Kometa-KVGY Kaposvári KK",
+      "url": "https://bball1.hu/heti-program-szerdan-szombaton-es-vasarnap-is-varnak-rank-bajnokik/",
+      "published_at": "2026-12-29T19:31:26+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Atomerőmű SE",
+        "men|Falco KC",
+        "men|Kaposvár",
+        "men|Oroszlány",
+        "men|Sopron",
+        "men|Szedeák",
+        "men|Szolnok",
+        "men|Fót"
+      ],
+      "league": "men"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "OSE Lions – NHSZ-Szolnoki Olajbányász",
+      "summary": "Immár Kantonennel a fedélzeten utazik Oroszlányba az Olaj.",
+      "url": "https://bball1.hu/ose-lions-nhsz-szolnoki-olajbanyasz/",
+      "published_at": "2026-12-29T18:08:17+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Oroszlány",
+        "men|Szolnok"
+      ],
+      "league": "men"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "PHOENIX Fóti Tigrisek – Falco-Vulcano Energia KC Szombathely",
+      "summary": "Fót, PHOENIX Sportcsarnok Fót, szerda 17:00.",
+      "url": "https://bball1.hu/phoenix-foti-tigrisek-falco-vulcano-energia-kc-szombathely/",
+      "published_at": "2026-12-29T17:24:21+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Falco KC",
+        "men|Fót"
+      ],
+      "league": "men"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "DEAC – Sopron KC",
+      "summary": "Debrecen, Oláh Gábor utcai Sportcsarnok, szerda 18:30.",
+      "url": "https://bball1.hu/deac-sopron-kc-14/",
+      "published_at": "2026-12-29T16:46:36+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Sopron"
+      ],
+      "league": "men"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Délút-SZTE-Szedeák – Kometa-KVGY Kaposvári KK",
+      "summary": "Szeged, Városi Sportcsarnok, szerda 19:30.",
+      "url": "https://bball1.hu/delut-szte-szedeak-kometa-kvgy-kaposvari-kk/",
+      "published_at": "2026-12-29T16:15:06+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Kaposvár",
+        "men|Szedeák"
+      ],
+      "league": "men"
+    },
+    {
+      "source": "Klub: Délút-SZTE-Szedeák",
+      "title": "Hazai pályán búcsúzunk az évtől",
+      "summary": "Szerdán 19.30-tól a Kaposvár lesz az ellenfelünk az újszegedi sportcsarnokban.",
+      "url": "https://szedeak.com/hazai-palyan-bucsuzunk-az-evtol/",
+      "published_at": "2026-12-29T15:06:26+00:00",
+      "summary_method": "source_description",
+      "publisher_club": "Délút-SZTE-Szedeák",
+      "league": "men",
+      "teams": [
+        "men|Szedeák"
+      ]
+    },
+    {
+      "source": "BB1.hu",
+      "title": "NKA Universitas Pécs – Atomerőmű SE",
+      "summary": "Pécs, Nemzeti Kosárlabda Akadémia Fűzy Ákos Centerpálya, szerda 18:00.",
+      "url": "https://bball1.hu/nka-universitas-pecs-atomeromu-se-4/",
+      "published_at": "2026-12-29T14:38:00+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Atomerőmű SE"
+      ],
+      "league": "men"
+    },
     {
       "source": "WBasket.hu",
       "title": "Dara Mabrey szerződtetésével erősített az NKA Universitas Pécs",
@@ -629,6 +724,19 @@
       "summary_method": "article_body",
       "teams": [],
       "league": "women"
+    },
+    {
+      "source": "Klub: BKG-PRIMA Szigetszentmiklós",
+      "title": "Hazai pályán, a TFSE ellen kezdjük az új évet",
+      "summary": "Az ünnepi szünet után hazai közönségünk előtt folytatódik a bajnokság.",
+      "url": "https://bkgakademia.hu/2026/12/29/hazai-palyan-a-tfse-ellen-kezdjuk-az-uj-evet/",
+      "published_at": "2026.12.29.",
+      "summary_method": "article_body",
+      "publisher_club": "BKG-PRIMA Szigetszentmiklós",
+      "league": "women",
+      "teams": [
+        "women|BKG-PRIMA Szigetszentmiklós"
+      ]
     },
     {
       "source": "Klub: NKA Universitas Pécs (női)",
@@ -18999,6 +19107,19 @@
       ]
     },
     {
+      "source": "Klub: TFSE",
+      "title": "Zsinórban tizenegy győzelemmel zárta az évet U21-es férficsapatunk",
+      "summary": "Az alapszakasz felénél csak a veretlen Százhalombatta előzi meg U21-es férfi kosárlabdacsapatunkat az NB I.",
+      "url": "https://tfse.hu/zsinorban-tizenegy-gyozelemmel-zarta-az-evet-u21-es-ferficsapatunk/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "TFSE",
+      "league": "women",
+      "teams": [
+        "women|TFSE"
+      ]
+    },
+    {
       "source": "Klub: NKA Universitas Pécs (női)",
       "title": "Zeljko Djokic: „Nem kell temetni minket”",
       "summary": "Harcos játékot és a héten elvégzett munka eredményét szeretné látni csapatától Zeljko Djokic a BKG-PRIMA Szigetszentmiklós ellen.",
@@ -20474,6 +20595,19 @@
     },
     {
       "source": "Klub: Falco KC Szombathely",
+      "title": "NEM AKÁRMILYEN BAJNOKOK LIGÁJA SZEZON PERL ZOLTÁNTÓL! – REKORDOK, MÉRFÖLDKÖVEK SORA…",
+      "summary": "NEM AKÁRMILYEN BAJNOKOK LIGÁJA SZEZON PERL ZOLTÁNTÓL! – REKORDOK, MÉRFÖLDKÖVEK SORA…",
+      "url": "https://falcokc.com/nem-akarmilyen-bajnokok-ligaja-szezon-perl-zoltantol-rekordok-merfoldkovek-sora/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
       "title": "NEHÉZ MECCS VÁR RÁNK!",
       "summary": "NEHÉZ MECCS VÁR RÁNK!",
       "url": "https://falcokc.com/nehez-meccs-var-rank/",
@@ -21680,6 +21814,19 @@
     },
     {
       "source": "Klub: TFSE",
+      "title": "Hétgólos fordítás, kupatovábbjutás és helytállás a másodosztályban – így telt női kézilabdázóink ősze",
+      "summary": "Eseménydús és kihívásokkal teli fél éven van túl női kézilabdacsapatunk, amely újoncként a kilencedik helyen zárta a 2026/27-es NB I/B-s bajnokság őszi szakaszát.",
+      "url": "https://tfse.hu/hetgolos-forditas-kupatovabbjutas-es-helytallas-a-masodosztalyban-igy-telt-noi-kezilabdazoink-osze/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "TFSE",
+      "league": "women",
+      "teams": [
+        "women|TFSE"
+      ]
+    },
+    {
+      "source": "Klub: TFSE",
       "title": "Hétből hét győzelemmel rajtoltak a TFSE egyetemi kosárcsapatai a MEFOB-on",
       "summary": "A 2026/27-es egyetemi kosárlabda-bajnokság (MEFOB) első hónapjában mindkét csapatunk megnyerte valamennyi mérkőzését.",
       "url": "https://tfse.hu/hetbol-het-gyozelemmel-rajtoltak-a-tfse-egyetemi-kosarcsapatai-a-mefob-on/",
@@ -22097,6 +22244,19 @@
       "title": "Győztes évzárásért utazunk Ceglédre",
       "summary": "A VBW CEKK Cegléd otthonában zárja a 2026-os esztendőt női kosárlabdacsapatunk.",
       "url": "https://tfse.hu/gyoztes-evzarasert-utazunk-cegledre/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "TFSE",
+      "league": "women",
+      "teams": [
+        "women|TFSE"
+      ]
+    },
+    {
+      "source": "Klub: TFSE",
+      "title": "Győztes évkezdésért utazunk Szigetszentmiklósra",
+      "summary": "A BKG-PRIMA Szigetszentmiklós vendégeként játssza 2027 első bajnoki mérkőzését a TFSE női kosárlabdacsapata.",
+      "url": "https://tfse.hu/gyoztes-evkezdesert-utazunk-szigetszentmiklosra/",
       "published_at": null,
       "summary_method": "source_description",
       "publisher_club": "TFSE",
