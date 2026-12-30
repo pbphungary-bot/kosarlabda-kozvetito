@@ -248,20 +248,20 @@ function referees(id, league, psd, g) {
 // One PSD ("Nex Match graph") for both leagues: title, home logo, kick-off time, away logo in the top-left corner.
 // The PSD's hidden layers: the gold frame ("TOP keret", offered as a switch) and the phase line "Az 5-8. helyért"
 // (not offered: in the PSD it overlaps the title and the logos).
-function nextmatch(id, league) {
+function nextmatch(id, league, youth = false) {
   const txt = { type: 'text', adjust: true, group: 'Mérkőzés', color: '#ffffff', outline: ol(5, '#000000'), align: 'left', tracking: 10 };
   // owner 2026-12-10: an optional court + outline panel behind everything (same look as the other panels), a plain tick – off by default, so the see-through version stays and both can be mixed with the gold frame below
   const els = [
-    { ...panelFrame(league, 20, 22, 426, 252), label: 'Háttér (pálya + szegély)', group: 'Megjelenés', visible: false },
+    { ...panelFrame(league, 20, 22, 426, youth ? 300 : 252), label: 'Háttér (pálya + szegély)', group: 'Megjelenés', visible: false },
     { id: 'frame', type: 'image', label: 'Keret (a PSD rejtett „TOP keret” rétege)', group: 'Megjelenés', box: [960, 540, 1920, 1080], fit: 'contain', visible: false, fixedSrc: 'nextmatch/frame' },
     { id: 'title', label: 'Cím', ...txt, x: 90, y: 93.7, size: 83.333, maxWidth: 320 },
     { id: 'home.logo', type: 'image', label: 'Hazai logó', group: 'Hazai', box: [106.5, 165, 100, 100], fit: 'contain', logoOutline: true },
     { id: 'time', label: 'Kezdés időpontja', ...txt, x: 171, y: 186.7, font: 'italic', size: 58.333, maxWidth: 106 },
     { id: 'away.logo', type: 'image', label: 'Vendég logó', group: 'Vendég', box: [330, 165, 100, 100], fit: 'contain', logoOutline: true },
-    trioEl(league, 233, 236, 0.8, true),
+    ...(youth ? [{ id: 'phase', label: 'A mérkőzés fázisa (Negyeddöntő, Elődöntő …)', ...txt, x: 233, y: 277, size: 50, maxWidth: 400, align: 'center', font: 'italic', color: '#f4c542' }] : [trioEl(league, 233, 236, 0.8, true)]), // youth: the phase of the tournament under the crests, no Tippmix strip (owner 2026-12-27)
   ];
   return base(id, league, 'nextmatch', 'Nex Match graph.psd', 'Következik', {
-    elements: els, background: null, reference: 'templates/nextmatch/reference.png', thumb: 'templates/nextmatch/thumb.jpg',
+    elements: els, background: null, reference: 'templates/nextmatch/reference.png', thumb: 'templates/nextmatch/thumb.jpg', ...(youth ? { youth: true } : {}),
     sample: {
       title: { text: 'Következik' }, time: { text: '12.30' },
       'home.logo': { src: 'women/vasasakademia' }, 'away.logo': { src: 'men/szedeak' }, // the PSD's own sample (Vasas – Szedeák)
@@ -1382,6 +1382,8 @@ const TEMPLATE_LIST = [
   extraTpl('extra-women', 'women'),
   nextmatch('nextmatch-men', 'men'),
   nextmatch('nextmatch-women', 'women'),
+  nextmatch('nextmatchyouth-men', 'men', true),
+  nextmatch('nextmatchyouth-women', 'women', true),
   referees('referees-men', 'men', 'Sporik ffi alap.psd', {
     fontNote: 'A PSD Satoshi betűtípust használ; a stúdió kérésre League Gothic-kal rendereli (a női változat tipográfiájával).',
     sample: { ref1: { text: 'Goda László' }, ref2: { text: 'Major Ádám' }, ref3: { text: 'Söjtöry Tamás Ferenc' }, controller: { text: 'Forrai Sámuel' } },
@@ -1403,6 +1405,15 @@ function cupIntro(league, src) {
 }
 
 /** The order of the graphics in the studio's template list (owner 2026-11-27), the same for men and women; a type not listed here would come last. */
+/** The youth Intro (owner 2026-12-30): the cup Intro's layout (competition title on two lines, round line) with the competition's name; the panel border colour is set by the studio (youth entry). */
+function youthIntro(league, src) {
+  const t = { ...src, id: `youthintro-${league}`, youth: true, label: 'Intro', thumb: `templates/cupintro-${league}/thumb.jpg`, background: `templates/cupintro-${league}/statics.png`, elements: src.elements.map(e => ({ ...e })) };
+  const title = (n, y) => ({ id: `title${n}`, type: 'text', adjust: true, label: `Verseny neve – ${n}. sor`, group: 'Verseny', x: 960.7, y, size: 58, tracking: 25, color: '#ffffff', outline: ol(4, '#000000', 1), align: 'center', maxWidth: 1000, minScale: 0.5, hscale: 1 });
+  t.elements.splice(1, 0, title(1, 64), title(2, 124));
+  return t;
+}
+for (const lg of ['men', 'women']) TEMPLATE_LIST.push(youthIntro(lg, TEMPLATE_LIST.find(x => x.id === `intro-${lg}`)));
+
 export const TEMPLATE_ORDER = ['intro', 'nextmatch', 'referees', 'roster', 'rostergrid', 'comparison', 'teamstats', 'results', 'resultrows', 'schedule', 'form', 'formpair', 'nextfive', 'h2h', 'tiebreak', 'cupdraw', 'cupwin', 'cupqual', 'playercompare', 'playerspecial', 'coach', 'extra', 'livestat', 'liveteam', 'liveleaders'];
 const orderOf = t => { const i = TEMPLATE_ORDER.indexOf(t.type); return i < 0 ? TEMPLATE_ORDER.length : i; };
 for (const lg of ['men', 'women']) TEMPLATE_LIST.push(cupIntro(lg, TEMPLATE_LIST.find(x => x.id === `intro-${lg}`)));

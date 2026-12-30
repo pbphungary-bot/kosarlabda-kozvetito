@@ -144,7 +144,7 @@ test('Magyar Kupa Intro (cupintro): the competition title, the round line from t
     assert.ok(c.cup && c.type === 'intro'); assert.ok(['title1', 'title2', 'round', 'venue', 'home.name', 'panel'].every(id => c.elements.some(e => e.id === id)));
     assert.ok(!n.cup && !n.elements.some(e => e.id === 'title1'), 'the locked NB I/A Intro has no cup title'); assert.equal(n.elements.length + 2, c.elements.length);
   }
-  assert.equal(TEMPLATES.filter(t => t.type === 'intro').length, 4);
+  assert.equal(TEMPLATES.filter(t => t.type === 'intro' && !t.youth).length, 4); // the youth Intro (youthintro-*) is a third kind, tested in youth.test.mjs
   const base = { custom: true, cup: true, halfRound: 11, homeId: 'sopronbasket', awayId: 'eltebeacujbuda', home: 'Sopron Basket', away: 'ELTE BEAC Újbuda', competition: 'Magyar Kupa – Negyeddöntő', round: 'Negyeddöntő', homeSeed: 1, awaySeed: 8 };
   let v = bindIntro(store, 'women', { ...base, date: '2027-01-17', time: '18:00', venue: 'Sopron Aréna' });
   assert.equal(v.round.text, 'Magyar Kupa - Negyeddöntő - 2027.01.17. - 18.00'); assert.equal(v.venue.text, 'Sopron Aréna');

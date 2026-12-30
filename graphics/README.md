@@ -466,10 +466,10 @@ A Közvetítőhub megosztott jegyzeteit tároló ingyenes Supabase-projektet a S
 
 A 7 utánpótlás-bajnokság **A döntőjének** (nyolcas döntő) grafikái készülnek majd: U21 fiú (Morgen Ferdinánd Emlékbajnokság), U19 fiú, U18 leány, U16 fiú, U16 leány, U14 fiú, U14 leány. Mindegyik ugyanazt a keretet kapja, mint az NB I/A grafikák, csak a keret körvonalának színe más (versenyenként állítható hexa kóddal); a logósor: a verseny saját logója (kártyája) · Play By Play (Tippmix **nincs**). Betűtípus: League Gothic. Egy „ki lenne most benne a döntőben" nézet is lesz (biztos / még nyitott helyek, döntetlennél az NB I A szabálya: az érintett csapatok egymás elleni mini táblája). Részletek: `docs/youth.md`; ami még hiányzik: `docs/open-items.md`.
 
-## Utánpótlás grafikák (külön oldal, 2026-12-30) – ÁTNÉZÉSRE VÁR
-Nyisd meg: `graphics/youth/index.html`. Ez **külön oldal** (nem a stúdió része), a stúdiót nem érinti.
-1. **Verseny** (a fiú és a lány külön verseny; semmi nincs összekeverve), majd **a döntő egy mérkőzése** – vagy, ha a Döntő még nincs kiírva, két csapat kézzel.
-2. **Intro**: cím, forduló / nap, helyszín, két csapat logóval és névvel, alattuk az **egész szezon mérlege** (pl. „Mérleg: 17 gy – 6 v") és hogy **melyik csoportból, hányadikként** jutott be (pl. „Piros csoport 2. hely").
-3. **Következik**: a mérkőzés **fázisa** (Negyeddöntő, Az 5–8. helyért, Elődöntő, A 7. helyért, Az 5. helyért, A 3. helyért, Döntő; az U14-nél a csoportkör is), az időpont és a két logó. A fázis neve a döntő mérkőzéseinek sorrendjéből jön, mert az oldal nem írja ki.
-4. A szegély színe a verseny hivatalos színe (átírható). Kézzel felülírható a forduló sor, a helyszín és az időpont. **PNG letöltése**: átlátszó 1920×1080.
-Ami hiányzik az adatból (logó, időpont, helyszín), azt az oldal a kép alatt jelzi, nem találja ki. Még nincs: a partner-sáv, a többi grafika, az All Star / MVP – lásd `docs/open-items.md`.
+## Utánpótlás grafikák – ugyanaz a stúdió, utánpótlás csapatokkal (2026-12-30) – ÁTNÉZÉSRE VÁR
+Nyisd meg: `graphics/youth/` (átirányít a `graphics/index.html?youth=1` címre). Ez **ugyanaz a stúdió**, mint az NB I/A: ugyanazok a grafikák, beállítások, elrendezés-szerkesztő, mentett elrendezések, ZIP-csomag – csak a felső sávban a **verseny** választható (U21 fiú, U19 fiú, U18 leány, U16 fiú, U16 leány, U14 fiú, U14 leány; fiú és lány külön verseny, semmi nincs összekeverve). Saját mentett beállításai vannak (nem keveredik az NB I/A-val).
+- **Intro**: a verseny két soros címe, forduló (Negyeddöntő … Döntő), nap, helyszín; a csapatok alatt **honnan jutottak be és hányadikként** + az **egész szezon mérlege**, pl. „(Piros csoport 2. hely - 17-6)".
+- **Következik**: a mérkőzés **fázisa** (Negyeddöntő, Az 5–8. helyért, Elődöntő, A 7. helyért, Az 5. helyért, A 3. helyért, Döntő) a logók alatt. A fázis neve a döntő mérkőzéseinek sorrendjéből jön.
+- **Egymás ellen**: csak az adott szezon meccsei. **Forma, Minitabella, Menetrend, Eredmények** működik az utánpótlás adatokkal.
+- A panel szegélye a verseny hivatalos színe. Nincs Tippmix-sáv az utánpótlás grafikákon.
+- **Még nincs adat** (a stúdió jelzi, semmi nincs kitalálva): csapat- és játékosstatisztika, keretek, játékvezetők, edző. Ezek gyűjtői következnek. Lásd `docs/open-items.md`.

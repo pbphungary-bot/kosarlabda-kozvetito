@@ -270,7 +270,8 @@ export function bindIntro(store, lg, m, venues = {}) {
   // the phase and round line: regular season "Alapszakasz - 13. forduló"; playoff "Rájátszás - Negyeddöntő"; play-out "Play-out - Playout 3."; Hunbasket cup "Magyar Kupa - 2. forduló" (owner 2026-12-20)
   const phase = { playoff: 'Rájátszás', playout: 'Play-out', cup: 'Magyar Kupa' }[m.phase], rnd = m.phase === 'cup' && /^\d+\.?$/.test(m.round || '') ? `${parseInt(m.round, 10)}. forduló` : (m.round || null);
   // a pairing of the Magyar Kupa tab (m.cup): the round's name, the day / time of the draw file, or the round's window until the day is entered – never invented, a missing part is left out
-  const parts = m.cup ? ['Magyar Kupa', m.round || null, m.date ? fmtDate(m.date) : (m.dateText || null), time]
+  const parts = m.youth ? [m.round || null, m.date ? fmtDate(m.date) : null, time] // youth (owner 2026-12-30): the phase of the tournament (Negyeddöntő … Döntő), day, time
+    : m.cup ? ['Magyar Kupa', m.round || null, m.date ? fmtDate(m.date) : (m.dateText || null), time]
     : [phase || 'Alapszakasz', phase ? rnd : (m.roundNo ? `${m.roundNo}. forduló` : null), fmtDate(m.date), time];
   const venueKey = `${lg}/${m.homeId}`;
   const dataVenue = m.venue || store.matchStaff(lg, m)?.venue || null; // arena of this very game (neutral courts, moved games)
@@ -281,12 +282,13 @@ export function bindIntro(store, lg, m, venues = {}) {
       return sd != null ? `(${sd}. hely${rec ? ` - ${rec.w}-${rec.l}` : ''})` : null;
     }
     const s = store.standing(lg, id);
+    if (m.youth) return s ? `(${s.group ? s.group + ' ' : ''}${s.rank != null ? s.rank + '. hely - ' : ''}${s.wins}-${s.losses})` : null; // youth (owner 2026-12-29): the group and place it qualified from + the WHOLE season's record
     return s ? `(${s.rank}. hely - ${s.wins}-${s.losses})` : null;
   };
   const cupTitle = CUP_TITLES[lg] || ['', ''];
   return {
-    title1: field(cupTitle[0], 'A verseny hivatalos neve (MKOSZ)'), title2: field(cupTitle[1], 'A verseny hivatalos neve (MKOSZ)'),
-    round: field(m.cup ? parts.filter(Boolean).join(' - ') : parts.includes(null) ? null : parts.join(' - '), m.cup ? 'Magyar Kupa sorsolás (kézzel vezetett fájl)' : 'Hunbasket menetrend', { note: 'A szakasz és a forduló a Hunbasket oldalából jön (alapszakasz / rájátszás / play-out / Magyar Kupa); szükség esetén írd át.' }),
+    title1: field(m.youth?.t1 ?? cupTitle[0], 'A verseny hivatalos neve (MKOSZ)'), title2: field(m.youth?.t2 ?? cupTitle[1], 'A verseny hivatalos neve (MKOSZ)'),
+    round: field(m.cup || m.youth ? parts.filter(Boolean).join(' - ') : parts.includes(null) ? null : parts.join(' - '), m.cup ? 'Magyar Kupa sorsolás (kézzel vezetett fájl)' : 'Hunbasket menetrend', { note: 'A szakasz és a forduló a Hunbasket oldalából jön (alapszakasz / rájátszás / play-out / Magyar Kupa); szükség esetén írd át.' }),
     venue: field(venue, dataVenue ? 'Hunbasket teljes menetrend (helyszín)' : venue ? (venues[venueKey] ? 'Mentett helyszín' : 'Helyszín a PSD-ből') : 'Nincs helyszín-adat',
       dataVenue ? {} : { note: 'Ehhez a meccshez nincs helyszín az adatokban. A beírt helyszínt a stúdió a hazai csapathoz menti.' }),
     'home.name': field(h.intro, 'Csapatnév'),
@@ -295,6 +297,7 @@ export function bindIntro(store, lg, m, venues = {}) {
     'away.logo': logo(lg, m.awayId),
     'home.rank': field(rank(m.homeId), 'Hunbasket tabella'),
     'away.rank': field(rank(m.awayId), 'Hunbasket tabella'),
+    ...(m.youth ? { strip: { ...trio(lg), visible: false } } : {}), // no Tippmix / Hunbasket strip on any youth graphic (owner 2026-12-27); the competition badge comes later
   };
 }
 
@@ -304,6 +307,7 @@ export function bindNextMatch(store, lg, m) {
   return {
     title: { text: 'Következik', source: 'Fix felirat a PSD-ből' },
     time: field(time, 'Hunbasket menetrend', { note: 'A kezdési időpont nincs az adatokban – kézzel add meg.' }),
+    phase: field(m.youth ? m.round || null : null, 'A döntő rendje (a mérkőzések sorrendje)'),
     'home.logo': logo(lg, m.homeId),
     'away.logo': logo(lg, m.awayId),
     frame: { src: 'nextmatch/frame', source: 'A PSD rejtett „TOP keret” rétege (alapból ki van kapcsolva)' },

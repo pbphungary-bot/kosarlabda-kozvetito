@@ -88,7 +88,8 @@ export class Store {
           idx: i, round: m.round, roundNo: parseInt(m.round, 10) || null,
           home: m.home, away: m.away,
           homeId: this.#resolve(lg, m.home, 'fixtures'), awayId: this.#resolve(lg, m.away, 'fixtures'),
-          date, time: m.time || null, status: m.status, score, url: m.url,
+          date, time: m.time || null, status: m.status, score, url: m.url, youth: m.youth || undefined, venue: m.venue || undefined, // youth: titles of the competition (graphics/js/youth-adapter.js)
+         
           // past date but no final result in the data: never shown as a result
           resultMissing: m.status !== 'finished' && !!date && date < today,
           finishedWithoutScore: m.status === 'finished' && !score,
