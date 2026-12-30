@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utánpótlás grafikák</title>
+<link rel="stylesheet" href="../css/studio.css">
+<style>
+  body { max-width: 1500px; margin: 0 auto; padding: 18px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .layout { display: grid; grid-template-columns: 400px 1fr; gap: 16px; align-items: start; }
+  .box { background: var(--panel, #1b2129); border-radius: 8px; padding: 12px 14px; margin: 0 0 12px; }
+  .box h2 { font-size: 15px; margin: 0 0 8px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  .row label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; flex: 1; min-width: 120px; }
+  select, input[type=text] { width: 100%; }
+  .hint { font-size: 11px; line-height: 1.35; color: var(--muted, #8a93a0); }
+  .tabs button.on { outline: 2px solid #4da3ff; }
+  #stage { width: 100%; max-width: 960px; aspect-ratio: 16 / 9; position: relative; overflow: hidden; border-radius: 6px; background: repeating-conic-gradient(#8a8f96 0% 25%, #6c7178 0% 50%) 0 0 / 24px 24px; }
+  #stage[data-bg=green] { background: #00b140; } #stage[data-bg=magenta] { background: #ff00ff; }
+  #c { width: 100%; height: 100%; display: block; }
+  .warn { color: #ffb4a8; min-height: 1.2em; font-size: 12px; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; margin-right: 4px; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>Utánpótlás grafikák</h1>
+<p class="hint">Egy verseny kiválasztása (fiú és lány külön verseny), a döntő egy mérkőzése, és a grafika. Átlátszó 1920×1080 PNG. Semmi nincs kitalálva: ami hiányzik az adatból, jelezve van.</p>
+<div class="layout">
+  <div>
+    <div class="box"><h2>Verseny és mérkőzés</h2>
+      <div class="row"><label>Verseny<select id="comp"></select></label></div>
+      <div class="row"><label>A döntő mérkőzése<select id="game"></select></label></div>
+      <div class="row"><label>Hazai<select id="home"></select></label><label>Vendég<select id="away"></select></label></div>
+      <div class="hint" id="dataInfo"></div>
+    </div>
+    <div class="box"><h2>Grafika</h2>
+      <div class="row tabs" id="tabs"><button type="button" data-t="intro">Intro</button><button type="button" data-t="next">Következik</button></div>
+      <div class="row"><label>Szegély színe<input type="color" id="color"></label><button type="button" id="colorReset" class="ghost">Hivatalos szín</button></div>
+    </div>
+    <div class="box"><h2>Kézi felülírás</h2>
+      <div class="row"><label>Forduló / fázis sor<input type="text" id="oRound" placeholder="alapból az adatból"></label></div>
+      <div class="row"><label>Helyszín<input type="text" id="oVenue" placeholder="alapból az adatból"></label></div>
+      <div class="row"><label>Időpont<input type="text" id="oTime" placeholder="pl. 16.30"></label></div>
+      <div class="hint">Üresen hagyva az adat marad. Ami hiányzik, a képen üres, itt piros jelzést kapsz.</div>
+    </div>
+  </div>
+  <div>
+    <div class="row"><button type="button" id="dl">PNG letöltése</button>
+      <select id="bg"><option value="">Átlátszó</option><option value="green">Zöld háttér</option><option value="magenta">Magenta háttér</option></select></div>
+    <div id="stage"><canvas id="c"></canvas></div>
+    <div class="warn" id="warn"></div>
+  </div>
+</div>
+<script type="module" src="js/youth-app.js"></script>
+</body>
+</html>
