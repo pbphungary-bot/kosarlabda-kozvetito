@@ -476,3 +476,4 @@ Nyisd meg: `graphics/youth/` (átirányít a `graphics/index.html?youth=1` címr
 - **Játékvezetők**: a Döntő oldalon kiírt három játékvezető (az ellenőr kézzel írható); csak akkor van, ha az MKOSZ már kiírta a döntő meccseit.
 - Az utánpótlás grafikákon **nincs Tippmix-sáv** (a PSD-be sütött sáv is el van takarva).
 - Még nincs: az U21 statisztikái, a verseny-embléma sáv, minden más: `docs/open-items.md`.
+- **Szezon eredményei** (új, 2026-12-30): a csapat egész szezonja egy képen – logó, név, honnan jutott be, az **egész szezon mérlege**, a **döntő mezőnye elleni mérleg** (amíg nincs meg mind a nyolc csapat: „MÉG NEM ISMERT"), alatta szakaszonként egy oszlop az összes meccsel (ellenfél logója + eredmény, zöld = győzelem, piros = vereség, @ = idegenben). **KÉSZ (LOCKED, 2026-12-30: „Looks right")**.

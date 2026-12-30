@@ -111,3 +111,40 @@ test('only the teams qualified for sure are flagged as pickable; the other teams
   assert.deepEqual(flagged.sort(), [...q].sort());
   assert.ok(Object.keys(b.clubs).length > 8, 'opponents are still there (their names resolve in the games)');
 });
+
+import { existsSync } from 'node:fs';
+test('a youth club with the SAME crest as a senior NB I/A club uses the senior (transparent, outlined) file', () => {
+  const L = JSON.parse(readFileSync(new URL('../data/youth_logos.json', import.meta.url)));
+  for (const k of ['beac', 'dvtk', 'honved', 'kormend', 'szedeak', 'szekszard', 'vasas_boys']) {
+    assert.match(L.clubs[k].file, /^graphics\/logos\/(men|women)\/[\w-]+\.png$/, k);
+    assert.ok(existsSync(new URL('../' + L.clubs[k].file, import.meta.url)), k);
+    assert.ok(Object.values(L.mapped).includes(L.clubs[k].file), `${k} is used by at least one team id`);
+  }
+  assert.match(L.clubs.nkapecs.file, /youth\/clubs/, 'a different crest design stays the youth file');
+});
+
+import { bindSeasonResults, seasonGames } from '../graphics/js/binders.js';
+import { seasonLayout } from '../graphics/js/templates.js';
+test('season graphic: whole-season record, the record against the other final-eight teams, every game by phase', () => {
+  const b = buildYouth(doc, comp);
+  installClubs('women', b.clubs); installClubs('men', {});
+  try {
+    const store = new Store({ women: { fixtures: b.files.fixtures, standings: b.files.standings, referees: b.files.referees }, men: {}, errors: [] }, new Date('2026-12-30T10:00:00Z'));
+    const id = clubId('women', 'Csata DSE/A'), tid = id.replace(/^y/, ''), rec = seasonRecord(doc, tid);
+    const phases = seasonGames(store, 'women', id), n = phases.reduce((a, p) => a + p.games.length, 0);
+    assert.equal(n, rec.played, 'every played game of the season, once');
+    assert.deepEqual(phases.map(p => p.name).slice(-1), ['Döntő'], 'the final tournament is the last column');
+    const { values } = bindSeasonResults(store, 'women', id);
+    assert.equal(values['rec.val'].text, `${rec.wins}–${rec.losses}`);
+    assert.match(values['fe.val'].text, /^\d+–\d+$/, 'eight teams are known → the record against them');
+    assert.equal(values.qual.text, 'Piros csoport 1. hely');
+    const first = values['p0.r0.score'];
+    assert.ok(first.color === '#1fbf1b' || first.color === '#ef4036');
+    const L = seasonLayout(phases);
+    assert.ok(L.n === phases.length && L.rows === Math.max(...phases.map(p => p.games.length)) && L.rowH >= 30);
+    // before the eight are known the field is not invented
+    const store2 = new Store({ women: { fixtures: { ...b.files.fixtures, matches: b.files.fixtures.matches }, standings: b.files.standings, referees: b.files.referees }, men: {}, errors: [] });
+    for (const c of Object.values(CLUBS.women)) c.finalist = false;
+    assert.equal(bindSeasonResults(store2, 'women', id).values['fe.val'].text, 'MÉG NEM ISMERT');
+  } finally { restore(); }
+});
