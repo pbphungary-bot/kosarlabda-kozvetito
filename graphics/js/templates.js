@@ -550,7 +550,7 @@ export function seasonLayout(phases) {
 function seasonTpl(id, league, layout = { n: 4, rows: 10, rowH: 60 }) {
   const { n, rows, rowH } = layout, X = 60, Y = 40, PW = 1800, head = 240, colHead = 64, pad = 30, PH = pad + head + colHead + rows * rowH + pad;
   const op = 0.9882, colW = (PW - 2 * pad) / n, txt = (size, extra) => ({ type: 'text', size, tracking: 20, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
-  const els = [panelFrame(league, X, Y, PW, PH)];
+  const els = [panelFrame(league, X, Y, PW, PH), trioEl(league, X + PW / 2, Y + PH + TRIO_GAP, 1, true)];
   els.push(
     { id: 'logo', type: 'image', label: 'Csapat logója', group: 'Csapat', box: [X + pad + 100, Y + pad + 110, 190, 190], fit: 'contain', opacity: op, logoOutline: true },
     txt(110, { id: 'name', label: 'Csapat neve', group: 'Csapat', x: X + pad + 230, y: Y + pad + 105, align: 'left', maxWidth: 760, minScale: 0.5, caps: true }),
@@ -585,7 +585,7 @@ function medalTpl(id, league, rows = 10) {
   const rowH = Math.max(52, Math.min(82, Math.floor((890 - pad * 2 - head - colHead) / n))), PH = pad + head + colHead + n * rowH + pad;
   const op = 0.9882, seasonW = 190, cellW = (PW - 2 * pad - seasonW) / 3, lh = rowH - 14;
   const txt = (size, extra) => ({ type: 'text', size, tracking: 20, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
-  const els = [panelFrame(league, X, Y, PW, PH)];
+  const els = [panelFrame(league, X, Y, PW, PH), trioEl(league, X + PW / 2, Y + PH + TRIO_GAP, 1, true)];
   els.push(
     txt(96, { id: 'title', label: 'Cím', group: 'Fejléc', x: X + PW / 2, y: Y + pad + 80, align: 'center', maxWidth: PW - 2 * pad - 40, minScale: 0.5, caps: true }),
     txt(44, { id: 'sub', label: 'Alcím (a bajnokság)', group: 'Fejléc', x: X + PW / 2, y: Y + pad + 124, align: 'center', maxWidth: PW - 2 * pad - 40, color: '#f4c542', caps: true }),
@@ -618,7 +618,7 @@ export const TEAMHIST_N = 10;
 function teamHistTpl(id, league) {
   const X = 60, Y = 40, PW = 1800, pad = 30, head = 230, colHead = 70, body = 330, PH = pad + head + colHead + body + pad, n = TEAMHIST_N;
   const op = 0.9882, colW = (PW - 2 * pad) / n, txt = (size, extra) => ({ type: 'text', size, tracking: 20, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
-  const els = [panelFrame(league, X, Y, PW, PH)];
+  const els = [panelFrame(league, X, Y, PW, PH), trioEl(league, X + PW / 2, Y + PH + TRIO_GAP, 1, true)];
   els.push(
     { id: 'logo', type: 'image', label: 'Csapat logója', group: 'Csapat', box: [X + pad + 100, Y + pad + 110, 190, 190], fit: 'contain', opacity: op, logoOutline: true },
     txt(110, { id: 'name', label: 'Csapat neve', group: 'Csapat', x: X + pad + 230, y: Y + pad + 105, align: 'left', maxWidth: 900, minScale: 0.5, caps: true }),
@@ -646,7 +646,7 @@ export const ALLSTAR_ROWS = 5;
 function allStarTpl(id, league) {
   const X = 60, Y = 40, PW = 1380, pad = 30, head = 170, rowH = 112, foot = 62, PH = pad + head + ALLSTAR_ROWS * rowH + foot + pad;
   const op = 0.9882, txt = (size, extra) => ({ type: 'text', size, tracking: 20, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
-  const els = [panelFrame(league, X, Y, PW, PH)];
+  const els = [panelFrame(league, X, Y, PW, PH), trioEl(league, X + PW / 2, Y + PH + TRIO_GAP, 1, true)];
   els.push(
     txt(104, { id: 'title', label: 'Cím', group: 'Fejléc', x: X + PW / 2, y: Y + pad + 84, align: 'center', maxWidth: PW - 2 * pad - 40, minScale: 0.5, caps: true }),
     txt(46, { id: 'sub', label: 'Alcím (bajnokság, szezon)', group: 'Fejléc', x: X + PW / 2, y: Y + pad + 136, align: 'center', maxWidth: PW - 2 * pad - 40, color: '#f4c542', caps: true }),
@@ -671,7 +671,7 @@ function allStarTpl(id, league) {
 function mvpTpl(id, league) {
   const X = 60, Y = 470, PW = 1500, PH = 440, pad = 30;
   const op = 0.9882, txt = (size, extra) => ({ type: 'text', size, tracking: 20, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
-  const els = [panelFrame(league, X, Y, PW, PH)];
+  const els = [panelFrame(league, X, Y, PW, PH), trioEl(league, X + PW / 2, Y + PH + TRIO_GAP, 1, true)];
   els.push(
     { id: 'logo', type: 'image', label: 'Csapat logója', group: 'Játékos', box: [X + pad + 170, Y + PH / 2, 280, 280], fit: 'contain', opacity: op, logoOutline: true },
     txt(54, { id: 'label', label: 'Felirat', group: 'Játékos', x: X + pad + 360, y: Y + pad + 80, align: 'left', maxWidth: 760, color: '#f4c542', caps: true }),
