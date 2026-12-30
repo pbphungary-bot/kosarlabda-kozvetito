@@ -4649,16 +4649,6 @@
      "round": "Keresztjáték 2 a Fehér csoportba kerülésért"
     },
     {
-     "home": "2923",
-     "away": "2919",
-     "date": "0000-00-00",
-     "time": null,
-     "homeScore": null,
-     "awayScore": null,
-     "game": null,
-     "round": "Keresztjáték 3 a Zöld csoportba kerülésért"
-    },
-    {
      "home": "2919",
      "away": "2923",
      "date": "0000-00-00",
@@ -4669,8 +4659,18 @@
      "round": "Keresztjáték 3 a Zöld csoportba kerülésért"
     },
     {
-     "home": "2260",
-     "away": "2081",
+     "home": "2923",
+     "away": "2919",
+     "date": "0000-00-00",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Keresztjáték 3 a Zöld csoportba kerülésért"
+    },
+    {
+     "home": "2081",
+     "away": "2260",
      "date": "0000-00-00",
      "time": null,
      "homeScore": null,
@@ -4679,8 +4679,8 @@
      "round": "Keresztjáték 4 a Zöld csoportba kerülésért"
     },
     {
-     "home": "2081",
-     "away": "2260",
+     "home": "2260",
+     "away": "2081",
      "date": "0000-00-00",
      "time": null,
      "homeScore": null,
@@ -5506,6 +5506,6 @@
    ]
   }
  },
- "updated_at": "2026-12-30T12:50:19+00:00",
- "checked": "2026-12-30T12:50:19+00:00"
+ "updated_at": "2026-12-30T22:46:33+00:00",
+ "checked": "2026-12-30T22:46:33+00:00"
 }

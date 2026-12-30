@@ -33,25 +33,35 @@
       {
        "rank": 1,
        "team": "27008",
-       "played": 13,
-       "points": 25,
+       "played": 14,
+       "points": 26,
        "wins": 12,
-       "losses": 1,
-       "scored": 1262,
-       "conceded": 904
+       "losses": 2,
+       "scored": 1352,
+       "conceded": 995
       },
       {
        "rank": 2,
        "team": "27006",
-       "played": 13,
-       "points": 24,
-       "wins": 11,
+       "played": 14,
+       "points": 26,
+       "wins": 12,
        "losses": 2,
-       "scored": 1146,
-       "conceded": 905
+       "scored": 1241,
+       "conceded": 994
       },
       {
        "rank": 3,
+       "team": "10298",
+       "played": 13,
+       "points": 23,
+       "wins": 10,
+       "losses": 3,
+       "scored": 1061,
+       "conceded": 862
+      },
+      {
+       "rank": 4,
        "team": "27020",
        "played": 13,
        "points": 23,
@@ -61,24 +71,14 @@
        "conceded": 899
       },
       {
-       "rank": 4,
-       "team": "10298",
-       "played": 12,
-       "points": 21,
-       "wins": 9,
-       "losses": 3,
-       "scored": 954,
-       "conceded": 819
-      },
-      {
        "rank": 5,
        "team": "27013",
-       "played": 13,
-       "points": 22,
+       "played": 14,
+       "points": 23,
        "wins": 9,
-       "losses": 4,
-       "scored": 1172,
-       "conceded": 1050
+       "losses": 5,
+       "scored": 1261,
+       "conceded": 1145
       },
       {
        "rank": 6,
@@ -93,32 +93,32 @@
       {
        "rank": 7,
        "team": "27031",
-       "played": 13,
-       "points": 21,
-       "wins": 8,
+       "played": 14,
+       "points": 23,
+       "wins": 9,
        "losses": 5,
-       "scored": 1108,
-       "conceded": 1090
+       "scored": 1223,
+       "conceded": 1152
       },
       {
        "rank": 8,
-       "team": "27002",
-       "played": 13,
-       "points": 19,
-       "wins": 6,
+       "team": "81245",
+       "played": 14,
+       "points": 21,
+       "wins": 7,
        "losses": 7,
-       "scored": 986,
-       "conceded": 1027
+       "scored": 1187,
+       "conceded": 1176
       },
       {
        "rank": 9,
-       "team": "81245",
-       "played": 13,
-       "points": 19,
+       "team": "27002",
+       "played": 14,
+       "points": 20,
        "wins": 6,
-       "losses": 7,
-       "scored": 1112,
-       "conceded": 1113
+       "losses": 8,
+       "scored": 1049,
+       "conceded": 1102
       },
       {
        "rank": 10,
@@ -133,12 +133,12 @@
       {
        "rank": 11,
        "team": "27004",
-       "played": 12,
-       "points": 15,
-       "wins": 3,
+       "played": 13,
+       "points": 17,
+       "wins": 4,
        "losses": 9,
-       "scored": 951,
-       "conceded": 1054
+       "scored": 1042,
+       "conceded": 1144
       },
       {
        "rank": 12,
@@ -153,22 +153,22 @@
       {
        "rank": 13,
        "team": "27000",
-       "played": 13,
-       "points": 14,
+       "played": 14,
+       "points": 15,
        "wins": 1,
-       "losses": 12,
-       "scored": 866,
-       "conceded": 1274
+       "losses": 13,
+       "scored": 928,
+       "conceded": 1389
       },
       {
        "rank": 14,
        "team": "27007",
-       "played": 13,
-       "points": 13,
+       "played": 14,
+       "points": 14,
        "wins": 0,
-       "losses": 13,
-       "scored": 811,
-       "conceded": 1298
+       "losses": 14,
+       "scored": 854,
+       "conceded": 1405
       }
      ]
     }
@@ -1069,6 +1069,51 @@
      "homeScore": 64,
      "awayScore": 90,
      "game": "hunu20_135277"
+    },
+    {
+     "home": "81245",
+     "away": "27002",
+     "date": null,
+     "time": null,
+     "homeScore": 75,
+     "awayScore": 63,
+     "game": "hunu20_135289"
+    },
+    {
+     "home": "27031",
+     "away": "27000",
+     "date": null,
+     "time": null,
+     "homeScore": 115,
+     "awayScore": 62,
+     "game": "hunu20_135291"
+    },
+    {
+     "home": "27008",
+     "away": "27004",
+     "date": null,
+     "time": null,
+     "homeScore": 90,
+     "awayScore": 91,
+     "game": "hunu20_135293"
+    },
+    {
+     "home": "10298",
+     "away": "27007",
+     "date": null,
+     "time": null,
+     "homeScore": 107,
+     "awayScore": 43,
+     "game": "hunu20_135295"
+    },
+    {
+     "home": "27013",
+     "away": "27006",
+     "date": null,
+     "time": null,
+     "homeScore": 89,
+     "awayScore": 95,
+     "game": "hunu20_135301"
     }
    ],
    "venue": null,
@@ -3144,6 +3189,6 @@
   "venue": null,
   "note": "not yet known"
  },
- "updated_at": "2026-12-29T13:30:55+00:00",
- "checked": "2026-12-29T13:30:55+00:00"
+ "updated_at": "2026-12-30T22:46:33+00:00",
+ "checked": "2026-12-30T22:46:33+00:00"
 }
