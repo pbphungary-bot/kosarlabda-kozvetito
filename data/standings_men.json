@@ -1,31 +1,41 @@
 {
   "competition": "Férfi NB I/A",
   "source": "https://hunbasket.hu/tabella/ferfi",
-  "updated_at": "2026-12-23T21:28:44.977899+00:00",
-  "checked_at": "2026-12-30T11:44:23.055797+00:00",
+  "updated_at": "2026-12-30T19:23:29.754759+00:00",
+  "checked_at": "2026-12-30T19:23:29.754759+00:00",
   "standings": [
     {
       "rank": 1,
-      "name": "Atomerőmű SE",
-      "played": 13,
-      "points": 25,
+      "name": "Falco-Vulcano Energia KC Szombathely",
+      "played": 14,
+      "points": 26,
       "wins": 12,
-      "losses": 1,
-      "scored": 1280,
-      "conceded": 1028
+      "losses": 2,
+      "scored": 1351,
+      "conceded": 1076
     },
     {
       "rank": 2,
-      "name": "Falco-Vulcano Energia KC Szombathely",
-      "played": 13,
-      "points": 24,
-      "wins": 11,
+      "name": "Atomerőmű SE",
+      "played": 14,
+      "points": 26,
+      "wins": 12,
       "losses": 2,
-      "scored": 1243,
-      "conceded": 1006
+      "scored": 1354,
+      "conceded": 1105
     },
     {
       "rank": 3,
+      "name": "NHSZ-Szolnoki Olajbányász",
+      "played": 14,
+      "points": 23,
+      "wins": 9,
+      "losses": 5,
+      "scored": 1201,
+      "conceded": 1182
+    },
+    {
+      "rank": 4,
       "name": "Kometa-KVGY Kaposvári KK",
       "played": 13,
       "points": 21,
@@ -33,16 +43,6 @@
       "losses": 5,
       "scored": 1214,
       "conceded": 1241
-    },
-    {
-      "rank": 4,
-      "name": "NHSZ-Szolnoki Olajbányász",
-      "played": 13,
-      "points": 21,
-      "wins": 8,
-      "losses": 5,
-      "scored": 1115,
-      "conceded": 1102
     },
     {
       "rank": 5,
@@ -86,16 +86,6 @@
     },
     {
       "rank": 9,
-      "name": "PHOENIX Fóti Tigrisek",
-      "played": 13,
-      "points": 19,
-      "wins": 6,
-      "losses": 7,
-      "scored": 1063,
-      "conceded": 1087
-    },
-    {
-      "rank": 10,
       "name": "Egis Körmend",
       "played": 14,
       "points": 20,
@@ -103,6 +93,16 @@
       "losses": 8,
       "scored": 1244,
       "conceded": 1314
+    },
+    {
+      "rank": 10,
+      "name": "PHOENIX Fóti Tigrisek",
+      "played": 14,
+      "points": 20,
+      "wins": 6,
+      "losses": 8,
+      "scored": 1133,
+      "conceded": 1195
     },
     {
       "rank": 11,
@@ -117,12 +117,12 @@
     {
       "rank": 12,
       "name": "OSE Lions",
-      "played": 13,
-      "points": 17,
+      "played": 14,
+      "points": 18,
       "wins": 4,
-      "losses": 9,
-      "scored": 1079,
-      "conceded": 1189
+      "losses": 10,
+      "scored": 1159,
+      "conceded": 1275
     },
     {
       "rank": 13,
@@ -137,12 +137,12 @@
     {
       "rank": 14,
       "name": "NKA Universitas Pécs",
-      "played": 13,
-      "points": 14,
-      "wins": 1,
+      "played": 14,
+      "points": 16,
+      "wins": 2,
       "losses": 12,
-      "scored": 1061,
-      "conceded": 1206
+      "scored": 1138,
+      "conceded": 1280
     }
   ]
 }
