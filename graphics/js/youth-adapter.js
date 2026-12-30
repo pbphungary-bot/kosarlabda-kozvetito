@@ -3,6 +3,7 @@
 // Nothing is invented: a team without a logo / a game without a score stays so. Team id (the site's) is the key, the name is only a label.
 import { normalizeTeamName } from './clubs.js';
 import { seasonRecord, qualifiedFrom, finalGames, shortPhase } from './youth-data.js';
+import { finalists } from './youth-final.js';
 
 const pad = n => String(n).padStart(2, '0');
 const huDate = iso => { if (!iso) return ''; const [y, m, d] = iso.split('-'); return `${y}. ${m}. ${d}.`; };
@@ -14,9 +15,14 @@ export const teamOfClub = key => String(key).replace(/^y/, '');
 /** Short label of a team: the name without a "/A" suffix when the club has only that one team in the competition. */
 function shortName(name) { return String(name || '').replace(/\s+/g, ' ').trim(); }
 
+/** The teams that are qualified for sure (owner 2026-12-30: only these get pickers, statistics and squads): the fixed spots of the fixed-or-open view, or the Döntő page's eight. */
+export function qualifiedIds(doc) {
+  try { return finalists(doc).fixedTeams || []; } catch { return []; }
+}
+
 /** The club table of a competition: every team the collector knows, id = `y<team id>`; `match` is the exact normalised name (no fuzzy matching across teams). */
 export function clubTable(doc, comp) {
-  const table = {}, used = new Map();
+  const table = {}, used = new Map(), fin = new Set(qualifiedIds(doc));
   for (const [id, t] of Object.entries(doc.teams || {})) {
     const name = shortName(t.name) || id, n = normalizeTeamName(name);
     if (used.has(n)) { // two teams with the same label: the site id keeps them apart
@@ -25,7 +31,7 @@ export function clubTable(doc, comp) {
       continue;
     }
     used.set(n, id);
-    table[clubKey(id)] = { official: name, short: name, brand: comp.color, match: [new RegExp(`^${n}$`)] };
+    table[clubKey(id)] = { official: name, short: name, brand: comp.color, match: [new RegExp(`^${n}$`)], finalist: fin.has(id) };
   }
   return table;
 }

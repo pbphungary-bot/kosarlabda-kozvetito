@@ -6,8 +6,9 @@ Per team: the team page (squad, coach, hall) + the statistics page (it lists the
 + one statistics page per phase (table "Összes" = the totals; the "Összesen" row = the team total). The per-game averages are NOT taken from the
 site (its "Átlag" total row is all zeros, docs/youth.md section 2): the studio computes them from the totals, percentages from the summed makes / attempts.
 Output: data/youth_stats_<code>.json (written only when something changed, `checked` heartbeat like update_youth.py).
-One request every 1.5 s. Only the teams of the main table and later phases are read (not the qualifiers) unless --all."""
-import argparse, json, re, sys, time, urllib.request
+One request every 1.5 s. Only the teams that are QUALIFIED FOR SURE for the A final are read (owner 2026-12-30: "only the teams that are qualified for sure,
+not each team's database per age and sex category"): the fixed spots of the fixed-or-open view (scripts/youth_fixed.mjs, needs node); --all = the main table's teams."""
+import argparse, json, re, subprocess, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from bs4 import BeautifulSoup
@@ -105,11 +106,22 @@ def parse_team_page(html):
     return {'squad': squad, 'staff': staff, 'hall': hall, 'club': club}
 
 
-def relevant_teams(doc, everyone=False):
-    """Team ids worth reading: the teams of the main table and later phases (everyone with --all)."""
+def fixed_teams(data_dir):
+    """{competition code: [team ids]} of the teams that are fixed for an A final (node scripts/youth_fixed.mjs)."""
+    res = subprocess.run(['node', str(ROOT / 'scripts' / 'youth_fixed.mjs'), str(data_dir)], capture_output=True, text=True, check=True)
+    out = {}
+    for f in json.loads(res.stdout)['fixed']:
+        out.setdefault(f['code'], []).append(f['team'])
+    return out
+
+
+def relevant_teams(doc, fixed=None, everyone=False):
+    """Team ids to read: the fixed finalists (`fixed`), or with --all the teams of the main table and later phases."""
+    if not everyone:
+        return sorted(set(fixed or []), key=int)
     ids = set()
     for p in doc.get('phases', []):
-        if everyone or not QUALIFIER.match(p['name']):
+        if not QUALIFIER.match(p['name']):
             ids.update(p.get('teams') or [])
     return sorted(ids, key=int)
 
@@ -126,9 +138,10 @@ def collect_team(season, code, tid, fetcher):
     return {**page, 'phases': phases}
 
 
-def collect(comp, season, doc, old, fetcher, everyone=False, errors=None):
-    teams = dict((old or {}).get('teams') or {})
-    for tid in relevant_teams(doc, everyone):
+def collect(comp, season, doc, old, fetcher, fixed=None, everyone=False, errors=None):
+    want = relevant_teams(doc, fixed, everyone)
+    teams = {t: e for t, e in ((old or {}).get('teams') or {}).items() if t in want}  # a team that is no longer wanted is dropped
+    for tid in want:
         try:
             entry = collect_team(season, comp['code'], tid, fetcher)
         except Exception as exc:  # noqa: BLE001 - keep the old entry
@@ -194,6 +207,7 @@ def main(argv=None):
     out = Path(args.out) if args.out else DATA
     now = datetime.now(timezone.utc)
     failed = 0
+    fixed = {} if args.all else fixed_teams(out if (out / 'youth_competitions.json').exists() else DATA)
     for comp in cfg['competitions']:
         if args.only and comp['code'] != args.only:
             continue
@@ -208,7 +222,7 @@ def main(argv=None):
         if old and old.get('season') != season:
             old = None
         errors = []
-        new = collect(comp, season, doc, old, fetch, args.all, errors)
+        new = collect(comp, season, doc, old, fetch, fixed.get(comp['code'], []), args.all, errors)
         for e in errors:
             print(f"{comp['code']}: team not read: {e}", file=sys.stderr)
         failed += bool(errors)

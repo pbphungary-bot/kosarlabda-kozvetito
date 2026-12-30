@@ -258,8 +258,11 @@ function renderTemplateList() {
 const matchLabel = m => `${fmtDate(m.date)} ${m.time || ''} · ${m.roundNo ? m.roundNo + '. ford.' : m.phase ? `${m.competition}${m.round ? ' ' + m.round : ''}` : ''} · ${club(state.league, m.homeId)?.short || m.home} – ${club(state.league, m.awayId)?.short || m.away}${m.status === 'finished' && m.score ? ` (${m.score.home}-${m.score.away})` : ''}`;
 const matchKey = m => m.url || `${m.date}|${m.home}|${m.away}`;
 
+/** Youth entry (owner 2026-12-30): only the teams that are qualified for sure get pickers; the other teams stay in the data as opponents (their games count in the form, the records). Nobody qualified yet → all teams, so the page is not empty. */
+const youthPickable = () => { const all = store.clubs(state.league), q = all.filter(c => c.finalist); return q.length ? q : all; };
+const youthGame = m => { const ids = new Set(youthPickable().map(c => c.id)); return ids.has(m.homeId) && ids.has(m.awayId); };
 function teamOptions(selected) {
-  return store.clubs(state.league).map(c => `<option value="${c.id}" ${c.id === selected ? 'selected' : ''}>${esc(c.official)}${c.rank ? ` (${c.rank}.)` : ''}</option>`).join('');
+  return (YOUTH ? youthPickable() : store.clubs(state.league)).map(c => `<option value="${c.id}" ${c.id === selected ? 'selected' : ''}>${esc(c.official)}${c.rank ? ` (${c.rank}.)` : ''}</option>`).join('');
 }
 
 /** The pairings of the hand-kept Magyar Kupa draw as a flat list: [{ round, idx, tie }], only pairings whose two clubs are known. */
@@ -661,6 +664,7 @@ function renderPickBar() {
   const showPast = !!s.showPast;
   const hasRefs = m => !!store.matchStaff(lg, m)?.referees?.length;
   let games = showPast ? store.allFixtures(lg) : store.upcoming(lg);
+  if (YOUTH) games = games.filter(youthGame); // youth: only games between the qualified teams
   if (isRef && !s.showOpen) games = games.filter(hasRefs); // by default only games whose referees are already published
   if (isRef && (!s.matchKey || !games.some(m => matchKey(m) === s.matchKey)) && games[0]) s.matchKey = matchKey(games[0]); // never wipe the choice: other templates share it
   const custom = !isRef && s.custom;
