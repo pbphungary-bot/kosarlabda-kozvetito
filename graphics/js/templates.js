@@ -576,6 +576,69 @@ function seasonTpl(id, league, layout = { n: 4, rows: 10, rowH: 60 }) {
   t.inner = { box: [X + 8, Y + 8, X + PW - 8, Y + PH - 8], r: 22 };
   return t;
 }
+// ───────────────────────── Éremtáblázat – 10 év (youth, owner 2026-12-30: "all the winners, the second-place teams and the bronze medallist… state the final and the bronze score underneath") ─────────────────────────
+// One row per season (newest first): season label, then gold / silver / bronze (crest + name); the final's score stands under the winner, the bronze game's score under the bronze medallist.
+// A season without a read final (Covid, other format) has one note line instead. The panel grows with the number of seasons.
+export const MEDAL_MAX = 10;
+function medalTpl(id, league, rows = 10) {
+  const X = 60, Y = 40, PW = 1800, pad = 30, head = 130, colHead = 56, n = Math.max(1, Math.min(MEDAL_MAX, rows));
+  const rowH = Math.max(52, Math.min(82, Math.floor((890 - pad * 2 - head - colHead) / n))), PH = pad + head + colHead + n * rowH + pad;
+  const op = 0.9882, seasonW = 190, cellW = (PW - 2 * pad - seasonW) / 3, lh = rowH - 14;
+  const txt = (size, extra) => ({ type: 'text', size, tracking: 20, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
+  const els = [panelFrame(league, X, Y, PW, PH)];
+  els.push(
+    txt(96, { id: 'title', label: 'Cím', group: 'Fejléc', x: X + PW / 2, y: Y + pad + 80, align: 'center', maxWidth: PW - 2 * pad - 40, minScale: 0.5, caps: true }),
+    txt(44, { id: 'sub', label: 'Alcím (a bajnokság)', group: 'Fejléc', x: X + PW / 2, y: Y + pad + 124, align: 'center', maxWidth: PW - 2 * pad - 40, color: '#f4c542', caps: true }),
+  );
+  const heads = [['season', 'SZEZON', X + pad + seasonW / 2, '#ffffff'], ['gold', 'ARANY', X + pad + seasonW + cellW * 0.5, '#f4c542'], ['silver', 'EZÜST', X + pad + seasonW + cellW * 1.5, '#d4d4d4'], ['bronze', 'BRONZ', X + pad + seasonW + cellW * 2.5, '#d9954a']];
+  for (const [k, label, hx, col] of heads) els.push(txt(40, { id: `hdr.${k}`, label: `Oszlop – ${label.toLowerCase()}`, group: 'Fejléc', x: hx, y: Y + pad + head + 42, align: 'center', maxWidth: cellW - 20, color: col }));
+  for (let r = 0; r < n; r++) {
+    const top = Y + pad + head + colHead + r * rowH, g = `${r + 1}. szezon`, nameY = top + rowH * 0.5, scoreY = top + rowH * 0.9;
+    els.push(txt(Math.round(rowH * 0.6), { id: `r${r}.season`, label: `${r + 1}. szezon – neve`, group: g, x: X + pad + seasonW / 2, y: top + rowH * 0.7, align: 'center', maxWidth: seasonW - 20 }));
+    els.push(txt(Math.round(rowH * 0.46), { id: `r${r}.note`, label: `${r + 1}. szezon – megjegyzés`, group: g, x: X + pad + seasonW + (cellW * 3) / 2, y: top + rowH * 0.64, align: 'center', maxWidth: cellW * 3 - 40, color: '#c9c9c9', caps: true }));
+    ['gold', 'silver', 'bronze'].forEach((k, ci) => {
+      const left = X + pad + seasonW + ci * cellW;
+      els.push(
+        { id: `r${r}.${k}.logo`, type: 'image', label: `${r + 1}. szezon – ${['arany', 'ezüst', 'bronz'][ci]} logó`, group: g, box: [left + 20 + lh * 0.65, top + rowH / 2, lh * 1.3, lh], fit: 'contain', opacity: op, logoOutline: true },
+        txt(Math.round(rowH * 0.46), { id: `r${r}.${k}.name`, label: `${r + 1}. szezon – ${['arany', 'ezüst', 'bronz'][ci]} csapat`, group: g, x: left + 20 + lh * 1.3 + 16, y: nameY, align: 'left', maxWidth: cellW - lh * 1.3 - 56, minScale: 0.5, caps: true }),
+      );
+      if (k !== 'silver') els.push(txt(Math.round(rowH * 0.32), { id: `r${r}.${k}.score`, label: `${r + 1}. szezon – ${k === 'gold' ? 'a döntő' : 'a bronzmeccs'} eredménye`, group: g, x: left + 20 + lh * 1.3 + 16, y: scoreY, align: 'left', maxWidth: cellW - lh * 1.3 - 56, color: '#f4c542' }));
+    });
+  }
+  const t = base(id, league, 'medalhistory', 'Éremtáblázat – 10 év', 'Éremtáblázat – 10 év', { elements: els, background: null, reference: null, thumb: `templates/form-${league}/thumb.jpg`, youth: true });
+  t.panel = { box: [X, Y, X + PW, Y + PH], alpha: 0.965 };
+  t.inner = { box: [X + 8, Y + 8, X + PW - 8, Y + PH - 8], r: 22 };
+  return t;
+}
+export const MEDAL_BUILDERS = { 'medalhistory-men': r => medalTpl('medalhistory-men', 'men', r), 'medalhistory-women': r => medalTpl('medalhistory-women', 'women', r) };
+
+// ───────────────────────── Helyezések – 10 év (youth: one team's final position in each of the past seasons – a constant work or an anomaly) ─────────────────────────
+// Header: crest, name, the counters (finals / medals). Below, ten columns oldest → newest: season, big place number (gold / silver / bronze colour for 1–3), a small line for the seasons without a final place.
+export const TEAMHIST_N = 10;
+function teamHistTpl(id, league) {
+  const X = 60, Y = 40, PW = 1800, pad = 30, head = 230, colHead = 70, body = 330, PH = pad + head + colHead + body + pad, n = TEAMHIST_N;
+  const op = 0.9882, colW = (PW - 2 * pad) / n, txt = (size, extra) => ({ type: 'text', size, tracking: 20, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
+  const els = [panelFrame(league, X, Y, PW, PH)];
+  els.push(
+    { id: 'logo', type: 'image', label: 'Csapat logója', group: 'Csapat', box: [X + pad + 100, Y + pad + 110, 190, 190], fit: 'contain', opacity: op, logoOutline: true },
+    txt(110, { id: 'name', label: 'Csapat neve', group: 'Csapat', x: X + pad + 230, y: Y + pad + 105, align: 'left', maxWidth: 900, minScale: 0.5, caps: true }),
+    txt(52, { id: 'sub', label: 'Alcím', group: 'Csapat', x: X + pad + 230, y: Y + pad + 175, align: 'left', maxWidth: 900, color: '#f4c542', caps: true }),
+    txt(40, { id: 'tot.label', label: 'Összesítés – felirat', group: 'Összesítés', x: X + PW - pad - 330, y: Y + pad + 60, align: 'center', maxWidth: 600 }),
+    txt(96, { id: 'tot.val', label: 'Összesítés', group: 'Összesítés', x: X + PW - pad - 330, y: Y + pad + 160, align: 'center', maxWidth: 600, minScale: 0.4 }),
+  );
+  for (let c = 0; c < n; c++) {
+    const cx = X + pad + c * colW + colW / 2, g = `${c + 1}. szezon`, top = Y + pad + head;
+    els.push(
+      txt(46, { id: `c${c}.season`, label: `${c + 1}. szezon – neve`, group: g, x: cx, y: top + 46, align: 'center', maxWidth: colW - 14, color: '#f4c542' }),
+      txt(190, { id: `c${c}.pos`, label: `${c + 1}. szezon – helyezés`, group: g, x: cx, y: top + colHead + 200, align: 'center', maxWidth: colW - 14, minScale: 0.4 }),
+      txt(34, { id: `c${c}.note`, label: `${c + 1}. szezon – megjegyzés`, group: g, x: cx, y: top + colHead + 262, align: 'center', maxWidth: colW - 10, color: '#c9c9c9', caps: true, minScale: 0.5 }),
+    );
+  }
+  const t = base(id, league, 'teamhistory', 'Helyezések – 10 év', 'Helyezések – 10 év', { elements: els, background: null, reference: null, thumb: `templates/form-${league}/thumb.jpg`, youth: true });
+  t.panel = { box: [X, Y, X + PW, Y + PH], alpha: 0.965 };
+  t.inner = { box: [X + 8, Y + 8, X + PW - 8, Y + PH - 8], r: 22 };
+  return t;
+}
 export const SEASON_BUILDERS = { 'seasonresults-men': l => seasonTpl('seasonresults-men', 'men', l), 'seasonresults-women': l => seasonTpl('seasonresults-women', 'women', l) };
 
 // ───────────────────────── Következő 5 (the next five games of both teams, owner 2026-12-19) ─────────────────────────
@@ -1423,6 +1486,7 @@ const TEMPLATE_LIST = [
   nextmatch('nextmatch-men', 'men'),
   nextmatch('nextmatch-women', 'women'),
   seasonTpl('seasonresults-men', 'men'), seasonTpl('seasonresults-women', 'women'),
+  medalTpl('medalhistory-men', 'men'), medalTpl('medalhistory-women', 'women'), teamHistTpl('teamhistory-men', 'men'), teamHistTpl('teamhistory-women', 'women'),
   nextmatch('nextmatchyouth-men', 'men', true),
   nextmatch('nextmatchyouth-women', 'women', true),
   referees('referees-men', 'men', 'Sporik ffi alap.psd', {
@@ -1455,7 +1519,7 @@ function youthIntro(league, src) {
 }
 for (const lg of ['men', 'women']) TEMPLATE_LIST.push(youthIntro(lg, TEMPLATE_LIST.find(x => x.id === `intro-${lg}`)));
 
-export const TEMPLATE_ORDER = ['intro', 'nextmatch', 'referees', 'roster', 'rostergrid', 'comparison', 'teamstats', 'results', 'resultrows', 'schedule', 'form', 'formpair', 'nextfive', 'seasonresults', 'h2h', 'tiebreak', 'cupdraw', 'cupwin', 'cupqual', 'playercompare', 'playerspecial', 'coach', 'extra', 'livestat', 'liveteam', 'liveleaders'];
+export const TEMPLATE_ORDER = ['intro', 'nextmatch', 'referees', 'roster', 'rostergrid', 'comparison', 'teamstats', 'results', 'resultrows', 'schedule', 'form', 'formpair', 'nextfive', 'seasonresults', 'medalhistory', 'teamhistory', 'h2h', 'tiebreak', 'cupdraw', 'cupwin', 'cupqual', 'playercompare', 'playerspecial', 'coach', 'extra', 'livestat', 'liveteam', 'liveleaders'];
 const orderOf = t => { const i = TEMPLATE_ORDER.indexOf(t.type); return i < 0 ? TEMPLATE_ORDER.length : i; };
 for (const lg of ['men', 'women']) TEMPLATE_LIST.push(cupIntro(lg, TEMPLATE_LIST.find(x => x.id === `intro-${lg}`)));
 // the live box score "Statisztika" (till now OBS-only) as a studio graphic of the Magyar Kupa tab: the statistics of the pairing's earlier meeting (owner 2026-12-26); its height follows the players of the loaded game (app.js tpl())
@@ -1465,6 +1529,8 @@ export const TEMPLATES = TEMPLATE_LIST.map((t, i) => [t, i]).sort((a, b) => orde
 export const TEMPLATE_TYPES = {
   nextmatch: 'Következik',
   seasonresults: 'Szezon eredményei',
+  medalhistory: 'Éremtáblázat – 10 év',
+  teamhistory: 'Helyezések – 10 év',
   intro: 'Intro',
   comparison: 'Csapatok összevetése',
   playercompare: PC_LABEL,
