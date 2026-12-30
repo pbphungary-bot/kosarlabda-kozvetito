@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-30T15:33:19.213047+00:00",
+  "checked_at": "2026-12-30T21:41:56.720766+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 1,
+      "added": 6,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -14,7 +14,7 @@
       "source": "WBasket.hu",
       "status": "ok",
       "candidates": 31,
-      "added": 1,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": []
@@ -23,8 +23,8 @@
       "source": "Hunbasket",
       "status": "ok",
       "candidates": 12,
-      "added": 2,
-      "repaired": 9,
+      "added": 0,
+      "repaired": 11,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -46,9 +46,9 @@
     {
       "source": "Nemzeti Sport",
       "status": "ok",
-      "candidates": 47,
+      "candidates": 48,
       "added": 1,
-      "repaired": 46,
+      "repaired": 47,
       "article_errors": 0,
       "listing_errors": []
     },
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 29,
+      "added": 0,
+      "repaired": 30,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -111,8 +111,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 10,
+      "added": 1,
+      "repaired": 9,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -175,8 +175,8 @@
       "candidates": 14,
       "attempted": 14,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 13,
+      "added": 0,
+      "repaired": 14,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 14,
@@ -188,14 +188,14 @@
       "reason": "articles_available",
       "listing_pages_ok": 1,
       "listing_pages_failed": 0,
-      "candidates": 15,
-      "attempted": 15,
+      "candidates": 14,
+      "attempted": 14,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 15,
+      "added": 1,
+      "repaired": 13,
       "article_errors": 0,
       "listing_errors": [],
-      "usable_articles": 15,
+      "usable_articles": 14,
       "source_coverage": true
     },
     {
@@ -207,8 +207,8 @@
       "candidates": 12,
       "attempted": 12,
       "already_saved": 9,
-      "added": 1,
-      "repaired": 2,
+      "added": 0,
+      "repaired": 3,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 12,
@@ -469,7 +469,6 @@
         "sitemap:HTTPError",
         "sitemap:HTTPError",
         "sitemap:TimeoutError",
-        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -550,22 +549,107 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "ok",
-      "reason": "articles_available",
+      "status": "partial",
+      "reason": "partial_extraction_or_listing_failure",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
       "candidates": 31,
       "attempted": 30,
       "already_saved": 0,
-      "added": 1,
+      "added": 0,
       "repaired": 29,
-      "article_errors": 0,
-      "listing_errors": [],
-      "usable_articles": 30,
+      "article_errors": 1,
+      "listing_errors": [
+        "article https://tfse.hu/ujabb-nehez-hetvege/: TimeoutError: The read operation timed out"
+      ],
+      "usable_articles": 29,
       "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "Nemzeti Sport",
+      "title": "Óriási meglepetés a férfi kosár NB I-ben: a sereghajtó Pécs legyőzte a Paksot",
+      "summary": "Óriási meglepetés a férfi kosár NB I-ben: a sereghajtó Pécs legyőzte a Paksot",
+      "url": "https://www.nemzetisport.hu/kosarlabda/2026/12/oriasi-meglepetes-a-ferfi-kosar-nb-i-ben-a-sereghajto-pecs-legyozte-a-paksot/",
+      "published_at": "2026-12-30T21:58:24+01:00",
+      "summary_method": "headline_fallback",
+      "teams": [],
+      "league": "men"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Szegeden is nyerni tudott a Kaposvár",
+      "summary": "Jobban kezdett a hazai csapat, de a második félidő a vendégeké volt.",
+      "url": "https://bball1.hu/szegeden-is-nyerni-tudott-a-kaposvar/",
+      "published_at": "2026-12-30T21:28:16+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Lassú kezdés után bedarálta a DEAC a Sopront",
+      "summary": "Kovács Ákos kosarával az egymás elleni összesítésben is fordított Berényi Sándor gárdája.",
+      "url": "https://bball1.hu/lassu-kezdes-utan-bedaralta-a-deac-a-sopront/",
+      "published_at": "2026-12-30T20:29:47+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "BB1.hu",
+      "title": "22 pontos hátrányból fordítva verte a sereghajtó NKA a listavezető ASE-t",
+      "summary": "Pécs, Nemzeti Kosárlabda Akadémia Fűzy Ákos Centerpálya.",
+      "url": "https://bball1.hu/22-pontos-hatranybol-forditva-verte-a-sereghajto-nka-a-listavezeto-ase-t/",
+      "published_at": "2026-12-30T20:02:44+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "Klub: Sopron KC",
+      "title": "Vereséggel búcsúzunk az óévtől",
+      "summary": "Csapatunk három negyeden keresztül jól tartotta magát a DEAC ellen a 2026-os naptári év utolsó bajnoki mérkőzésén, azonban a negyedik felvonásban ellenfelünk fokozatosan ellépett, és végül tizenkilenc pontos sikert aratott, […]",
+      "url": "https://sopronkc.hu/vereseggel-bucsuzunk-az-oevtol/",
+      "published_at": "2026-12-30T19:47:56+00:00",
+      "summary_method": "source_description",
+      "publisher_club": "Sopron KC",
+      "league": "men",
+      "teams": [
+        "men|Sopron"
+      ]
+    },
+    {
+      "source": "BB1.hu",
+      "title": "A negyedik negyedben fordított a Szolnok Oroszlányban",
+      "summary": "Alapszakasz, 14. forduló Oroszlány, Krajnyik „Akác” András Sportcsarnok, szerda 18:00 Játékvezetők: Kapitány Gellért, Kovács Nimród János, Téczely Roland Balázs (Farkas Gábor)",
+      "url": "https://bball1.hu/a-negyedik-negyedben-forditott-a-szolnok-oroszlanyban/",
+      "published_at": "2026-12-30T19:47:13+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Perl nélkül is simán nyert Fóton a Falco",
+      "summary": "Nem volt esélye a bravúrra a Wrightot és Mitchellt nélkülöző újoncnak.",
+      "url": "https://bball1.hu/perl-nelkul-is-siman-nyert-foton-a-falco/",
+      "published_at": "2026-12-30T18:52:16+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Falco KC"
+      ],
+      "league": "men"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Bokasérülést szenvedett Perl Zoltán",
+      "summary": "Várhatóan egy-másfél hetet vesz igénybe a Falco csapatkapitányának rehabilitációja.",
+      "url": "https://bball1.hu/bokaserulest-szenvedett-perl-zoltan/",
+      "published_at": "2026-12-30T17:26:32+01:00",
+      "summary_method": "article_body",
+      "teams": [
+        "men|Falco KC"
+      ],
+      "league": "men"
+    },
     {
       "source": "BB1.hu",
       "title": "Élő közvetítések",
@@ -19383,6 +19467,19 @@
       "league": "men",
       "teams": [
         "men|Falco KC"
+      ]
+    },
+    {
+      "source": "Klub: DEAC",
+      "title": "Tökéletes évzárás: sorozatban három sikernél a DEAC",
+      "summary": "Tizenkilenc pontos győzelmet aratott a DEAC kosárlabdacsapata hazai pályán a Sopron KC ellen.",
+      "url": "https://kosarlabda.deac.hu/hirek/tokeletes-evzaras-sorozatban-harom-sikernel-a-deac/",
+      "published_at": null,
+      "summary_method": "source_description",
+      "publisher_club": "DEAC",
+      "league": "men",
+      "teams": [
+        "men|DEAC"
       ]
     },
     {
