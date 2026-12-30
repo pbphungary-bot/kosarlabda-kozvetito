@@ -926,50 +926,50 @@
       "round": "14.",
       "home": "PHOENIX Fóti Tigrisek",
       "away": "Falco-Vulcano Energia KC Szombathely",
-      "result": "Előzetes",
+      "result": "70–108",
       "date": "2026. 12. 30.",
       "time": "17:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134925"
     },
     {
       "round": "14.",
       "home": "NKA Universitas Pécs",
       "away": "Atomerőmű SE",
-      "result": "Előzetes",
+      "result": "56–60",
       "date": "2026. 12. 30.",
       "time": "18:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134931"
     },
     {
       "round": "14.",
       "home": "OSE Lions",
       "away": "NHSZ-Szolnoki Olajbányász",
-      "result": "Előzetes",
+      "result": "74–76",
       "date": "2026. 12. 30.",
       "time": "18:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134927"
     },
     {
       "round": "14.",
       "home": "DEAC",
       "away": "Sopron KC",
-      "result": "Előzetes",
+      "result": "49–44",
       "date": "2026. 12. 30.",
       "time": "18:30",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134937"
     },
     {
       "round": "14.",
       "home": "Délút-SZTE-Szedeák",
       "away": "Kometa-KVGY Kaposvári KK",
-      "result": "Előzetes",
+      "result": "4–2",
       "date": "2026. 12. 30.",
       "time": "19:30",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134929"
     },
     {
@@ -1824,5 +1824,5 @@
     }
   ],
   "extra": [],
-  "updated_at": "2026-12-29T17:39:19.308054+00:00"
+  "updated_at": "2026-12-30T18:35:28.474751+00:00"
 }
