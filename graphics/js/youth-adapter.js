@@ -67,11 +67,75 @@ export function standingsFile(doc) {
   return { competition: doc.label, source: 'mkosz.hu', updated_at: doc.updated_at || null, checked_at: doc.checked || null, standings: rows };
 }
 
-/** `referees_*.json` shape: only the venue of the final's games (referees are not collected yet – open item), keyed like the fixtures' url. */
+/** `referees_*.json` shape: venue and the three referees of the final's games (the Döntő page lists them; no controller on the youth pages), keyed like the fixtures' url. */
 export function refereesFile(doc, comp) {
   const matches = {};
-  for (const g of allGames(doc, comp)) if (g.venue) matches[`youth:${comp.code}:${g.key}`] = { home: shortName(doc.teams?.[g.home]?.name), away: shortName(doc.teams?.[g.away]?.name), venue: g.venue, referees: [], controller: null };
+  for (const g of allGames(doc, comp)) if (g.venue || g.referees?.length) matches[`youth:${comp.code}:${g.key}`] = { home: shortName(doc.teams?.[g.home]?.name), away: shortName(doc.teams?.[g.away]?.name), venue: g.venue, referees: g.referees || [], controller: null };
   return { league: comp.label, season: doc.season, updated_at: doc.updated_at || null, matches };
+}
+
+// ─────────────── statistics, squads (data/youth_stats_<code>.json, scripts/update_youth_stats.py) ───────────────
+const f1 = x => (x == null || !Number.isFinite(x) ? '' : String(Math.round(x * 10) / 10));
+const pct = (s, k) => (k > 0 ? Math.round((s / k) * 1000) / 10 : null);
+const SUM_COLS = ['m', 'k', 'p', 'c_s', 'c_k', 'mid_s', 'mid_k', 'far_s', 'far_k', 'ft_s', 'ft_k', 'reb_d', 'reb_o', 'reb', 'stl', 'tov', 'pf', 'fd', 'ast', 'blk', 'blka', 'val', 'min'];
+const sumRows = rows => { const o = {}; for (const c of SUM_COLS) o[c] = rows.reduce((a, r) => a + (Number.isFinite(r[c]) ? r[c] : 0), 0); return o; };
+
+/** Games of a team (with a score) in the phases the statistics cover; falls back to the most games any player played. */
+function statGames(doc, id, entry) {
+  const names = new Set((entry.phases || []).map(p => p.name));
+  const g = new Set();
+  for (const p of doc.phases || []) if (names.has(p.name)) for (const x of p.games || []) if ((x.home === id || x.away === id) && Number.isFinite(x.homeScore)) g.add(x.game || `${p.name}|${x.date}|${x.home}|${x.away}`);
+  return g.size || Math.max(0, ...(entry.phases || []).flatMap(p => (p.players || []).map(r => r.m || 0)));
+}
+
+/** Team season totals (the sum over the phases) → per game; percentages from the summed makes / attempts, never averaged (docs/youth.md section 2). */
+export function teamSeason(doc, id, entry) {
+  const t = sumRows((entry.phases || []).map(p => p.team || {})), games = statGames(doc, id, entry);
+  if (!games) return null;
+  const opp = (() => { let o = 0, n = 0; for (const p of doc.phases || []) if ((entry.phases || []).some(q => q.name === p.name)) for (const x of p.games || []) if (Number.isFinite(x.homeScore) && (x.home === id || x.away === id)) { o += x.home === id ? x.awayScore : x.homeScore; n++; } return n ? o / n : null; })();
+  const pg = v => Math.round((v / games) * 10) / 10;
+  return { games, ppg: pg(t.p), opp_ppg: opp == null ? null : Math.round(opp * 10) / 10, fg2_pct: pct(t.c_s + t.mid_s, t.c_k + t.mid_k), fg3_pct: pct(t.far_s, t.far_k), ft_pct: pct(t.ft_s, t.ft_k),
+    reb: pg(t.reb), ast: pg(t.ast), stl: pg(t.stl), tov: pg(t.tov), val: pg(t.val), totals: t };
+}
+
+const PLAYER_COLUMNS = ['#', 'Játékos', 'M.', 'K.', 'P.', 'Idő', '2P S', '2P K', '2P %', 'Középtáv S', 'Középtáv K', 'Középtáv %', '3P S', '3P K', '3P %', 'BT S', 'BT K', 'BT %', 'VLP', 'TLP', 'ÖLP', 'SZL', 'EL', 'Fault', 'Kih. fault', 'GP', 'Blokk', 'Kapott blokk', 'VAL'];
+/** One row per player: the totals of every phase summed, then per game (M. = games played, K. = starts, percentages from the summed makes / attempts). */
+export function playerRows(entry) {
+  const by = new Map(), num = new Map((entry.squad || []).map(p => [p.id, p.number]));
+  for (const ph of entry.phases || []) for (const r of ph.players || []) { const k = r.id || r.name; (by.get(k) || by.set(k, { id: r.id, name: r.name, rows: [] }).get(k)).rows.push(r); }
+  const out = [];
+  for (const { id, name, rows } of by.values()) {
+    const t = sumRows(rows), g = t.m;
+    if (!g) continue;
+    const a = v => f1(v / g);
+    out.push([num.get(id) ?? '', name, String(g), String(t.k), a(t.p), a(t.min), a(t.c_s), a(t.c_k), f1(pct(t.c_s, t.c_k)), a(t.mid_s), a(t.mid_k), f1(pct(t.mid_s, t.mid_k)), a(t.far_s), a(t.far_k), f1(pct(t.far_s, t.far_k)),
+      a(t.ft_s), a(t.ft_k), f1(pct(t.ft_s, t.ft_k)), a(t.reb_d), a(t.reb_o), a(t.reb), a(t.stl), a(t.tov), a(t.pf), a(t.fd), a(t.ast), a(t.blk), a(t.blka), a(t.val)]);
+  }
+  return out.sort((x, y) => Number(y[4]) - Number(x[4]));
+}
+
+/** The site fills an unset jersey number with 0 for the whole team: the same number on every player = no numbers entered, shown as missing (never an invented 0). */
+const unsetNumbers = squad => squad.length > 1 && new Set(squad.map(p => p.number)).size === 1;
+
+/** `team_stats_*`, `player_stats_*`, `team_pages_*` shapes for the studio from the stats file; teams without statistics are simply absent (flagged by the studio). */
+export function statsFiles(doc, stats, comp) {
+  const teamStats = [], players = [], pages = [];
+  for (const [id, entry] of Object.entries(stats?.teams || {})) {
+    const name = shortName(doc.teams?.[id]?.name || entry.name);
+    const season = teamSeason(doc, id, entry);
+    if (season) teamStats.push({ name, periods: { season } });
+    const rows = playerRows(entry);
+    if (rows.length) players.push({ club_id: id, name, source_url: `https://mkosz.hu/csapat-statisztika/${doc.season}/${comp.code}/${id}`, columns: PLAYER_COLUMNS, players: rows });
+    if (entry.squad?.length || entry.staff?.length) pages.push({ club_id: id, name, stats_url: null, team_url: `https://mkosz.hu/csapat/${doc.season}/${comp.code}/${id}/x`, columns: PLAYER_COLUMNS, stats: [], hall: entry.hall || null,
+      roster: (entry.squad || []).map(p => ({ number: unsetNumbers(entry.squad) ? null : p.number, name: p.name, url: p.id ? `https://mkosz.hu/jatekos/${doc.season}/${comp.code}/${p.id}` : null, nationality: null, flag: null, birth_year: p.birth_year, position: p.position, height: p.height, weight: p.weight })),
+      coaches: entry.staff || [], zones: [], team_records: [], player_records: [] });
+  }
+  const upd = stats?.updated_at || null;
+  return {
+    teamStats: { league: comp.label, source: 'hunbasket', source_url: 'https://mkosz.hu/', updated_at: upd, teams: teamStats, categories: { season: 'Összes mérkőzés' }, metrics: [] },
+    players: { league: comp.label, source: 'mkosz.hu', season: doc.season, stat_type: 'average', updated_at: upd, teams: players },
+    teamPages: { league: comp.label, updated_at: upd, teams: pages },
+  };
 }
 
 /** Logo URL candidates of a team (relative to graphics/): the owner's file by id, the hand list, the club mapping, then the site's GIF (only works when the browser may read it). */
@@ -81,6 +145,7 @@ export function logoCandidates(id, doc, logos = {}) {
 }
 
 /** Everything the studio needs for one competition. */
-export function buildYouth(doc, comp) {
-  return { clubs: clubTable(doc, comp), files: { fixtures: fixturesFile(doc, comp), standings: standingsFile(doc), referees: refereesFile(doc, comp) } };
+export function buildYouth(doc, comp, stats = null) {
+  const sf = stats ? statsFiles(doc, stats, comp) : null;
+  return { clubs: clubTable(doc, comp), files: { fixtures: fixturesFile(doc, comp), standings: standingsFile(doc), referees: refereesFile(doc, comp), ...(sf ? { teamStats: sf.teamStats, players: sf.players, teamPages: sf.teamPages } : {}) } };
 }

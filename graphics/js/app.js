@@ -109,6 +109,21 @@ async function ensureTextures(t) {
   for (const el of t.elements) if (el.texture && !images['tex/' + el.texture]) { try { await loadImage('tex/' + el.texture, el.texture); } catch { /* the panel falls back to its plain fill */ } }
 }
 
+/** The fixed rest of the PSD (titles, logo strip). Youth entry: the Hunbasket · Tippmix · MKOSZ strip is baked into it BELOW the panel, so everything under the panel's bottom edge is cleared (owner 2026-12-27: no Tippmix on any youth graphic). */
+async function loadBackground(t) {
+  const img = await loadImage('bg/' + t.id, t.background);
+  if (!YOUTH || !img) return img;
+  const key = 'bg/' + t.id + '/youth';
+  if (images[key]) return images[key];
+  const pe = t.elements.find(e => e.id === 'panel' && e.type === 'framed');
+  if (!pe) return img;
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+  const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+  const k = img.height / t.height, bottom = (pe.box[1] + pe.box[3] / 2 + (pe.sw || 0)) * k;
+  g.clearRect(0, bottom, c.width, c.height - bottom);
+  images[key] = c; return c;
+}
+
 function loadImage(key, url) {
   if (images[key]) return Promise.resolve(images[key]);
   return new Promise(resolve => {
@@ -128,9 +143,10 @@ async function loadYouthComp(code) {
   const comp = YC.cfg.competitions.find(c => c.code === code) || YC.cfg.competitions[0];
   const doc = await jfetch(`${YOUTH_DATA}youth_${comp.code}.json?v=${Date.now()}`);
   const slot = comp.gender === 'girls' ? 'women' : 'men', other = slot === 'men' ? 'women' : 'men';
-  const b = buildYouth(doc, comp);
+  const stats = await jfetch(`${YOUTH_DATA}youth_stats_${comp.code}.json?v=${Date.now()}`).catch(() => null); // team / player statistics + squads (scripts/update_youth_stats.py); absent until collected
+  const b = buildYouth(doc, comp, stats);
   installClubs(slot, b.clubs); installClubs(other, {});
-  const files = { [SOURCES.fixtures[slot]]: b.files.fixtures, [SOURCES.standings[slot]]: b.files.standings, [SOURCES.referees[slot]]: b.files.referees };
+  const files = { [SOURCES.fixtures[slot]]: b.files.fixtures, [SOURCES.standings[slot]]: b.files.standings, [SOURCES.referees[slot]]: b.files.referees, ...(b.files.teamStats ? { [SOURCES.teamStats[slot]]: b.files.teamStats, [SOURCES.players[slot]]: b.files.players, [SOURCES.teamPages[slot]]: b.files.teamPages } : {}) };
   store = await loadDashboard(async f => { if (files[f]) return files[f]; throw new Error('not collected for the youth competitions yet'); });
   for (const k of Object.keys(images)) if (/^(men|women)\//.test(k)) delete images[k]; // the club ids belong to the competition
   YC.comp = comp; YC.doc = doc; state.comp = comp.code; state.league = slot;
@@ -1108,6 +1124,7 @@ function autoValues() {
   const f = store.freshness(lg);
   const stale = Object.entries(f).filter(([, x]) => x.stale).map(([k]) => ({ fixtures: 'menetrend', standings: 'tabella', teamStats: 'csapatstatisztika', players: 'játékosstatisztika' }[k]));
   if (stale.length && t.type !== 'referees' && !isLiveType(t.type)) info.notices.push({ text: `Régi adat (48 óránál régebbi): ${stale.join(', ')}. Adás előtt ellenőrizd az értékeket.` });
+  if (YOUTH && t.elements.some(e => e.id === 'strip')) v.strip = { ...(v.strip || {}), visible: false }; // no Hunbasket · Tippmix · MKOSZ strip on any youth graphic (owner 2026-12-27)
   if (YOUTH && youthBorder() && t.elements.some(e => e.id === 'panel' && e.type === 'framed')) v.panel = { ...(v.panel || {}), stroke: youthBorder() };
   if (isCup() && t.elements.some(e => e.id === 'panel' && e.type === 'framed')) v.panel = { ...(v.panel || {}), stroke: cupBorder() }; // the cup tab: every panel border in the cup's colour
   return { v, info };
@@ -1358,7 +1375,7 @@ async function update(full) {
     $('fileName').value = fileName(values);
   }
   $('notices').innerHTML = info.notices.map(n => `<div class="notice ${n.bad ? 'bad' : ''}">${esc(n.text)}</div>`).join('');
-  const bg = t.background ? await loadImage('bg/' + t.id, t.background) : null;
+  const bg = t.background ? await loadBackground(t) : null;
   await ensureTextures(t);
   await ensureImages(values);
   if (seq !== updateSeq) return;
@@ -1458,7 +1475,7 @@ async function renderForPackage(item, m) {
     const t = tpl();
     const { v: auto, info } = autoValues();
     const values = mergedValues(auto);
-    const bg = t.background ? await loadImage('bg/' + t.id, t.background) : null;
+    const bg = t.background ? await loadBackground(t) : null;
   await ensureTextures(t);
     await ensureImages(values);
     const canvas = document.createElement('canvas');
