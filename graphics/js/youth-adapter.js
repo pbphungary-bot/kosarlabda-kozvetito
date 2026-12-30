@@ -40,13 +40,12 @@ export function clubTable(doc, comp) {
 export function allGames(doc, comp) {
   const names = new Map(finalGames(doc, comp).map(g => [g.game || `${g.home}|${g.away}|${g.date}`, g]));
   const seen = new Set(), out = [];
-  for (const p of doc.phases || []) for (const g of p.games || []) {
+  (doc.phases || []).forEach((p, phaseIdx) => { for (const g of p.games || []) {
     const key = g.game || `${p.name}|${g.date}|${g.home}|${g.away}`;
     if (seen.has(key)) continue;
     seen.add(key);
     const fin = names.get(key);
-    out.push({ ...g, key, phaseName: p.name, round: fin?.name || (p.final ? null : shortPhase(p.name)), venue: g.venue || (p.final ? p.venue?.name : null) || null, isFinal: !!p.final });
-  }
+    out.push({ ...g, key, phaseName: p.name, phaseIdx, round: fin?.name || (p.final ? null : shortPhase(p.name)), venue: g.venue || (p.final ? p.venue?.name : null) || null, isFinal: !!p.final }); } });
   return out;
 }
 
@@ -57,7 +56,7 @@ export function fixturesFile(doc, comp) {
   const nm = id => shortName(doc.teams?.[id]?.name);
   const matches = allGames(doc, comp).filter(g => nm(g.home) && nm(g.away)).map(g => {
     const played = Number.isFinite(g.homeScore) && Number.isFinite(g.awayScore);
-    return { round: g.round || '', home: nm(g.home), away: nm(g.away), result: played ? `${g.homeScore}–${g.awayScore}` : 'Előzetes', date: huDate(g.date), time: g.time || '', status: played ? 'finished' : 'scheduled', url: `youth:${comp.code}:${g.key}`, youth: { t1: comp.name.toUpperCase(), t2: `${comp.label} ${seasonLabel(doc)}` }, venue: g.venue || null };
+    return { round: g.round || '', home: nm(g.home), away: nm(g.away), result: played ? `${g.homeScore}–${g.awayScore}` : 'Előzetes', date: huDate(g.date), time: g.time || '', status: played ? 'finished' : 'scheduled', url: `youth:${comp.code}:${g.key}`, youth: { t1: comp.name.toUpperCase(), t2: `${comp.label} ${seasonLabel(doc)}`, ph: g.isFinal ? 'Döntő' : shortPhase(g.phaseName), pi: g.isFinal ? 9999 : g.phaseIdx }, venue: g.venue || null };
   });
   return { competition: comp.label, source: `https://mkosz.hu/utanpotlas/${doc.season}/${comp.code}/`, matches, extra: [], updated_at: doc.updated_at || null };
 }

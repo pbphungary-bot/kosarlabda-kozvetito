@@ -538,6 +538,46 @@ function formTpl(id, league, rows) {
   return t;
 }
 
+// ───────────────────────── Szezon eredményei (youth, owner 2026-12-30: "the way we show our audience the results of each final-eight team") ─────────────────────────
+// Header: crest, team name, the place it qualified from, the WHOLE-season record and the record against the other final-eight teams; below, one column per phase with
+// every game of the season (opponent crest + score, green win / red loss, "@" = away). The panel grows with the busiest phase.
+export const SEASON_MAX_PHASES = 7;
+export function seasonLayout(phases) {
+  const n = Math.max(1, Math.min(SEASON_MAX_PHASES, phases.length)), rows = Math.max(1, Math.max(0, ...phases.map(p => p.games.length)));
+  const rowH = Math.max(30, Math.min(62, Math.floor(600 / rows)));
+  return { n, rows, rowH };
+}
+function seasonTpl(id, league, layout = { n: 4, rows: 10, rowH: 60 }) {
+  const { n, rows, rowH } = layout, X = 60, Y = 40, PW = 1800, head = 240, colHead = 64, pad = 30, PH = pad + head + colHead + rows * rowH + pad;
+  const op = 0.9882, colW = (PW - 2 * pad) / n, txt = (size, extra) => ({ type: 'text', size, tracking: 20, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
+  const els = [panelFrame(league, X, Y, PW, PH)];
+  els.push(
+    { id: 'logo', type: 'image', label: 'Csapat logója', group: 'Csapat', box: [X + pad + 100, Y + pad + 110, 190, 190], fit: 'contain', opacity: op, logoOutline: true },
+    txt(110, { id: 'name', label: 'Csapat neve', group: 'Csapat', x: X + pad + 230, y: Y + pad + 105, align: 'left', maxWidth: 760, minScale: 0.5, caps: true }),
+    txt(52, { id: 'qual', label: 'Honnan jutott be', group: 'Csapat', x: X + pad + 230, y: Y + pad + 175, align: 'left', maxWidth: 760, color: '#f4c542' }),
+    txt(40, { id: 'rec.label', label: 'Egész szezon – felirat', group: 'Mérleg', x: X + PW - pad - 560, y: Y + pad + 60, align: 'center', maxWidth: 500 }),
+    txt(96, { id: 'rec.val', label: 'Egész szezon mérlege', group: 'Mérleg', x: X + PW - pad - 560, y: Y + pad + 160, align: 'center', maxWidth: 500 }),
+    txt(40, { id: 'fe.label', label: 'A döntő mezőnye ellen – felirat', group: 'Mérleg', x: X + PW - pad - 190, y: Y + pad + 60, align: 'center', maxWidth: 360 }),
+    txt(96, { id: 'fe.val', label: 'A döntő mezőnye ellen', group: 'Mérleg', x: X + PW - pad - 190, y: Y + pad + 160, align: 'center', maxWidth: 360, minScale: 0.4 }),
+  );
+  for (let c = 0; c < n; c++) {
+    const cx = X + pad + c * colW + colW / 2, g = `${c + 1}. szakasz`;
+    els.push(txt(46, { id: `p${c}.head`, label: `${c + 1}. szakasz – neve`, group: g, x: cx, y: Y + pad + head + 46, align: 'center', maxWidth: colW - 24, color: '#f4c542', caps: true, minScale: 0.5 }));
+    for (let r = 0; r < rows; r++) {
+      const top = Y + pad + head + colHead + r * rowH, lh = rowH - 6;
+      els.push(
+        { id: `p${c}.r${r}.logo`, type: 'image', label: `${c + 1}. szakasz, ${r + 1}. meccs – ellenfél`, group: g, box: [cx - 80, top + rowH / 2, lh * 1.3, lh], fit: 'contain', opacity: op, logoOutline: true },
+        txt(Math.round(rowH * 0.7), { id: `p${c}.r${r}.score`, label: `${c + 1}. szakasz, ${r + 1}. meccs – eredmény`, group: g, x: cx - 80 + lh * 0.65 + 14, y: top + rowH * 0.74, align: 'left', maxWidth: Math.max(60, colW / 2 + 80 - lh * 0.65 - 24) }),
+      );
+    }
+  }
+  const t = base(id, league, 'seasonresults', 'Szezon eredményei', 'Szezon eredményei', { elements: els, background: null, reference: null, thumb: `templates/form-${league}/thumb.jpg`, youth: true });
+  t.panel = { box: [X, Y, X + PW, Y + PH], alpha: 0.965 };
+  t.inner = { box: [X + 8, Y + 8, X + PW - 8, Y + PH - 8], r: 22 };
+  return t;
+}
+export const SEASON_BUILDERS = { 'seasonresults-men': l => seasonTpl('seasonresults-men', 'men', l), 'seasonresults-women': l => seasonTpl('seasonresults-women', 'women', l) };
+
 // ───────────────────────── Következő 5 (the next five games of both teams, owner 2026-12-19) ─────────────────────────
 // The two-team Forma layout with the NEXT five games: per game the opponent's logo (a foreign opponent: its name over the competition's logo, as in Forma) and, where the score would be, the date and the time. Soonest on the left.
 function nextFiveTpl(id, league) {
@@ -1382,6 +1422,7 @@ const TEMPLATE_LIST = [
   extraTpl('extra-women', 'women'),
   nextmatch('nextmatch-men', 'men'),
   nextmatch('nextmatch-women', 'women'),
+  seasonTpl('seasonresults-men', 'men'), seasonTpl('seasonresults-women', 'women'),
   nextmatch('nextmatchyouth-men', 'men', true),
   nextmatch('nextmatchyouth-women', 'women', true),
   referees('referees-men', 'men', 'Sporik ffi alap.psd', {
@@ -1414,7 +1455,7 @@ function youthIntro(league, src) {
 }
 for (const lg of ['men', 'women']) TEMPLATE_LIST.push(youthIntro(lg, TEMPLATE_LIST.find(x => x.id === `intro-${lg}`)));
 
-export const TEMPLATE_ORDER = ['intro', 'nextmatch', 'referees', 'roster', 'rostergrid', 'comparison', 'teamstats', 'results', 'resultrows', 'schedule', 'form', 'formpair', 'nextfive', 'h2h', 'tiebreak', 'cupdraw', 'cupwin', 'cupqual', 'playercompare', 'playerspecial', 'coach', 'extra', 'livestat', 'liveteam', 'liveleaders'];
+export const TEMPLATE_ORDER = ['intro', 'nextmatch', 'referees', 'roster', 'rostergrid', 'comparison', 'teamstats', 'results', 'resultrows', 'schedule', 'form', 'formpair', 'nextfive', 'seasonresults', 'h2h', 'tiebreak', 'cupdraw', 'cupwin', 'cupqual', 'playercompare', 'playerspecial', 'coach', 'extra', 'livestat', 'liveteam', 'liveleaders'];
 const orderOf = t => { const i = TEMPLATE_ORDER.indexOf(t.type); return i < 0 ? TEMPLATE_ORDER.length : i; };
 for (const lg of ['men', 'women']) TEMPLATE_LIST.push(cupIntro(lg, TEMPLATE_LIST.find(x => x.id === `intro-${lg}`)));
 // the live box score "Statisztika" (till now OBS-only) as a studio graphic of the Magyar Kupa tab: the statistics of the pairing's earlier meeting (owner 2026-12-26); its height follows the players of the loaded game (app.js tpl())
@@ -1423,6 +1464,7 @@ export const TEMPLATES = TEMPLATE_LIST.map((t, i) => [t, i]).sort((a, b) => orde
 
 export const TEMPLATE_TYPES = {
   nextmatch: 'Következik',
+  seasonresults: 'Szezon eredményei',
   intro: 'Intro',
   comparison: 'Csapatok összevetése',
   playercompare: PC_LABEL,

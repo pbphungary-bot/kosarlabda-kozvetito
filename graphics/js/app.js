@@ -7,12 +7,12 @@ import { readFile } from './xlsx.js';
 import * as LAY from './layout.js';
 import { importWorkbook, detectLeague, clubLabel, parseEredmenyekText, compKey } from './importer.js';
 import { club, CLUBS, clubIdStrict, FORMER_LOGOS } from './clubs.js';
-import { CUP_COLOR, liveBoxTemplate, TB_PANEL, TEMPLATES, TEMPLATE_TYPES, templateById, rosterBuild, psBuild, psNormalize, rosterDims, STAT_ROWS, PC_BUILDERS, pcRowKeys, LIVE_BUILDERS, TEAMSTATS_BUILDERS, TEAMSTATS_MAX, LIVE_TEAM_BUILDERS, TEAM_LOOKS, TEAM_LOOK_LABELS, TEAM_LOOK_DEFAULT_KEY, storedTeamLook, teamLook, LIVE_LEADER_BUILDERS, LIVE_TEAM_STATS, liveTeamKeys, LIVE_VARIANTS, LIVE_STATS, liveKeys, liveVariant, LIVE_CORNERS, liveCorner, BUG, bugSizeOf, COACH_LOOKS, coachLook } from './templates.js';
+import { CUP_COLOR, liveBoxTemplate, TB_PANEL, TEMPLATES, TEMPLATE_TYPES, templateById, rosterBuild, psBuild, psNormalize, rosterDims, STAT_ROWS, PC_BUILDERS, pcRowKeys, SEASON_BUILDERS, seasonLayout, LIVE_BUILDERS, TEAMSTATS_BUILDERS, TEAMSTATS_MAX, LIVE_TEAM_BUILDERS, TEAM_LOOKS, TEAM_LOOK_LABELS, TEAM_LOOK_DEFAULT_KEY, storedTeamLook, teamLook, LIVE_LEADER_BUILDERS, LIVE_TEAM_STATS, liveTeamKeys, LIVE_VARIANTS, LIVE_STATS, liveKeys, liveVariant, LIVE_CORNERS, liveCorner, BUG, bugSizeOf, COACH_LOOKS, coachLook } from './templates.js';
 import { render, loadFonts, measure, logoOutlines } from './engine.js';
 import { createPanels } from './panels.js';
 import { PACKAGE_ITEMS, fileNameFor, zipName, readmeText, buildZip } from './package.js';
 import {
-  bindComparison, bindPlayerCompare, bindPlayerSpecial, pageSeasons, playerIdFor, gameCount, bindRoster, rosterPlayers, bindCupWinners, bindLiveBox, boxPlayers, isForeign, bindForm, bindNextFive, bindH2H, bindTiebreak, bindCupDraw, bindCupQual, applyTiebreakDims, tbDims, TB_DIM_LIMITS, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
+  bindComparison, bindPlayerCompare, bindPlayerSpecial, pageSeasons, playerIdFor, gameCount, bindRoster, rosterPlayers, bindCupWinners, bindLiveBox, boxPlayers, isForeign, bindForm, bindSeasonResults, bindNextFive, bindH2H, bindTiebreak, bindCupDraw, bindCupQual, applyTiebreakDims, tbDims, TB_DIM_LIMITS, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
   , PHOTO_OUTLINE_MAX, photoOutlineSize
 } from './binders.js';
 import { decodeFeed, parseGame, gameCode, feedUrl, feedProblem, applyOfficialNames, needsOfficialNames } from './live.js';
@@ -194,6 +194,11 @@ const tpl = () => {
   if (t.type === 'playercompare') { // key players: only the chosen rows, the panel is as tall as they are
     const rows = pcRowKeys(state.sel[t.league]?.pc?.rows), key = t.id + '|' + rows.join();
     if (!psCache.has(key)) { if (psCache.size > 40) psCache.clear(); psCache.set(key, PC_BUILDERS[t.id](rows)); }
+    return psCache.get(key);
+  }
+  if (t.type === 'seasonresults' && store) { // youth: one column per phase, as many rows as the busiest phase has games
+    const L = seasonLayout(bindSeasonResults(store, t.league, state.sel[t.league]?.teamId).phases), key = `${t.id}|${L.n}|${L.rows}|${L.rowH}`;
+    if (!psCache.has(key)) { if (psCache.size > 40) psCache.clear(); psCache.set(key, SEASON_BUILDERS[t.id](L)); }
     return psCache.get(key);
   }
   if (t.type === 'teamstats') { // player table: as many rows as players are shown (up to TEAMSTATS_MAX); more than the PSD's rows make the rows tighter
@@ -1029,6 +1034,9 @@ function autoValues() {
     else if (t.type === 'playercompare') { const T = pcTeams(m); v = bindPlayerCompare(store, lg, T.homeId, T.awayId, { ...(s.pc || {}), photoIds, srcColor: s.srcColor, uploads: { home: !!images['upload/pcHome'], away: !!images['upload/pcAway'] } }); }
     else v = bindIntro(store, lg, m, lsGet(LS.venues, {}));
     if (m.custom && t.type === 'intro') info.notices.push({ text: 'Egyéni párosítás: a forduló és az időpont nem az adatokból jön – írd be kézzel.' });
+  } else if (t.type === 'seasonresults') {
+    v = bindSeasonResults(store, lg, s.teamId).values;
+    if (!store.clubs(lg).some(c => c.finalist)) info.notices.push({ text: 'Még egy csapat sem biztos döntős: a „döntő mezőnye ellen" mérleg addig nem számolható.' });
   } else if (t.type === 'form') {
     v = bindForm(store, lg, [s.teamId]);
     if (store.playedGames(lg, s.teamId).length < 5) info.notices.push({ text: 'Ennek a csapatnak 5-nél kevesebb lejátszott meccse van: az üres oszlopok nem jelennek meg.' });

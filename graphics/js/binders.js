@@ -730,6 +730,43 @@ export function bindForm(store, lg, teamIds) {
   return v;
 }
 
+// ───────────────────────── youth: the season of a team (owner 2026-12-30) ─────────────────────────
+/** The played games of a youth team by phase, in the order of the season; `vsFinal` marks an opponent that is qualified for the final too. */
+export function seasonGames(store, lg, teamId) {
+  const by = new Map();
+  for (const m of store.teamFixtures(lg, teamId)) {
+    if (!m.score || !m.youth) continue;
+    const key = m.youth.ph || m.round || '', own = m.homeId === teamId;
+    (by.get(key) || by.set(key, { name: key, pi: m.youth.pi ?? 0, games: [] }).get(key)).games.push({ m, own: own ? m.score.home : m.score.away, opp: own ? m.score.away : m.score.home, home: own, oppId: own ? m.awayId : m.homeId, oppName: own ? m.away : m.home });
+  }
+  const phases = [...by.values()].sort((a, b) => a.pi - b.pi);
+  phases.forEach(p => p.games.sort((a, b) => (a.m.date || '').localeCompare(b.m.date || '') || a.m.idx - b.m.idx));
+  return phases;
+}
+export function bindSeasonResults(store, lg, teamId, max = 7) {
+  const SRC = 'Hunbasket / MKOSZ – a szezon összes meccse', all = seasonGames(store, lg, teamId), phases = all.slice(-max), c = club(lg, teamId), v = {};
+  const fin = store.clubs(lg).filter(x => x.finalist);
+  const rec = g => { const w = g.filter(x => x.own > x.opp).length; return { w, l: g.filter(x => x.own < x.opp).length }; };
+  const flat = all.flatMap(p => p.games), r = rec(flat), fe = rec(flat.filter(x => fin.some(f => f.id === x.oppId) && x.oppId !== teamId));
+  const st = store.standing(lg, teamId);
+  v.logo = logo(lg, teamId);
+  v.name = { text: c?.intro || c?.official || '', source: SRC };
+  v.qual = st?.group && st.rank != null ? { text: `${st.group} ${st.rank}. hely`, source: 'MKOSZ – a döntő előtti utolsó csoport' } : field(null, 'MKOSZ', { note: 'Nem található, melyik csoportból jutott be.' });
+  v['rec.label'] = { text: 'EGÉSZ SZEZON', source: 'Fix felirat' };
+  v['rec.val'] = flat.length ? { text: `${r.w}–${r.l}`, source: SRC } : field(null, SRC, { note: 'Nincs lejátszott meccs.' });
+  v['fe.label'] = { text: 'A DÖNTŐ MEZŐNYE ELLEN', source: 'Fix felirat' };
+  v['fe.val'] = fin.length >= 8 ? { text: `${fe.w}–${fe.l}`, source: SRC } : { text: 'MÉG NEM ISMERT', source: 'A döntő mezőnye még nincs meg (nincs kitalálva)', color: '#c9c9c9' };
+  phases.forEach((p, ci) => {
+    v[`p${ci}.head`] = { text: p.name, source: SRC };
+    p.games.forEach((g, ri) => {
+      const k = `p${ci}.r${ri}`, win = g.own > g.opp;
+      v[`${k}.logo`] = g.oppId ? logo(lg, g.oppId) : { src: '', source: `${g.oppName} (nincs logó)` };
+      v[`${k}.score`] = { text: `${g.home ? '' : '@ '}${g.own}–${g.opp}`, source: `${SRC}${g.home ? ' – hazai' : ' – idegenbeli (@)'}`, color: win ? '#1fbf1b' : '#ef4036' };
+    });
+  });
+  return { values: v, phases };
+}
+
 // ───────────────────────── Magyar Kupa kisokos (owner 2026-12-19) ─────────────────────────
 /** Splits a condition into at most two lines at a space near the middle (the cell is two lines high); a short text stays on one line. */
 function cqLines(text, max = 36) {
