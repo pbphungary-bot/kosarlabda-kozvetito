@@ -2,10 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { seasonRecord, teamGames, qualifiedFrom, qualifiedLabel, finalGames, nextGame, shortPhase } from '../graphics/youth/js/youth-data.js';
-import { introValues, nextValues } from '../graphics/youth/js/youth-values.js';
-import { introTemplate, nextTemplate } from '../graphics/youth/js/youth-templates.js';
-
+import { seasonRecord, teamGames, qualifiedFrom, qualifiedLabel, finalGames, nextGame, shortPhase } from '../graphics/js/youth-data.js';
 const load = c => JSON.parse(readFileSync(new URL(`./fixtures/youth/x2526/youth_${c}.json`, import.meta.url)));
 
 test('season record counts every phase once and only played games', () => {
@@ -64,18 +61,3 @@ test('next game = the first one without a score; nothing listed → null', () =>
   assert.equal(nextGame(d, { ageGroup: 'U16' }), null);
 });
 
-test('values: missing parts are flagged, never invented; the border colour is the competition colour', () => {
-  const d = load('whunu16'), comp = { name: 'Nemzeti Kadett Bajnokság (leány)', label: 'U16 leány', color: '#df1f91', ageGroup: 'U16' };
-  const g = finalGames(d, comp)[11];
-  const v = introValues({ doc: d, comp, game: g, seasonLabel: '2025/26', logoSrc: () => null });
-  assert.equal(v['home.rank'].text, qualifiedLabel(qualifiedFrom(d, g.home)));
-  assert.match(v['home.record'].text, /^Mérleg: \d+ gy – \d+ v$/);
-  assert.equal(v['home.logo'].missing, true);
-  assert.equal(v.round.text, 'Döntő - 2026.05.24.');
-  const n = nextValues({ doc: d, game: g, logoSrc: id => `l${id}` });
-  assert.equal(n.phase.text, 'Döntő');
-  assert.equal(n.time.missing, true, 'no clock time in the data → flagged');
-  assert.equal(nextValues({ doc: d, game: g, logoSrc: () => null, override: { time: '16.30' } }).time.text, '16.30');
-  assert.equal(introTemplate('#df1f91').elements.find(e => e.id === 'panel').stroke, '#df1f91');
-  assert.ok(nextTemplate('#039445').elements.find(e => e.id === 'panel'));
-});

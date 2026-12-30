@@ -95,6 +95,17 @@ const EXACT = {
   },
 };
 
+/**
+ * Youth mode (owner 2026-12-30): the studio runs on the teams of ONE youth competition per slot (boys = 'men' slot, girls = 'women' slot, so the templates keep
+ * the NB I/A frame colours). The club table of that slot is replaced by the competition's teams and the NB I/A name variants are switched off, so a youth
+ * "NKA Pécs" can never resolve to an NB I/A club id. Never called on the NB I/A studio page.
+ */
+export function installClubs(league, table) {
+  for (const k of Object.keys(CLUBS[league])) delete CLUBS[league][k];
+  Object.assign(CLUBS[league], table);
+  for (const k of Object.keys(EXACT[league])) delete EXACT[league][k];
+}
+
 /** Exact match only: known name variants, official or short name. No fuzzy rules. */
 export function clubIdStrict(league, name) {
   const clubs = CLUBS[league];

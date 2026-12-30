@@ -187,6 +187,10 @@ def parse_phase(html, code):
                 game = got[0]
                 if v:
                     game['venue'] = v['name']
+                ref = tr.select_one('td.champ_round_table_referee')  # the final's page lists the three referees of each game
+                names = [clean(x) for x in clean(ref.get_text(' ')).split(',')] if ref else []
+                if any(names):
+                    game['referees'] = [x for x in names if x]
                 games.append(game)
                 add(got[1])
         if v and venue is None:

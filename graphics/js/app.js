@@ -1,6 +1,8 @@
 import { levelGroups, miniTable } from './tiebreak.js';
 import { kupaStatus } from './kupaqual.js';
 import { loadDashboard, LEAGUES, SOURCES, gameKey, windowText } from './data.js';
+import { installClubs } from './clubs.js';
+import { buildYouth, logoCandidates, teamOfClub } from './youth-adapter.js';
 import { readFile } from './xlsx.js';
 import * as LAY from './layout.js';
 import { importWorkbook, detectLeague, clubLabel, parseEredmenyekText, compKey } from './importer.js';
@@ -19,6 +21,9 @@ import { imageUrl } from './image-urls.js';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LS = { state: 'nbia.studio.state.v1', presets: 'nbia.studio.presets.v1', venues: 'nbia.studio.venues.v1', excel: 'nbia.studio.excel.v1', layouts: 'nbia.studio.layouts.v1' };
+/** Youth entry (owner 2026-12-30): `graphics/youth/` opens THIS studio on the teams of one youth competition (boys = the 'men' slot, girls = the 'women' slot, so the templates, frame and options are the NB I/A ones). Own saved settings. */
+const YOUTH = /\/youth\/?(index\.html)?$/.test(location.pathname) || new URLSearchParams(location.search).has('youth');
+if (YOUTH) for (const k of Object.keys(LS)) LS[k] += '.youth';
 const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } };
 
@@ -29,6 +34,7 @@ const COLORS = [
 
 const state = Object.assign({
   league: 'men',
+  comp: 'hunu18', // youth entry: the competition code
   template: { men: 'intro-men', women: 'intro-women' },
   sel: { men: {}, women: {} },
   overrides: {},
@@ -51,7 +57,13 @@ const CUP_ORDER = [...CUP_OWN, 'intro', 'nextmatch', 'comparison', 'h2h', 'livet
 const CUP_LABELS = { liveteam: 'Eddigi meccs – csapatok összevetése', liveleaders: 'Eddigi meccs – három vezető', livebox: 'Eddigi meccs – Statisztika' };
 const modeTemplates = () => (isCup()
   ? CUP_ORDER.map(ty => TEMPLATES.find(t => t.type === ty && t.league === state.league && (ty !== 'intro' || t.cup))).filter(Boolean) // the cup tab has its own Intro (title, round line)
-  : TEMPLATES.filter(t => t.league === state.league && !CUP_OWN.includes(t.type) && !t.cup && !t.cupOnly));
+  : YOUTH ? youthTemplates()
+    : TEMPLATES.filter(t => t.league === state.league && !CUP_OWN.includes(t.type) && !t.cup && !t.cupOnly && !t.youth));
+/** Youth entry: the NB I/A graphics, where a youth variant exists (Intro with the competition's title, Következik with the phase) it replaces the NB one. */
+function youthTemplates() {
+  const list = TEMPLATES.filter(t => t.league === state.league && !CUP_OWN.includes(t.type) && !t.cup && !t.cupOnly), has = new Set(list.filter(t => t.youth).map(t => t.type));
+  return list.filter(t => t.youth || !has.has(t.type));
+}
 /** Every graphic of the Magyar Kupa tab carries the cup's colour on its panel border (official colours, owner 2026-12-26); the operator can change it per league (kept in the browser). */
 const cupBorder = () => { const c = (sel().cupBorder || '').trim(); return /^#[0-9a-f]{6}$/i.test(c) ? c : CUP_COLOR[state.league]; };
 let store = null;
@@ -78,7 +90,7 @@ function syncLiveSettings() {
     for (const k of LIVE_SHARED) if (from[k] !== undefined) to[k] = JSON.parse(JSON.stringify(from[k]));
   }
 }
-const saveState = () => { syncLiveSettings(); modes[state.mode].league = state.league; lsSet(LS.state, { league: modes.nb.league, template: modes.nb.template, sel: modes.nb.sel, mode: state.mode, cupMode: { sel: modes.cup.sel, template: modes.cup.template, league: modes.cup.league }, overrides: state.overrides, teamOv: state.teamOv, zoom: state.zoom, baseOpacity: state.baseOpacity }); };
+const saveState = () => { syncLiveSettings(); modes[state.mode].league = state.league; lsSet(LS.state, { comp: state.comp, league: modes.nb.league, template: modes.nb.template, sel: modes.nb.sel, mode: state.mode, cupMode: { sel: modes.cup.sel, template: modes.cup.template, league: modes.cup.league }, overrides: state.overrides, teamOv: state.teamOv, zoom: state.zoom, baseOpacity: state.baseOpacity }); };
 const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); };
 
 let photoIds = new Set(); // ids of the downloaded player photos (players/index.json); a missing photo shows the placeholder
@@ -97,6 +109,21 @@ async function ensureTextures(t) {
   for (const el of t.elements) if (el.texture && !images['tex/' + el.texture]) { try { await loadImage('tex/' + el.texture, el.texture); } catch { /* the panel falls back to its plain fill */ } }
 }
 
+/** The fixed rest of the PSD (titles, logo strip). Youth entry: the Hunbasket · Tippmix · MKOSZ strip is baked into it BELOW the panel, so everything under the panel's bottom edge is cleared (owner 2026-12-27: no Tippmix on any youth graphic). */
+async function loadBackground(t) {
+  const img = await loadImage('bg/' + t.id, t.background);
+  if (!YOUTH || !img) return img;
+  const key = 'bg/' + t.id + '/youth';
+  if (images[key]) return images[key];
+  const pe = t.elements.find(e => e.id === 'panel' && e.type === 'framed');
+  if (!pe) return img;
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+  const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+  const k = img.height / t.height, bottom = (pe.box[1] + pe.box[3] / 2 + (pe.sw || 0)) * k;
+  g.clearRect(0, bottom, c.width, c.height - bottom);
+  images[key] = c; return c;
+}
+
 function loadImage(key, url) {
   if (images[key]) return Promise.resolve(images[key]);
   return new Promise(resolve => {
@@ -107,7 +134,37 @@ function loadImage(key, url) {
   });
 }
 
+// ───────────────────────── youth entry: one competition's teams in the studio ─────────────────────────
+let YC = null; // { cfg, logos, comp, doc }
+const YOUTH_DATA = new URLSearchParams(location.search).get('ydata') || '../data/'; // ?ydata=<folder> reads the youth_<code>.json files from another folder (tests, an earlier season)
+const jfetch = async u => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(`${u} ${r.status}`); return r.json(); };
+async function loadYouthComp(code) {
+  YC ||= { cfg: await jfetch('../data/youth_competitions.json'), logos: await jfetch('../data/youth_logos.json').catch(() => ({})) };
+  const comp = YC.cfg.competitions.find(c => c.code === code) || YC.cfg.competitions[0];
+  const doc = await jfetch(`${YOUTH_DATA}youth_${comp.code}.json?v=${Date.now()}`);
+  const slot = comp.gender === 'girls' ? 'women' : 'men', other = slot === 'men' ? 'women' : 'men';
+  const stats = await jfetch(`${YOUTH_DATA}youth_stats_${comp.code}.json?v=${Date.now()}`).catch(() => null); // team / player statistics + squads (scripts/update_youth_stats.py); absent until collected
+  const b = buildYouth(doc, comp, stats);
+  installClubs(slot, b.clubs); installClubs(other, {});
+  const files = { [SOURCES.fixtures[slot]]: b.files.fixtures, [SOURCES.standings[slot]]: b.files.standings, [SOURCES.referees[slot]]: b.files.referees, ...(b.files.teamStats ? { [SOURCES.teamStats[slot]]: b.files.teamStats, [SOURCES.players[slot]]: b.files.players, [SOURCES.teamPages[slot]]: b.files.teamPages } : {}) };
+  store = await loadDashboard(async f => { if (files[f]) return files[f]; throw new Error('not collected for the youth competitions yet'); });
+  for (const k of Object.keys(images)) if (/^(men|women)\//.test(k)) delete images[k]; // the club ids belong to the competition
+  YC.comp = comp; YC.doc = doc; state.comp = comp.code; state.league = slot;
+}
+/** the competition's colour on every panel border (the NB I/A look, only the outline colour is the competition's) */
+const youthBorder = () => YC?.comp?.color;
+function loadImageCors(key, url) {
+  return new Promise(res => { const i = new Image(); if (/^https?:/.test(url)) i.crossOrigin = 'anonymous'; i.onload = () => { images[key] = i; res(true); }; i.onerror = () => res(false); i.src = url; });
+}
+async function loadYouthLogos(lg) {
+  await Promise.all(Object.keys(CLUBS[lg]).map(async k => {
+    const key = `${lg}/${k}`; if (images[key]) return;
+    for (const u of logoCandidates(teamOfClub(k), YC.doc, YC.logos)) if (await loadImageCors(key, u)) break; // none works → the team shows as missing, never an invented crest
+  }));
+}
+
 async function loadLeagueImages(lg) {
+  if (YOUTH) return loadYouthLogos(lg);
   await Promise.all([
     ...Object.keys(CLUBS[lg]).map(id => loadImage(`${lg}/${id}`, `logos/${lg}/${id}.png`)),
     ...Object.values(FORMER_LOGOS[lg] || {}).flat().map(f => loadImage(`${lg}/${f.key}`, `logos/${lg}/${f.key}.png`)), // earlier crests (head to head)
@@ -1067,6 +1124,8 @@ function autoValues() {
   const f = store.freshness(lg);
   const stale = Object.entries(f).filter(([, x]) => x.stale).map(([k]) => ({ fixtures: 'menetrend', standings: 'tabella', teamStats: 'csapatstatisztika', players: 'játékosstatisztika' }[k]));
   if (stale.length && t.type !== 'referees' && !isLiveType(t.type)) info.notices.push({ text: `Régi adat (48 óránál régebbi): ${stale.join(', ')}. Adás előtt ellenőrizd az értékeket.` });
+  if (YOUTH && t.elements.some(e => e.id === 'strip')) v.strip = { ...(v.strip || {}), visible: false }; // no Hunbasket · Tippmix · MKOSZ strip on any youth graphic (owner 2026-12-27)
+  if (YOUTH && youthBorder() && t.elements.some(e => e.id === 'panel' && e.type === 'framed')) v.panel = { ...(v.panel || {}), stroke: youthBorder() };
   if (isCup() && t.elements.some(e => e.id === 'panel' && e.type === 'framed')) v.panel = { ...(v.panel || {}), stroke: cupBorder() }; // the cup tab: every panel border in the cup's colour
   return { v, info };
 }
@@ -1316,7 +1375,7 @@ async function update(full) {
     $('fileName').value = fileName(values);
   }
   $('notices').innerHTML = info.notices.map(n => `<div class="notice ${n.bad ? 'bad' : ''}">${esc(n.text)}</div>`).join('');
-  const bg = t.background ? await loadImage('bg/' + t.id, t.background) : null;
+  const bg = t.background ? await loadBackground(t) : null;
   await ensureTextures(t);
   await ensureImages(values);
   if (seq !== updateSeq) return;
@@ -1416,7 +1475,7 @@ async function renderForPackage(item, m) {
     const t = tpl();
     const { v: auto, info } = autoValues();
     const values = mergedValues(auto);
-    const bg = t.background ? await loadImage('bg/' + t.id, t.background) : null;
+    const bg = t.background ? await loadBackground(t) : null;
   await ensureTextures(t);
     await ensureImages(values);
     const canvas = document.createElement('canvas');
@@ -1856,7 +1915,15 @@ async function setMode(mode) {
   await switchLeague(modes[mode].league, true);
   saveState();
 }
-const syncTabs = () => document.querySelectorAll('.league-toggle button').forEach(b => b.classList.toggle('on', b.dataset.mode ? isCup() : !isCup() && b.dataset.league === state.league));
+const syncTabs = () => document.querySelectorAll('.league-toggle button').forEach(b => YOUTH ? b.classList.toggle('on', b.dataset.comp === state.comp) : b.classList.toggle('on', b.dataset.mode ? isCup() : !isCup() && b.dataset.league === state.league));
+async function pickYouthComp(code) {
+  if (code === state.comp && store) return;
+  await loadYouthComp(code);
+  state.sel[state.league] = {}; selectedId = null; // team and game picks belong to the competition
+  state.template[state.league] = (modeTemplates().some(t => t.id === state.template[state.league]) && state.template[state.league]) || modeTemplates()[0]?.id;
+  await switchLeague(state.league, true);
+  saveState();
+}
 async function switchLeague(lg, keep) {
   state.league = lg;
   // a template of the other league / mode cannot stay open: fall back to this mode's first graphic
@@ -1960,6 +2027,14 @@ function applyZoom() {
 }
 
 async function main() {
+  if (YOUTH) { // the competition picker replaces the men / women toggle: boys and girls are separate competitions
+    document.title = 'Utánpótlás Grafika Stúdió';
+    const brand = document.querySelector('.brand'); if (brand) brand.innerHTML = 'Utánpótlás <b>Grafika Stúdió</b>';
+    YC ||= { cfg: await jfetch('../data/youth_competitions.json'), logos: await jfetch('../data/youth_logos.json').catch(() => ({})) };
+    $('quickCup').style.display = 'none'; // the cup / European game form is an NB I/A feature
+    document.querySelector('.league-toggle').innerHTML = YC.cfg.competitions.map(c => `<button data-comp="${c.code}" role="tab" title="${c.name}" style="--cc:${c.color}">${c.label}</button>`).join('');
+    document.querySelectorAll('.league-toggle button').forEach(b => b.onclick = () => pickYouthComp(b.dataset.comp));
+  } else
   document.querySelectorAll('.league-toggle button').forEach(b => b.onclick = () => (b.dataset.mode ? setMode(b.dataset.mode) : isCup() ? setMode('nb').then(() => switchLeague(b.dataset.league)) : switchLeague(b.dataset.league)));
   $('templateList').onclick = async e => { const b = e.target.closest('button'); if (!b) return; state.template[state.league] = b.dataset.id; ensureSelection(); await ensurePrevGame(); renderTemplateList(); update(true); if (mobileMQ.matches) setTab('data'); };
   $('fields').addEventListener('input', onFieldEvent);
@@ -2069,7 +2144,8 @@ async function main() {
   try { fontsOk = await loadFonts('fonts/'); } catch (err) { fontsOk = false; }
   try { outlines = logoOutlines(await (await fetch('logos/logos.json')).json()); } catch { outlines = {}; }
   if (!fontsOk) toast('A League Gothic betűtípus nem tölthető be – az exportálás le van tiltva.');
-  store = await loadDashboard(async f => {
+  if (YOUTH) await loadYouthComp(state.comp);
+  else store = await loadDashboard(async f => {
     const r = await fetch(`../data/${f}?v=${Date.now()}`, { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
