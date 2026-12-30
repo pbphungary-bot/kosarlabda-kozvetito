@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-30T00:43:31.598629+00:00",
+  "checked_at": "2026-12-30T07:26:53.605092+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 1,
+      "added": 0,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 0,
-      "repaired": 30,
+      "added": 1,
+      "repaired": 29,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -469,7 +469,6 @@
         "sitemap:HTTPError",
         "sitemap:HTTPError",
         "sitemap:TimeoutError",
-        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -550,18 +549,22 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "ok",
-      "reason": "articles_available",
+      "status": "partial",
+      "reason": "partial_extraction_or_listing_failure",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
       "candidates": 31,
       "attempted": 30,
       "already_saved": 0,
       "added": 0,
-      "repaired": 30,
-      "article_errors": 0,
-      "listing_errors": [],
-      "usable_articles": 30,
+      "repaired": 27,
+      "article_errors": 3,
+      "listing_errors": [
+        "article https://tfse.hu/hetbol-het-gyozelemmel-rajtoltak-a-tfse-egyetemi-kosarcsapatai-a-mefob-on/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/44474-2/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/szunetig-vezettunk-a-masodik-felidoben-forditott-a-nagykoros/: TimeoutError: The read operation timed out"
+      ],
+      "usable_articles": 27,
       "source_coverage": true
     }
   ],
@@ -23062,6 +23065,19 @@
       "title": "ELINDULT A HONVÉD ELLENI, IDEGENBELI MÉRKŐZÉSÜNK ONLINE JEGYÉRTÉKESÍTÉSE!",
       "summary": "ELINDULT A HONVÉD ELLENI, IDEGENBELI MÉRKŐZÉSÜNK ONLINE JEGYÉRTÉKESÍTÉSE!",
       "url": "https://falcokc.com/elindult-a-honved-elleni-idegenbeli-merkozesunk-online-jegyertekesitese/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "EGYÁLTALÁN NEM LESZ KÖNNYŰ DOLGUNK AZ ÚJONC OTTHONÁBAN!",
+      "summary": "EGYÁLTALÁN NEM LESZ KÖNNYŰ DOLGUNK AZ ÚJONC OTTHONÁBAN!",
+      "url": "https://falcokc.com/egyaltalan-nem-lesz-konnyu-dolgunk-az-ujonc-otthonaban/",
       "published_at": null,
       "summary_method": "headline_fallback",
       "publisher_club": "Falco KC Szombathely",
