@@ -111,3 +111,14 @@ test('only the teams qualified for sure are flagged as pickable; the other teams
   assert.deepEqual(flagged.sort(), [...q].sort());
   assert.ok(Object.keys(b.clubs).length > 8, 'opponents are still there (their names resolve in the games)');
 });
+
+import { existsSync } from 'node:fs';
+test('a youth club with the SAME crest as a senior NB I/A club uses the senior (transparent, outlined) file', () => {
+  const L = JSON.parse(readFileSync(new URL('../data/youth_logos.json', import.meta.url)));
+  for (const k of ['beac', 'dvtk', 'honved', 'kormend', 'szedeak', 'szekszard', 'vasas_boys']) {
+    assert.match(L.clubs[k].file, /^graphics\/logos\/(men|women)\/[\w-]+\.png$/, k);
+    assert.ok(existsSync(new URL('../' + L.clubs[k].file, import.meta.url)), k);
+    assert.ok(Object.values(L.mapped).includes(L.clubs[k].file), `${k} is used by at least one team id`);
+  }
+  assert.match(L.clubs.nkapecs.file, /youth\/clubs/, 'a different crest design stays the youth file');
+});

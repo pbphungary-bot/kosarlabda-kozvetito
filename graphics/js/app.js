@@ -159,7 +159,12 @@ function loadImageCors(key, url) {
 async function loadYouthLogos(lg) {
   await Promise.all(Object.keys(CLUBS[lg]).map(async k => {
     const key = `${lg}/${k}`; if (images[key]) return;
-    for (const u of logoCandidates(teamOfClub(k), YC.doc, YC.logos)) if (await loadImageCors(key, u)) break; // none works → the team shows as missing, never an invented crest
+    for (const u of logoCandidates(teamOfClub(k), YC.doc, YC.logos)) {
+      if (!(await loadImageCors(key, u))) continue;
+      const sen = /logos\/(men|women)\/([\w-]+)\.png$/.exec(u); // the same crest as a senior NB I/A club: its transparent file AND its outline (logos.json) are used (owner 2026-12-30)
+      if (sen && outlines[`${sen[1]}/${sen[2]}`]) outlines[key] = outlines[`${sen[1]}/${sen[2]}`];
+      break;
+    } // none works → the team shows as missing, never an invented crest
   }));
 }
 

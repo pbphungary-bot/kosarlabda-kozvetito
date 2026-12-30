@@ -34,7 +34,7 @@ class T(unittest.TestCase):
     def test_build_maps_ids_only_to_existing_files(self):
         docs = [{'gender': 'girls', 'teams': {'2200': {'name': 'BEAC-Újbuda KA/A'}, '1': {'name': 'Unknown SE'}}}]
         mapped, unmatched = m.build(CLUBS, docs)
-        self.assertEqual(mapped, {'2200': 'graphics/logos/youth/clubs/beac.png'})
+        self.assertEqual(mapped, {'2200': 'graphics/logos/women/eltebeacujbuda.png'})  # BEAC has the same crest as the senior club: its transparent, outlined file (owner 2026-12-30)
         self.assertEqual(unmatched, {'1': 'Unknown SE'})
 
 
