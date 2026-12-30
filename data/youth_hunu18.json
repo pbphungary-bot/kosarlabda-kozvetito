@@ -64,7 +64,11 @@
      "awayScore": 53,
      "game": "hunu18_24",
      "round": "Kelet \"A\" csoport",
-     "venue": "Miskolci Egyetemi Körcsarnok"
+     "venue": "Miskolci Egyetemi Körcsarnok",
+     "referees": [
+      "Siska-Sándor Ivett",
+      "Burján Márk"
+     ]
     },
     {
      "home": "2261",
@@ -75,7 +79,11 @@
      "awayScore": 68,
      "game": "hunu18_23",
      "round": "Kelet \"A\" csoport",
-     "venue": "Miskolci Egyetemi Körcsarnok"
+     "venue": "Miskolci Egyetemi Körcsarnok",
+     "referees": [
+      "Siska-Sándor Ivett",
+      "Burján Márk"
+     ]
     },
     {
      "home": "2031",
@@ -86,7 +94,11 @@
      "awayScore": 86,
      "game": "hunu18_19",
      "round": "Kelet \"A\" csoport",
-     "venue": "Miskolci Egyetemi Körcsarnok"
+     "venue": "Miskolci Egyetemi Körcsarnok",
+     "referees": [
+      "Domán István",
+      "Molnár-Bagdi Panna"
+     ]
     },
     {
      "home": "1592",
@@ -97,7 +109,11 @@
      "awayScore": 63,
      "game": "hunu18_20",
      "round": "Kelet \"A\" csoport",
-     "venue": "Miskolci Egyetemi Körcsarnok"
+     "venue": "Miskolci Egyetemi Körcsarnok",
+     "referees": [
+      "Domán István",
+      "Molnár-Bagdi Panna"
+     ]
     },
     {
      "home": "2036",
@@ -108,7 +124,11 @@
      "awayScore": 130,
      "game": "hunu18_21",
      "round": "Kelet \"A\" csoport",
-     "venue": "Miskolci Egyetemi Körcsarnok"
+     "venue": "Miskolci Egyetemi Körcsarnok",
+     "referees": [
+      "Lónáth László",
+      "Burján Márk"
+     ]
     },
     {
      "home": "1592",
@@ -119,7 +139,11 @@
      "awayScore": 102,
      "game": "hunu18_22",
      "round": "Kelet \"A\" csoport",
-     "venue": "Miskolci Egyetemi Körcsarnok"
+     "venue": "Miskolci Egyetemi Körcsarnok",
+     "referees": [
+      "Lónáth László",
+      "Burján Márk"
+     ]
     },
     {
      "home": "2044",
@@ -130,7 +154,11 @@
      "awayScore": 60,
      "game": "hunu18_25",
      "round": "Kelet \"B\" csoport",
-     "venue": "Hódtói Sportcsarnok"
+     "venue": "Hódtói Sportcsarnok",
+     "referees": [
+      "Tóth Tamás",
+      "Bartucz Csaba László"
+     ]
     },
     {
      "home": "1567",
@@ -141,7 +169,11 @@
      "awayScore": 74,
      "game": "hunu18_26",
      "round": "Kelet \"B\" csoport",
-     "venue": "Hódtói Sportcsarnok"
+     "venue": "Hódtói Sportcsarnok",
+     "referees": [
+      "Bartucz Csaba László",
+      "Tóth Tamás"
+     ]
     },
     {
      "home": "3510",
@@ -152,7 +184,11 @@
      "awayScore": 94,
      "game": "hunu18_27",
      "round": "Kelet \"B\" csoport",
-     "venue": "Hódtói Sportcsarnok"
+     "venue": "Hódtói Sportcsarnok",
+     "referees": [
+      "Kovács Karina Erzsébet",
+      "Fenyvesi Zénó"
+     ]
     },
     {
      "home": "1567",
@@ -163,7 +199,11 @@
      "awayScore": 58,
      "game": "hunu18_28",
      "round": "Kelet \"B\" csoport",
-     "venue": "Hódtói Sportcsarnok"
+     "venue": "Hódtói Sportcsarnok",
+     "referees": [
+      "Kovács Karina Erzsébet",
+      "Fenyvesi Zénó"
+     ]
     },
     {
      "home": "90008",
@@ -174,7 +214,11 @@
      "awayScore": 60,
      "game": "hunu18_29",
      "round": "Kelet \"B\" csoport",
-     "venue": "Hódtói Sportcsarnok"
+     "venue": "Hódtói Sportcsarnok",
+     "referees": [
+      "Tóth Tamás",
+      "Varga Ákos"
+     ]
     },
     {
      "home": "2044",
@@ -185,7 +229,11 @@
      "awayScore": 57,
      "game": "hunu18_30",
      "round": "Kelet \"B\" csoport",
-     "venue": "Hódtói Sportcsarnok"
+     "venue": "Hódtói Sportcsarnok",
+     "referees": [
+      "Tóth Tamás",
+      "Varga Ákos"
+     ]
     },
     {
      "home": "3323",
@@ -196,7 +244,11 @@
      "awayScore": 60,
      "game": "hunu18_55",
      "round": "Helyosztók",
-     "venue": "Fészek Kosárlabda Csarnok"
+     "venue": "Fészek Kosárlabda Csarnok",
+     "referees": [
+      "Czupi Márton",
+      "Molnár Tamás"
+     ]
     },
     {
      "home": "90038",
@@ -207,7 +259,11 @@
      "awayScore": 47,
      "game": "hunu18_56",
      "round": "Helyosztók",
-     "venue": "Fészek Kosárlabda Csarnok"
+     "venue": "Fészek Kosárlabda Csarnok",
+     "referees": [
+      "Czupi Márton",
+      "Molnár Tamás"
+     ]
     },
     {
      "home": "1597",
@@ -218,7 +274,11 @@
      "awayScore": 165,
      "game": "hunu18_31",
      "round": "Piros csoport",
-     "venue": "Fészek Kosárlabda Csarnok"
+     "venue": "Fészek Kosárlabda Csarnok",
+     "referees": [
+      "Ábrahám Soma",
+      "Balpataki Bence"
+     ]
     },
     {
      "home": "3323",
@@ -229,7 +289,11 @@
      "awayScore": 33,
      "game": "hunu18_32",
      "round": "Piros csoport",
-     "venue": "Fészek Kosárlabda Csarnok"
+     "venue": "Fészek Kosárlabda Csarnok",
+     "referees": [
+      "Horváth Emese Kata",
+      "Balpataki Bence"
+     ]
     },
     {
      "home": "90038",
@@ -240,7 +304,11 @@
      "awayScore": 57,
      "game": "hunu18_33",
      "round": "Piros csoport",
-     "venue": "Fészek Kosárlabda Csarnok"
+     "venue": "Fészek Kosárlabda Csarnok",
+     "referees": [
+      "Takács István",
+      "Gyenge Gábor"
+     ]
     },
     {
      "home": "3110",
@@ -251,7 +319,11 @@
      "awayScore": 102,
      "game": "hunu18_34",
      "round": "Zöld csoport",
-     "venue": "Fészek Kosárlabda Csarnok"
+     "venue": "Fészek Kosárlabda Csarnok",
+     "referees": [
+      "Horváth Emese Kata",
+      "Ábrahám Soma"
+     ]
     },
     {
      "home": "10361",
@@ -262,7 +334,11 @@
      "awayScore": 67,
      "game": "hunu18_35",
      "round": "Zöld csoport",
-     "venue": "Fészek Kosárlabda Csarnok"
+     "venue": "Fészek Kosárlabda Csarnok",
+     "referees": [
+      "Takács István",
+      "Gyenge Gábor"
+     ]
     },
     {
      "home": "763",
@@ -273,7 +349,11 @@
      "awayScore": 133,
      "game": "hunu18_57",
      "round": "Helyosztók",
-     "venue": "Ludovika Aréna"
+     "venue": "Ludovika Aréna",
+     "referees": [
+      "Szatmári Roland",
+      "Varga Dániel Géza"
+     ]
     },
     {
      "home": "3506",
@@ -284,7 +364,11 @@
      "awayScore": 66,
      "game": "hunu18_58",
      "round": "Helyosztók",
-     "venue": "Ludovika Aréna"
+     "venue": "Ludovika Aréna",
+     "referees": [
+      "Szatmári Roland",
+      "Varga Dániel Géza"
+     ]
     },
     {
      "home": "763",
@@ -295,7 +379,11 @@
      "awayScore": 157,
      "game": "hunu18_37",
      "round": "Piros csoport",
-     "venue": "Ludovika Aréna"
+     "venue": "Ludovika Aréna",
+     "referees": [
+      "Gaál István Tamás",
+      "Vass Dávid Áron"
+     ]
     },
     {
      "home": "3506",
@@ -306,7 +394,11 @@
      "awayScore": 22,
      "game": "hunu18_38",
      "round": "Piros csoport",
-     "venue": "Ludovika Aréna"
+     "venue": "Ludovika Aréna",
+     "referees": [
+      "Korpás Máté",
+      "Vigh Balázs"
+     ]
     },
     {
      "home": "10083",
@@ -317,7 +409,11 @@
      "awayScore": 108,
      "game": "hunu18_40",
      "round": "Zöld csoport",
-     "venue": "Ludovika Aréna"
+     "venue": "Ludovika Aréna",
+     "referees": [
+      "Gaál István Tamás",
+      "Fajszi Zsombor Levente"
+     ]
     },
     {
      "home": "1586",
@@ -328,7 +424,11 @@
      "awayScore": 77,
      "game": "hunu18_41",
      "round": "Zöld csoport",
-     "venue": "Ludovika Aréna"
+     "venue": "Ludovika Aréna",
+     "referees": [
+      "Vass Dávid Áron",
+      "Velkey István"
+     ]
     },
     {
      "home": "10188",
@@ -339,7 +439,11 @@
      "awayScore": 72,
      "game": "hunu18_42",
      "round": "Zöld csoport",
-     "venue": "Ludovika Aréna"
+     "venue": "Ludovika Aréna",
+     "referees": [
+      "Korpás Máté",
+      "Vigh Balázs"
+     ]
     },
     {
      "home": "3515",
@@ -350,7 +454,11 @@
      "awayScore": 43,
      "game": "hunu18_62",
      "round": "Helyosztók",
-     "venue": "Szent Margit Gimnázium- Szent Gellért Sportcsarnok"
+     "venue": "Szent Margit Gimnázium- Szent Gellért Sportcsarnok",
+     "referees": [
+      "Gaál István Tamás",
+      "Kovács Gedeon"
+     ]
     },
     {
      "home": "2920",
@@ -361,7 +469,11 @@
      "awayScore": 63,
      "game": "hunu18_63",
      "round": "Helyosztók",
-     "venue": "Szent Margit Gimnázium- Szent Gellért Sportcsarnok"
+     "venue": "Szent Margit Gimnázium- Szent Gellért Sportcsarnok",
+     "referees": [
+      "Gombos Márk Bálint",
+      "Gaál István Tamás"
+     ]
     },
     {
      "home": "2024",
@@ -372,7 +484,11 @@
      "awayScore": 45,
      "game": "hunu18_64",
      "round": "Helyosztók",
-     "venue": "Szent Margit Gimnázium- Szent Gellért Sportcsarnok"
+     "venue": "Szent Margit Gimnázium- Szent Gellért Sportcsarnok",
+     "referees": [
+      "Gombos Márk Bálint",
+      "Fajszi Zsombor Levente"
+     ]
     },
     {
      "home": "3515",
@@ -383,7 +499,11 @@
      "awayScore": 145,
      "game": "hunu18_43",
      "round": "Piros csoport",
-     "venue": "Szent Margit Gimnázium- Szent Gellért Sportcsarnok"
+     "venue": "Szent Margit Gimnázium- Szent Gellért Sportcsarnok",
+     "referees": [
+      "Hartai Tamás",
+      "Fáncsi Dorián"
+     ]
     },
     {
      "home": "2920",
@@ -394,7 +514,11 @@
      "awayScore": 48,
      "game": "hunu18_44",
      "round": "Piros csoport",
-     "venue": "Szent Margit Gimnázium- Szent Gellért Sportcsarnok"
+     "venue": "Szent Margit Gimnázium- Szent Gellért Sportcsarnok",
+     "referees": [
+      "Fajszi Zsombor Levente",
+      "Kaluha Csaba"
+     ]
     },
     {
      "home": "2024",
@@ -405,7 +529,11 @@
      "awayScore": 62,
      "game": "hunu18_45",
      "round": "Piros csoport",
-     "venue": "Szent Margit Gimnázium- Szent Gellért Sportcsarnok"
+     "venue": "Szent Margit Gimnázium- Szent Gellért Sportcsarnok",
+     "referees": [
+      "Gaál István Tamás",
+      "Hegedűs Attila"
+     ]
     },
     {
      "home": "3322",
@@ -416,7 +544,11 @@
      "awayScore": 77,
      "game": "hunu18_46",
      "round": "Zöld csoport",
-     "venue": "Szent Margit Gimnázium- Szent Gellért Sportcsarnok"
+     "venue": "Szent Margit Gimnázium- Szent Gellért Sportcsarnok",
+     "referees": [
+      "Hartai Tamás",
+      "Fáncsi Dorián"
+     ]
     },
     {
      "home": "1589",
@@ -427,7 +559,11 @@
      "awayScore": 77,
      "game": "hunu18_47",
      "round": "Zöld csoport",
-     "venue": "Szent Margit Gimnázium- Szent Gellért Sportcsarnok"
+     "venue": "Szent Margit Gimnázium- Szent Gellért Sportcsarnok",
+     "referees": [
+      "Fajszi Zsombor Levente",
+      "Kaluha Csaba"
+     ]
     },
     {
      "home": "470",
@@ -438,7 +574,11 @@
      "awayScore": 40,
      "game": "hunu18_48",
      "round": "Zöld csoport",
-     "venue": "Szent Margit Gimnázium- Szent Gellért Sportcsarnok"
+     "venue": "Szent Margit Gimnázium- Szent Gellért Sportcsarnok",
+     "referees": [
+      "Gaál István Tamás",
+      "Hegedűs Attila"
+     ]
     },
     {
      "home": "10125",
@@ -449,7 +589,11 @@
      "awayScore": 43,
      "game": "hunu18_60",
      "round": "Helyosztók",
-     "venue": "Budai Sportközpont"
+     "venue": "Budai Sportközpont",
+     "referees": [
+      "Hartai Tamás",
+      "Dr. Horváth Brúnó József"
+     ]
     },
     {
      "home": "41",
@@ -460,7 +604,11 @@
      "awayScore": 88,
      "game": "hunu18_61",
      "round": "Helyosztók",
-     "venue": "Budai Sportközpont"
+     "venue": "Budai Sportközpont",
+     "referees": [
+      "Hartai Tamás",
+      "Dr. Horváth Brúnó József"
+     ]
     },
     {
      "home": "3333",
@@ -471,7 +619,11 @@
      "awayScore": 82,
      "game": "hunu18_49",
      "round": "Piros csoport",
-     "venue": "Budai Sportközpont"
+     "venue": "Budai Sportközpont",
+     "referees": [
+      "Gombos Márk Bálint",
+      "Kovács Gedeon"
+     ]
     },
     {
      "home": "10125",
@@ -482,7 +634,11 @@
      "awayScore": 62,
      "game": "hunu18_50",
      "round": "Piros csoport",
-     "venue": "Budai Sportközpont"
+     "venue": "Budai Sportközpont",
+     "referees": [
+      "Kara Zsombor",
+      "Varga Dániel Géza"
+     ]
     },
     {
      "home": "41",
@@ -493,7 +649,11 @@
      "awayScore": 70,
      "game": "hunu18_51",
      "round": "Piros csoport",
-     "venue": "Budai Sportközpont"
+     "venue": "Budai Sportközpont",
+     "referees": [
+      "Kara Zsombor",
+      "Varga Dániel Géza"
+     ]
     },
     {
      "home": "1572",
@@ -504,7 +664,11 @@
      "awayScore": 91,
      "game": "hunu18_52",
      "round": "Zöld csoport",
-     "venue": "Budai Sportközpont"
+     "venue": "Budai Sportközpont",
+     "referees": [
+      "Gombos Márk Bálint",
+      "Kovács Gedeon"
+     ]
     },
     {
      "home": "4869",
@@ -515,7 +679,11 @@
      "awayScore": 45,
      "game": "hunu18_53",
      "round": "Zöld csoport",
-     "venue": "Budai Sportközpont"
+     "venue": "Budai Sportközpont",
+     "referees": [
+      "Kara Zsombor",
+      "Varga Dániel Géza"
+     ]
     },
     {
      "home": "10168",
@@ -526,7 +694,11 @@
      "awayScore": 54,
      "game": "hunu18_1",
      "round": "Nyugat \"A\" csoport",
-     "venue": "Soproni SZC Vendéglátó, Kereskedelmi Technikum és Kollégium, valamint Gárdonyi Géza Általános Iskola Tornaterme"
+     "venue": "Soproni SZC Vendéglátó, Kereskedelmi Technikum és Kollégium, valamint Gárdonyi Géza Általános Iskola Tornaterme",
+     "referees": [
+      "Novák Marcell",
+      "Horváth Márk"
+     ]
     },
     {
      "home": "90005",
@@ -537,7 +709,11 @@
      "awayScore": 76,
      "game": "hunu18_2",
      "round": "Nyugat \"A\" csoport",
-     "venue": "Soproni SZC Vendéglátó, Kereskedelmi Technikum és Kollégium, valamint Gárdonyi Géza Általános Iskola Tornaterme"
+     "venue": "Soproni SZC Vendéglátó, Kereskedelmi Technikum és Kollégium, valamint Gárdonyi Géza Általános Iskola Tornaterme",
+     "referees": [
+      "Novák Marcell",
+      "Horváth Márk"
+     ]
     },
     {
      "home": "2011",
@@ -548,7 +724,11 @@
      "awayScore": 59,
      "game": "hunu18_3",
      "round": "Nyugat \"A\" csoport",
-     "venue": "Soproni SZC Vendéglátó, Kereskedelmi Technikum és Kollégium, valamint Gárdonyi Géza Általános Iskola Tornaterme"
+     "venue": "Soproni SZC Vendéglátó, Kereskedelmi Technikum és Kollégium, valamint Gárdonyi Géza Általános Iskola Tornaterme",
+     "referees": [
+      "Hernicz Balázs",
+      "Schneider Bertold Antal"
+     ]
     },
     {
      "home": "90005",
@@ -559,7 +739,11 @@
      "awayScore": 118,
      "game": "hunu18_4",
      "round": "Nyugat \"A\" csoport",
-     "venue": "Soproni SZC Vendéglátó, Kereskedelmi Technikum és Kollégium, valamint Gárdonyi Géza Általános Iskola Tornaterme"
+     "venue": "Soproni SZC Vendéglátó, Kereskedelmi Technikum és Kollégium, valamint Gárdonyi Géza Általános Iskola Tornaterme",
+     "referees": [
+      "Buzai Patrik",
+      "Dr. Tallós Gábor"
+     ]
     },
     {
      "home": "1577",
@@ -570,7 +754,11 @@
      "awayScore": 81,
      "game": "hunu18_5",
      "round": "Nyugat \"A\" csoport",
-     "venue": "Soproni SZC Vendéglátó, Kereskedelmi Technikum és Kollégium, valamint Gárdonyi Géza Általános Iskola Tornaterme"
+     "venue": "Soproni SZC Vendéglátó, Kereskedelmi Technikum és Kollégium, valamint Gárdonyi Géza Általános Iskola Tornaterme",
+     "referees": [
+      "Buzai Patrik",
+      "Kovács Zoltán"
+     ]
     },
     {
      "home": "10168",
@@ -581,7 +769,11 @@
      "awayScore": 42,
      "game": "hunu18_6",
      "round": "Nyugat \"A\" csoport",
-     "venue": "Soproni SZC Vendéglátó, Kereskedelmi Technikum és Kollégium, valamint Gárdonyi Géza Általános Iskola Tornaterme"
+     "venue": "Soproni SZC Vendéglátó, Kereskedelmi Technikum és Kollégium, valamint Gárdonyi Géza Általános Iskola Tornaterme",
+     "referees": [
+      "Füzi Róbert János",
+      "Horváth Márk"
+     ]
     },
     {
      "home": "2000",
@@ -592,7 +784,11 @@
      "awayScore": 42,
      "game": "hunu18_7",
      "round": "Nyugat \"B\" csoport",
-     "venue": "Alba Regia Sportcsarnok"
+     "venue": "Alba Regia Sportcsarnok",
+     "referees": [
+      "Sebesi Gábor",
+      "Mohai Gergő"
+     ]
     },
     {
      "home": "270",
@@ -603,7 +799,11 @@
      "awayScore": 44,
      "game": "hunu18_8",
      "round": "Nyugat \"B\" csoport",
-     "venue": "Alba Regia Sportcsarnok"
+     "venue": "Alba Regia Sportcsarnok",
+     "referees": [
+      "Sebesi Gábor",
+      "Mohai Gergő"
+     ]
     },
     {
      "home": "1571",
@@ -614,7 +814,11 @@
      "awayScore": 137,
      "game": "hunu18_9",
      "round": "Nyugat \"B\" csoport",
-     "venue": "Alba Regia Sportcsarnok"
+     "venue": "Alba Regia Sportcsarnok",
+     "referees": [
+      "Novák Bence",
+      "Kaposi Renátó"
+     ]
     },
     {
      "home": "270",
@@ -625,7 +829,11 @@
      "awayScore": 58,
      "game": "hunu18_10",
      "round": "Nyugat \"B\" csoport",
-     "venue": "Alba Regia Sportcsarnok"
+     "venue": "Alba Regia Sportcsarnok",
+     "referees": [
+      "Novák Bence",
+      "Kaposi Renátó"
+     ]
     },
     {
      "home": "2012",
@@ -636,7 +844,11 @@
      "awayScore": 58,
      "game": "hunu18_11",
      "round": "Nyugat \"B\" csoport",
-     "venue": "Alba Regia Sportcsarnok"
+     "venue": "Alba Regia Sportcsarnok",
+     "referees": [
+      "Szőcs Péter",
+      "Mohai Gergő"
+     ]
     },
     {
      "home": "2000",
@@ -647,7 +859,11 @@
      "awayScore": 45,
      "game": "hunu18_12",
      "round": "Nyugat \"B\" csoport",
-     "venue": "Alba Regia Sportcsarnok"
+     "venue": "Alba Regia Sportcsarnok",
+     "referees": [
+      "Koller István",
+      "Szőcs Péter"
+     ]
     },
     {
      "home": "5899",
@@ -658,7 +874,11 @@
      "awayScore": 29,
      "game": "hunu18_13",
      "round": "Nyugat \"C\" csoport",
-     "venue": "Kozármisleny Sportcsarnok"
+     "venue": "Kozármisleny Sportcsarnok",
+     "referees": [
+      "Marossy Gergely",
+      "Szakács Imre Vilmos"
+     ]
     },
     {
      "home": "546",
@@ -669,7 +889,11 @@
      "awayScore": 61,
      "game": "hunu18_14",
      "round": "Nyugat \"C\" csoport",
-     "venue": "Kozármisleny Sportcsarnok"
+     "venue": "Kozármisleny Sportcsarnok",
+     "referees": [
+      "Marossy Gergely",
+      "Szakács Imre Vilmos"
+     ]
     },
     {
      "home": "1588",
@@ -680,7 +904,11 @@
      "awayScore": 113,
      "game": "hunu18_15",
      "round": "Nyugat \"C\" csoport",
-     "venue": "Kozármisleny Sportcsarnok"
+     "venue": "Kozármisleny Sportcsarnok",
+     "referees": [
+      "Sellei Dalma Laura",
+      "Kovács Marcell"
+     ]
     },
     {
      "home": "546",
@@ -691,7 +919,11 @@
      "awayScore": 43,
      "game": "hunu18_16",
      "round": "Nyugat \"C\" csoport",
-     "venue": "Kozármisleny Sportcsarnok"
+     "venue": "Kozármisleny Sportcsarnok",
+     "referees": [
+      "Sellei Dalma Laura",
+      "Kovács Marcell"
+     ]
     },
     {
      "home": "1576",
@@ -702,7 +934,11 @@
      "awayScore": 128,
      "game": "hunu18_17",
      "round": "Nyugat \"C\" csoport",
-     "venue": "Kozármisleny Sportcsarnok"
+     "venue": "Kozármisleny Sportcsarnok",
+     "referees": [
+      "Lovász Balázs",
+      "Marossy Gergely"
+     ]
     },
     {
      "home": "5899",
@@ -713,7 +949,11 @@
      "awayScore": 60,
      "game": "hunu18_18",
      "round": "Nyugat \"C\" csoport",
-     "venue": "Kozármisleny Sportcsarnok"
+     "venue": "Kozármisleny Sportcsarnok",
+     "referees": [
+      "Lovász Balázs",
+      "Marossy Gergely"
+     ]
     }
    ],
    "venue": {
@@ -985,7 +1225,11 @@
      "awayScore": 56,
      "game": "hunu18_141887",
      "round": "\"A\" csoport",
-     "venue": "Angol Nyelvet Emelt Szinten Oktató Általános Iskola"
+     "venue": "Angol Nyelvet Emelt Szinten Oktató Általános Iskola",
+     "referees": [
+      "Kiss Bálint",
+      "Velkey István"
+     ]
     },
     {
      "home": "3118",
@@ -996,7 +1240,11 @@
      "awayScore": 66,
      "game": "hunu18_141889",
      "round": "\"A\" csoport",
-     "venue": "Angol Nyelvet Emelt Szinten Oktató Általános Iskola"
+     "venue": "Angol Nyelvet Emelt Szinten Oktató Általános Iskola",
+     "referees": [
+      "Kiss Bálint",
+      "Velkey István"
+     ]
     },
     {
      "home": "90038",
@@ -1007,7 +1255,11 @@
      "awayScore": 111,
      "game": "hunu18_141891",
      "round": "\"A\" csoport",
-     "venue": "Angol Nyelvet Emelt Szinten Oktató Általános Iskola"
+     "venue": "Angol Nyelvet Emelt Szinten Oktató Általános Iskola",
+     "referees": [
+      "Nagy István",
+      "Dr. Horváth Brúnó József"
+     ]
     },
     {
      "home": "3118",
@@ -1018,7 +1270,11 @@
      "awayScore": 61,
      "game": "hunu18_141893",
      "round": "\"A\" csoport",
-     "venue": "Angol Nyelvet Emelt Szinten Oktató Általános Iskola"
+     "venue": "Angol Nyelvet Emelt Szinten Oktató Általános Iskola",
+     "referees": [
+      "Nagy István",
+      "Dr. Horváth Brúnó József"
+     ]
     },
     {
      "home": "2024",
@@ -1029,7 +1285,11 @@
      "awayScore": 77,
      "game": "hunu18_141895",
      "round": "\"A\" csoport",
-     "venue": "Angol Nyelvet Emelt Szinten Oktató Általános Iskola"
+     "venue": "Angol Nyelvet Emelt Szinten Oktató Általános Iskola",
+     "referees": [
+      "Horváth Csongor Béla",
+      "Tahin András"
+     ]
     },
     {
      "home": "2007",
@@ -1040,7 +1300,11 @@
      "awayScore": 77,
      "game": "hunu18_141897",
      "round": "\"A\" csoport",
-     "venue": "Angol Nyelvet Emelt Szinten Oktató Általános Iskola"
+     "venue": "Angol Nyelvet Emelt Szinten Oktató Általános Iskola",
+     "referees": [
+      "Horváth Csongor Béla",
+      "Tahin András"
+     ]
     },
     {
      "home": "90037",
@@ -1051,7 +1315,11 @@
      "awayScore": 51,
      "game": "hunu18_141899",
      "round": "\"B\" csoport",
-     "venue": "Dr. Pósta Sándor Sportcsarnok"
+     "venue": "Dr. Pósta Sándor Sportcsarnok",
+     "referees": [
+      "Farkas Dominik",
+      "Mihalik Gábor László"
+     ]
     },
     {
      "home": "691",
@@ -1062,7 +1330,11 @@
      "awayScore": 61,
      "game": "hunu18_141901",
      "round": "\"B\" csoport",
-     "venue": "Dr. Pósta Sándor Sportcsarnok"
+     "venue": "Dr. Pósta Sándor Sportcsarnok",
+     "referees": [
+      "Kégel Tamás",
+      "Pettner Dávid"
+     ]
     },
     {
      "home": "2000",
@@ -1073,7 +1345,11 @@
      "awayScore": 75,
      "game": "hunu18_141903",
      "round": "\"B\" csoport",
-     "venue": "Dr. Pósta Sándor Sportcsarnok"
+     "venue": "Dr. Pósta Sándor Sportcsarnok",
+     "referees": [
+      "Farkas Dominik",
+      "Mihalik Gábor László"
+     ]
     },
     {
      "home": "691",
@@ -1084,7 +1360,11 @@
      "awayScore": 74,
      "game": "hunu18_141905",
      "round": "\"B\" csoport",
-     "venue": "Dr. Pósta Sándor Sportcsarnok"
+     "venue": "Dr. Pósta Sándor Sportcsarnok",
+     "referees": [
+      "Kégel Tamás",
+      "Pettner Dávid"
+     ]
     },
     {
      "home": "10168",
@@ -1095,7 +1375,11 @@
      "awayScore": 78,
      "game": "hunu18_141907",
      "round": "\"B\" csoport",
-     "venue": "Dr. Pósta Sándor Sportcsarnok"
+     "venue": "Dr. Pósta Sándor Sportcsarnok",
+     "referees": [
+      "Farkas Dominik",
+      "Mihalik Gábor László"
+     ]
     },
     {
      "home": "90037",
@@ -1106,7 +1390,11 @@
      "awayScore": 80,
      "game": "hunu18_141909",
      "round": "\"B\" csoport",
-     "venue": "Dr. Pósta Sándor Sportcsarnok"
+     "venue": "Dr. Pósta Sándor Sportcsarnok",
+     "referees": [
+      "Kégel Tamás",
+      "Pettner Dávid"
+     ]
     },
     {
      "home": "2259",
@@ -1117,7 +1405,11 @@
      "awayScore": 66,
      "game": "hunu18_141911",
      "round": "\"C\" csoport",
-     "venue": "Novomatic Aréna Új Terem"
+     "venue": "Novomatic Aréna Új Terem",
+     "referees": [
+      "Hernicz Balázs",
+      "Wischy Péter Ferenc"
+     ]
     },
     {
      "home": "10102",
@@ -1128,7 +1420,11 @@
      "awayScore": 42,
      "game": "hunu18_141913",
      "round": "\"C\" csoport",
-     "venue": "Novomatic Aréna Új Terem"
+     "venue": "Novomatic Aréna Új Terem",
+     "referees": [
+      "Hernicz Balázs",
+      "Horváth Márk"
+     ]
     },
     {
      "home": "4869",
@@ -1139,7 +1435,11 @@
      "awayScore": 100,
      "game": "hunu18_141915",
      "round": "\"C\" csoport",
-     "venue": "Novomatic Aréna Új Terem"
+     "venue": "Novomatic Aréna Új Terem",
+     "referees": [
+      "Buzai Patrik",
+      "Horváth Márk"
+     ]
     },
     {
      "home": "10102",
@@ -1150,7 +1450,11 @@
      "awayScore": 73,
      "game": "hunu18_141917",
      "round": "\"C\" csoport",
-     "venue": "Novomatic Aréna Új Terem"
+     "venue": "Novomatic Aréna Új Terem",
+     "referees": [
+      "Hernicz Balázs",
+      "Rokob Krisztián"
+     ]
     },
     {
      "home": "2031",
@@ -1161,7 +1465,11 @@
      "awayScore": 67,
      "game": "hunu18_141919",
      "round": "\"C\" csoport",
-     "venue": "Novomatic Aréna Új Terem"
+     "venue": "Novomatic Aréna Új Terem",
+     "referees": [
+      "Buzai Patrik",
+      "Horváth Márk"
+     ]
     },
     {
      "home": "2259",
@@ -1172,7 +1480,11 @@
      "awayScore": 72,
      "game": "hunu18_141921",
      "round": "\"C\" csoport",
-     "venue": "Novomatic Aréna Új Terem"
+     "venue": "Novomatic Aréna Új Terem",
+     "referees": [
+      "Füzi Róbert János",
+      "Herczeg Ágoston"
+     ]
     },
     {
      "home": "4771",
@@ -1183,7 +1495,11 @@
      "awayScore": 63,
      "game": "hunu18_141923",
      "round": "\"D\" csoport",
-     "venue": "PVSK Szamosi Nándor Sportcsarnok"
+     "venue": "PVSK Szamosi Nándor Sportcsarnok",
+     "referees": [
+      "Nemes Hajnalka",
+      "Szücs Szabolcs"
+     ]
     },
     {
      "home": "2002",
@@ -1194,7 +1510,11 @@
      "awayScore": 84,
      "game": "hunu18_141925",
      "round": "\"D\" csoport",
-     "venue": "PVSK Szamosi Nándor Sportcsarnok"
+     "venue": "PVSK Szamosi Nándor Sportcsarnok",
+     "referees": [
+      "Nemes Hajnalka",
+      "Szücs Szabolcs"
+     ]
     },
     {
      "home": "2044",
@@ -1205,7 +1525,11 @@
      "awayScore": 79,
      "game": "hunu18_141927",
      "round": "\"D\" csoport",
-     "venue": "PVSK Szamosi Nándor Sportcsarnok"
+     "venue": "PVSK Szamosi Nándor Sportcsarnok",
+     "referees": [
+      "Gyurka Tamás",
+      "Fleischmann Krisztián"
+     ]
     },
     {
      "home": "2002",
@@ -1216,7 +1540,11 @@
      "awayScore": 58,
      "game": "hunu18_141929",
      "round": "\"D\" csoport",
-     "venue": "PVSK Szamosi Nándor Sportcsarnok"
+     "venue": "PVSK Szamosi Nándor Sportcsarnok",
+     "referees": [
+      "Gyurka Tamás",
+      "Fleischmann Krisztián"
+     ]
     },
     {
      "home": "5899",
@@ -1227,7 +1555,11 @@
      "awayScore": 73,
      "game": "hunu18_141931",
      "round": "\"D\" csoport",
-     "venue": "PVSK Szamosi Nándor Sportcsarnok"
+     "venue": "PVSK Szamosi Nándor Sportcsarnok",
+     "referees": [
+      "Lovász Balázs",
+      "Fitus-Barics Dániel"
+     ]
     },
     {
      "home": "4771",
@@ -1238,7 +1570,11 @@
      "awayScore": 76,
      "game": "hunu18_141933",
      "round": "\"D\" csoport",
-     "venue": "PVSK Szamosi Nándor Sportcsarnok"
+     "venue": "PVSK Szamosi Nándor Sportcsarnok",
+     "referees": [
+      "Lovász Balázs",
+      "Fitus-Barics Dániel"
+     ]
     },
     {
      "home": "2041",
@@ -1249,7 +1585,11 @@
      "awayScore": 77,
      "game": "hunu18_141935",
      "round": "\"E\" csoport",
-     "venue": "Simon János Kosárlabda Csarnok"
+     "venue": "Simon János Kosárlabda Csarnok",
+     "referees": [
+      "Korompai Zsolt László",
+      "Sancilio Mattia"
+     ]
     },
     {
      "home": "10265",
@@ -1260,7 +1600,11 @@
      "awayScore": 68,
      "game": "hunu18_141937",
      "round": "\"E\" csoport",
-     "venue": "Simon János Kosárlabda Csarnok"
+     "venue": "Simon János Kosárlabda Csarnok",
+     "referees": [
+      "Korompai Zsolt László",
+      "Sancilio Mattia"
+     ]
     },
     {
      "home": "3506",
@@ -1271,7 +1615,11 @@
      "awayScore": 94,
      "game": "hunu18_141939",
      "round": "\"E\" csoport",
-     "venue": "Simon János Kosárlabda Csarnok"
+     "venue": "Simon János Kosárlabda Csarnok",
+     "referees": [
+      "Kaluha Csaba",
+      "Fáncsi Dorián"
+     ]
     },
     {
      "home": "10265",
@@ -1282,7 +1630,11 @@
      "awayScore": 73,
      "game": "hunu18_141941",
      "round": "\"E\" csoport",
-     "venue": "Simon János Kosárlabda Csarnok"
+     "venue": "Simon János Kosárlabda Csarnok",
+     "referees": [
+      "Kaluha Csaba",
+      "Fáncsi Dorián"
+     ]
     },
     {
      "home": "516",
@@ -1293,7 +1645,11 @@
      "awayScore": 73,
      "game": "hunu18_141943",
      "round": "\"E\" csoport",
-     "venue": "Simon János Kosárlabda Csarnok"
+     "venue": "Simon János Kosárlabda Csarnok",
+     "referees": [
+      "Jankovics Viktor Zsolt",
+      "Miháczi Ádám"
+     ]
     },
     {
      "home": "2041",
@@ -1304,7 +1660,11 @@
      "awayScore": 58,
      "game": "hunu18_141945",
      "round": "\"E\" csoport",
-     "venue": "Simon János Kosárlabda Csarnok"
+     "venue": "Simon János Kosárlabda Csarnok",
+     "referees": [
+      "Jankovics Viktor Zsolt",
+      "Miháczi Ádám"
+     ]
     }
    ],
    "venue": {
@@ -3099,7 +3459,10 @@
      "homeScore": 57,
      "awayScore": 54,
      "game": "hunu18_143070",
-     "round": "Keresztjáték a Piros csoportba kerülésért"
+     "round": "Keresztjáték a Piros csoportba kerülésért",
+     "referees": [
+      "Szedmák Levente"
+     ]
     },
     {
      "home": "691",
@@ -3109,7 +3472,11 @@
      "homeScore": 61,
      "awayScore": 69,
      "game": "hunu18_143071",
-     "round": "Keresztjáték a Piros csoportba kerülésért"
+     "round": "Keresztjáték a Piros csoportba kerülésért",
+     "referees": [
+      "Fekete Csaba",
+      "Kégel Tamás"
+     ]
     },
     {
      "home": "2259",
@@ -3119,7 +3486,11 @@
      "homeScore": 107,
      "awayScore": 53,
      "game": "hunu18_143062",
-     "round": "Keresztjáték a Fehér csoportba kerülésért"
+     "round": "Keresztjáték a Fehér csoportba kerülésért",
+     "referees": [
+      "Schneider Bertold Antal",
+      "Németh Balázs"
+     ]
     },
     {
      "home": "10102",
@@ -3129,7 +3500,11 @@
      "homeScore": 70,
      "awayScore": 70,
      "game": "hunu18_143074",
-     "round": "Keresztjáték a Fehér csoportba kerülésért"
+     "round": "Keresztjáték a Fehér csoportba kerülésért",
+     "referees": [
+      "Dr. Németh Patrik",
+      "Vass Dávid Áron"
+     ]
     },
     {
      "home": "2044",
@@ -3139,7 +3514,11 @@
      "homeScore": 61,
      "awayScore": 89,
      "game": "hunu18_143063",
-     "round": "Keresztjáték a Fehér csoportba kerülésért"
+     "round": "Keresztjáték a Fehér csoportba kerülésért",
+     "referees": [
+      "Bende Réka",
+      "Goldring Gergő"
+     ]
     },
     {
      "home": "2031",
@@ -3149,7 +3528,11 @@
      "homeScore": 87,
      "awayScore": 81,
      "game": "hunu18_143075",
-     "round": "Keresztjáték a Fehér csoportba kerülésért"
+     "round": "Keresztjáték a Fehér csoportba kerülésért",
+     "referees": [
+      "Siska-Sándor Ivett",
+      "Burján Márk"
+     ]
     },
     {
      "home": "1567",
@@ -3159,7 +3542,11 @@
      "homeScore": 67,
      "awayScore": 69,
      "game": "hunu18_143064",
-     "round": "Keresztjáték a Zöld csoportba kerülésért"
+     "round": "Keresztjáték a Zöld csoportba kerülésért",
+     "referees": [
+      "Papy Zsolt",
+      "Sajgó Lajos"
+     ]
     },
     {
      "home": "516",
@@ -3169,7 +3556,11 @@
      "homeScore": 64,
      "awayScore": 66,
      "game": "hunu18_143066",
-     "round": "Keresztjáték a Zöld csoportba kerülésért"
+     "round": "Keresztjáték a Zöld csoportba kerülésért",
+     "referees": [
+      "Szőts Dávid István",
+      "Gombos Márk Bálint"
+     ]
     },
     {
      "home": "10168",
@@ -3179,7 +3570,11 @@
      "homeScore": 57,
      "awayScore": 46,
      "game": "hunu18_143072",
-     "round": "Keresztjáték a Zöld csoportba kerülésért"
+     "round": "Keresztjáték a Zöld csoportba kerülésért",
+     "referees": [
+      "Koller István",
+      "Hederics Fanni Rebeka"
+     ]
     },
     {
      "home": "10265",
@@ -3189,7 +3584,11 @@
      "homeScore": 95,
      "awayScore": 79,
      "game": "hunu18_143067",
-     "round": "Keresztjáték a Zöld csoportba kerülésért"
+     "round": "Keresztjáték a Zöld csoportba kerülésért",
+     "referees": [
+      "Esztergályos Róbert",
+      "Némethy Barna"
+     ]
     },
     {
      "home": "4869",
@@ -3199,7 +3598,11 @@
      "homeScore": 85,
      "awayScore": 93,
      "game": "hunu18_143068",
-     "round": "Keresztjáték a Zöld csoportba kerülésért"
+     "round": "Keresztjáték a Zöld csoportba kerülésért",
+     "referees": [
+      "Dr. Németh Patrik",
+      "Nagy István"
+     ]
     },
     {
      "home": "2024",
@@ -3209,7 +3612,11 @@
      "homeScore": 119,
      "awayScore": 77,
      "game": "hunu18_143065",
-     "round": "Keresztjáték a Zöld csoportba kerülésért"
+     "round": "Keresztjáték a Zöld csoportba kerülésért",
+     "referees": [
+      "Tóth Kitti",
+      "Dr. Horváth Brúnó József"
+     ]
     },
     {
      "home": "3506",
@@ -3219,7 +3626,11 @@
      "homeScore": 51,
      "awayScore": 65,
      "game": "hunu18_143073",
-     "round": "Keresztjáték a Zöld csoportba kerülésért"
+     "round": "Keresztjáték a Zöld csoportba kerülésért",
+     "referees": [
+      "Gyurka Tamás",
+      "Laman Richárd"
+     ]
     },
     {
      "home": "4771",
@@ -3229,7 +3640,11 @@
      "homeScore": 107,
      "awayScore": 86,
      "game": "hunu18_143069",
-     "round": "Keresztjáték a Zöld csoportba kerülésért"
+     "round": "Keresztjáték a Zöld csoportba kerülésért",
+     "referees": [
+      "Mezei Tibor",
+      "Fenyvesi Zénó"
+     ]
     }
    ],
    "venue": null,
@@ -3760,16 +4175,16 @@
    "first": "90006",
    "shared": [
     {
-     "player": "193974",
-     "name": "ERDőS Dávid",
+     "player": "190005",
+     "name": "DUDáS Olivér",
      "games": [
       4,
       5
      ]
     },
     {
-     "player": "190005",
-     "name": "DUDáS Olivér",
+     "player": "193974",
+     "name": "ERDőS Dávid",
      "games": [
       4,
       5
@@ -3794,6 +4209,6 @@
    ]
   }
  },
- "updated_at": "2026-12-29T13:30:55+00:00",
- "checked": "2026-12-29T13:30:55+00:00"
+ "updated_at": "2026-12-30T12:50:19+00:00",
+ "checked": "2026-12-30T12:50:19+00:00"
 }

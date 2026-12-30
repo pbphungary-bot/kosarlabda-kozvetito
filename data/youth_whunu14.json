@@ -415,7 +415,11 @@
      "awayScore": 71,
      "game": "whunu14_25",
      "round": "Kelet \"A\" csoport",
-     "venue": "DVTK Multifunkciós Sportcsarnok Centerpálya"
+     "venue": "DVTK Multifunkciós Sportcsarnok Centerpálya",
+     "referees": [
+      "Lónáth László",
+      "Takács Zoltán"
+     ]
     },
     {
      "home": "185",
@@ -426,7 +430,11 @@
      "awayScore": 29,
      "game": "whunu14_26",
      "round": "Kelet \"A\" csoport",
-     "venue": "DVTK Multifunkciós Sportcsarnok Centerpálya"
+     "venue": "DVTK Multifunkciós Sportcsarnok Centerpálya",
+     "referees": [
+      "Lónáth László",
+      "Takács Zoltán"
+     ]
     },
     {
      "home": "1942",
@@ -437,7 +445,11 @@
      "awayScore": 81,
      "game": "whunu14_27",
      "round": "Kelet \"A\" csoport",
-     "venue": "DVTK Multifunkciós Sportcsarnok Centerpálya"
+     "venue": "DVTK Multifunkciós Sportcsarnok Centerpálya",
+     "referees": [
+      "Lónáth László",
+      "Takács Zoltán"
+     ]
     },
     {
      "home": "740",
@@ -448,7 +460,11 @@
      "awayScore": 67,
      "game": "whunu14_16",
      "round": "Közép \"B\" csoport",
-     "venue": "Balázsovits János Sportcsarnok"
+     "venue": "Balázsovits János Sportcsarnok",
+     "referees": [
+      "Egri Norbert",
+      "Domonkos Áron Barna"
+     ]
     },
     {
      "home": "7205",
@@ -459,7 +475,11 @@
      "awayScore": 39,
      "game": "whunu14_18",
      "round": "Közép \"B\" csoport",
-     "venue": "Balázsovits János Sportcsarnok"
+     "venue": "Balázsovits János Sportcsarnok",
+     "referees": [
+      "Egri Norbert",
+      "Bácsalmási Péter"
+     ]
     },
     {
      "home": "1941",
@@ -470,7 +490,11 @@
      "awayScore": 64,
      "game": "whunu14_17",
      "round": "Közép \"B\" csoport",
-     "venue": "Balázsovits János Sportcsarnok"
+     "venue": "Balázsovits János Sportcsarnok",
+     "referees": [
+      "Domonkos Áron Barna",
+      "Bácsalmási Péter"
+     ]
     },
     {
      "home": "10310",
@@ -481,7 +505,11 @@
      "awayScore": 114,
      "game": "whunu14_20",
      "round": "Közép \"C\" csoport",
-     "venue": "ELTE Sporttelep 1. pálya"
+     "venue": "ELTE Sporttelep 1. pálya",
+     "referees": [
+      "Bíró Brigitta",
+      "Miháczi Ádám"
+     ]
     },
     {
      "home": "734",
@@ -492,7 +520,11 @@
      "awayScore": 24,
      "game": "whunu14_21",
      "round": "Közép \"C\" csoport",
-     "venue": "ELTE Sporttelep 1. pálya"
+     "venue": "ELTE Sporttelep 1. pálya",
+     "referees": [
+      "Hegedűs Attila",
+      "Bíró Brigitta"
+     ]
     },
     {
      "home": "1936",
@@ -503,7 +535,11 @@
      "awayScore": 80,
      "game": "whunu14_19",
      "round": "Közép \"C\" csoport",
-     "venue": "ELTE Sporttelep 1. pálya"
+     "venue": "ELTE Sporttelep 1. pálya",
+     "referees": [
+      "Fáncsi Dorián",
+      "Bíró Brigitta"
+     ]
     },
     {
      "home": "3558",
@@ -514,7 +550,11 @@
      "awayScore": 74,
      "game": "whunu14_22",
      "round": "Közép \"D\" csoport",
-     "venue": "Bajza József Általános Iskola Tornacsarnoka"
+     "venue": "Bajza József Általános Iskola Tornacsarnoka",
+     "referees": [
+      "Kovács Tamás",
+      "Meszlényi-Bodnár Zoltán"
+     ]
     },
     {
      "home": "1945",
@@ -525,7 +565,11 @@
      "awayScore": 75,
      "game": "whunu14_23",
      "round": "Közép \"D\" csoport",
-     "venue": "Bajza József Általános Iskola Tornacsarnoka"
+     "venue": "Bajza József Általános Iskola Tornacsarnoka",
+     "referees": [
+      "Szőke Gábor",
+      "Kovács Tamás"
+     ]
     },
     {
      "home": "1943",
@@ -536,7 +580,11 @@
      "awayScore": 9,
      "game": "whunu14_24",
      "round": "Közép \"D\" csoport",
-     "venue": "Bajza József Általános Iskola Tornacsarnoka"
+     "venue": "Bajza József Általános Iskola Tornacsarnoka",
+     "referees": [
+      "Szőke Gábor",
+      "Kovalcsik Emese Zsófia"
+     ]
     },
     {
      "home": "3561",
@@ -547,7 +595,11 @@
      "awayScore": 50,
      "game": "whunu14_3",
      "round": "Nyugat \"A\" csoport",
-     "venue": "Ostoros Károly Sportcsarnok"
+     "venue": "Ostoros Károly Sportcsarnok",
+     "referees": [
+      "Németh Csaba János",
+      "Kocsis Tamás"
+     ]
     },
     {
      "home": "746",
@@ -558,7 +610,11 @@
      "awayScore": 202,
      "game": "whunu14_1",
      "round": "Nyugat \"A\" csoport",
-     "venue": "Ostoros Károly Sportcsarnok"
+     "venue": "Ostoros Károly Sportcsarnok",
+     "referees": [
+      "Kocsis Tamás",
+      "Némethy Barna"
+     ]
     },
     {
      "home": "1965",
@@ -569,7 +625,11 @@
      "awayScore": 46,
      "game": "whunu14_2",
      "round": "Nyugat \"A\" csoport",
-     "venue": "Ostoros Károly Sportcsarnok"
+     "venue": "Ostoros Károly Sportcsarnok",
+     "referees": [
+      "Németh Csaba János",
+      "Némethy Barna"
+     ]
     },
     {
      "home": "90003",
@@ -580,7 +640,11 @@
      "awayScore": 68,
      "game": "whunu14_6",
      "round": "Nyugat \"B\" csoport",
-     "venue": "Nemzeti Kosárlabda Akadémia-Horváth Judith pálya"
+     "venue": "Nemzeti Kosárlabda Akadémia-Horváth Judith pálya",
+     "referees": [
+      "Mintál Csaba",
+      "Barics Bálint"
+     ]
     },
     {
      "home": "1962",
@@ -591,7 +655,11 @@
      "awayScore": 88,
      "game": "whunu14_4",
      "round": "Nyugat \"B\" csoport",
-     "venue": "Nemzeti Kosárlabda Akadémia-Horváth Judith pálya"
+     "venue": "Nemzeti Kosárlabda Akadémia-Horváth Judith pálya",
+     "referees": [
+      "Mintál Csaba",
+      "Lovász Balázs"
+     ]
     },
     {
      "home": "5891",
@@ -602,7 +670,11 @@
      "awayScore": 22,
      "game": "whunu14_5",
      "round": "Nyugat \"B\" csoport",
-     "venue": "Nemzeti Kosárlabda Akadémia-Horváth Judith pálya"
+     "venue": "Nemzeti Kosárlabda Akadémia-Horváth Judith pálya",
+     "referees": [
+      "Lovász Balázs",
+      "Barics Bálint"
+     ]
     },
     {
      "home": "2231",
@@ -613,7 +685,11 @@
      "awayScore": 31,
      "game": "whunu14_9",
      "round": "Nyugat \"C\" csoport",
-     "venue": "Novomatic Aréna Kisterem"
+     "venue": "Novomatic Aréna Kisterem",
+     "referees": [
+      "Kovács Zoltán",
+      "Magyar Gyöngyi"
+     ]
     },
     {
      "home": "3588",
@@ -624,7 +700,11 @@
      "awayScore": 25,
      "game": "whunu14_8",
      "round": "Nyugat \"C\" csoport",
-     "venue": "Novomatic Aréna Kisterem"
+     "venue": "Novomatic Aréna Kisterem",
+     "referees": [
+      "Dr. Tallós Gábor",
+      "Magyar Gyöngyi"
+     ]
     },
     {
      "home": "3564",
@@ -635,7 +715,11 @@
      "awayScore": 72,
      "game": "whunu14_7",
      "round": "Nyugat \"C\" csoport",
-     "venue": "Novomatic Aréna Kisterem"
+     "venue": "Novomatic Aréna Kisterem",
+     "referees": [
+      "Kapusi Gábor",
+      "Herczeg Ágoston"
+     ]
     },
     {
      "home": "1950",
@@ -646,7 +730,11 @@
      "awayScore": 50,
      "game": "whunu14_28",
      "round": "Kelet \"B\" csoport",
-     "venue": "Molnár Miklós Sportcsarnok"
+     "venue": "Molnár Miklós Sportcsarnok",
+     "referees": [
+      "Papy Zsolt",
+      "Gyucha Gergő"
+     ]
     },
     {
      "home": "2251",
@@ -657,7 +745,11 @@
      "awayScore": 23,
      "game": "whunu14_29",
      "round": "Kelet \"B\" csoport",
-     "venue": "Molnár Miklós Sportcsarnok"
+     "venue": "Molnár Miklós Sportcsarnok",
+     "referees": [
+      "Papy Zsolt",
+      "Balogh József Mátyás"
+     ]
     },
     {
      "home": "1959",
@@ -668,7 +760,11 @@
      "awayScore": 86,
      "game": "whunu14_30",
      "round": "Kelet \"B\" csoport",
-     "venue": "Molnár Miklós Sportcsarnok"
+     "venue": "Molnár Miklós Sportcsarnok",
+     "referees": [
+      "Papy Zsolt",
+      "Gyucha Gergő"
+     ]
     },
     {
      "home": "2251",
@@ -679,7 +775,11 @@
      "awayScore": 33,
      "game": "whunu14_31",
      "round": "Kelet \"B\" csoport",
-     "venue": "Molnár Miklós Sportcsarnok"
+     "venue": "Molnár Miklós Sportcsarnok",
+     "referees": [
+      "Papy Zsolt",
+      "Balogh József Mátyás"
+     ]
     },
     {
      "home": "1950",
@@ -690,7 +790,11 @@
      "awayScore": 59,
      "game": "whunu14_33",
      "round": "Kelet \"B\" csoport",
-     "venue": "Molnár Miklós Sportcsarnok"
+     "venue": "Molnár Miklós Sportcsarnok",
+     "referees": [
+      "Papy Zsolt",
+      "Gyucha Gergő"
+     ]
     },
     {
      "home": "1949",
@@ -701,7 +805,11 @@
      "awayScore": 43,
      "game": "whunu14_32",
      "round": "Kelet \"B\" csoport",
-     "venue": "Molnár Miklós Sportcsarnok"
+     "venue": "Molnár Miklós Sportcsarnok",
+     "referees": [
+      "Papy Zsolt",
+      "Gyucha Gergő"
+     ]
     },
     {
      "home": "2235",
@@ -712,7 +820,11 @@
      "awayScore": 63,
      "game": "whunu14_14",
      "round": "Közép \"A\" csoport",
-     "venue": "MTK Kosárlabda Csarnok"
+     "venue": "MTK Kosárlabda Csarnok",
+     "referees": [
+      "Varga Dániel Géza",
+      "Velkey István"
+     ]
     },
     {
      "home": "183",
@@ -723,7 +835,11 @@
      "awayScore": 77,
      "game": "whunu14_13",
      "round": "Közép \"A\" csoport",
-     "venue": "MTK Kosárlabda Csarnok"
+     "venue": "MTK Kosárlabda Csarnok",
+     "referees": [
+      "Velkey István",
+      "Bíró Brigitta"
+     ]
     },
     {
      "home": "3078",
@@ -734,7 +850,11 @@
      "awayScore": 59,
      "game": "whunu14_15",
      "round": "Közép \"A\" csoport",
-     "venue": "MTK Kosárlabda Csarnok"
+     "venue": "MTK Kosárlabda Csarnok",
+     "referees": [
+      "Gaál István Tamás",
+      "Hartai Tamás"
+     ]
     },
     {
      "home": "10190",
@@ -745,7 +865,11 @@
      "awayScore": 37,
      "game": "whunu14_12",
      "round": "Nyugat \"D\" csoport",
-     "venue": "Krajnyik „Akác” András Sportcsarnok"
+     "venue": "Krajnyik „Akác” András Sportcsarnok",
+     "referees": [
+      "Novák Bence",
+      "Varga Tamás"
+     ]
     },
     {
      "home": "1938",
@@ -756,7 +880,11 @@
      "awayScore": 45,
      "game": "whunu14_11",
      "round": "Nyugat \"D\" csoport",
-     "venue": "Krajnyik „Akác” András Sportcsarnok"
+     "venue": "Krajnyik „Akác” András Sportcsarnok",
+     "referees": [
+      "Novák Bence",
+      "Kaposi Renátó"
+     ]
     },
     {
      "home": "3562",
@@ -767,7 +895,11 @@
      "awayScore": 116,
      "game": "whunu14_10",
      "round": "Nyugat \"D\" csoport",
-     "venue": "Krajnyik „Akác” András Sportcsarnok"
+     "venue": "Krajnyik „Akác” András Sportcsarnok",
+     "referees": [
+      "Kaposi Renátó",
+      "Varga Tamás"
+     ]
     }
    ],
    "venue": {
@@ -1039,7 +1171,11 @@
      "awayScore": 14,
      "game": "whunu14_141827",
      "round": "\"A\" csoport",
-     "venue": "Székesfehérvári Ciszterci Szent István Gimnázium"
+     "venue": "Székesfehérvári Ciszterci Szent István Gimnázium",
+     "referees": [
+      "Kocsis József",
+      "Hederics Fanni Rebeka"
+     ]
     },
     {
      "home": "3080",
@@ -1050,7 +1186,11 @@
      "awayScore": 60,
      "game": "whunu14_141829",
      "round": "\"A\" csoport",
-     "venue": "Székesfehérvári Ciszterci Szent István Gimnázium"
+     "venue": "Székesfehérvári Ciszterci Szent István Gimnázium",
+     "referees": [
+      "Poór Tamás",
+      "Hederics Fanni Rebeka"
+     ]
     },
     {
      "home": "10190",
@@ -1061,7 +1201,11 @@
      "awayScore": 115,
      "game": "whunu14_141831",
      "round": "\"A\" csoport",
-     "venue": "Székesfehérvári Ciszterci Szent István Gimnázium"
+     "venue": "Székesfehérvári Ciszterci Szent István Gimnázium",
+     "referees": [
+      "Szőcs Péter",
+      "Kocsis József"
+     ]
     },
     {
      "home": "3080",
@@ -1072,7 +1216,11 @@
      "awayScore": 37,
      "game": "whunu14_141833",
      "round": "\"A\" csoport",
-     "venue": "Székesfehérvári Ciszterci Szent István Gimnázium"
+     "venue": "Székesfehérvári Ciszterci Szent István Gimnázium",
+     "referees": [
+      "Kocsis József",
+      "Szőcs Péter"
+     ]
     },
     {
      "home": "2251",
@@ -1083,7 +1231,11 @@
      "awayScore": 42,
      "game": "whunu14_141835",
      "round": "\"A\" csoport",
-     "venue": "Székesfehérvári Ciszterci Szent István Gimnázium"
+     "venue": "Székesfehérvári Ciszterci Szent István Gimnázium",
+     "referees": [
+      "Kocsis József",
+      "Mohai Gergő"
+     ]
     },
     {
      "home": "2238",
@@ -1094,7 +1246,11 @@
      "awayScore": 38,
      "game": "whunu14_141837",
      "round": "\"A\" csoport",
-     "venue": "Székesfehérvári Ciszterci Szent István Gimnázium"
+     "venue": "Székesfehérvári Ciszterci Szent István Gimnázium",
+     "referees": [
+      "Mohai Gergő",
+      "Hederics Fanni Rebeka"
+     ]
     },
     {
      "home": "3144",
@@ -1105,7 +1261,11 @@
      "awayScore": 48,
      "game": "whunu14_141839",
      "round": "\"B\" csoport",
-     "venue": "Zalakarosi Móra Ferenc Általános Iskola"
+     "venue": "Zalakarosi Móra Ferenc Általános Iskola",
+     "referees": [
+      "Francsics Tamás",
+      "Hegedüs Botond"
+     ]
     },
     {
      "home": "2229",
@@ -1116,7 +1276,11 @@
      "awayScore": 58,
      "game": "whunu14_141841",
      "round": "\"B\" csoport",
-     "venue": "Zalakarosi Móra Ferenc Általános Iskola"
+     "venue": "Zalakarosi Móra Ferenc Általános Iskola",
+     "referees": [
+      "Francsics Tamás",
+      "Némethy Barna"
+     ]
     },
     {
      "home": "3561",
@@ -1127,7 +1291,11 @@
      "awayScore": 73,
      "game": "whunu14_141843",
      "round": "\"B\" csoport",
-     "venue": "Zalakarosi Móra Ferenc Általános Iskola"
+     "venue": "Zalakarosi Móra Ferenc Általános Iskola",
+     "referees": [
+      "Hegedüs Botond",
+      "Némethy Barna"
+     ]
     },
     {
      "home": "2229",
@@ -1138,7 +1306,11 @@
      "awayScore": 28,
      "game": "whunu14_141845",
      "round": "\"B\" csoport",
-     "venue": "Zalakarosi Móra Ferenc Általános Iskola"
+     "venue": "Zalakarosi Móra Ferenc Általános Iskola",
+     "referees": [
+      "Hegedüs Botond",
+      "Francsics Tamás"
+     ]
     },
     {
      "home": "1943",
@@ -1149,7 +1321,11 @@
      "awayScore": 58,
      "game": "whunu14_141847",
      "round": "\"B\" csoport",
-     "venue": "Zalakarosi Móra Ferenc Általános Iskola"
+     "venue": "Zalakarosi Móra Ferenc Általános Iskola",
+     "referees": [
+      "Kovács Marcell",
+      "Némethy Barna"
+     ]
     },
     {
      "home": "3144",
@@ -1160,7 +1336,11 @@
      "awayScore": 76,
      "game": "whunu14_141849",
      "round": "\"B\" csoport",
-     "venue": "Zalakarosi Móra Ferenc Általános Iskola"
+     "venue": "Zalakarosi Móra Ferenc Általános Iskola",
+     "referees": [
+      "Kovács Marcell",
+      "Némethy Barna"
+     ]
     },
     {
      "home": "2250",
@@ -1171,7 +1351,11 @@
      "awayScore": 34,
      "game": "whunu14_141851",
      "round": "\"C\" csoport",
-     "venue": "B. Nagy Pál Sportcsarnok"
+     "venue": "B. Nagy Pál Sportcsarnok",
+     "referees": [
+      "Mezei Tibor",
+      "Meilinger Péter"
+     ]
     },
     {
      "home": "90029",
@@ -1182,7 +1366,11 @@
      "awayScore": 48,
      "game": "whunu14_141853",
      "round": "\"C\" csoport",
-     "venue": "B. Nagy Pál Sportcsarnok"
+     "venue": "B. Nagy Pál Sportcsarnok",
+     "referees": [
+      "Fenyvesi Zénó",
+      "Fehérvári Alíz"
+     ]
     },
     {
      "home": "3078",
@@ -1193,7 +1381,11 @@
      "awayScore": 74,
      "game": "whunu14_141855",
      "round": "\"C\" csoport",
-     "venue": "B. Nagy Pál Sportcsarnok"
+     "venue": "B. Nagy Pál Sportcsarnok",
+     "referees": [
+      "Mezei Tibor",
+      "Zsók Áron"
+     ]
     },
     {
      "home": "90029",
@@ -1204,7 +1396,11 @@
      "awayScore": 70,
      "game": "whunu14_141857",
      "round": "\"C\" csoport",
-     "venue": "B. Nagy Pál Sportcsarnok"
+     "venue": "B. Nagy Pál Sportcsarnok",
+     "referees": [
+      "Fehérvári Gergely",
+      "Fehérvári Alíz"
+     ]
     },
     {
      "home": "2250",
@@ -1215,7 +1411,11 @@
      "awayScore": 54,
      "game": "whunu14_141861",
      "round": "\"C\" csoport",
-     "venue": "B. Nagy Pál Sportcsarnok"
+     "venue": "B. Nagy Pál Sportcsarnok",
+     "referees": [
+      "Mezei Tibor",
+      "Fenyvesi Zénó"
+     ]
     },
     {
      "home": "7205",
@@ -1226,7 +1426,11 @@
      "awayScore": 71,
      "game": "whunu14_141859",
      "round": "\"C\" csoport",
-     "venue": "B. Nagy Pál Sportcsarnok"
+     "venue": "B. Nagy Pál Sportcsarnok",
+     "referees": [
+      "Szőcs Béla",
+      "Révész Panni"
+     ]
     },
     {
      "home": "2234",
@@ -1237,7 +1441,11 @@
      "awayScore": 41,
      "game": "whunu14_141863",
      "round": "\"D\" csoport",
-     "venue": "Cserepka János Magyar-Angol Két Tanítási Nyelvű Baptista Sportiskola, Általános Iskola és Gimnázium Tornaterme"
+     "venue": "Cserepka János Magyar-Angol Két Tanítási Nyelvű Baptista Sportiskola, Általános Iskola és Gimnázium Tornaterme",
+     "referees": [
+      "Märcz Péter",
+      "Kócsi Petra"
+     ]
     },
     {
      "home": "90023",
@@ -1248,7 +1456,11 @@
      "awayScore": 50,
      "game": "whunu14_141865",
      "round": "\"D\" csoport",
-     "venue": "Cserepka János Magyar-Angol Két Tanítási Nyelvű Baptista Sportiskola, Általános Iskola és Gimnázium Tornaterme"
+     "venue": "Cserepka János Magyar-Angol Két Tanítási Nyelvű Baptista Sportiskola, Általános Iskola és Gimnázium Tornaterme",
+     "referees": [
+      "Märcz Péter",
+      "Kócsi Petra"
+     ]
     },
     {
      "home": "2231",
@@ -1259,7 +1471,11 @@
      "awayScore": 113,
      "game": "whunu14_141867",
      "round": "\"D\" csoport",
-     "venue": "Cserepka János Magyar-Angol Két Tanítási Nyelvű Baptista Sportiskola, Általános Iskola és Gimnázium Tornaterme"
+     "venue": "Cserepka János Magyar-Angol Két Tanítási Nyelvű Baptista Sportiskola, Általános Iskola és Gimnázium Tornaterme",
+     "referees": [
+      "Fitus-Barics Dániel",
+      "Kollár Levente"
+     ]
     },
     {
      "home": "90023",
@@ -1270,7 +1486,11 @@
      "awayScore": 55,
      "game": "whunu14_141869",
      "round": "\"D\" csoport",
-     "venue": "Cserepka János Magyar-Angol Két Tanítási Nyelvű Baptista Sportiskola, Általános Iskola és Gimnázium Tornaterme"
+     "venue": "Cserepka János Magyar-Angol Két Tanítási Nyelvű Baptista Sportiskola, Általános Iskola és Gimnázium Tornaterme",
+     "referees": [
+      "Kollár Levente",
+      "Fitus-Barics Dániel"
+     ]
     },
     {
      "home": "5891",
@@ -1281,7 +1501,11 @@
      "awayScore": 43,
      "game": "whunu14_141871",
      "round": "\"D\" csoport",
-     "venue": "Cserepka János Magyar-Angol Két Tanítási Nyelvű Baptista Sportiskola, Általános Iskola és Gimnázium Tornaterme"
+     "venue": "Cserepka János Magyar-Angol Két Tanítási Nyelvű Baptista Sportiskola, Általános Iskola és Gimnázium Tornaterme",
+     "referees": [
+      "Barics Bálint",
+      "Kollár Levente"
+     ]
     },
     {
      "home": "2234",
@@ -1292,7 +1516,11 @@
      "awayScore": 45,
      "game": "whunu14_141873",
      "round": "\"D\" csoport",
-     "venue": "Cserepka János Magyar-Angol Két Tanítási Nyelvű Baptista Sportiskola, Általános Iskola és Gimnázium Tornaterme"
+     "venue": "Cserepka János Magyar-Angol Két Tanítási Nyelvű Baptista Sportiskola, Általános Iskola és Gimnázium Tornaterme",
+     "referees": [
+      "Barics Bálint",
+      "Kollár Levente"
+     ]
     },
     {
      "home": "90002",
@@ -1303,7 +1531,11 @@
      "awayScore": 47,
      "game": "whunu14_141875",
      "round": "\"E\" csoport",
-     "venue": "Nemzeti Kosárlabda Akadémia-Horváth Judith pálya"
+     "venue": "Nemzeti Kosárlabda Akadémia-Horváth Judith pálya",
+     "referees": [
+      "Szakács Imre Vilmos",
+      "Kiss Zoltán"
+     ]
     },
     {
      "home": "90016",
@@ -1314,7 +1546,11 @@
      "awayScore": 66,
      "game": "whunu14_141877",
      "round": "\"E\" csoport",
-     "venue": "Nemzeti Kosárlabda Akadémia-Horváth Judith pálya"
+     "venue": "Nemzeti Kosárlabda Akadémia-Horváth Judith pálya",
+     "referees": [
+      "Szakács Imre Vilmos",
+      "Kiss Zoltán"
+     ]
     },
     {
      "home": "185",
@@ -1325,7 +1561,11 @@
      "awayScore": 176,
      "game": "whunu14_141879",
      "round": "\"E\" csoport",
-     "venue": "Nemzeti Kosárlabda Akadémia-Horváth Judith pálya"
+     "venue": "Nemzeti Kosárlabda Akadémia-Horváth Judith pálya",
+     "referees": [
+      "Lovász Balázs",
+      "Barics Bálint"
+     ]
     },
     {
      "home": "90016",
@@ -1336,7 +1576,11 @@
      "awayScore": 128,
      "game": "whunu14_141881",
      "round": "\"E\" csoport",
-     "venue": "Nemzeti Kosárlabda Akadémia-Horváth Judith pálya"
+     "venue": "Nemzeti Kosárlabda Akadémia-Horváth Judith pálya",
+     "referees": [
+      "Lovász Balázs",
+      "Barics Bálint"
+     ]
     },
     {
      "home": "734",
@@ -1347,7 +1591,11 @@
      "awayScore": 21,
      "game": "whunu14_141883",
      "round": "\"E\" csoport",
-     "venue": "Nemzeti Kosárlabda Akadémia-Horváth Judith pálya"
+     "venue": "Nemzeti Kosárlabda Akadémia-Horváth Judith pálya",
+     "referees": [
+      "Szakács Imre Vilmos",
+      "Kiss Zoltán"
+     ]
     },
     {
      "home": "90002",
@@ -1358,7 +1606,11 @@
      "awayScore": 19,
      "game": "whunu14_141885",
      "round": "\"E\" csoport",
-     "venue": "Nemzeti Kosárlabda Akadémia-Horváth Judith pálya"
+     "venue": "Nemzeti Kosárlabda Akadémia-Horváth Judith pálya",
+     "referees": [
+      "Szakács Imre Vilmos",
+      "Kiss Zoltán"
+     ]
     }
    ],
    "venue": {
@@ -1624,7 +1876,11 @@
      "homeScore": 40,
      "awayScore": 80,
      "game": "whunu14_142033",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Burján Márk",
+      "Tóth Tamás"
+     ]
     },
     {
      "home": "1949",
@@ -1634,7 +1890,11 @@
      "homeScore": 54,
      "awayScore": 71,
      "game": "whunu14_142032",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Burján Márk",
+      "Tatai Kira"
+     ]
     },
     {
      "home": "1952",
@@ -1644,7 +1904,11 @@
      "homeScore": 102,
      "awayScore": 57,
      "game": "whunu14_142030",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Tóth Tamás",
+      "Tatai Kira"
+     ]
     },
     {
      "home": "1941",
@@ -1654,7 +1918,11 @@
      "homeScore": 62,
      "awayScore": 97,
      "game": "whunu14_142031",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Burján Márk",
+      "Tóth Tamás"
+     ]
     },
     {
      "home": "1950",
@@ -1664,7 +1932,11 @@
      "homeScore": 69,
      "awayScore": 63,
      "game": "whunu14_142042",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Aleksza Ádám",
+      "Gergő János"
+     ]
     },
     {
      "home": "1949",
@@ -1674,7 +1946,11 @@
      "homeScore": 58,
      "awayScore": 73,
      "game": "whunu14_142043",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Aleksza Ádám",
+      "Gergő János"
+     ]
     },
     {
      "home": "1949",
@@ -1684,7 +1960,11 @@
      "homeScore": 55,
      "awayScore": 101,
      "game": "whunu14_142044",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Magda János József",
+      "Gergő János"
+     ]
     },
     {
      "home": "1952",
@@ -1694,7 +1974,11 @@
      "homeScore": 72,
      "awayScore": 68,
      "game": "whunu14_142045",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Magda János József",
+      "Aleksza Ádám"
+     ]
     },
     {
      "home": "1950",
@@ -1704,7 +1988,11 @@
      "homeScore": 60,
      "awayScore": 38,
      "game": "whunu14_142026",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Beleznai Levente",
+      "Sajgó Lajos Fülöp"
+     ]
     },
     {
      "home": "1942",
@@ -1714,7 +2002,11 @@
      "homeScore": 77,
      "awayScore": 25,
      "game": "whunu14_142027",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Beleznai Levente",
+      "Váczi Gergő"
+     ]
     },
     {
      "home": "1949",
@@ -1724,7 +2016,11 @@
      "homeScore": 17,
      "awayScore": 126,
      "game": "whunu14_142028",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Sajgó Lajos Fülöp",
+      "Váczi Gergő"
+     ]
     },
     {
      "home": "1952",
@@ -1734,7 +2030,11 @@
      "homeScore": 65,
      "awayScore": 50,
      "game": "whunu14_142029",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Beleznai Levente",
+      "Sajgó Lajos Fülöp"
+     ]
     },
     {
      "home": "1950",
@@ -1744,7 +2044,11 @@
      "homeScore": 45,
      "awayScore": 88,
      "game": "whunu14_142034",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Lónáth László",
+      "Tatai Kira"
+     ]
     },
     {
      "home": "1941",
@@ -1754,7 +2058,11 @@
      "homeScore": 56,
      "awayScore": 49,
      "game": "whunu14_142035",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Lónáth László",
+      "Komenda Illés"
+     ]
     },
     {
      "home": "1950",
@@ -1764,7 +2072,11 @@
      "homeScore": 47,
      "awayScore": 43,
      "game": "whunu14_142036",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Tóth Tamás",
+      "Tóth Milán"
+     ]
     },
     {
      "home": "1942",
@@ -1774,7 +2086,11 @@
      "homeScore": 106,
      "awayScore": 46,
      "game": "whunu14_142037",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Tóth Tamás",
+      "Dr. Ormay Gábor"
+     ]
     },
     {
      "home": "1941",
@@ -1824,7 +2140,11 @@
      "homeScore": 50,
      "awayScore": 76,
      "game": "whunu14_141983",
-     "round": "Nyugati \"A\" csoport"
+     "round": "Nyugati \"A\" csoport",
+     "referees": [
+      "Krisztián-Világos Tünde",
+      "Göbölös Réka"
+     ]
     },
     {
      "home": "2231",
@@ -1834,7 +2154,11 @@
      "homeScore": 106,
      "awayScore": 34,
      "game": "whunu14_141982",
-     "round": "Nyugati \"A\" csoport"
+     "round": "Nyugati \"A\" csoport",
+     "referees": [
+      "Krisztián-Világos Tünde",
+      "Göbölös Réka"
+     ]
     },
     {
      "home": "3588",
@@ -1844,7 +2168,11 @@
      "homeScore": 60,
      "awayScore": 82,
      "game": "whunu14_141984",
-     "round": "Nyugati \"A\" csoport"
+     "round": "Nyugati \"A\" csoport",
+     "referees": [
+      "Kaposi Renátó",
+      "Lázár Alina"
+     ]
     },
     {
      "home": "10190",
@@ -1854,7 +2182,11 @@
      "homeScore": 79,
      "awayScore": 57,
      "game": "whunu14_141985",
-     "round": "Nyugati \"A\" csoport"
+     "round": "Nyugati \"A\" csoport",
+     "referees": [
+      "Kaposi Renátó",
+      "Lázár Alina"
+     ]
     },
     {
      "home": "1965",
@@ -1864,7 +2196,11 @@
      "homeScore": 99,
      "awayScore": 38,
      "game": "whunu14_141978",
-     "round": "Nyugati \"A\" csoport"
+     "round": "Nyugati \"A\" csoport",
+     "referees": [
+      "Némethy Barna",
+      "Németh Balázs"
+     ]
     },
     {
      "home": "1962",
@@ -1874,7 +2210,11 @@
      "homeScore": 9,
      "awayScore": 163,
      "game": "whunu14_141979",
-     "round": "Nyugati \"A\" csoport"
+     "round": "Nyugati \"A\" csoport",
+     "referees": [
+      "Némethy Barna",
+      "Pongó Máté"
+     ]
     },
     {
      "home": "1962",
@@ -1884,7 +2224,11 @@
      "homeScore": 40,
      "awayScore": 128,
      "game": "whunu14_141981",
-     "round": "Nyugati \"A\" csoport"
+     "round": "Nyugati \"A\" csoport",
+     "referees": [
+      "Németh Balázs",
+      "Pongó Máté"
+     ]
     },
     {
      "home": "1965",
@@ -1894,7 +2238,11 @@
      "homeScore": 48,
      "awayScore": 88,
      "game": "whunu14_141980",
-     "round": "Nyugati \"A\" csoport"
+     "round": "Nyugati \"A\" csoport",
+     "referees": [
+      "Némethy Barna",
+      "Németh Balázs"
+     ]
     },
     {
      "home": "2231",
@@ -1904,7 +2252,11 @@
      "homeScore": 84,
      "awayScore": 48,
      "game": "whunu14_141966",
-     "round": "Nyugati \"A\" csoport"
+     "round": "Nyugati \"A\" csoport",
+     "referees": [
+      "Erős Florentina",
+      "Bakó László Ferenc"
+     ]
     },
     {
      "home": "1965",
@@ -1914,7 +2266,11 @@
      "homeScore": 70,
      "awayScore": 86,
      "game": "whunu14_141967",
-     "round": "Nyugati \"A\" csoport"
+     "round": "Nyugati \"A\" csoport",
+     "referees": [
+      "Erős Florentina",
+      "Kámán Kristóf"
+     ]
     },
     {
      "home": "10190",
@@ -1924,7 +2280,11 @@
      "homeScore": 61,
      "awayScore": 42,
      "game": "whunu14_141969",
-     "round": "Nyugati \"A\" csoport"
+     "round": "Nyugati \"A\" csoport",
+     "referees": [
+      "Bende Réka",
+      "Söveges Tamás"
+     ]
     },
     {
      "home": "3588",
@@ -1934,7 +2294,11 @@
      "homeScore": 67,
      "awayScore": 66,
      "game": "whunu14_141968",
-     "round": "Nyugati \"A\" csoport"
+     "round": "Nyugati \"A\" csoport",
+     "referees": [
+      "Bende Réka",
+      "Söveges Tamás"
+     ]
     },
     {
      "home": "1962",
@@ -1944,7 +2308,11 @@
      "homeScore": 45,
      "awayScore": 115,
      "game": "whunu14_141971",
-     "round": "Nyugati \"A\" csoport"
+     "round": "Nyugati \"A\" csoport",
+     "referees": [
+      "Sebesi Gábor",
+      "Mónus Péter"
+     ]
     },
     {
      "home": "10190",
@@ -1954,7 +2322,11 @@
      "homeScore": 80,
      "awayScore": 60,
      "game": "whunu14_141970",
-     "round": "Nyugati \"A\" csoport"
+     "round": "Nyugati \"A\" csoport",
+     "referees": [
+      "Sebesi Gábor",
+      "Mónus Péter"
+     ]
     },
     {
      "home": "10190",
@@ -1964,7 +2336,11 @@
      "homeScore": 97,
      "awayScore": 63,
      "game": "whunu14_141973",
-     "round": "Nyugati \"A\" csoport"
+     "round": "Nyugati \"A\" csoport",
+     "referees": [
+      "Sebesi Gábor",
+      "Mónus Péter"
+     ]
     },
     {
      "home": "3588",
@@ -1974,7 +2350,11 @@
      "homeScore": 73,
      "awayScore": 47,
      "game": "whunu14_141972",
-     "round": "Nyugati \"A\" csoport"
+     "round": "Nyugati \"A\" csoport",
+     "referees": [
+      "Sebesi Gábor",
+      "Mónus Péter"
+     ]
     },
     {
      "home": "2231",
@@ -2024,7 +2404,11 @@
      "homeScore": 98,
      "awayScore": 39,
      "game": "whunu14_142002",
-     "round": "Nyugati \"B\" csoport"
+     "round": "Nyugati \"B\" csoport",
+     "referees": [
+      "Pintér Áron",
+      "Menyhárt Marcell Szecső"
+     ]
     },
     {
      "home": "1938",
@@ -2034,7 +2418,11 @@
      "homeScore": 36,
      "awayScore": 116,
      "game": "whunu14_142003",
-     "round": "Nyugati \"B\" csoport"
+     "round": "Nyugati \"B\" csoport",
+     "referees": [
+      "Velkey István",
+      "Rajnoha Róbert Árpád"
+     ]
     },
     {
      "home": "1938",
@@ -2044,7 +2432,11 @@
      "homeScore": 35,
      "awayScore": 87,
      "game": "whunu14_142004",
-     "round": "Nyugati \"B\" csoport"
+     "round": "Nyugati \"B\" csoport",
+     "referees": [
+      "Vass Dávid Áron",
+      "Szőke Gábor"
+     ]
     },
     {
      "home": "183",
@@ -2054,7 +2446,11 @@
      "homeScore": 116,
      "awayScore": 42,
      "game": "whunu14_142005",
-     "round": "Nyugati \"B\" csoport"
+     "round": "Nyugati \"B\" csoport",
+     "referees": [
+      "Vass Dávid Áron",
+      "Szőke Gábor"
+     ]
     },
     {
      "home": "90016",
@@ -2064,7 +2460,11 @@
      "homeScore": 85,
      "awayScore": 29,
      "game": "whunu14_141986",
-     "round": "Nyugati \"B\" csoport"
+     "round": "Nyugati \"B\" csoport",
+     "referees": [
+      "Csallóközi Gábor",
+      "Haincz Andor"
+     ]
     },
     {
      "home": "90003",
@@ -2074,7 +2474,11 @@
      "homeScore": 51,
      "awayScore": 84,
      "game": "whunu14_141987",
-     "round": "Nyugati \"B\" csoport"
+     "round": "Nyugati \"B\" csoport",
+     "referees": [
+      "Csallóközi Gábor",
+      "Rácz Martin"
+     ]
     },
     {
      "home": "1938",
@@ -2084,7 +2488,11 @@
      "homeScore": 39,
      "awayScore": 88,
      "game": "whunu14_141988",
-     "round": "Nyugati \"B\" csoport"
+     "round": "Nyugati \"B\" csoport",
+     "referees": [
+      "Haincz Andor",
+      "Rácz Martin"
+     ]
     },
     {
      "home": "183",
@@ -2094,7 +2502,11 @@
      "homeScore": 60,
      "awayScore": 79,
      "game": "whunu14_141989",
-     "round": "Nyugati \"B\" csoport"
+     "round": "Nyugati \"B\" csoport",
+     "referees": [
+      "Csallóközi Gábor",
+      "Haincz Andor"
+     ]
     },
     {
      "home": "90016",
@@ -2104,7 +2516,11 @@
      "homeScore": 69,
      "awayScore": 71,
      "game": "whunu14_141994",
-     "round": "Nyugati \"B\" csoport"
+     "round": "Nyugati \"B\" csoport",
+     "referees": [
+      "Märcz Péter",
+      "Horváth Szilárd"
+     ]
     },
     {
      "home": "3558",
@@ -2114,7 +2530,11 @@
      "homeScore": 27,
      "awayScore": 86,
      "game": "whunu14_141995",
-     "round": "Nyugati \"B\" csoport"
+     "round": "Nyugati \"B\" csoport",
+     "referees": [
+      "Märcz Péter",
+      "Horváth Szilárd"
+     ]
     },
     {
      "home": "90016",
@@ -2124,7 +2544,11 @@
      "homeScore": 58,
      "awayScore": 85,
      "game": "whunu14_141996",
-     "round": "Nyugati \"B\" csoport"
+     "round": "Nyugati \"B\" csoport",
+     "referees": [
+      "Kiss Zoltán",
+      "Győr Marcell István"
+     ]
     },
     {
      "home": "90003",
@@ -2134,7 +2558,11 @@
      "homeScore": 82,
      "awayScore": 59,
      "game": "whunu14_141997",
-     "round": "Nyugati \"B\" csoport"
+     "round": "Nyugati \"B\" csoport",
+     "referees": [
+      "Kiss Zoltán",
+      "Győr Marcell István"
+     ]
     },
     {
      "home": "90003",
@@ -2144,7 +2572,11 @@
      "homeScore": 84,
      "awayScore": 44,
      "game": "whunu14_141998",
-     "round": "Nyugati \"B\" csoport"
+     "round": "Nyugati \"B\" csoport",
+     "referees": [
+      "Poór Tamás",
+      "Tóth Bence"
+     ]
     },
     {
      "home": "3558",
@@ -2154,7 +2586,11 @@
      "homeScore": 46,
      "awayScore": 80,
      "game": "whunu14_141999",
-     "round": "Nyugati \"B\" csoport"
+     "round": "Nyugati \"B\" csoport",
+     "referees": [
+      "Poór Tamás",
+      "Mohai Gergő"
+     ]
     },
     {
      "home": "90003",
@@ -2164,7 +2600,11 @@
      "homeScore": 82,
      "awayScore": 72,
      "game": "whunu14_142000",
-     "round": "Nyugati \"B\" csoport"
+     "round": "Nyugati \"B\" csoport",
+     "referees": [
+      "Poór Tamás",
+      "Tóth Bence"
+     ]
     },
     {
      "home": "3558",
@@ -2174,7 +2614,11 @@
      "homeScore": 53,
      "awayScore": 52,
      "game": "whunu14_142001",
-     "round": "Nyugati \"B\" csoport"
+     "round": "Nyugati \"B\" csoport",
+     "referees": [
+      "Szőcs Péter",
+      "Tóth Bence"
+     ]
     },
     {
      "home": "183",
@@ -2224,7 +2668,11 @@
      "homeScore": 60,
      "awayScore": 56,
      "game": "whunu14_142018",
-     "round": "Közép csoport"
+     "round": "Közép csoport",
+     "referees": [
+      "Nagy Dániel Zoltán",
+      "Varga Panna"
+     ]
     },
     {
      "home": "2235",
@@ -2234,7 +2682,11 @@
      "homeScore": 60,
      "awayScore": 80,
      "game": "whunu14_142019",
-     "round": "Közép csoport"
+     "round": "Közép csoport",
+     "referees": [
+      "Nagy Dániel Zoltán",
+      "Varga Panna"
+     ]
     },
     {
      "home": "1936",
@@ -2244,7 +2696,11 @@
      "homeScore": 67,
      "awayScore": 46,
      "game": "whunu14_142020",
-     "round": "Közép csoport"
+     "round": "Közép csoport",
+     "referees": [
+      "Gyenge Gábor",
+      "Magda János József"
+     ]
     },
     {
      "home": "2235",
@@ -2254,7 +2710,11 @@
      "homeScore": 63,
      "awayScore": 72,
      "game": "whunu14_142021",
-     "round": "Közép csoport"
+     "round": "Közép csoport",
+     "referees": [
+      "Gyenge Gábor",
+      "Magda János József"
+     ]
     },
     {
      "home": "740",
@@ -2264,7 +2724,11 @@
      "homeScore": 36,
      "awayScore": 65,
      "game": "whunu14_142010",
-     "round": "Közép csoport"
+     "round": "Közép csoport",
+     "referees": [
+      "Laman Richárd",
+      "Pozsgai Márta"
+     ]
     },
     {
      "home": "2235",
@@ -2274,7 +2738,11 @@
      "homeScore": 55,
      "awayScore": 102,
      "game": "whunu14_142011",
-     "round": "Közép csoport"
+     "round": "Közép csoport",
+     "referees": [
+      "Laman Richárd",
+      "Pozsgai Márta"
+     ]
     },
     {
      "home": "1943",
@@ -2284,7 +2752,11 @@
      "homeScore": 57,
      "awayScore": 54,
      "game": "whunu14_142012",
-     "round": "Közép csoport"
+     "round": "Közép csoport",
+     "referees": [
+      "Laman Richárd",
+      "Ilyés Levente Ákos"
+     ]
     },
     {
      "home": "740",
@@ -2294,7 +2766,11 @@
      "homeScore": 39,
      "awayScore": 87,
      "game": "whunu14_142013",
-     "round": "Közép csoport"
+     "round": "Közép csoport",
+     "referees": [
+      "Ilyés Levente Ákos",
+      "Pozsgai Márta"
+     ]
     },
     {
      "home": "7205",
@@ -2304,7 +2780,11 @@
      "homeScore": 43,
      "awayScore": 65,
      "game": "whunu14_142014",
-     "round": "Közép csoport"
+     "round": "Közép csoport",
+     "referees": [
+      "Kovács Gerzson",
+      "Pintér Áron"
+     ]
     },
     {
      "home": "2235",
@@ -2314,7 +2794,11 @@
      "homeScore": 70,
      "awayScore": 39,
      "game": "whunu14_142015",
-     "round": "Közép csoport"
+     "round": "Közép csoport",
+     "referees": [
+      "Kovács Gerzson",
+      "Pintér Áron"
+     ]
     },
     {
      "home": "7205",
@@ -2324,7 +2808,11 @@
      "homeScore": 99,
      "awayScore": 26,
      "game": "whunu14_142016",
-     "round": "Közép csoport"
+     "round": "Közép csoport",
+     "referees": [
+      "Balla Zita",
+      "Rajnoha Róbert Árpád"
+     ]
     },
     {
      "home": "1936",
@@ -2334,7 +2822,11 @@
      "homeScore": 77,
      "awayScore": 56,
      "game": "whunu14_142017",
-     "round": "Közép csoport"
+     "round": "Közép csoport",
+     "referees": [
+      "Balla Zita",
+      "Rajnoha Róbert Árpád"
+     ]
     },
     {
      "home": "7205",
@@ -2344,7 +2836,11 @@
      "homeScore": 44,
      "awayScore": 79,
      "game": "whunu14_142022",
-     "round": "Közép csoport"
+     "round": "Közép csoport",
+     "referees": [
+      "Kardos Liza",
+      "Párducz Levente László"
+     ]
     },
     {
      "home": "1943",
@@ -2354,7 +2850,11 @@
      "homeScore": 54,
      "awayScore": 22,
      "game": "whunu14_142023",
-     "round": "Közép csoport"
+     "round": "Közép csoport",
+     "referees": [
+      "Kardos Liza",
+      "Párducz Levente László"
+     ]
     },
     {
      "home": "1943",
@@ -2364,7 +2864,11 @@
      "homeScore": 65,
      "awayScore": 44,
      "game": "whunu14_142024",
-     "round": "Közép csoport"
+     "round": "Közép csoport",
+     "referees": [
+      "Földesi Zsófia",
+      "Buga Zsolt"
+     ]
     },
     {
      "home": "740",
@@ -2374,7 +2878,11 @@
      "homeScore": 27,
      "awayScore": 73,
      "game": "whunu14_142025",
-     "round": "Közép csoport"
+     "round": "Közép csoport",
+     "referees": [
+      "Földesi Zsófia",
+      "Buga Zsolt"
+     ]
     },
     {
      "home": "7205",
@@ -2557,7 +3065,11 @@
      "homeScore": 49,
      "awayScore": 63,
      "game": "whunu14_141962",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Arató Balázs",
+      "Szabó Dávid János"
+     ]
     },
     {
      "home": "90029",
@@ -2567,7 +3079,11 @@
      "homeScore": 36,
      "awayScore": 116,
      "game": "whunu14_141963",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Fehér Péter",
+      "Szabó Dávid János"
+     ]
     },
     {
      "home": "90029",
@@ -2577,7 +3093,11 @@
      "homeScore": 54,
      "awayScore": 51,
      "game": "whunu14_141964",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Baukó Ferenc",
+      "Fehér Péter"
+     ]
     },
     {
      "home": "3144",
@@ -2587,7 +3107,11 @@
      "homeScore": 129,
      "awayScore": 53,
      "game": "whunu14_141965",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Baukó Ferenc",
+      "Kégel Tamás"
+     ]
     },
     {
      "home": "734",
@@ -2597,7 +3121,11 @@
      "homeScore": 102,
      "awayScore": 43,
      "game": "whunu14_141958",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Kozma Péter",
+      "Kovács Karina Erzsébet"
+     ]
     },
     {
      "home": "2251",
@@ -2607,7 +3135,11 @@
      "homeScore": 52,
      "awayScore": 77,
      "game": "whunu14_141959",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Drenyovszki Dániel",
+      "Meilinger Péter"
+     ]
     },
     {
      "home": "734",
@@ -2617,7 +3149,11 @@
      "homeScore": 87,
      "awayScore": 36,
      "game": "whunu14_141960",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Drenyovszki Dániel",
+      "Meilinger Péter"
+     ]
     },
     {
      "home": "2251",
@@ -2627,7 +3163,11 @@
      "homeScore": 47,
      "awayScore": 69,
      "game": "whunu14_141961",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Drenyovszki Dániel",
+      "Meilinger Péter"
+     ]
     },
     {
      "home": "3144",
@@ -2637,7 +3177,11 @@
      "homeScore": 105,
      "awayScore": 47,
      "game": "whunu14_141950",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Szőke Gábor",
+      "Ablonczy Csaba"
+     ]
     },
     {
      "home": "2251",
@@ -2647,7 +3191,11 @@
      "homeScore": 47,
      "awayScore": 73,
      "game": "whunu14_141951",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Szőke Gábor",
+      "Ablonczy Csaba"
+     ]
     },
     {
      "home": "90029",
@@ -2657,7 +3205,11 @@
      "homeScore": 65,
      "awayScore": 49,
      "game": "whunu14_141952",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Kardos Liza",
+      "Párducz Levente László"
+     ]
     },
     {
      "home": "3144",
@@ -2667,7 +3219,11 @@
      "homeScore": 86,
      "awayScore": 50,
      "game": "whunu14_141953",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Kardos Liza",
+      "Párducz Levente László"
+     ]
     },
     {
      "home": "185",
@@ -2677,7 +3233,11 @@
      "homeScore": 88,
      "awayScore": 51,
      "game": "whunu14_141946",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Wágner Ferenc",
+      "Lakatos István"
+     ]
     },
     {
      "home": "734",
@@ -2687,7 +3247,11 @@
      "homeScore": 83,
      "awayScore": 54,
      "game": "whunu14_141947",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Tóth Szabina Ibolya",
+      "Lakatos István"
+     ]
     },
     {
      "home": "90029",
@@ -2697,7 +3261,11 @@
      "homeScore": 50,
      "awayScore": 116,
      "game": "whunu14_141948",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Kisházi Béla Kálmán",
+      "Tóth Szabina Ibolya"
+     ]
     },
     {
      "home": "3144",
@@ -2707,7 +3275,11 @@
      "homeScore": 68,
      "awayScore": 76,
      "game": "whunu14_141949",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Kisházi Béla Kálmán",
+      "Nagy László"
+     ]
     },
     {
      "home": "185",
@@ -2757,7 +3329,11 @@
      "homeScore": 57,
      "awayScore": 54,
      "game": "whunu14_141930",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Gaál István Tamás",
+      "Kovalcsik Emese Zsófia"
+     ]
     },
     {
      "home": "3561",
@@ -2767,7 +3343,11 @@
      "homeScore": 48,
      "awayScore": 50,
      "game": "whunu14_141931",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Gaál István Tamás",
+      "Kovalcsik Emese Zsófia"
+     ]
     },
     {
      "home": "3080",
@@ -2777,7 +3357,11 @@
      "homeScore": 49,
      "awayScore": 76,
      "game": "whunu14_141932",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Velkey István",
+      "Miháczi Ádám"
+     ]
     },
     {
      "home": "3078",
@@ -2787,7 +3371,11 @@
      "homeScore": 50,
      "awayScore": 55,
      "game": "whunu14_141933",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Velkey István",
+      "Miháczi Ádám"
+     ]
     },
     {
      "home": "5891",
@@ -2797,7 +3385,11 @@
      "homeScore": 56,
      "awayScore": 79,
      "game": "whunu14_141942",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Benedek Zoltán",
+      "Némethy Barna"
+     ]
     },
     {
      "home": "3080",
@@ -2807,7 +3399,11 @@
      "homeScore": 63,
      "awayScore": 69,
      "game": "whunu14_141943",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Benedek Zoltán",
+      "Kiss Armand Péter"
+     ]
     },
     {
      "home": "3080",
@@ -2817,7 +3413,11 @@
      "homeScore": 71,
      "awayScore": 51,
      "game": "whunu14_141944",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Némethy Barna",
+      "Kiss Armand Péter"
+     ]
     },
     {
      "home": "3078",
@@ -2827,7 +3427,11 @@
      "homeScore": 64,
      "awayScore": 84,
      "game": "whunu14_141945",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Benedek Zoltán",
+      "Némethy Barna"
+     ]
     },
     {
      "home": "5891",
@@ -2837,7 +3441,11 @@
      "homeScore": 43,
      "awayScore": 49,
      "game": "whunu14_141926",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Lovász Balázs",
+      "Csatlós László"
+     ]
     },
     {
      "home": "90023",
@@ -2847,7 +3455,11 @@
      "homeScore": 64,
      "awayScore": 31,
      "game": "whunu14_141927",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Lovász Balázs",
+      "Csatlós László"
+     ]
     },
     {
      "home": "3080",
@@ -2857,7 +3469,11 @@
      "homeScore": 58,
      "awayScore": 74,
      "game": "whunu14_141928",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Fleischmann Krisztián",
+      "Barics Bálint"
+     ]
     },
     {
      "home": "3078",
@@ -2867,7 +3483,11 @@
      "homeScore": 75,
      "awayScore": 65,
      "game": "whunu14_141929",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Fleischmann Krisztián",
+      "Barics Bálint"
+     ]
     },
     {
      "home": "90023",
@@ -2877,7 +3497,11 @@
      "homeScore": 75,
      "awayScore": 67,
      "game": "whunu14_141938",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Poór Tamás",
+      "Tóth Bence"
+     ]
     },
     {
      "home": "3561",
@@ -2887,7 +3511,11 @@
      "homeScore": 58,
      "awayScore": 47,
      "game": "whunu14_141939",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Poór Tamás",
+      "Tóth Bence"
+     ]
     },
     {
      "home": "90023",
@@ -2897,7 +3525,11 @@
      "homeScore": 57,
      "awayScore": 47,
      "game": "whunu14_141940",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Kocsis József",
+      "Bakos Tamás"
+     ]
     },
     {
      "home": "3561",
@@ -2907,7 +3539,11 @@
      "homeScore": 62,
      "awayScore": 57,
      "game": "whunu14_141941",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Kocsis József",
+      "Bakos Tamás"
+     ]
     },
     {
      "home": "5891",
@@ -3090,7 +3726,11 @@
      "homeScore": 68,
      "awayScore": 46,
      "game": "whunu14_141914",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Vaszi Ádám",
+      "Béres Dávid"
+     ]
     },
     {
      "home": "2234",
@@ -3100,7 +3740,11 @@
      "homeScore": 85,
      "awayScore": 37,
      "game": "whunu14_141915",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Vaszi Ádám",
+      "Béres Dávid"
+     ]
     },
     {
      "home": "90000",
@@ -3110,7 +3754,11 @@
      "homeScore": 96,
      "awayScore": 16,
      "game": "whunu14_141916",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Tóth Tamás",
+      "Dr. Ormay Gábor"
+     ]
     },
     {
      "home": "3081",
@@ -3120,7 +3768,11 @@
      "homeScore": 51,
      "awayScore": 65,
      "game": "whunu14_141917",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Tóth Tamás",
+      "Dr. Ormay Gábor"
+     ]
     },
     {
      "home": "2881",
@@ -3130,7 +3782,11 @@
      "homeScore": 67,
      "awayScore": 69,
      "game": "whunu14_141910",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Kovalcsik Emese Zsófia",
+      "Balogh Csaba"
+     ]
     },
     {
      "home": "2234",
@@ -3140,7 +3796,11 @@
      "homeScore": 87,
      "awayScore": 46,
      "game": "whunu14_141911",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Kovalcsik Emese Zsófia",
+      "Balogh Csaba"
+     ]
     },
     {
      "home": "2250",
@@ -3150,7 +3810,11 @@
      "homeScore": 38,
      "awayScore": 94,
      "game": "whunu14_141912",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Miháczi Ádám",
+      "Bíró Brigitta"
+     ]
     },
     {
      "home": "2881",
@@ -3160,7 +3824,11 @@
      "homeScore": 46,
      "awayScore": 86,
      "game": "whunu14_141913",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Miháczi Ádám",
+      "Bíró Brigitta"
+     ]
     },
     {
      "home": "3081",
@@ -3170,7 +3838,11 @@
      "homeScore": 86,
      "awayScore": 37,
      "game": "whunu14_141918",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Farkas Dominik",
+      "Máté-Tóth Eszter"
+     ]
     },
     {
      "home": "2234",
@@ -3180,7 +3852,11 @@
      "homeScore": 48,
      "awayScore": 78,
      "game": "whunu14_141919",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Szedmák Levente",
+      "Kégel Tamás"
+     ]
     },
     {
      "home": "3081",
@@ -3190,7 +3866,11 @@
      "homeScore": 43,
      "awayScore": 78,
      "game": "whunu14_141920",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Farkas Dominik",
+      "Kégel Tamás"
+     ]
     },
     {
      "home": "2234",
@@ -3200,7 +3880,11 @@
      "homeScore": 108,
      "awayScore": 30,
      "game": "whunu14_141921",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Szedmák Levente",
+      "Máté-Tóth Eszter"
+     ]
     },
     {
      "home": "90000",
@@ -3210,7 +3894,11 @@
      "homeScore": 72,
      "awayScore": 15,
      "game": "whunu14_141906",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Puskás Ágnes Réka",
+      "Balla Zita"
+     ]
     },
     {
      "home": "3081",
@@ -3220,7 +3908,11 @@
      "homeScore": 75,
      "awayScore": 38,
      "game": "whunu14_141907",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Puskás Ágnes Réka",
+      "Balla Zita"
+     ]
     },
     {
      "home": "2250",
@@ -3230,7 +3922,11 @@
      "homeScore": 35,
      "awayScore": 108,
      "game": "whunu14_141908",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Velkey István",
+      "Kovács Gerzson"
+     ]
     },
     {
      "home": "2881",
@@ -3240,7 +3936,11 @@
      "homeScore": 19,
      "awayScore": 96,
      "game": "whunu14_141909",
-     "round": "Keleti csoport"
+     "round": "Keleti csoport",
+     "referees": [
+      "Velkey István",
+      "Kovács Gerzson"
+     ]
     },
     {
      "home": "90000",
@@ -3290,7 +3990,11 @@
      "homeScore": 51,
      "awayScore": 69,
      "game": "whunu14_141898",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Korompai Zsolt László",
+      "Radnóti Huba"
+     ]
     },
     {
      "home": "90002",
@@ -3300,7 +4004,11 @@
      "homeScore": 84,
      "awayScore": 39,
      "game": "whunu14_141899",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Korompai Zsolt László",
+      "Radnóti Huba"
+     ]
     },
     {
      "home": "2229",
@@ -3310,7 +4018,11 @@
      "homeScore": 59,
      "awayScore": 86,
      "game": "whunu14_141900",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Tóth Kitti",
+      "Balla Zita"
+     ]
     },
     {
      "home": "90002",
@@ -3320,7 +4032,11 @@
      "homeScore": 75,
      "awayScore": 53,
      "game": "whunu14_141901",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Tóth Kitti",
+      "Balla Zita"
+     ]
     },
     {
      "home": "2253",
@@ -3330,7 +4046,11 @@
      "homeScore": 57,
      "awayScore": 70,
      "game": "whunu14_141890",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Bálind Attila",
+      "Ács Dezső"
+     ]
     },
     {
      "home": "90002",
@@ -3340,7 +4060,11 @@
      "homeScore": 95,
      "awayScore": 57,
      "game": "whunu14_141891",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Bálind Attila",
+      "Ács Dezső"
+     ]
     },
     {
      "home": "2238",
@@ -3350,7 +4074,11 @@
      "homeScore": 36,
      "awayScore": 81,
      "game": "whunu14_141892",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Keresztes Tamás",
+      "Haag Panna"
+     ]
     },
     {
      "home": "2253",
@@ -3360,7 +4088,11 @@
      "homeScore": 78,
      "awayScore": 70,
      "game": "whunu14_141893",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Keresztes Tamás",
+      "Haag Panna"
+     ]
     },
     {
      "home": "184",
@@ -3370,7 +4102,11 @@
      "homeScore": 51,
      "awayScore": 81,
      "game": "whunu14_141902",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Barics Bálint",
+      "Szedmák Levente"
+     ]
     },
     {
      "home": "2238",
@@ -3380,7 +4116,11 @@
      "homeScore": 72,
      "awayScore": 37,
      "game": "whunu14_141903",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Barics Bálint",
+      "Szedmák Levente"
+     ]
     },
     {
      "home": "2238",
@@ -3390,7 +4130,11 @@
      "homeScore": 51,
      "awayScore": 55,
      "game": "whunu14_141904",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Lovász Balázs",
+      "Hergyó-Bencze Gábor"
+     ]
     },
     {
      "home": "2253",
@@ -3400,7 +4144,11 @@
      "homeScore": 29,
      "awayScore": 101,
      "game": "whunu14_141905",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Lovász Balázs",
+      "Hergyó-Bencze Gábor"
+     ]
     },
     {
      "home": "184",
@@ -3410,7 +4158,11 @@
      "homeScore": 66,
      "awayScore": 45,
      "game": "whunu14_141886",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Wischy Péter Ferenc",
+      "Rokob Krisztián"
+     ]
     },
     {
      "home": "2229",
@@ -3420,7 +4172,11 @@
      "homeScore": 96,
      "awayScore": 69,
      "game": "whunu14_141887",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Wischy Péter Ferenc",
+      "Rokob Krisztián"
+     ]
     },
     {
      "home": "2238",
@@ -3430,7 +4186,11 @@
      "homeScore": 74,
      "awayScore": 84,
      "game": "whunu14_141888",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Wischy Péter Ferenc",
+      "Vargáné Derda Dóra Ildikó"
+     ]
     },
     {
      "home": "2253",
@@ -3440,7 +4200,11 @@
      "homeScore": 35,
      "awayScore": 91,
      "game": "whunu14_141889",
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Füzi Róbert János",
+      "Bognár Tamás"
+     ]
     },
     {
      "home": "184",
@@ -3984,6 +4748,6 @@
   "venue": null,
   "note": "not yet known"
  },
- "updated_at": "2026-12-28T14:17:51+00:00",
- "checked": "2026-12-29T22:43:09+00:00"
+ "updated_at": "2026-12-30T12:50:19+00:00",
+ "checked": "2026-12-30T12:50:19+00:00"
 }
