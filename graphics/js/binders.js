@@ -8,6 +8,7 @@ import { startersOf, gameBegun, sidePoints } from './lineup.js';
 import { timeoutsLeft, teamFouls, periodText, teamCode, scoreMode } from './scoreboard.js';
 import { SB_COLORS, LB_COLORS, LB_MAX_ROWS, LB, LNS, liveBoxSize, liveBoxLineLayout, liveBoxNameCol, liveBoxLogos, lgTextWidth, LB_PM } from './templates.js';
 import { miniTable } from './tiebreak.js';
+import { medalRows, teamStrip, stripTotals, shortSeason } from './youth-history.js';
 import { kupaStatus } from './kupaqual.js';
 import { SOFT_FILL, liveBarsLayout, liveBarBox, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, CD_PANEL, cdHeight, CUP_TITLES, CW_PANEL, cwPitch, cwHeight, CQ_PANEL, cqHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey, windowText } from './data.js';
@@ -765,6 +766,49 @@ export function bindSeasonResults(store, lg, teamId, max = 7) {
     });
   });
   return { values: v, phases };
+}
+
+// ───────────────────────── youth: the medal history (owner 2026-12-30) ─────────────────────────
+const HIST_SRC = 'MKOSZ – a korábbi szezonok döntői (data/youth_history_*.json)';
+const histLogo = id => ({ src: `hist/${id}`, source: HIST_SRC });
+const MEDAL_COLOR = { 1: '#f4c542', 2: '#d4d4d4', 3: '#d9954a' };
+/** Medal table of the competition: gold / silver / bronze of the past seasons with the final's and the bronze game's score (a season without a read final says why). */
+export function bindMedalHistory(store, lg, max = 10) {
+  const hist = store.youthHistory, comp = store.youthComp, rows = hist ? medalRows(hist, max) : [], v = {};
+  const T = (text, extra = {}) => ({ text, source: HIST_SRC, ...extra });
+  v.title = T('Éremtáblázat – elmúlt 10 év'); v.sub = T(comp?.label || '');
+  v['hdr.season'] = T('SZEZON'); v['hdr.gold'] = T('ARANY'); v['hdr.silver'] = T('EZÜST'); v['hdr.bronze'] = T('BRONZ');
+  rows.forEach((r, i) => {
+    v[`r${i}.season`] = T(r.label); v[`r${i}.note`] = T(r.reason);
+    for (const k of ['gold', 'silver', 'bronze']) {
+      const m = r[k];
+      v[`r${i}.${k}.logo`] = m ? histLogo(m.id) : { src: '' };
+      v[`r${i}.${k}.name`] = T(m ? (m.name || String(m.id)) : '');
+    }
+    v[`r${i}.gold.score`] = T(r.finalScore ? `DÖNTŐ ${r.finalScore}` : '');
+    v[`r${i}.bronze.score`] = T(r.bronzeScore ? `BRONZMECCS ${r.bronzeScore}` : '');
+  });
+  return { values: v, rows };
+}
+/** One team's final position in each past season, oldest → newest. `teamId` is the studio club id (y<site id>). */
+export function bindTeamHistory(store, lg, teamId) {
+  const hist = store.youthHistory, comp = store.youthComp, id = String(teamId || '').replace(/^y/, ''), strip = hist ? teamStrip(hist, id) : [], tot = stripTotals(strip), c = club(lg, teamId), v = {};
+  const T = (text, extra = {}) => ({ text, source: HIST_SRC, ...extra });
+  v.logo = logo(lg, teamId);
+  v.name = T(c?.intro || c?.official || '');
+  v.sub = T(comp?.label ? `${comp.label} – helyezések az elmúlt szezonokban` : '');
+  v['tot.label'] = T('A-DÖNTŐK · ÉRMEK');
+  v['tot.val'] = strip.length ? T(`${tot.finals}/${tot.seasons} · ${tot.medals}`) : field(null, HIST_SRC, { note: 'Nincs előzmény-adat ehhez a bajnoksághoz.' });
+  for (let i = 0; i < 10; i++) {
+    const x = strip[i - (10 - strip.length)];
+    if (!x) { for (const k of ['season', 'pos', 'note']) v[`c${i}.${k}`] = T(''); continue; }
+    v[`c${i}.season`] = T(shortSeason(x.key));
+    if (!x.readable) { v[`c${i}.pos`] = T(x.status === 'covid' ? '–' : '?', { color: '#8a8a8a' }); v[`c${i}.note`] = T(x.status === 'covid' ? 'COVID' : 'NEM OLVASHATÓ'); continue; }
+    if (x.pos != null) { v[`c${i}.pos`] = T(`${x.pos}.`, { color: MEDAL_COLOR[x.pos] || '#ffffff' }); v[`c${i}.note`] = T(({ 1: 'BAJNOK', 2: 'EZÜST', 3: 'BRONZ' })[x.pos] || 'A-DÖNTŐ'); }
+    else if (x.inA) { v[`c${i}.pos`] = T('7–8.', { color: '#ffffff' }); v[`c${i}.note`] = T('A-DÖNTŐ'); }
+    else { v[`c${i}.pos`] = T('–', { color: '#8a8a8a' }); v[`c${i}.note`] = T('NEM VOLT A DÖNTŐBEN'); }
+  }
+  return { values: v, strip };
 }
 
 // ───────────────────────── Magyar Kupa kisokos (owner 2026-12-19) ─────────────────────────

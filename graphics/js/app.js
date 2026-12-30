@@ -3,16 +3,17 @@ import { kupaStatus } from './kupaqual.js';
 import { loadDashboard, LEAGUES, SOURCES, gameKey, windowText } from './data.js';
 import { installClubs } from './clubs.js';
 import { buildYouth, logoCandidates, teamOfClub } from './youth-adapter.js';
+import { medalTeamIds, historyLogoCandidates } from './youth-history.js';
 import { readFile } from './xlsx.js';
 import * as LAY from './layout.js';
 import { importWorkbook, detectLeague, clubLabel, parseEredmenyekText, compKey } from './importer.js';
 import { club, CLUBS, clubIdStrict, FORMER_LOGOS } from './clubs.js';
-import { CUP_COLOR, liveBoxTemplate, TB_PANEL, TEMPLATES, TEMPLATE_TYPES, templateById, rosterBuild, psBuild, psNormalize, rosterDims, STAT_ROWS, PC_BUILDERS, pcRowKeys, SEASON_BUILDERS, seasonLayout, LIVE_BUILDERS, TEAMSTATS_BUILDERS, TEAMSTATS_MAX, LIVE_TEAM_BUILDERS, TEAM_LOOKS, TEAM_LOOK_LABELS, TEAM_LOOK_DEFAULT_KEY, storedTeamLook, teamLook, LIVE_LEADER_BUILDERS, LIVE_TEAM_STATS, liveTeamKeys, LIVE_VARIANTS, LIVE_STATS, liveKeys, liveVariant, LIVE_CORNERS, liveCorner, BUG, bugSizeOf, COACH_LOOKS, coachLook } from './templates.js';
+import { CUP_COLOR, liveBoxTemplate, TB_PANEL, TEMPLATES, TEMPLATE_TYPES, templateById, rosterBuild, psBuild, psNormalize, rosterDims, STAT_ROWS, PC_BUILDERS, pcRowKeys, SEASON_BUILDERS, MEDAL_BUILDERS, MEDAL_MAX, seasonLayout, LIVE_BUILDERS, TEAMSTATS_BUILDERS, TEAMSTATS_MAX, LIVE_TEAM_BUILDERS, TEAM_LOOKS, TEAM_LOOK_LABELS, TEAM_LOOK_DEFAULT_KEY, storedTeamLook, teamLook, LIVE_LEADER_BUILDERS, LIVE_TEAM_STATS, liveTeamKeys, LIVE_VARIANTS, LIVE_STATS, liveKeys, liveVariant, LIVE_CORNERS, liveCorner, BUG, bugSizeOf, COACH_LOOKS, coachLook } from './templates.js';
 import { render, loadFonts, measure, logoOutlines } from './engine.js';
 import { createPanels } from './panels.js';
 import { PACKAGE_ITEMS, fileNameFor, zipName, readmeText, buildZip } from './package.js';
 import {
-  bindComparison, bindPlayerCompare, bindPlayerSpecial, pageSeasons, playerIdFor, gameCount, bindRoster, rosterPlayers, bindCupWinners, bindLiveBox, boxPlayers, isForeign, bindForm, bindSeasonResults, bindNextFive, bindH2H, bindTiebreak, bindCupDraw, bindCupQual, applyTiebreakDims, tbDims, TB_DIM_LIMITS, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
+  bindComparison, bindPlayerCompare, bindPlayerSpecial, pageSeasons, playerIdFor, gameCount, bindRoster, rosterPlayers, bindCupWinners, bindLiveBox, boxPlayers, isForeign, bindForm, bindSeasonResults, bindMedalHistory, bindTeamHistory, bindNextFive, bindH2H, bindTiebreak, bindCupDraw, bindCupQual, applyTiebreakDims, tbDims, TB_DIM_LIMITS, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
   , PHOTO_OUTLINE_MAX, photoOutlineSize
 } from './binders.js';
 import { decodeFeed, parseGame, gameCode, feedUrl, feedProblem, applyOfficialNames, needsOfficialNames } from './live.js';
@@ -144,19 +145,33 @@ async function loadYouthComp(code) {
   const doc = await jfetch(`${YOUTH_DATA}youth_${comp.code}.json?v=${Date.now()}`);
   const slot = comp.gender === 'girls' ? 'women' : 'men', other = slot === 'men' ? 'women' : 'men';
   const stats = await jfetch(`${YOUTH_DATA}youth_stats_${comp.code}.json?v=${Date.now()}`).catch(() => null); // team / player statistics + squads (scripts/update_youth_stats.py); absent until collected
+  const hist = await jfetch(`${YOUTH_DATA}youth_history_${comp.code}.json?v=${Date.now()}`).catch(() => null); // the past finals (scripts/update_youth_history.py)
   const b = buildYouth(doc, comp, stats);
   installClubs(slot, b.clubs); installClubs(other, {});
   const files = { [SOURCES.fixtures[slot]]: b.files.fixtures, [SOURCES.standings[slot]]: b.files.standings, [SOURCES.referees[slot]]: b.files.referees, ...(b.files.teamStats ? { [SOURCES.teamStats[slot]]: b.files.teamStats, [SOURCES.players[slot]]: b.files.players, [SOURCES.teamPages[slot]]: b.files.teamPages } : {}) };
   store = await loadDashboard(async f => { if (files[f]) return files[f]; throw new Error('not collected for the youth competitions yet'); });
   for (const k of Object.keys(images)) if (/^(men|women)\//.test(k)) delete images[k]; // the club ids belong to the competition
-  YC.comp = comp; YC.doc = doc; state.comp = comp.code; state.league = slot;
+  store.youthHistory = hist; store.youthComp = comp; // read by bindMedalHistory / bindTeamHistory
+  YC.comp = comp; YC.doc = doc; YC.hist = hist; state.comp = comp.code; state.league = slot;
 }
 /** the competition's colour on every panel border (the NB I/A look, only the outline colour is the competition's) */
 const youthBorder = () => YC?.comp?.color;
 function loadImageCors(key, url) {
   return new Promise(res => { const i = new Image(); if (/^https?:/.test(url)) i.crossOrigin = 'anonymous'; i.onload = () => { images[key] = i; res(true); }; i.onerror = () => res(false); i.src = url; });
 }
+async function loadHistoryLogos() {
+  await Promise.all(medalTeamIds(YC.hist, MEDAL_MAX).map(async id => {
+    const key = `hist/${id}`; if (images[key]) return;
+    for (const u of historyLogoCandidates(YC.hist, id, YC.logos)) {
+      if (!(await loadImageCors(key, u))) continue;
+      const sen = /logos\/(men|women)\/([\w-]+)\.png$/.exec(u); // a senior twin's crest also brings its outline
+      if (sen && outlines[`${sen[1]}/${sen[2]}`]) outlines[key] = outlines[`${sen[1]}/${sen[2]}`];
+      break;
+    }
+  }));
+}
 async function loadYouthLogos(lg) {
+  if (YC.hist) await loadHistoryLogos(); // the medallists of the past seasons (also teams that are not in this season's competition)
   await Promise.all(Object.keys(CLUBS[lg]).map(async k => {
     const key = `${lg}/${k}`; if (images[key]) return;
     for (const u of logoCandidates(teamOfClub(k), YC.doc, YC.logos)) {
@@ -199,6 +214,11 @@ const tpl = () => {
   if (t.type === 'seasonresults' && store) { // youth: one column per phase, as many rows as the busiest phase has games
     const L = seasonLayout(bindSeasonResults(store, t.league, state.sel[t.league]?.teamId).phases), key = `${t.id}|${L.n}|${L.rows}|${L.rowH}`;
     if (!psCache.has(key)) { if (psCache.size > 40) psCache.clear(); psCache.set(key, SEASON_BUILDERS[t.id](L)); }
+    return psCache.get(key);
+  }
+  if (t.type === 'medalhistory' && store) { // youth: one row per season that has data
+    const r = Math.max(1, Math.min(MEDAL_MAX, store.youthHistory ? Object.keys(store.youthHistory.seasons || {}).length : 1)), key = `${t.id}|${r}`;
+    if (!psCache.has(key)) { if (psCache.size > 40) psCache.clear(); psCache.set(key, MEDAL_BUILDERS[t.id](r)); }
     return psCache.get(key);
   }
   if (t.type === 'teamstats') { // player table: as many rows as players are shown (up to TEAMSTATS_MAX); more than the PSD's rows make the rows tighter
@@ -670,7 +690,7 @@ function renderPickBar() {
   const t = tpl(), s = sel(), lg = state.league, bar = $('pickBar');
   if (!bar) return;
   if (isCup()) return renderCupPickBar(bar);
-  const isRef = t.type === 'referees', usesMatch = MATCH_TYPES.includes(t.type), usesTeam = !usesMatch && !isLiveType(t.type) && t.type !== 'extra' && t.type !== 'tiebreak' && t.type !== 'cupdraw' && t.type !== 'cupwin' && t.type !== 'cupqual';
+  const isRef = t.type === 'referees', usesMatch = MATCH_TYPES.includes(t.type), usesTeam = !usesMatch && !isLiveType(t.type) && t.type !== 'extra' && t.type !== 'medalhistory' && t.type !== 'tiebreak' && t.type !== 'cupdraw' && t.type !== 'cupwin' && t.type !== 'cupqual';
   const showPast = !!s.showPast;
   const hasRefs = m => !!store.matchStaff(lg, m)?.referees?.length;
   let games = showPast ? store.allFixtures(lg) : store.upcoming(lg);
@@ -1034,6 +1054,13 @@ function autoValues() {
     else if (t.type === 'playercompare') { const T = pcTeams(m); v = bindPlayerCompare(store, lg, T.homeId, T.awayId, { ...(s.pc || {}), photoIds, srcColor: s.srcColor, uploads: { home: !!images['upload/pcHome'], away: !!images['upload/pcAway'] } }); }
     else v = bindIntro(store, lg, m, lsGet(LS.venues, {}));
     if (m.custom && t.type === 'intro') info.notices.push({ text: 'Egyéni párosítás: a forduló és az időpont nem az adatokból jön – írd be kézzel.' });
+  } else if (t.type === 'medalhistory') {
+    v = bindMedalHistory(store, lg).values;
+    if (!store.youthHistory) info.notices.push({ bad: true, text: 'Ehhez a bajnoksághoz még nincs előzmény-adat (data/youth_history_*.json): a workflow „Youth final history" futtatása után jelenik meg.' });
+    else info.notices.push({ text: 'Az éremtáblázat a korábbi szezonok döntőiből jön (MKOSZ). A 2019/20-as szezon Covid miatt nem volt döntő; ahol a döntő nem olvasható, a sor ezt írja ki, nem találunk ki eredményt.' });
+  } else if (t.type === 'teamhistory') {
+    v = bindTeamHistory(store, lg, s.teamId).values;
+    if (!store.youthHistory) info.notices.push({ bad: true, text: 'Ehhez a bajnoksághoz még nincs előzmény-adat (data/youth_history_*.json).' });
   } else if (t.type === 'seasonresults') {
     v = bindSeasonResults(store, lg, s.teamId).values;
     if (!store.clubs(lg).some(c => c.finalist)) info.notices.push({ text: 'Még egy csapat sem biztos döntős: a „döntő mezőnye ellen" mérleg addig nem számolható.' });
