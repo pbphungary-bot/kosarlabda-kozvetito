@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>All Star / MVP (OBS)</title>
+<!-- OBS browser source, 1920x1080, transparent. Youth Final Eight All Star five / MVP, in real time from the netcasting box scores of the final's games.
+     Link: graphics/allstar.html?comp=whunu16&show=allstar&token=…  (show=mvp for the MVP insert, show=off for nothing; season=x2526 shows a stored past season instead of the live standing). -->
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; width: 1920px; height: 1080px; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+  #ka { position: absolute; right: 0; bottom: 0; width: 1px; height: 1px; background: #000; opacity: 0.01; animation: ka 1s steps(2) infinite; pointer-events: none; } /* keep-alive pixel for OBS */
+  @keyframes ka { from { opacity: 0.01; } to { opacity: 0.02; } }
+  #dbg { position: fixed; left: 8px; bottom: 8px; font: 14px/1.3 monospace; color: #fff; background: rgba(0,0,0,.7); padding: 4px 8px; display: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="ka"></div>
+<div id="dbg"></div>
+<script type="module" src="js/allstar-live.js"></script>
+</body>
+</html>

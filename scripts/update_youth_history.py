@@ -117,10 +117,11 @@ def collect_season(code, season, fetcher):
     phases = y.parse_phase_list(fetcher(f'{y.BASE}/utanpotlas/{season}/{code}/'), code)
     donto = next((p for p in phases if p['name'].strip() == 'Döntő'), None)
     got = y.parse_phase(fetcher(f"{y.BASE}/utanpotlas/{season}/{code}/{donto['id']}"), code) if donto else {'games': [], 'teams': {}}
-    note = None
+    note, final_list = None, None
     if len(got['games']) >= 4 and len(got['teams']) == 8:
         # the Döntő phase page lists the eight A teams and the dates of the A final
         a_teams = set(got['teams'])
+        final_list = [{k: g.get(k) for k in ('game', 'home', 'away', 'date', 'homeScore', 'awayScore', 'round')} for g in got['games']]  # the Döntő page's games in the site's (bracket) order: the All Star / MVP collector names the rounds from it
         start = min(g['date'] for g in got['games'] if g['date'])
         window = [g for g in sorted((g for g in games if g['date']), key=lambda g: (g['date'], g['time'] or '')) if g['date'] >= start and g['home'] in a_teams and g['away'] in a_teams]
     else:
@@ -140,7 +141,7 @@ def collect_season(code, season, fetcher):
         pos, medals, status, notes = {}, None, 'format', ['the eight A teams could not be told apart']
     in_all = {t for g in window for t in (g['home'], g['away'])} | a_teams
     out = {'season': season, 'label': season_label(season), 'status': status, 'notes': notes, 'days': [window[0]['date'], window[-1]['date']] if window else None,
-           'hall': next((g['hall'] for g in window if g['home'] in a_teams and g['hall']), None), 'medals': medals, 'positions': pos, 'aTeams': sorted(a_teams, key=int), 'bTeams': sorted(in_all - a_teams, key=int)}
+           'hall': next((g['hall'] for g in window if g['home'] in a_teams and g['hall']), None), 'medals': medals, 'positions': pos, 'aTeams': sorted(a_teams, key=int), 'finalGames': final_list, 'bTeams': sorted(in_all - a_teams, key=int)}
     return out, {t: names.get(t, t) for t in in_all}
 
 

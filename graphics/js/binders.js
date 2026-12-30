@@ -9,6 +9,7 @@ import { timeoutsLeft, teamFouls, periodText, teamCode, scoreMode } from './scor
 import { SB_COLORS, LB_COLORS, LB_MAX_ROWS, LB, LNS, liveBoxSize, liveBoxLineLayout, liveBoxNameCol, liveBoxLogos, lgTextWidth, LB_PM } from './templates.js';
 import { miniTable } from './tiebreak.js';
 import { medalRows, teamStrip, stripTotals, shortSeason } from './youth-history.js';
+import { summary, statusLine, rowTag } from './youth-allstar.js';
 import { kupaStatus } from './kupaqual.js';
 import { SOFT_FILL, liveBarsLayout, liveBarBox, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, CD_PANEL, cdHeight, CUP_TITLES, CW_PANEL, cwPitch, cwHeight, CQ_PANEL, cqHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey, windowText } from './data.js';
@@ -809,6 +810,41 @@ export function bindTeamHistory(store, lg, teamId) {
     else { v[`c${i}.pos`] = T('–', { color: '#8a8a8a' }); v[`c${i}.note`] = T('NEM VOLT A DÖNTŐBEN'); }
   }
   return { values: v, strip };
+}
+
+// ───────────────────────── youth: All Star five and MVP (owner 2026-12-29/30) ─────────────────────────
+const AS_SRC = 'MKOSZ élő box score (netcasting) – a döntő meccsei, VAL';
+const fmtPts = n => `${(Math.round(n * 10) / 10).toFixed(1).replace('.', ',')}`;
+/** The seasons of the stored All Star data, newest first (the season chooser). */
+export const allStarSeasons = doc => Object.keys(doc?.seasons || {}).sort().reverse().map(k => ({ key: k, label: doc.seasons[k].label || shortSeason(k) }));
+/** Games of one stored season (or of the live page's own list). */
+const asSeason = (doc, key) => doc?.seasons?.[key] || doc?.seasons?.[allStarSeasons(doc)[0]?.key] || null;
+const asGames = (doc, key) => asSeason(doc, key)?.games || [];
+/** The number of games the tournament had: the stored ones plus the played games whose box score the site never had (then the standing is NOT final). */
+const asTotal = (doc, key, games) => games.length + (asSeason(doc, key)?.missing?.length || 0);
+export function bindAllStar(store, lg, key, opts = {}) {
+  const doc = store.youthAllstar, comp = store.youthComp, games = opts.games || asGames(doc, key), sum = summary(games, { total: opts.total ?? asTotal(doc, key, games) }), v = {};
+  const T = (text, extra = {}) => ({ text, source: AS_SRC, ...extra });
+  const label = opts.label || doc?.seasons?.[key]?.label || '';
+  v.title = T('All Star ötös'); v.sub = T([comp?.label, label].filter(Boolean).join(' · '));
+  v.foot = T(sum.games.started ? `${statusLine(sum)} · a pont: a meccsenkénti VAL súlyozott összege (elődöntő, bronzmeccs ×1,25; döntő ×1,5)` : statusLine(sum));
+  for (let r = 0; r < 5; r++) {
+    const row = sum.five[r];
+    v[`r${r}.rank`] = T(row ? `${r + 1}.` : ''); v[`r${r}.logo`] = row ? histLogo(row.player.teamId) : { src: '' };
+    v[`r${r}.name`] = T(row?.player.name || ''); v[`r${r}.team`] = T(row?.player.teamName || '');
+    v[`r${r}.pts`] = T(row ? fmtPts(row.player.points) : ''); v[`r${r}.tag`] = T(row ? rowTag(sum, row) : '');
+  }
+  return { values: v, sum };
+}
+export function bindMvp(store, lg, key, opts = {}) {
+  const doc = store.youthAllstar, games = opts.games || asGames(doc, key), sum = summary(games, { total: opts.total ?? asTotal(doc, key, games) }), m = sum.mvp, v = {};
+  const T = (text, extra = {}) => ({ text, source: AS_SRC, ...extra });
+  v.logo = m ? histLogo(m.player.teamId) : { src: '' };
+  v.label = T(m ? (m.final ? 'A DÖNTŐ MVP-JE' : 'A DÖNTŐ MVP-JE – ÁLLÁS MOST') : '');
+  v.name = T(m?.player.name || ''); v.team = T(m?.player.teamName || '');
+  v.line = T(m ? `${m.pts} PONT · A DÖNTŐ: ${m.score[0]}–${m.score[1]}` : '');
+  v.val = T(m ? String(m.val) : ''); v['val.label'] = T(m ? 'VAL' : '');
+  return { values: v, sum };
 }
 
 // ───────────────────────── Magyar Kupa kisokos (owner 2026-12-19) ─────────────────────────
