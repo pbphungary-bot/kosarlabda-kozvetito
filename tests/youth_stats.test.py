@@ -65,8 +65,10 @@ class Collect(unittest.TestCase):
     def test_collect_reads_relevant_teams_only_and_keeps_old_entries_on_error(self):
         doc = {'phases': [{'name': 'Selejtező', 'teams': ['1']}, {'name': 'Rájátszás - Piros csoport', 'teams': ['66', '70']}], 'teams': {'66': {'name': 'Darazsak'}, '70': {'name': 'Kaszások'}, '1': {'name': 'X'}}}
         comp = {'code': 'whunu16', 'label': 'U16 leány'}
-        self.assertEqual(s.relevant_teams(doc), ['66', '70'])
-        self.assertEqual(s.relevant_teams(doc, True), ['1', '66', '70'])
+        self.assertEqual(s.relevant_teams(doc, ['70', '66']), ['66', '70'])  # only the teams qualified for sure
+        self.assertEqual(s.relevant_teams(doc, []), [])
+        self.assertEqual(s.relevant_teams(doc, None, True), ['66', '70'])  # --all: the main table, not the qualifier
+        self.assertEqual(s.relevant_teams({'phases': [{'name': 'Selejtező', 'teams': ['1']}]}, None, True), [])
         errors = []
         calls = []
 
@@ -75,9 +77,9 @@ class Collect(unittest.TestCase):
             if '/70' in url:
                 raise OSError('boom')
             return self.fake(url)
-        old = {'teams': {'70': {'name': 'old', 'phases': []}}}
-        out = s.collect(comp, 'x2627', doc, old, fetcher, False, errors)
-        self.assertEqual(sorted(out['teams']), ['66', '70'])
+        old = {'teams': {'70': {'name': 'old', 'phases': []}, '99': {'name': 'no longer wanted', 'phases': []}}}
+        out = s.collect(comp, 'x2627', doc, old, fetcher, ['66', '70'], False, errors)
+        self.assertEqual(sorted(out['teams']), ['66', '70'])  # 99 was dropped
         self.assertEqual(out['teams']['70']['name'], 'old')  # the old entry survives
         self.assertEqual(len(errors), 1)
         self.assertEqual(len(out['teams']['66']['phases']), 3)

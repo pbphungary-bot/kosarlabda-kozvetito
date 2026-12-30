@@ -92,7 +92,7 @@ test('the studio reads the statistics, squads and the final referees of a youth 
     const id = clubId('women', 'Csata DSE/A');
     assert.ok(store.stat('women', id, 'ppg') > 60, 'team stat');
     assert.ok(store.players('women', id).players.length >= 10, 'player table');
-    assert.ok(store.teamPage('women', id) && sf.teamPages.teams.length > 10);
+    assert.ok(store.teamPage('women', id) && sf.teamPages.teams.length === 8, 'the eight qualified teams only');
   } finally { restore(); }
 });
 
@@ -101,4 +101,13 @@ test('a squad whose numbers are all the site default (the same on every player) 
   const roster = nums => statsFiles(doc, mk(nums), comp).teamPages.teams[0].roster.map(p => p.number);
   assert.deepEqual(roster(['0', '0', '0']), [null, null, null]);
   assert.deepEqual(roster(['4', '0', '7']), ['4', '0', '7']);
+});
+
+import { qualifiedIds } from '../graphics/js/youth-adapter.js';
+test('only the teams qualified for sure are flagged as pickable; the other teams stay in the club table as opponents', () => {
+  const q = new Set(qualifiedIds(doc)), b = buildYouth(doc, comp);
+  assert.equal(q.size, 8, 'the Döntő page lists the eight');
+  const flagged = Object.entries(b.clubs).filter(([, c]) => c.finalist).map(([k]) => k.replace(/^y/, ''));
+  assert.deepEqual(flagged.sort(), [...q].sort());
+  assert.ok(Object.keys(b.clubs).length > 8, 'opponents are still there (their names resolve in the games)');
 });
