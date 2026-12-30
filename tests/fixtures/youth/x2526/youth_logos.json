@@ -1,0 +1,224 @@
+{
+ "_note": "Logo set of the youth A finals (scripts/youth_logo_alert.py, scripts/youth_logo_map.py, docs/youth.md section 11). Team id = the key. clubs: the club logos extracted from the owner's PSDs (graphics/logos/youth/clubs/) with the name pattern used to find their teams. mapped: team id -> logo, written by scripts/youth_logo_map.py. files: hand-kept team id -> repo path (ETO Basket = the senior Győr logo). covered: teams already fixed on 2026-12-28 for which the owner confirmed a logo exists but it is not in the repo yet - they never open a notice; delete an id to get one. New files: graphics/logos/youth/<team id>.png.",
+ "files": {
+  "2198": "graphics/logos/women/sercounigyor.png"
+ },
+ "covered": {},
+ "clubs": {
+  "beac": {
+   "file": "graphics/logos/women/eltebeacujbuda.png",
+   "match": "^BEAC"
+  },
+  "darazsak": {
+   "file": "graphics/logos/youth/clubs/darazsak.png",
+   "match": "^Darazsak"
+  },
+  "dvtk": {
+   "file": "graphics/logos/women/dvtkhuntherm.png",
+   "match": "^DVTK (Akadémia|KA)"
+  },
+  "unigyor": {
+   "file": "graphics/logos/youth/clubs/unigyor.png",
+   "match": "^UNI GY[ŐO]R"
+  },
+  "szekszard": {
+   "file": "graphics/logos/women/tarrkscszekszard.png",
+   "match": "Szekszárd"
+  },
+  "csata": {
+   "file": "graphics/logos/youth/clubs/csata.png",
+   "match": "^Csata DSE"
+  },
+  "kaszasok": {
+   "file": "graphics/logos/youth/clubs/kaszasok.png",
+   "match": "^Óbudai Kaszások"
+  },
+  "torekves": {
+   "file": "graphics/logos/youth/clubs/torekves.png",
+   "match": "Törekvés"
+  },
+  "nkapecs": {
+   "file": "graphics/logos/youth/clubs/nkapecs.png",
+   "match": "^NKA "
+  },
+  "kormend": {
+   "file": "graphics/logos/men/kormend.png",
+   "match": "^Egis Körmend"
+  },
+  "mafc": {
+   "file": "graphics/logos/youth/clubs/mafc.png",
+   "match": "(?<![A-Za-z])MAFC"
+  },
+  "sopron": {
+   "file": "graphics/logos/youth/clubs/sopron.png",
+   "match": "^Soproni Sportiskola"
+  },
+  "kecskemet": {
+   "file": "graphics/logos/youth/clubs/kecskemet.png",
+   "match": "^Kecskeméti KA"
+  },
+  "szedeak": {
+   "file": "graphics/logos/men/szedeak.png",
+   "match": "SZEDEÁK"
+  },
+  "honved": {
+   "file": "graphics/logos/men/bphonved.png",
+   "match": "Honvéd"
+  },
+  "zte": {
+   "file": "graphics/logos/youth/clubs/zte.png",
+   "match": "ZTE KK"
+  },
+  "deac": {
+   "file": "graphics/logos/youth/clubs/deac.png",
+   "match": "^DEAC"
+  },
+  "zsiros": {
+   "file": "graphics/logos/youth/clubs/zsiros.png",
+   "match": "^Zsíros Akadémia"
+  },
+  "fot": {
+   "file": "graphics/logos/youth/clubs/fot.png",
+   "match": "Phoenix-MT Fót|PHOENIX Fóti"
+  },
+  "kte": {
+   "file": "graphics/logos/youth/clubs/kte.png",
+   "match": "^KTE"
+  },
+  "vasas_girls": {
+   "file": "graphics/logos/youth/clubs/vasas_girls.png",
+   "match": "^Vasas Akadémia",
+   "gender": "girls"
+  },
+  "vasas_boys": {
+   "file": "graphics/logos/women/vasasakademia.png",
+   "match": "^Vasas Akadémia",
+   "gender": "boys"
+  },
+  "wolf": {
+   "file": "graphics/logos/youth/clubs/wolf.png",
+   "match": null,
+   "note": "wolf head from the U21 PSD; probably Peka Bau-MEAFC Wolves - NOT mapped until the owner confirms"
+  },
+  "akme": {
+   "file": "graphics/logos/youth/clubs/akme.png",
+   "match": "^AKMÉ|Törpördög",
+   "note": "owner upload 2026-12-29, only 130 x 200 px (a larger file would look sharper)"
+  }
+ },
+ "mapped": {
+  "43": "graphics/logos/youth/clubs/darazsak.png",
+  "66": "graphics/logos/youth/clubs/darazsak.png",
+  "70": "graphics/logos/youth/clubs/kaszasok.png",
+  "72": "graphics/logos/youth/clubs/nkapecs.png",
+  "184": "graphics/logos/youth/clubs/darazsak.png",
+  "185": "graphics/logos/youth/clubs/deac.png",
+  "516": "graphics/logos/men/bphonved.png",
+  "660": "graphics/logos/youth/clubs/kaszasok.png",
+  "734": "graphics/logos/youth/clubs/csata.png",
+  "1067": "graphics/logos/youth/clubs/deac.png",
+  "1068": "graphics/logos/youth/clubs/deac.png",
+  "1675": "graphics/logos/women/dvtkhuntherm.png",
+  "1847": "graphics/logos/women/eltebeacujbuda.png",
+  "1848": "graphics/logos/youth/clubs/csata.png",
+  "1850": "graphics/logos/women/dvtkhuntherm.png",
+  "1936": "graphics/logos/women/eltebeacujbuda.png",
+  "1942": "graphics/logos/women/dvtkhuntherm.png",
+  "1959": "graphics/logos/men/szedeak.png",
+  "2007": "graphics/logos/youth/clubs/akme.png",
+  "2011": "graphics/logos/youth/clubs/sopron.png",
+  "2013": "graphics/logos/youth/clubs/zte.png",
+  "2024": "graphics/logos/youth/clubs/kaszasok.png",
+  "2025": "graphics/logos/women/vasasakademia.png",
+  "2026": "graphics/logos/youth/clubs/deac.png",
+  "2042": "graphics/logos/youth/clubs/nkapecs.png",
+  "2044": "graphics/logos/men/szedeak.png",
+  "2045": "graphics/logos/youth/clubs/kecskemet.png",
+  "2057": "graphics/logos/youth/clubs/nkapecs.png",
+  "2059": "graphics/logos/youth/clubs/sopron.png",
+  "2066": "graphics/logos/youth/clubs/mafc.png",
+  "2067": "graphics/logos/youth/clubs/mafc.png",
+  "2069": "graphics/logos/men/bphonved.png",
+  "2070": "graphics/logos/youth/clubs/zsiros.png",
+  "2074": "graphics/logos/youth/clubs/deac.png",
+  "2075": "graphics/logos/youth/clubs/deac.png",
+  "2089": "graphics/logos/men/szedeak.png",
+  "2094": "graphics/logos/youth/clubs/akme.png",
+  "2096": "graphics/logos/youth/clubs/kecskemet.png",
+  "2107": "graphics/logos/youth/clubs/akme.png",
+  "2109": "graphics/logos/youth/clubs/sopron.png",
+  "2110": "graphics/logos/youth/clubs/sopron.png",
+  "2123": "graphics/logos/women/vasasakademia.png",
+  "2124": "graphics/logos/women/vasasakademia.png",
+  "2126": "graphics/logos/men/bphonved.png",
+  "2128": "graphics/logos/youth/clubs/zsiros.png",
+  "2130": "graphics/logos/youth/clubs/kaszasok.png",
+  "2155": "graphics/logos/youth/clubs/nkapecs.png",
+  "2156": "graphics/logos/youth/clubs/nkapecs.png",
+  "2162": "graphics/logos/men/szedeak.png",
+  "2164": "graphics/logos/youth/clubs/kecskemet.png",
+  "2165": "graphics/logos/youth/clubs/kecskemet.png",
+  "2173": "graphics/logos/women/eltebeacujbuda.png",
+  "2179": "graphics/logos/youth/clubs/vasas_girls.png",
+  "2184": "graphics/logos/women/dvtkhuntherm.png",
+  "2185": "graphics/logos/women/tarrkscszekszard.png",
+  "2200": "graphics/logos/women/eltebeacujbuda.png",
+  "2203": "graphics/logos/youth/clubs/zsiros.png",
+  "2205": "graphics/logos/youth/clubs/vasas_girls.png",
+  "2213": "graphics/logos/women/tarrkscszekszard.png",
+  "2219": "graphics/logos/youth/clubs/kecskemet.png",
+  "2234": "graphics/logos/women/eltebeacujbuda.png",
+  "2238": "graphics/logos/youth/clubs/vasas_girls.png",
+  "2250": "graphics/logos/youth/clubs/kecskemet.png",
+  "2251": "graphics/logos/youth/clubs/kecskemet.png",
+  "2253": "graphics/logos/women/tarrkscszekszard.png",
+  "2254": "graphics/logos/youth/clubs/nkapecs.png",
+  "2259": "graphics/logos/youth/clubs/sopron.png",
+  "2266": "graphics/logos/youth/clubs/sopron.png",
+  "2881": "graphics/logos/youth/clubs/zsiros.png",
+  "2923": "graphics/logos/men/bphonved.png",
+  "3078": "graphics/logos/women/eltebeacujbuda.png",
+  "3081": "graphics/logos/women/dvtkhuntherm.png",
+  "3353": "graphics/logos/men/szedeak.png",
+  "3510": "graphics/logos/youth/clubs/kecskemet.png",
+  "4823": "graphics/logos/women/eltebeacujbuda.png",
+  "4839": "graphics/logos/men/bphonved.png",
+  "4862": "graphics/logos/youth/clubs/mafc.png",
+  "5891": "graphics/logos/youth/clubs/nkapecs.png",
+  "5897": "graphics/logos/youth/clubs/zte.png",
+  "5898": "graphics/logos/youth/clubs/zsiros.png",
+  "7205": "graphics/logos/youth/clubs/vasas_girls.png",
+  "10101": "graphics/logos/youth/clubs/mafc.png",
+  "10102": "graphics/logos/youth/clubs/zsiros.png",
+  "10124": "graphics/logos/women/vasasakademia.png",
+  "10265": "graphics/logos/youth/clubs/zte.png",
+  "10298": "graphics/logos/youth/clubs/nkapecs.png",
+  "10333": "graphics/logos/youth/clubs/kaszasok.png",
+  "10339": "graphics/logos/youth/clubs/nkapecs.png",
+  "10587": "graphics/logos/youth/clubs/zsiros.png",
+  "27003": "graphics/logos/men/kormend.png",
+  "27005": "graphics/logos/youth/clubs/zte.png",
+  "27008": "graphics/logos/men/szedeak.png",
+  "27010": "graphics/logos/youth/clubs/mafc.png",
+  "27012": "graphics/logos/youth/clubs/kte.png",
+  "27013": "graphics/logos/youth/clubs/deac.png",
+  "27020": "graphics/logos/men/bphonved.png",
+  "27027": "graphics/logos/women/vasasakademia.png",
+  "51137": "graphics/logos/youth/clubs/csata.png",
+  "81245": "graphics/logos/youth/clubs/fot.png",
+  "81430": "graphics/logos/youth/clubs/vasas_girls.png",
+  "90000": "graphics/logos/youth/clubs/csata.png",
+  "90002": "graphics/logos/youth/clubs/nkapecs.png",
+  "90006": "graphics/logos/men/bphonved.png",
+  "90009": "graphics/logos/youth/clubs/csata.png",
+  "90012": "graphics/logos/women/eltebeacujbuda.png",
+  "90014": "graphics/logos/youth/clubs/torekves.png",
+  "90023": "graphics/logos/youth/clubs/kaszasok.png",
+  "90032": "graphics/logos/youth/clubs/vasas_girls.png",
+  "90033": "graphics/logos/women/dvtkhuntherm.png",
+  "90037": "graphics/logos/youth/clubs/mafc.png",
+  "90077": "graphics/logos/youth/clubs/nkapecs.png",
+  "90085": "graphics/logos/youth/clubs/kaszasok.png",
+  "90090": "graphics/logos/women/vasasakademia.png"
+ }
+}

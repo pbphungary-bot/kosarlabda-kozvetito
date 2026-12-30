@@ -4,6 +4,7 @@ import { loadDashboard, LEAGUES, SOURCES, gameKey, windowText } from './data.js'
 import { installClubs } from './clubs.js';
 import { buildYouth, logoCandidates, teamOfClub } from './youth-adapter.js';
 import { medalTeamIds, historyLogoCandidates } from './youth-history.js';
+import { teamIds as allStarTeamIds } from './youth-allstar.js';
 import { readFile } from './xlsx.js';
 import * as LAY from './layout.js';
 import { importWorkbook, detectLeague, clubLabel, parseEredmenyekText, compKey } from './importer.js';
@@ -13,7 +14,7 @@ import { render, loadFonts, measure, logoOutlines } from './engine.js';
 import { createPanels } from './panels.js';
 import { PACKAGE_ITEMS, fileNameFor, zipName, readmeText, buildZip } from './package.js';
 import {
-  bindComparison, bindPlayerCompare, bindPlayerSpecial, pageSeasons, playerIdFor, gameCount, bindRoster, rosterPlayers, bindCupWinners, bindLiveBox, boxPlayers, isForeign, bindForm, bindSeasonResults, bindMedalHistory, bindTeamHistory, bindNextFive, bindH2H, bindTiebreak, bindCupDraw, bindCupQual, applyTiebreakDims, tbDims, TB_DIM_LIMITS, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
+  bindComparison, bindPlayerCompare, bindPlayerSpecial, pageSeasons, playerIdFor, gameCount, bindRoster, rosterPlayers, bindCupWinners, bindLiveBox, boxPlayers, isForeign, bindForm, bindSeasonResults, bindMedalHistory, bindTeamHistory, bindAllStar, bindMvp, allStarSeasons, bindNextFive, bindH2H, bindTiebreak, bindCupDraw, bindCupQual, applyTiebreakDims, tbDims, TB_DIM_LIMITS, SRC_COLOR, playerOptions, pickPlayer, pickPair, bindTeamstats, bindRowList, bindIntro, bindNextMatch, bindReferees, COMPETITIONS, MISSING, fmtDate, bindLiveStat, bindLiveTeam, bindLiveLeaders, normHex, leaderColors, LEADER_SHADOW_DEFAULT, liveChoice, bindCoach, coachOpponent
   , PHOTO_OUTLINE_MAX, photoOutlineSize
 } from './binders.js';
 import { decodeFeed, parseGame, gameCode, feedUrl, feedProblem, applyOfficialNames, needsOfficialNames } from './live.js';
@@ -146,13 +147,14 @@ async function loadYouthComp(code) {
   const slot = comp.gender === 'girls' ? 'women' : 'men', other = slot === 'men' ? 'women' : 'men';
   const stats = await jfetch(`${YOUTH_DATA}youth_stats_${comp.code}.json?v=${Date.now()}`).catch(() => null); // team / player statistics + squads (scripts/update_youth_stats.py); absent until collected
   const hist = await jfetch(`${YOUTH_DATA}youth_history_${comp.code}.json?v=${Date.now()}`).catch(() => null); // the past finals (scripts/update_youth_history.py)
+  const allstar = await jfetch(`${YOUTH_DATA}youth_allstar_${comp.code}.json?v=${Date.now()}`).catch(() => null); // per-player VAL of the final games (scripts/youth_allstar.mjs)
   const b = buildYouth(doc, comp, stats);
   installClubs(slot, b.clubs); installClubs(other, {});
   const files = { [SOURCES.fixtures[slot]]: b.files.fixtures, [SOURCES.standings[slot]]: b.files.standings, [SOURCES.referees[slot]]: b.files.referees, ...(b.files.teamStats ? { [SOURCES.teamStats[slot]]: b.files.teamStats, [SOURCES.players[slot]]: b.files.players, [SOURCES.teamPages[slot]]: b.files.teamPages } : {}) };
   store = await loadDashboard(async f => { if (files[f]) return files[f]; throw new Error('not collected for the youth competitions yet'); });
   for (const k of Object.keys(images)) if (/^(men|women)\//.test(k)) delete images[k]; // the club ids belong to the competition
-  store.youthHistory = hist; store.youthComp = comp; // read by bindMedalHistory / bindTeamHistory
-  YC.comp = comp; YC.doc = doc; YC.hist = hist; state.comp = comp.code; state.league = slot;
+  store.youthHistory = hist; store.youthComp = comp; store.youthAllstar = allstar; // read by bindMedalHistory / bindTeamHistory / bindAllStar / bindMvp
+  YC.comp = comp; YC.doc = doc; YC.hist = hist; YC.allstar = allstar; state.comp = comp.code; state.league = slot;
 }
 /** the competition's colour on every panel border (the NB I/A look, only the outline colour is the competition's) */
 const youthBorder = () => YC?.comp?.color;
@@ -160,7 +162,7 @@ function loadImageCors(key, url) {
   return new Promise(res => { const i = new Image(); if (/^https?:/.test(url)) i.crossOrigin = 'anonymous'; i.onload = () => { images[key] = i; res(true); }; i.onerror = () => res(false); i.src = url; });
 }
 async function loadHistoryLogos() {
-  await Promise.all(medalTeamIds(YC.hist, MEDAL_MAX).map(async id => {
+  await Promise.all([...new Set([...medalTeamIds(YC.hist, MEDAL_MAX), ...allStarTeamIds(YC.allstar)])].map(async id => {
     const key = `hist/${id}`; if (images[key]) return;
     for (const u of historyLogoCandidates(YC.hist, id, YC.logos)) {
       if (!(await loadImageCors(key, u))) continue;
@@ -690,7 +692,7 @@ function renderPickBar() {
   const t = tpl(), s = sel(), lg = state.league, bar = $('pickBar');
   if (!bar) return;
   if (isCup()) return renderCupPickBar(bar);
-  const isRef = t.type === 'referees', usesMatch = MATCH_TYPES.includes(t.type), usesTeam = !usesMatch && !isLiveType(t.type) && t.type !== 'extra' && t.type !== 'medalhistory' && t.type !== 'tiebreak' && t.type !== 'cupdraw' && t.type !== 'cupwin' && t.type !== 'cupqual';
+  const isRef = t.type === 'referees', usesMatch = MATCH_TYPES.includes(t.type), usesTeam = !usesMatch && !isLiveType(t.type) && t.type !== 'extra' && t.type !== 'medalhistory' && t.type !== 'allstar' && t.type !== 'mvp' && t.type !== 'tiebreak' && t.type !== 'cupdraw' && t.type !== 'cupwin' && t.type !== 'cupqual';
   const showPast = !!s.showPast;
   const hasRefs = m => !!store.matchStaff(lg, m)?.referees?.length;
   let games = showPast ? store.allFixtures(lg) : store.upcoming(lg);
@@ -718,7 +720,12 @@ function renderPickBar() {
     <div class="pick-row ${usesTeam || t.type === 'extra' ? '' : 'idle'}" title="${usesTeam ? '' : 'Ennél a grafikánál nem számít a csapat, de átállítható.'}">
       <b>Csapat</b>
       <select id="teamSel" class="pick-main" aria-label="Csapat">${teamOptions(s.teamId)}</select>
-    </div>`;
+    </div>${YOUTH && (t.type === 'allstar' || t.type === 'mvp') ? `
+    <div class="pick-row">
+      <b>Szezon</b>
+      <select id="seasonSel" class="pick-main" aria-label="Szezon">${allStarSeasons(store.youthAllstar).map((x, i) => `<option value="${x.key}" ${(s.allstarSeason ? s.allstarSeason === x.key : i === 0) ? 'selected' : ''}>${x.label}</option>`).join('') || '<option value="">Nincs adat</option>'}</select>
+    </div>` : ''}`;
+  if ($('seasonSel')) $('seasonSel').onchange = e => { s.allstarSeason = e.target.value; update(true); };
   $('matchSel').onchange = e => {
     if (e.target.value === '__custom') { const m = currentMatch(); s.custom = { homeId: m?.homeId || Object.keys(CLUBS[lg])[0], awayId: m?.awayId || Object.keys(CLUBS[lg])[1] }; }
     else { s.custom = null; s.matchKey = e.target.value; }
@@ -1058,6 +1065,16 @@ function autoValues() {
     v = bindMedalHistory(store, lg).values;
     if (!store.youthHistory) info.notices.push({ bad: true, text: 'Ehhez a bajnoksághoz még nincs előzmény-adat (data/youth_history_*.json): a workflow „Youth final history" futtatása után jelenik meg.' });
     else info.notices.push({ text: 'Az éremtáblázat a korábbi szezonok döntőiből jön (MKOSZ). A 2019/20-as szezon Covid miatt nem volt döntő; ahol a döntő nem olvasható, a sor ezt írja ki, nem találunk ki eredményt.' });
+  } else if (t.type === 'allstar' || t.type === 'mvp') {
+    const ss = allStarSeasons(store.youthAllstar), key = ss.some(x => x.key === s.allstarSeason) ? s.allstarSeason : ss[0]?.key, r = (t.type === 'allstar' ? bindAllStar : bindMvp)(store, lg, key);
+    v = r.values;
+    if (!ss.length) info.notices.push({ bad: true, text: 'Ehhez a bajnoksághoz még nincs All Star / MVP adat (data/youth_allstar_*.json): a „Youth final history" workflow után jelenik meg.' });
+    else {
+      const miss = store.youthAllstar.seasons[key]?.missing || [];
+      info.notices.push({ text: 'A pont a meccsenkénti VAL súlyozott összege (elődöntő és bronzmeccs ×1,25, döntő ×1,5); az 1–3. helyezett csapatnak legalább egy játékosa kerül az ötösbe. Az MVP a döntő legjobb VAL-ja (bármelyik csapatból); a döntő előtt nincs.' });
+      if (miss.length) info.notices.push({ bad: true, text: `Ennek a szezonnak ${miss.length} lejátszott meccséhez nincs box score a netcasting-on (${miss.join(', ')}): az állás hiányos, ne mutasd véglegesként.` });
+      if (t.type === 'mvp' && !r.sum.mvp) info.notices.push({ text: 'Még nincs MVP: a döntő meccse nem kezdődött el (vagy nincs róla adat).' });
+    }
   } else if (t.type === 'teamhistory') {
     v = bindTeamHistory(store, lg, s.teamId).values;
     if (!store.youthHistory) info.notices.push({ bad: true, text: 'Ehhez a bajnoksághoz még nincs előzmény-adat (data/youth_history_*.json).' });

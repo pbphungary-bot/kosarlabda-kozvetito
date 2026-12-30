@@ -3413,6 +3413,65 @@ try {
     await kctx.close();
   });
 
+  // Youth Final Eight All Star five + MVP (owner 2026-12-30): the studio graphics with a season chooser, and the real-time OBS page (allstar.html)
+  await check('youth All Star + MVP (studio): the five and the MVP of the chosen season, the medal teams keep a place, the MVP only from the final', async () => {
+    const yctx = await hermetic(await browser.newContext({ viewport: { width: 1600, height: 1000 } }));
+    const yp = await yctx.newPage();
+    await yp.goto(`${URL}/graphics/index.html?youth=1&ydata=../tests/fixtures/youth/x2526/`);
+    await yp.waitForSelector('body[data-ready="1"]', { timeout: 30000 });
+    await yp.click('[data-comp=whunu16]');
+    await yp.waitForSelector('#templateList button[data-id="allstar-women"]', { timeout: 30000 });
+    await yp.click('#templateList button[data-id="allstar-women"]');
+    await yp.waitForSelector('#seasonSel');
+    const names = () => yp.evaluate(() => [0, 1, 2, 3, 4].map(i => window.__studio.current().values?.[`r${i}.name`]?.text));
+    await yp.waitForFunction(() => window.__studio.current().values?.['r0.name']?.text);
+    const a = await names();
+    assert.equal(a.length, 5); assert.ok(a.includes('Halasy Enikő'), `Csata (a medal team) has a place: ${a}`);
+    assert.deepEqual(await yp.$$eval('#seasonSel option', o => o.map(x => x.textContent)), ['2025/26', '2024/25'], 'the past two seasons, newest first');
+    assert.deepEqual(await yp.evaluate(() => [0, 1, 2, 3, 4].map(i => window.__studio.current().values?.[`r${i}.tag`]?.text)).then(t => t.filter(x => x === 'ÉRMES CSAPAT').length), 3, 'three fixed places');
+    await yp.selectOption('#seasonSel', 'x2425');
+    await yp.waitForFunction(() => window.__studio.current().values?.['r0.name']?.text === 'MARA JÚLIA ESZTER' || window.__studio.current().values?.['r0.name']?.text === 'Mara Júlia Eszter');
+    assert.ok((await names()).includes('Hölzl-Szabó Emília'), 'the other year, its own medal-team place');
+    await yp.click('#templateList button[data-id="mvp-women"]');
+    await yp.waitForSelector('#seasonSel');
+    await yp.waitForFunction(() => /Mara/.test(window.__studio.current().values?.name?.text || ''));
+    assert.equal(await yp.evaluate(() => window.__studio.current().values.val.text), '33');
+    await yp.selectOption('#seasonSel', 'x2526');
+    await yp.waitForFunction(() => /Székely/.test(window.__studio.current().values?.name?.text || ''));
+    assert.equal(await yp.evaluate(() => window.__studio.current().values.val.text), '19');
+    await yctx.close();
+  });
+  await check('youth All Star + MVP (OBS page allstar.html): real time from the feeds of the final, a stored past season, never an error on air', async () => {
+    const feed = readFileSync(path.join(ROOT, 'tests/fixtures/youth/feed_whunu16_132441.full.txt'), 'utf8');
+    const octx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } }));
+    let asked = [];
+    await octx.route(isLive, route => { const g = new globalThis.URL(route.request().url()).searchParams.get('game'); asked.push(g); return g === 'whunu16_132441' ? route.fulfill({ status: 200, contentType: 'text/plain', body: feed }) : route.fulfill({ status: 404, body: 'none' }); });
+    await octx.route(u => u.pathname === '/mkosz', route => route.fulfill({ status: 200, contentType: 'application/json', body: '{"names":{}}' }));
+    const base = `${URL}/graphics/allstar.html?comp=whunu16&ydata=../tests/fixtures/youth/x2526/&refresh=2`;
+    const op = await octx.newPage(); const errs = []; op.on('pageerror', e => errs.push(e.message));
+    await op.goto(`${base}&show=mvp&today=2026-05-24`);
+    await op.waitForFunction(() => window.__allstar?.draws() > 0, null, { timeout: 30000 });
+    let s = await op.evaluate(() => { const x = window.__allstar.summary(); return { mvp: x.mvp?.player.name, val: x.mvp?.val, fin: x.mvp?.final, started: x.games.started, total: x.games.total }; });
+    assert.deepEqual(s, { mvp: 'Székely Lia', val: 19, fin: true, started: 1, total: 12 }, 'only the final has a feed: its MVP, 1 of 12 games');
+    assert.ok(asked.includes('whunu16_132439') && asked.includes('whunu16_132441'), 'every game of the final day is asked');
+    const px = await op.evaluate(() => { const c = document.getElementById('c'); const d = c.getContext('2d').getImageData(0, 0, 1920, 1080).data; let a = 0; for (let i = 3; i < d.length; i += 4000) if (d[i] > 0) a++; return a; });
+    assert.ok(px > 200, 'something is drawn on the transparent canvas');
+    asked = [];
+    await op.waitForTimeout(2600);
+    assert.ok(!asked.includes('whunu16_132441'), 'a finished game is never asked again');
+    await op.close(); // (its own polling would fill the list below)
+    // the day before the final: nothing of the final day is asked yet
+    asked = []; const earlier = await octx.newPage(); await earlier.goto(`${base}&show=allstar&today=2026-05-21`); await earlier.waitForFunction(() => document.body.dataset.ready === '1'); await earlier.waitForTimeout(1500);
+    assert.equal(asked.length, 0, 'games of later days are not asked');
+    // a stored past season, the All Star five
+    const st = await octx.newPage(); await st.goto(`${base}&show=allstar&season=x2425`);
+    await st.waitForFunction(() => window.__allstar?.draws() > 0, null, { timeout: 30000 });
+    const five = await st.evaluate(() => window.__allstar.summary().five.map(r => r.player.name));
+    assert.equal(five.length, 5); assert.ok(five.includes('Hölzl-Szabó Emília'), `${five}`);
+    assert.deepEqual(errs, [], 'no page errors');
+    await octx.close();
+  });
+
 } finally {
   await browser.close();
   server.kill();
