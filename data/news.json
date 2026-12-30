@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-29T19:18:56.130213+00:00",
+  "checked_at": "2026-12-30T00:43:31.598629+00:00",
   "sources": [
     {
       "source": "BB1.hu",
       "status": "ok",
       "candidates": 32,
-      "added": 6,
+      "added": 1,
       "repaired": 4,
       "article_errors": 0,
       "listing_errors": []
@@ -68,8 +68,8 @@
       "candidates": 35,
       "attempted": 30,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 29,
+      "added": 0,
+      "repaired": 30,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 30,
@@ -281,8 +281,8 @@
       "listing_pages_failed": 0,
       "candidates": 21,
       "attempted": 21,
-      "already_saved": 20,
-      "added": 1,
+      "already_saved": 21,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
@@ -367,8 +367,8 @@
       "candidates": 10,
       "attempted": 10,
       "already_saved": 0,
-      "added": 1,
-      "repaired": 9,
+      "added": 0,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 10,
@@ -550,24 +550,31 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "partial",
-      "reason": "partial_extraction_or_listing_failure",
+      "status": "ok",
+      "reason": "articles_available",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
       "candidates": 31,
       "attempted": 30,
       "already_saved": 0,
-      "added": 3,
-      "repaired": 26,
-      "article_errors": 1,
-      "listing_errors": [
-        "article https://tfse.hu/gyoztes-evzarasert-utazunk-cegledre/: TimeoutError: The read operation timed out"
-      ],
-      "usable_articles": 29,
+      "added": 0,
+      "repaired": 30,
+      "article_errors": 0,
+      "listing_errors": [],
+      "usable_articles": 30,
       "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "BB1.hu",
+      "title": "Légiós körkép: A Bilbao csoporelső lett a BL-ben, a Legia a play-inben folytatja",
+      "summary": "A bajnokságban aztán Somogyiék és Golománék is kikaptak.",
+      "url": "https://bball1.hu/legios-korkep-a-bilbao-csoporelso-lett-a-bl-ben-a-legia-a-play-inben-folytatja/",
+      "published_at": "2026-12-29T22:24:01+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
     {
       "source": "BB1.hu",
       "title": "Heti program: Szerdán, szombaton és vasárnap is várnak ránk bajnokik",
