@@ -806,7 +806,8 @@ export function bindTeamHistory(store, lg, teamId) {
     const x = strip[i - (10 - strip.length)];
     if (!x) { for (const k of ['season', 'pos', 'note', 'extra']) v[`c${i}.${k}`] = T(''); continue; }
     v[`c${i}.season`] = T(shortSeason(x.key)); v[`c${i}.extra`] = T('');
-    if (!x.readable) { v[`c${i}.pos`] = T(x.status === 'covid' ? '–' : '?', { color: '#8a8a8a' }); v[`c${i}.note`] = T(x.status === 'covid' ? 'COVID' : 'NEM OLVASHATÓ'); continue; }
+    // the Covid year: a red X (owner 2026-12-30)
+    if (!x.readable) { v[`c${i}.pos`] = x.status === 'covid' ? T('X', { color: '#ef4036' }) : T('?', { color: '#8a8a8a' }); v[`c${i}.note`] = T(x.status === 'covid' ? 'COVID' : 'NEM OLVASHATÓ'); continue; }
     if (x.pos != null) {
       v[`c${i}.pos`] = T(`${x.pos}.`, { color: MEDAL_COLOR[x.pos] || '#ffffff' });
       v[`c${i}.note`] = T(x.kind === 'B' ? 'B-DÖNTŐ' : ({ 1: 'BAJNOK', 2: 'EZÜST', 3: 'BRONZ' })[x.pos] || 'A-DÖNTŐ');

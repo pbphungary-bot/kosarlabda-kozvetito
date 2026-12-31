@@ -100,7 +100,7 @@ test('the position strip graphic shows the best place, the other team and the B 
   let v = bindTeamHistory(store, 'men', 'y11').values; // 10 columns, the newest on the right: 2020/21 = c9, 2017/18 = c6
   assert.equal(v['c6.pos'].text, '1.'); assert.equal(v['c6.note'].text, 'BAJNOK'); assert.equal(v['c6.extra'].text, 'B CSAPAT: 13.');
   assert.equal(v['c7.pos'].text, '2.'); assert.equal(v['c7.extra'].text, 'B CSAPAT: 3.'.replace('B CSAPAT', 'B CSAPAT')); assert.equal(v.name.text, 'Csata DSE');
-  assert.equal(v['c8.note'].text, 'COVID');
+  assert.equal(v['c8.note'].text, 'COVID'); assert.equal(v['c8.pos'].text, 'X'); assert.equal(v['c8.pos'].color, '#ef4036', 'the Covid year is a red X');
   v = bindTeamHistory(store, 'men', 'y10').values;
   assert.equal(v['c6.pos'].text, '4.', 'the renamed forerunner counts'); assert.equal(v['c9.pos'].text, '12.'); assert.equal(v['c9.note'].text, 'B-DÖNTŐ'); assert.equal(v['tot.val'].text, '2/3 · 0');
 });
