@@ -1,29 +1,23 @@
 {
-  "checked_at": "2026-12-31T17:10:13.010188+00:00",
+  "checked_at": "2026-12-31T22:36:34.657756+00:00",
   "sources": [
     {
       "source": "BB1.hu",
-      "status": "error",
-      "candidates": 0,
-      "added": 0,
-      "repaired": 0,
+      "status": "ok",
+      "candidates": 32,
+      "added": 2,
+      "repaired": 4,
       "article_errors": 0,
-      "listing_errors": [
-        "https://bball1.hu/: <urlopen error timed out>",
-        "https://bball1.hu/hirek/: <urlopen error timed out>",
-        "https://bb1.hu/: <urlopen error timed out>"
-      ]
+      "listing_errors": []
     },
     {
       "source": "WBasket.hu",
-      "status": "error",
-      "candidates": 0,
-      "added": 0,
+      "status": "ok",
+      "candidates": 32,
+      "added": 3,
       "repaired": 0,
       "article_errors": 0,
-      "listing_errors": [
-        "https://wbasket.hu/: <urlopen error timed out>"
-      ]
+      "listing_errors": []
     },
     {
       "source": "Hunbasket",
@@ -42,11 +36,11 @@
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [
-        "https://kezdo5.hu/magyar-ferfi: <urlopen error timed out>",
-        "https://kezdo5.hu/noi: <urlopen error timed out>",
-        "https://kezdo5.hu/magyar-ferfi/hirek: <urlopen error timed out>",
-        "https://kezdo5.hu/noi/hirek: <urlopen error timed out>",
-        "https://kezdo5.hu/europa: <urlopen error timed out>"
+        "https://kezdo5.hu/magyar-ferfi: HTTP Error 403: Forbidden",
+        "https://kezdo5.hu/noi: HTTP Error 403: Forbidden",
+        "https://kezdo5.hu/magyar-ferfi/hirek: HTTP Error 403: Forbidden",
+        "https://kezdo5.hu/noi/hirek: HTTP Error 403: Forbidden",
+        "https://kezdo5.hu/europa: HTTP Error 403: Forbidden"
       ]
     },
     {
@@ -60,23 +54,10 @@
     },
     {
       "source": "BB1.hu team searches",
-      "status": "error",
-      "search_pages_ok": 0,
+      "status": "ok",
+      "search_pages_ok": 30,
       "articles_added": 0,
-      "failures": [
-        "Alba Fehérvár: URLError: <urlopen error timed out>",
-        "Atomerőmű SE: URLError: <urlopen error timed out>",
-        "Atomerőmű SE: URLError: <urlopen error timed out>",
-        "Bp. Honvéd: URLError: <urlopen error timed out>",
-        "Bp. Honvéd: URLError: <urlopen error timed out>",
-        "DEAC: URLError: <urlopen error timed out>",
-        "Falco KC: URLError: <urlopen error timed out>",
-        "Falco KC: URLError: <urlopen error timed out>",
-        "Kaposvár: URLError: <urlopen error timed out>",
-        "Kecskemét: URLError: <urlopen error timed out>",
-        "Kecskemét: URLError: <urlopen error timed out>",
-        "Körmend: URLError: <urlopen error timed out>"
-      ]
+      "failures": []
     },
     {
       "source": "Klub: Falco KC Szombathely",
@@ -161,8 +142,8 @@
       "listing_pages_failed": 0,
       "candidates": 11,
       "attempted": 11,
-      "already_saved": 10,
-      "added": 1,
+      "already_saved": 11,
+      "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
@@ -203,23 +184,19 @@
     },
     {
       "source": "Klub: Sopron KC",
-      "status": "empty",
-      "reason": "no_article_links",
+      "status": "ok",
+      "reason": "articles_available",
       "listing_pages_ok": 1,
       "listing_pages_failed": 0,
-      "candidates": 0,
-      "attempted": 0,
+      "candidates": 14,
+      "attempted": 14,
       "already_saved": 0,
       "added": 0,
-      "repaired": 0,
+      "repaired": 14,
       "article_errors": 0,
       "listing_errors": [],
-      "usable_articles": 0,
-      "source_coverage": false,
-      "fallback": [
-        "wp-json:JSONDecodeError",
-        "sitemap:0"
-      ]
+      "usable_articles": 14,
+      "source_coverage": true
     },
     {
       "source": "Klub: Duna Aszfalt-DTKH Kecskemét",
@@ -230,8 +207,8 @@
       "candidates": 12,
       "attempted": 12,
       "already_saved": 8,
-      "added": 1,
-      "repaired": 3,
+      "added": 0,
+      "repaired": 4,
       "article_errors": 0,
       "listing_errors": [],
       "usable_articles": 12,
@@ -250,7 +227,7 @@
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [
-        "https://www.megyeritigrisek.hu/: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1018)>"
+        "https://www.megyeritigrisek.hu/: URLError: <urlopen error [SSL] record layer failure (_ssl.c:1018)>"
       ],
       "usable_articles": 0,
       "source_coverage": false,
@@ -264,23 +241,19 @@
     },
     {
       "source": "Klub: Csata TKK",
-      "status": "empty",
-      "reason": "no_article_links",
+      "status": "ok",
+      "reason": "articles_available",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
-      "candidates": 0,
-      "attempted": 0,
+      "candidates": 10,
+      "attempted": 10,
       "already_saved": 0,
       "added": 0,
-      "repaired": 0,
+      "repaired": 10,
       "article_errors": 0,
       "listing_errors": [],
-      "usable_articles": 0,
-      "source_coverage": false,
-      "fallback": [
-        "wp-json:JSONDecodeError",
-        "sitemap:0"
-      ]
+      "usable_articles": 10,
+      "source_coverage": true
     },
     {
       "source": "Klub: NKA Universitas Pécs (női)",
@@ -302,23 +275,19 @@
     },
     {
       "source": "Klub: BKG-PRIMA Szigetszentmiklós",
-      "status": "empty",
-      "reason": "no_article_links",
+      "status": "ok",
+      "reason": "articles_available",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
-      "candidates": 0,
-      "attempted": 0,
-      "already_saved": 0,
+      "candidates": 21,
+      "attempted": 21,
+      "already_saved": 21,
       "added": 0,
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [],
-      "usable_articles": 0,
-      "source_coverage": false,
-      "fallback": [
-        "wp-json:JSONDecodeError",
-        "sitemap:0"
-      ]
+      "usable_articles": 21,
+      "source_coverage": true
     },
     {
       "source": "Klub: Vasas Akadémia",
@@ -368,8 +337,25 @@
       "usable_articles": 0,
       "source_coverage": false,
       "fallback": [
-        "wp-json:JSONDecodeError",
+        "wp-json:HTTPError",
+        "sitemap:HTTPError",
+        "sitemap:HTTPError",
+        "sitemap:HTTPError",
         "sitemap:0"
+      ],
+      "sample_links": [
+        "Kezdőlap -> https://kosarlabda.ase.hu",
+        "Aktuális -> #",
+        "Hírek -> https://kosarlabda.ase.hu/hirek",
+        "Események -> https://kosarlabda.ase.hu/esemenyek",
+        "Bemutatkozás -> https://kosarlabda.ase.hu/bemutatkozas",
+        "Szakosztályok -> https://kosarlabda.ase.hu/kozerdeku/szakosztalyok",
+        "Szakmai stáb -> https://kosarlabda.ase.hu/kosarlabda-szakmai-stab",
+        "Játékosok -> https://kosarlabda.ase.hu/kosarlabda-jatekosok",
+        "Média -> #",
+        "Galéria -> https://kosarlabda.ase.hu/galeria",
+        "Videók -> https://kosarlabda.ase.hu/videok",
+        "Élő közvetítés -> /"
       ]
     },
     {
@@ -401,15 +387,15 @@
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [
-        "https://honved.hu/kosarlabda/: URLError: <urlopen error timed out>"
+        "https://honved.hu/kosarlabda/: HTTPError: HTTP Error 403: Forbidden"
       ],
       "usable_articles": 0,
       "source_coverage": false,
       "fallback": [
-        "wp-json:URLError",
-        "sitemap:URLError",
-        "sitemap:URLError",
-        "sitemap:URLError",
+        "wp-json:HTTPError",
+        "sitemap:HTTPError",
+        "sitemap:HTTPError",
+        "sitemap:HTTPError",
         "sitemap:0"
       ]
     },
@@ -419,24 +405,26 @@
       "reason": "listing_unreachable",
       "listing_pages_ok": 0,
       "listing_pages_failed": 2,
-      "candidates": 0,
-      "attempted": 0,
+      "candidates": 3,
+      "attempted": 3,
       "already_saved": 0,
       "added": 0,
       "repaired": 0,
-      "article_errors": 0,
+      "article_errors": 3,
       "listing_errors": [
-        "https://www.delfinek.hu/: URLError: <urlopen error timed out>",
-        "https://www.delfinek.hu/hirek: URLError: <urlopen error timed out>"
+        "https://www.delfinek.hu/: HTTPError: HTTP Error 403: Forbidden",
+        "https://www.delfinek.hu/hirek: HTTPError: HTTP Error 403: Forbidden",
+        "article http://www.delfinek.hu/hirek/szurkoloi-hirek/: HTTPError: HTTP Error 403: Forbidden",
+        "article http://www.delfinek.hu/hirek/news-in-english/: HTTPError: HTTP Error 403: Forbidden",
+        "article http://www.delfinek.hu/hirek/felkeszulesi-merkozesek/: HTTPError: HTTP Error 403: Forbidden"
       ],
       "usable_articles": 0,
       "source_coverage": false,
       "fallback": [
-        "wp-json:URLError",
-        "sitemap:URLError",
-        "sitemap:URLError",
-        "sitemap:URLError",
-        "sitemap:0"
+        "wp-json:HTTPError",
+        "sitemap:HTTPError",
+        "sitemap:HTTPError",
+        "sitemap:3"
       ]
     },
     {
@@ -480,7 +468,6 @@
         "wp-json:HTTPError",
         "sitemap:HTTPError",
         "sitemap:HTTPError",
-        "sitemap:TimeoutError",
         "sitemap:TimeoutError",
         "sitemap:0"
       ],
@@ -528,15 +515,15 @@
       "repaired": 0,
       "article_errors": 0,
       "listing_errors": [
-        "https://kscszekszard.hu/: URLError: <urlopen error timed out>"
+        "https://kscszekszard.hu/: HTTPError: HTTP Error 403: Forbidden"
       ],
       "usable_articles": 0,
       "source_coverage": false,
       "fallback": [
-        "wp-json:URLError",
-        "sitemap:URLError",
-        "sitemap:URLError",
-        "sitemap:URLError",
+        "wp-json:HTTPError",
+        "sitemap:HTTPError",
+        "sitemap:HTTPError",
+        "sitemap:HTTPError",
         "sitemap:0"
       ]
     },
@@ -562,22 +549,75 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "ok",
-      "reason": "articles_available",
+      "status": "partial",
+      "reason": "partial_extraction_or_listing_failure",
       "listing_pages_ok": 2,
       "listing_pages_failed": 0,
       "candidates": 31,
       "attempted": 30,
       "already_saved": 0,
       "added": 0,
-      "repaired": 30,
-      "article_errors": 0,
-      "listing_errors": [],
-      "usable_articles": 30,
+      "repaired": 26,
+      "article_errors": 4,
+      "listing_errors": [
+        "article https://tfse.hu/ot-meccs-ot-gyozelem-igy-maradt-veretlen-az-nb-i-es-csapat/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/magyar-kerettel-a-nagyok-kozott-igy-telt-az-extraligas-ferfi-csapat-osze/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/ujabb-nehez-hetvege/: TimeoutError: The read operation timed out",
+        "article https://tfse.hu/nagy-forditas-es-kesoi-felzarkozas-utan-vereseg-az-eger-ellen/: TimeoutError: The read operation timed out"
+      ],
+      "usable_articles": 26,
       "source_coverage": true
     }
   ],
   "articles": [
+    {
+      "source": "WBasket.hu",
+      "title": "Ez volt 2026 a magyar női kosárlabdában",
+      "summary": "Elérkeztünk a 2026-os esztendő utolsó óráihoz és ez lehetőséget teremt arra, hogy visszatekintsünk az év legfontosabb eseményeire.",
+      "url": "https://wbasket.hu/ez-volt-2026-a-magyar-noi-kosarlabdaban/",
+      "published_at": "2026.12.31. 21:52",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Breanna Stewart, Kara Lawson, Mikaylah Williams és Christina Batastini: ők lettek az év legjobbjai az USA Basketballnél 2026-ban",
+      "summary": "A USA Basketball hivatalosan is bejelentette 2026-os év díjazottjait, akik mind az 5-5-ös, mind a 3×3-as szakágban történelmi sikerekre vezették az Egyesült Államok női válogatottjait.",
+      "url": "https://wbasket.hu/breanna-stewart-kara-lawson-mikaylah-williams-es-christina-batastini-ok-lettek-az-ev-legjobbjai-az-usa-basketballnel-2026-ban/",
+      "published_at": "2026.12.31. 21:38",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Boldog új évet kívánunk minden kedves olvasónknak",
+      "summary": "Szeretnénk megköszönni az egész éves támogatásotokat, építő jellegű kritikáitokat és minden mást amivel az oldalt segítitek.",
+      "url": "https://bball1.hu/boldog-uj-evet-kivanunk-minden-kedves-olvasonknak-4/",
+      "published_at": "2026-12-31T18:42:28+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "BB1.hu",
+      "title": "Nézd vissza a szerdai bajnokik legfontosabb jeleneteit",
+      "summary": "<span data-mce-type=\"bookmark\" style=\"display: inline-block; width: 0px; overflow: hidden; line-height: 0;\" class=\"mce_SELRES_start\">﻿</span>",
+      "url": "https://bball1.hu/nezd-vissza-a-szerdai-bajnokik-legfontosabb-jeleneteit/",
+      "published_at": "2026-12-31T14:51:20+01:00",
+      "summary_method": "article_body",
+      "teams": []
+    },
+    {
+      "source": "WBasket.hu",
+      "title": "Juhász Dorka az év legjobb európai női kosárlabdázói között",
+      "summary": "Eközben a szavazás az év európai női és férfi kosárlabdázójáról jelenleg is tart.",
+      "url": "https://wbasket.hu/juhasz-dorka-az-ev-legjobb-europai-noi-kosarlabdazoi-kozott/",
+      "published_at": "2026.12.31. 09:56",
+      "summary_method": "article_body",
+      "teams": [],
+      "league": "women"
+    },
     {
       "source": "WBasket.hu",
       "title": "Gabby Williams az év játékosa a FIBA-nál",
