@@ -3381,6 +3381,17 @@ try {
     await sctx.close();
   });
 
+  await check('Post-game pack page (postgame.html): finished games listed, three graphics ticked, make needs a tick', async () => {
+    const pctx = await hermetic(await browser.newContext({ viewport: { width: 1300, height: 900 } }));
+    const pp = await pctx.newPage(); await pp.goto(`${URL}/graphics/postgame.html`);
+    await pp.locator('#gameList input[type=checkbox]').first().waitFor();
+    if ((await pp.locator('#gfx input').count()) !== 3) throw new Error('expected 3 graphics');
+    await pp.click('#make');
+    if (!/Jelölj ki/.test(await pp.locator('#status').innerText())) throw new Error('make without a tick must ask for one');
+    await pp.check('input[name=lg][value=women]'); await pp.locator('#gameList input[type=checkbox]').first().waitFor();
+    await pctx.close();
+  });
+
   await check('Magyar Kupa tab (owner 2026-12-26): its own entity – league inside, round + pairing, the team of the pairing; the cup graphics are only there; NB I/A keeps its own picks', async () => {
     const kctx = await hermetic(await browser.newContext({ viewport: { width: 1600, height: 1000 } }));
     for (const lg of ['men', 'women']) await kctx.route(new RegExp(`/data/magyar_kupa_(winners_)?${lg}\\.json`), r => r.fulfill({ contentType: 'application/json', body: readFileSync(path.join(ROOT, DATA_DIR, r.request().url().split('/data/')[1].split('?')[0])) }));
