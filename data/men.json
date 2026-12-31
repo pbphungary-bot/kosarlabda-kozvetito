@@ -936,7 +936,7 @@
       "round": "14.",
       "home": "NKA Universitas Pécs",
       "away": "Atomerőmű SE",
-      "result": "56–60",
+      "result": "77–74",
       "date": "2026. 12. 30.",
       "time": "18:00",
       "status": "finished",
@@ -946,7 +946,7 @@
       "round": "14.",
       "home": "OSE Lions",
       "away": "NHSZ-Szolnoki Olajbányász",
-      "result": "74–76",
+      "result": "80–86",
       "date": "2026. 12. 30.",
       "time": "18:00",
       "status": "finished",
@@ -956,7 +956,7 @@
       "round": "14.",
       "home": "DEAC",
       "away": "Sopron KC",
-      "result": "49–44",
+      "result": "95–76",
       "date": "2026. 12. 30.",
       "time": "18:30",
       "status": "finished",
@@ -966,7 +966,7 @@
       "round": "14.",
       "home": "Délút-SZTE-Szedeák",
       "away": "Kometa-KVGY Kaposvári KK",
-      "result": "4–2",
+      "result": "71–77",
       "date": "2026. 12. 30.",
       "time": "19:30",
       "status": "finished",
@@ -1824,5 +1824,5 @@
     }
   ],
   "extra": [],
-  "updated_at": "2026-12-30T18:35:28.474751+00:00"
+  "updated_at": "2026-12-31T00:01:56.532668+00:00"
 }
