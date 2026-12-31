@@ -221,6 +221,25 @@ class LeagueSources(unittest.TestCase):
 
 
 class SecondTeams(unittest.TestCase):
+    def test_round_pages_give_the_dates_the_matrix_lacks(self):
+        # owner 2026-12-31: the older rounds of a group phase had no date (the result matrix has none); the schedule's round pages do
+        html = (FIX / 'pages' / 'schedule_hunu16_x2627_round1.html').read_text(encoding='utf-8')
+        self.assertEqual(y.round_options(html)[:2], [('0_1', '1. forduló'), ('0_2', '2. forduló')])
+        self.assertEqual(y.parse_round_page(html)['hunu16_145447'], {'date': '2026-10-10', 'time': '12:00'})
+        games = [{'game': 'hunu16_145447', 'date': None, 'time': None}, {'game': 'hunu16_999', 'date': '2026-11-01', 'time': None}]
+        asked = []
+        def fetcher(url):
+            asked.append(url); return html
+        used = y.fill_dates(games, [], 'https://mkosz.hu/bajnoksag-musor/x2627/hunu16/phase/10131', fetcher)
+        self.assertEqual(games[0]['date'], '2026-10-10'); self.assertEqual(games[0]['round'], '1. forduló')
+        self.assertEqual(used, 2, 'the schedule page + the first round only: reading stops when nothing is missing')
+        self.assertTrue(asked[1].endswith('/fordulo/0_1'))
+        # nothing missing, or the date known from the last run: no request at all
+        self.assertEqual(y.fill_dates([{'game': 'a', 'date': '2026-10-10'}], [], 'u', fetcher), 0)
+        g2 = [{'game': 'hunu16_145447', 'date': None, 'time': None}]
+        self.assertEqual(y.fill_dates(g2, [{'game': 'hunu16_145447', 'date': '2026-10-10', 'time': '12:00', 'round': '1. forduló'}], 'u', fetcher), 0)
+        self.assertEqual(g2[0]['date'], '2026-10-10')
+
     def test_parse_team_players(self):
         got = y.parse_team_players(stat_page([('11', 'Anna', 7), ('12', 'Bea', 0)]))
         self.assertEqual(got, {'11': {'name': 'Anna', 'games': 7}, '12': {'name': 'Bea', 'games': 0}})

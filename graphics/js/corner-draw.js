@@ -70,7 +70,7 @@ function mediaPanel(c, P) {
 }
 /** The optional extra QR panel between the headline and the picture / video. */
 function extraQrPanel(c, P) {
-  ctx.fillStyle = rgba(c.panelBg, c.panelBgA); ctx.fillRect(P.x, P.y, P.w, P.h);
+  ctx.fillStyle = rgba(c.xqrBg ?? c.panelBg, c.xqrBgA ?? c.panelBgA); ctx.fillRect(P.x, P.y, P.w, P.h);
   const im = env.pic(c.content.xqrImage), ch = qrCaption(c, P);
   if (im) { const [nw, nh] = dim(im), r = fitRect(nw, nh, P.x + (c.qrQuiet === 0 ? 0 : 8), P.y + (c.qrQuiet === 0 ? 0 : 8), P.w - (c.qrQuiet === 0 ? 0 : 16), P.h - (c.qrQuiet === 0 ? 0 : 16) - ch, 'contain'); layer(P, c.xqrA, c.xqrKey, c.xqrKeyT, (g, dx, dy) => g.drawImage(im, r[0] + dx, r[1] + dy, r[2], r[3])); } else placeholderQr(P);
 }

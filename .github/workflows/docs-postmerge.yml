@@ -1,0 +1,34 @@
+name: Docs post-merge check
+# Owner 2026-12-31: a bot that flags missing documentation AFTER a merge (docs-guard blocks before; this one catches [no-docs] skips and stale "PR open" markers).
+# It only opens an issue (label docs-bot) – it never edits anything.
+on:
+  pull_request:
+    types: [closed]
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+jobs:
+  check:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+      - name: Look for missing documentation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh api --paginate "repos/${{ github.repository }}/pulls/$PR/files" --jq '.[].filename' > files.txt
+          python3 tools/docs_postmerge.py "$PR" "$PR_TITLE" "$PR_BODY" MANIFEST.md < files.txt > findings.txt
+          cat findings.txt
+          if [ -s findings.txt ]; then
+            { echo "Pull request $PR_URL was merged, but its documentation is incomplete:"; echo; sed 's/^/- /' findings.txt; echo; echo "Fix it in the next pull request (MANIFEST.md, the docs/ detail file, graphics/README.md, docs/open-items.md), then close this issue."; } > body.md
+            gh api "repos/${{ github.repository }}/issues" -f title="Docs missing after merge of PR #$PR" -F body=@body.md -f 'labels[]=docs-bot' > /dev/null
+          fi

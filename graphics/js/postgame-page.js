@@ -3,7 +3,8 @@
 import { zipSync } from '../vendor/fflate.js';
 import { gameCode } from './live.js';
 import { parseResult } from './story.js';
-import { PACK_GRAPHICS, pictureName, overlayLink } from './postgame.js';
+import { PACK_GRAPHICS, pictureName } from './postgame.js';
+import { drawPicture } from './postgame-draw.js';
 
 const $ = id => document.getElementById(id);
 const TOKEN_KEY = 'nbia.live.token';
@@ -27,24 +28,7 @@ function renderList() {
   $('gameList').innerHTML = visible().map(m => `<label class="gm" role="listitem"><input type="checkbox" value="${esc(gameCode(m.url))}" ${picked.has(gameCode(m.url)) ? 'checked' : ''}><span>${esc(m.date)}</span><span>${esc(m.round)}</span><span>${esc(m.home)} – ${esc(m.away)}</span><span class="res">${esc(m.result)}</span></label>`).join('');
   $('selCount').textContent = `${picked.size} meccs kijelölve`;
 }
-/** Draws ONE picture in the hidden frame and returns its PNG bytes (null when the overlay did not draw in time). */
-async function picture(code, g) {
-  const fr = $('stage'); fr.src = 'about:blank'; await new Promise(r => setTimeout(r, 50));
-  fr.src = overlayLink(code, g, token());
-  const t0 = Date.now();
-  while (Date.now() - t0 < 30000) {
-    await new Promise(r => setTimeout(r, 400));
-    try {
-      const w = fr.contentWindow, o = w && w.__overlay;
-      if (o && o.draws() > 0) {
-        await new Promise(r => setTimeout(r, 300)); // the partner logo / images are painted right after the count rises
-        const blob = await new Promise(res => w.document.getElementById('c').toBlob(res, 'image/png'));
-        return blob ? new Uint8Array(await blob.arrayBuffer()) : null;
-      }
-    } catch { /* the frame is still loading */ }
-  }
-  return null;
-}
+const picture = (code, g) => drawPicture($('stage'), code, g, token());
 async function make() {
   if (busy) return;
   const todo = finished().filter(m => picked.has(gameCode(m.url))).reverse(), gs = PACK_GRAPHICS.filter(g => $('g_' + g.id).checked);

@@ -2513,6 +2513,11 @@ try {
     await wp.waitForFunction(() => !!window.__corner.config().content.xqrImage && window.__corner.config().content.xurl === 'https://example.com/extra', null, { timeout: 15000 });
     const darkIn = r => { const g = window.__corner.draw(3, null).getContext('2d'); let n = 0; for (let y = Math.round(r.y); y < r.y + r.h; y += 3) for (let x = Math.round(r.x); x < r.x + r.w; x += 3) { const d = g.getImageData(x, y, 1, 1).data; if (d[0] < 60 && d[1] < 60 && d[2] < 60 && d[3] === 255) n++; } return n; };
     await wp.waitForFunction(`(${darkIn.toString()})(${JSON.stringify(L1.qrPanel)}) > 30`, null, { timeout: 15000 }); // decoded asynchronously
+    // the extra QR panel has its OWN background (owner 2026-12-31): it follows the picture panel until set, then keeps its own colour
+    assert.equal(await wp.inputValue('#xqrBgT'), await wp.inputValue('#pBgT'), 'follows the panel background until changed');
+    await wp.fill('#xqrBgT', '#ffcc00'); await wp.press('#xqrBgT', 'Enter');
+    await wp.waitForFunction(() => window.__corner.config().xqrBg === '#ffcc00', null, { timeout: 15000 });
+    assert.notEqual(await wp.inputValue('#pBgT'), '#ffcc00', 'the picture panel keeps its own colour');
     // the QR panel can be made taller / shorter
     await wp.fill('#qh', '250'); await wp.waitForFunction(() => window.__corner.layout().qh === 250, null, { timeout: 15000 });
     // from the top the order flips: picture / video, extra QR, text from top to bottom
@@ -3392,6 +3397,16 @@ try {
     await pctx.close();
   });
 
+  await check('Control page (live.html): "Kép mentése (PNG)" has the three post-game graphics and asks for a game first (owner 2026-12-31)', async () => {
+    const lctx = await hermetic(await browser.newContext({ viewport: { width: 1920, height: 1080 } }));
+    const lp = await lctx.newPage(); await lp.goto(`${URL}/graphics/live.html`);
+    await lp.locator('#pngBtns button').first().waitFor();
+    if ((await lp.locator('#pngBtns button').count()) !== 3) throw new Error('expected 3 PNG buttons');
+    await lp.click('#pngBtns button >> nth=0');
+    if (!/Előbb tölts be/.test(await lp.locator('#pngMsg').innerText())) throw new Error('without a game the button must ask for one');
+    await lctx.close();
+  });
+
   await check('Magyar Kupa tab (owner 2026-12-26): its own entity – league inside, round + pairing, the team of the pairing; the cup graphics are only there; NB I/A keeps its own picks', async () => {
     const kctx = await hermetic(await browser.newContext({ viewport: { width: 1600, height: 1000 } }));
     for (const lg of ['men', 'women']) await kctx.route(new RegExp(`/data/magyar_kupa_(winners_)?${lg}\\.json`), r => r.fulfill({ contentType: 'application/json', body: readFileSync(path.join(ROOT, DATA_DIR, r.request().url().split('/data/')[1].split('?')[0])) }));
@@ -3450,6 +3465,11 @@ try {
     await yp.selectOption('#seasonSel', 'x2526');
     await yp.waitForFunction(() => /Székely/.test(window.__studio.current().values?.name?.text || ''));
     assert.equal(await yp.evaluate(() => window.__studio.current().values.val.text), '19');
+    // the OBS page link with the remembered partner-strip option (owner 2026-12-31)
+    assert.match(await yp.inputValue('#asObsLink'), /allstar\.html\?comp=whunu16&show=mvp&token=/); assert.ok(!/strip=1/.test(await yp.inputValue('#asObsLink')));
+    await yp.check('#asObsStrip'); assert.match(await yp.inputValue('#asObsLink'), /&strip=1&/);
+    await yp.reload(); await yp.waitForSelector('body[data-ready="1"]', { timeout: 30000 }); await yp.click('[data-comp=whunu16]'); await yp.click('#templateList button[data-id="allstar-women"]'); await yp.waitForSelector('#asObsStrip');
+    assert.equal(await yp.isChecked('#asObsStrip'), true, 'the tick is remembered');
     await yctx.close();
   });
   await check('youth All Star + MVP (OBS page allstar.html): real time from the feeds of the final, a stored past season, never an error on air', async () => {
@@ -3479,6 +3499,10 @@ try {
     await st.waitForFunction(() => window.__allstar?.draws() > 0, null, { timeout: 30000 });
     const five = await st.evaluate(() => window.__allstar.summary().five.map(r => r.player.name));
     assert.equal(five.length, 5); assert.ok(five.includes('Hölzl-Szabó Emília'), `${five}`);
+    // the partner strip is an option of the link (owner 2026-12-31): more is drawn with &strip=1
+    const alpha = async url => { const pg = await octx.newPage(); await pg.goto(url); await pg.waitForFunction(() => window.__allstar?.draws() > 0, null, { timeout: 30000 }); await pg.waitForTimeout(800); const n = await pg.evaluate(() => { const d = document.getElementById('c').getContext('2d').getImageData(0, 0, 1920, 1080).data; let a = 0; for (let i = 3; i < d.length; i += 40) if (d[i] > 0) a++; return a; }); await pg.close(); return n; };
+    const plain = await alpha(`${base}&show=allstar&season=x2425`), withStrip = await alpha(`${base}&show=allstar&season=x2425&strip=1`);
+    assert.ok(withStrip > plain, `the strip adds pixels (${plain} -> ${withStrip})`);
     assert.deepEqual(errs, [], 'no page errors');
     await octx.close();
   });

@@ -233,7 +233,7 @@ function bind() {
   const num = (id, get, set, lo, hi) => { const el = $(id); el.value = get(); el.oninput = () => { const v = parseFloat(el.value); if (Number.isFinite(v)) { set(lim(v, lo, hi)); changed(); } }; };
   num('scale', () => cfg.scale, v => { cfg.scale = v; }, 10, 500); num('pad', () => cfg.pad, v => { cfg.pad = v; }, 0, 60); num('radius', () => cfg.radius, v => { cfg.radius = v; }, 0, 80);
   num('mx', () => cfg.mx, v => { cfg.mx = v; }, -500, 4096); num('my', () => cfg.my, v => { cfg.my = v; }, -500, 4096);
-  num('fillA', () => cfg.fillA, v => { cfg.fillA = v; }, 0, 100); num('pBgA', () => cfg.panelBgA, v => { cfg.panelBgA = v; }, 0, 100); num('mA', () => cfg.mediaA, v => { cfg.mediaA = v; }, 0, 100); num('mKeyT', () => cfg.mediaKeyT, v => { cfg.mediaKeyT = v; }, 50, 100); num('xqrA', () => cfg.xqrA, v => { cfg.xqrA = v; }, 0, 100); num('xqrKeyT', () => cfg.xqrKeyT, v => { cfg.xqrKeyT = v; }, 50, 100);
+  num('fillA', () => cfg.fillA, v => { cfg.fillA = v; }, 0, 100); num('pBgA', () => cfg.panelBgA, v => { cfg.panelBgA = v; }, 0, 100); num('mA', () => cfg.mediaA, v => { cfg.mediaA = v; }, 0, 100); num('mKeyT', () => cfg.mediaKeyT, v => { cfg.mediaKeyT = v; }, 50, 100); num('xqrBgA', () => cfg.xqrBgA ?? cfg.panelBgA, v => { cfg.xqrBgA = v; }, 0, 100); num('xqrA', () => cfg.xqrA, v => { cfg.xqrA = v; }, 0, 100); num('xqrKeyT', () => cfg.xqrKeyT, v => { cfg.xqrKeyT = v; }, 50, 100);
   // white border of the QR code (owner 2026-12-31): 0 = the code runs to the edge of its panel; the typed links are redrawn, an uploaded QR picture stays as it is
   num('qrQuiet', () => cfg.qrQuiet ?? 2, v => { cfg.qrQuiet = Math.round(v); const c = cfg.content; if (c.url) c.qrImage = qrDataUrl(c.url, cfg.qrQuiet); if (c.xurl) c.xqrImage = qrDataUrl(c.xurl, cfg.qrQuiet); }, 0, 4);
   for (const [id, key] of [['mKey', 'mediaKey'], ['xqrKey', 'xqrKey']]) { $(id).checked = !!cfg[key]; $(id).onchange = () => { cfg[key] = $(id).checked; changed(); }; }
@@ -255,7 +255,7 @@ function bind() {
   };
   $('corner').onchange = () => { cfg.corner = $('corner').value; fillFrom(); changed(); }; $('from').onchange = () => { cfg.from = $('from').value; changed(); }; fillFrom();
   for (const r of document.querySelectorAll('input[name=fillMode]')) { r.checked = r.value === cfg.fill.mode; r.onchange = () => { if (r.checked) { cfg.fill.mode = r.value; changed(); } }; }
-  shows.push(hexField('f1', 'f1T', () => cfg.fill.c1, v => { cfg.fill.c1 = v; }), hexField('f2', 'f2T', () => cfg.fill.c2, v => { cfg.fill.c2 = v; }), hexField('pBg', 'pBgT', () => cfg.panelBg, v => { cfg.panelBg = v; }),
+  shows.push(hexField('f1', 'f1T', () => cfg.fill.c1, v => { cfg.fill.c1 = v; }), hexField('f2', 'f2T', () => cfg.fill.c2, v => { cfg.fill.c2 = v; }), hexField('pBg', 'pBgT', () => cfg.panelBg, v => { cfg.panelBg = v; }), hexField('xqrBg', 'xqrBgT', () => cfg.xqrBg ?? cfg.panelBg, v => { cfg.xqrBg = v; }),
     hexField('c1', 'c1T', () => cfg.title.c1, v => { cfg.title.c1 = v; }), hexField('c2', 'c2T', () => cfg.title.c2, v => { cfg.title.c2 = v; }));
   for (const k of ['line1', 'line2']) { const el = $(k); el.value = cfg.title[k]; el.oninput = () => { cfg.title[k] = el.value; changed(); }; }
   for (const r of document.querySelectorAll('input[name=tMode]')) { r.checked = r.value === cfg.title.mode; r.onchange = () => { if (r.checked) { cfg.title.mode = r.value; changed(); } }; }

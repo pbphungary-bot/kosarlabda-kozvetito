@@ -1,5 +1,7 @@
 // The live builder (adásvezérlő): pick the game, click which graphic is on air and tick its statistics. The choice is stored on the server per game (/live-state);
 // the ONE fixed link of the game in OBS follows it, so nothing has to be changed in OBS. The preview below is that very link (what the server sends).
+import { PACK_GRAPHICS, pictureName } from './postgame.js';
+import { drawPicture } from './postgame-draw.js';
 import { gameCode, decodeFeed, parseGame, playedPlayers, applyOfficialNames, needsOfficialNames } from './live.js';
 import { LIVE_STATS, LIVE_TEAM_STATS, LIVE_VARIANTS, LIVE_CORNERS, liveKeys, liveTeamKeys, TEAM_LOOKS, TEAM_LOOK_LABELS } from './templates.js';
 import { projectionCtx, resultsFromMatches } from './projection.js';
@@ -695,3 +697,21 @@ if (window.ResizeObserver) new ResizeObserver(fitPreview).observe($('prevWrap'))
 
 loadSchedule();
 loadGame();
+
+// "Kép mentése (PNG)" (owner 2026-12-31): the end statistics of the loaded game as a transparent PNG, drawn by the overlay itself (same as the post-game pack).
+{
+  let busy = false;
+  $('pngBtns').innerHTML = PACK_GRAPHICS.map(g => `<button type="button" class="lc-btn ghost" data-png="${g.id}">${g.label} – PNG</button>`).join('');
+  $('pngBtns').onclick = async e => {
+    const b = e.target.closest('[data-png]'), game = gameCode($('game').value), g = b && PACK_GRAPHICS.find(x => x.id === b.dataset.png);
+    if (!g || busy) return;
+    if (!game) { $('pngMsg').textContent = 'Előbb tölts be egy meccset.'; return; }
+    busy = true; b.disabled = true; $('pngMsg').textContent = `Készül: ${g.label}…`;
+    const png = await drawPicture($('pngStage'), game, g.id, $('token').value.trim());
+    busy = false; b.disabled = false;
+    if (!png) { $('pngMsg').textContent = `${g.label}: nem készült el (a feed vagy a haladó statisztika nem érhető el, vagy hibás a kulcs).`; return; }
+    const m = S.parsed, name = pictureName({ date: m?.date, home: m?.teams?.home?.short || S.teams?.home || game, away: m?.teams?.away?.short || S.teams?.away || '' }, g);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([png], { type: 'image/png' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    $('pngMsg').textContent = `Mentve: ${name}`;
+  };
+}
