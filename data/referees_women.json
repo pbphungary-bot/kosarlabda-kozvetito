@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun",
  "season": "x2627",
- "updated_at": "2026-12-31T00:10:43.953542+00:00",
+ "updated_at": "2026-12-31T14:57:07.003939+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135471": {
    "home": "KSC Szekszárd",
@@ -803,8 +803,12 @@
    "home": "KSC Szekszárd",
    "away": "Csata TKK",
    "venue": "Szekszárdi Szabadidőközpont",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Kapitány Gellért",
+    "Kovács Nimród János",
+    "Nagy Bence László"
+   ],
+   "controller": "Farkas Gábor"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135651": {
    "home": "NKA Universitas Pécs",

@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun",
  "season": "x2627",
- "updated_at": "2026-12-31T00:10:43.953542+00:00",
+ "updated_at": "2026-12-31T14:57:07.003939+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134743": {
    "home": "Falco-Vulcano Energia KC Szombathely",
@@ -1145,8 +1145,12 @@
    "home": "Sopron KC",
    "away": "Alba Fehérvár",
    "venue": "Novomatic Aréna",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Benczur Tamás",
+    "Dr. Popgyákunik Balázs",
+    "Dr. Németh Patrik"
+   ],
+   "controller": "Vághy Tamás János"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134953": {
    "home": "Délút-SZTE-Szedeák",
@@ -1187,8 +1191,12 @@
    "home": "Sopron KC",
    "away": "Atomerőmű SE",
    "venue": "Novomatic Aréna",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Nagy Viktor",
+    "Nyilas István",
+    "Gombos Márk Bálint"
+   ],
+   "controller": "Bognár Tibor"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134965": {
    "home": "Alba Fehérvár",
