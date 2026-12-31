@@ -148,12 +148,13 @@ async function loadYouthComp(code) {
   const stats = await jfetch(`${YOUTH_DATA}youth_stats_${comp.code}.json?v=${Date.now()}`).catch(() => null); // team / player statistics + squads (scripts/update_youth_stats.py); absent until collected
   const hist = await jfetch(`${YOUTH_DATA}youth_history_${comp.code}.json?v=${Date.now()}`).catch(() => null); // the past finals (scripts/update_youth_history.py)
   const allstar = await jfetch(`${YOUTH_DATA}youth_allstar_${comp.code}.json?v=${Date.now()}`).catch(() => null); // per-player VAL of the final games (scripts/youth_allstar.mjs)
+  const lineage = await jfetch(`${YOUTH_DATA}youth_lineage.json?v=${Date.now()}`).catch(() => null); // renamed clubs (hand-kept: data/youth_lineage.json)
   const b = buildYouth(doc, comp, stats);
   installClubs(slot, b.clubs); installClubs(other, {});
   const files = { [SOURCES.fixtures[slot]]: b.files.fixtures, [SOURCES.standings[slot]]: b.files.standings, [SOURCES.referees[slot]]: b.files.referees, ...(b.files.teamStats ? { [SOURCES.teamStats[slot]]: b.files.teamStats, [SOURCES.players[slot]]: b.files.players, [SOURCES.teamPages[slot]]: b.files.teamPages } : {}) };
   store = await loadDashboard(async f => { if (files[f]) return files[f]; throw new Error('not collected for the youth competitions yet'); });
   for (const k of Object.keys(images)) if (/^(men|women)\//.test(k)) delete images[k]; // the club ids belong to the competition
-  store.youthHistory = hist; store.youthComp = comp; store.youthAllstar = allstar; // read by bindMedalHistory / bindTeamHistory / bindAllStar / bindMvp
+  store.youthHistory = hist; store.youthComp = comp; store.youthAllstar = allstar; store.youthLineage = lineage; // read by bindMedalHistory / bindTeamHistory / bindAllStar / bindMvp
   YC.comp = comp; YC.doc = doc; YC.hist = hist; YC.allstar = allstar; state.comp = comp.code; state.league = slot;
 }
 /** the competition's colour on every panel border (the NB I/A look, only the outline colour is the competition's) */

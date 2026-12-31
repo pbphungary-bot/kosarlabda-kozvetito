@@ -55,6 +55,17 @@ class History(unittest.TestCase):
         self.assertEqual(sorted(pos.values()), [1, 2, 3, 4, 5, 6])  # the 7th place game has no result: left open, not guessed
         self.assertTrue(any('7th' in n for n in notes))
 
+    def test_b_final_is_read_like_the_a_final_and_counts_as_places_9_to_16(self):
+        win = h.final_window(games)
+        halls = {}
+        for g in win:
+            halls.setdefault(g['hall'], set()).update([g['home'], g['away']])
+        b = next(t for k, t in halls.items() if 'MTK' in k)
+        pos, medals, status, notes = h.positions([g for g in win if g['home'] in b and g['away'] in b], b)
+        self.assertEqual(status, 'ok')
+        self.assertEqual(names[medals['gold']], 'Széchenyi KA')  # the B final of 27 May 2018: 69 - 59 against MTK Budapest
+        self.assertEqual({t: v + 8 for t, v in pos.items()}[medals['gold']], 9)  # the B final's winner = 9th in the country, its 5th = 13th
+
     def test_covid_season_is_marked(self):
         self.assertEqual(h.NO_FINAL['x1920'], 'covid')
         self.assertEqual(h.season_label('x1718'), '2017/18')

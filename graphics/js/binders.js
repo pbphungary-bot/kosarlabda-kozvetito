@@ -8,7 +8,7 @@ import { startersOf, gameBegun, sidePoints } from './lineup.js';
 import { timeoutsLeft, teamFouls, periodText, teamCode, scoreMode } from './scoreboard.js';
 import { SB_COLORS, LB_COLORS, LB_MAX_ROWS, LB, LNS, liveBoxSize, liveBoxLineLayout, liveBoxNameCol, liveBoxLogos, lgTextWidth, LB_PM } from './templates.js';
 import { miniTable } from './tiebreak.js';
-import { medalRows, teamStrip, stripTotals, shortSeason } from './youth-history.js';
+import { medalRows, clubStrip, clubTotals, clubKey, baseName, shortSeason } from './youth-history.js';
 import { summary, statusLine, rowTag } from './youth-allstar.js';
 import { kupaStatus } from './kupaqual.js';
 import { SOFT_FILL, liveBarsLayout, liveBarBox, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, CD_PANEL, cdHeight, CUP_TITLES, CW_PANEL, cwPitch, cwHeight, CQ_PANEL, cqHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
@@ -791,22 +791,28 @@ export function bindMedalHistory(store, lg, max = 10) {
   });
   return { values: v, rows };
 }
-/** One team's final position in each past season, oldest → newest. `teamId` is the studio club id (y<site id>). */
+/** One CLUB's final place in each past season, oldest → newest (owner 2026-12-30): the A and the B team together, a renamed forerunner through `store.youthLineage.aliases`; places 1–8 = the A final,
+ *  9–16 = the B final (its 5th place = 13th in the country). `teamId` is the studio club id (y<site id>) of the picked team. */
 export function bindTeamHistory(store, lg, teamId) {
-  const hist = store.youthHistory, comp = store.youthComp, id = String(teamId || '').replace(/^y/, ''), strip = hist ? teamStrip(hist, id) : [], tot = stripTotals(strip), c = club(lg, teamId), v = {};
+  const hist = store.youthHistory, comp = store.youthComp, aliases = store.youthLineage?.aliases || {}, c = club(lg, teamId);
+  const key = clubKey(c?.official || c?.short || '', aliases), strip = hist ? clubStrip(hist, key, aliases) : [], tot = clubTotals(strip), v = {};
   const T = (text, extra = {}) => ({ text, source: HIST_SRC, ...extra });
   v.logo = logo(lg, teamId);
-  v.name = T(c?.intro || c?.official || '');
+  v.name = T(baseName(c?.intro || c?.official || ''));
   v.sub = T(comp?.label ? `${comp.label} – helyezések az elmúlt szezonokban` : '');
   v['tot.label'] = T('A-DÖNTŐK · ÉRMEK');
   v['tot.val'] = strip.length ? T(`${tot.finals}/${tot.seasons} · ${tot.medals}`) : field(null, HIST_SRC, { note: 'Nincs előzmény-adat ehhez a bajnoksághoz.' });
   for (let i = 0; i < 10; i++) {
     const x = strip[i - (10 - strip.length)];
-    if (!x) { for (const k of ['season', 'pos', 'note']) v[`c${i}.${k}`] = T(''); continue; }
-    v[`c${i}.season`] = T(shortSeason(x.key));
+    if (!x) { for (const k of ['season', 'pos', 'note', 'extra']) v[`c${i}.${k}`] = T(''); continue; }
+    v[`c${i}.season`] = T(shortSeason(x.key)); v[`c${i}.extra`] = T('');
     if (!x.readable) { v[`c${i}.pos`] = T(x.status === 'covid' ? '–' : '?', { color: '#8a8a8a' }); v[`c${i}.note`] = T(x.status === 'covid' ? 'COVID' : 'NEM OLVASHATÓ'); continue; }
-    if (x.pos != null) { v[`c${i}.pos`] = T(`${x.pos}.`, { color: MEDAL_COLOR[x.pos] || '#ffffff' }); v[`c${i}.note`] = T(({ 1: 'BAJNOK', 2: 'EZÜST', 3: 'BRONZ' })[x.pos] || 'A-DÖNTŐ'); }
-    else if (x.inA) { v[`c${i}.pos`] = T('7–8.', { color: '#ffffff' }); v[`c${i}.note`] = T('A-DÖNTŐ'); }
+    if (x.pos != null) {
+      v[`c${i}.pos`] = T(`${x.pos}.`, { color: MEDAL_COLOR[x.pos] || '#ffffff' });
+      v[`c${i}.note`] = T(x.kind === 'B' ? 'B-DÖNTŐ' : ({ 1: 'BAJNOK', 2: 'EZÜST', 3: 'BRONZ' })[x.pos] || 'A-DÖNTŐ');
+      if (x.others[0]?.pos != null) v[`c${i}.extra`] = T(`${x.others[0].letter || 'MÁSIK'} CSAPAT: ${x.others[0].pos}.`);
+    } else if (x.inA) { v[`c${i}.pos`] = T('7–8.', { color: '#ffffff' }); v[`c${i}.note`] = T('A-DÖNTŐ'); }
+    else if (x.inB) { v[`c${i}.pos`] = T('9–16.', { color: '#ffffff' }); v[`c${i}.note`] = T('B-DÖNTŐ'); }
     else { v[`c${i}.pos`] = T('–', { color: '#8a8a8a' }); v[`c${i}.note`] = T('NEM VOLT A DÖNTŐBEN'); }
   }
   return { values: v, strip };

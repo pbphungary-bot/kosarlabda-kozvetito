@@ -139,9 +139,29 @@ def collect_season(code, season, fetcher):
             notes.append(note)
     else:
         pos, medals, status, notes = {}, None, 'format', ['the eight A teams could not be told apart']
-    in_all = {t for g in window for t in (g['home'], g['away'])} | a_teams
+    # the "B" final (owner 2026-12-30: the 5th place of the B final = 13th in the country): the same four last games among the eight B teams, places 9 - 16
+    b_teams, b_games = set(), []
+    bph = next((p for p in phases if re.fullmatch(r'"?B"?\s*D[öo]nt[őo]', p['name'].strip(), re.I)), None)
+    gotb = y.parse_phase(fetcher(f"{y.BASE}/utanpotlas/{season}/{code}/{bph['id']}"), code) if bph and len(got['games']) >= 4 else {'games': [], 'teams': {}}
+    if len(gotb['games']) >= 4 and len(gotb['teams']) == 8:
+        b_teams = set(gotb['teams']) - a_teams
+        startb = min(g['date'] for g in gotb['games'] if g['date'])
+        b_games = [g for g in sorted((g for g in games if g['date']), key=lambda g: (g['date'], g['time'] or '')) if g['date'] >= startb and g['home'] in b_teams and g['away'] in b_teams]
+    elif a_teams and len(got['games']) < 4:  # old layout: the other hall of the same days
+        b_teams = {t for g in window for t in (g['home'], g['away'])} - a_teams
+        b_games = [g for g in window if g['home'] in b_teams and g['away'] in b_teams]
+    b_pos = {}
+    if len(b_teams) == 8:
+        bp, _, bstat, bnotes = positions(b_games, b_teams)
+        b_pos = {t: v + 8 for t, v in bp.items()}
+        if bstat == 'format':
+            notes.append('B final: ' + '; '.join(bnotes))
+    else:
+        b_teams = set()
+    in_all = {t for g in window for t in (g['home'], g['away'])} | a_teams | b_teams
     out = {'season': season, 'label': season_label(season), 'status': status, 'notes': notes, 'days': [window[0]['date'], window[-1]['date']] if window else None,
-           'hall': next((g['hall'] for g in window if g['home'] in a_teams and g['hall']), None), 'medals': medals, 'positions': pos, 'aTeams': sorted(a_teams, key=int), 'finalGames': final_list, 'bTeams': sorted(in_all - a_teams, key=int)}
+           'hall': next((g['hall'] for g in window if g['home'] in a_teams and g['hall']), None), 'medals': medals, 'positions': pos, 'aTeams': sorted(a_teams, key=int), 'finalGames': final_list,
+           'bTeams': sorted(b_teams, key=int), 'bPositions': b_pos, 'names': {t: names.get(t, t) for t in sorted(in_all, key=int)}}
     return out, {t: names.get(t, t) for t in in_all}
 
 
