@@ -175,46 +175,6 @@
    ],
    "games": [
     {
-     "home": "27002",
-     "away": "27000",
-     "date": "2026-12-19",
-     "time": null,
-     "homeScore": 111,
-     "awayScore": 64,
-     "game": "hunu20_135275",
-     "round": "13. forduló"
-    },
-    {
-     "home": "27007",
-     "away": "27031",
-     "date": "2026-12-19",
-     "time": null,
-     "homeScore": 65,
-     "awayScore": 96,
-     "game": "hunu20_135279",
-     "round": "13. forduló"
-    },
-    {
-     "home": "27020",
-     "away": "27008",
-     "date": "2026-12-19",
-     "time": null,
-     "homeScore": 87,
-     "awayScore": 78,
-     "game": "hunu20_135281",
-     "round": "13. forduló"
-    },
-    {
-     "home": "27001",
-     "away": "10298",
-     "date": "2026-12-19",
-     "time": null,
-     "homeScore": 67,
-     "awayScore": 100,
-     "game": "hunu20_135283",
-     "round": "13. forduló"
-    },
-    {
      "home": "27006",
      "away": "27012",
      "date": "2026-12-19",
@@ -222,16 +182,6 @@
      "homeScore": 82,
      "awayScore": 62,
      "game": "hunu20_135285",
-     "round": "13. forduló"
-    },
-    {
-     "home": "27013",
-     "away": "27003",
-     "date": "2026-12-19",
-     "time": null,
-     "homeScore": 102,
-     "awayScore": 84,
-     "game": "hunu20_135287",
      "round": "13. forduló"
     },
     {
@@ -245,13 +195,13 @@
      "round": "14. forduló"
     },
     {
-     "home": "10298",
-     "away": "27007",
+     "home": "81245",
+     "away": "27002",
      "date": "2026-12-30",
      "time": null,
-     "homeScore": null,
-     "awayScore": null,
-     "game": null,
+     "homeScore": 75,
+     "awayScore": 63,
+     "game": "hunu20_135289",
      "round": "14. forduló"
     },
     {
@@ -259,19 +209,9 @@
      "away": "27000",
      "date": "2026-12-30",
      "time": null,
-     "homeScore": null,
-     "awayScore": null,
-     "game": null,
-     "round": "14. forduló"
-    },
-    {
-     "home": "27013",
-     "away": "27006",
-     "date": "2026-12-30",
-     "time": null,
-     "homeScore": null,
-     "awayScore": null,
-     "game": null,
+     "homeScore": 115,
+     "awayScore": 62,
+     "game": "hunu20_135291",
      "round": "14. forduló"
     },
     {
@@ -279,19 +219,29 @@
      "away": "27004",
      "date": "2026-12-30",
      "time": null,
-     "homeScore": null,
-     "awayScore": null,
-     "game": null,
+     "homeScore": 90,
+     "awayScore": 91,
+     "game": "hunu20_135293",
      "round": "14. forduló"
     },
     {
-     "home": "81245",
-     "away": "27002",
+     "home": "10298",
+     "away": "27007",
      "date": "2026-12-30",
      "time": null,
-     "homeScore": null,
-     "awayScore": null,
-     "game": null,
+     "homeScore": 107,
+     "awayScore": 43,
+     "game": "hunu20_135295",
+     "round": "14. forduló"
+    },
+    {
+     "home": "27013",
+     "away": "27006",
+     "date": "2026-12-30",
+     "time": null,
+     "homeScore": 89,
+     "awayScore": 95,
+     "game": "hunu20_135301",
      "round": "14. forduló"
     },
     {
@@ -313,6 +263,56 @@
      "awayScore": null,
      "game": null,
      "round": "15. forduló"
+    },
+    {
+     "home": "27007",
+     "away": "27003",
+     "date": "2027-01-03",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "15. forduló"
+    },
+    {
+     "home": "27020",
+     "away": "27013",
+     "date": "2027-01-03",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "15. forduló"
+    },
+    {
+     "home": "27006",
+     "away": "27001",
+     "date": "2027-01-03",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "15. forduló"
+    },
+    {
+     "home": "81245",
+     "away": "27008",
+     "date": "2027-01-03",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "15. forduló"
+    },
+    {
+     "home": "27001",
+     "away": "27020",
+     "date": "2027-01-08",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "16. forduló"
     },
     {
      "home": "27002",
@@ -1062,6 +1062,15 @@
      "game": "hunu20_135273"
     },
     {
+     "home": "27002",
+     "away": "27000",
+     "date": null,
+     "time": null,
+     "homeScore": 111,
+     "awayScore": 64,
+     "game": "hunu20_135275"
+    },
+    {
      "home": "27004",
      "away": "81245",
      "date": null,
@@ -1071,49 +1080,40 @@
      "game": "hunu20_135277"
     },
     {
-     "home": "81245",
-     "away": "27002",
+     "home": "27007",
+     "away": "27031",
      "date": null,
      "time": null,
-     "homeScore": 75,
-     "awayScore": 63,
-     "game": "hunu20_135289"
+     "homeScore": 65,
+     "awayScore": 96,
+     "game": "hunu20_135279"
     },
     {
-     "home": "27031",
-     "away": "27000",
+     "home": "27020",
+     "away": "27008",
      "date": null,
      "time": null,
-     "homeScore": 115,
-     "awayScore": 62,
-     "game": "hunu20_135291"
+     "homeScore": 87,
+     "awayScore": 78,
+     "game": "hunu20_135281"
     },
     {
-     "home": "27008",
-     "away": "27004",
+     "home": "27001",
+     "away": "10298",
      "date": null,
      "time": null,
-     "homeScore": 90,
-     "awayScore": 91,
-     "game": "hunu20_135293"
-    },
-    {
-     "home": "10298",
-     "away": "27007",
-     "date": null,
-     "time": null,
-     "homeScore": 107,
-     "awayScore": 43,
-     "game": "hunu20_135295"
+     "homeScore": 67,
+     "awayScore": 100,
+     "game": "hunu20_135283"
     },
     {
      "home": "27013",
-     "away": "27006",
+     "away": "27003",
      "date": null,
      "time": null,
-     "homeScore": 89,
-     "awayScore": 95,
-     "game": "hunu20_135301"
+     "homeScore": 102,
+     "awayScore": 84,
+     "game": "hunu20_135287"
     }
    ],
    "venue": null,
@@ -3189,6 +3189,6 @@
   "venue": null,
   "note": "not yet known"
  },
- "updated_at": "2026-12-30T22:46:33+00:00",
- "checked": "2026-12-30T22:46:33+00:00"
+ "updated_at": "2026-12-31T13:05:07+00:00",
+ "checked": "2026-12-31T13:05:07+00:00"
 }
