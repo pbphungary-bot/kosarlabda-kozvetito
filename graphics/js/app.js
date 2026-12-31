@@ -9,7 +9,7 @@ import { readFile } from './xlsx.js';
 import * as LAY from './layout.js';
 import { importWorkbook, detectLeague, clubLabel, parseEredmenyekText, compKey } from './importer.js';
 import { club, CLUBS, clubIdStrict, FORMER_LOGOS } from './clubs.js';
-import { CUP_COLOR, liveBoxTemplate, TB_PANEL, TEMPLATES, TEMPLATE_TYPES, templateById, rosterBuild, psBuild, psNormalize, rosterDims, STAT_ROWS, PC_BUILDERS, pcRowKeys, SEASON_BUILDERS, MEDAL_BUILDERS, MEDAL_MAX, seasonLayout, LIVE_BUILDERS, TEAMSTATS_BUILDERS, TEAMSTATS_MAX, LIVE_TEAM_BUILDERS, TEAM_LOOKS, TEAM_LOOK_LABELS, TEAM_LOOK_DEFAULT_KEY, storedTeamLook, teamLook, LIVE_LEADER_BUILDERS, LIVE_TEAM_STATS, liveTeamKeys, LIVE_VARIANTS, LIVE_STATS, liveKeys, liveVariant, LIVE_CORNERS, liveCorner, BUG, bugSizeOf, COACH_LOOKS, coachLook } from './templates.js';
+import { CUP_COLOR, trioEl, TRIO_GAP, liveBoxTemplate, TB_PANEL, TEMPLATES, TEMPLATE_TYPES, templateById, rosterBuild, psBuild, psNormalize, rosterDims, STAT_ROWS, PC_BUILDERS, pcRowKeys, SEASON_BUILDERS, MEDAL_BUILDERS, MEDAL_MAX, seasonLayout, LIVE_BUILDERS, TEAMSTATS_BUILDERS, TEAMSTATS_MAX, LIVE_TEAM_BUILDERS, TEAM_LOOKS, TEAM_LOOK_LABELS, TEAM_LOOK_DEFAULT_KEY, storedTeamLook, teamLook, LIVE_LEADER_BUILDERS, LIVE_TEAM_STATS, liveTeamKeys, LIVE_VARIANTS, LIVE_STATS, liveKeys, liveVariant, LIVE_CORNERS, liveCorner, BUG, bugSizeOf, COACH_LOOKS, coachLook } from './templates.js';
 import { render, loadFonts, measure, logoOutlines } from './engine.js';
 import { createPanels } from './panels.js';
 import { PACKAGE_ITEMS, fileNameFor, zipName, readmeText, buildZip } from './package.js';
@@ -196,7 +196,7 @@ async function loadLeagueImages(lg) {
 }
 
 const psCache = new Map();
-const tpl = () => {
+const tplBase = () => {
   const t = templateById(state.template[state.league]);
   if (t.type === 'roster' || t.type === 'rostergrid') { // rows / cards for the real number of players of the chosen team
     const pl = rosterPlayers(store, t.league, state.sel[t.league]?.teamId, state.sel[t.league]?.numOv?.[state.sel[t.league]?.teamId], state.sel[t.league]?.hideR?.[state.sel[t.league]?.teamId]);
@@ -255,6 +255,16 @@ const tpl = () => {
   if (!psCache.has(key)) { if (psCache.size > 30) psCache.clear(); psCache.set(key, psBuild(t, cfg)); }
   return psCache.get(key);
 };
+const youthStripCache = new WeakMap();
+/** Youth entry (owner 2026-12-27): every graphic with a panel gets the "Logósor" element under it (the competition's badge · Play By Play, off until ticked) – the NB I/A strip baked into the PSD pictures is cleared. */
+function withYouthStrip(t) {
+  if (!YOUTH || t.elements.some(e => e.id === 'strip')) return t;
+  const p = t.elements.find(e => e.id === 'panel' && e.type === 'framed');
+  if (!p) return t;
+  if (!youthStripCache.has(t)) { const [cx, cy, , h] = p.box; youthStripCache.set(t, { ...t, elements: [...t.elements, trioEl(t.league, cx, cy + h / 2 + TRIO_GAP, 1, true)] }); }
+  return youthStripCache.get(t);
+}
+const tpl = () => withYouthStrip(tplBase());
 const s0 = () => state.sel[state.league];
 const sel = () => state.sel[state.league];
 const ovKey = () => tpl().id;
@@ -787,7 +797,7 @@ function renderSelection(extra = {}) {
       document.querySelectorAll('.pcUpClear').forEach(btn => btn.onclick = () => { const k = 'pc' + (btn.dataset.side === 'home' ? 'Home' : 'Away'); delete images['upload/' + k]; delete bgState[k]; renderSelection(); update(true); });
       wireBg('pcHome'); wireBg('pcAway');
     }
-    if (t.type === 'playercompare') {
+    if (t.type === 'playercompare' && $('pc_home')) { // (no selects when the competition has no match to pick: nothing to wire)
       for (const side of ['home', 'away']) $('pc_' + side).onchange = e => { (s.pc ||= {})[side] = e.target.value; resetDataOverrides(); update(true); };
       // owner 2026-12-10: season average / last N games (1–7) / previous season per side; ranks exist only for the season average
       const setSrc = (side, patch) => { const pc = (s.pc ||= {}); pc.src = { ...(pc.src || {}), [side]: { ...(pc.src?.[side] || { kind: 'season' }), ...patch } }; };
@@ -1185,7 +1195,10 @@ function autoValues() {
   const f = store.freshness(lg);
   const stale = Object.entries(f).filter(([, x]) => x.stale).map(([k]) => ({ fixtures: 'menetrend', standings: 'tabella', teamStats: 'csapatstatisztika', players: 'játékosstatisztika' }[k]));
   if (stale.length && t.type !== 'referees' && !isLiveType(t.type)) info.notices.push({ text: `Régi adat (48 óránál régebbi): ${stale.join(', ')}. Adás előtt ellenőrizd az értékeket.` });
-  if (YOUTH && t.elements.some(e => e.id === 'strip')) v.strip = { ...(v.strip || {}), visible: false }; // no Hunbasket · Tippmix · MKOSZ strip on any youth graphic (owner 2026-12-27)
+  if (YOUTH && t.elements.some(e => e.id === 'strip')) { // youth partner strip (owner 2026-12-27): the competition's own badge · Play By Play, no Hunbasket / Tippmix; off until ticked, like the NB I/A strip
+    const el = t.elements.find(e => e.id === 'strip'), b = v.strip?.geom?.box || el.box, k = 100 / b[3], h = 100;
+    v.strip = { ...(v.strip || {}), src: `ystrip/${YC.comp.code}`, source: 'A bajnokság saját jelvénye · Play By Play (logos/ PDF-ekből: scripts/youth_badges.py)', geom: { box: [b[0], b[1] - b[3] / 2 + h / 2, Math.min(b[2] * k, 1100), h] } };
+  }
   if (YOUTH && youthBorder() && t.elements.some(e => e.id === 'panel' && e.type === 'framed')) v.panel = { ...(v.panel || {}), stroke: youthBorder() };
   if (isCup() && t.elements.some(e => e.id === 'panel' && e.type === 'framed')) v.panel = { ...(v.panel || {}), stroke: cupBorder() }; // the cup tab: every panel border in the cup's colour
   return { v, info };
