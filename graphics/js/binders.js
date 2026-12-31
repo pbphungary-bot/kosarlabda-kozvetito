@@ -125,6 +125,10 @@ export function teamstatPlayers(store, lg, teamId, rows, selected, numOv = {}, h
   return { all, shown: shown.slice(0, rows) };
 }
 
+/** Captain mark (owner 2026-12-31, no data source has it): the operator ticks a player, kept in the same per-team map as the own jersey numbers under the key `cap|<player key>`. */
+export const isCaptain = (numOv, key) => !!numOv?.[`cap|${key}`];
+export const withCaptain = (name, numOv, key) => (isCaptain(numOv, key) ? `${name} (C)` : name);
+
 /** The name of a player of the statistics table the way the designs write it: a FOREIGN player (nationality from the team page's roster) as "Given SURNAME", everyone else as the table has it ("Surname Given"). Matching by name words (accents ignored); a player who is not on the roster keeps the table's spelling. */
 const nameWords = n => String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
 export function teamstatName(roster, statName) {
@@ -164,7 +168,7 @@ export function bindTeamstats(store, lg, teamId, tpl, measure, selected, numOv =
   shown.forEach((x, r) => {
     v[`r${r}.num`] = x.numOwn ? { text: x.numText, source: 'Kézzel megadott mezszám' }
       : field(x.numText, src, x.numShared ? { note: `A mezszám („${x.p['#']}”) az adatokban több játékosnál is szerepel – add meg a játékos-listában (a sorrend is ez alapján áll össze).` } : {});
-    v[`r${r}.name`] = field(teamstatName(rosterList, x.p['Játékos']), src);
+    v[`r${r}.name`] = field(withCaptain(teamstatName(rosterList, x.p['Játékos']), numOv, x.key), src);
     for (const col of cols) {
       const n = num(x.p[col.key]);
       const text = col.key === 'M.' ? (n === null ? null : String(Math.round(n))) : fmt1(n);
@@ -689,14 +693,14 @@ export function bindRoster(store, lg, teamId, tpl, photoIds = new Set(), numOv =
     const h = p.height ? String(p.height).replace(/\s*cm/i, ' cm') : null;
     if (grid) {
       const n = parseName(p.name);
-      v[`r${i}.last`] = field(n.surname, src);
+      v[`r${i}.last`] = field(withCaptain(n.surname, numOv, p.key), src);
       v[`r${i}.first`] = { text: (isForeign(p) ? n.given.slice(0, 1) : n.given.slice(0, 2)).join(' '), source: src };
       v[`r${i}.info`] = { text: [p.position, h].filter(Boolean).join(' · '), source: src };
       const id = idOf(p.url);
       const has = !!(id && photoIds && photoIds.has(id)), own = !has && ownPhotos.has(p.key); // owner 2026-12-19: the operator's own photo fills a player who has none
       v[`r${i}.photo`] = own ? { src: `upload/rp:${p.key}`, source: 'Feltöltött fotó' } : { src: has ? `photo/${id}` : 'photo/none', source: has ? 'Hunbasket fotó' : 'Nincs fotó (helyőrző)' };
     } else {
-      v[`r${i}.name`] = field(displayName(p), src);
+      v[`r${i}.name`] = field(withCaptain(displayName(p), numOv, p.key), src);
       v[`r${i}.pos`] = field(p.position, src);
       v[`r${i}.height`] = field(h, src);
       v[`r${i}.year`] = field(p.birth_year, src);

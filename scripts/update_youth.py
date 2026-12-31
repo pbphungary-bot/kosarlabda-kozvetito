@@ -286,7 +286,7 @@ def fill_dates(games, old_games, schedule_url, fetcher):
     for value, label in opts:
         if not todo:
             break
-        found = parse_round_page(fetcher(f'{schedule_url}/fordulo/{value}'))
+        found = parse_round_page(fetcher(f"{schedule_url.rstrip('/')}/fordulo/{value}"))
         used += 1
         for gid, info in found.items():
             if gid in todo:
@@ -458,7 +458,7 @@ def collect(comp, season, old, now, fetcher=fetch):
                 except Exception as exc:  # noqa: BLE001
                     errors.append(f"{info['name']} (result matrix): {exc}")
                 try:  # older rounds have no date in the matrix: the schedule's round pages give it (owner 2026-12-31)
-                    fill_dates(parsed['games'], (old_phases.get(info['id']) or {}).get('games'), f"{BASE}/bajnoksag-musor/{season}/{info['code']}", fetcher)
+                    fill_dates(parsed['games'], (old_phases.get(info['id']) or {}).get('games'), f"{BASE}/bajnoksag-musor/{season}/{info['code']}/", fetcher)  # the league page needs the trailing slash (500 without)
                 except Exception as exc:  # noqa: BLE001 - the games stay without a date
                     errors.append(f"{info['name']} (round dates): {exc}")
             elif len(parsed['groups']) == 1 and parsed['groups'][0]['name'] is None:

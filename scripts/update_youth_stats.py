@@ -119,6 +119,22 @@ def fixed_teams(data_dir):
     return out
 
 
+# U21 MFB (owner 2026-12-31): statistics for the first 7 of NB I. A, the first 4 of B Piros and the first 3 of B Zöld by the CURRENT league tables
+# (a team that crawls into those places is picked up by the next run; the owner adds / changes the numbers here).
+U21_TOP = {'A': 7, 'P': 4, 'Z': 3}
+
+
+def u21_top_teams(doc, top=U21_TOP):
+    """Team ids of the first N places of each U21 league table in `doc` (phases keyed A / P / Z), in table order."""
+    ids = []
+    for p in doc.get('phases', []):
+        n = top.get(p.get('key'))
+        rows = [r for g in p.get('groups') or [] for r in g.get('standings') or []]
+        if n and rows:
+            ids += [str(r['team']) for r in sorted(rows, key=lambda r: r['rank'])[:n]]
+    return ids
+
+
 def league_code_of(doc, tid, default):
     """U21: a team page lives under the code of the team's own league (hunu20 = NB I. A, hun2au20 = B Piros, hun2bu20 = B Zöld), not under the final's code."""
     for p in doc.get('phases', []):
@@ -232,7 +248,8 @@ def main(argv=None):
         if old and old.get('season') != season:
             old = None
         errors = []
-        new = collect(comp, season, doc, old, fetch, fixed.get(comp['code'], []), args.all, errors)
+        wanted = u21_top_teams(doc) if comp.get('kind') == 'league' and not args.all else fixed.get(comp['code'], [])
+        new = collect(comp, season, doc, old, fetch, wanted, args.all, errors)
         for e in errors:
             print(f"{comp['code']}: team not read: {e}", file=sys.stderr)
         failed += bool(errors)

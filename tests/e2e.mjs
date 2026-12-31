@@ -271,6 +271,19 @@ try {
       assert.equal(await page.locator(`.field[data-id="r${lastRow}.num"] input.txt`).inputValue(), '', 'the row field is back to automatic');
     }
   });
+  await check('captain mark (owner 2026-12-31): a tick in the player list puts (C) after the name on both Keret graphics and it is remembered per team', async () => {
+    await page.click('.league-toggle button[data-league="women"]');
+    for (const id of ['roster-women', 'rostergrid-women']) {
+      await page.waitForSelector(`#templateList button[data-id="${id}"]`); await page.click(`#templateList button[data-id="${id}"]`);
+      await page.selectOption('#teamSel', 'dvtkhuntherm'); await page.waitForSelector('.players button.pcap');
+      const key = id === 'roster-women' ? 'r1.name' : 'r1.last';
+      assert.ok(!/\(C\)/.test(await page.evaluate(k => window.__studio.current().values[k].text, key)), 'no mark before the tick');
+      await page.locator('.players button.pcap').nth(1).click();
+      await page.waitForFunction(k => /\(C\)$/.test(window.__studio.current().values[k]?.text || ''), key, { timeout: 15000 });
+      await page.locator('.players button.pcap').nth(1).click();
+      await page.waitForFunction(k => !/\(C\)/.test(window.__studio.current().values[k]?.text || ''), key, { timeout: 15000 });
+    }
+  });
   await check('roster graphics (Keret, Keret fotókkal): a player can be ticked off the list (left the team) and back on, the other rows close up', async () => {
     await page.click('.league-toggle button[data-league="women"]');
     for (const id of ['roster-women', 'rostergrid-women']) {

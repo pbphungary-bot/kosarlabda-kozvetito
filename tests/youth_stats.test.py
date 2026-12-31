@@ -97,6 +97,16 @@ class Collect(unittest.TestCase):
         s.collect({'code': 'hunu20_ply', 'label': 'U21', 'kind': 'league'}, 'x2627', doc, None, fetcher, ['3'], False, [])
         self.assertTrue(any('/hun2au20/3' in u for u in asked), asked)
 
+    def test_u21_wanted_teams_are_the_top_places_of_the_three_tables(self):
+        # owner 2026-12-31: first 7 of NB I. A, first 4 of B Piros, first 3 of B Zöld (current tables)
+        row = lambda i: {'rank': i, 'team': str(100 + i)}
+        mk = lambda key, n: {'key': key, 'groups': [{'standings': [row(i) for i in range(n, 0, -1)]}]}
+        doc = {'phases': [mk('A', 10), {**mk('P', 8)}, mk('Z', 9), {'key': 'F', 'groups': []}]}
+        ids = s.u21_top_teams(doc)
+        self.assertEqual(len(ids), 7 + 4 + 3)
+        self.assertEqual(ids[:7], [str(100 + i) for i in range(1, 8)], 'in table order whatever the order of the rows')
+        self.assertEqual(s.u21_top_teams(doc, {'A': 2}), ['101', '102'])
+
     def test_write_only_on_change_with_heartbeat(self):
         now = datetime(2026, 12, 30, 12, tzinfo=timezone.utc)
         new = {'teams': {'1': {'a': 1}}}
