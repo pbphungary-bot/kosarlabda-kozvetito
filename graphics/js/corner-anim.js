@@ -21,6 +21,8 @@ export const CORNER_DEFAULTS = {
   fill: { mode: 'solid', c1: '#1c2bb8', c2: '#0a1157', angle: 90 }, // the box colour: solid, or a linear gradient c1 → c2 (angle in css degrees: 0 = to the top, 90 = to the right, 180 = to the bottom)
   fillA: 100, // opacity of the box colour, %
   panelBg: '#ffffff', panelBgA: 100, // the panel behind the picture / QR code / video
+  mediaA: 100, mediaKey: false, mediaKeyT: 95, // the picture / QR / video itself (owner 2026-12-31): its opacity %, and "white part transparent" (sensitivity %: from how white a pixel counts as white)
+  xqrA: 100, xqrKey: false, xqrKeyT: 95, // the same for the extra QR code
   scale: 100, // the size of the whole box in % (about its corner); w / hh / bh / pad / radius all scale, the margins do not
   hold: 0, // seconds the open box stays; 0 = automatic (a video: its whole length, otherwise 6 s)
   bg: 'transparent', // background of the video export: transparent (VP9 WebM with alpha, for OBS) | magenta | green (key colours)

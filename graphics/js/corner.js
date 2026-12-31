@@ -233,7 +233,9 @@ function bind() {
   const num = (id, get, set, lo, hi) => { const el = $(id); el.value = get(); el.oninput = () => { const v = parseFloat(el.value); if (Number.isFinite(v)) { set(lim(v, lo, hi)); changed(); } }; };
   num('scale', () => cfg.scale, v => { cfg.scale = v; }, 10, 500); num('pad', () => cfg.pad, v => { cfg.pad = v; }, 0, 60); num('radius', () => cfg.radius, v => { cfg.radius = v; }, 0, 80);
   num('mx', () => cfg.mx, v => { cfg.mx = v; }, -500, 4096); num('my', () => cfg.my, v => { cfg.my = v; }, -500, 4096);
-  num('fillA', () => cfg.fillA, v => { cfg.fillA = v; }, 0, 100); num('pBgA', () => cfg.panelBgA, v => { cfg.panelBgA = v; }, 0, 100); num('fAngle', () => cfg.fill.angle, v => { cfg.fill.angle = v; }, 0, 360);
+  num('fillA', () => cfg.fillA, v => { cfg.fillA = v; }, 0, 100); num('pBgA', () => cfg.panelBgA, v => { cfg.panelBgA = v; }, 0, 100); num('mA', () => cfg.mediaA, v => { cfg.mediaA = v; }, 0, 100); num('mKeyT', () => cfg.mediaKeyT, v => { cfg.mediaKeyT = v; }, 50, 100); num('xqrA', () => cfg.xqrA, v => { cfg.xqrA = v; }, 0, 100); num('xqrKeyT', () => cfg.xqrKeyT, v => { cfg.xqrKeyT = v; }, 50, 100);
+  for (const [id, key] of [['mKey', 'mediaKey'], ['xqrKey', 'xqrKey']]) { $(id).checked = !!cfg[key]; $(id).onchange = () => { cfg[key] = $(id).checked; changed(); }; }
+  num('fAngle', () => cfg.fill.angle, v => { cfg.fill.angle = v; }, 0, 360);
   const hold = $('hold'); hold.value = cfg.hold > 0 ? cfg.hold : ''; hold.oninput = () => { const v = parseFloat(hold.value); cfg.hold = Number.isFinite(v) && v > 0 ? lim(v, 0.5, 120) : 0; changed(); };
   // size: width / headline / total height each on their own; the optional 'arányos' tick scales the whole box (width, headline, panel) together
   let base = { w: 1, hh: 1, bh: 1, qh: 1 }; const grab = () => { base = { w: cfg.w, hh: cfg.hh, bh: cfg.bh, qh: cfg.qh }; };
