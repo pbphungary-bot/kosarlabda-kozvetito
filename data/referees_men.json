@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun",
  "season": "x2627",
- "updated_at": "2026-12-31T14:57:07.003939+00:00",
+ "updated_at": "2026-12-31T21:27:06.146068+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134743": {
    "home": "Falco-Vulcano Energia KC Szombathely",
@@ -1156,8 +1156,12 @@
    "home": "Délút-SZTE-Szedeák",
    "away": "Falco-Vulcano Energia KC Szombathely",
    "venue": "Városi Sportcsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Goda László",
+    "Györfy Rúben",
+    "Rácz Zsolt Róbert"
+   ],
+   "controller": "Balogh László György"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134955": {
    "home": "NKA Universitas Pécs",
