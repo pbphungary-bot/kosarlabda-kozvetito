@@ -85,6 +85,18 @@ class Collect(unittest.TestCase):
         self.assertEqual(len(out['teams']['66']['phases']), 3)
         self.assertTrue(any(u.endswith('/66/9642') for u in calls))
 
+    def test_u21_team_pages_live_under_the_teams_own_league(self):
+        # owner 2026-12-31: U21 MFB statistics – the team page code is the league (hunu20 / hun2au20 / hun2bu20), not the final's code hunu20_ply
+        doc = {'phases': [{'key': 'A', 'id': 'hunu20', 'teams': ['1', '2']}, {'key': 'P', 'id': 'hun2au20', 'teams': ['3']}, {'key': 'F', 'id': 'hunu20_ply', 'teams': []}]}
+        self.assertEqual(s.league_code_of(doc, '2', 'hunu20_ply'), 'hunu20')
+        self.assertEqual(s.league_code_of(doc, 3, 'hunu20_ply'), 'hun2au20')
+        self.assertEqual(s.league_code_of(doc, '9', 'hunu20_ply'), 'hunu20_ply')
+        asked = []
+        def fetcher(url):
+            asked.append(url); return fx('stats_whunu16_x2526_66.html')
+        s.collect({'code': 'hunu20_ply', 'label': 'U21', 'kind': 'league'}, 'x2627', doc, None, fetcher, ['3'], False, [])
+        self.assertTrue(any('/hun2au20/3' in u for u in asked), asked)
+
     def test_write_only_on_change_with_heartbeat(self):
         now = datetime(2026, 12, 30, 12, tzinfo=timezone.utc)
         new = {'teams': {'1': {'a': 1}}}

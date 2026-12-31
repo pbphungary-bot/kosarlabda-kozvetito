@@ -60,9 +60,15 @@
       <div class="lc-perm"><input id="link" readonly aria-label="Állandó link"><button type="button" id="copy">Másolás</button></div>
       <p class="hint" style="margin:8px 0 0">Ez a link azt mutatja, amit itt kijelölsz (adásba kerül). A fenti linkek mindegyike csak a saját grafikáját mutatja; egyszer vedd fel őket az OBS-ben, utána nem kell cserélni. <span id="copied"></span></p>
     </section>
+    <section class="lc-card" id="pngBox">
+      <div class="lc-label plain">Kép mentése (PNG) – a meccs jelenlegi / végállása</div>
+      <div class="lc-perm" style="flex-wrap:wrap;gap:6px" id="pngBtns"></div>
+      <small class="hint" id="pngMsg">Átlátszó 1920×1080 PNG, pontosan az, amit az OBS-link mutat (a központi gép beállításaival). Meccs végén ez a végső statisztika.</small>
+    </section>
   </aside>
 </main>
 
+<iframe id="pngStage" title="rajzoló" aria-hidden="true" style="position:fixed;left:-4000px;top:0;width:1920px;height:1080px;border:0;visibility:hidden"></iframe>
 <footer class="lc-foot">
   <span class="lc-stat"><span class="lc-dot" id="saveDot"></span><span id="pushInfo">Minden módosítás azonnal mentődik; az OBS-ben 1–2 mp-en belül frissül.</span></span>
   <span>Az OBS-ben egyszer vedd fel Böngésző forrásként (1920×1080); a link nem változik.</span>

@@ -245,6 +245,58 @@ def parse_matrix(html, code):
     return games
 
 
+def round_options(html):
+    """Round selector values of a schedule page (`bajnoksag-musor/...`): [('0_1', '1. forduló'), ...] (the placeholder and the month / team selectors are not rounds)."""
+    sel = BeautifulSoup(html, 'html.parser').find('select', id='byround')
+    return [(o['value'], clean(o.get_text(' '))) for o in (sel.find_all('option') if sel else []) if re.fullmatch(r'\d+_\d+', o.get('value', ''))]
+
+
+def parse_round_page(html):
+    """{game id: {date, time, round}} of one round of the schedule page `bajnoksag-musor/<season>/<code>/phase/<id>/fordulo/<n>` (owner 2026-12-31:
+    the result matrix has no dates; this page lists every game of the round with its day). A round heading is the selected option, so the caller passes it."""
+    out = {}
+    for tr in BeautifulSoup(html, 'html.parser').find_all('tr'):
+        a = tr.find('a', href=re.compile(r'/merkozes/[^/]+/[^/]+/[^/?#]+'))
+        b = tr.find('b')
+        iso = parse_date(b.get_text(' ')) if b else None
+        if not a or not iso:
+            continue
+        gid = re.search(r'/merkozes/[^/]+/[^/]+/([^/?#]+)', a['href']).group(1)
+        tm = next((clean(td.get_text(' ')) for td in tr.find_all('td') if re.fullmatch(r'\d{1,2}:\d{2}', clean(td.get_text(' ')))), None)
+        out[gid] = {'date': iso, 'time': tm}
+    return out
+
+
+def fill_dates(games, old_games, schedule_url, fetcher):
+    """Games without a date (older rounds of a group phase: the matrix has none) get it from the last run, then from the round pages of the schedule.
+    Rounds are read oldest first and only while a game is still missing; returns the number of requests used (0 = nothing to do)."""
+    prev = {g['game']: g for g in old_games or [] if g.get('game') and g.get('date')}
+    for g in games:
+        if g.get('game') and not g.get('date') and g['game'] in prev:
+            o = prev[g['game']]
+            g['date'], g['time'] = o['date'], o.get('time')
+            if o.get('round') and not g.get('round'):
+                g['round'] = o['round']
+    todo = {g['game'] for g in games if g.get('game') and not g.get('date')}
+    if not todo:
+        return 0
+    used = 1
+    opts = round_options(fetcher(schedule_url))
+    by_id = {g['game']: g for g in games if g.get('game')}
+    for value, label in opts:
+        if not todo:
+            break
+        found = parse_round_page(fetcher(f'{schedule_url}/fordulo/{value}'))
+        used += 1
+        for gid, info in found.items():
+            if gid in todo:
+                by_id[gid]['date'], by_id[gid]['time'] = info['date'], info['time']
+                by_id[gid].setdefault('round', label)
+                todo.discard(gid)
+    games.sort(key=lambda g: (g['date'] is None, g['date'] or '', g['game'] or ''))
+    return used
+
+
 def merge_games(page_games, matrix_games):
     """Matrix games (complete) enriched with date / round of the same game id from the phase page; page-only games kept."""
     by_id = {g['game']: g for g in page_games if g.get('game')}
@@ -405,6 +457,10 @@ def collect(comp, season, old, now, fetcher=fetch):
                         parsed['games'] = merge_games(parsed['games'], full)
                 except Exception as exc:  # noqa: BLE001
                     errors.append(f"{info['name']} (result matrix): {exc}")
+                try:  # older rounds have no date in the matrix: the schedule's round pages give it (owner 2026-12-31)
+                    fill_dates(parsed['games'], (old_phases.get(info['id']) or {}).get('games'), f"{BASE}/bajnoksag-musor/{season}/{info['code']}", fetcher)
+                except Exception as exc:  # noqa: BLE001 - the games stay without a date
+                    errors.append(f"{info['name']} (round dates): {exc}")
             elif len(parsed['groups']) == 1 and parsed['groups'][0]['name'] is None:
                 try:
                     full = parse_matrix(fetcher(f"{BASE}/tabella-matrix/{season}/{code}/{info['id']}"), code)
@@ -412,6 +468,10 @@ def collect(comp, season, old, now, fetcher=fetch):
                         parsed['games'] = merge_games(parsed['games'], full)
                 except Exception as exc:  # noqa: BLE001 - the page's own games stay
                     errors.append(f"{info['name']} (result matrix): {exc}")
+                try:  # older rounds have no date in the matrix: the schedule's round pages give it (owner 2026-12-31)
+                    fill_dates(parsed['games'], (old_phases.get(info['id']) or {}).get('games'), f"{BASE}/bajnoksag-musor/{season}/{code}/phase/{info['id']}", fetcher)
+                except Exception as exc:  # noqa: BLE001 - the games stay without a date
+                    errors.append(f"{info['name']} (round dates): {exc}")
             ph = build_phase(info, parsed, comp['kind'])
             for tid, name in parsed['teams'].items():
                 if name:

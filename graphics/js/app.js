@@ -735,7 +735,20 @@ function renderPickBar() {
     <div class="pick-row">
       <b>Szezon</b>
       <select id="seasonSel" class="pick-main" aria-label="Szezon">${allStarSeasons(store.youthAllstar).map((x, i) => `<option value="${x.key}" ${(s.allstarSeason ? s.allstarSeason === x.key : i === 0) ? 'selected' : ''}>${x.label}</option>`).join('') || '<option value="">Nincs adat</option>'}</select>
+    </div>
+    <div class="pick-row" id="asObsRow">
+      <b>OBS-oldal</b>
+      <input id="asObsLink" class="pick-main" readonly aria-label="Valós idejű OBS-link">
+      <button type="button" id="asObsCopy" class="btn ghost">Másolás</button>
+      <label><input type="checkbox" id="asObsStrip"> Logósor</label>
     </div>` : ''}`;
+  if ($('asObsLink')) { // the real-time OBS page (allstar.html): its link, with the partner strip as a remembered option (owner 2026-12-31)
+    const stripOn = () => { try { return localStorage.getItem('nbia.allstar.strip') === '1'; } catch { return false; } };
+    const link = masked => `${new URL('allstar.html', location.href).href.replace(/[?#].*$/, '')}?comp=${YC.comp?.code || ''}&show=${t.type}${stripOn() ? '&strip=1' : ''}&token=${masked ? '…' : encodeURIComponent(liveToken())}`;
+    $('asObsStrip').checked = stripOn(); $('asObsLink').value = link(true);
+    $('asObsStrip').onchange = e => { try { localStorage.setItem('nbia.allstar.strip', e.target.checked ? '1' : '0'); } catch { /* private mode */ } $('asObsLink').value = link(true); };
+    $('asObsCopy').onclick = async () => { try { await navigator.clipboard.writeText(link(false)); $('asObsCopy').textContent = 'Másolva'; setTimeout(() => { $('asObsCopy').textContent = 'Másolás'; }, 1500); } catch { $('asObsLink').value = link(false); $('asObsLink').select(); } };
+  }
   if ($('seasonSel')) $('seasonSel').onchange = e => { s.allstarSeason = e.target.value; update(true); };
   $('matchSel').onchange = e => {
     if (e.target.value === '__custom') { const m = currentMatch(); s.custom = { homeId: m?.homeId || Object.keys(CLUBS[lg])[0], awayId: m?.awayId || Object.keys(CLUBS[lg])[1] }; }

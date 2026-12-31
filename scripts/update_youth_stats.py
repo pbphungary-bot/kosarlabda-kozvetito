@@ -107,12 +107,24 @@ def parse_team_page(html):
 
 
 def fixed_teams(data_dir):
-    """{competition code: [team ids]} of the teams that are fixed for an A final (node scripts/youth_fixed.mjs)."""
+    """{competition code: [team ids]} of the teams that are fixed for an A final, plus (U21 MFB, owner 2026-12-31) the teams of the
+    "as if the season ended today" table, which has no fixed place yet (node scripts/youth_fixed.mjs)."""
     res = subprocess.run(['node', str(ROOT / 'scripts' / 'youth_fixed.mjs'), str(data_dir)], capture_output=True, text=True, check=True)
+    data = json.loads(res.stdout)
     out = {}
-    for f in json.loads(res.stdout)['fixed']:
+    for f in data['fixed']:
         out.setdefault(f['code'], []).append(f['team'])
+    for code, ids in (data.get('field') or {}).items():
+        out[code] = sorted(set(out.get(code, [])) | set(ids), key=int)
     return out
+
+
+def league_code_of(doc, tid, default):
+    """U21: a team page lives under the code of the team's own league (hunu20 = NB I. A, hun2au20 = B Piros, hun2bu20 = B Zöld), not under the final's code."""
+    for p in doc.get('phases', []):
+        if p.get('key') in ('A', 'P', 'Z') and str(tid) in [str(x) for x in (p.get('teams') or [])]:
+            return p.get('id') or default
+    return default
 
 
 def relevant_teams(doc, fixed=None, everyone=False):
@@ -126,7 +138,7 @@ def relevant_teams(doc, fixed=None, everyone=False):
     return sorted(ids, key=int)
 
 
-def collect_team(season, code, tid, fetcher):
+def collect_team(season, code, tid, fetcher):  # `code` = the league code of the team (the competition's, or its own league for U21)
     page = parse_team_page(fetcher(f'{BASE}/csapat/{season}/{code}/{tid}/x'))
     first = fetcher(f'{BASE}/csapat-statisztika/{season}/{code}/{tid}')
     phases = []
@@ -143,7 +155,7 @@ def collect(comp, season, doc, old, fetcher, fixed=None, everyone=False, errors=
     teams = {t: e for t, e in ((old or {}).get('teams') or {}).items() if t in want}  # a team that is no longer wanted is dropped
     for tid in want:
         try:
-            entry = collect_team(season, comp['code'], tid, fetcher)
+            entry = collect_team(season, league_code_of(doc, tid, comp['code']) if comp.get('kind') == 'league' else comp['code'], tid, fetcher)
         except Exception as exc:  # noqa: BLE001 - keep the old entry
             if errors is not None:
                 errors.append(f'{tid}: {exc}')
@@ -211,8 +223,6 @@ def main(argv=None):
     for comp in cfg['competitions']:
         if args.only and comp['code'] != args.only:
             continue
-        if comp.get('kind') == 'league':
-            continue  # U21 MFB: league pages (no team statistics pages of this kind read yet)
         src = out / f"youth_{comp['code']}.json"
         if not src.exists():
             src = DATA / f"youth_{comp['code']}.json"
