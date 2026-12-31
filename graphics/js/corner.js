@@ -166,10 +166,10 @@ async function readImage(file, max, png) {
   return c.toDataURL(png ? 'image/png' : 'image/jpeg', 0.9);
 }
 /** A QR code for a typed link, drawn in the browser (nothing is sent anywhere): black modules on white, a small quiet zone, a big PNG scaled down crisply. */
-export function qrDataUrl(text) {
+export function qrDataUrl(text, quiet = 2) {
   const q = qrcode(0, 'M'); let data = String(text).trim(); try { data = encodeURI(decodeURI(data)); } catch (e) { /* keep as typed */ }
   q.addData(data); q.make();
-  const n = q.getModuleCount(), quiet = 2, mods = n + 2 * quiet, px = Math.max(4, Math.ceil(800 / mods)), c = document.createElement('canvas'); c.width = c.height = mods * px;
+  const n = q.getModuleCount(), mods = n + 2 * quiet, px = Math.max(4, Math.ceil(800 / mods)), c = document.createElement('canvas'); c.width = c.height = mods * px;
   const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#000';
   for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect((k + quiet) * px, (r + quiet) * px, px, px);
   return c.toDataURL('image/png');
@@ -177,7 +177,7 @@ export function qrDataUrl(text) {
 /** Makes a QR code from the link in the field `urlId` and hands the picture to `put` (the main QR panel or the extra one). */
 function makeQrFrom(urlId, put) {
   const url = $(urlId).value.trim(); if (!url) { $('warn').textContent = 'Írd be a linket, amiből a QR-kód készül.'; return; }
-  try { put(qrDataUrl(url), url); $('warn').textContent = ''; showKind(); changed(); }
+  try { put(qrDataUrl(url, cfg.qrQuiet ?? 2), url); $('warn').textContent = ''; showKind(); changed(); }
   catch (e) { $('warn').textContent = 'Ebből a linkből nem lehet QR-kódot készíteni (túl hosszú?).'; }
 }
 const makeQr = () => makeQrFrom('qrUrl', (img, url) => { cfg.content.qrImage = img; cfg.content.url = url; cfg.content.kind = 'qr'; });
@@ -234,6 +234,8 @@ function bind() {
   num('scale', () => cfg.scale, v => { cfg.scale = v; }, 10, 500); num('pad', () => cfg.pad, v => { cfg.pad = v; }, 0, 60); num('radius', () => cfg.radius, v => { cfg.radius = v; }, 0, 80);
   num('mx', () => cfg.mx, v => { cfg.mx = v; }, -500, 4096); num('my', () => cfg.my, v => { cfg.my = v; }, -500, 4096);
   num('fillA', () => cfg.fillA, v => { cfg.fillA = v; }, 0, 100); num('pBgA', () => cfg.panelBgA, v => { cfg.panelBgA = v; }, 0, 100); num('mA', () => cfg.mediaA, v => { cfg.mediaA = v; }, 0, 100); num('mKeyT', () => cfg.mediaKeyT, v => { cfg.mediaKeyT = v; }, 50, 100); num('xqrA', () => cfg.xqrA, v => { cfg.xqrA = v; }, 0, 100); num('xqrKeyT', () => cfg.xqrKeyT, v => { cfg.xqrKeyT = v; }, 50, 100);
+  // white border of the QR code (owner 2026-12-31): 0 = the code runs to the edge of its panel; the typed links are redrawn, an uploaded QR picture stays as it is
+  num('qrQuiet', () => cfg.qrQuiet ?? 2, v => { cfg.qrQuiet = Math.round(v); const c = cfg.content; if (c.url) c.qrImage = qrDataUrl(c.url, cfg.qrQuiet); if (c.xurl) c.xqrImage = qrDataUrl(c.xurl, cfg.qrQuiet); }, 0, 4);
   for (const [id, key] of [['mKey', 'mediaKey'], ['xqrKey', 'xqrKey']]) { $(id).checked = !!cfg[key]; $(id).onchange = () => { cfg[key] = $(id).checked; changed(); }; }
   num('fAngle', () => cfg.fill.angle, v => { cfg.fill.angle = v; }, 0, 360);
   const hold = $('hold'); hold.value = cfg.hold > 0 ? cfg.hold : ''; hold.oninput = () => { const v = parseFloat(hold.value); cfg.hold = Number.isFinite(v) && v > 0 ? lim(v, 0.5, 120) : 0; changed(); };

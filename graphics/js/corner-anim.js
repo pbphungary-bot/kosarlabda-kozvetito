@@ -22,6 +22,7 @@ export const CORNER_DEFAULTS = {
   fillA: 100, // opacity of the box colour, %
   panelBg: '#ffffff', panelBgA: 100, // the panel behind the picture / QR code / video
   mediaA: 100, mediaKey: false, mediaKeyT: 95, // the picture / QR / video itself (owner 2026-12-31): its opacity %, and "white part transparent" (sensitivity %: from how white a pixel counts as white)
+  qrQuiet: 2, // white border around a QR code made from a link, in QR modules (0 = none: the code runs to the edge of its panel, owner 2026-12-31)
   xqrA: 100, xqrKey: false, xqrKeyT: 95, // the same for the extra QR code
   scale: 100, // the size of the whole box in % (about its corner); w / hh / bh / pad / radius all scale, the margins do not
   hold: 0, // seconds the open box stays; 0 = automatic (a video: its whole length, otherwise 6 s)

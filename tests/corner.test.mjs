@@ -139,3 +139,5 @@ test('white to transparent: white goes, colours stay, soft edge, sensitivity mov
   assert.equal(run([px(230, 230, 230)], 85)[0], 0, 'lower sensitivity makes more of the light grey disappear');
   assert.equal(run([px(255, 255, 255, 100)], 95)[0], 0, 'already-transparent stays transparent');
 });
+
+test('QR border default: 2 modules (unchanged look), 0 allowed', () => { assert.equal(CORNER_DEFAULTS.qrQuiet, 2); });

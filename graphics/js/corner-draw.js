@@ -60,7 +60,7 @@ function qrCaption(c, P) {
 /** The panel with the picture / video (or, when the panel itself is a QR code, the QR code): its background and the content. */
 function mediaPanel(c, P) {
   ctx.fillStyle = rgba(c.panelBg, c.panelBgA); ctx.fillRect(P.x, P.y, P.w, P.h);
-  const k = c.content.kind, inset = k === 'qr' || c.content.fit !== 'cover' ? 8 : 0, a = [P.x + inset, P.y + inset, P.w - 2 * inset, P.h - 2 * inset];
+  const k = c.content.kind, inset = k === 'qr' ? (c.qrQuiet === 0 ? 0 : 8) : c.content.fit !== 'cover' ? 8 : 0, a = [P.x + inset, P.y + inset, P.w - 2 * inset, P.h - 2 * inset];
   ctx.save(); ctx.beginPath(); ctx.rect(P.x, P.y, P.w, P.h); ctx.clip();
   if (k === 'qr') { const ch = qrCaption(c, P); a[3] -= ch; }
   const im = k === 'video' ? env.videoImage(stateAt(t0, c).li) : env.pic(k === 'qr' ? c.content.qrImage : c.content.image);
@@ -72,7 +72,7 @@ function mediaPanel(c, P) {
 function extraQrPanel(c, P) {
   ctx.fillStyle = rgba(c.panelBg, c.panelBgA); ctx.fillRect(P.x, P.y, P.w, P.h);
   const im = env.pic(c.content.xqrImage), ch = qrCaption(c, P);
-  if (im) { const [nw, nh] = dim(im), r = fitRect(nw, nh, P.x + 8, P.y + 8, P.w - 16, P.h - 16 - ch, 'contain'); layer(P, c.xqrA, c.xqrKey, c.xqrKeyT, (g, dx, dy) => g.drawImage(im, r[0] + dx, r[1] + dy, r[2], r[3])); } else placeholderQr(P);
+  if (im) { const [nw, nh] = dim(im), r = fitRect(nw, nh, P.x + (c.qrQuiet === 0 ? 0 : 8), P.y + (c.qrQuiet === 0 ? 0 : 8), P.w - (c.qrQuiet === 0 ? 0 : 16), P.h - (c.qrQuiet === 0 ? 0 : 16) - ch, 'contain'); layer(P, c.xqrA, c.xqrKey, c.xqrKeyT, (g, dx, dy) => g.drawImage(im, r[0] + dx, r[1] + dy, r[2], r[3])); } else placeholderQr(P);
 }
 function placeholderQr(P) { ctx.fillStyle = '#b8b8b8'; ctx.font = `${Math.min(P.w, P.h) * 0.3}px "${FONT_FAMILIES.regular}"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('QR', P.x + P.w / 2, P.y + P.h / 2); }
 function panels(c, L) { mediaPanel(c, L.panel); if (L.qrPanel) extraQrPanel(c, L.qrPanel); }
