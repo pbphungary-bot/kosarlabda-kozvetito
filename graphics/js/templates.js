@@ -581,7 +581,7 @@ function seasonTpl(id, league, layout = { n: 4, rows: 10, rowH: 60 }) {
 // A season without a read final (Covid, other format) has one note line instead. The panel grows with the number of seasons.
 export const MEDAL_MAX = 10;
 function medalTpl(id, league, rows = 10) {
-  const X = 60, Y = 40, PW = 1800, pad = 30, head = 130, colHead = 56, n = Math.max(1, Math.min(MEDAL_MAX, rows));
+  const X = 60, Y = 40, PW = 1560, pad = 30, head = 130, colHead = 56, n = Math.max(1, Math.min(MEDAL_MAX, rows)); // 1560 wide (owner 2026-12-30: the team names keep their size, the panel does not need 1800)
   const rowH = Math.max(52, Math.min(82, Math.floor((890 - pad * 2 - head - colHead) / n))), PH = pad + head + colHead + n * rowH + pad;
   const op = 0.9882, seasonW = 190, cellW = (PW - 2 * pad - seasonW) / 3, lh = rowH - 14;
   const txt = (size, extra) => ({ type: 'text', size, tracking: 20, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
@@ -632,6 +632,7 @@ function teamHistTpl(id, league) {
       txt(46, { id: `c${c}.season`, label: `${c + 1}. szezon – neve`, group: g, x: cx, y: top + 46, align: 'center', maxWidth: colW - 14, color: '#f4c542' }),
       txt(190, { id: `c${c}.pos`, label: `${c + 1}. szezon – helyezés`, group: g, x: cx, y: top + colHead + 200, align: 'center', maxWidth: colW - 14, minScale: 0.4 }),
       txt(34, { id: `c${c}.note`, label: `${c + 1}. szezon – megjegyzés`, group: g, x: cx, y: top + colHead + 262, align: 'center', maxWidth: colW - 10, color: '#c9c9c9', caps: true, minScale: 0.5 }),
+      txt(28, { id: `c${c}.extra`, label: `${c + 1}. szezon – másik csapat (A / B)`, group: g, x: cx, y: top + colHead + 300, align: 'center', maxWidth: colW - 10, color: '#f4c542', caps: true, minScale: 0.5 }),
     );
   }
   const t = base(id, league, 'teamhistory', 'Helyezések – 10 év', 'Helyezések – 10 év', { elements: els, background: null, reference: null, thumb: `templates/form-${league}/thumb.jpg`, youth: true });

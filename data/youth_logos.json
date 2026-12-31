@@ -11,7 +11,7 @@
   },
   "darazsak": {
    "file": "graphics/logos/youth/clubs/darazsak.png",
-   "match": "^Darazsak"
+   "match": "^(Soproni )?Darazsak"
   },
   "dvtk": {
    "file": "graphics/logos/women/dvtkhuntherm.png",
