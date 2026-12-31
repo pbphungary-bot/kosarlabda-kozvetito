@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meccs utáni csomag</title>
+<link rel="stylesheet" href="css/studio.css">
+<style>
+  body { max-width: 1100px; margin: 0 auto; padding: 18px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .hint { font-size: 12px; line-height: 1.4; color: var(--muted, #8a93a0); }
+  .box { background: var(--panel, #1b2129); border-radius: 8px; padding: 12px 14px; margin: 0 0 12px; }
+  .box h2 { font-size: 15px; margin: 0 0 8px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  .row label { display: inline-flex; gap: 6px; align-items: center; }
+  #gameList { max-height: 46vh; overflow: auto; border: 1px solid #2c3441; border-radius: 6px; }
+  .gm { display: grid; grid-template-columns: auto 90px 70px 1fr auto; gap: 10px; align-items: center; padding: 5px 10px; border-top: 1px solid #232a35; font-size: 13px; }
+  .gm:first-child { border-top: 0; }
+  .gm .res { font-variant-numeric: tabular-nums; opacity: .85; }
+  #status { min-height: 1.3em; font-size: 13px; } #log { font-size: 12px; line-height: 1.5; margin: 6px 0 0; padding-left: 18px; } #log .bad { color: #e58a7b; }
+  .stage { position: fixed; left: -4000px; top: 0; width: 1920px; height: 1080px; border: 0; visibility: hidden; }
+  button.primary { font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Meccs utáni csomag</h1>
+<p class="hint">Jelöld ki a lejátszott meccseket és a grafikákat: mindegyikből letölthető a <b>meccs végi állapot</b> átlátszó 1920×1080 PNG-ként, egyetlen ZIP-ben – pontosan az, amit az élő adásban használunk (a központi gép beállításaival: kinézet, elrejtett sorok). A meccsenként 3 kép elkészítése kb. fél-egy perc.</p>
+
+<section class="box">
+  <h2>1. Mérkőzések</h2>
+  <div class="row">
+    <label><input type="radio" name="lg" value="men" checked> Férfi NB I/A</label>
+    <label><input type="radio" name="lg" value="women"> Női NB I/A</label>
+    <label>Forduló <select id="round"><option value="">minden</option></select></label>
+    <label>Csapat <input type="text" id="teamQ" placeholder="szűrés névre" autocomplete="off" style="width:160px"></label>
+    <button type="button" id="selVisible">Látszók kijelölése</button><button type="button" id="selNone">Egyik sem</button>
+    <span id="selCount" class="hint"></span>
+  </div>
+  <div id="gameList" role="list"></div>
+  <div class="row"><label>Hozzáférési kulcs <input type="password" id="token" placeholder="csak ha kéri" autocomplete="off" style="width:200px"></label>
+    <small class="hint">Ugyanaz, mint az élő grafikáknál: ha ott már megadtad ebben a böngészőben, itt kitöltve jön; egyébként add meg itt vagy a linkben (?token=…).</small></div>
+</section>
+
+<section class="box">
+  <h2>2. Grafikák és letöltés</h2>
+  <div class="row" id="gfx"></div>
+  <div class="row"><button type="button" id="make" class="primary">Csomag készítése (ZIP)</button><span id="status"></span></div>
+  <ul id="log"></ul>
+</section>
+<iframe id="stage" class="stage" title="rajzoló" aria-hidden="true"></iframe>
+<script type="module" src="js/postgame-page.js"></script>
+</body>
+</html>
