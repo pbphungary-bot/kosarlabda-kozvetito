@@ -100,6 +100,11 @@
       <div class="row" id="grad2"><label>2. szín <span class="hex"><input type="color" id="f2"><input type="text" id="f2T" class="hexT" maxlength="7" placeholder="#rrggbb"></span></label><label>irány ° <input type="number" id="fAngle" min="0" max="360" step="15" title="0 = felfelé, 90 = jobbra, 180 = lefelé"></label></div>
       <div class="row"><label>átlátszatlanság % <input type="number" id="fillA" min="0" max="100" step="10"></label></div>
       <div class="row"><label>Panel hátterének színe <span class="hex"><input type="color" id="pBg"><input type="text" id="pBgT" class="hexT" maxlength="7" placeholder="#rrggbb"></span></label><label>átlátszatlanság % <input type="number" id="pBgA" min="0" max="100" step="10"></label></div>
+      <div class="row"><label>Kép / QR / videó átlátszatlansága % <input type="number" id="mA" min="0" max="100" step="10"></label></div>
+      <div class="row"><label><input type="checkbox" id="mKey"> a fehér rész átlátszó</label><label>érzékenység % <input type="number" id="mKeyT" min="50" max="100" step="1" title="Mennyire fehér pixelt tekintsen fehérnek: kisebb szám = több tűnik el"></label></div>
+      <div class="row"><label>QR-kód fehér széle (modul) <input type="number" id="qrQuiet" min="0" max="4" step="1" title="0 = a kód a panel széléig ér, nincs fehér keret; a linkből készült QR-kódokra vonatkozik"></label></div>
+      <div class="row"><label>Extra QR átlátszatlansága % <input type="number" id="xqrA" min="0" max="100" step="10"></label></div>
+      <div class="row"><label><input type="checkbox" id="xqrKey"> az extra QR fehér része átlátszó</label><label>érzékenység % <input type="number" id="xqrKeyT" min="50" max="100" step="1"></label></div>
       <small class="hint">A hex kód 3 vagy 6 jegyű lehet (pl. #1c2bb8 vagy #fff). Hibás kód esetén a mező pirosan keretezett, és az előző szín marad.</small>
     </details>
     <details class="box" data-key="size" open>

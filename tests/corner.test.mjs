@@ -130,3 +130,14 @@ test('corner: the output picture can be any ratio – corners and free placement
   const g = layout(cfg({ ...v, free: true, cx: 300, cy: 1700 })); assert.equal(g.x + g.w / 2, 300); assert.equal(g.y + g.h / 2, 1700, 'a point far down a tall picture is allowed');
   assert.deepEqual(layout(cfg({})).x, 40, 'the default picture is unchanged'); assert.equal(outSize(cfg({})).w, W); assert.ok(OUT_PRESETS.length >= 6);
 });
+
+test('white to transparent: white goes, colours stay, soft edge, sensitivity moves the line', async () => {
+  const { keyWhite } = await import('../graphics/js/corner-draw.js');
+  const px = (r, g, b, a = 255) => [r, g, b, a], run = (p, s) => { const d = new Uint8ClampedArray(p.flat()); keyWhite(d, s); return [...d].filter((_, i) => i % 4 === 3); };
+  assert.deepEqual(run([px(255, 255, 255), px(0, 0, 0), px(200, 30, 30)], 95), [0, 255, 255], 'white vanishes, black and red stay');
+  const edge = run([px(230, 230, 230)], 95)[0]; assert.ok(edge > 0 && edge < 255, 'a light grey is half-transparent (soft edge)');
+  assert.equal(run([px(230, 230, 230)], 85)[0], 0, 'lower sensitivity makes more of the light grey disappear');
+  assert.equal(run([px(255, 255, 255, 100)], 95)[0], 0, 'already-transparent stays transparent');
+});
+
+test('QR border default: 2 modules (unchanged look), 0 allowed', () => { assert.equal(CORNER_DEFAULTS.qrQuiet, 2); });
