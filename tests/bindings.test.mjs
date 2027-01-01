@@ -650,3 +650,16 @@ test('key players (owner 2026-12-16): a side can compare games X–Y counted in 
   const hp = pickPlayer(store, 'men', hid), pg = store.playerPage('men', playerIdFor(store, 'men', hid, hp.name));
   assert.equal(v['home.ppg'].text, Number(rangeGamesMap(pg, 1, 2)['P.']).toFixed(1));
 });
+
+test('captain mark (owner 2026-12-31): a ticked player gets (C) after the name in Keret, Keret fotókkal and the player table; others stay as they are', async () => {
+  const store = await loadStore();
+  const players = rosterPlayers(store, 'women', 'dvtkhuntherm'), cap = players[1];
+  const numOv = { [`cap|${cap.key}`]: '1' };
+  const t = rosterBuild(tById('roster-women'), players.length), g = rosterBuild(tById('rostergrid-women'), players.length);
+  const v = bindRoster(store, 'women', 'dvtkhuntherm', t, new Set(), numOv).values, vg = bindRoster(store, 'women', 'dvtkhuntherm', g, new Set(), numOv).values;
+  assert.match(v['r1.name'].text, / \(C\)$/); assert.ok(!/\(C\)/.test(v['r0.name'].text));
+  assert.match(vg['r1.last'].text, / \(C\)$/); assert.ok(!/\(C\)/.test(vg['r0.last'].text));
+  assert.ok(!/\(C\)/.test(bindRoster(store, 'women', 'dvtkhuntherm', t).values['r1.name'].text), 'no tick, no mark');
+  const { isCaptain, withCaptain } = await import('../graphics/js/binders.js');
+  assert.equal(withCaptain('X', { 'cap|k': '1' }, 'k'), 'X (C)'); assert.equal(isCaptain({}, 'k'), false);
+});

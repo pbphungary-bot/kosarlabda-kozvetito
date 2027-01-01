@@ -1038,6 +1038,13 @@ $('tbList').onchange = e => { const id = e.target.dataset.id; if (!id) return; s
         if (v === '') delete m[inp.dataset.key]; else m[inp.dataset.key] = v;
         update(true);
       });
+      box.querySelectorAll('.players button.pcap').forEach(b => b.onclick = e => { // captain mark: a toggle per player, kept per team next to the own numbers
+        e.preventDefault();
+        const m = ((s.numOv ||= {})[s.teamId] ||= {}), k = `cap|${b.dataset.key}`, on = b.getAttribute('aria-pressed') !== 'true';
+        if (on) m[k] = '1'; else delete m[k];
+        b.setAttribute('aria-pressed', String(on));
+        update(true);
+      });
       box.querySelectorAll('.rpUp').forEach(inp => inp.onchange = e => { const f = e.target.files[0]; if (!f) return; const img = new Image(), key = 'upload/rp:' + inp.dataset.key; img.onload = () => { images[key] = img; renderSelection(); update(true); }; img.onerror = () => toast('A képet nem sikerült beolvasni.'); img.src = URL.createObjectURL(f); });
       box.querySelectorAll('.rpClear').forEach(btn => btn.onclick = () => { delete images['upload/rp:' + btn.dataset.key]; renderSelection(); update(true); });
       box.querySelectorAll('.players input[type=checkbox]').forEach(cb => cb.onchange = () => {
@@ -1405,11 +1412,11 @@ async function update(full) {
     let playersHtml = '';
     if (t.type === 'teamstats' && info.players?.length) {
       const shownKeys = new Set(info.shown.map(x => x.key));
-      playersHtml = `<label>Megjelenő játékosok (max. ${TEAMSTATS_MAX}; 12 fölött a sorok összébb húzódnak)</label><div class="players">${info.players.map(x => `<label><input type="checkbox" value="${esc(x.key)}" ${shownKeys.has(x.key) ? 'checked' : ''}> <input type="text" class="pnum" data-key="${esc(x.key)}" value="${esc(x.numText ?? '')}" placeholder="?" inputmode="numeric" maxlength="3" title="Mezszám – ha beírod, a sor a mezszám szerinti helyre kerül" aria-label="Mezszám"> ${esc(x.p['Játékos'])} <small>(${esc(x.p['M.'])} m., ${esc(x.p['Idő'])} perc)</small></label>`).join('')}</div>`;
+      playersHtml = `<label>Megjelenő játékosok (max. ${TEAMSTATS_MAX}; 12 fölött a sorok összébb húzódnak)</label><div class="players">${info.players.map(x => `<label><input type="checkbox" value="${esc(x.key)}" ${shownKeys.has(x.key) ? 'checked' : ''}> <input type="text" class="pnum" data-key="${esc(x.key)}" value="${esc(x.numText ?? '')}" placeholder="?" inputmode="numeric" maxlength="3" title="Mezszám – ha beírod, a sor a mezszám szerinti helyre kerül" aria-label="Mezszám"> <button type="button" class="pcap" data-key="${esc(x.key)}" aria-pressed="${sel().numOv?.[sel().teamId]?.['cap|' + x.key] ? 'true' : 'false'}" title="Csapatkapitány – (C) jelölés a neve mellett" aria-label="Csapatkapitány">C</button> ${esc(x.p['Játékos'])} <small>(${esc(x.p['M.'])} m., ${esc(x.p['Idő'])} perc)</small></label>`).join('')}</div>`;
     }
     if ((t.type === 'roster' || t.type === 'rostergrid') && info.rosterAll?.length) {
       const off = new Set(info.rosterHide || []);
-      playersHtml = `<label>Megjelenő játékosok (a kipipálatlan nem kerül a grafikára – pl. aki elhagyta a csapatot, de még rajta van a Hunbasketen)</label><div class="players">${info.rosterAll.map(x => `<label><input type="checkbox" value="${esc(x.key)}" ${off.has(x.key) ? '' : 'checked'}> <input type="text" class="pnum" data-key="${esc(x.key)}" value="${esc(x.number ?? '')}" placeholder="?" inputmode="numeric" maxlength="3" title="Mezszám – ha beírod, a sor a mezszám szerinti helyre kerül" aria-label="Mezszám"> ${esc(x.name)} <small>(${esc(x.position || '')})</small></label>`).join('')}</div>`;
+      playersHtml = `<label>Megjelenő játékosok (a kipipálatlan nem kerül a grafikára – pl. aki elhagyta a csapatot, de még rajta van a Hunbasketen)</label><div class="players">${info.rosterAll.map(x => `<label><input type="checkbox" value="${esc(x.key)}" ${off.has(x.key) ? '' : 'checked'}> <input type="text" class="pnum" data-key="${esc(x.key)}" value="${esc(x.number ?? '')}" placeholder="?" inputmode="numeric" maxlength="3" title="Mezszám – ha beírod, a sor a mezszám szerinti helyre kerül" aria-label="Mezszám"> <button type="button" class="pcap" data-key="${esc(x.key)}" aria-pressed="${sel().numOv?.[sel().teamId]?.['cap|' + x.key] ? 'true' : 'false'}" title="Csapatkapitány – (C) jelölés a neve mellett" aria-label="Csapatkapitány">C</button> ${esc(x.name)} <small>(${esc(x.position || '')})</small></label>`).join('')}</div>`;
       const nop = (info.rosterNoPhoto || []).map(k => info.rosterAll.find(x => x.key === k)).filter(Boolean);
       if (t.type === 'rostergrid' && nop.length) playersHtml += `<label>Saját fotó azoknak, akiknek nincs a Hunbasketen (átlátszó PNG a legjobb; a kép csak ebben a böngészőben marad meg)</label><div class="players rpUps">${nop.map(x => `<span class="import-row">${esc(x.name)} <input type="file" class="rpUp" data-key="${esc(x.key)}" accept="image/png,image/webp,image/jpeg"> <button type="button" class="rpClear ghost" data-key="${esc(x.key)}" ${images['upload/rp:' + x.key] ? '' : 'disabled'}>Törlés</button></span>`).join('')}</div>`;
     }

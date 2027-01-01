@@ -61,6 +61,8 @@ body.women .template-list button.on { outline-color: var(--accent-w); }
 .selection label.chk input { width: auto; flex: none; }
 .selection .players label { flex-direction: row; display: flex; gap: 6px; align-items: center; color: var(--text); }
 .selection .players input.pnum { width: 44px; padding: 2px 4px; text-align: center; }
+.selection .players button.pcap { width: 24px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--muted, #888); font: inherit; font-size: 11px; cursor: pointer; }
+.selection .players button.pcap[aria-pressed=true] { background: var(--accent, #f4c542); color: #000; border-color: transparent; font-weight: 700; }
 
 .field-tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
 .fields { display: grid; gap: 4px; }
