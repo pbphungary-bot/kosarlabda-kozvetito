@@ -3432,6 +3432,10 @@ try {
       const v = await kp.evaluate(() => { const x = window.__studio.current().values; return { q: [0, 1, 2, 3, 4, 5, 6, 7].map(i => x[`q${i}.name`].text), s0: x['s0.name'].text, w: x['w.name'].text }; });
       assert.ok(v.q.every(Boolean), `${lg}: eight quarter-final cards ${v.q}`); assert.equal(v.s0, ''); assert.equal(v.w, '');
     }
+    // Enter in a team name field = a second line (owner 2026-12-31): the field is a textarea and the typed line break reaches the graphic
+    const ta = kp.locator('.field[data-id="q1.name"] textarea.txt'); await ta.waitFor();
+    await ta.fill('NHSZ-SZOLNOKI\nOLAJBÁNYÁSZ'); await ta.dispatchEvent('change');
+    await kp.waitForFunction(() => /\n/.test(window.__studio.current().values['q1.name']?.text || ''), null, { timeout: 15000 });
     await kctx.close();
   });
 

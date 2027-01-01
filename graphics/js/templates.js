@@ -863,7 +863,7 @@ function cupBracketTpl(id, league) {
       { id: `${sid}.card`, type: 'framed', label: `${g} – kártya`, group: g, box: [x0 + cardW / 2, cy, cardW, card], fill: 'rgba(0,0,0,0.55)', sw: 0, r: 16, opacity: op, fixedFrame: true, lockAspect: false },
       txt(30, { id: `${sid}.seed`, label: `${g} – helyezés`, group: g, x: ix(8 + seedW / 2), y: cy + 0.3715 * 30, align: 'center', color: '#ffc929', maxWidth: seedW, minScale: 0.6 }),
       { id: `${sid}.logo`, type: 'image', label: `${g} – logó`, group: g, box: [ix(8 + seedW + 6 + logoW / 2), cy, logoW, logoW], fit: 'contain', opacity: op, logoOutline: true },
-      txt(32, { id: `${sid}.name`, label: `${g} – név`, group: g, x: ix(8 + seedW + 6 + logoW + 10), y: cy + 0.3715 * 32, align: east ? 'right' : 'left', maxWidth: cardW - (8 + seedW + 6 + logoW + 10) - ptsW - 12, minScale: 0.5 }),
+      txt(32, { id: `${sid}.name`, label: `${g} – név`, group: g, x: ix(8 + seedW + 6 + logoW + 10), y: cy + 0.3715 * 32, align: east ? 'right' : 'left', maxWidth: cardW - (8 + seedW + 6 + logoW + 10) - ptsW - 12, minScale: 0.5, wrap: { maxLines: 2, anchor: 'middle' }, lineHeight: 34 }), // Enter in the field = a second line (owner 2026-12-31); a long name also splits by itself at a space, centred on the card
       txt(40, { id: `${sid}.pts`, label: `${g} – pontok`, group: g, x: ix(cardW - 12 - ptsW / 2), y: cy + 0.3715 * 40, align: 'center', maxWidth: ptsW, minScale: 0.6 }),
     );
   }
