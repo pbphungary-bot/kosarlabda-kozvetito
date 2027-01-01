@@ -162,3 +162,34 @@ test('halftime records (owner 2026-12-26): the men\'s draw seeds agree with the 
   }
   assert.deepEqual(halfRecord(store, 'men', 'atomermomuse', 13), { w: 12, l: 1 }); assert.equal(halfRecord(store, 'men', 'atomermomuse', 0), null);
 });
+
+// ─── Magyar Kupa – ágrajz (owner 2026-12-31) ───
+import { cupBracketSlots, bindCupBracket } from '../graphics/js/binders.js';
+import { cbSlots, CB } from '../graphics/js/templates.js';
+test('cup bracket: the quarter-final cards follow the file order; a team steps on only from an entered score', async () => {
+  const store = await loadStore(new Date('2026-12-18T10:00:00Z'), false, true);
+  const k = store.league('women').kupa, s0 = cupBracketSlots(k);
+  assert.deepEqual(['q0', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7'].map(i => s0[i].team.id), ['sopronbasket', 'eltebeacujbuda', 'csatattk', 'nkauniversitaspecs', 'sercounigyor', 'davidkornelka', 'dvtkhuntherm', 'tarrkscszekszard']);
+  assert.ok(['s0', 's1', 's2', 's3', 'f0', 'f1', 'w'].every(i => s0[i].team === null), 'nothing is guessed without a result');
+  // results: home wins everywhere, then the semi-finals and the final
+  const k2 = JSON.parse(JSON.stringify(k)), qf = k2.rounds.find(r => r.key === 'qf').ties;
+  qf.forEach((t, i) => { t.score = { home: 80 + i, away: 70 }; });
+  const f4 = k2.rounds.find(r => r.key === 'f4'); f4.ties = [{ homeId: 'sopronbasket', awayId: 'csatattk', score: { home: 60, away: 75 } }, { homeId: 'sercounigyor', awayId: 'dvtkhuntherm', score: { home: 90, away: 88 } }];
+  k2.rounds.push({ key: 'final', name: 'Döntő', ties: [{ homeId: 'csatattk', awayId: 'sercounigyor', score: { home: 71, away: 66 } }] });
+  const s = cupBracketSlots(k2);
+  assert.deepEqual(['s0', 's1', 's2', 's3'].map(i => s[i].team.id), ['sopronbasket', 'csatattk', 'sercounigyor', 'dvtkhuntherm']);
+  assert.deepEqual(['s0', 's1', 's2', 's3'].map(i => s[i].pts), [60, 75, 90, 88]);
+  assert.deepEqual([s.f0.team.id, s.f1.team.id, s.f0.pts, s.f1.pts, s.w.team.id], ['csatattk', 'sercounigyor', 71, 66, 'csatattk']);
+  assert.equal(s.q1.pts, 70); assert.equal(s.q0.pts, 80);
+});
+test('cup bracket graphic: cards fit the panel, both leagues, values fill the cards', async () => {
+  const store = await loadStore(new Date('2026-12-18T10:00:00Z'), false, true);
+  for (const lg of ['men', 'women']) {
+    const t = templateById(`cupbracket-${lg}`), r = bindCupBracket(store, lg);
+    assert.equal(t.type, 'cupbracket'); assert.equal(r.n, 4);
+    const sl = cbSlots(); assert.equal(Object.keys(sl).length, 8 + 4 + 3);
+    for (const s of Object.values(sl)) assert.ok(s.cy - CB.card / 2 >= CB.y && s.cy + CB.card / 2 <= CB.y + CB.h, 'inside the panel');
+    assert.ok(r.values['q0.name'].text && r.values['q0.logo'].src, lg); assert.equal(r.values['s0.name'].text, '');
+    assert.equal(t.elements.find(e => e.id === 'panel').stroke, lg === 'men' ? '#00a651' : '#5f4991');
+  }
+});

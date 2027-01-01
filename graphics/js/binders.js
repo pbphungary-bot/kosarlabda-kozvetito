@@ -968,6 +968,44 @@ export function bindCupDraw(store, lg, roundKey = '') {
   return { values: v, round, ties };
 }
 
+
+// ───────────────────────── Magyar Kupa – ágrajz (owner 2026-12-31) ─────────────────────────
+/** The bracket of the hand-kept cup file: quarter-final ties in bracket order (ties 1+2 and 3+4 meet), the semi-finals = round `f4` (its two ties, in the same order) and the final = round `final` (one tie).
+ *  A team steps on only from an ENTERED score (never guessed). Returns every card: { q0..q7, s0..s3, f0, f1, w } → { team: {id, name, seed} | null, pts: number | null }. */
+export function cupBracketSlots(kupa) {
+  const rounds = kupa?.rounds || [], qf = rounds.find(r => r.key === 'qf')?.ties || [], sf = rounds.find(r => r.key === 'f4')?.ties || [], fin = (rounds.find(r => r.key === 'final')?.ties || [])[0] || null;
+  const side = (t, home) => (t ? { id: home ? t.homeId : t.awayId, name: home ? t.home : t.away, seed: home ? t.homeSeed : t.awaySeed } : null);
+  const won = t => (t?.score && t.score.home !== t.score.away ? side(t, t.score.home > t.score.away) : null);
+  const pts = (t, home) => (t?.score ? (home ? t.score.home : t.score.away) : null);
+  const tieOf = (list, team) => (team ? list.find(t => t && (t.homeId === team.id || t.awayId === team.id)) : null);
+  const ptsOf = (list, team) => { const t = tieOf(list, team); return t ? pts(t, t.homeId === team.id) : null; };
+  const out = {};
+  for (let k = 0; k < 8; k++) { const t = qf[k >> 1]; out[`q${k}`] = { team: side(t, k % 2 === 0), pts: pts(t, k % 2 === 0) }; }
+  for (let k = 0; k < 4; k++) { const team = won(qf[k]); out[`s${k}`] = { team, pts: ptsOf(sf, team) }; }
+  const w0 = won(tieOf(sf, out.s0.team) || null), w1 = won(tieOf(sf, out.s2.team) || null); // the winner of the semi-final of each half
+  out.f0 = { team: w0, pts: ptsOf(fin ? [fin] : [], w0) }; out.f1 = { team: w1, pts: ptsOf(fin ? [fin] : [], w1) };
+  const champ = won(fin); out.w = { team: champ, pts: null };
+  return out;
+}
+/** The bracket graphic: cards, seeds, crests, names, points; empty cards stay empty. Returns { values, slots, n } (n = quarter-final ties known). */
+export function bindCupBracket(store, lg) {
+  const v = {}, kupa = store.league(lg).kupa, slots = cupBracketSlots(kupa), n = (kupa?.rounds || []).find(r => r.key === 'qf')?.ties?.length || 0;
+  const src = 'Magyar Kupa párosítások és eredmények (kézzel vezetett fájl, a tulajdonos megadta)', f4 = (kupa?.rounds || []).find(r => r.key === 'f4');
+  const nm = (id, fallback) => (id && club(lg, id) ? club(lg, id).short : fallback || '').toLocaleUpperCase('hu');
+  for (const [sid, s] of Object.entries(slots)) {
+    const t = s.team;
+    v[`${sid}.seed`] = { text: t?.seed != null ? String(t.seed) : '', source: src };
+    v[`${sid}.name`] = { text: t ? nm(t.id, t.name) : '', source: t ? src : 'A csapat még nem ismert (az előző kör eredményéből jön)' };
+    v[`${sid}.logo`] = t?.id ? logo(lg, t.id) : { src: '' };
+    v[`${sid}.pts`] = { text: s.pts != null ? String(s.pts) : '', source: s.pts != null ? src : 'Még nincs eredmény' };
+    if (sid === 'w') v['w.pts'] = { text: '' };
+  }
+  const season = kupa?.season ? `${kupa.season} · ÁGRAJZ` : 'ÁGRAJZ';
+  v.sub = { text: season, source: src };
+  v.foot = { text: f4?.from ? `Final Four: ${windowText(f4.from, f4.to) || ''}` : '', source: src };
+  return { values: v, slots, n };
+}
+
 // ───────────────────────── Magyar Kupa – korábbi győztesek (owner 2026-12-26) ─────────────────────────
 /** The former winners of the cup (hand-kept data/magyar_kupa_winners_<league>.json, newest first): year + club per row; the panel and the row pitch follow the number of rows, so nothing is cut off. */
 export function bindCupWinners(store, lg) {

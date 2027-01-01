@@ -811,6 +811,66 @@ function cupDrawTpl(id, league) {
   return t;
 }
 
+
+// ───────────────────────── Magyar Kupa – ágrajz (owner 2026-12-31, the bracket of the cup) ─────────────────────────
+// Five columns: quarter-finals | semi-finals | the final (+ the winner) | semi-finals | quarter-finals. A tie is two team cards one above the other; the winner of a tie steps into the next
+// column (bindCupBracket: only from entered results, never guessed). Every team card = seed, crest, name, its points. The lines are thin filled boxes, so the layout editor can move them too.
+export const CB = { x: 40, y: 40, w: 1840, h: 790, col: 336, gap: 24, m: 32, card: 110, pitch: 124, a: 215, tieGap: 324 };
+export const cbColX = i => CB.x + CB.m + i * (CB.col + CB.gap);
+/** Vertical centre (px on the page) of every team card: q0..q7 quarter-final cards, s0..s3 semi-final cards, f0 / f1 the finalists, w the winner. */
+export function cbSlots() {
+  const { y, a, pitch, tieGap } = CB, out = {};
+  for (let k = 0; k < 8; k++) out[`q${k}`] = { col: k < 4 ? 0 : 4, cy: y + a + (Math.floor(k / 2) % 2) * tieGap + (k % 2) * pitch };
+  const tieC = t => (out[`q${t * 2}`].cy + out[`q${t * 2 + 1}`].cy) / 2;
+  for (let k = 0; k < 4; k++) out[`s${k}`] = { col: k < 2 ? 1 : 3, cy: tieC(k) };
+  const mid = (out.s0.cy + out.s1.cy) / 2;
+  out.f0 = { col: 2, cy: mid - pitch / 2 }; out.f1 = { col: 2, cy: mid + pitch / 2 }; out.w = { col: 2, cy: mid + pitch / 2 + 190 };
+  return out;
+}
+function cupBracketTpl(id, league) {
+  const { x, y, w, h, col, card } = CB, op = 0.9882, slots = cbSlots(), els = [cupFrame(league, x, y, w, h), trioEl(league, x + w / 2, y + h + TRIO_GAP, 1, true)];
+  const txt = (size, extra) => ({ type: 'text', group: 'Magyar Kupa', size, tracking: 25, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
+  const mid = x + w / 2;
+  els.push(
+    txt(66, { id: 'title', label: 'Cím', x: mid, y: y + 56 + 0.3715 * 66, align: 'center', defaultText: 'MAGYAR KUPA', fixed: true, maxWidth: 900, minScale: 0.6 }),
+    txt(34, { id: 'sub', label: 'Alcím (szezon – ágrajz)', x: mid, y: y + 112 + 0.3715 * 34, align: 'center', color: '#ffc929', maxWidth: 900, minScale: 0.6 }),
+    txt(24, { id: 'foot', label: 'Lábjegyzet (a Final Four napjai)', x: x + 44, y: y + h - 38 + 0.3715 * 24, align: 'left', maxWidth: 760, minScale: 0.5 }),
+  );
+  [['NEGYEDDÖNTŐ', 0], ['ELŐDÖNTŐ', 1], ['DÖNTŐ', 2], ['ELŐDÖNTŐ', 3], ['NEGYEDDÖNTŐ', 4]].forEach(([t, i]) => els.push(
+    txt(26, { id: `lab${i}`, label: `Oszlopfelirat ${i + 1}.`, group: 'Oszlopfeliratok', x: cbColX(i) + col / 2, y: y + 154 + 0.3715 * 26, align: 'center', defaultText: t, fixed: true, color: '#ffc929', maxWidth: col - 20, minScale: 0.6 })));
+  els.push(txt(26, { id: 'labw', label: 'A győztes felirata', group: 'Oszlopfeliratok', x: cbColX(2) + col / 2, y: slots.w.cy - card / 2 - 22 + 0.3715 * 26, align: 'center', defaultText: 'GYŐZTES', fixed: true, color: '#ffc929', maxWidth: col - 20, minScale: 0.6 }));
+  // lines (thin filled boxes): a quarter-final pair → its semi-final card, the two semi-final cards → the final
+  const ln = (idv, x0, y0, lw, lh) => els.push({ id: idv, type: 'framed', label: 'Vonal', group: 'Vonalak', box: [x0 + lw / 2, y0 + lh / 2, lw, lh], fill: 'rgba(255,255,255,0.85)', sw: 0, r: 0, opacity: op, fixedFrame: true, lockAspect: false });
+  const T = 4, half = T / 2, hl = (idv, xa, xb, yc) => ln(idv, Math.min(xa, xb), yc - half, Math.abs(xa - xb), T), vl = (idv, xc, ya, yb) => ln(idv, xc - half, ya - half, T, yb - ya + T);
+  for (const side of [0, 1]) {
+    const c0 = side ? 4 : 0, c1 = side ? 3 : 1, c2 = 2, out0 = side ? cbColX(c0) : cbColX(c0) + col, in1 = side ? cbColX(c1) + col : cbColX(c1), out1 = side ? cbColX(c1) : cbColX(c1) + col, in2 = side ? cbColX(c2) + col : cbColX(c2);
+    const xg = side ? out0 - 15 : out0 + 15, xg2 = side ? out1 - 15 : out1 + 15;
+    for (let t = 0; t < 2; t++) {
+      const k = side * 2 + t, a = slots[`q${k * 2}`].cy, b = slots[`q${k * 2 + 1}`].cy, m = slots[`s${k}`].cy, p = `l${side}${t}`;
+      hl(`${p}a`, out0, xg, a); hl(`${p}b`, out0, xg, b); vl(`${p}v`, xg, a, b); hl(`${p}c`, xg, in1, m);
+    }
+    const s0 = slots[`s${side * 2}`].cy, s1 = slots[`s${side * 2 + 1}`].cy, f = (s0 + s1) / 2;
+    hl(`l${side}sa`, out1, xg2, s0); hl(`l${side}sb`, out1, xg2, s1); vl(`l${side}sv`, xg2, s0, s1); hl(`l${side}sc`, xg2, in2, f);
+  }
+  // team cards
+  const cardW = col, seedW = 40, logoW = 60, ptsW = 50;
+  for (const [sid, s] of Object.entries(slots)) {
+    const x0 = cbColX(s.col), cy = s.cy, g = sid === 'w' ? 'Győztes' : sid[0] === 'q' ? `Negyeddöntő ${sid.slice(1) * 1 + 1}.` : sid[0] === 's' ? `Elődöntő ${sid.slice(1) * 1 + 1}.` : `Döntős ${sid.slice(1) * 1 + 1}.`;
+    const east = s.col >= 3, ix = o => (east ? x0 + cardW - o : x0 + o); // mirrored on the right half
+    els.push(
+      { id: `${sid}.card`, type: 'framed', label: `${g} – kártya`, group: g, box: [x0 + cardW / 2, cy, cardW, card], fill: 'rgba(0,0,0,0.55)', sw: 0, r: 16, opacity: op, fixedFrame: true, lockAspect: false },
+      txt(30, { id: `${sid}.seed`, label: `${g} – helyezés`, group: g, x: ix(8 + seedW / 2), y: cy + 0.3715 * 30, align: 'center', color: '#ffc929', maxWidth: seedW, minScale: 0.6 }),
+      { id: `${sid}.logo`, type: 'image', label: `${g} – logó`, group: g, box: [ix(8 + seedW + 6 + logoW / 2), cy, logoW, logoW], fit: 'contain', opacity: op, logoOutline: true },
+      txt(32, { id: `${sid}.name`, label: `${g} – név`, group: g, x: ix(8 + seedW + 6 + logoW + 10), y: cy + 0.3715 * 32, align: east ? 'right' : 'left', maxWidth: cardW - (8 + seedW + 6 + logoW + 10) - ptsW - 12, minScale: 0.5 }),
+      txt(40, { id: `${sid}.pts`, label: `${g} – pontok`, group: g, x: ix(cardW - 12 - ptsW / 2), y: cy + 0.3715 * 40, align: 'center', maxWidth: ptsW, minScale: 0.6 }),
+    );
+  }
+  const t = base(id, league, 'cupbracket', 'Forma-panel (saját)', 'Magyar Kupa – ágrajz', { elements: els, background: null, reference: null, thumb: `templates/${id}/thumb.jpg` });
+  t.panel = { box: [x, y, x + w, y + h], alpha: 0.965 };
+  t.inner = { box: [x + 8, y + 8, x + w - 8, y + h - 8], r: 22 };
+  return t;
+}
+
 // ───────────────────────── Magyar Kupa – korábbi győztesek (owner 2026-12-26) ─────────────────────────
 // The list of the former winners (hand-kept data/magyar_kupa_winners_<league>.json, newest first): year in gold, the club's name next to it. The panel's height and the row pitch follow
 // the number of rows (bindCupWinners), so a new winner is one line in the file and no row is ever cut off.
@@ -1520,6 +1580,8 @@ const TEMPLATE_LIST = [
   cupWinnersTpl('cupwin-men', 'men'),
   cupWinnersTpl('cupwin-women', 'women'),
   cupQualTpl('cupqual-men', 'men'),
+  cupBracketTpl('cupbracket-men', 'men'),
+  cupBracketTpl('cupbracket-women', 'women'),
   cupQualTpl('cupqual-women', 'women'),
   coachTpl('coach-men', 'men'),
   coachTpl('coach-women', 'women'),
@@ -1568,7 +1630,7 @@ function youthIntro(league, src) {
 }
 for (const lg of ['men', 'women']) TEMPLATE_LIST.push(youthIntro(lg, TEMPLATE_LIST.find(x => x.id === `intro-${lg}`)));
 
-export const TEMPLATE_ORDER = ['intro', 'nextmatch', 'referees', 'roster', 'rostergrid', 'comparison', 'teamstats', 'results', 'resultrows', 'schedule', 'form', 'formpair', 'nextfive', 'seasonresults', 'medalhistory', 'teamhistory', 'allstar', 'mvp', 'h2h', 'tiebreak', 'cupdraw', 'cupwin', 'cupqual', 'playercompare', 'playerspecial', 'coach', 'extra', 'livestat', 'liveteam', 'liveleaders'];
+export const TEMPLATE_ORDER = ['intro', 'nextmatch', 'referees', 'roster', 'rostergrid', 'comparison', 'teamstats', 'results', 'resultrows', 'schedule', 'form', 'formpair', 'nextfive', 'seasonresults', 'medalhistory', 'teamhistory', 'allstar', 'mvp', 'h2h', 'tiebreak', 'cupdraw', 'cupwin', 'cupqual', 'cupbracket', 'playercompare', 'playerspecial', 'coach', 'extra', 'livestat', 'liveteam', 'liveleaders'];
 const orderOf = t => { const i = TEMPLATE_ORDER.indexOf(t.type); return i < 0 ? TEMPLATE_ORDER.length : i; };
 for (const lg of ['men', 'women']) TEMPLATE_LIST.push(cupIntro(lg, TEMPLATE_LIST.find(x => x.id === `intro-${lg}`)));
 // the live box score "Statisztika" (till now OBS-only) as a studio graphic of the Magyar Kupa tab: the statistics of the pairing's earlier meeting (owner 2026-12-26); its height follows the players of the loaded game (app.js tpl())
@@ -1601,6 +1663,7 @@ export const TEMPLATE_TYPES = {
   cupdraw: 'Magyar Kupa',
   cupwin: 'Magyar Kupa – korábbi győztesek',
   cupqual: 'Magyar Kupa – kisokos',
+  cupbracket: 'Magyar Kupa – ágrajz',
   extra: 'Extra (MKOSZ)',
   livestat: 'Élő statisztika (játékos)',
   liveteam: 'Élő statisztika (csapat-összevetés)',
