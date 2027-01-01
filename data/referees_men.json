@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun",
  "season": "x2627",
- "updated_at": "2027-01-01T09:56:10.038466+00:00",
+ "updated_at": "2027-01-01T23:52:19.644622+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134743": {
    "home": "Falco-Vulcano Energia KC Szombathely",
@@ -1181,8 +1181,12 @@
    "home": "Egis Körmend",
    "away": "NHSZ-Szolnoki Olajbányász",
    "venue": "Dr. Kristóf László Sportcsarnok (Körmend)",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Praksch Péter Árpád",
+    "Dr. Popgyákunik Balázs",
+    "Horváth Csongor Béla"
+   ],
+   "controller": "Hoffmann Gergely"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134961": {
    "home": "DEAC",

@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun",
  "season": "x2627",
- "updated_at": "2027-01-01T18:20:07.777878+00:00",
+ "updated_at": "2027-01-01T23:52:19.644622+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135471": {
    "home": "KSC Szekszárd",
@@ -724,8 +724,12 @@
    "home": "NKA Universitas Pécs",
    "away": "VBW CEKK Cegléd",
    "venue": "Lauber Dezső Városi Sportcsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Kovács Nimród János",
+    "Kapusi Gábor",
+    "Földesi Ádám"
+   ],
+   "controller": "Herczeg Ágoston"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135631": {
    "home": "Sopron Basket",
