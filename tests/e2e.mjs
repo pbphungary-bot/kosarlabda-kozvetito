@@ -3420,13 +3420,28 @@ try {
     await lctx.close();
   });
 
+  await check('Magyar Kupa – ágrajz (owner 2026-12-31): both leagues draw the bracket in the cup tab, the quarter-final cards are filled, later rounds stay empty until a result is entered', async () => {
+    const kctx = await hermetic(await browser.newContext({ viewport: { width: 1600, height: 1000 } }));
+    for (const lg of ['men', 'women']) await kctx.route(new RegExp(`/data/magyar_kupa_${lg}\\.json`), r => r.fulfill({ contentType: 'application/json', body: readFileSync(path.join(ROOT, DATA_DIR, `magyar_kupa_${lg}.json`)) }));
+    const kp = await kctx.newPage(); await kp.goto(`${URL}/graphics/index.html`); await kp.waitForSelector('#templateList button');
+    await kp.click('#cupTab'); await kp.waitForSelector('#templateList button[data-id="cupbracket-men"]');
+    for (const lg of ['men', 'women']) {
+      if (lg === 'women') await kp.click('[data-cuplg="women"]');
+      await kp.click(`#templateList button[data-id="cupbracket-${lg}"]`);
+      await kp.waitForFunction(() => window.__studio.current().values?.['q0.name']?.text);
+      const v = await kp.evaluate(() => { const x = window.__studio.current().values; return { q: [0, 1, 2, 3, 4, 5, 6, 7].map(i => x[`q${i}.name`].text), s0: x['s0.name'].text, w: x['w.name'].text }; });
+      assert.ok(v.q.every(Boolean), `${lg}: eight quarter-final cards ${v.q}`); assert.equal(v.s0, ''); assert.equal(v.w, '');
+    }
+    await kctx.close();
+  });
+
   await check('Magyar Kupa tab (owner 2026-12-26): its own entity – league inside, round + pairing, the team of the pairing; the cup graphics are only there; NB I/A keeps its own picks', async () => {
     const kctx = await hermetic(await browser.newContext({ viewport: { width: 1600, height: 1000 } }));
     for (const lg of ['men', 'women']) await kctx.route(new RegExp(`/data/magyar_kupa_(winners_)?${lg}\\.json`), r => r.fulfill({ contentType: 'application/json', body: readFileSync(path.join(ROOT, DATA_DIR, r.request().url().split('/data/')[1].split('?')[0])) }));
     const kp = await kctx.newPage(); await kp.goto(`${URL}/graphics/index.html`); await kp.waitForSelector('#templateList button');
     await kp.click('#cupTab'); await kp.waitForSelector('#cupPair');
     const ids = await kp.$$eval('#templateList button', bs => bs.map(b => b.dataset.id));
-    assert.deepEqual(ids.slice(0, 4), ['cupdraw-men', 'cupwin-men', 'cupqual-men', 'cupintro-men']); assert.ok(!ids.includes('intro-men'), 'the cup tab has its own Intro'); assert.ok(ids.includes('cupintro-men') && ids.includes('h2h-men') && !ids.includes('livestat-men') && ids.includes('liveteam-men'), ids.join());
+    assert.deepEqual(ids.slice(0, 5), ['cupdraw-men', 'cupwin-men', 'cupqual-men', 'cupbracket-men', 'cupintro-men']); assert.ok(!ids.includes('intro-men'), 'the cup tab has its own Intro'); assert.ok(ids.includes('cupintro-men') && ids.includes('h2h-men') && !ids.includes('livestat-men') && ids.includes('liveteam-men'), ids.join());
     assert.match(await kp.textContent('#cupPair'), /Falco.*Szolnok/);
     await kp.click('[data-cuplg="women"]'); await kp.waitForFunction(() => document.querySelector('[data-cuplg="women"].on'));
     assert.match(await kp.textContent('#templateList button[data-id="cupdraw-women"]'), /Magyar Kupa/);
