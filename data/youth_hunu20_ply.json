@@ -175,886 +175,6 @@
    ],
    "games": [
     {
-     "home": "27000",
-     "away": "27031",
-     "date": "2026-09-25",
-     "time": "15:00",
-     "homeScore": 72,
-     "awayScore": 115,
-     "game": "hunu20_135109",
-     "round": "1. forduló"
-    },
-    {
-     "home": "27001",
-     "away": "27003",
-     "date": "2026-09-25",
-     "time": "14:30",
-     "homeScore": 73,
-     "awayScore": 100,
-     "game": "hunu20_135117",
-     "round": "1. forduló"
-    },
-    {
-     "home": "27006",
-     "away": "27013",
-     "date": "2026-09-25",
-     "time": "16:00",
-     "homeScore": 91,
-     "awayScore": 68,
-     "game": "hunu20_135119",
-     "round": "1. forduló"
-    },
-    {
-     "home": "27002",
-     "away": "81245",
-     "date": "2026-09-26",
-     "time": "15:00",
-     "homeScore": 110,
-     "awayScore": 106,
-     "game": "hunu20_135107",
-     "round": "1. forduló"
-    },
-    {
-     "home": "27004",
-     "away": "27008",
-     "date": "2026-09-26",
-     "time": "15:00",
-     "homeScore": 85,
-     "awayScore": 97,
-     "game": "hunu20_135111",
-     "round": "1. forduló"
-    },
-    {
-     "home": "27007",
-     "away": "10298",
-     "date": "2026-09-26",
-     "time": "14:30",
-     "homeScore": 75,
-     "awayScore": 81,
-     "game": "hunu20_135113",
-     "round": "1. forduló"
-    },
-    {
-     "home": "27020",
-     "away": "27012",
-     "date": "2026-09-26",
-     "time": "15:00",
-     "homeScore": 75,
-     "awayScore": 72,
-     "game": "hunu20_135115",
-     "round": "1. forduló"
-    },
-    {
-     "home": "27000",
-     "away": "27004",
-     "date": "2026-09-29",
-     "time": "15:00",
-     "homeScore": 56,
-     "awayScore": 118,
-     "game": "hunu20_135189",
-     "round": "6. forduló"
-    },
-    {
-     "home": "27001",
-     "away": "27006",
-     "date": "2026-09-30",
-     "time": "14:30",
-     "homeScore": 73,
-     "awayScore": 98,
-     "game": "hunu20_135133",
-     "round": "2. forduló"
-    },
-    {
-     "home": "27012",
-     "away": "27004",
-     "date": "2026-10-02",
-     "time": "15:00",
-     "homeScore": 100,
-     "awayScore": 58,
-     "game": "hunu20_135127",
-     "round": "2. forduló"
-    },
-    {
-     "home": "27013",
-     "away": "27020",
-     "date": "2026-10-02",
-     "time": "15:30",
-     "homeScore": 94,
-     "awayScore": 90,
-     "game": "hunu20_135131",
-     "round": "2. forduló"
-    },
-    {
-     "home": "27031",
-     "away": "27002",
-     "date": "2026-10-03",
-     "time": "15:00",
-     "homeScore": 76,
-     "awayScore": 66,
-     "game": "hunu20_135121",
-     "round": "2. forduló"
-    },
-    {
-     "home": "27008",
-     "away": "81245",
-     "date": "2026-10-03",
-     "time": "14:30",
-     "homeScore": 94,
-     "awayScore": 78,
-     "game": "hunu20_135123",
-     "round": "2. forduló"
-    },
-    {
-     "home": "10298",
-     "away": "27000",
-     "date": "2026-10-03",
-     "time": "14:45",
-     "homeScore": 94,
-     "awayScore": 58,
-     "game": "hunu20_135125",
-     "round": "2. forduló"
-    },
-    {
-     "home": "27003",
-     "away": "27007",
-     "date": "2026-10-03",
-     "time": "14:30",
-     "homeScore": 96,
-     "awayScore": 68,
-     "game": "hunu20_135129",
-     "round": "2. forduló"
-    },
-    {
-     "home": "27000",
-     "away": "27003",
-     "date": "2026-10-09",
-     "time": "15:00",
-     "homeScore": 72,
-     "awayScore": 84,
-     "game": "hunu20_135141",
-     "round": "3. forduló"
-    },
-    {
-     "home": "27002",
-     "away": "27008",
-     "date": "2026-10-10",
-     "time": "15:00",
-     "homeScore": 67,
-     "awayScore": 76,
-     "game": "hunu20_135135",
-     "round": "3. forduló"
-    },
-    {
-     "home": "27031",
-     "away": "10298",
-     "date": "2026-10-10",
-     "time": "15:00",
-     "homeScore": 87,
-     "awayScore": 85,
-     "game": "hunu20_135137",
-     "round": "3. forduló"
-    },
-    {
-     "home": "27004",
-     "away": "27013",
-     "date": "2026-10-10",
-     "time": "15:00",
-     "homeScore": 95,
-     "awayScore": 107,
-     "game": "hunu20_135143",
-     "round": "3. forduló"
-    },
-    {
-     "home": "27007",
-     "away": "27006",
-     "date": "2026-10-10",
-     "time": "14:30",
-     "homeScore": 43,
-     "awayScore": 99,
-     "game": "hunu20_135145",
-     "round": "3. forduló"
-    },
-    {
-     "home": "81245",
-     "away": "27012",
-     "date": "2026-10-11",
-     "time": "19:15",
-     "homeScore": 88,
-     "awayScore": 77,
-     "game": "hunu20_135139",
-     "round": "3. forduló"
-    },
-    {
-     "home": "27020",
-     "away": "27001",
-     "date": "2026-10-11",
-     "time": "15:00",
-     "homeScore": 112,
-     "awayScore": 43,
-     "game": "hunu20_135147",
-     "round": "3. forduló"
-    },
-    {
-     "home": "10298",
-     "away": "27002",
-     "date": "2026-10-16",
-     "time": "14:45",
-     "homeScore": 71,
-     "awayScore": 46,
-     "game": "hunu20_135149",
-     "round": "4. forduló"
-    },
-    {
-     "home": "27003",
-     "away": "27031",
-     "date": "2026-10-17",
-     "time": "14:30",
-     "homeScore": 85,
-     "awayScore": 70,
-     "game": "hunu20_135153",
-     "round": "4. forduló"
-    },
-    {
-     "home": "27013",
-     "away": "81245",
-     "date": "2026-10-17",
-     "time": "15:00",
-     "homeScore": 77,
-     "awayScore": 92,
-     "game": "hunu20_135155",
-     "round": "4. forduló"
-    },
-    {
-     "home": "27006",
-     "away": "27000",
-     "date": "2026-10-17",
-     "time": "15:00",
-     "homeScore": 85,
-     "awayScore": 49,
-     "game": "hunu20_135157",
-     "round": "4. forduló"
-    },
-    {
-     "home": "27001",
-     "away": "27004",
-     "date": "2026-10-17",
-     "time": "15:00",
-     "homeScore": 62,
-     "awayScore": 95,
-     "game": "hunu20_135159",
-     "round": "4. forduló"
-    },
-    {
-     "home": "27007",
-     "away": "27020",
-     "date": "2026-10-17",
-     "time": "15:30",
-     "homeScore": 66,
-     "awayScore": 117,
-     "game": "hunu20_135161",
-     "round": "4. forduló"
-    },
-    {
-     "home": "27012",
-     "away": "27008",
-     "date": "2026-10-20",
-     "time": "15:00",
-     "homeScore": 87,
-     "awayScore": 104,
-     "game": "hunu20_135151",
-     "round": "4. forduló"
-    },
-    {
-     "home": "27002",
-     "away": "27012",
-     "date": "2026-10-24",
-     "time": "14:30",
-     "homeScore": 71,
-     "awayScore": 67,
-     "game": "hunu20_135163",
-     "round": "5. forduló"
-    },
-    {
-     "home": "27008",
-     "away": "27013",
-     "date": "2026-10-24",
-     "time": "14:30",
-     "homeScore": 109,
-     "awayScore": 70,
-     "game": "hunu20_135167",
-     "round": "5. forduló"
-    },
-    {
-     "home": "27031",
-     "away": "27006",
-     "date": "2026-10-24",
-     "time": "15:00",
-     "homeScore": 80,
-     "awayScore": 98,
-     "game": "hunu20_135169",
-     "round": "5. forduló"
-    },
-    {
-     "home": "81245",
-     "away": "27001",
-     "date": "2026-10-24",
-     "time": "19:15",
-     "homeScore": 86,
-     "awayScore": 87,
-     "game": "hunu20_135171",
-     "round": "5. forduló"
-    },
-    {
-     "home": "27004",
-     "away": "27007",
-     "date": "2026-10-24",
-     "time": "15:00",
-     "homeScore": 108,
-     "awayScore": 62,
-     "game": "hunu20_135175",
-     "round": "5. forduló"
-    },
-    {
-     "home": "27000",
-     "away": "27020",
-     "date": "2026-10-25",
-     "time": "15:00",
-     "homeScore": 62,
-     "awayScore": 100,
-     "game": "hunu20_135173",
-     "round": "5. forduló"
-    },
-    {
-     "home": "27003",
-     "away": "27002",
-     "date": "2026-10-28",
-     "time": "14:45",
-     "homeScore": 93,
-     "awayScore": 48,
-     "game": "hunu20_135177",
-     "round": "6. forduló"
-    },
-    {
-     "home": "27013",
-     "away": "27012",
-     "date": "2026-10-28",
-     "time": "15:30",
-     "homeScore": 68,
-     "awayScore": 66,
-     "game": "hunu20_135179",
-     "round": "6. forduló"
-    },
-    {
-     "home": "27006",
-     "away": "10298",
-     "date": "2026-10-28",
-     "time": "16:00",
-     "homeScore": 77,
-     "awayScore": 76,
-     "game": "hunu20_135181",
-     "round": "6. forduló"
-    },
-    {
-     "home": "27001",
-     "away": "27008",
-     "date": "2026-10-28",
-     "time": "14:30",
-     "homeScore": 54,
-     "awayScore": 100,
-     "game": "hunu20_135183",
-     "round": "6. forduló"
-    },
-    {
-     "home": "27020",
-     "away": "27031",
-     "date": "2026-10-28",
-     "time": "15:30",
-     "homeScore": 98,
-     "awayScore": 70,
-     "game": "hunu20_135185",
-     "round": "6. forduló"
-    },
-    {
-     "home": "27007",
-     "away": "81245",
-     "date": "2026-10-28",
-     "time": "14:30",
-     "homeScore": 93,
-     "awayScore": 101,
-     "game": "hunu20_135187",
-     "round": "6. forduló"
-    },
-    {
-     "home": "27003",
-     "away": "27006",
-     "date": "2026-10-31",
-     "time": "14:30",
-     "homeScore": 89,
-     "awayScore": 65,
-     "game": "hunu20_135193",
-     "round": "7. forduló"
-    },
-    {
-     "home": "27012",
-     "away": "27001",
-     "date": "2026-10-31",
-     "time": "15:00",
-     "homeScore": 71,
-     "awayScore": 52,
-     "game": "hunu20_135195",
-     "round": "7. forduló"
-    },
-    {
-     "home": "10298",
-     "away": "27020",
-     "date": "2026-10-31",
-     "time": "14:45",
-     "homeScore": 74,
-     "awayScore": 58,
-     "game": "hunu20_135197",
-     "round": "7. forduló"
-    },
-    {
-     "home": "27008",
-     "away": "27007",
-     "date": "2026-10-31",
-     "time": "14:30",
-     "homeScore": 104,
-     "awayScore": 54,
-     "game": "hunu20_135199",
-     "round": "7. forduló"
-    },
-    {
-     "home": "27031",
-     "away": "27004",
-     "date": "2026-10-31",
-     "time": "15:00",
-     "homeScore": 78,
-     "awayScore": 73,
-     "game": "hunu20_135201",
-     "round": "7. forduló"
-    },
-    {
-     "home": "81245",
-     "away": "27000",
-     "date": "2026-10-31",
-     "time": "19:15",
-     "homeScore": 99,
-     "awayScore": 63,
-     "game": "hunu20_135203",
-     "round": "7. forduló"
-    },
-    {
-     "home": "27001",
-     "away": "27013",
-     "date": "2026-11-06",
-     "time": "14:30",
-     "homeScore": 70,
-     "awayScore": 104,
-     "game": "hunu20_135207",
-     "round": "8. forduló"
-    },
-    {
-     "home": "27006",
-     "away": "27002",
-     "date": "2026-11-07",
-     "time": "15:00",
-     "homeScore": 92,
-     "awayScore": 47,
-     "game": "hunu20_135205",
-     "round": "8. forduló"
-    },
-    {
-     "home": "27007",
-     "away": "27012",
-     "date": "2026-11-07",
-     "time": "14:30",
-     "homeScore": 65,
-     "awayScore": 89,
-     "game": "hunu20_135211",
-     "round": "8. forduló"
-    },
-    {
-     "home": "27000",
-     "away": "27008",
-     "date": "2026-11-07",
-     "time": "15:00",
-     "homeScore": 57,
-     "awayScore": 112,
-     "game": "hunu20_135215",
-     "round": "8. forduló"
-    },
-    {
-     "home": "81245",
-     "away": "27031",
-     "date": "2026-11-07",
-     "time": "17:15",
-     "homeScore": 93,
-     "awayScore": 102,
-     "game": "hunu20_135217",
-     "round": "8. forduló"
-    },
-    {
-     "home": "27020",
-     "away": "27003",
-     "date": "2026-11-08",
-     "time": "15:00",
-     "homeScore": 91,
-     "awayScore": 72,
-     "game": "hunu20_135209",
-     "round": "8. forduló"
-    },
-    {
-     "home": "27002",
-     "away": "27001",
-     "date": "2026-11-11",
-     "time": "14:30",
-     "homeScore": 99,
-     "awayScore": 96,
-     "game": "hunu20_135219",
-     "round": "9. forduló"
-    },
-    {
-     "home": "27006",
-     "away": "27020",
-     "date": "2026-11-11",
-     "time": "15:00",
-     "homeScore": 88,
-     "awayScore": 74,
-     "game": "hunu20_135221",
-     "round": "9. forduló"
-    },
-    {
-     "home": "27013",
-     "away": "27007",
-     "date": "2026-11-11",
-     "time": "15:30",
-     "homeScore": 124,
-     "awayScore": 41,
-     "game": "hunu20_135223",
-     "round": "9. forduló"
-    },
-    {
-     "home": "27003",
-     "away": "27004",
-     "date": "2026-11-11",
-     "time": "14:30",
-     "homeScore": 101,
-     "awayScore": 86,
-     "game": "hunu20_135225",
-     "round": "9. forduló"
-    },
-    {
-     "home": "10298",
-     "away": "81245",
-     "date": "2026-11-11",
-     "time": "14:45",
-     "homeScore": 71,
-     "awayScore": 58,
-     "game": "hunu20_135229",
-     "round": "9. forduló"
-    },
-    {
-     "home": "27008",
-     "away": "27031",
-     "date": "2026-11-11",
-     "time": "14:30",
-     "homeScore": 104,
-     "awayScore": 77,
-     "game": "hunu20_135231",
-     "round": "9. forduló"
-    },
-    {
-     "home": "27020",
-     "away": "27002",
-     "date": "2026-11-14",
-     "time": "15:00",
-     "homeScore": 70,
-     "awayScore": 57,
-     "game": "hunu20_135233",
-     "round": "10. forduló"
-    },
-    {
-     "home": "27007",
-     "away": "27001",
-     "date": "2026-11-14",
-     "time": "11:45",
-     "homeScore": 66,
-     "awayScore": 94,
-     "game": "hunu20_135235",
-     "round": "10. forduló"
-    },
-    {
-     "home": "27004",
-     "away": "27006",
-     "date": "2026-11-14",
-     "time": "15:00",
-     "homeScore": 46,
-     "awayScore": 129,
-     "game": "hunu20_135237",
-     "round": "10. forduló"
-    },
-    {
-     "home": "81245",
-     "away": "27003",
-     "date": "2026-11-14",
-     "time": "19:15",
-     "homeScore": 85,
-     "awayScore": 83,
-     "game": "hunu20_135241",
-     "round": "10. forduló"
-    },
-    {
-     "home": "27031",
-     "away": "27012",
-     "date": "2026-11-14",
-     "time": "15:00",
-     "homeScore": 92,
-     "awayScore": 87,
-     "game": "hunu20_135243",
-     "round": "10. forduló"
-    },
-    {
-     "home": "27008",
-     "away": "10298",
-     "date": "2026-11-14",
-     "time": "15:00",
-     "homeScore": 78,
-     "awayScore": 56,
-     "game": "hunu20_135245",
-     "round": "10. forduló"
-    },
-    {
-     "home": "27000",
-     "away": "27013",
-     "date": "2026-11-15",
-     "time": "15:00",
-     "homeScore": 64,
-     "awayScore": 110,
-     "game": "hunu20_135239",
-     "round": "10. forduló"
-    },
-    {
-     "home": "27012",
-     "away": "27000",
-     "date": "2026-11-21",
-     "time": "15:00",
-     "homeScore": 105,
-     "awayScore": 85,
-     "game": "hunu20_135227",
-     "round": "9. forduló"
-    },
-    {
-     "home": "27013",
-     "away": "27031",
-     "date": "2026-12-04",
-     "time": "15:30",
-     "homeScore": 94,
-     "awayScore": 89,
-     "game": "hunu20_135255",
-     "round": "11. forduló"
-    },
-    {
-     "home": "27012",
-     "away": "10298",
-     "date": "2026-12-04",
-     "time": "15:00",
-     "homeScore": 69,
-     "awayScore": 72,
-     "game": "hunu20_135259",
-     "round": "11. forduló"
-    },
-    {
-     "home": "27002",
-     "away": "27007",
-     "date": "2026-12-05",
-     "time": "14:30",
-     "homeScore": 98,
-     "awayScore": 57,
-     "game": "hunu20_135247",
-     "round": "11. forduló"
-    },
-    {
-     "home": "27001",
-     "away": "27000",
-     "date": "2026-12-05",
-     "time": "13:30",
-     "homeScore": 85,
-     "awayScore": 73,
-     "game": "hunu20_135251",
-     "round": "11. forduló"
-    },
-    {
-     "home": "27006",
-     "away": "81245",
-     "date": "2026-12-05",
-     "time": "15:00",
-     "homeScore": 81,
-     "awayScore": 67,
-     "game": "hunu20_135253",
-     "round": "11. forduló"
-    },
-    {
-     "home": "27003",
-     "away": "27008",
-     "date": "2026-12-05",
-     "time": "14:30",
-     "homeScore": 71,
-     "awayScore": 75,
-     "game": "hunu20_135257",
-     "round": "11. forduló"
-    },
-    {
-     "home": "27020",
-     "away": "27004",
-     "date": "2026-12-08",
-     "time": "15:30",
-     "homeScore": 85,
-     "awayScore": 54,
-     "game": "hunu20_135249",
-     "round": "11. forduló"
-    },
-    {
-     "home": "27002",
-     "away": "27013",
-     "date": "2026-12-09",
-     "time": "14:30",
-     "homeScore": 79,
-     "awayScore": 90,
-     "game": "hunu20_135191",
-     "round": "7. forduló"
-    },
-    {
-     "home": "27031",
-     "away": "27001",
-     "date": "2026-12-10",
-     "time": "14:00",
-     "homeScore": 76,
-     "awayScore": 70,
-     "game": "hunu20_135267",
-     "round": "12. forduló"
-    },
-    {
-     "home": "27008",
-     "away": "27006",
-     "date": "2026-12-11",
-     "time": "14:30",
-     "homeScore": 131,
-     "awayScore": 61,
-     "game": "hunu20_135269",
-     "round": "12. forduló"
-    },
-    {
-     "home": "27012",
-     "away": "27003",
-     "date": "2026-12-11",
-     "time": "15:00",
-     "homeScore": 64,
-     "awayScore": 90,
-     "game": "hunu20_135273",
-     "round": "12. forduló"
-    },
-    {
-     "home": "27004",
-     "away": "27002",
-     "date": "2026-12-12",
-     "time": "15:00",
-     "homeScore": 69,
-     "awayScore": 87,
-     "game": "hunu20_135261",
-     "round": "12. forduló"
-    },
-    {
-     "home": "27000",
-     "away": "27007",
-     "date": "2026-12-12",
-     "time": "15:00",
-     "homeScore": 91,
-     "awayScore": 56,
-     "game": "hunu20_135263",
-     "round": "12. forduló"
-    },
-    {
-     "home": "81245",
-     "away": "27020",
-     "date": "2026-12-12",
-     "time": "19:15",
-     "homeScore": 69,
-     "awayScore": 111,
-     "game": "hunu20_135265",
-     "round": "12. forduló"
-    },
-    {
-     "home": "10298",
-     "away": "27013",
-     "date": "2026-12-12",
-     "time": "14:45",
-     "homeScore": 80,
-     "awayScore": 64,
-     "game": "hunu20_135271",
-     "round": "12. forduló"
-    },
-    {
-     "home": "10298",
-     "away": "27003",
-     "date": "2026-12-16",
-     "time": "14:45",
-     "homeScore": 94,
-     "awayScore": 82,
-     "game": "hunu20_135165",
-     "round": "5. forduló"
-    },
-    {
-     "home": "27004",
-     "away": "81245",
-     "date": "2026-12-18",
-     "time": "15:00",
-     "homeScore": 64,
-     "awayScore": 90,
-     "game": "hunu20_135277",
-     "round": "13. forduló"
-    },
-    {
-     "home": "27002",
-     "away": "27000",
-     "date": "2026-12-19",
-     "time": "12:30",
-     "homeScore": 111,
-     "awayScore": 64,
-     "game": "hunu20_135275",
-     "round": "13. forduló"
-    },
-    {
-     "home": "27007",
-     "away": "27031",
-     "date": "2026-12-19",
-     "time": "14:30",
-     "homeScore": 65,
-     "awayScore": 96,
-     "game": "hunu20_135279",
-     "round": "13. forduló"
-    },
-    {
-     "home": "27020",
-     "away": "27008",
-     "date": "2026-12-19",
-     "time": "14:00",
-     "homeScore": 87,
-     "awayScore": 78,
-     "game": "hunu20_135281",
-     "round": "13. forduló"
-    },
-    {
-     "home": "27001",
-     "away": "10298",
-     "date": "2026-12-19",
-     "time": "13:30",
-     "homeScore": 67,
-     "awayScore": 100,
-     "game": "hunu20_135283",
-     "round": "13. forduló"
-    },
-    {
      "home": "27006",
      "away": "27012",
      "date": "2026-12-19",
@@ -1062,16 +182,6 @@
      "homeScore": 82,
      "awayScore": 62,
      "game": "hunu20_135285",
-     "round": "13. forduló"
-    },
-    {
-     "home": "27013",
-     "away": "27003",
-     "date": "2026-12-19",
-     "time": "15:00",
-     "homeScore": 102,
-     "awayScore": 84,
-     "game": "hunu20_135287",
      "round": "13. forduló"
     },
     {
@@ -1203,6 +313,896 @@
      "awayScore": null,
      "game": null,
      "round": "16. forduló"
+    },
+    {
+     "home": "27002",
+     "away": "81245",
+     "date": "2026-09-26",
+     "time": "15:00",
+     "homeScore": 110,
+     "awayScore": 106,
+     "game": "hunu20_135107",
+     "round": "1. forduló"
+    },
+    {
+     "home": "27000",
+     "away": "27031",
+     "date": "2026-09-25",
+     "time": "15:00",
+     "homeScore": 72,
+     "awayScore": 115,
+     "game": "hunu20_135109",
+     "round": "1. forduló"
+    },
+    {
+     "home": "27004",
+     "away": "27008",
+     "date": "2026-09-26",
+     "time": "15:00",
+     "homeScore": 85,
+     "awayScore": 97,
+     "game": "hunu20_135111",
+     "round": "1. forduló"
+    },
+    {
+     "home": "27007",
+     "away": "10298",
+     "date": "2026-09-26",
+     "time": "14:30",
+     "homeScore": 75,
+     "awayScore": 81,
+     "game": "hunu20_135113",
+     "round": "1. forduló"
+    },
+    {
+     "home": "27020",
+     "away": "27012",
+     "date": "2026-09-26",
+     "time": "15:00",
+     "homeScore": 75,
+     "awayScore": 72,
+     "game": "hunu20_135115",
+     "round": "1. forduló"
+    },
+    {
+     "home": "27001",
+     "away": "27003",
+     "date": "2026-09-25",
+     "time": "14:30",
+     "homeScore": 73,
+     "awayScore": 100,
+     "game": "hunu20_135117",
+     "round": "1. forduló"
+    },
+    {
+     "home": "27006",
+     "away": "27013",
+     "date": "2026-09-25",
+     "time": "16:00",
+     "homeScore": 91,
+     "awayScore": 68,
+     "game": "hunu20_135119",
+     "round": "1. forduló"
+    },
+    {
+     "home": "27031",
+     "away": "27002",
+     "date": "2026-10-03",
+     "time": "15:00",
+     "homeScore": 76,
+     "awayScore": 66,
+     "game": "hunu20_135121",
+     "round": "2. forduló"
+    },
+    {
+     "home": "27008",
+     "away": "81245",
+     "date": "2026-10-03",
+     "time": "14:30",
+     "homeScore": 94,
+     "awayScore": 78,
+     "game": "hunu20_135123",
+     "round": "2. forduló"
+    },
+    {
+     "home": "10298",
+     "away": "27000",
+     "date": "2026-10-03",
+     "time": "14:45",
+     "homeScore": 94,
+     "awayScore": 58,
+     "game": "hunu20_135125",
+     "round": "2. forduló"
+    },
+    {
+     "home": "27012",
+     "away": "27004",
+     "date": "2026-10-02",
+     "time": "15:00",
+     "homeScore": 100,
+     "awayScore": 58,
+     "game": "hunu20_135127",
+     "round": "2. forduló"
+    },
+    {
+     "home": "27003",
+     "away": "27007",
+     "date": "2026-10-03",
+     "time": "14:30",
+     "homeScore": 96,
+     "awayScore": 68,
+     "game": "hunu20_135129",
+     "round": "2. forduló"
+    },
+    {
+     "home": "27013",
+     "away": "27020",
+     "date": "2026-10-02",
+     "time": "15:30",
+     "homeScore": 94,
+     "awayScore": 90,
+     "game": "hunu20_135131",
+     "round": "2. forduló"
+    },
+    {
+     "home": "27001",
+     "away": "27006",
+     "date": "2026-09-30",
+     "time": "14:30",
+     "homeScore": 73,
+     "awayScore": 98,
+     "game": "hunu20_135133",
+     "round": "2. forduló"
+    },
+    {
+     "home": "27002",
+     "away": "27008",
+     "date": "2026-10-10",
+     "time": "15:00",
+     "homeScore": 67,
+     "awayScore": 76,
+     "game": "hunu20_135135",
+     "round": "3. forduló"
+    },
+    {
+     "home": "27031",
+     "away": "10298",
+     "date": "2026-10-10",
+     "time": "15:00",
+     "homeScore": 87,
+     "awayScore": 85,
+     "game": "hunu20_135137",
+     "round": "3. forduló"
+    },
+    {
+     "home": "81245",
+     "away": "27012",
+     "date": "2026-10-11",
+     "time": "19:15",
+     "homeScore": 88,
+     "awayScore": 77,
+     "game": "hunu20_135139",
+     "round": "3. forduló"
+    },
+    {
+     "home": "27000",
+     "away": "27003",
+     "date": "2026-10-09",
+     "time": "15:00",
+     "homeScore": 72,
+     "awayScore": 84,
+     "game": "hunu20_135141",
+     "round": "3. forduló"
+    },
+    {
+     "home": "27004",
+     "away": "27013",
+     "date": "2026-10-10",
+     "time": "15:00",
+     "homeScore": 95,
+     "awayScore": 107,
+     "game": "hunu20_135143",
+     "round": "3. forduló"
+    },
+    {
+     "home": "27007",
+     "away": "27006",
+     "date": "2026-10-10",
+     "time": "14:30",
+     "homeScore": 43,
+     "awayScore": 99,
+     "game": "hunu20_135145",
+     "round": "3. forduló"
+    },
+    {
+     "home": "27020",
+     "away": "27001",
+     "date": "2026-10-11",
+     "time": "15:00",
+     "homeScore": 112,
+     "awayScore": 43,
+     "game": "hunu20_135147",
+     "round": "3. forduló"
+    },
+    {
+     "home": "10298",
+     "away": "27002",
+     "date": "2026-10-16",
+     "time": "14:45",
+     "homeScore": 71,
+     "awayScore": 46,
+     "game": "hunu20_135149",
+     "round": "4. forduló"
+    },
+    {
+     "home": "27012",
+     "away": "27008",
+     "date": "2026-10-20",
+     "time": "15:00",
+     "homeScore": 87,
+     "awayScore": 104,
+     "game": "hunu20_135151",
+     "round": "4. forduló"
+    },
+    {
+     "home": "27003",
+     "away": "27031",
+     "date": "2026-10-17",
+     "time": "14:30",
+     "homeScore": 85,
+     "awayScore": 70,
+     "game": "hunu20_135153",
+     "round": "4. forduló"
+    },
+    {
+     "home": "27013",
+     "away": "81245",
+     "date": "2026-10-17",
+     "time": "15:00",
+     "homeScore": 77,
+     "awayScore": 92,
+     "game": "hunu20_135155",
+     "round": "4. forduló"
+    },
+    {
+     "home": "27006",
+     "away": "27000",
+     "date": "2026-10-17",
+     "time": "15:00",
+     "homeScore": 85,
+     "awayScore": 49,
+     "game": "hunu20_135157",
+     "round": "4. forduló"
+    },
+    {
+     "home": "27001",
+     "away": "27004",
+     "date": "2026-10-17",
+     "time": "15:00",
+     "homeScore": 62,
+     "awayScore": 95,
+     "game": "hunu20_135159",
+     "round": "4. forduló"
+    },
+    {
+     "home": "27007",
+     "away": "27020",
+     "date": "2026-10-17",
+     "time": "15:30",
+     "homeScore": 66,
+     "awayScore": 117,
+     "game": "hunu20_135161",
+     "round": "4. forduló"
+    },
+    {
+     "home": "27002",
+     "away": "27012",
+     "date": "2026-10-24",
+     "time": "14:30",
+     "homeScore": 71,
+     "awayScore": 67,
+     "game": "hunu20_135163",
+     "round": "5. forduló"
+    },
+    {
+     "home": "10298",
+     "away": "27003",
+     "date": "2026-12-16",
+     "time": "14:45",
+     "homeScore": 94,
+     "awayScore": 82,
+     "game": "hunu20_135165",
+     "round": "5. forduló"
+    },
+    {
+     "home": "27008",
+     "away": "27013",
+     "date": "2026-10-24",
+     "time": "14:30",
+     "homeScore": 109,
+     "awayScore": 70,
+     "game": "hunu20_135167",
+     "round": "5. forduló"
+    },
+    {
+     "home": "27031",
+     "away": "27006",
+     "date": "2026-10-24",
+     "time": "15:00",
+     "homeScore": 80,
+     "awayScore": 98,
+     "game": "hunu20_135169",
+     "round": "5. forduló"
+    },
+    {
+     "home": "81245",
+     "away": "27001",
+     "date": "2026-10-24",
+     "time": "19:15",
+     "homeScore": 86,
+     "awayScore": 87,
+     "game": "hunu20_135171",
+     "round": "5. forduló"
+    },
+    {
+     "home": "27000",
+     "away": "27020",
+     "date": "2026-10-25",
+     "time": "15:00",
+     "homeScore": 62,
+     "awayScore": 100,
+     "game": "hunu20_135173",
+     "round": "5. forduló"
+    },
+    {
+     "home": "27004",
+     "away": "27007",
+     "date": "2026-10-24",
+     "time": "15:00",
+     "homeScore": 108,
+     "awayScore": 62,
+     "game": "hunu20_135175",
+     "round": "5. forduló"
+    },
+    {
+     "home": "27003",
+     "away": "27002",
+     "date": "2026-10-28",
+     "time": "14:45",
+     "homeScore": 93,
+     "awayScore": 48,
+     "game": "hunu20_135177",
+     "round": "6. forduló"
+    },
+    {
+     "home": "27013",
+     "away": "27012",
+     "date": "2026-10-28",
+     "time": "15:30",
+     "homeScore": 68,
+     "awayScore": 66,
+     "game": "hunu20_135179",
+     "round": "6. forduló"
+    },
+    {
+     "home": "27006",
+     "away": "10298",
+     "date": "2026-10-28",
+     "time": "16:00",
+     "homeScore": 77,
+     "awayScore": 76,
+     "game": "hunu20_135181",
+     "round": "6. forduló"
+    },
+    {
+     "home": "27001",
+     "away": "27008",
+     "date": "2026-10-28",
+     "time": "14:30",
+     "homeScore": 54,
+     "awayScore": 100,
+     "game": "hunu20_135183",
+     "round": "6. forduló"
+    },
+    {
+     "home": "27020",
+     "away": "27031",
+     "date": "2026-10-28",
+     "time": "15:30",
+     "homeScore": 98,
+     "awayScore": 70,
+     "game": "hunu20_135185",
+     "round": "6. forduló"
+    },
+    {
+     "home": "27007",
+     "away": "81245",
+     "date": "2026-10-28",
+     "time": "14:30",
+     "homeScore": 93,
+     "awayScore": 101,
+     "game": "hunu20_135187",
+     "round": "6. forduló"
+    },
+    {
+     "home": "27000",
+     "away": "27004",
+     "date": "2026-09-29",
+     "time": "15:00",
+     "homeScore": 56,
+     "awayScore": 118,
+     "game": "hunu20_135189",
+     "round": "6. forduló"
+    },
+    {
+     "home": "27002",
+     "away": "27013",
+     "date": "2026-12-09",
+     "time": "14:30",
+     "homeScore": 79,
+     "awayScore": 90,
+     "game": "hunu20_135191",
+     "round": "7. forduló"
+    },
+    {
+     "home": "27003",
+     "away": "27006",
+     "date": "2026-10-31",
+     "time": "14:30",
+     "homeScore": 89,
+     "awayScore": 65,
+     "game": "hunu20_135193",
+     "round": "7. forduló"
+    },
+    {
+     "home": "27012",
+     "away": "27001",
+     "date": "2026-10-31",
+     "time": "15:00",
+     "homeScore": 71,
+     "awayScore": 52,
+     "game": "hunu20_135195",
+     "round": "7. forduló"
+    },
+    {
+     "home": "10298",
+     "away": "27020",
+     "date": "2026-10-31",
+     "time": "14:45",
+     "homeScore": 74,
+     "awayScore": 58,
+     "game": "hunu20_135197",
+     "round": "7. forduló"
+    },
+    {
+     "home": "27008",
+     "away": "27007",
+     "date": "2026-10-31",
+     "time": "14:30",
+     "homeScore": 104,
+     "awayScore": 54,
+     "game": "hunu20_135199",
+     "round": "7. forduló"
+    },
+    {
+     "home": "27031",
+     "away": "27004",
+     "date": "2026-10-31",
+     "time": "15:00",
+     "homeScore": 78,
+     "awayScore": 73,
+     "game": "hunu20_135201",
+     "round": "7. forduló"
+    },
+    {
+     "home": "81245",
+     "away": "27000",
+     "date": "2026-10-31",
+     "time": "19:15",
+     "homeScore": 99,
+     "awayScore": 63,
+     "game": "hunu20_135203",
+     "round": "7. forduló"
+    },
+    {
+     "home": "27006",
+     "away": "27002",
+     "date": "2026-11-07",
+     "time": "15:00",
+     "homeScore": 92,
+     "awayScore": 47,
+     "game": "hunu20_135205",
+     "round": "8. forduló"
+    },
+    {
+     "home": "27001",
+     "away": "27013",
+     "date": "2026-11-06",
+     "time": "14:30",
+     "homeScore": 70,
+     "awayScore": 104,
+     "game": "hunu20_135207",
+     "round": "8. forduló"
+    },
+    {
+     "home": "27020",
+     "away": "27003",
+     "date": "2026-11-08",
+     "time": "15:00",
+     "homeScore": 91,
+     "awayScore": 72,
+     "game": "hunu20_135209",
+     "round": "8. forduló"
+    },
+    {
+     "home": "27007",
+     "away": "27012",
+     "date": "2026-11-07",
+     "time": "14:30",
+     "homeScore": 65,
+     "awayScore": 89,
+     "game": "hunu20_135211",
+     "round": "8. forduló"
+    },
+    {
+     "home": "27000",
+     "away": "27008",
+     "date": "2026-11-07",
+     "time": "15:00",
+     "homeScore": 57,
+     "awayScore": 112,
+     "game": "hunu20_135215",
+     "round": "8. forduló"
+    },
+    {
+     "home": "81245",
+     "away": "27031",
+     "date": "2026-11-07",
+     "time": "17:15",
+     "homeScore": 93,
+     "awayScore": 102,
+     "game": "hunu20_135217",
+     "round": "8. forduló"
+    },
+    {
+     "home": "27002",
+     "away": "27001",
+     "date": "2026-11-11",
+     "time": "14:30",
+     "homeScore": 99,
+     "awayScore": 96,
+     "game": "hunu20_135219",
+     "round": "9. forduló"
+    },
+    {
+     "home": "27006",
+     "away": "27020",
+     "date": "2026-11-11",
+     "time": "15:00",
+     "homeScore": 88,
+     "awayScore": 74,
+     "game": "hunu20_135221",
+     "round": "9. forduló"
+    },
+    {
+     "home": "27013",
+     "away": "27007",
+     "date": "2026-11-11",
+     "time": "15:30",
+     "homeScore": 124,
+     "awayScore": 41,
+     "game": "hunu20_135223",
+     "round": "9. forduló"
+    },
+    {
+     "home": "27003",
+     "away": "27004",
+     "date": "2026-11-11",
+     "time": "14:30",
+     "homeScore": 101,
+     "awayScore": 86,
+     "game": "hunu20_135225",
+     "round": "9. forduló"
+    },
+    {
+     "home": "27012",
+     "away": "27000",
+     "date": "2026-11-21",
+     "time": "15:00",
+     "homeScore": 105,
+     "awayScore": 85,
+     "game": "hunu20_135227",
+     "round": "9. forduló"
+    },
+    {
+     "home": "10298",
+     "away": "81245",
+     "date": "2026-11-11",
+     "time": "14:45",
+     "homeScore": 71,
+     "awayScore": 58,
+     "game": "hunu20_135229",
+     "round": "9. forduló"
+    },
+    {
+     "home": "27008",
+     "away": "27031",
+     "date": "2026-11-11",
+     "time": "14:30",
+     "homeScore": 104,
+     "awayScore": 77,
+     "game": "hunu20_135231",
+     "round": "9. forduló"
+    },
+    {
+     "home": "27020",
+     "away": "27002",
+     "date": "2026-11-14",
+     "time": "15:00",
+     "homeScore": 70,
+     "awayScore": 57,
+     "game": "hunu20_135233",
+     "round": "10. forduló"
+    },
+    {
+     "home": "27007",
+     "away": "27001",
+     "date": "2026-11-14",
+     "time": "11:45",
+     "homeScore": 66,
+     "awayScore": 94,
+     "game": "hunu20_135235",
+     "round": "10. forduló"
+    },
+    {
+     "home": "27004",
+     "away": "27006",
+     "date": "2026-11-14",
+     "time": "15:00",
+     "homeScore": 46,
+     "awayScore": 129,
+     "game": "hunu20_135237",
+     "round": "10. forduló"
+    },
+    {
+     "home": "27000",
+     "away": "27013",
+     "date": "2026-11-15",
+     "time": "15:00",
+     "homeScore": 64,
+     "awayScore": 110,
+     "game": "hunu20_135239",
+     "round": "10. forduló"
+    },
+    {
+     "home": "81245",
+     "away": "27003",
+     "date": "2026-11-14",
+     "time": "19:15",
+     "homeScore": 85,
+     "awayScore": 83,
+     "game": "hunu20_135241",
+     "round": "10. forduló"
+    },
+    {
+     "home": "27031",
+     "away": "27012",
+     "date": "2026-11-14",
+     "time": "15:00",
+     "homeScore": 92,
+     "awayScore": 87,
+     "game": "hunu20_135243",
+     "round": "10. forduló"
+    },
+    {
+     "home": "27008",
+     "away": "10298",
+     "date": "2026-11-14",
+     "time": "15:00",
+     "homeScore": 78,
+     "awayScore": 56,
+     "game": "hunu20_135245",
+     "round": "10. forduló"
+    },
+    {
+     "home": "27002",
+     "away": "27007",
+     "date": "2026-12-05",
+     "time": "14:30",
+     "homeScore": 98,
+     "awayScore": 57,
+     "game": "hunu20_135247",
+     "round": "11. forduló"
+    },
+    {
+     "home": "27020",
+     "away": "27004",
+     "date": "2026-12-08",
+     "time": "15:30",
+     "homeScore": 85,
+     "awayScore": 54,
+     "game": "hunu20_135249",
+     "round": "11. forduló"
+    },
+    {
+     "home": "27001",
+     "away": "27000",
+     "date": "2026-12-05",
+     "time": "13:30",
+     "homeScore": 85,
+     "awayScore": 73,
+     "game": "hunu20_135251",
+     "round": "11. forduló"
+    },
+    {
+     "home": "27006",
+     "away": "81245",
+     "date": "2026-12-05",
+     "time": "15:00",
+     "homeScore": 81,
+     "awayScore": 67,
+     "game": "hunu20_135253",
+     "round": "11. forduló"
+    },
+    {
+     "home": "27013",
+     "away": "27031",
+     "date": "2026-12-04",
+     "time": "15:30",
+     "homeScore": 94,
+     "awayScore": 89,
+     "game": "hunu20_135255",
+     "round": "11. forduló"
+    },
+    {
+     "home": "27003",
+     "away": "27008",
+     "date": "2026-12-05",
+     "time": "14:30",
+     "homeScore": 71,
+     "awayScore": 75,
+     "game": "hunu20_135257",
+     "round": "11. forduló"
+    },
+    {
+     "home": "27012",
+     "away": "10298",
+     "date": "2026-12-04",
+     "time": "15:00",
+     "homeScore": 69,
+     "awayScore": 72,
+     "game": "hunu20_135259",
+     "round": "11. forduló"
+    },
+    {
+     "home": "27004",
+     "away": "27002",
+     "date": "2026-12-12",
+     "time": "15:00",
+     "homeScore": 69,
+     "awayScore": 87,
+     "game": "hunu20_135261",
+     "round": "12. forduló"
+    },
+    {
+     "home": "27000",
+     "away": "27007",
+     "date": "2026-12-12",
+     "time": "15:00",
+     "homeScore": 91,
+     "awayScore": 56,
+     "game": "hunu20_135263",
+     "round": "12. forduló"
+    },
+    {
+     "home": "81245",
+     "away": "27020",
+     "date": "2026-12-12",
+     "time": "19:15",
+     "homeScore": 69,
+     "awayScore": 111,
+     "game": "hunu20_135265",
+     "round": "12. forduló"
+    },
+    {
+     "home": "27031",
+     "away": "27001",
+     "date": "2026-12-10",
+     "time": "14:00",
+     "homeScore": 76,
+     "awayScore": 70,
+     "game": "hunu20_135267",
+     "round": "12. forduló"
+    },
+    {
+     "home": "27008",
+     "away": "27006",
+     "date": "2026-12-11",
+     "time": "14:30",
+     "homeScore": 131,
+     "awayScore": 61,
+     "game": "hunu20_135269",
+     "round": "12. forduló"
+    },
+    {
+     "home": "10298",
+     "away": "27013",
+     "date": "2026-12-12",
+     "time": "14:45",
+     "homeScore": 80,
+     "awayScore": 64,
+     "game": "hunu20_135271",
+     "round": "12. forduló"
+    },
+    {
+     "home": "27012",
+     "away": "27003",
+     "date": "2026-12-11",
+     "time": "15:00",
+     "homeScore": 64,
+     "awayScore": 90,
+     "game": "hunu20_135273",
+     "round": "12. forduló"
+    },
+    {
+     "home": "27002",
+     "away": "27000",
+     "date": "2026-12-19",
+     "time": "12:30",
+     "homeScore": 111,
+     "awayScore": 64,
+     "game": "hunu20_135275",
+     "round": "13. forduló"
+    },
+    {
+     "home": "27004",
+     "away": "81245",
+     "date": "2026-12-18",
+     "time": "15:00",
+     "homeScore": 64,
+     "awayScore": 90,
+     "game": "hunu20_135277",
+     "round": "13. forduló"
+    },
+    {
+     "home": "27007",
+     "away": "27031",
+     "date": "2026-12-19",
+     "time": "14:30",
+     "homeScore": 65,
+     "awayScore": 96,
+     "game": "hunu20_135279",
+     "round": "13. forduló"
+    },
+    {
+     "home": "27020",
+     "away": "27008",
+     "date": "2026-12-19",
+     "time": "14:00",
+     "homeScore": 87,
+     "awayScore": 78,
+     "game": "hunu20_135281",
+     "round": "13. forduló"
+    },
+    {
+     "home": "27001",
+     "away": "10298",
+     "date": "2026-12-19",
+     "time": "13:30",
+     "homeScore": 67,
+     "awayScore": 100,
+     "game": "hunu20_135283",
+     "round": "13. forduló"
+    },
+    {
+     "home": "27013",
+     "away": "27003",
+     "date": "2026-12-19",
+     "time": "15:00",
+     "homeScore": 102,
+     "awayScore": 84,
+     "game": "hunu20_135287",
+     "round": "13. forduló"
     }
    ],
    "venue": null,
@@ -1356,596 +1356,6 @@
    ],
    "games": [
     {
-     "home": "27042",
-     "away": "27029",
-     "date": "2026-09-25",
-     "time": "15:15",
-     "homeScore": 61,
-     "awayScore": 146,
-     "game": "hun2au20_137193",
-     "round": "1. forduló"
-    },
-    {
-     "home": "27005",
-     "away": "27023",
-     "date": "2026-09-26",
-     "time": "14:30",
-     "homeScore": 119,
-     "awayScore": 67,
-     "game": "hun2au20_137195",
-     "round": "1. forduló"
-    },
-    {
-     "home": "27011",
-     "away": "27021",
-     "date": "2026-09-26",
-     "time": "19:15",
-     "homeScore": 86,
-     "awayScore": 113,
-     "game": "hun2au20_137197",
-     "round": "1. forduló"
-    },
-    {
-     "home": "27010",
-     "away": "27009",
-     "date": "2026-09-26",
-     "time": "14:45",
-     "homeScore": 108,
-     "awayScore": 57,
-     "game": "hun2au20_137199",
-     "round": "1. forduló"
-    },
-    {
-     "home": "10905",
-     "away": "27025",
-     "date": "2026-09-27",
-     "time": "13:00",
-     "homeScore": 49,
-     "awayScore": 72,
-     "game": "hun2au20_137191",
-     "round": "1. forduló"
-    },
-    {
-     "home": "27042",
-     "away": "27011",
-     "date": "2026-10-02",
-     "time": "15:15",
-     "homeScore": 89,
-     "awayScore": 56,
-     "game": "hun2au20_137209",
-     "round": "2. forduló"
-    },
-    {
-     "home": "27029",
-     "away": "10905",
-     "date": "2026-10-03",
-     "time": "19:15",
-     "homeScore": 116,
-     "awayScore": 80,
-     "game": "hun2au20_137205",
-     "round": "2. forduló"
-    },
-    {
-     "home": "27023",
-     "away": "27025",
-     "date": "2026-10-03",
-     "time": "19:15",
-     "homeScore": 92,
-     "awayScore": 119,
-     "game": "hun2au20_137207",
-     "round": "2. forduló"
-    },
-    {
-     "home": "27009",
-     "away": "27005",
-     "date": "2026-10-03",
-     "time": "15:00",
-     "homeScore": 90,
-     "awayScore": 57,
-     "game": "hun2au20_137211",
-     "round": "2. forduló"
-    },
-    {
-     "home": "27027",
-     "away": "27010",
-     "date": "2026-10-04",
-     "time": "15:00",
-     "homeScore": 56,
-     "awayScore": 100,
-     "game": "hun2au20_137215",
-     "round": "2. forduló"
-    },
-    {
-     "home": "27005",
-     "away": "27027",
-     "date": "2026-10-09",
-     "time": "15:00",
-     "homeScore": 77,
-     "awayScore": 67,
-     "game": "hun2au20_137227",
-     "round": "3. forduló"
-    },
-    {
-     "home": "27029",
-     "away": "27011",
-     "date": "2026-10-10",
-     "time": "19:15",
-     "homeScore": 139,
-     "awayScore": 77,
-     "game": "hun2au20_137221",
-     "round": "3. forduló"
-    },
-    {
-     "home": "27025",
-     "away": "27009",
-     "date": "2026-10-10",
-     "time": "19:00",
-     "homeScore": 73,
-     "awayScore": 80,
-     "game": "hun2au20_137223",
-     "round": "3. forduló"
-    },
-    {
-     "home": "27010",
-     "away": "27047",
-     "date": "2026-10-10",
-     "time": "19:45",
-     "homeScore": 88,
-     "awayScore": 59,
-     "game": "hun2au20_137231",
-     "round": "3. forduló"
-    },
-    {
-     "home": "10905",
-     "away": "27023",
-     "date": "2026-10-11",
-     "time": "19:15",
-     "homeScore": 109,
-     "awayScore": 60,
-     "game": "hun2au20_137219",
-     "round": "3. forduló"
-    },
-    {
-     "home": "27011",
-     "away": "10905",
-     "date": "2026-10-16",
-     "time": "19:15",
-     "homeScore": 50,
-     "awayScore": 114,
-     "game": "hun2au20_137233",
-     "round": "4. forduló"
-    },
-    {
-     "home": "27009",
-     "away": "27023",
-     "date": "2026-10-16",
-     "time": "15:00",
-     "homeScore": 105,
-     "awayScore": 67,
-     "game": "hun2au20_137235",
-     "round": "4. forduló"
-    },
-    {
-     "home": "27047",
-     "away": "27005",
-     "date": "2026-10-17",
-     "time": "19:15",
-     "homeScore": 62,
-     "awayScore": 80,
-     "game": "hun2au20_137243",
-     "round": "4. forduló"
-    },
-    {
-     "home": "27021",
-     "away": "27010",
-     "date": "2026-10-17",
-     "time": "19:15",
-     "homeScore": 90,
-     "awayScore": 93,
-     "game": "hun2au20_137245",
-     "round": "4. forduló"
-    },
-    {
-     "home": "27027",
-     "away": "27025",
-     "date": "2026-10-18",
-     "time": "15:00",
-     "homeScore": 88,
-     "awayScore": 68,
-     "game": "hun2au20_137239",
-     "round": "4. forduló"
-    },
-    {
-     "home": "27027",
-     "away": "27023",
-     "date": "2026-10-24",
-     "time": "15:00",
-     "homeScore": 110,
-     "awayScore": 53,
-     "game": "hun2au20_137251",
-     "round": "5. forduló"
-    },
-    {
-     "home": "27025",
-     "away": "27047",
-     "date": "2026-10-24",
-     "time": "19:00",
-     "homeScore": 85,
-     "awayScore": 62,
-     "game": "hun2au20_137255",
-     "round": "5. forduló"
-    },
-    {
-     "home": "27042",
-     "away": "27010",
-     "date": "2026-10-24",
-     "time": "15:15",
-     "homeScore": 83,
-     "awayScore": 142,
-     "game": "hun2au20_137257",
-     "round": "5. forduló"
-    },
-    {
-     "home": "27005",
-     "away": "27021",
-     "date": "2026-10-24",
-     "time": "14:00",
-     "homeScore": 80,
-     "awayScore": 76,
-     "game": "hun2au20_137259",
-     "round": "5. forduló"
-    },
-    {
-     "home": "10905",
-     "away": "27009",
-     "date": "2026-10-25",
-     "time": "19:15",
-     "homeScore": 73,
-     "awayScore": 102,
-     "game": "hun2au20_137247",
-     "round": "5. forduló"
-    },
-    {
-     "home": "27042",
-     "away": "27005",
-     "date": "2026-10-30",
-     "time": "15:15",
-     "homeScore": 55,
-     "awayScore": 89,
-     "game": "hun2au20_137273",
-     "round": "6. forduló"
-    },
-    {
-     "home": "27027",
-     "away": "27009",
-     "date": "2026-10-31",
-     "time": "15:00",
-     "homeScore": 56,
-     "awayScore": 84,
-     "game": "hun2au20_137263",
-     "round": "6. forduló"
-    },
-    {
-     "home": "27047",
-     "away": "27023",
-     "date": "2026-10-31",
-     "time": "19:15",
-     "homeScore": 79,
-     "awayScore": 104,
-     "game": "hun2au20_137267",
-     "round": "6. forduló"
-    },
-    {
-     "home": "27010",
-     "away": "27029",
-     "date": "2026-10-31",
-     "time": "19:45",
-     "homeScore": 104,
-     "awayScore": 87,
-     "game": "hun2au20_137269",
-     "round": "6. forduló"
-    },
-    {
-     "home": "27021",
-     "away": "27025",
-     "date": "2026-10-31",
-     "time": "19:15",
-     "homeScore": 88,
-     "awayScore": 89,
-     "game": "hun2au20_137271",
-     "round": "6. forduló"
-    },
-    {
-     "home": "27025",
-     "away": "27042",
-     "date": "2026-11-04",
-     "time": "16:00",
-     "homeScore": 115,
-     "awayScore": 48,
-     "game": "hun2au20_137287",
-     "round": "7. forduló"
-    },
-    {
-     "home": "27011",
-     "away": "27010",
-     "date": "2026-11-05",
-     "time": "19:15",
-     "homeScore": 59,
-     "awayScore": 147,
-     "game": "hun2au20_137281",
-     "round": "7. forduló"
-    },
-    {
-     "home": "27009",
-     "away": "27047",
-     "date": "2026-11-06",
-     "time": "15:00",
-     "homeScore": 98,
-     "awayScore": 60,
-     "game": "hun2au20_137279",
-     "round": "7. forduló"
-    },
-    {
-     "home": "27023",
-     "away": "27021",
-     "date": "2026-11-07",
-     "time": "19:15",
-     "homeScore": 72,
-     "awayScore": 145,
-     "game": "hun2au20_137283",
-     "round": "7. forduló"
-    },
-    {
-     "home": "27029",
-     "away": "27005",
-     "date": "2026-11-07",
-     "time": "19:15",
-     "homeScore": 108,
-     "awayScore": 104,
-     "game": "hun2au20_137285",
-     "round": "7. forduló"
-    },
-    {
-     "home": "10905",
-     "away": "27027",
-     "date": "2026-11-08",
-     "time": "19:15",
-     "homeScore": 74,
-     "awayScore": 88,
-     "game": "hun2au20_137275",
-     "round": "7. forduló"
-    },
-    {
-     "home": "27021",
-     "away": "27009",
-     "date": "2026-11-12",
-     "time": "19:15",
-     "homeScore": 71,
-     "awayScore": 86,
-     "game": "hun2au20_137295",
-     "round": "8. forduló"
-    },
-    {
-     "home": "27047",
-     "away": "27027",
-     "date": "2026-11-14",
-     "time": "20:15",
-     "homeScore": 57,
-     "awayScore": 85,
-     "game": "hun2au20_137291",
-     "round": "8. forduló"
-    },
-    {
-     "home": "27005",
-     "away": "27011",
-     "date": "2026-11-14",
-     "time": "14:30",
-     "homeScore": 87,
-     "awayScore": 83,
-     "game": "hun2au20_137297",
-     "round": "8. forduló"
-    },
-    {
-     "home": "27042",
-     "away": "27023",
-     "date": "2026-11-14",
-     "time": "15:15",
-     "homeScore": 111,
-     "awayScore": 72,
-     "game": "hun2au20_137299",
-     "round": "8. forduló"
-    },
-    {
-     "home": "27025",
-     "away": "27029",
-     "date": "2026-11-15",
-     "time": "19:00",
-     "homeScore": 92,
-     "awayScore": 94,
-     "game": "hun2au20_137301",
-     "round": "8. forduló"
-    },
-    {
-     "home": "27009",
-     "away": "27042",
-     "date": "2026-11-19",
-     "time": "15:00",
-     "homeScore": 123,
-     "awayScore": 45,
-     "game": "hun2au20_137311",
-     "round": "9. forduló"
-    },
-    {
-     "home": "27029",
-     "away": "27023",
-     "date": "2026-11-21",
-     "time": "19:15",
-     "homeScore": 176,
-     "awayScore": 61,
-     "game": "hun2au20_137315",
-     "round": "9. forduló"
-    },
-    {
-     "home": "10905",
-     "away": "27047",
-     "date": "2026-11-22",
-     "time": "19:15",
-     "homeScore": 52,
-     "awayScore": 90,
-     "game": "hun2au20_137303",
-     "round": "9. forduló"
-    },
-    {
-     "home": "27027",
-     "away": "27021",
-     "date": "2026-11-22",
-     "time": "15:00",
-     "homeScore": 76,
-     "awayScore": 80,
-     "game": "hun2au20_137307",
-     "round": "9. forduló"
-    },
-    {
-     "home": "27011",
-     "away": "27025",
-     "date": "2026-11-22",
-     "time": "14:30",
-     "homeScore": 67,
-     "awayScore": 132,
-     "game": "hun2au20_137313",
-     "round": "9. forduló"
-    },
-    {
-     "home": "27021",
-     "away": "27047",
-     "date": "2026-11-27",
-     "time": "19:15",
-     "homeScore": 91,
-     "awayScore": 59,
-     "game": "hun2au20_137319",
-     "round": "10. forduló"
-    },
-    {
-     "home": "27011",
-     "away": "27023",
-     "date": "2026-11-27",
-     "time": "14:00",
-     "homeScore": 91,
-     "awayScore": 98,
-     "game": "hun2au20_137329",
-     "round": "10. forduló"
-    },
-    {
-     "home": "27010",
-     "away": "10905",
-     "date": "2026-11-28",
-     "time": "14:45",
-     "homeScore": 109,
-     "awayScore": 53,
-     "game": "hun2au20_137317",
-     "round": "10. forduló"
-    },
-    {
-     "home": "27042",
-     "away": "27027",
-     "date": "2026-11-28",
-     "time": "15:15",
-     "homeScore": 66,
-     "awayScore": 101,
-     "game": "hun2au20_137323",
-     "round": "10. forduló"
-    },
-    {
-     "home": "27009",
-     "away": "27011",
-     "date": "2026-12-03",
-     "time": "15:00",
-     "homeScore": 89,
-     "awayScore": 63,
-     "game": "hun2au20_137343",
-     "round": "11. forduló"
-    },
-    {
-     "home": "27010",
-     "away": "27005",
-     "date": "2026-12-05",
-     "time": "19:15",
-     "homeScore": 91,
-     "awayScore": 82,
-     "game": "hun2au20_137333",
-     "round": "11. forduló"
-    },
-    {
-     "home": "27047",
-     "away": "27042",
-     "date": "2026-12-05",
-     "time": "19:15",
-     "homeScore": 110,
-     "awayScore": 66,
-     "game": "hun2au20_137335",
-     "round": "11. forduló"
-    },
-    {
-     "home": "10905",
-     "away": "27021",
-     "date": "2026-12-06",
-     "time": "19:15",
-     "homeScore": 50,
-     "awayScore": 86,
-     "game": "hun2au20_137331",
-     "round": "11. forduló"
-    },
-    {
-     "home": "27027",
-     "away": "27029",
-     "date": "2026-12-06",
-     "time": "15:00",
-     "homeScore": 77,
-     "awayScore": 86,
-     "game": "hun2au20_137339",
-     "round": "11. forduló"
-    },
-    {
-     "home": "27029",
-     "away": "27009",
-     "date": "2026-12-09",
-     "time": "19:15",
-     "homeScore": 88,
-     "awayScore": 102,
-     "game": "hun2au20_137327",
-     "round": "10. forduló"
-    },
-    {
-     "home": "27005",
-     "away": "10905",
-     "date": "2026-12-10",
-     "time": "15:00",
-     "homeScore": 95,
-     "awayScore": 70,
-     "game": "hun2au20_137345",
-     "round": "12. forduló"
-    },
-    {
-     "home": "27042",
-     "away": "27021",
-     "date": "2026-12-11",
-     "time": "15:15",
-     "homeScore": 70,
-     "awayScore": 84,
-     "game": "hun2au20_137347",
-     "round": "12. forduló"
-    },
-    {
-     "home": "27025",
-     "away": "27010",
-     "date": "2026-12-13",
-     "time": "19:00",
-     "homeScore": 88,
-     "awayScore": 90,
-     "game": "hun2au20_137349",
-     "round": "12. forduló"
-    },
-    {
      "home": "27029",
      "away": "27047",
      "date": "2026-12-13",
@@ -2084,6 +1494,596 @@
      "awayScore": null,
      "game": null,
      "round": "15. forduló"
+    },
+    {
+     "home": "10905",
+     "away": "27025",
+     "date": "2026-09-27",
+     "time": "13:00",
+     "homeScore": 49,
+     "awayScore": 72,
+     "game": "hun2au20_137191",
+     "round": "1. forduló"
+    },
+    {
+     "home": "27042",
+     "away": "27029",
+     "date": "2026-09-25",
+     "time": "15:15",
+     "homeScore": 61,
+     "awayScore": 146,
+     "game": "hun2au20_137193",
+     "round": "1. forduló"
+    },
+    {
+     "home": "27005",
+     "away": "27023",
+     "date": "2026-09-26",
+     "time": "14:30",
+     "homeScore": 119,
+     "awayScore": 67,
+     "game": "hun2au20_137195",
+     "round": "1. forduló"
+    },
+    {
+     "home": "27011",
+     "away": "27021",
+     "date": "2026-09-26",
+     "time": "19:15",
+     "homeScore": 86,
+     "awayScore": 113,
+     "game": "hun2au20_137197",
+     "round": "1. forduló"
+    },
+    {
+     "home": "27010",
+     "away": "27009",
+     "date": "2026-09-26",
+     "time": "14:45",
+     "homeScore": 108,
+     "awayScore": 57,
+     "game": "hun2au20_137199",
+     "round": "1. forduló"
+    },
+    {
+     "home": "27029",
+     "away": "10905",
+     "date": "2026-10-03",
+     "time": "19:15",
+     "homeScore": 116,
+     "awayScore": 80,
+     "game": "hun2au20_137205",
+     "round": "2. forduló"
+    },
+    {
+     "home": "27023",
+     "away": "27025",
+     "date": "2026-10-03",
+     "time": "19:15",
+     "homeScore": 92,
+     "awayScore": 119,
+     "game": "hun2au20_137207",
+     "round": "2. forduló"
+    },
+    {
+     "home": "27042",
+     "away": "27011",
+     "date": "2026-10-02",
+     "time": "15:15",
+     "homeScore": 89,
+     "awayScore": 56,
+     "game": "hun2au20_137209",
+     "round": "2. forduló"
+    },
+    {
+     "home": "27009",
+     "away": "27005",
+     "date": "2026-10-03",
+     "time": "15:00",
+     "homeScore": 90,
+     "awayScore": 57,
+     "game": "hun2au20_137211",
+     "round": "2. forduló"
+    },
+    {
+     "home": "27027",
+     "away": "27010",
+     "date": "2026-10-04",
+     "time": "15:00",
+     "homeScore": 56,
+     "awayScore": 100,
+     "game": "hun2au20_137215",
+     "round": "2. forduló"
+    },
+    {
+     "home": "10905",
+     "away": "27023",
+     "date": "2026-10-11",
+     "time": "19:15",
+     "homeScore": 109,
+     "awayScore": 60,
+     "game": "hun2au20_137219",
+     "round": "3. forduló"
+    },
+    {
+     "home": "27029",
+     "away": "27011",
+     "date": "2026-10-10",
+     "time": "19:15",
+     "homeScore": 139,
+     "awayScore": 77,
+     "game": "hun2au20_137221",
+     "round": "3. forduló"
+    },
+    {
+     "home": "27025",
+     "away": "27009",
+     "date": "2026-10-10",
+     "time": "19:00",
+     "homeScore": 73,
+     "awayScore": 80,
+     "game": "hun2au20_137223",
+     "round": "3. forduló"
+    },
+    {
+     "home": "27005",
+     "away": "27027",
+     "date": "2026-10-09",
+     "time": "15:00",
+     "homeScore": 77,
+     "awayScore": 67,
+     "game": "hun2au20_137227",
+     "round": "3. forduló"
+    },
+    {
+     "home": "27010",
+     "away": "27047",
+     "date": "2026-10-10",
+     "time": "19:45",
+     "homeScore": 88,
+     "awayScore": 59,
+     "game": "hun2au20_137231",
+     "round": "3. forduló"
+    },
+    {
+     "home": "27011",
+     "away": "10905",
+     "date": "2026-10-16",
+     "time": "19:15",
+     "homeScore": 50,
+     "awayScore": 114,
+     "game": "hun2au20_137233",
+     "round": "4. forduló"
+    },
+    {
+     "home": "27009",
+     "away": "27023",
+     "date": "2026-10-16",
+     "time": "15:00",
+     "homeScore": 105,
+     "awayScore": 67,
+     "game": "hun2au20_137235",
+     "round": "4. forduló"
+    },
+    {
+     "home": "27027",
+     "away": "27025",
+     "date": "2026-10-18",
+     "time": "15:00",
+     "homeScore": 88,
+     "awayScore": 68,
+     "game": "hun2au20_137239",
+     "round": "4. forduló"
+    },
+    {
+     "home": "27047",
+     "away": "27005",
+     "date": "2026-10-17",
+     "time": "19:15",
+     "homeScore": 62,
+     "awayScore": 80,
+     "game": "hun2au20_137243",
+     "round": "4. forduló"
+    },
+    {
+     "home": "27021",
+     "away": "27010",
+     "date": "2026-10-17",
+     "time": "19:15",
+     "homeScore": 90,
+     "awayScore": 93,
+     "game": "hun2au20_137245",
+     "round": "4. forduló"
+    },
+    {
+     "home": "10905",
+     "away": "27009",
+     "date": "2026-10-25",
+     "time": "19:15",
+     "homeScore": 73,
+     "awayScore": 102,
+     "game": "hun2au20_137247",
+     "round": "5. forduló"
+    },
+    {
+     "home": "27027",
+     "away": "27023",
+     "date": "2026-10-24",
+     "time": "15:00",
+     "homeScore": 110,
+     "awayScore": 53,
+     "game": "hun2au20_137251",
+     "round": "5. forduló"
+    },
+    {
+     "home": "27025",
+     "away": "27047",
+     "date": "2026-10-24",
+     "time": "19:00",
+     "homeScore": 85,
+     "awayScore": 62,
+     "game": "hun2au20_137255",
+     "round": "5. forduló"
+    },
+    {
+     "home": "27042",
+     "away": "27010",
+     "date": "2026-10-24",
+     "time": "15:15",
+     "homeScore": 83,
+     "awayScore": 142,
+     "game": "hun2au20_137257",
+     "round": "5. forduló"
+    },
+    {
+     "home": "27005",
+     "away": "27021",
+     "date": "2026-10-24",
+     "time": "14:00",
+     "homeScore": 80,
+     "awayScore": 76,
+     "game": "hun2au20_137259",
+     "round": "5. forduló"
+    },
+    {
+     "home": "27027",
+     "away": "27009",
+     "date": "2026-10-31",
+     "time": "15:00",
+     "homeScore": 56,
+     "awayScore": 84,
+     "game": "hun2au20_137263",
+     "round": "6. forduló"
+    },
+    {
+     "home": "27047",
+     "away": "27023",
+     "date": "2026-10-31",
+     "time": "19:15",
+     "homeScore": 79,
+     "awayScore": 104,
+     "game": "hun2au20_137267",
+     "round": "6. forduló"
+    },
+    {
+     "home": "27010",
+     "away": "27029",
+     "date": "2026-10-31",
+     "time": "19:45",
+     "homeScore": 104,
+     "awayScore": 87,
+     "game": "hun2au20_137269",
+     "round": "6. forduló"
+    },
+    {
+     "home": "27021",
+     "away": "27025",
+     "date": "2026-10-31",
+     "time": "19:15",
+     "homeScore": 88,
+     "awayScore": 89,
+     "game": "hun2au20_137271",
+     "round": "6. forduló"
+    },
+    {
+     "home": "27042",
+     "away": "27005",
+     "date": "2026-10-30",
+     "time": "15:15",
+     "homeScore": 55,
+     "awayScore": 89,
+     "game": "hun2au20_137273",
+     "round": "6. forduló"
+    },
+    {
+     "home": "10905",
+     "away": "27027",
+     "date": "2026-11-08",
+     "time": "19:15",
+     "homeScore": 74,
+     "awayScore": 88,
+     "game": "hun2au20_137275",
+     "round": "7. forduló"
+    },
+    {
+     "home": "27009",
+     "away": "27047",
+     "date": "2026-11-06",
+     "time": "15:00",
+     "homeScore": 98,
+     "awayScore": 60,
+     "game": "hun2au20_137279",
+     "round": "7. forduló"
+    },
+    {
+     "home": "27011",
+     "away": "27010",
+     "date": "2026-11-05",
+     "time": "19:15",
+     "homeScore": 59,
+     "awayScore": 147,
+     "game": "hun2au20_137281",
+     "round": "7. forduló"
+    },
+    {
+     "home": "27023",
+     "away": "27021",
+     "date": "2026-11-07",
+     "time": "19:15",
+     "homeScore": 72,
+     "awayScore": 145,
+     "game": "hun2au20_137283",
+     "round": "7. forduló"
+    },
+    {
+     "home": "27029",
+     "away": "27005",
+     "date": "2026-11-07",
+     "time": "19:15",
+     "homeScore": 108,
+     "awayScore": 104,
+     "game": "hun2au20_137285",
+     "round": "7. forduló"
+    },
+    {
+     "home": "27025",
+     "away": "27042",
+     "date": "2026-11-04",
+     "time": "16:00",
+     "homeScore": 115,
+     "awayScore": 48,
+     "game": "hun2au20_137287",
+     "round": "7. forduló"
+    },
+    {
+     "home": "27047",
+     "away": "27027",
+     "date": "2026-11-14",
+     "time": "20:15",
+     "homeScore": 57,
+     "awayScore": 85,
+     "game": "hun2au20_137291",
+     "round": "8. forduló"
+    },
+    {
+     "home": "27021",
+     "away": "27009",
+     "date": "2026-11-12",
+     "time": "19:15",
+     "homeScore": 71,
+     "awayScore": 86,
+     "game": "hun2au20_137295",
+     "round": "8. forduló"
+    },
+    {
+     "home": "27005",
+     "away": "27011",
+     "date": "2026-11-14",
+     "time": "14:30",
+     "homeScore": 87,
+     "awayScore": 83,
+     "game": "hun2au20_137297",
+     "round": "8. forduló"
+    },
+    {
+     "home": "27042",
+     "away": "27023",
+     "date": "2026-11-14",
+     "time": "15:15",
+     "homeScore": 111,
+     "awayScore": 72,
+     "game": "hun2au20_137299",
+     "round": "8. forduló"
+    },
+    {
+     "home": "27025",
+     "away": "27029",
+     "date": "2026-11-15",
+     "time": "19:00",
+     "homeScore": 92,
+     "awayScore": 94,
+     "game": "hun2au20_137301",
+     "round": "8. forduló"
+    },
+    {
+     "home": "10905",
+     "away": "27047",
+     "date": "2026-11-22",
+     "time": "19:15",
+     "homeScore": 52,
+     "awayScore": 90,
+     "game": "hun2au20_137303",
+     "round": "9. forduló"
+    },
+    {
+     "home": "27027",
+     "away": "27021",
+     "date": "2026-11-22",
+     "time": "15:00",
+     "homeScore": 76,
+     "awayScore": 80,
+     "game": "hun2au20_137307",
+     "round": "9. forduló"
+    },
+    {
+     "home": "27009",
+     "away": "27042",
+     "date": "2026-11-19",
+     "time": "15:00",
+     "homeScore": 123,
+     "awayScore": 45,
+     "game": "hun2au20_137311",
+     "round": "9. forduló"
+    },
+    {
+     "home": "27011",
+     "away": "27025",
+     "date": "2026-11-22",
+     "time": "14:30",
+     "homeScore": 67,
+     "awayScore": 132,
+     "game": "hun2au20_137313",
+     "round": "9. forduló"
+    },
+    {
+     "home": "27029",
+     "away": "27023",
+     "date": "2026-11-21",
+     "time": "19:15",
+     "homeScore": 176,
+     "awayScore": 61,
+     "game": "hun2au20_137315",
+     "round": "9. forduló"
+    },
+    {
+     "home": "27010",
+     "away": "10905",
+     "date": "2026-11-28",
+     "time": "14:45",
+     "homeScore": 109,
+     "awayScore": 53,
+     "game": "hun2au20_137317",
+     "round": "10. forduló"
+    },
+    {
+     "home": "27021",
+     "away": "27047",
+     "date": "2026-11-27",
+     "time": "19:15",
+     "homeScore": 91,
+     "awayScore": 59,
+     "game": "hun2au20_137319",
+     "round": "10. forduló"
+    },
+    {
+     "home": "27042",
+     "away": "27027",
+     "date": "2026-11-28",
+     "time": "15:15",
+     "homeScore": 66,
+     "awayScore": 101,
+     "game": "hun2au20_137323",
+     "round": "10. forduló"
+    },
+    {
+     "home": "27029",
+     "away": "27009",
+     "date": "2026-12-09",
+     "time": "19:15",
+     "homeScore": 88,
+     "awayScore": 102,
+     "game": "hun2au20_137327",
+     "round": "10. forduló"
+    },
+    {
+     "home": "27011",
+     "away": "27023",
+     "date": "2026-11-27",
+     "time": "14:00",
+     "homeScore": 91,
+     "awayScore": 98,
+     "game": "hun2au20_137329",
+     "round": "10. forduló"
+    },
+    {
+     "home": "10905",
+     "away": "27021",
+     "date": "2026-12-06",
+     "time": "19:15",
+     "homeScore": 50,
+     "awayScore": 86,
+     "game": "hun2au20_137331",
+     "round": "11. forduló"
+    },
+    {
+     "home": "27010",
+     "away": "27005",
+     "date": "2026-12-05",
+     "time": "19:15",
+     "homeScore": 91,
+     "awayScore": 82,
+     "game": "hun2au20_137333",
+     "round": "11. forduló"
+    },
+    {
+     "home": "27047",
+     "away": "27042",
+     "date": "2026-12-05",
+     "time": "19:15",
+     "homeScore": 110,
+     "awayScore": 66,
+     "game": "hun2au20_137335",
+     "round": "11. forduló"
+    },
+    {
+     "home": "27027",
+     "away": "27029",
+     "date": "2026-12-06",
+     "time": "15:00",
+     "homeScore": 77,
+     "awayScore": 86,
+     "game": "hun2au20_137339",
+     "round": "11. forduló"
+    },
+    {
+     "home": "27009",
+     "away": "27011",
+     "date": "2026-12-03",
+     "time": "15:00",
+     "homeScore": 89,
+     "awayScore": 63,
+     "game": "hun2au20_137343",
+     "round": "11. forduló"
+    },
+    {
+     "home": "27005",
+     "away": "10905",
+     "date": "2026-12-10",
+     "time": "15:00",
+     "homeScore": 95,
+     "awayScore": 70,
+     "game": "hun2au20_137345",
+     "round": "12. forduló"
+    },
+    {
+     "home": "27042",
+     "away": "27021",
+     "date": "2026-12-11",
+     "time": "15:15",
+     "homeScore": 70,
+     "awayScore": 84,
+     "game": "hun2au20_137347",
+     "round": "12. forduló"
+    },
+    {
+     "home": "27025",
+     "away": "27010",
+     "date": "2026-12-13",
+     "time": "19:00",
+     "homeScore": 88,
+     "awayScore": 90,
+     "game": "hun2au20_137349",
+     "round": "12. forduló"
     }
    ],
    "venue": null,
@@ -2248,676 +2248,6 @@
    ],
    "games": [
     {
-     "home": "27032",
-     "away": "10846",
-     "date": "2026-09-25",
-     "time": "16:15",
-     "homeScore": 54,
-     "awayScore": 74,
-     "game": "hun2bu20_139739",
-     "round": "1. forduló"
-    },
-    {
-     "home": "27048",
-     "away": "10833",
-     "date": "2026-09-25",
-     "time": "16:45",
-     "homeScore": 102,
-     "awayScore": 63,
-     "game": "hun2bu20_139741",
-     "round": "1. forduló"
-    },
-    {
-     "home": "27024",
-     "away": "1690",
-     "date": "2026-09-25",
-     "time": "15:30",
-     "homeScore": 72,
-     "awayScore": 68,
-     "game": "hun2bu20_139745",
-     "round": "1. forduló"
-    },
-    {
-     "home": "10904",
-     "away": "27046",
-     "date": "2026-09-26",
-     "time": "19:30",
-     "homeScore": 114,
-     "awayScore": 71,
-     "game": "hun2bu20_139747",
-     "round": "1. forduló"
-    },
-    {
-     "home": "10845",
-     "away": "27028",
-     "date": "2026-09-26",
-     "time": "15:15",
-     "homeScore": 86,
-     "awayScore": 76,
-     "game": "hun2bu20_139749",
-     "round": "1. forduló"
-    },
-    {
-     "home": "10830",
-     "away": "10855",
-     "date": "2026-09-26",
-     "time": "16:00",
-     "homeScore": 58,
-     "awayScore": 90,
-     "game": "hun2bu20_139751",
-     "round": "1. forduló"
-    },
-    {
-     "home": "27048",
-     "away": "1690",
-     "date": "2026-10-02",
-     "time": "16:45",
-     "homeScore": 80,
-     "awayScore": 54,
-     "game": "hun2bu20_139757",
-     "round": "2. forduló"
-    },
-    {
-     "home": "10830",
-     "away": "10845",
-     "date": "2026-10-02",
-     "time": "17:30",
-     "homeScore": 88,
-     "awayScore": 83,
-     "game": "hun2bu20_139765",
-     "round": "2. forduló"
-    },
-    {
-     "home": "10833",
-     "away": "27032",
-     "date": "2026-10-03",
-     "time": "18:15",
-     "homeScore": 85,
-     "awayScore": 89,
-     "game": "hun2bu20_139753",
-     "round": "2. forduló"
-    },
-    {
-     "home": "10587",
-     "away": "10846",
-     "date": "2026-10-04",
-     "time": "12:00",
-     "homeScore": 65,
-     "awayScore": 52,
-     "game": "hun2bu20_139755",
-     "round": "2. forduló"
-    },
-    {
-     "home": "27028",
-     "away": "27024",
-     "date": "2026-10-04",
-     "time": "19:15",
-     "homeScore": 65,
-     "awayScore": 46,
-     "game": "hun2bu20_139761",
-     "round": "2. forduló"
-    },
-    {
-     "home": "10855",
-     "away": "10904",
-     "date": "2026-10-04",
-     "time": "14:15",
-     "homeScore": 113,
-     "awayScore": 84,
-     "game": "hun2bu20_139763",
-     "round": "2. forduló"
-    },
-    {
-     "home": "27032",
-     "away": "10587",
-     "date": "2026-10-09",
-     "time": "16:15",
-     "homeScore": 49,
-     "awayScore": 109,
-     "game": "hun2bu20_139767",
-     "round": "3. forduló"
-    },
-    {
-     "home": "10830",
-     "away": "27024",
-     "date": "2026-10-09",
-     "time": "17:30",
-     "homeScore": 100,
-     "awayScore": 65,
-     "game": "hun2bu20_139777",
-     "round": "3. forduló"
-    },
-    {
-     "home": "10904",
-     "away": "10845",
-     "date": "2026-10-09",
-     "time": "16:45",
-     "homeScore": 77,
-     "awayScore": 92,
-     "game": "hun2bu20_139779",
-     "round": "3. forduló"
-    },
-    {
-     "home": "10833",
-     "away": "1690",
-     "date": "2026-10-10",
-     "time": "18:15",
-     "homeScore": 63,
-     "awayScore": 55,
-     "game": "hun2bu20_139769",
-     "round": "3. forduló"
-    },
-    {
-     "home": "10846",
-     "away": "27046",
-     "date": "2026-10-10",
-     "time": "19:15",
-     "homeScore": 102,
-     "awayScore": 63,
-     "game": "hun2bu20_139771",
-     "round": "3. forduló"
-    },
-    {
-     "home": "27028",
-     "away": "27048",
-     "date": "2026-10-10",
-     "time": "19:15",
-     "homeScore": 60,
-     "awayScore": 90,
-     "game": "hun2bu20_139773",
-     "round": "3. forduló"
-    },
-    {
-     "home": "27048",
-     "away": "10830",
-     "date": "2026-10-16",
-     "time": "16:45",
-     "homeScore": 47,
-     "awayScore": 103,
-     "game": "hun2bu20_139789",
-     "round": "4. forduló"
-    },
-    {
-     "home": "27024",
-     "away": "10904",
-     "date": "2026-10-16",
-     "time": "15:30",
-     "homeScore": 50,
-     "awayScore": 83,
-     "game": "hun2bu20_139793",
-     "round": "4. forduló"
-    },
-    {
-     "home": "1690",
-     "away": "27032",
-     "date": "2026-10-17",
-     "time": "18:30",
-     "homeScore": 67,
-     "awayScore": 48,
-     "game": "hun2bu20_139781",
-     "round": "4. forduló"
-    },
-    {
-     "home": "27046",
-     "away": "10587",
-     "date": "2026-10-17",
-     "time": "19:00",
-     "homeScore": 46,
-     "awayScore": 147,
-     "game": "hun2bu20_139783",
-     "round": "4. forduló"
-    },
-    {
-     "home": "27028",
-     "away": "10833",
-     "date": "2026-10-18",
-     "time": "19:15",
-     "homeScore": 86,
-     "awayScore": 98,
-     "game": "hun2bu20_139785",
-     "round": "4. forduló"
-    },
-    {
-     "home": "10855",
-     "away": "10846",
-     "date": "2026-10-18",
-     "time": "14:15",
-     "homeScore": 73,
-     "awayScore": 59,
-     "game": "hun2bu20_139787",
-     "round": "4. forduló"
-    },
-    {
-     "home": "27048",
-     "away": "10904",
-     "date": "2026-10-22",
-     "time": "16:45",
-     "homeScore": 81,
-     "awayScore": 79,
-     "game": "hun2bu20_139805",
-     "round": "5. forduló"
-    },
-    {
-     "home": "1690",
-     "away": "27028",
-     "date": "2026-10-24",
-     "time": "18:30",
-     "homeScore": 66,
-     "awayScore": 83,
-     "game": "hun2bu20_139797",
-     "round": "5. forduló"
-    },
-    {
-     "home": "10833",
-     "away": "10830",
-     "date": "2026-10-24",
-     "time": "18:15",
-     "homeScore": 51,
-     "awayScore": 80,
-     "game": "hun2bu20_139801",
-     "round": "5. forduló"
-    },
-    {
-     "home": "10846",
-     "away": "10845",
-     "date": "2026-10-24",
-     "time": "19:15",
-     "homeScore": 47,
-     "awayScore": 66,
-     "game": "hun2bu20_139803",
-     "round": "5. forduló"
-    },
-    {
-     "home": "27032",
-     "away": "27046",
-     "date": "2026-10-25",
-     "time": "15:15",
-     "homeScore": 59,
-     "awayScore": 65,
-     "game": "hun2bu20_139795",
-     "round": "5. forduló"
-    },
-    {
-     "home": "10587",
-     "away": "10855",
-     "date": "2026-10-25",
-     "time": "15:00",
-     "homeScore": 76,
-     "awayScore": 85,
-     "game": "hun2bu20_139799",
-     "round": "5. forduló"
-    },
-    {
-     "home": "10830",
-     "away": "1690",
-     "date": "2026-10-30",
-     "time": "17:00",
-     "homeScore": 77,
-     "awayScore": 41,
-     "game": "hun2bu20_139813",
-     "round": "6. forduló"
-    },
-    {
-     "home": "10845",
-     "away": "10587",
-     "date": "2026-10-30",
-     "time": "17:15",
-     "homeScore": 76,
-     "awayScore": 82,
-     "game": "hun2bu20_139815",
-     "round": "6. forduló"
-    },
-    {
-     "home": "10904",
-     "away": "10833",
-     "date": "2026-10-30",
-     "time": "16:45",
-     "homeScore": 93,
-     "awayScore": 98,
-     "game": "hun2bu20_139817",
-     "round": "6. forduló"
-    },
-    {
-     "home": "27024",
-     "away": "10846",
-     "date": "2026-10-30",
-     "time": "15:30",
-     "homeScore": 56,
-     "awayScore": 81,
-     "game": "hun2bu20_139819",
-     "round": "6. forduló"
-    },
-    {
-     "home": "27028",
-     "away": "27032",
-     "date": "2026-10-31",
-     "time": "19:15",
-     "homeScore": 96,
-     "awayScore": 52,
-     "game": "hun2bu20_139809",
-     "round": "6. forduló"
-    },
-    {
-     "home": "10855",
-     "away": "27046",
-     "date": "2026-11-01",
-     "time": "14:15",
-     "homeScore": 141,
-     "awayScore": 30,
-     "game": "hun2bu20_139811",
-     "round": "6. forduló"
-    },
-    {
-     "home": "27028",
-     "away": "10830",
-     "date": "2026-11-07",
-     "time": "19:15",
-     "homeScore": 63,
-     "awayScore": 74,
-     "game": "hun2bu20_139825",
-     "round": "7. forduló"
-    },
-    {
-     "home": "27046",
-     "away": "10845",
-     "date": "2026-11-07",
-     "time": "19:00",
-     "homeScore": 68,
-     "awayScore": 99,
-     "game": "hun2bu20_139827",
-     "round": "7. forduló"
-    },
-    {
-     "home": "10904",
-     "away": "1690",
-     "date": "2026-11-07",
-     "time": "19:15",
-     "homeScore": 75,
-     "awayScore": 89,
-     "game": "hun2bu20_139829",
-     "round": "7. forduló"
-    },
-    {
-     "home": "10587",
-     "away": "27024",
-     "date": "2026-11-07",
-     "time": "12:00",
-     "homeScore": 113,
-     "awayScore": 60,
-     "game": "hun2bu20_139831",
-     "round": "7. forduló"
-    },
-    {
-     "home": "10846",
-     "away": "27048",
-     "date": "2026-11-07",
-     "time": "19:15",
-     "homeScore": 46,
-     "awayScore": 76,
-     "game": "hun2bu20_139835",
-     "round": "7. forduló"
-    },
-    {
-     "home": "10855",
-     "away": "27032",
-     "date": "2026-11-08",
-     "time": "14:15",
-     "homeScore": 93,
-     "awayScore": 54,
-     "game": "hun2bu20_139823",
-     "round": "7. forduló"
-    },
-    {
-     "home": "10830",
-     "away": "27032",
-     "date": "2026-11-12",
-     "time": "17:00",
-     "homeScore": 101,
-     "awayScore": 46,
-     "game": "hun2bu20_139837",
-     "round": "8. forduló"
-    },
-    {
-     "home": "10845",
-     "away": "10855",
-     "date": "2026-11-13",
-     "time": "17:15",
-     "homeScore": 53,
-     "awayScore": 100,
-     "game": "hun2bu20_139839",
-     "round": "8. forduló"
-    },
-    {
-     "home": "10904",
-     "away": "27028",
-     "date": "2026-11-13",
-     "time": "16:45",
-     "homeScore": 102,
-     "awayScore": 60,
-     "game": "hun2bu20_139841",
-     "round": "8. forduló"
-    },
-    {
-     "home": "27024",
-     "away": "27046",
-     "date": "2026-11-13",
-     "time": "15:30",
-     "homeScore": 82,
-     "awayScore": 42,
-     "game": "hun2bu20_139843",
-     "round": "8. forduló"
-    },
-    {
-     "home": "27048",
-     "away": "10587",
-     "date": "2026-11-13",
-     "time": "16:45",
-     "homeScore": 81,
-     "awayScore": 85,
-     "game": "hun2bu20_139847",
-     "round": "8. forduló"
-    },
-    {
-     "home": "10846",
-     "away": "10833",
-     "date": "2026-11-15",
-     "time": "18:15",
-     "homeScore": 57,
-     "awayScore": 101,
-     "game": "hun2bu20_139849",
-     "round": "8. forduló"
-    },
-    {
-     "home": "27032",
-     "away": "10845",
-     "date": "2026-11-20",
-     "time": "16:15",
-     "homeScore": 58,
-     "awayScore": 79,
-     "game": "hun2bu20_139851",
-     "round": "9. forduló"
-    },
-    {
-     "home": "10830",
-     "away": "10904",
-     "date": "2026-11-20",
-     "time": "17:00",
-     "homeScore": 82,
-     "awayScore": 56,
-     "game": "hun2bu20_139853",
-     "round": "9. forduló"
-    },
-    {
-     "home": "27046",
-     "away": "27048",
-     "date": "2026-11-21",
-     "time": "19:00",
-     "homeScore": 78,
-     "awayScore": 109,
-     "game": "hun2bu20_139859",
-     "round": "9. forduló"
-    },
-    {
-     "home": "1690",
-     "away": "10846",
-     "date": "2026-11-21",
-     "time": "18:30",
-     "homeScore": 65,
-     "awayScore": 58,
-     "game": "hun2bu20_139861",
-     "round": "9. forduló"
-    },
-    {
-     "home": "10855",
-     "away": "27024",
-     "date": "2026-11-22",
-     "time": "14:15",
-     "homeScore": 101,
-     "awayScore": 42,
-     "game": "hun2bu20_139855",
-     "round": "9. forduló"
-    },
-    {
-     "home": "10587",
-     "away": "10833",
-     "date": "2026-11-22",
-     "time": "12:00",
-     "homeScore": 77,
-     "awayScore": 64,
-     "game": "hun2bu20_139863",
-     "round": "9. forduló"
-    },
-    {
-     "home": "10904",
-     "away": "27032",
-     "date": "2026-11-27",
-     "time": "16:45",
-     "homeScore": 85,
-     "awayScore": 50,
-     "game": "hun2bu20_139865",
-     "round": "10. forduló"
-    },
-    {
-     "home": "27024",
-     "away": "10845",
-     "date": "2026-11-27",
-     "time": "15:30",
-     "homeScore": 79,
-     "awayScore": 62,
-     "game": "hun2bu20_139867",
-     "round": "10. forduló"
-    },
-    {
-     "home": "27048",
-     "away": "10855",
-     "date": "2026-11-27",
-     "time": "16:45",
-     "homeScore": 83,
-     "awayScore": 90,
-     "game": "hun2bu20_139871",
-     "round": "10. forduló"
-    },
-    {
-     "home": "10846",
-     "away": "27028",
-     "date": "2026-11-28",
-     "time": "19:15",
-     "homeScore": 76,
-     "awayScore": 94,
-     "game": "hun2bu20_139873",
-     "round": "10. forduló"
-    },
-    {
-     "home": "10833",
-     "away": "27046",
-     "date": "2026-11-28",
-     "time": "18:15",
-     "homeScore": 104,
-     "awayScore": 78,
-     "game": "hun2bu20_139875",
-     "round": "10. forduló"
-    },
-    {
-     "home": "10587",
-     "away": "1690",
-     "date": "2026-11-29",
-     "time": "12:00",
-     "homeScore": 81,
-     "awayScore": 60,
-     "game": "hun2bu20_139877",
-     "round": "10. forduló"
-    },
-    {
-     "home": "27032",
-     "away": "27024",
-     "date": "2026-12-04",
-     "time": "16:15",
-     "homeScore": 70,
-     "awayScore": 64,
-     "game": "hun2bu20_139879",
-     "round": "11. forduló"
-    },
-    {
-     "home": "10845",
-     "away": "27048",
-     "date": "2026-12-04",
-     "time": "17:15",
-     "homeScore": 93,
-     "awayScore": 79,
-     "game": "hun2bu20_139883",
-     "round": "11. forduló"
-    },
-    {
-     "home": "10830",
-     "away": "10846",
-     "date": "2026-12-04",
-     "time": "17:00",
-     "homeScore": 61,
-     "awayScore": 48,
-     "game": "hun2bu20_139885",
-     "round": "11. forduló"
-    },
-    {
-     "home": "10833",
-     "away": "10855",
-     "date": "2026-12-05",
-     "time": "18:15",
-     "homeScore": 79,
-     "awayScore": 83,
-     "game": "hun2bu20_139887",
-     "round": "11. forduló"
-    },
-    {
-     "home": "1690",
-     "away": "27046",
-     "date": "2026-12-05",
-     "time": "18:30",
-     "homeScore": 115,
-     "awayScore": 60,
-     "game": "hun2bu20_139891",
-     "round": "11. forduló"
-    },
-    {
-     "home": "27028",
-     "away": "10587",
-     "date": "2026-12-06",
-     "time": "19:15",
-     "homeScore": 70,
-     "awayScore": 69,
-     "game": "hun2bu20_139889",
-     "round": "11. forduló"
-    },
-    {
-     "home": "27048",
-     "away": "27024",
-     "date": "2026-12-11",
-     "time": "16:45",
-     "homeScore": 65,
-     "awayScore": 68,
-     "game": "hun2bu20_139895",
-     "round": "12. forduló"
-    },
-    {
      "home": "10846",
      "away": "10904",
      "date": "2026-12-12",
@@ -2925,36 +2255,6 @@
      "homeScore": 80,
      "awayScore": 57,
      "game": "hun2bu20_139897",
-     "round": "12. forduló"
-    },
-    {
-     "home": "10833",
-     "away": "10845",
-     "date": "2026-12-12",
-     "time": "18:15",
-     "homeScore": 83,
-     "awayScore": 93,
-     "game": "hun2bu20_139899",
-     "round": "12. forduló"
-    },
-    {
-     "home": "1690",
-     "away": "10855",
-     "date": "2026-12-12",
-     "time": "18:30",
-     "homeScore": 71,
-     "awayScore": 84,
-     "game": "hun2bu20_139903",
-     "round": "12. forduló"
-    },
-    {
-     "home": "27046",
-     "away": "27028",
-     "date": "2026-12-12",
-     "time": "19:00",
-     "homeScore": 65,
-     "awayScore": 99,
-     "game": "hun2bu20_139905",
      "round": "12. forduló"
     },
     {
@@ -3106,6 +2406,706 @@
      "awayScore": null,
      "game": null,
      "round": "15. forduló"
+    },
+    {
+     "home": "27032",
+     "away": "10846",
+     "date": "2026-09-25",
+     "time": "16:15",
+     "homeScore": 54,
+     "awayScore": 74,
+     "game": "hun2bu20_139739",
+     "round": "1. forduló"
+    },
+    {
+     "home": "27048",
+     "away": "10833",
+     "date": "2026-09-25",
+     "time": "16:45",
+     "homeScore": 102,
+     "awayScore": 63,
+     "game": "hun2bu20_139741",
+     "round": "1. forduló"
+    },
+    {
+     "home": "27024",
+     "away": "1690",
+     "date": "2026-09-25",
+     "time": "15:30",
+     "homeScore": 72,
+     "awayScore": 68,
+     "game": "hun2bu20_139745",
+     "round": "1. forduló"
+    },
+    {
+     "home": "10904",
+     "away": "27046",
+     "date": "2026-09-26",
+     "time": "19:30",
+     "homeScore": 114,
+     "awayScore": 71,
+     "game": "hun2bu20_139747",
+     "round": "1. forduló"
+    },
+    {
+     "home": "10845",
+     "away": "27028",
+     "date": "2026-09-26",
+     "time": "15:15",
+     "homeScore": 86,
+     "awayScore": 76,
+     "game": "hun2bu20_139749",
+     "round": "1. forduló"
+    },
+    {
+     "home": "10830",
+     "away": "10855",
+     "date": "2026-09-26",
+     "time": "16:00",
+     "homeScore": 58,
+     "awayScore": 90,
+     "game": "hun2bu20_139751",
+     "round": "1. forduló"
+    },
+    {
+     "home": "10833",
+     "away": "27032",
+     "date": "2026-10-03",
+     "time": "18:15",
+     "homeScore": 85,
+     "awayScore": 89,
+     "game": "hun2bu20_139753",
+     "round": "2. forduló"
+    },
+    {
+     "home": "10587",
+     "away": "10846",
+     "date": "2026-10-04",
+     "time": "12:00",
+     "homeScore": 65,
+     "awayScore": 52,
+     "game": "hun2bu20_139755",
+     "round": "2. forduló"
+    },
+    {
+     "home": "27048",
+     "away": "1690",
+     "date": "2026-10-02",
+     "time": "16:45",
+     "homeScore": 80,
+     "awayScore": 54,
+     "game": "hun2bu20_139757",
+     "round": "2. forduló"
+    },
+    {
+     "home": "27028",
+     "away": "27024",
+     "date": "2026-10-04",
+     "time": "19:15",
+     "homeScore": 65,
+     "awayScore": 46,
+     "game": "hun2bu20_139761",
+     "round": "2. forduló"
+    },
+    {
+     "home": "10855",
+     "away": "10904",
+     "date": "2026-10-04",
+     "time": "14:15",
+     "homeScore": 113,
+     "awayScore": 84,
+     "game": "hun2bu20_139763",
+     "round": "2. forduló"
+    },
+    {
+     "home": "10830",
+     "away": "10845",
+     "date": "2026-10-02",
+     "time": "17:30",
+     "homeScore": 88,
+     "awayScore": 83,
+     "game": "hun2bu20_139765",
+     "round": "2. forduló"
+    },
+    {
+     "home": "27032",
+     "away": "10587",
+     "date": "2026-10-09",
+     "time": "16:15",
+     "homeScore": 49,
+     "awayScore": 109,
+     "game": "hun2bu20_139767",
+     "round": "3. forduló"
+    },
+    {
+     "home": "10833",
+     "away": "1690",
+     "date": "2026-10-10",
+     "time": "18:15",
+     "homeScore": 63,
+     "awayScore": 55,
+     "game": "hun2bu20_139769",
+     "round": "3. forduló"
+    },
+    {
+     "home": "10846",
+     "away": "27046",
+     "date": "2026-10-10",
+     "time": "19:15",
+     "homeScore": 102,
+     "awayScore": 63,
+     "game": "hun2bu20_139771",
+     "round": "3. forduló"
+    },
+    {
+     "home": "27028",
+     "away": "27048",
+     "date": "2026-10-10",
+     "time": "19:15",
+     "homeScore": 60,
+     "awayScore": 90,
+     "game": "hun2bu20_139773",
+     "round": "3. forduló"
+    },
+    {
+     "home": "10830",
+     "away": "27024",
+     "date": "2026-10-09",
+     "time": "17:30",
+     "homeScore": 100,
+     "awayScore": 65,
+     "game": "hun2bu20_139777",
+     "round": "3. forduló"
+    },
+    {
+     "home": "10904",
+     "away": "10845",
+     "date": "2026-10-09",
+     "time": "16:45",
+     "homeScore": 77,
+     "awayScore": 92,
+     "game": "hun2bu20_139779",
+     "round": "3. forduló"
+    },
+    {
+     "home": "1690",
+     "away": "27032",
+     "date": "2026-10-17",
+     "time": "18:30",
+     "homeScore": 67,
+     "awayScore": 48,
+     "game": "hun2bu20_139781",
+     "round": "4. forduló"
+    },
+    {
+     "home": "27046",
+     "away": "10587",
+     "date": "2026-10-17",
+     "time": "19:00",
+     "homeScore": 46,
+     "awayScore": 147,
+     "game": "hun2bu20_139783",
+     "round": "4. forduló"
+    },
+    {
+     "home": "27028",
+     "away": "10833",
+     "date": "2026-10-18",
+     "time": "19:15",
+     "homeScore": 86,
+     "awayScore": 98,
+     "game": "hun2bu20_139785",
+     "round": "4. forduló"
+    },
+    {
+     "home": "10855",
+     "away": "10846",
+     "date": "2026-10-18",
+     "time": "14:15",
+     "homeScore": 73,
+     "awayScore": 59,
+     "game": "hun2bu20_139787",
+     "round": "4. forduló"
+    },
+    {
+     "home": "27048",
+     "away": "10830",
+     "date": "2026-10-16",
+     "time": "16:45",
+     "homeScore": 47,
+     "awayScore": 103,
+     "game": "hun2bu20_139789",
+     "round": "4. forduló"
+    },
+    {
+     "home": "27024",
+     "away": "10904",
+     "date": "2026-10-16",
+     "time": "15:30",
+     "homeScore": 50,
+     "awayScore": 83,
+     "game": "hun2bu20_139793",
+     "round": "4. forduló"
+    },
+    {
+     "home": "27032",
+     "away": "27046",
+     "date": "2026-10-25",
+     "time": "15:15",
+     "homeScore": 59,
+     "awayScore": 65,
+     "game": "hun2bu20_139795",
+     "round": "5. forduló"
+    },
+    {
+     "home": "1690",
+     "away": "27028",
+     "date": "2026-10-24",
+     "time": "18:30",
+     "homeScore": 66,
+     "awayScore": 83,
+     "game": "hun2bu20_139797",
+     "round": "5. forduló"
+    },
+    {
+     "home": "10587",
+     "away": "10855",
+     "date": "2026-10-25",
+     "time": "15:00",
+     "homeScore": 76,
+     "awayScore": 85,
+     "game": "hun2bu20_139799",
+     "round": "5. forduló"
+    },
+    {
+     "home": "10833",
+     "away": "10830",
+     "date": "2026-10-24",
+     "time": "18:15",
+     "homeScore": 51,
+     "awayScore": 80,
+     "game": "hun2bu20_139801",
+     "round": "5. forduló"
+    },
+    {
+     "home": "10846",
+     "away": "10845",
+     "date": "2026-10-24",
+     "time": "19:15",
+     "homeScore": 47,
+     "awayScore": 66,
+     "game": "hun2bu20_139803",
+     "round": "5. forduló"
+    },
+    {
+     "home": "27048",
+     "away": "10904",
+     "date": "2026-10-22",
+     "time": "16:45",
+     "homeScore": 81,
+     "awayScore": 79,
+     "game": "hun2bu20_139805",
+     "round": "5. forduló"
+    },
+    {
+     "home": "27028",
+     "away": "27032",
+     "date": "2026-10-31",
+     "time": "19:15",
+     "homeScore": 96,
+     "awayScore": 52,
+     "game": "hun2bu20_139809",
+     "round": "6. forduló"
+    },
+    {
+     "home": "10855",
+     "away": "27046",
+     "date": "2026-11-01",
+     "time": "14:15",
+     "homeScore": 141,
+     "awayScore": 30,
+     "game": "hun2bu20_139811",
+     "round": "6. forduló"
+    },
+    {
+     "home": "10830",
+     "away": "1690",
+     "date": "2026-10-30",
+     "time": "17:00",
+     "homeScore": 77,
+     "awayScore": 41,
+     "game": "hun2bu20_139813",
+     "round": "6. forduló"
+    },
+    {
+     "home": "10845",
+     "away": "10587",
+     "date": "2026-10-30",
+     "time": "17:15",
+     "homeScore": 76,
+     "awayScore": 82,
+     "game": "hun2bu20_139815",
+     "round": "6. forduló"
+    },
+    {
+     "home": "10904",
+     "away": "10833",
+     "date": "2026-10-30",
+     "time": "16:45",
+     "homeScore": 93,
+     "awayScore": 98,
+     "game": "hun2bu20_139817",
+     "round": "6. forduló"
+    },
+    {
+     "home": "27024",
+     "away": "10846",
+     "date": "2026-10-30",
+     "time": "15:30",
+     "homeScore": 56,
+     "awayScore": 81,
+     "game": "hun2bu20_139819",
+     "round": "6. forduló"
+    },
+    {
+     "home": "10855",
+     "away": "27032",
+     "date": "2026-11-08",
+     "time": "14:15",
+     "homeScore": 93,
+     "awayScore": 54,
+     "game": "hun2bu20_139823",
+     "round": "7. forduló"
+    },
+    {
+     "home": "27028",
+     "away": "10830",
+     "date": "2026-11-07",
+     "time": "19:15",
+     "homeScore": 63,
+     "awayScore": 74,
+     "game": "hun2bu20_139825",
+     "round": "7. forduló"
+    },
+    {
+     "home": "27046",
+     "away": "10845",
+     "date": "2026-11-07",
+     "time": "19:00",
+     "homeScore": 68,
+     "awayScore": 99,
+     "game": "hun2bu20_139827",
+     "round": "7. forduló"
+    },
+    {
+     "home": "10904",
+     "away": "1690",
+     "date": "2026-11-07",
+     "time": "19:15",
+     "homeScore": 75,
+     "awayScore": 89,
+     "game": "hun2bu20_139829",
+     "round": "7. forduló"
+    },
+    {
+     "home": "10587",
+     "away": "27024",
+     "date": "2026-11-07",
+     "time": "12:00",
+     "homeScore": 113,
+     "awayScore": 60,
+     "game": "hun2bu20_139831",
+     "round": "7. forduló"
+    },
+    {
+     "home": "10846",
+     "away": "27048",
+     "date": "2026-11-07",
+     "time": "19:15",
+     "homeScore": 46,
+     "awayScore": 76,
+     "game": "hun2bu20_139835",
+     "round": "7. forduló"
+    },
+    {
+     "home": "10830",
+     "away": "27032",
+     "date": "2026-11-12",
+     "time": "17:00",
+     "homeScore": 101,
+     "awayScore": 46,
+     "game": "hun2bu20_139837",
+     "round": "8. forduló"
+    },
+    {
+     "home": "10845",
+     "away": "10855",
+     "date": "2026-11-13",
+     "time": "17:15",
+     "homeScore": 53,
+     "awayScore": 100,
+     "game": "hun2bu20_139839",
+     "round": "8. forduló"
+    },
+    {
+     "home": "10904",
+     "away": "27028",
+     "date": "2026-11-13",
+     "time": "16:45",
+     "homeScore": 102,
+     "awayScore": 60,
+     "game": "hun2bu20_139841",
+     "round": "8. forduló"
+    },
+    {
+     "home": "27024",
+     "away": "27046",
+     "date": "2026-11-13",
+     "time": "15:30",
+     "homeScore": 82,
+     "awayScore": 42,
+     "game": "hun2bu20_139843",
+     "round": "8. forduló"
+    },
+    {
+     "home": "27048",
+     "away": "10587",
+     "date": "2026-11-13",
+     "time": "16:45",
+     "homeScore": 81,
+     "awayScore": 85,
+     "game": "hun2bu20_139847",
+     "round": "8. forduló"
+    },
+    {
+     "home": "10846",
+     "away": "10833",
+     "date": "2026-11-15",
+     "time": "18:15",
+     "homeScore": 57,
+     "awayScore": 101,
+     "game": "hun2bu20_139849",
+     "round": "8. forduló"
+    },
+    {
+     "home": "27032",
+     "away": "10845",
+     "date": "2026-11-20",
+     "time": "16:15",
+     "homeScore": 58,
+     "awayScore": 79,
+     "game": "hun2bu20_139851",
+     "round": "9. forduló"
+    },
+    {
+     "home": "10830",
+     "away": "10904",
+     "date": "2026-11-20",
+     "time": "17:00",
+     "homeScore": 82,
+     "awayScore": 56,
+     "game": "hun2bu20_139853",
+     "round": "9. forduló"
+    },
+    {
+     "home": "10855",
+     "away": "27024",
+     "date": "2026-11-22",
+     "time": "14:15",
+     "homeScore": 101,
+     "awayScore": 42,
+     "game": "hun2bu20_139855",
+     "round": "9. forduló"
+    },
+    {
+     "home": "27046",
+     "away": "27048",
+     "date": "2026-11-21",
+     "time": "19:00",
+     "homeScore": 78,
+     "awayScore": 109,
+     "game": "hun2bu20_139859",
+     "round": "9. forduló"
+    },
+    {
+     "home": "1690",
+     "away": "10846",
+     "date": "2026-11-21",
+     "time": "18:30",
+     "homeScore": 65,
+     "awayScore": 58,
+     "game": "hun2bu20_139861",
+     "round": "9. forduló"
+    },
+    {
+     "home": "10587",
+     "away": "10833",
+     "date": "2026-11-22",
+     "time": "12:00",
+     "homeScore": 77,
+     "awayScore": 64,
+     "game": "hun2bu20_139863",
+     "round": "9. forduló"
+    },
+    {
+     "home": "10904",
+     "away": "27032",
+     "date": "2026-11-27",
+     "time": "16:45",
+     "homeScore": 85,
+     "awayScore": 50,
+     "game": "hun2bu20_139865",
+     "round": "10. forduló"
+    },
+    {
+     "home": "27024",
+     "away": "10845",
+     "date": "2026-11-27",
+     "time": "15:30",
+     "homeScore": 79,
+     "awayScore": 62,
+     "game": "hun2bu20_139867",
+     "round": "10. forduló"
+    },
+    {
+     "home": "27048",
+     "away": "10855",
+     "date": "2026-11-27",
+     "time": "16:45",
+     "homeScore": 83,
+     "awayScore": 90,
+     "game": "hun2bu20_139871",
+     "round": "10. forduló"
+    },
+    {
+     "home": "10846",
+     "away": "27028",
+     "date": "2026-11-28",
+     "time": "19:15",
+     "homeScore": 76,
+     "awayScore": 94,
+     "game": "hun2bu20_139873",
+     "round": "10. forduló"
+    },
+    {
+     "home": "10833",
+     "away": "27046",
+     "date": "2026-11-28",
+     "time": "18:15",
+     "homeScore": 104,
+     "awayScore": 78,
+     "game": "hun2bu20_139875",
+     "round": "10. forduló"
+    },
+    {
+     "home": "10587",
+     "away": "1690",
+     "date": "2026-11-29",
+     "time": "12:00",
+     "homeScore": 81,
+     "awayScore": 60,
+     "game": "hun2bu20_139877",
+     "round": "10. forduló"
+    },
+    {
+     "home": "27032",
+     "away": "27024",
+     "date": "2026-12-04",
+     "time": "16:15",
+     "homeScore": 70,
+     "awayScore": 64,
+     "game": "hun2bu20_139879",
+     "round": "11. forduló"
+    },
+    {
+     "home": "10845",
+     "away": "27048",
+     "date": "2026-12-04",
+     "time": "17:15",
+     "homeScore": 93,
+     "awayScore": 79,
+     "game": "hun2bu20_139883",
+     "round": "11. forduló"
+    },
+    {
+     "home": "10830",
+     "away": "10846",
+     "date": "2026-12-04",
+     "time": "17:00",
+     "homeScore": 61,
+     "awayScore": 48,
+     "game": "hun2bu20_139885",
+     "round": "11. forduló"
+    },
+    {
+     "home": "10833",
+     "away": "10855",
+     "date": "2026-12-05",
+     "time": "18:15",
+     "homeScore": 79,
+     "awayScore": 83,
+     "game": "hun2bu20_139887",
+     "round": "11. forduló"
+    },
+    {
+     "home": "27028",
+     "away": "10587",
+     "date": "2026-12-06",
+     "time": "19:15",
+     "homeScore": 70,
+     "awayScore": 69,
+     "game": "hun2bu20_139889",
+     "round": "11. forduló"
+    },
+    {
+     "home": "1690",
+     "away": "27046",
+     "date": "2026-12-05",
+     "time": "18:30",
+     "homeScore": 115,
+     "awayScore": 60,
+     "game": "hun2bu20_139891",
+     "round": "11. forduló"
+    },
+    {
+     "home": "27048",
+     "away": "27024",
+     "date": "2026-12-11",
+     "time": "16:45",
+     "homeScore": 65,
+     "awayScore": 68,
+     "game": "hun2bu20_139895",
+     "round": "12. forduló"
+    },
+    {
+     "home": "10833",
+     "away": "10845",
+     "date": "2026-12-12",
+     "time": "18:15",
+     "homeScore": 83,
+     "awayScore": 93,
+     "game": "hun2bu20_139899",
+     "round": "12. forduló"
+    },
+    {
+     "home": "1690",
+     "away": "10855",
+     "date": "2026-12-12",
+     "time": "18:30",
+     "homeScore": 71,
+     "awayScore": 84,
+     "game": "hun2bu20_139903",
+     "round": "12. forduló"
+    },
+    {
+     "home": "27046",
+     "away": "27028",
+     "date": "2026-12-12",
+     "time": "19:00",
+     "homeScore": 65,
+     "awayScore": 99,
+     "game": "hun2bu20_139905",
+     "round": "12. forduló"
     }
    ],
    "venue": null,
@@ -3407,6 +3407,6 @@
   "venue": null,
   "note": "not yet known"
  },
- "updated_at": "2026-12-31T17:45:54+00:00",
- "checked": "2026-12-31T17:45:54+00:00"
+ "updated_at": "2027-01-01T13:38:50+00:00",
+ "checked": "2027-01-01T13:38:50+00:00"
 }

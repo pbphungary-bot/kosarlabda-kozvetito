@@ -4773,8 +4773,8 @@
      "round": "Keresztjáték 1 a Fehér csoportba kerülésért"
     },
     {
-     "home": "2070",
-     "away": "2049",
+     "home": "2049",
+     "away": "2070",
      "date": "0000-00-00",
      "time": null,
      "homeScore": null,
@@ -4783,8 +4783,8 @@
      "round": "Keresztjáték 2 a Fehér csoportba kerülésért"
     },
     {
-     "home": "2049",
-     "away": "2070",
+     "home": "2070",
+     "away": "2049",
      "date": "0000-00-00",
      "time": null,
      "homeScore": null,
@@ -5650,6 +5650,6 @@
    ]
   }
  },
- "updated_at": "2026-12-31T22:40:03+00:00",
- "checked": "2026-12-31T22:40:03+00:00"
+ "updated_at": "2027-01-01T13:38:50+00:00",
+ "checked": "2027-01-01T13:38:50+00:00"
 }
