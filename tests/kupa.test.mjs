@@ -128,7 +128,7 @@ test('Magyar Kupa korábbi győztesek (cupwin): the hand-kept list, newest first
     const t = templateById(`cupwin-${lg}`), r = bindCupWinners(store, lg), v = r.values;
     assert.equal(t.elements.find(e => e.id === 'panel').stroke, CUP_COLOR[lg], 'the official competition colour on the border');
     assert.equal(r.n, 13); assert.equal(v['r0.year'].text, '2026'); assert.equal(v['r0.name'].text, first); assert.equal(v['r12.year'].text, '2014'); assert.equal(v['r13.year'].text, '');
-    assert.equal(!!v.trophy.src, lg === 'men', 'the men\'s trophy picture (owner 2026-12-26); no women\'s picture given yet'); if (lg === 'men') assert.equal(v.trophy.src, 'cup/trophy-men');
+    assert.equal(v.trophy.src, `cup/trophy-${lg}`, 'each cup has its own trophy picture (men 2026-12-26, women 2026-12-31)');
     assert.equal(v.title.text, title); assert.deepEqual(v.panel.geom.box, [CW_PANEL.x + CW_PANEL.w / 2, CW_PANEL.y + cwHeight(13) / 2, CW_PANEL.w, cwHeight(13)]);
   }
   assert.ok(cwHeight(13) < 900 && cwHeight(24) <= 900.01, 'any number of rows fits the picture'); assert.ok(cwPitch(24) < cwPitch(13));
