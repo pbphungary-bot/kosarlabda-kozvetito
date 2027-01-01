@@ -3861,8 +3861,8 @@
    "groups": [],
    "games": [
     {
-     "home": "72",
-     "away": "1848",
+     "home": "1848",
+     "away": "72",
      "date": "0000-00-00",
      "time": null,
      "homeScore": null,
@@ -3871,8 +3871,8 @@
      "round": "Keresztjáték 1, mérkőzések a Fehér csoportba kerül"
     },
     {
-     "home": "1848",
-     "away": "72",
+     "home": "72",
+     "away": "1848",
      "date": "0000-00-00",
      "time": null,
      "homeScore": null,
@@ -3941,16 +3941,6 @@
      "round": "Keresztjáték 4, mérkőzések a Zöld csoportba kerülé"
     },
     {
-     "home": "2190",
-     "away": "2202",
-     "date": "0000-00-00",
-     "time": null,
-     "homeScore": null,
-     "awayScore": null,
-     "game": null,
-     "round": "Keresztjáték 5, mérkőzések a Zöld csoportba kerülé"
-    },
-    {
      "home": "2202",
      "away": "2190",
      "date": "0000-00-00",
@@ -3961,8 +3951,18 @@
      "round": "Keresztjáték 5, mérkőzések a Zöld csoportba kerülé"
     },
     {
-     "home": "3356",
-     "away": "3585",
+     "home": "2190",
+     "away": "2202",
+     "date": "0000-00-00",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Keresztjáték 5, mérkőzések a Zöld csoportba kerülé"
+    },
+    {
+     "home": "3585",
+     "away": "3356",
      "date": "0000-00-00",
      "time": null,
      "homeScore": null,
@@ -3971,8 +3971,8 @@
      "round": "Keresztjáték 6, mérkőzések a Zöld csoportba kerülé"
     },
     {
-     "home": "3585",
-     "away": "3356",
+     "home": "3356",
+     "away": "3585",
      "date": "0000-00-00",
      "time": null,
      "homeScore": null,
@@ -4503,6 +4503,6 @@
    ]
   }
  },
- "updated_at": "2027-01-01T13:38:50+00:00",
- "checked": "2027-01-01T13:38:50+00:00"
+ "updated_at": "2027-01-01T22:44:44+00:00",
+ "checked": "2027-01-01T22:44:44+00:00"
 }
