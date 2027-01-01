@@ -193,3 +193,13 @@ test('cup bracket graphic: cards fit the panel, both leagues, values fill the ca
     assert.equal(t.elements.find(e => e.id === 'panel').stroke, lg === 'men' ? '#00a651' : '#5f4991');
   }
 });
+test('cup bracket (owner 2026-12-31 tweaks): the official women\'s name, the quarter-final days, and the partner strip has a picture to tick on', async () => {
+  const store = await loadStore(new Date('2026-12-18T10:00:00Z'), false, true);
+  store.league('women').kupa.rounds[0].ties.forEach((t, i) => { [t.date, t.time] = [['2027-01-17', '18:00'], ['2027-01-16', '17:00'], ['2027-01-16', '17:00'], ['2027-01-19', '18:00']][i]; }); // the fixture has no days yet
+  const w = bindCupBracket(store, 'women').values, m = bindCupBracket(store, 'men').values;
+  assert.equal(w.title.text, 'TIPPMIX KILLIK LÁSZLÓ MAGYAR KUPA');
+  assert.deepEqual([0, 1, 2, 3].map(k => w[`t${k}.when`].text), ['01.17. 18:00', '01.16. 17:00', '01.16. 17:00', '01.19. 18:00']);
+  assert.deepEqual([0, 1, 2, 3].map(k => m[`t${k}.when`].text), ['', '', '', ''], 'men: the exact days are not known, nothing is invented');
+  assert.match(m.title.text, /MAGYAR KUPA/);
+  for (const v of [w, m]) { assert.ok(v.strip.src, 'the strip has its pictures, so the tick shows it'); assert.ok(v.strip.geom?.box, 'and its place under the panel'); }
+});
