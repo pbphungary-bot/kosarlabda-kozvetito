@@ -1,6 +1,52 @@
 {
- "updated_at": "2026-12-31T17:10:13+00:00",
+ "updated_at": "2027-01-01T18:43:45+00:00",
  "items": [
+  {
+   "url": "https://bball1.hu/falco-vulcano-energia-kc-szombathely-ose-lions-3/",
+   "source": "BB1.hu",
+   "title": "Falco-Vulcano Energia KC Szombathely – OSE Lions",
+   "published_at": "2027-01-01T18:16:31+01:00",
+   "league": "men",
+   "teams": [
+    "men|Falco KC",
+    "men|Oroszlány"
+   ],
+   "statements": [
+    {
+     "speaker": "Milos Konakov",
+     "club": "Falco-Vulcano Energia KC Szombathely",
+     "text": "Szeretnék boldog új évet kívánni a BB1 olvasóinak! Fóton jó meccset játszottunk, most pedig hazai mérkőzés vár ránk az Oroszlány ellen. Azt gondolom az OSE egy nagyon fegyelmezett csapat amelyet egy olyan vezetőedző irányít, aki nagyon jól ismeri a ligát. Szerintem a holnapi mérkőzés kulcsa, hogy azt az intenzitás és energiát mutassuk, mint a Fót ellen, a pálya mindkét oldalán, 40 percen keresztül. Limitáltuk a hibáink számát azon a meccsen, ez pedig egy jó ritmust adott nekünk támadásban és védekezésben is. Természetesen hazai pályán a győzelem a cél, szeretnénk megőrizni a listavezető pozíciót. Perl Zoltán nem játszik a Lions ellen, de napról napra javul a sérülése. Mindenki más készen áll a meccsre!"
+    },
+    {
+     "speaker": "Forray Gábor",
+     "club": "OSE Lions",
+     "text": "A 2027-es év első mérkőzése számunkra rögtön egy komoly erőpróba lesz. Szombathelyre látogatunk, a bajnoki címvédő otthonába. A Falco az elmúlt két mérkőzést plusz 70 pontos kosárkülönbséggel abszolválta. Tehát kijelenthetem bátran, hogy jó formában kosárlabdáznak. Sajnálom a legutóbbi mérkőzésünket, mert nem sok hiányzott a győzelemhez. Azonban fiatal csapat lévén ezekből a találkozókból lehet és kell is tanulnunk. Látjuk, tapasztaljuk, milyen a közvetlen élvonal, ahová idővel el szeretnénk jutni. Rövid idő állt rendelkezésünkre, hogy felkészüljünk. Kemény, fizikális mérkőzésünk volt, ami sokat kivett a játékosainkból, így elsősorban a regenerálódás és frissítés szerepelt a programban. A Falcónak tapasztalt, kiváló játékosai vannak, akik sok nagy csatát megéltek már. Nálunk pont az ellenkezője igaz, kevés tapasztalattal, de nagy elszántsággal rendelkező játékosaink vannak, akik most kerülnek a frontvonalba, és most kezdik szagolni a puskaport. A két csapat közt „oktávnyi” különbség van minden téren, azonban ez nem azt jelenti, hogy feltartott kézzel fogunk pályára lépni! Mindent megteszünk annak érdekében, hogy egy csodával kezdjük az új esztendőt!"
+    }
+   ]
+  },
+  {
+   "url": "https://bball1.hu/kometa-kvgy-kaposvari-kk-duna-aszfalt-dtkh-kecskemet-2/",
+   "source": "BB1.hu",
+   "title": "Kometa-KVGY Kaposvári KK – Duna Aszfalt-DTKH Kecskemét",
+   "published_at": "2027-01-01T17:20:09+01:00",
+   "league": "men",
+   "teams": [
+    "men|Kaposvár",
+    "men|Kecskemét"
+   ],
+   "statements": [
+    {
+     "speaker": "Muhamad Pasalic",
+     "club": "Kometa-KVGY Kaposvári KK",
+     "text": "Nem foglalkozunk a tabellával, pontosan tudjuk, hogy nehéz feladat vár ránk a Kecskemét ellen, erős csapat, jó edzővel, az utóbbi időben pedig az eredményeik is figyelemre méltóak, jó ritmusban vannak. Ha hagyjuk, hogy az ellenfél diktálja a mérkőzés tempóját, akkor könnyen bajba kerülhetünk. Azt gondolom, ha azt a hozzáállást, metalitást, fókuszáltságot mutatjuk, mint a Szeged ellen – bármilyen helyzetben is leszünk épp a mérkőzésen -, akkor lesz esélyünk a győzelemre. Fizikálisan kell játszanunk, illetve a lepattanózás és az apró, de fontos dolgok megvalósítása – mint a jó ütemű faultok vagy az 50-50-es labdák begyűjtése -, is kulcs lesz."
+    },
+    {
+     "speaker": "Sztojan Ivkovics",
+     "club": "Duna Aszfalt-DTKH Kecskemét",
+     "text": "Először is szeretném megragadni az alkalmat, hogy mindenkinek sikerekben gazdag boldog új évet kívánjak! Bízom benne, hogy a következő esztendő mindenkinek több boldogságot és kiegyensúlyozottságot hoz, mint az előző. Ami a kaposvári bajnokit illeti, szerintem ez a meccs is azok közé tartozik, ahol mindkét csapat nagyjából hasonló esélyekkel indul. A felkészülésünk rendben zajlott, tettük a dolgunkat, a sérültjeink rendbe jöttek, mindenki egészséges. Biztosan nehéz dolgunk lesz, mert a Kaposvár erős csapat, de szeretnénk egy jó mérkőzést játszani, és ha lehetőségünk lesz, akkor megnyerni a találkozót."
+    }
+   ]
+  },
   {
    "url": "https://bball1.hu/ose-lions-nhsz-szolnoki-olajbanyasz/",
    "source": "BB1.hu",
@@ -292,87 +338,6 @@
      "speaker": "Surmann Gábor",
      "club": "PHOENIX Fóti Tigrisek",
      "text": "Tényleg, ha valaki azt mondja szezon előtt, hogy féltávnál 50%-os mutatóval fogunk állni és esélyünk lesz a Magyar kupába is bejutni, azt valljuk be kiröhögjük. Picit szürreális is ez az egész. Márpedig most ez a helyzet, ami miatt önmagában elismerést érdemelnek a játékosaim. Egy bravúrgyőzelem után érkezünk erre a találkozóra, ami komoly önbizalmat és jó ritmust adhat a csapatnak, ugyanakkor tisztában vagyunk vele, hogy idegenben, a Kaposvár otthonában egészen más jellegű mérkőzés vár ránk. Ellenfelünk sok változáson ment keresztül szezon közben, hiszen edzőt és játékosokat is cseréltek a közelmúltban. Ám a Kaposvár a Falco legyőzésével megmutatta, milyen intenzitásra és fizikális dominanciára képes. ​Két szezonnal ezelőtt még a másodosztályban találkoztunk a somogyi gárdával – azóta mindkét klub és a keretek is sokat fejlődtek és változtak, így nem a múltbeli párharcokból kell kiindulnunk, hanem az aktuális formából. Egyébként én már akkor megmondtam, hogy a Kaposvárnak semmi keresnivalója nem volt a másodosztályban. Az elmúlt, sikeres másfél szezonjuk pedig alá is támasztja mindezt. A pénteki összecsapással a fókuszunk azon lesz, hogy kontrolláljuk a mérkőzés tempóját, minimalizáljuk az eladott labdákat, és a lepattanózásban is határozottak maradjunk, mert idegenben csak így lehet stabilan versenyben maradni. Emellett Bullock és Walker limitálása kulcsfontosságú lesz. Ők ketten együtt úgy teszik kiszámíthatatlanná a Kaposvár játékát, hogy külső és belső veszélyt egyszerre hordoznak. Ha az egyéni védekezésünk rendben lesz, továbbá a csapatvédekezésünk összehangoltan zárja majd a kívánt területeket, és nem engedi, hogy mindketten egyszerre kapják el a fonalat, az komoly esélyt teremthet arra, hogy végig meccsben maradjunk. Külön motivációt jelent, hogy győzelem esetén ott lehetnénk a Magyar Kupa sorsolásán. De ez a legkevésbé sem kell hogy nyomasszon bennünket. Ha nyerni szeretnénk, az maximális koncentrációt és egységet követel meg minden játékostól az első perctől az utolsóig. Úgy érzem, ha fentebb említett dolgoknak eleget teszünk, akkor csekély, de reális esélyünk lesz arra, hogy Kaposváron is győzni tudjunk. Csapatomból hagytak ki edzést páran a héten, de reményeim szerint teljes kerettel fogunk tudni pályára lépni."
-    }
-   ]
-  },
-  {
-   "url": "https://bball1.hu/nka-universitas-pecs-deac-4/",
-   "source": "BB1.hu",
-   "title": "NKA Universitas Pécs – DEAC",
-   "published_at": "2026-12-11T17:40:17+01:00",
-   "league": "men",
-   "teams": [
-    "men|NKA Pécs",
-    "men|DEAC"
-   ],
-   "statements": []
-  },
-  {
-   "url": "https://bball1.hu/nhsz-szolnoki-olajbanyasz-atomeromu-se-8/",
-   "source": "BB1.hu",
-   "title": "NHSZ-Szolnoki Olajbányász – Atomerőmű SE",
-   "published_at": "2026-12-11T16:23:18+01:00",
-   "league": "men",
-   "teams": [
-    "men|Atomerőmű SE",
-    "men|Szolnok"
-   ],
-   "statements": [
-    {
-     "speaker": "Mikko Larkas",
-     "club": "NHSZ-Szolnoki Olajbányász",
-     "text": "Nehéz mérkőzésre számítok, hiszen a bajnokság egyik legjobb támadójátékával rendelkező csapata ellen lépünk pályára. Mindenki tisztában van a hiányzóinkkal, de nem bújhatunk kifogások mögé, azokra a dolgokra kell koncentrálnunk, amelyeket mi magunk tudunk befolyásolni. Két irányító nélkül nem lesz könnyű dolgunk, de meg kell találnunk a megoldásokat. Ha sikerül egy alacsonyabb pontszámú mérkőzésre kényszerítenünk az ellenfelünket, akkor lehet esélyünk a győzelemre. Ha azonban hagyjuk őket abban a ritmusban kosárlabdázni, amely az elmúlt mérkőzéseiken jellemezte őket, akkor nagyon nehéz dolgunk lesz."
-    },
-    {
-     "speaker": "Ivica Skelin",
-     "club": "Atomerőmű SE",
-     "text": "A Szolnok nagyon jól lepattanózik, és rendkívül veszélyes a gyorsindításokból. Kulcsfontosságú lesz, hogy kiegyenlített legyen a lepattanócsata, és ne engedjük őket könnyű kosarakat szerezni rendezetlen védelem ellen. Nem engedhetjük meg nekik ugyanazt, amit legutóbb a Falcónak. Agresszívan kell védekeznünk, támadásban pedig vigyáznunk kell a labdára, és minimalizálnunk kell az eladott labdák számát. A mérkőzés fizikális aspektusa is meghatározó lesz, ezen a téren mindenképpen fel kell vennünk a versenyt az ellenfelünkkel."
-    }
-   ]
-  },
-  {
-   "url": "https://bball1.hu/phoenix-foti-tigrisek-endo-plus-service-honved/",
-   "source": "BB1.hu",
-   "title": "PHOENIX Fóti Tigrisek – Endo Plus Service-Honvéd",
-   "published_at": "2026-12-11T15:45:11+01:00",
-   "league": "men",
-   "teams": [
-    "men|Bp. Honvéd",
-    "men|Fót"
-   ],
-   "statements": [
-    {
-     "speaker": "Surmann Gábor",
-     "club": "PHOENIX Fóti Tigrisek",
-     "text": "Tudjuk, kivel találkozunk: az Endo Plus Service-Honvéd egy kiválóan összerakott gárda, amely nem véletlenül áll 7–4-es mérleggel. Komoly erőt képviselnek mindkét oldalon, hatalmas tisztelettel és elismeréssel kell hogy beszéljek róluk. Már régóta követem őket. Látszik a Honvédnál, mennyire komoly munka zajlott már korábban is: Zlatko Jovanovics korábbi vezetőedző és Fodor Márton „GM” közösen rakták le azokat az alapokat, amelyekre a klub építkezhetett, és amelyek ma is tartást, irányt és minőséget adnak a csapatuknak. Ez a tudatos építkezés a pályán is azonnal felismerhető. Legutóbbi mérkőzésükön személyesen voltam kint. Négy minőségi légióssal, és magyar válogatott valamint mellettük minőségi hazai kosárlabdázókkal rendelkeznek. Fel kell kötnünk majd azt a bizonyost ellenük…​Ha reálisan nézzük az esélyeket, nincs sok esélyünk a papírforma alapján, ezt kár is szépíteni. De mi soha nem feltartott kézzel megyünk ki a pályára. Kulcsfontosságú lesz a lepattanózás, az eladott labdák minimalizálása és a tempó illetve a tripláik kontrollálása – ha nem engedjük őket könnyű átmeneti kosarakhoz, és fegyelmezettek maradunk, Fóton semmi sem lehetetlen. Bele kell adnunk mindent, és ha mögöttünk áll a csarnok, bebizonyítottuk már, hogy bárkinek megnehezíthetjük az estéjét. Csapatomat késznek érzem a mérkőzésre. Válaszreakciót várok játékosaimtól a legutóbbi mérkőzésünkre. Sokat foglalkoztunk magunkkal, úgy érzem – ami persze semmit nem jelent- jó hetet zártunk. Sérültünk, betegünk nincs, jelen állás szerint teljes csapattal várjuk a mérkőzést.”"
-    },
-    {
-     "speaker": "Lakits András",
-     "club": "Endo Plus Service-Honvéd",
-     "text": "Már csak két meccsünk maradt a naptári évben, két nagyon fontos találkozó. Nyilván örülünk a keddi sikernek, de azon már túl kell lépnünk, mert újabb nehéz feladat vár ránk. A Fót a legutóbbi mérkőzését leszámítva minden összecsapásán jól szerepelt eredménytől függetlenül, hazai pályán pedig különösen veszélyesek. Keményen védik a festéket, agresszíven támadnak ebből, átmenetben erősek. Nekünk magunkkal kell foglalkozni, nem nézzük a tabellát, mindig csak a következő feladatot. Az a legfontosabb, hogy a támadásunk rendben legyen, a Fót gyakran váltja a védekezését. Nem volt sok időnk, de jól dolgoztunk az elmúlt pár napban, úgy gondolom felkészültünk. Bízom a csapatban és abban, hogy tudunk ismét nyerni, de tudjuk, hogy ez nagyon nehéz lesz, mindenki megszenved Fóton. Tiszteljük az ellenfelet, de cél a győzelem!"
-    }
-   ]
-  },
-  {
-   "url": "https://bball1.hu/kometa-kvgy-kaposvari-kk-falco-vulcano-energia-kc-szombathely-3/",
-   "source": "BB1.hu",
-   "title": "Kometa-KVGY Kaposvári KK – Falco-Vulcano Energia KC Szombathely",
-   "published_at": "2026-12-11T14:17:11+01:00",
-   "league": "men",
-   "teams": [
-    "men|Falco KC",
-    "men|Kaposvár"
-   ],
-   "statements": [
-    {
-     "speaker": "Muhamed Pasalic",
-     "club": "Kometa-KVGY Kaposvári KK",
-     "text": "A bajnokság talán legerősebb csapata ellen lépünk pályára. Azt szeretném látni a csapatomtól, hogy végig küzdünk, egyetlen pillanatban sem adjuk fel, és ha adódik lehetőségünk, akkor élünk vele. Egy jó mérkőzés sok önbizalmat adhat nekünk. Fontos, hogy a pályán is viszontlássuk azokat a dolgokat, amelyeken az edzéseken dolgoztunk, és igyekezzünk beépíteni az új játékelemeket is. Még mindig dolgozunk azon, hogy minél jobban megértsük egymást, és összehangoljuk a játékunkat, de ehhez időre van szükség. Szeretnénk újabb lépést tenni előre, és a lehető legtöbbet kihozni ebből a mérkőzésből."
-    },
-    {
-     "speaker": "Milos Konakov",
-     "club": "Falco-Vulcano Energia KC Szombathely",
-     "text": "Nagyon hasonló mérkőzésre számítok, mint amilyet legutóbb játszottunk. Az ellenfelünknél edzőváltás történt, így egyelőre nincs sok új információnk róluk, de elsősorban magunkra kell koncentrálnunk. Megvan a saját játékrendszerünk, fontos, hogy szervezetten kosárlabdázzunk, megfelelően reagáljunk a különböző játékhelyzetekre, és segítsük egymást a pályán. Negyven percen keresztül koncentráltnak kell maradnunk. Az előző találkozón a mérkőzés végére sikerült igazán felvennünk a ritmust, ezúttal azonban már az első perctől kezdve nagyobb energiával és jobb összpontosítással kell játszanunk. Szeretnénk nyerni, ennek szellemében készülünk a találkozóra."
     }
    ]
   }
