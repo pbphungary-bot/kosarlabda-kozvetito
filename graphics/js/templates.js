@@ -815,7 +815,7 @@ function cupDrawTpl(id, league) {
 // ───────────────────────── Magyar Kupa – ágrajz (owner 2026-12-31, the bracket of the cup) ─────────────────────────
 // Five columns: quarter-finals | semi-finals | the final (+ the winner) | semi-finals | quarter-finals. A tie is two team cards one above the other; the winner of a tie steps into the next
 // column (bindCupBracket: only from entered results, never guessed). Every team card = seed, crest, name, its points. The lines are thin filled boxes, so the layout editor can move them too.
-export const CB = { x: 40, y: 40, w: 1840, h: 790, col: 336, gap: 24, m: 32, card: 110, pitch: 124, a: 215, tieGap: 324 };
+export const CB = { x: 40, y: 40, w: 1840, h: 870, col: 336, gap: 24, m: 32, card: 110, pitch: 140, a: 215, tieGap: 340 };
 export const cbColX = i => CB.x + CB.m + i * (CB.col + CB.gap);
 /** Vertical centre (px on the page) of every team card: q0..q7 quarter-final cards, s0..s3 semi-final cards, f0 / f1 the finalists, w the winner. */
 export function cbSlots() {
@@ -832,7 +832,7 @@ function cupBracketTpl(id, league) {
   const txt = (size, extra) => ({ type: 'text', group: 'Magyar Kupa', size, tracking: 25, color: '#ffffff', outline: ol(3, '#000000'), opacity: op, adjust: true, ...extra });
   const mid = x + w / 2;
   els.push(
-    txt(66, { id: 'title', label: 'Cím', x: mid, y: y + 56 + 0.3715 * 66, align: 'center', defaultText: 'MAGYAR KUPA', fixed: true, maxWidth: 900, minScale: 0.6 }),
+    txt(66, { id: 'title', label: 'Cím (a kupa hivatalos neve)', x: mid, y: y + 56 + 0.3715 * 66, align: 'center', defaultText: 'MAGYAR KUPA', maxWidth: 1300, minScale: 0.5 }),
     txt(34, { id: 'sub', label: 'Alcím (szezon – ágrajz)', x: mid, y: y + 112 + 0.3715 * 34, align: 'center', color: '#ffc929', maxWidth: 900, minScale: 0.6 }),
     txt(24, { id: 'foot', label: 'Lábjegyzet (a Final Four napjai)', x: x + 44, y: y + h - 38 + 0.3715 * 24, align: 'left', maxWidth: 760, minScale: 0.5 }),
   );
@@ -852,6 +852,8 @@ function cupBracketTpl(id, league) {
     const s0 = slots[`s${side * 2}`].cy, s1 = slots[`s${side * 2 + 1}`].cy, f = (s0 + s1) / 2;
     hl(`l${side}sa`, out1, xg2, s0); hl(`l${side}sb`, out1, xg2, s1); vl(`l${side}sv`, xg2, s0, s1); hl(`l${side}sc`, xg2, in2, f);
   }
+  // the day and time of each quarter-final tie, in the gap between its two cards (nothing is shown until the file has it)
+  for (let k = 0; k < 4; k++) els.push(txt(22, { id: `t${k}.when`, label: `${k + 1}. negyeddöntő – nap és idő`, group: 'Negyeddöntő időpontok', x: cbColX(k < 2 ? 0 : 4) + col / 2, y: (slots[`q${k * 2}`].cy + slots[`q${k * 2 + 1}`].cy) / 2 + 0.3715 * 22, align: 'center', color: '#ffc929', maxWidth: col - 20, minScale: 0.6 }));
   // team cards
   const cardW = col, seedW = 40, logoW = 60, ptsW = 50;
   for (const [sid, s] of Object.entries(slots)) {

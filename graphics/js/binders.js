@@ -11,7 +11,7 @@ import { miniTable } from './tiebreak.js';
 import { medalRows, clubStrip, clubTotals, clubKey, baseName, shortSeason } from './youth-history.js';
 import { summary, statusLine, rowTag } from './youth-allstar.js';
 import { kupaStatus } from './kupaqual.js';
-import { SOFT_FILL, liveBarsLayout, liveBarBox, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, CD_PANEL, cdHeight, CUP_TITLES, CW_PANEL, cwPitch, cwHeight, CQ_PANEL, cqHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
+import { CB, SOFT_FILL, liveBarsLayout, liveBarBox, trioBox, TRIO_GAP, TB_PANEL, tbWidth, tbHeight, CD_PANEL, cdHeight, CUP_TITLES, CW_PANEL, cwPitch, cwHeight, CQ_PANEL, cqHeight, liveDims, liveKeys, LIVE_LEADER_TITLE, liveLeaderCells, liveLeaderSize, liveTeamKeys, liveTeamSize, liveTeamSizeN, teamLook, LIVE_TEAM_STATS, LIVE_TEAM_COLORS, coachLook, H2H_PANEL, H2H_COMP_LIFT, STAT_ROWS, PS_STATS, PS_SMALL, TEAMSTAT_COLS, liveStartTextWidth, startCardGeom, startCardOrigin, startPhotoScale, startPtsScale, LS, courtMode, courtScale, courtLogoPos, GREEN, RED, WIN, WHITE_TXT } from './templates.js';
 import { num, gameKey, windowText } from './data.js';
 import { projectionCtx, resultsFromStore } from './projection.js';
 import { xVisibleKeys, xStat, xRow, xHeaderGame, xPeriodLabel, xTimeLabel } from './statbuilt.js';
@@ -1000,6 +1000,12 @@ export function bindCupBracket(store, lg) {
     v[`${sid}.pts`] = { text: s.pts != null ? String(s.pts) : '', source: s.pts != null ? src : 'Még nincs eredmény' };
     if (sid === 'w') v['w.pts'] = { text: '' };
   }
+  const qfTies = (kupa?.rounds || []).find(r => r.key === 'qf')?.ties || [], day = d => (d ? d.slice(5).replace('-', '.') + '.' : '');
+  for (let k = 0; k < 4; k++) { const t = qfTies[k]; v[`t${k}.when`] = { text: t ? [day(t.date), t.time].filter(Boolean).join(' ') : '', source: t?.date ? src : 'A pontos nap és idő még nincs megadva (nem találgatunk)' }; }
+  const ct = kupa?.title || (CUP_TITLES[lg] || []).join(' '); // the file's own "title" (the official name the owner gave) wins over the intro's two lines
+  if (ct) v.title = { text: ct.toLocaleUpperCase('hu'), source: kupa?.title ? 'A kupa hivatalos neve (a kézzel vezetett fájl „title” mezője)' : 'A kupa neve (CUP_TITLES)' };
+  const { x, y, w, h } = CB;
+  v.strip = trio(lg, { geom: { box: trioBox(lg, x + w / 2, y + h + TRIO_GAP, 1, true) } });
   const season = kupa?.season ? `${kupa.season} · ÁGRAJZ` : 'ÁGRAJZ';
   v.sub = { text: season, source: src };
   v.foot = { text: f4?.from ? `Final Four: ${windowText(f4.from, f4.to) || ''}` : '', source: src };
