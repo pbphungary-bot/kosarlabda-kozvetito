@@ -1,14 +1,14 @@
 {
-  "checked_at": "2027-01-01T03:10:55.205807+00:00",
+  "checked_at": "2027-01-01T10:57:23.901470+00:00",
   "statistics": {
-    "total": 2125,
-    "fresh": 799,
-    "fresh_with_summary": 615,
-    "missing_dates": 461,
-    "headline_only": 841,
+    "total": 2126,
+    "fresh": 788,
+    "fresh_with_summary": 606,
+    "missing_dates": 462,
+    "headline_only": 842,
     "untagged": 904,
-    "sources_ok": 19,
-    "sources_partial": 2,
+    "sources_ok": 20,
+    "sources_partial": 1,
     "sources_failed": 10,
     "new_articles": 2,
     "sources_total": 31,
@@ -484,6 +484,7 @@
         "sitemap:HTTPError",
         "sitemap:HTTPError",
         "sitemap:TimeoutError",
+        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -564,21 +565,18 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "partial",
-      "reason": "partial_extraction_or_listing_failure",
-      "listing_pages_ok": 1,
-      "listing_pages_failed": 1,
-      "candidates": 19,
-      "attempted": 19,
+      "status": "ok",
+      "reason": "articles_available",
+      "listing_pages_ok": 2,
+      "listing_pages_failed": 0,
+      "candidates": 31,
+      "attempted": 30,
       "already_saved": 0,
       "added": 0,
-      "repaired": 18,
-      "article_errors": 1,
-      "listing_errors": [
-        "https://tfse.hu/szakosztaly/kosarlabda/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/hetgolos-forditas-kupatovabbjutas-es-helytallas-a-masodosztalyban-igy-telt-noi-kezilabdazoink-osze/: TimeoutError: The read operation timed out"
-      ],
-      "usable_articles": 18,
+      "repaired": 30,
+      "article_errors": 0,
+      "listing_errors": [],
+      "usable_articles": 30,
       "source_coverage": true
     }
   ],

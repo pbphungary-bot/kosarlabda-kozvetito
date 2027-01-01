@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T03:10:55.205807+00:00",
+  "checked_at": "2027-01-01T10:57:23.901470+00:00",
   "sources": [
     {
       "source": "BB1.hu",
@@ -469,6 +469,7 @@
         "sitemap:HTTPError",
         "sitemap:HTTPError",
         "sitemap:TimeoutError",
+        "sitemap:TimeoutError",
         "sitemap:0"
       ],
       "sample_links": [
@@ -549,21 +550,18 @@
     },
     {
       "source": "Klub: TFSE",
-      "status": "partial",
-      "reason": "partial_extraction_or_listing_failure",
-      "listing_pages_ok": 1,
-      "listing_pages_failed": 1,
-      "candidates": 19,
-      "attempted": 19,
+      "status": "ok",
+      "reason": "articles_available",
+      "listing_pages_ok": 2,
+      "listing_pages_failed": 0,
+      "candidates": 31,
+      "attempted": 30,
       "already_saved": 0,
       "added": 0,
-      "repaired": 18,
-      "article_errors": 1,
-      "listing_errors": [
-        "https://tfse.hu/szakosztaly/kosarlabda/: TimeoutError: The read operation timed out",
-        "article https://tfse.hu/hetgolos-forditas-kupatovabbjutas-es-helytallas-a-masodosztalyban-igy-telt-noi-kezilabdazoink-osze/: TimeoutError: The read operation timed out"
-      ],
-      "usable_articles": 18,
+      "repaired": 30,
+      "article_errors": 0,
+      "listing_errors": [],
+      "usable_articles": 30,
       "source_coverage": true
     }
   ],
@@ -23315,6 +23313,19 @@
       "league": "women",
       "teams": [
         "women|NKA Universitas Pécs"
+      ]
+    },
+    {
+      "source": "Klub: Falco KC Szombathely",
+      "title": "Ellenfélnézőben: mire kell figyelnünk az Oroszlány ellen?",
+      "summary": "Ellenfélnézőben: mire kell figyelnünk az Oroszlány ellen?",
+      "url": "https://falcokc.com/ellenfelnezoben-mire-kell-figyelnunk-az-oroszlany-ellen/",
+      "published_at": null,
+      "summary_method": "headline_fallback",
+      "publisher_club": "Falco KC Szombathely",
+      "league": "men",
+      "teams": [
+        "men|Falco KC"
       ]
     },
     {
