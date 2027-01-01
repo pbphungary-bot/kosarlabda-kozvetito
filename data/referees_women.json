@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun",
  "season": "x2627",
- "updated_at": "2027-01-01T09:56:10.038466+00:00",
+ "updated_at": "2027-01-01T18:20:07.777878+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135471": {
    "home": "KSC Szekszárd",
@@ -789,15 +789,23 @@
    "home": "ETO Basket",
    "away": "TFSE",
    "venue": "Olimpiai Sport Park",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Minár László Balázs",
+    "Jakab László Imre",
+    "Szőts Dávid István"
+   ],
+   "controller": "Dr. Magyari Tibor"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135647": {
    "home": "Vasas Akadémia",
    "away": "ELTE BEAC Újbuda",
    "venue": "Pasaréti Sportcentrum",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Rózsavölgyi Alexandra",
+    "Téczely Roland Balázs",
+    "Farkas Péter Gábor"
+   ],
+   "controller": "Szabó Anita"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135649": {
    "home": "KSC Szekszárd",
