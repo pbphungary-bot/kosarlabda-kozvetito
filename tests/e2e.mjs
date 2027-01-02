@@ -3288,6 +3288,9 @@ try {
     const ov = await xctx.newPage(); await ov.goto(`${URL}/graphics/overlay.html?game=whun_135563`);
     await ov.waitForFunction(() => window.__overlay.drawn().startsWith('livebox'), null, { timeout: 30000 });
     await ov.waitForFunction(() => { const c = document.getElementById('c').getContext('2d').getImageData(0, 0, 1300, 960).data; let gold = 0, pink = 0; for (let i = 0; i < c.length; i += 4) { if (c[i + 3] > 200 && c[i] > 240 && c[i + 1] > 180 && c[i + 1] < 215 && c[i + 2] < 70) gold++; if (c[i + 3] > 200 && c[i] > 240 && c[i + 1] < 40 && c[i + 2] > 240) pink++; } return gold > 100 && pink > 100; }, null, { timeout: 20000 });
+    // ETO Basket is the host (large score bug): the Statisztika keeps out of the bug's zone (owner 2026-12-31)
+    const inZone = await ov.evaluate(() => { const c = document.getElementById('c').getContext('2d'), d = c.getImageData(1200, 925, 720, 155).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 20) n++; return n; });
+    assert.equal(inZone, 0, 'nothing of the box is drawn in the large score bug zone');
     await ap.fill('#bxShadowHex', 'ff0000'); await ap.fill('#bxHeadHex', '00ff00'); await ap.fill('#bxLineHex', '123456'); await cfg("b.shadow === '#ff0000' && b.head === '#00ff00' && b.line === '#123456'");
     await ap.click('#opts .bxReset'); await cfg("!b.on && !b.off && !b.shadow && !b.head && !b.line");
     await xctx.close();

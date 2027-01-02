@@ -75,3 +75,13 @@ test('live strip: centred in the gap left of the score bug that applies, on its 
   }
   assert.deepEqual(livePlace(480, 150, 'tl'), [40, 40]);
 });
+
+test('Statisztika (livebox) on the live overlay is kept out of the large score bug of Falco / ETO (owner 2026-12-31), the small bug needs nothing', async () => {
+  const { liveBoxTemplate } = await import('../graphics/js/templates.js');
+  for (const lg of ['men', 'women']) {
+    const t = liveBoxTemplate(lg, 12, 12), b = panelBox(t);
+    assert.ok(hits(b, BUG.large.zone), `${lg}: the 1246 px wide box reaches into the large bug zone`);
+    assert.equal(safeFit(b, BUG.small.zone), null, `${lg}: clear of the small bug`);
+    const f = safeFit(b, BUG.large.zone); assert.ok(f, `${lg}: fitted`); assert.ok(!hits(apply(f, b), BUG.large.zone), `${lg}: clear after the fit (${f.kind})`);
+  }
+});
