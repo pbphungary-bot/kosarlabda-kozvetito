@@ -3881,8 +3881,8 @@
      "round": "Keresztjáték 1, mérkőzések a Fehér csoportba kerül"
     },
     {
-     "home": "2288",
-     "away": "2293",
+     "home": "2293",
+     "away": "2288",
      "date": "0000-00-00",
      "time": null,
      "homeScore": null,
@@ -3891,8 +3891,8 @@
      "round": "Keresztjáték 2, mérkőzések a Fehér csoportba kerül"
     },
     {
-     "home": "2293",
-     "away": "2288",
+     "home": "2288",
+     "away": "2293",
      "date": "0000-00-00",
      "time": null,
      "homeScore": null,
@@ -4503,6 +4503,6 @@
    ]
   }
  },
- "updated_at": "2027-01-01T22:44:44+00:00",
- "checked": "2027-01-01T22:44:44+00:00"
+ "updated_at": "2027-01-02T12:13:03+00:00",
+ "checked": "2027-01-02T12:13:03+00:00"
 }

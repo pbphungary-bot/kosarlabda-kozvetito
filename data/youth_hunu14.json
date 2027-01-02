@@ -5370,7 +5370,11 @@
      "homeScore": null,
      "awayScore": null,
      "game": null,
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Bognár Tamás",
+      "Nyul Lajos Máté"
+     ]
     },
     {
      "home": "2066",
@@ -5380,7 +5384,11 @@
      "homeScore": null,
      "awayScore": null,
      "game": null,
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Bognár Tamás",
+      "Nyul Lajos Máté"
+     ]
     },
     {
      "home": "2066",
@@ -5390,7 +5398,11 @@
      "homeScore": null,
      "awayScore": null,
      "game": null,
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Schneider Bertold Antal",
+      "Matucza Gyula"
+     ]
     },
     {
      "home": "2130",
@@ -5400,7 +5412,11 @@
      "homeScore": null,
      "awayScore": null,
      "game": null,
-     "round": "Nyugati csoport"
+     "round": "Nyugati csoport",
+     "referees": [
+      "Schneider Bertold Antal",
+      "Matucza Gyula"
+     ]
     }
    ],
    "venue": null,
@@ -5985,6 +6001,6 @@
   "venue": null,
   "note": "not yet known"
  },
- "updated_at": "2026-12-30T12:50:19+00:00",
- "checked": "2027-01-01T13:38:50+00:00"
+ "updated_at": "2027-01-02T12:13:03+00:00",
+ "checked": "2027-01-02T12:13:03+00:00"
 }

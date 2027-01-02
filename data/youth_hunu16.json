@@ -4773,16 +4773,6 @@
      "round": "Keresztjáték 1 a Fehér csoportba kerülésért"
     },
     {
-     "home": "2070",
-     "away": "2049",
-     "date": "0000-00-00",
-     "time": null,
-     "homeScore": null,
-     "awayScore": null,
-     "game": null,
-     "round": "Keresztjáték 2 a Fehér csoportba kerülésért"
-    },
-    {
      "home": "2049",
      "away": "2070",
      "date": "0000-00-00",
@@ -4793,8 +4783,18 @@
      "round": "Keresztjáték 2 a Fehér csoportba kerülésért"
     },
     {
-     "home": "2923",
-     "away": "2919",
+     "home": "2070",
+     "away": "2049",
+     "date": "0000-00-00",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Keresztjáték 2 a Fehér csoportba kerülésért"
+    },
+    {
+     "home": "2919",
+     "away": "2923",
      "date": "0000-00-00",
      "time": null,
      "homeScore": null,
@@ -4803,8 +4803,8 @@
      "round": "Keresztjáték 3 a Zöld csoportba kerülésért"
     },
     {
-     "home": "2919",
-     "away": "2923",
+     "home": "2923",
+     "away": "2919",
      "date": "0000-00-00",
      "time": null,
      "homeScore": null,
@@ -4833,16 +4833,6 @@
      "round": "Keresztjáték 4 a Zöld csoportba kerülésért"
     },
     {
-     "home": "2053",
-     "away": "90090",
-     "date": "0000-00-00",
-     "time": null,
-     "homeScore": null,
-     "awayScore": null,
-     "game": null,
-     "round": "Keresztjáték 5 a Zöld csoportba kerülésért"
-    },
-    {
      "home": "90090",
      "away": "2053",
      "date": "0000-00-00",
@@ -4853,8 +4843,18 @@
      "round": "Keresztjáték 5 a Zöld csoportba kerülésért"
     },
     {
-     "home": "2091",
-     "away": "2089",
+     "home": "2053",
+     "away": "90090",
+     "date": "0000-00-00",
+     "time": null,
+     "homeScore": null,
+     "awayScore": null,
+     "game": null,
+     "round": "Keresztjáték 5 a Zöld csoportba kerülésért"
+    },
+    {
+     "home": "2089",
+     "away": "2091",
      "date": "0000-00-00",
      "time": null,
      "homeScore": null,
@@ -4863,8 +4863,8 @@
      "round": "Keresztjáték 6 a Zöld csoportba kerülésért"
     },
     {
-     "home": "2089",
-     "away": "2091",
+     "home": "2091",
+     "away": "2089",
      "date": "0000-00-00",
      "time": null,
      "homeScore": null,
@@ -5650,6 +5650,6 @@
    ]
   }
  },
- "updated_at": "2027-01-01T22:44:44+00:00",
- "checked": "2027-01-01T22:44:44+00:00"
+ "updated_at": "2027-01-02T12:13:03+00:00",
+ "checked": "2027-01-02T12:13:03+00:00"
 }
