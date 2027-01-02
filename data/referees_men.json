@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/ferfi/x2627/hun",
  "season": "x2627",
- "updated_at": "2027-01-01T23:52:19.644622+00:00",
+ "updated_at": "2027-01-02T17:13:09.907998+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134743": {
    "home": "Falco-Vulcano Energia KC Szombathely",
@@ -1167,8 +1167,12 @@
    "home": "NKA Universitas Pécs",
    "away": "OSE Lions",
    "venue": "Nemzeti Kosárlabda Akadémia Fűzy Ákos Centerpálya",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Dr. Mészáros Balázs",
+    "Csabai-Kaskötő Brigitta",
+    "Lengyel Ádám József"
+   ],
+   "controller": "Sarkadi-Nagy Ágnes"
   },
   "https://hunbasket.hu/merkozes/x2627/hun/hun_134957": {
    "home": "Duna Aszfalt-DTKH Kecskemét",

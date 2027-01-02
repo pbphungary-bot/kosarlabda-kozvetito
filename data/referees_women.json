@@ -3,7 +3,7 @@
  "source": "hunbasket",
  "source_url": "https://hunbasket.hu/menetrend-teljes/noi/x2627/whun",
  "season": "x2627",
- "updated_at": "2027-01-01T23:52:19.644622+00:00",
+ "updated_at": "2027-01-02T17:13:09.907998+00:00",
  "matches": {
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135471": {
    "home": "KSC Szekszárd",
@@ -786,8 +786,12 @@
    "home": "BKG-PRIMA Szigetszentmiklós",
    "away": "Sopron Basket",
    "venue": "Szigetszentmiklósi Városi Sport- és Rendezvénycsarnok",
-   "referees": [],
-   "controller": ""
+   "referees": [
+    "Söjtöry Tamás Ferenc",
+    "Lengyel Ádám József",
+    "Dr. Nagy Zsombor"
+   ],
+   "controller": "Vághy Tamás János"
   },
   "https://hunbasket.hu/merkozes/x2627/whun/whun_135645": {
    "home": "ETO Basket",
