@@ -32,6 +32,7 @@ Basketball commentator tool for the Hungarian NB I/A (men + women, always separa
 2. **Graphics Studio** (`graphics/`) – browser-based broadcast graphics from the owner's PSD designs, exported as transparent 1920×1080 PNG (the two insert pages, Webshop and Corner, have a selectable output size since 2026-12-01) (and a ZIP package per match).
 
 ## 2. Where we stopped (2026-12-31)
+- **Statisztika out of the large score bug (owner 2026-12-31, REVIEW, PR open):** the live box score is fitted out of the Falco / ETO large score bug zone like the studio graphics (`boxZone` in `overlay.js`). Detail `docs/live-system.md`.
 - **Player special: typed colour codes per column (owner 2026-12-31, REVIEW, PR open):** a `#rrggbb` box next to the font-colour and shadow pickers of every column row. Detail `docs/graphics.md`.
 - **Bracket team names on two lines, centred (owner 2026-12-31, REVIEW, merged #236):** Enter in a name field of the Magyar Kupa ágrajz gives a second line (`wrap` maxLines 2, centred on the card). Detail `docs/graphics.md`.
 - **Women's Magyar Kupa trophy (owner 2026-12-31, REVIEW, merged #236):** `graphics/assets/cup/trophy-women.png` (cut out of the owner's photo) now stands on the women's *korábbi győztesek* graphic like the men's. Detail `docs/graphics.md`.

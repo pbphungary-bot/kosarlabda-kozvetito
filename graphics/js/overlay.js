@@ -5,7 +5,7 @@ import { loadDashboard } from './data.js';
 import { loadFonts, render, logoOutlines } from './engine.js';
 import { CLUBS, clubIdStrict } from './clubs.js';
 import { parseGame, decodeFeed, feedProblem, applyOfficialNames, needsOfficialNames, nextAutoPlayer } from './live.js';
-import { templateById, LIVE_BUILDERS, LIVE_TEAM_BUILDERS, LIVE_LEADER_BUILDERS, liveKeys, liveTeamKeys, liveCorner, bugSizeOf, liveXTpl, liveStartTemplate, liveCourtTemplate, courtNameSize, courtFitPlace, liveScoreTemplate, liveBoxTemplate } from './templates.js';
+import { templateById, LIVE_BUILDERS, LIVE_TEAM_BUILDERS, LIVE_LEADER_BUILDERS, liveKeys, liveTeamKeys, liveCorner, bugSizeOf, liveXTpl, liveStartTemplate, liveCourtTemplate, courtNameSize, courtFitPlace, liveScoreTemplate, liveBoxTemplate, BUG } from './templates.js';
 import { bindLiveStat, bindLiveTeam, bindLiveLeaders, bindLiveX, bindLiveStart, bindLiveCourt, courtLongestName, bindLiveScore, startPoints, bindLiveBox, boxPlayers, normHex } from './binders.js';
 import { X_STATS, xVisibleKeys, xGameFor } from './statbuilt.js';
 import { parseOverlay, normOnAir, withDefaults } from './overlay-params.js';
@@ -61,6 +61,7 @@ async function ensureImages(t, values) {
 /** The template for this link: the ticked statistics decide its geometry, as in the studio. */
 function buildTemplate(game) {
   if (onAir.graphic === 'livestart') { const h0 = game.teams.home, id0 = clubIdStrict(P.league, h0.short) || clubIdStrict(P.league, h0.name); startSize = id0 ? bugSizeOf(P.league, id0) : 'large'; return liveStartTemplate(P.league, startSize, startPoints(game, withDefaults(onAir.live, globalDefaults))); } // Kezdő 5: placed like the player insert (the host club decides the score bug)
+  if (onAir.graphic === 'livebox') { const hb = game.teams.home, idb = clubIdStrict(P.league, hb.short) || clubIdStrict(P.league, hb.name); boxZone = BUG[idb ? bugSizeOf(P.league, idb) : 'large'].zone; } // the box is kept out of the broadcaster's score bug (owner 2026-12-31): the large bug of Falco / ETO reaches into it, like in the studio
   if (onAir.graphic === 'livebox') return liveBoxTemplate(P.league, boxPlayers(game, 'home').length, boxPlayers(game, 'away').length, { shadow: normHex(globalBox.shadow) || undefined, head: normHex(globalBox.head) || undefined }); // the full box score: the row counts decide the height
   if (onAir.graphic === 'livescore') return liveScoreTemplate(P.league, { mode: onAir.live.scoreMode }); // the small score bug's place (no clock)
   if (onAir.graphic === 'livecourt') { const o = onAir.live; return liveCourtTemplate(P.league, { mode: o.courtMode, scale: o.courtScale, logos: o.courtLogos, nameSize: courtNameSize(courtLongestName(store, P.league, game, o), o.courtScale?.name) }); }
@@ -70,6 +71,7 @@ function buildTemplate(game) {
   const h = game.teams.home, homeId = clubIdStrict(P.league, h.short) || clubIdStrict(P.league, h.name); // which score bug the broadcast carries (the host club decides)
   return LIVE_BUILDERS[t.id](liveKeys(Array.isArray(L.stats) && L.stats.length ? L.stats : L.variant), liveCorner(L.corner), homeId ? bugSizeOf(P.league, homeId) : 'large');
 }
+let boxZone = null; // Statisztika: the score bug zone of the host club's broadcast (fitted by the engine)
 let startSize = 'large'; // Kezdő 5: which score bug the host club carries (set when the template is built)
 let autoState = null, autoWaiting = false; // last-scorer mode of the single-player graphic: who is shown and since when (page memory only; a reload starts from the manual player)
 function bind(game) {
@@ -115,7 +117,7 @@ async function draw(text) {
     const off = document.createElement('canvas'), pl = courtFitPlace(onAir.live.courtFit);
     render(off, t, values, { background: null, images, outlines, baseOpacity: null, safeZone: null, courtBW: globalBg === 'bw', courtMid: courtMidNow() });
     canvas.width = off.width; canvas.height = off.height; const cx = canvas.getContext('2d'); cx.clearRect(0, 0, canvas.width, canvas.height); cx.imageSmoothingQuality = 'high'; cx.drawImage(off, pl.x, pl.y, off.width * pl.k, off.height * pl.k);
-  } else render(canvas, t, values, { background: null, images, outlines, baseOpacity: null, safeZone: null, courtBW: globalBg === 'bw', courtMid: courtMidNow() });
+  } else render(canvas, t, values, { background: null, images, outlines, baseOpacity: null, safeZone: onAir.graphic === 'livebox' ? boxZone : null, courtBW: globalBg === 'bw', courtMid: courtMidNow() });
   await paintLogo();
   drawnKey = `${onAir.graphic}|${lookNow() || ''}${globalBg === 'bw' ? '|bw' : ''}${logoNow().on ? '|logo' : ''}`; drawCount++; // what is on the canvas now (test hook)
   say(`${game.teams.home.short} ${game.score.home}–${game.score.away} ${game.teams.away.short}`);
