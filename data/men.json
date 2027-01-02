@@ -976,20 +976,20 @@
       "round": "15.",
       "home": "Falco-Vulcano Energia KC Szombathely",
       "away": "OSE Lions",
-      "result": "Előzetes",
+      "result": "17–6",
       "date": "2027. 01. 02.",
       "time": "18:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134939"
     },
     {
       "round": "15.",
       "home": "Kometa-KVGY Kaposvári KK",
       "away": "Duna Aszfalt-DTKH Kecskemét",
-      "result": "Előzetes",
+      "result": "5–10",
       "date": "2027. 01. 02.",
       "time": "18:00",
-      "status": "scheduled",
+      "status": "finished",
       "url": "https://hunbasket.hu/merkozes/x2627/hun/hun_134945"
     },
     {
@@ -1824,5 +1824,5 @@
     }
   ],
   "extra": [],
-  "updated_at": "2026-12-31T00:01:56.532668+00:00"
+  "updated_at": "2027-01-02T17:10:49.729955+00:00"
 }
