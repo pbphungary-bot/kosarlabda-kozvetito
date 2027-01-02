@@ -1,18 +1,18 @@
 {
   "competition": "Férfi NB I/A",
   "source": "https://hunbasket.hu/tabella/ferfi",
-  "updated_at": "2026-12-31T00:36:59.179351+00:00",
-  "checked_at": "2027-01-02T15:43:06.226777+00:00",
+  "updated_at": "2027-01-02T20:39:07.816046+00:00",
+  "checked_at": "2027-01-02T20:39:07.816046+00:00",
   "standings": [
     {
       "rank": 1,
       "name": "Falco-Vulcano Energia KC Szombathely",
-      "played": 14,
-      "points": 26,
-      "wins": 12,
+      "played": 15,
+      "points": 28,
+      "wins": 13,
       "losses": 2,
-      "scored": 1351,
-      "conceded": 1076
+      "scored": 1439,
+      "conceded": 1158
     },
     {
       "rank": 2,
@@ -27,12 +27,12 @@
     {
       "rank": 3,
       "name": "Kometa-KVGY Kaposvári KK",
-      "played": 14,
-      "points": 23,
-      "wins": 9,
+      "played": 15,
+      "points": 25,
+      "wins": 10,
       "losses": 5,
-      "scored": 1291,
-      "conceded": 1312
+      "scored": 1381,
+      "conceded": 1398
     },
     {
       "rank": 4,
@@ -117,22 +117,22 @@
     {
       "rank": 12,
       "name": "OSE Lions",
-      "played": 14,
-      "points": 18,
+      "played": 15,
+      "points": 19,
       "wins": 4,
-      "losses": 10,
-      "scored": 1159,
-      "conceded": 1275
+      "losses": 11,
+      "scored": 1241,
+      "conceded": 1363
     },
     {
       "rank": 13,
       "name": "Duna Aszfalt-DTKH Kecskemét",
-      "played": 13,
-      "points": 16,
+      "played": 14,
+      "points": 17,
       "wins": 3,
-      "losses": 10,
-      "scored": 1014,
-      "conceded": 1171
+      "losses": 11,
+      "scored": 1100,
+      "conceded": 1261
     },
     {
       "rank": 14,
