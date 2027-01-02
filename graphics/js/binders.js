@@ -1020,9 +1020,9 @@ export function bindCupWinners(store, lg) {
   v.panel = n ? { geom: { box: [x + w / 2, y + h / 2, w, h] } } : { visible: false };
   v.strip = n ? trio(lg, { geom: { box: trioBox(lg, x + w / 2, y + h + TRIO_GAP, 1, true) } }) : trio(lg, { visible: false });
   v.title = { text: (kw?.title || '').toLocaleUpperCase('hu'), source: src };
-  // the cup's own picture (the men's wandering trophy, owner 2026-12-26) at the right, as tall as the rows; the names keep clear of it. The women's trophy picture has not been given yet: nothing is drawn.
-  const trophy = lg === 'men' && n, rowsTop = y + pad + head, rowsH = h - pad - CW_PANEL.foot - head - pad, th = Math.min(720, rowsH + 40), tw = th * 230 / 721;
-  v.trophy = trophy ? { src: 'cup/trophy-men', source: 'A Zsíros Tibor Férfi Magyar Kupa vándorserlege (a tulajdonos képe)', geom: { box: [x + w - pad - tw / 2 - 2, rowsTop + rowsH / 2, tw, th] } } : { src: '', visible: false, source: 'Ehhez a kupához még nincs serleg-kép' };
+  // the cup's own picture (the men's wandering trophy, owner 2026-12-26) at the right, as tall as the rows; the names keep clear of it. The women's trophy (owner 2026-12-31) the same way; each picture keeps its own proportions.
+  const trophy = n > 0, rowsTop = y + pad + head, rowsH = h - pad - CW_PANEL.foot - head - pad, th = Math.min(720, rowsH + 40), tw = th * (lg === 'men' ? 230 / 721 : 188 / 721);
+  v.trophy = trophy ? { src: `cup/trophy-${lg === 'men' ? 'men' : 'women'}`, source: lg === 'men' ? 'A Zsíros Tibor Férfi Magyar Kupa vándorserlege (a tulajdonos képe)' : 'A női Magyar Kupa serlege (a tulajdonos képe)', geom: { box: [x + w - pad - tw / 2 - 2, rowsTop + rowsH / 2, tw, th] } } : { src: '', visible: false, source: 'Ehhez a kupához még nincs serleg-kép' };
   const nameW = w - pad * 2 - 140 - (trophy ? tw + 16 : 0);
   for (let r = 0; r < CW_PANEL.max; r++) {
     const R = rows[r];
