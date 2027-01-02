@@ -62,17 +62,25 @@ export function createPanels(ctx) {
     const rows = psStyleUnits(s).map((u, i) => {
       const e0 = elById(u.ids[0]), ov = state.overrides[tpl().id]?.[u.ids[0]] || {}; // read only: ovFor would create an empty override
       return `<div class="import-row psstyle"><b style="min-width:12em">${esc(u.label)}</b>
-        <label>Betűszín <input type="color" class="psCol" data-u="${i}" value="${hex6(ov.color || e0?.color)}"></label>
-        <label>Árnyék / körvonal <input type="color" class="psSh" data-u="${i}" value="${hex6(ov.outlineColor || e0?.outline?.color)}"></label>
+        <label>Betűszín <input type="color" class="psCol" data-u="${i}" value="${hex6(ov.color || e0?.color)}"><input type="text" class="psColT" data-u="${i}" size="7" maxlength="7" placeholder="#színkód" title="Betűszín megadása színkóddal (pl. #ffcc00)" value="${esc(ov.color || '')}"></label>
+        <label>Árnyék / körvonal <input type="color" class="psSh" data-u="${i}" value="${hex6(ov.outlineColor || e0?.outline?.color)}"><input type="text" class="psShT" data-u="${i}" size="7" maxlength="7" placeholder="#színkód" title="Az árnyék / körvonal színe színkóddal (pl. #000000)" value="${esc(ov.outlineColor || '')}"></label>
         <button type="button" class="ghost psStyleClear" data-u="${i}" title="Vissza a PSD színeire">Alap</button></div>`;
     }).join('');
     return `<label>Színek és árnyékok (egy kattintással az egész oszlopra / szövegfajtára; az egyes mezők külön is állíthatók a Mezők listában)</label>${rows}`;
   }
   function wirePsStyle(s) {
     const units = psStyleUnits(s);
-    const put = (el, key) => { const u = units[+el.dataset.u]; for (const id of u.ids) ovFor(id)[key] = el.value; update(false); saveState(); renderInspector(); };
-    document.querySelectorAll('.psCol').forEach(el => { el.oninput = () => put(el, 'color'); });
-    document.querySelectorAll('.psSh').forEach(el => { el.oninput = () => put(el, 'outlineColor'); });
+    const put = (el, key, value = el.value) => { const u = units[+el.dataset.u]; for (const id of u.ids) ovFor(id)[key] = value; update(false); saveState(); renderInspector(); };
+    const normHex = v => { let t = String(v || '').trim().replace(/^#?/, '#').toLowerCase(); if (/^#[0-9a-f]{3}$/.test(t)) t = '#' + [...t.slice(1)].map(c => c + c).join(''); return /^#[0-9a-f]{6}$/.test(t) ? t : null; };
+    // the colour picker and the typed colour code (owner 2026-12-31: "there is, but no colour code option") write the same override and follow each other
+    for (const [pick, typed, key] of [['.psCol', '.psColT', 'color'], ['.psSh', '.psShT', 'outlineColor']]) {
+      document.querySelectorAll(pick).forEach(el => { el.oninput = () => { const t = document.querySelector(`${typed}[data-u="${el.dataset.u}"]`); if (t) t.value = el.value; put(el, key); }; });
+      document.querySelectorAll(typed).forEach(el => { el.onchange = () => {
+        const h = normHex(el.value), p = document.querySelector(`${pick}[data-u="${el.dataset.u}"]`);
+        if (!h) { el.value = p ? p.value : ''; return toast('A színkód #rrggbb alakú legyen (pl. #ffcc00).'); }
+        el.value = h; if (p) p.value = h; put(el, key, h);
+      }; });
+    }
     document.querySelectorAll('.psStyleClear').forEach(b => b.onclick = () => {
       for (const id of units[+b.dataset.u].ids) { const o = ovFor(id); delete o.color; delete o.outlineColor; }
       saveState(); renderSelection(); update(true);

@@ -946,6 +946,12 @@ try {
     assert.ok(col);
     const painted = await page.evaluate(() => window.__studio.current().values['r0.c1'].color);
     assert.equal(painted, '#ff0000', 'column colour reaches the numbers');
+    // a typed colour code (owner 2026-12-31): the column's colour and shadow can be given as #rrggbb, also short #rgb
+    await open();
+    await page.fill('#psBox .psColT[data-u="4"]', '12ab34'); await page.dispatchEvent('#psBox .psColT[data-u="4"]', 'change');
+    await page.fill('#psBox .psShT[data-u="4"]', '#f0a'); await page.dispatchEvent('#psBox .psShT[data-u="4"]', 'change'); await page.waitForTimeout(300);
+    const typed = await page.evaluate(() => { const v = window.__studio.current().values['r0.c1']; return [v.color, v.outline?.color, document.querySelector('#psBox .psCol[data-u="4"]').value]; });
+    assert.deepEqual(typed, ['#12ab34', '#ff00aa', '#12ab34'], 'typed colour codes reach the numbers and the picker follows');
     await open();
     await page.click('#psReset'); await page.waitForTimeout(500);
     const after = await page.evaluate(() => ({ c: window.__studio.current().values['r0.c1'].color, h: (window.__studio.current().values.h1 || {}).text }));

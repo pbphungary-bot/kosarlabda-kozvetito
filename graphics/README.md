@@ -499,3 +499,4 @@ Nyisd meg: `graphics/youth/` (átirányít a `graphics/index.html?youth=1` címr
 - **Női Magyar Kupa serleg (2026-12-31, ÁTNÉZÉSRE VÁR):** a női *Magyar Kupa – korábbi győztesek* grafikán is megjelent a serleg képe jobb oldalt (a férfiaknál már korábban is).
 - **Ágrajz – kétsoros csapatnév (2026-12-31, ÁTNÉZÉSRE VÁR):** az ágrajz csapatneveinél az **Enter** új sort ad (a mező többsoros), a név a kártya közepén marad; hosszú név magától is két sorba tördelődik.
 - **Ágrajz – középre igazított csapatnevek (2026-12-31, ÁTNÉZÉSRE VÁR):** a kártyákon a csapatnév a logó és a pontszám közötti hely közepére igazodik (egy vagy két sorban).
+- **Játékos-különleges – színkód az oszlopoknál (2026-12-31, ÁTNÉZÉSRE VÁR):** a *Grafika felépítése → Színek és árnyékok* soraiban a betűszín és az árnyék / körvonal színe mellett már beírhatod a **színkódot** is (`#rrggbb`, pl. `#ffcc00`; a rövid `#fc0` is jó).
